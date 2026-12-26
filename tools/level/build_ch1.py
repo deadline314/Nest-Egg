@@ -1639,7 +1639,7 @@ def write_npc_files():
             if min_deaths:
                 body.append(f'min_deaths = {min_deaths}')
             if len(talk) > 3:
-                for key in ('requires_flag', 'unless_flag'):
+                for key in ('requires_flag', 'unless_flag', 'requires_held_item', 'after_scene'):
                     if key in talk[3]:
                         body.append(f'{key} = &"{talk[3][key]}"')
                 if talk[3].get('once'):

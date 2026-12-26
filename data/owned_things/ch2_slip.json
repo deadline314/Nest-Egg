@@ -1,0 +1,37 @@
+{
+ "_doc": "第二章寫著「清」的單子（NE-614，design/27-one-loop 第 7 節）。櫃台座標是 640×360 的畫面像素；玩法在 game/minigames/counter/ 與 game/level/slip_loop.gd。",
+ "shop": "ch2_pawnshop",
+ "sell_credits": 60,
+ "stand": [834, 878],
+ "slip": {
+  "title": {"zh": "借　據", "ja": "借用証", "en": "LOAN SLIP"},
+  "rows": [
+   {"label": {"zh": "借款人", "ja": "借主", "en": "Borrower"}, "value": {"zh": "榕", "ja": "榕", "en": "Banyan"}},
+   {"label": {"zh": "金額", "ja": "金額", "en": "Amount"}, "value": {"zh": "三百元", "ja": "三百", "en": "300"}},
+   {"label": {"zh": "還清", "ja": "完済", "en": "Paid off"}, "value": {"zh": "十月十四日", "ja": "十月十四日", "en": "October 14"}}
+  ]
+ },
+ "weights": [
+  {"id": "teacup", "art": "res://art/minigames/counter/teacup.png", "width": 50, "base": 0.14, "at": [150, 196]},
+  {"id": "stamp", "art": "res://art/minigames/appraisal/stamp.png", "width": 47, "base": 0.12, "at": [120, 300]},
+  {"id": "bell", "art": "res://art/minigames/appraisal/bell.png", "width": 50, "base": 0.26, "at": [516, 196], "sound": "shop_bell"}
+ ],
+ "ledger": {
+  "morning": "res://data/minigames/ch2_pawnshop_appraisal.tres",
+  "today": {"zh": "今早", "ja": "今朝", "en": "This morning"},
+  "payer": {"zh": "付錢的人", "ja": "払った人", "en": "Paid by"},
+  "return": {"zh": "舊單子一張　榕伯的　凜拿去還", "ja": "古い紙一枚　榕じいのもの　凛が返しに行った", "en": "One old slip, Banyan's. Rin took it back."},
+  "sell": {"zh": "舊單子一張　榕伯的　凜拿去給鷺", "ja": "古い紙一枚　榕じいのもの　凛が鷺に持って行った", "en": "One old slip, Banyan's. Rin took it to Egret."},
+  "keep": {"zh": "舊單子一張　榕伯的　凜帶出門了", "ja": "古い紙一枚　榕じいのもの　凛が持って出た", "en": "One old slip, Banyan's. Rin took it out with her."}
+ },
+ "prompts": {
+  "look": {"zh": "{interact} 看錶盒底下的紙", "ja": "{interact} 時計の箱の下の紙を見る", "en": "{interact} Look at the paper from under the watch box"},
+  "pick": {"zh": "{ui_left}/{ui_right} 移動　{ui_accept} 拿起來", "ja": "{ui_left}/{ui_right} 動かす　{ui_accept} 持つ", "en": "{ui_left}/{ui_right} Move   {ui_accept} Pick up"},
+  "put": {"zh": "{ui_left}/{ui_right} 移動　{ui_accept} 放下", "ja": "{ui_left}/{ui_right} 動かす　{ui_accept} 置く", "en": "{ui_left}/{ui_right} Move   {ui_accept} Put down"},
+  "hint": {"zh": "拿桌上的東西壓住紙角", "ja": "台の上の物で紙の角を押さえる", "en": "Hold the corners down with something from the counter"},
+  "browse": {"zh": "{ui_left}/{ui_right} 看旁邊　{ui_accept} 闔上帳本", "ja": "{ui_left}/{ui_right} 横を見る　{ui_accept} 帳簿を閉じる", "en": "{ui_left}/{ui_right} Look along the counter   {ui_accept} Close the book"},
+  "show": {"zh": "{interact} 拿出單子", "ja": "{interact} 紙を出す", "en": "{interact} Take out the slip"}
+ },
+ "door": {"level": "ch2_ledger_front", "at": 350, "reach": 26, "face": 312, "until": "ch2_yong_intro_seen",
+  "hush": ["ch2_b_yong_guards_debt", "ch2_b_yong_guards_plate", "ch2_b_door_named", "ch2_b_door_fewer", "ch2_b_door_quiet"]}
+}

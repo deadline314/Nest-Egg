@@ -445,6 +445,7 @@ func _build_entry() -> void:
 	_spawn_collector_round()
 	NamedWatch.attach(self)
 	RecorderLoop.attach(self)
+	SlipLoop.attach(self)
 	OpeningErrand.attach(self)
 	HomeMeal.attach(self)
 	StreetAct.attach(self, _layout, _entities)
@@ -608,6 +609,7 @@ func _put_gun_away() -> void:
 	if not data.unarmed:
 		return
 	var away := (data.unarmed_after.is_empty() or GameState.has_flag(data.unarmed_after)) and (data.unarmed_to <= 0.0 or player.global_position.x < data.unarmed_to)
+	player.unarmed_here = away
 	if player.is_noncombat_room() != away:
 		player.set_noncombat_room(away)
 

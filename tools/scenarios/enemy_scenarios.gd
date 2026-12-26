@@ -83,6 +83,8 @@ const SCENARIOS := {
 	"staged_entrance": "res://tools/scenarios/staged_entrance_scenario.gd",
 	"hazard_avoidance": "res://tools/scenarios/hazard_avoidance_scenario.gd",
 	"haul": "res://tools/scenarios/haul_scenario.gd",
+	"slip_counter": "res://tools/scenarios/slip_counter_scenario.gd",
+	"slip_places": "res://tools/scenarios/slip_places_scenario.gd",
 	"slopes": "res://tools/scenarios/slopes_scenario.gd",
 	"stands": "res://tools/scenarios/stands_scenario.gd",
 	"crate_cover": "res://tools/scenarios/crate_cover_scenario.gd",

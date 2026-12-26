@@ -110,6 +110,8 @@ var shoulder_draw := 0.0
 var _watching := false
 ## 看著的事讓她把槍放低（頭目換階段的演出，ST-98）。
 var gun_lowered := false
+## 這一區現在不拿槍（關卡決定）；道具借走她的手再還回來時不會蓋掉。
+var unarmed_here := false
 var _watched: Node2D
 ## 護盾能量（格擋消耗、放開後回復）。
 var guard := 100.0
@@ -1785,6 +1787,7 @@ func use_consumable(id: StringName, report: Callable = Callable()) -> bool:
 
 ## Room-local controls never alter the equipped slot or reload inventory.
 func set_noncombat_room(enabled: bool) -> void:
+	enabled = enabled or unarmed_here   # 放下手上的東西時，不在收著槍的地方閃出一把槍
 	_noncombat_room = enabled
 	if enabled:
 		is_blocking = false

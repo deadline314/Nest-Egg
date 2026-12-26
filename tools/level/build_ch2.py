@@ -47,7 +47,8 @@ NPCS = {
                           spawn_requires_flag='ch2_morning_settled', spawn_unless_flag='ch2_home_meal_eaten'),
     'ch2_radio': dict(name='工作檯的收音機', speaker='label', kind=O, prompt='{interact} 看看工作檯的收音機', talks=[('ch2_dispatch_radio', 0)]),
     'ch2_egret': dict(name='鷺', speaker='egret', rig='egret', loop='yawn', facing=-1, prompt='{interact} 和鷺說話',
-                      talks=[('ch2_dispatch_egret', 0)]),
+                      talks=[('ch2_dispatch_egret', 0),
+                             ('ch2_t_slip_sell', 0, 0, {'requires_flag': 'ch2_slip_for_egret', 'requires_held_item': 'ch2_paid_slip', 'after_scene': 'ch2_t_s03_rain'})]),   # 那張單子拿給她（NE-614）
     'ch2_patroller': dict(name='巡帳員', speaker='patroller', rig='ch2_patroller', loop='glance', facing=-1, prompt='{interact} 拿查核證給巡帳員看',
                           talks=[('ch2_dispatch_patroller', 0)]),
     'ch2_vig': dict(name='利息', speaker='vig', rig='vig', loop='tablet', facing=-1, prompt='{interact} 和利息說話',
@@ -72,7 +73,8 @@ NPCS = {
     'ch2_drying_desk': dict(name='乾燥作業桌', speaker='label', kind=O, prompt='{interact} 看晾著的單子', talks=[('ch2_dispatch_reconcile', 0)]),
     'ch2_isolation_diagram': dict(name='隔離箱示意圖', speaker='label', kind=O, prompt='{interact} 看隔離箱示意圖', talks=[('ch2_dispatch_diagram', 0)]),
     'ch2_ledger_door': dict(name='帳房的門', speaker='label', kind=O, prompt='{interact} 進帳房找阿勇', talks=[('ch2_dispatch_ledger_door', 0)]),
-    'ch2_ledger_cabinet': dict(name='帳櫃', speaker='label', kind=O, prompt='{interact} 打開帳櫃', talks=[('ch2_dispatch_cabinet', 0)]),
+    'ch2_ledger_cabinet': dict(name='帳櫃', speaker='label', kind=O, prompt='{interact} 打開帳櫃', talks=[('ch2_dispatch_cabinet', 0),
+                               ('ch2_t_slip_yong_after', 0, 0, {'requires_flag': 'ch2_slip_returned', 'after_scene': 'ch2_t_s13_fall', 'once': True})]),
     'ch2_xiaowei': dict(name='小薇', speaker='xiaowei', rig='xiaowei', pose='sit', loop='glance', facing=1, prompt='{interact} 和小薇說話',
                         talks=[('ch2_dispatch_xiaowei', 0)], spawn_unless_flag='ch2_yong_subdued'),
     'ch2_terminal': dict(name='公用委託終端', speaker='terminal', kind=O, prompt='{interact} 在委託終端上傳證據', talks=[('ch2_dispatch_terminal', 0)]),
@@ -120,6 +122,11 @@ PORTALS = {
               requires='ch2_market_contact_done', locked='先去代收處問這筆代收款。'),
     'Ⅷ': dict(id='market_sc1', to=AREA('loading'), target='loading_sc1', mode=0, prompt='{interact} 走橋梯捷徑到裝卸間', style='door',
               requires='ch2_sc1_open', locked='橋梯收在上面，要從裝卸間那一側放下來。'),
+    # 榕伯攤子後面的拉門（NE-614）：把單子還給他才走得過去，直接到裝卸間，不必經過貨道。
+    '㊋': dict(id='market_banyan', to=AREA('loading'), target='loading_banyan', mode=0, prompt='{interact} 從榕伯攤子後面去裝卸間', style='door', w=28, h=56,
+              requires='ch2_slip_returned', locked='榕伯攤子後面的拉門關著。'),
+    '㊌': dict(id='loading_banyan', to=AREA('market'), target='market_banyan', mode=0, prompt='{interact} 回榕伯的攤子', style='door', w=28, h=56,
+              requires='ch2_slip_returned', locked='拉門從另一邊關著。'),
     # 阿梨的小廚房
     'Ⅸ': dict(id='home_stairs', to=AREA('market'), target='market_stairs', mode=0, prompt='{interact} 下後樓外梯', style='door', w=24, h=56),
     # 雨棚背面與裝卸間
@@ -331,6 +338,7 @@ def _build_market_v1():
     # 榕伯的涼茶攤
     a.prop('neon_market__tea_urn', 73, dx=-4)
     a.stand(72, 'Ⓑ')
+    a.stand(77, '㊋')   # 攤子後面的拉門（NE-614）
     # 傘桶拿掉（NE-462）：傘桶是當舖門口禾的規矩，只留在當舖；中景也不再隨機撒傘架與魚車。
     # 公告屏與小販
     a.prop('neon_market__speech_screen', 90)
@@ -405,6 +413,7 @@ def _build_loading_v1():
     # 裝卸間
     a.ceiling(104, 148, 10)
     a.block(104, 104, 10, 16)
+    a.stand(108, '㊌')   # 榕伯攤子後面那扇拉門的另一頭（NE-614）
     a.stand(112, 'ⓛ')
     a.prop('dock_warehouse__collection_book_stand', 112, dx=1)   # 代收簿攤開在簽收檯上（BG-41）
     a.prop('dock_warehouse__open_container', 120)

@@ -1562,8 +1562,8 @@
 		},
 		"res://data/levels/ch2_loading.tres": {
 			"layout": "res://data/levels/ch2_loading_map.json",
-			"level_sha256": "6b2d3225501c695abf2a80531b441d0b7c903d94ff87e49b274127bc670f7b29",
-			"layout_sha256": "527d7487b653d600228143f2f1d2ae91152fcd1695334c2b7de5e5ba2a1e618c",
+			"level_sha256": "f1f84ba3ceac51c1c48ff33d7f4d3c7e8da763dc288c83fca0ff4c91d383a0b5",
+			"layout_sha256": "f357a247613b0c98415b65c2b3733e88f69bf2451c97b8d217c3e845ae437eb2",
 			"paths": {
 				"res://art/environment/scene_props/harbor_street/harbor_street__pole_wire_knot.png": true,
 				"res://art/environment/scene_props/harbor_street/harbor_street__pole_wire_knot_n.png": false,
@@ -1740,8 +1740,8 @@
 		},
 		"res://data/levels/ch2_market.tres": {
 			"layout": "res://data/levels/ch2_market_map.json",
-			"level_sha256": "1bb3cec5a0de0abb083c19e38a81e52e6215a12f05c00442c9f407dbfe018972",
-			"layout_sha256": "98653fc5c6dd82a1bd01361bf99d1109e43533c751a8ac1c16ae5abbfe4a1e12",
+			"level_sha256": "1bd5c465a9c3ac3fc6741b22fc78e53d113f9f2bf3efc7e749071a296e67c688",
+			"layout_sha256": "efa84d8ad4e3d16a45b1a35135ea63e8a00dfe7845e6688b20b0902b3f13f528",
 			"paths": {
 				"res://art/environment/scene_props/neon_market/neon_market__debt_desk.png": true,
 				"res://art/environment/scene_props/neon_market/neon_market__debt_desk_n.png": false,

@@ -59,10 +59,8 @@ const LOUPE_CENTER := Vector2(176, 138)
 const LOUPE_RADIUS := 100.0
 const NOTE_BOX := Rect2(70, 268, 250, 56)
 const NOTE_CLEARANCE := 4.0
-const LEDGER_BOX := Rect2(104, 54, 432, 240)
+const LEDGER_AT := Vector2(320, 48)
 const LOUPE_SEGMENTS := 48
-## 帳本與票上的手寫字用哪一個字型角色；介面線定案手寫字型後改這裡。
-const HAND_FONT_ROLE := &"body"
 const PAPER_LABEL_SIZE := 8
 ## 動作時間（秒）。
 const ARRIVE_SECONDS := 0.55
@@ -79,8 +77,6 @@ const LEDGER_LINE_SECONDS := 0.55
 ## 顏色。
 const INK := Color("1d2333")
 const STAMP_RED := Color("b3262b")
-const LEATHER := Color("3b2218")
-const RIBBON := Color("8c1f24")
 const MORNING := Color(1.0, 0.86, 0.62)
 const TEXT := {
 	"round": {"zh": "%d／%d", "ja": "%d／%d", "en": "%d/%d"},
@@ -995,7 +991,7 @@ class _Stage:
 				if px < MIN_READABLE_PX:
 					_mark_hint(line, at, deg_to_rad(float(m.get("angle", 0.0))), px, color)
 					continue
-				var font := Typography.font(HAND_FONT_ROLE)
+				var font := Typography.font(LedgerBook.HAND_FONT_ROLE)
 				if m.has("arc"):
 					var center: Vector2 = to_screen.call(Vector2(float(m["center"][0]), float(m["center"][1])))
 					_arc_text(font, line, center, float(m["arc"]) * scale.y, deg_to_rad(float(m.get("angle", -90.0))), int(px), color, kind)
@@ -1021,17 +1017,14 @@ class _Stage:
 		var base := deg_to_rad(float(m.get("angle", 12.0)))
 		var width := maxf(0.5, scale.y * 0.0015)
 		for i in count:
-			var u := float(r[0]) + float(r[2]) * _hash(i, 1.0)
-			var v := float(r[1]) + float(r[3]) * (0.3 + 0.4 * _hash(i, 2.0))
-			var length := float(r[3]) * (0.35 + 0.65 * _hash(i, 3.0))
-			var angle := base + (_hash(i, 4.0) - 0.5) * 0.5
+			var u := float(r[0]) + float(r[2]) * LedgerBook.hash_of(i, 1.0)
+			var v := float(r[1]) + float(r[3]) * (0.3 + 0.4 * LedgerBook.hash_of(i, 2.0))
+			var length := float(r[3]) * (0.35 + 0.65 * LedgerBook.hash_of(i, 3.0))
+			var angle := base + (LedgerBook.hash_of(i, 4.0) - 0.5) * 0.5
 			var half := Vector2(sin(angle), cos(angle)) * length * 0.5 * Vector2(tex_size.y / tex_size.x, 1.0)
-			var bright := _hash(i, 5.0) > 0.45
+			var bright := LedgerBook.hash_of(i, 5.0) > 0.45
 			var tint := Color(0.93, 0.91, 0.86, 0.75 * alpha) if bright else Color(0.24, 0.23, 0.21, 0.6 * alpha)
 			draw_line(to_screen.call(Vector2(u, v) - half), to_screen.call(Vector2(u, v) + half), tint, width)
-
-	static func _hash(i: int, salt: float) -> float:
-		return fposmod(sin(float(i) * 12.9898 + salt * 78.233) * 43758.5453, 1.0)
 
 	func _mark_text(font: Font, line: String, at: Vector2, angle: float, px: int, color: Color, kind: String) -> void:
 		var w := font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
@@ -1091,9 +1084,9 @@ class _Stage:
 		draw_colored_polygon(shade, Color(0, 0, 0, 0.4 * alpha))
 		_paper(paper, Color(1.0, 0.97, 0.9, alpha))
 		draw_colored_polygon(PackedVector2Array([Vector2(half.x - 9.0, -half.y), Vector2(half.x - 9.0, -half.y + 9.0), Vector2(half.x, -half.y + 9.0)]), Color(0.72, 0.66, 0.55, alpha))
-		var label_font := Typography.font(HAND_FONT_ROLE)
+		var label_font := Typography.font(LedgerBook.HAND_FONT_ROLE)
 		var label_size := PAPER_LABEL_SIZE
-		var hand := Typography.font(HAND_FONT_ROLE)
+		var hand := Typography.font(LedgerBook.HAND_FONT_ROLE)
 		var header := s.t((ticket as Dictionary).get("header")) if ticket is Dictionary else s.text("new_ticket")
 		var header_size := label_size
 		while header_size > 5 and label_font.get_string_size(header, HORIZONTAL_ALIGNMENT_LEFT, -1, header_size).x > size.x - 14.0:
@@ -1104,7 +1097,7 @@ class _Stage:
 		if ticket is Dictionary:
 			for line: Dictionary in (ticket as Dictionary).get("lines", []):
 				draw_string(label_font, Vector2(-half.x + 6.0, y), s.t(line.get("label")), HORIZONTAL_ALIGNMENT_LEFT, -1, label_size, Color(INK, 0.6 * alpha))
-				_hand(hand, s.t(line.get("value")), Vector2(-half.x + 8.0, y + 12.0), 10, Color(INK, 0.92 * alpha), hash(header) + int(y))
+				LedgerBook.handwrite(self, hand, s.t(line.get("value")), Vector2(-half.x + 8.0, y + 12.0), 10, Color(INK, 0.92 * alpha), hash(header) + int(y))
 				y += 24.0
 		else:
 			# 新當：還沒寫的空白格線。
@@ -1113,17 +1106,6 @@ class _Stage:
 				y += 24.0
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 		_draw_imprint(c)
-
-	## 手寫：每個字稍微歪一點、上下差一點（用雜湊，不配置物件）。
-	func _hand(font: Font, line: String, at: Vector2, px: int, color: Color, jitter: int) -> void:
-		var x := at.x
-		for i in line.length():
-			var ch := line.substr(i, 1)
-			var lean := (_hash(jitter + i, 7.0) - 0.5) * 0.16
-			var lift := (_hash(jitter + i, 8.0) - 0.5) * 1.6
-			var cw := font.get_string_size(ch, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
-			draw_string(font, Vector2(x, at.y + lift), ch, HORIZONTAL_ALIGNMENT_LEFT, -1, px, color)
-			x += cw * 0.98 + lean
 
 	func _stamp_progress() -> float:
 		var s := screen
@@ -1139,7 +1121,7 @@ class _Stage:
 		var p := _stamp_progress()
 		if p < STAMP_PRESS:
 			return
-		var face := Typography.font(HAND_FONT_ROLE)
+		var face := Typography.font(LedgerBook.HAND_FONT_ROLE)
 		var s := screen
 		var k := clampf((p - STAMP_PRESS) / 0.06, 0.0, 1.0)
 		var alpha := k * (1.0 - clampf(s.phase_time() / LEAVE_SECONDS, 0.0, 1.0) if s.phase == Phase.LEAVE else 1.0)
@@ -1295,56 +1277,10 @@ class _Stage:
 
 	func _draw_ledger() -> void:
 		var s := screen
-		var box := LEDGER_BOX
-		var k := _ease(clampf(s.phase_time() / 0.4, 0.0, 1.0))
-		draw_set_transform(box.get_center() + Vector2(0, (1.0 - k) * 30.0), -0.025, Vector2.ONE)
-		var half := box.size * 0.5
-		# 攤開的兩頁：中間的書脊稍微凹下去。
-		var left := PackedVector2Array([Vector2(-half.x, -half.y + 6), Vector2(-4, -half.y), Vector2(-4, half.y), Vector2(-half.x, half.y - 4)])
-		var right := PackedVector2Array([Vector2(4, -half.y), Vector2(half.x, -half.y + 6), Vector2(half.x, half.y - 4), Vector2(4, half.y)])
-		draw_colored_polygon(PackedVector2Array([Vector2(-half.x + 6, -half.y + 12), Vector2(half.x + 6, -half.y + 12), Vector2(half.x + 6, half.y + 8), Vector2(-half.x + 6, half.y + 8)]), Color(0, 0, 0, 0.45 * k))
-		# 皮面封面比紙大一圈，下緣露出幾層紙邊。
-		draw_colored_polygon(PackedVector2Array([Vector2(-half.x - 9, -half.y + 2), Vector2(0, -half.y - 7), Vector2(half.x + 9, -half.y + 2),
-				Vector2(half.x + 9, half.y + 7), Vector2(0, half.y + 9), Vector2(-half.x - 9, half.y + 7)]), Color(LEATHER, k))
-		for layer in 3:
-			var drop := 2.0 + float(layer) * 1.6
-			var edge := Color(0.66, 0.6, 0.5).darkened(0.15 * float(layer + 1))
-			draw_line(Vector2(-half.x + 2, half.y - 4 + drop), Vector2(-4, half.y + drop), Color(edge, k), 1.0)
-			draw_line(Vector2(4, half.y + drop), Vector2(half.x - 2, half.y - 4 + drop), Color(edge, k), 1.0)
-		_paper(left, Color(0.86, 0.82, 0.74, k))
-		_paper(right, Color(1.0, 0.97, 0.9, k))
-		draw_line(Vector2(0, -half.y), Vector2(0, half.y), Color(0, 0, 0, 0.35 * k), 3.0)
-		# 書脊旁的陰影與夾在中間的書籤帶。
-		draw_polygon(PackedVector2Array([Vector2(-4, -half.y), Vector2(-26, -half.y + 2), Vector2(-26, half.y - 1), Vector2(-4, half.y)]),
-				PackedColorArray([Color(0, 0, 0, 0.22 * k), Color(0, 0, 0, 0), Color(0, 0, 0, 0), Color(0, 0, 0, 0.22 * k)]))
-		draw_polygon(PackedVector2Array([Vector2(4, -half.y), Vector2(20, -half.y + 2), Vector2(20, half.y - 1), Vector2(4, half.y)]),
-				PackedColorArray([Color(0, 0, 0, 0.14 * k), Color(0, 0, 0, 0), Color(0, 0, 0, 0), Color(0, 0, 0, 0.14 * k)]))
-		draw_colored_polygon(PackedVector2Array([Vector2(6, -half.y - 4), Vector2(13, -half.y - 4), Vector2(15, half.y + 16), Vector2(10, half.y + 11), Vector2(5, half.y + 16)]), Color(RIBBON, k))
-		var hand := Typography.font(HAND_FONT_ROLE)
-		# 左頁：之前幾天的帳，淡淡的寫過的字跡。
-		for i in 9:
-			var y := -half.y + 28.0 + float(i) * 22.0
-			draw_line(Vector2(-half.x + 14, y + 4), Vector2(-12, y + 4), Color(INK, 0.15 * k), 1.0)
-			var length := 60.0 + 90.0 * _hash(i, 9.0)
-			for j in int(length / 7.0):
-				var x := -half.x + 18.0 + float(j) * 7.0
-				draw_line(Vector2(x, y - 1.0 + _hash(i * 31 + j, 3.0) * 2.0), Vector2(x + 4.0, y - 3.0 + _hash(i * 17 + j, 4.0) * 3.0), Color(INK, 0.2 * k), 1.0)
-		# 右頁：今早的三行，一行一行寫上去。
-		draw_string(hand, Vector2(18, -half.y + 22), s.text("ledger"), HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FS_BODY, Color(INK, 0.7 * k))
-		for i in s.ledger_lines.size():
-			var y := -half.y + 52.0 + float(i) * 34.0
-			draw_line(Vector2(14, y + 6), Vector2(half.x - 14, y + 6), Color(INK, 0.18 * k), 1.0)
-			var appear := clampf((s.phase_time() - 0.35 - float(i) * LEDGER_LINE_SECONDS) / 0.35, 0.0, 1.0)
-			if appear <= 0.0:
-				continue
-			var line: String = s.ledger_lines[i]
-			var shown := line.substr(0, int(ceil(float(line.length()) * appear)))
-			# 長的那一行（英文）縮小字級塞進頁面，不跑出紙外。
-			var px := 12
-			while px > 8 and hand.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > half.x - 36.0:
-				px -= 1
-			_hand(hand, shown, Vector2(20, y), px, Color(INK, 0.9 * k), i * 97)
-		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		var open := _ease(clampf(s.phase_time() / 0.4, 0.0, 1.0))
+		LedgerBook.draw(self, LEDGER_AT, open, s.text("ledger"), s.ledger_lines,
+				func(i: int) -> float: return clampf((s.phase_time() - 0.35 - float(i) * LEDGER_LINE_SECONDS) / 0.35, 0.0, 1.0))
+		LedgerBook.shade(self, open)
 
 	static func _ease(x: float) -> float:
 		return 1.0 - pow(1.0 - clampf(x, 0.0, 1.0), 3.0)

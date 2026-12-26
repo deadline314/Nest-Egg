@@ -105,6 +105,8 @@ var _lift_hits := 0
 var _wedges := 0
 var _throw_x := 0.0
 var _slip_used := false
+var _slip_scene := "slip_scene"
+var _lent_time := 0.0
 var _shown_left := -1
 var _busy := false
 var _pace_left := 0.0
@@ -1298,13 +1300,26 @@ func _phase_burst() -> void:
 # ---------------------------------------------------------------------------
 
 func can_show_slip() -> bool:
-	return stage == "fight" and _awake and not _slip_used and GameState.get_flag(StringName(str(_hook("slip_flag"))), "") == str(_hook("slip_kept", KEEP)) \
-			and fsm.current in [&"idle", &"recover", &"yanked"]
+	return _would_read() and GameState.get_flag(StringName(str(_hook("slip_flag"))), "") == str(_hook("slip_kept", KEEP))
+
+
+func _would_read() -> bool:
+	return stage == "fight" and _awake and not _slip_used and fsm.current in [&"idle", &"recover", &"yanked"]
 
 
 func _on_slip_shown() -> void:
 	_slip_used = true
 	fsm.transition(&"reading")
+
+
+## 單子借給鷺的話由她拿出來：打了一陣子才問他，什麼時候不由凜決定。
+func _tick_lent_slip(delta: float) -> void:
+	if _slip_used or stage != "fight" or not _awake or not GameState.has_flag(StringName(str(_hook("slip_lent")))):
+		return
+	_lent_time += delta
+	if _lent_time >= float(_hook("slip_lent_after", 14.0)) and _would_read():
+		_slip_scene = "slip_lent_scene"
+		_on_slip_shown()
 
 
 func _reading_enter() -> void:
@@ -1314,7 +1329,7 @@ func _reading_enter() -> void:
 	plates.stop()
 	if contact != null:
 		contact.active = false
-	Story.play(StringName(str(_hook("slip_scene"))))
+	Story.play(StringName(str(_hook(_slip_scene))))
 
 
 func _reading_tick(_delta: float) -> void:
@@ -1402,6 +1417,7 @@ func _physics_process(delta: float) -> void:
 	_tick_tags()
 	_pace_left = maxf(0.0, _pace_left - delta)
 	_tick_hold_points()
+	_tick_lent_slip(delta)
 	_show_progress()
 
 

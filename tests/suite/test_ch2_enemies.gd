@@ -644,6 +644,18 @@ func _test_slip() -> void:
 		await wait_state(yong, &"idle", 300)
 		check(not yong.can_show_slip(), "he only looks once")
 		await end_level(level)
+	# 借給鷺的那張由她拿出來：凜自己不能決定什麼時候。
+	var lent := await _open_office(false)
+	if lent != null:
+		lent.plates.stop()
+		GameState.set_flag(&"ch2_slip_lent", true, false)
+		await wait_state(lent, &"idle", 200)
+		check(not lent.can_show_slip() and not lent.fsm.is_in(&"reading"), "a lent slip is not hers to show")
+		lent._lent_time = 100.0
+		await _until(func() -> bool: return lent.fsm.is_in(&"reading"), 200)
+		check(lent.fsm.is_in(&"reading"), "Egret shows it to him once the fight has gone on for a while")
+		await end_level(level)
+		GameState.set_flag(&"ch2_slip_lent", false, false)
 	_reset_flags()
 
 

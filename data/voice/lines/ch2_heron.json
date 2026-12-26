@@ -45,12 +45,23 @@
   ],
   "ch2_t_slip_found": [
    ["ch2_t_slip_found_01","錶盒底下墊著一張紙。","時計の箱の下に、紙が敷いてある。","There's a piece of paper under the watch box.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch2_t_slip_found_02","這張不是我們家的當票喔。","うちの質札じゃないな。","That's not one of our tickets.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch2_t_slip_found_03","這個「勇」是誰？","この「勇」って誰？","Who's Yong?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
-   ["ch2_t_slip_found_04","收帳的阿勇啊。妳看，他寫到紙都破了。","取り立て屋の勇だ。見ろ、力を入れすぎて紙が破れとる。","Yong, the debt collector. Look, he pressed so hard he tore the paper.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch2_t_slip_found_05","現在大家都用蓋章的，好久沒看到用寫的了喔。","今はみんな判子だ。手書きなんぞ久しぶりに見たぞ。","Everybody uses stamps now. It's been a long time since I saw one written by hand.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch2_t_slip_found_06","我先帶著。","とりあえず持っとく。","I'll hold on to it for now.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch2_t_slip_found_07","那個摺痕快斷掉了，妳不要塞口袋喔。","折り目が切れかけとる。ポケットに突っ込むなよ。","That fold's about to give. Don't go stuffing it in your pocket.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch2_t_slip_found_02","這張不是我們家的當票喔。","うちの質札じゃないな。","That's not one of our tickets.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch2_t_slip_look": [
+   ["ch2_t_slip_look_01","這個「勇」是誰？","この「勇」って誰？","Who's Yong?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch2_t_slip_look_02","收帳的阿勇啊。妳看，他寫到紙都破了。","取り立て屋の勇だ。見ろ、力を入れすぎて紙が破れとる。","Yong, the debt collector. Look, he pressed so hard he tore the paper.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch2_t_slip_look_03","現在大家都用蓋章的，好久沒看到用寫的了喔。","今はみんな判子だ。手書きなんぞ久しぶりに見たぞ。","Everybody uses stamps now. It's been a long time since I saw one written by hand.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch2_t_slip_return": [
+   ["ch2_t_slip_return_01","我拿去市集還他。","市場に行くから、返してくる。","I'm going to the market. I'll give it back to him.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch2_t_slip_return_02","那妳順便幫我帶一包茶葉回來喔。","なら、ついでに茶葉を一袋買ってきてくれ。","Then pick me up a bag of tea while you're there.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch2_t_slip_egret": [
+   ["ch2_t_slip_egret_01","她在樓上泡茶了，快上去。","あいつ、上で茶を淹れてるぞ。早く行け。","She's up there making tea. Go on up.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch2_t_slip_keep": [
+   ["ch2_t_slip_keep_01","我先帶著。","とりあえず持っとく。","I'll hold on to it for now.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch2_t_slip_keep_02","那個摺痕快斷掉了，妳不要塞口袋喔。","折り目が切れかけとる。ポケットに突っ込むなよ。","That fold's about to give. Don't go stuffing it in your pocket.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch2_t_s02_intro": [
    ["ch2_t_s02_intro_01","明明有電啊，怎麼都沒有聲音？","電気は来てるのに、なんで鳴らない？","It's got power. Why's there no sound?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
@@ -504,6 +515,46 @@
   "ch2_b_cord_out": [
    ["ch2_b_cord_out_01","爸爸，你的線又掉了。","パパ、また線が抜けてるよ。","Dad, your cord came out again.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch2_b_cord_out_02","喔，好，我接回去。","ああ、うん。つなぎ直すよ。","Oh. Okay, I'll plug it back in.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch2_t_slip_sell": [
+   ["ch2_t_slip_sell_01","這張妳要不要？上面有阿勇簽的名字。","これ、いる？　勇の署名が入ってる。","You want this? It's got Yong's signature on it.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch2_t_slip_sell_02","妳去哪裡翻出來的？借我用，我拿錢跟妳換。榕伯那邊我去講。","どこで見つけたのさ。貸しな、金は出す。榕じいにはあたしから言っとく。","Where'd you dig that up? Let me borrow it. I'll pay you, and I'll square it with Banyan.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch2_t_slip_sell_03","這樣太少了吧。","少なくない？","That's not very much.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch2_t_slip_sell_04","妳跟老頭子學壞了。……好啦，再加二十。","爺さんの悪い癖がうつったね。……わかった、あと二十。","The old man's rubbing off on you. ...Fine, twenty more.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch2_t_slip_banyan_return": [
+   ["ch2_t_slip_banyan_return_01","我就說少了一張紙。這張我壓在錶下面，壓了三年欸。","紙が一枚足りんと思っとったんだ。三年も時計の下に敷いとったんだぞ。","I knew I was missing a piece of paper. I've kept that under the watch for three years.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch2_t_slip_banyan_return_02","阿勇以前還會自己寫喔？","勇、昔は自分で書いてたんだ。","Yong used to write them himself?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch2_t_slip_banyan_return_03","會啊。那天他寫完，還順便幫我修那扇拉門，修到天都黑了。","書いとったよ。あの日なんか、書き終わったら店の引き戸まで直していった。日が暮れるまでな。","He did. That day, once he'd signed it, he fixed my sliding door too. Took him till dark.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch2_t_slip_banyan_return_04","就後面這扇，妳拉拉看，一根手指就推得動。","この裏のだ。引いてみな、指一本で動く。","It's this one in back. Give it a pull. You can move it with one finger.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch2_t_slip_banyan_return_05","……真的欸。","……ほんとだ。","...Huh. It does.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch2_t_slip_banyan_return_06","後面通到裝卸間，妳要走就走，門記得幫我帶上。","裏は荷捌き場に抜けられる。通るなら、戸は閉めていけよ。","It lets out by the loading bay. Go on through if you like. Just shut it behind you.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch2_t_slip_banyan_sold": [
+   ["ch2_t_slip_banyan_sold_01","鷺跟我借了一張紙，說明天就還。她上次說明天，是好幾年前欸。","鷺が紙を一枚貸せと言ってな、明日返すとさ。前に「明日」と言われたのは、何年も前だぞ。","Egret borrowed a paper of mine. Says I'll have it tomorrow. Last time she said tomorrow was years ago.",{"emotion":"angry","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch2_t_slip_banyan_sold_02","那她後來有還嗎？","で、返してくれたの？","Did you get it back?",{"emotion":"angry","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch2_t_slip_banyan_sold_03","有啊，多還了我兩個茶壺。","返ってきたよ。急須が二つ、おまけについてな。","I did. With two extra teapots.",{"emotion":"angry","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch2_t_slip_banyan_kept": [
+   ["ch2_t_slip_banyan_kept_01","我錶下面那張紙，是不是在妳那裡？","時計の下の紙、お前さんのところか？","That paper from under my watch. Have you got it?",{"emotion":"afraid","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch2_t_slip_banyan_kept_02","在我這裡，我等一下要用。","持ってる。あとで使いたいんだ。","Yeah. I need it for something later.",{"emotion":"afraid","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch2_t_slip_banyan_kept_03","那妳不要弄濕喔，我就只有那一張。","濡らさんでくれよ。あれ一枚きりなんだ。","Don't get it wet, then. It's the only one I've got.",{"emotion":"afraid","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch2_t_slip_vig": [
+   ["ch2_t_slip_vig_01","這個字真有精神。可是簿子上沒有這一筆，我就沒辦法算您的。","実に勢いのある字ですね。ただ、帳簿に載っていないものは、私どもでは数えられないんですよ。","What a spirited hand. But it isn't in my book, so I'm afraid I can't count it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch2_t_slip_vig_02","這是榕伯三年前還清的。","榕じいが三年前に払い終わった分だよ。","Old Banyan paid this off three years ago.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch2_t_slip_vig_03","那您請他明天帶著，來帳房排隊問問看。","でしたら明日、それを持って帳場にお並びいただけますか。","Then please have him bring it to the ledger room tomorrow. There's a line.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch2_b_slip_doorman": [
+   ["ch2_b_slip_doorman_01","這是勇哥的字欸。……好啦，妳上去。","これ、勇さんの字だ。……いいよ、上がんな。","That's Yong's writing. ...All right, go on up.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch2_b_slip_yong_egret": [
+   ["ch2_b_slip_yong_egret_01","阿勇，這個字是不是你寫的？","勇、この字、あんたが書いたんだろ？","Yong, is this your writing?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch2_b_slip_yong_egret_02","……妳從哪裡拿來的？","……どこで手に入れた？","...Where did you get that?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
+  ],
+  "ch2_t_slip_yong_after": [
+   ["ch2_t_slip_yong_after_01","榕伯那扇拉門，現在一根手指就推得動。","榕じいの引き戸、指一本で動いたよ。","Old Banyan's sliding door. I moved it with one finger.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch2_t_slip_yong_after_02","廢話，那個輪子是我自己車的。","当たり前だ。あの戸車は俺が削ったんだ。","Course you did. I cut those wheels myself.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch2_b_yong_guards_debt": [
    ["ch2_b_yong_guards_debt_01","你走路看一下啦，剛剛差點撞到勇哥。","前見て歩けよ。さっき勇さんにぶつかりかけたぞ。","Hey, watch where you're going. You almost bumped into Yong back there.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}],

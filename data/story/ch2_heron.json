@@ -305,6 +305,12 @@
   "ch2_round_done": false,
   "ch2_slip_choice": "unset",
   "ch2_yong_losses": 0,
+  "ch2_slip_returned": false,
+  "ch2_slip_lent": false,
+  "ch2_slip_for_egret": false,
+  "ch2_slip_door_shown": false,
+  "ch2_slip_banyan_asked": false,
+  "ch2_slip_vig_seen": false,
   "appraisal_watch": "unset",
   "appraisal_camera": "unset",
   "appraisal_ring": "unset",
@@ -2693,17 +2699,29 @@
      "text": "這張不是我們家的當票喔。",
      "ja": "うちの質札じゃないな。",
      "en": "That's not one of our tickets."
-    },
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "flag": "ch2_slip_choice",
+    "equals": "unset"
+   },
+   "results": [
+    {
+     "kind": "item_acquire",
+     "id": "ch2_paid_slip"
+    }
+   ]
+  },
+  "ch2_t_slip_look": {
+   "mode": "animated",
+   "steps": [
     {
      "do": "say",
      "speaker": "label",
      "text": "借三百，三年前的十月還清。最下面用粗筆寫了一個「清」，旁邊簽著「勇」。",
      "ja": "借り三百、三年前の十月に完済。一番下に太い字で「済」とあり、横に「勇」と署名がある。",
      "en": "Borrowed three hundred. Paid off in October, three years ago. At the bottom, in thick pen, it says \"PAID\", signed \"Yong\"."
-    },
-    {
-     "do": "wait",
-     "time": 0.35
     },
     {
      "do": "say",
@@ -2720,16 +2738,55 @@
      "en": "Yong, the debt collector. Look, he pressed so hard he tore the paper."
     },
     {
+     "do": "wait",
+     "time": 0.35
+    },
+    {
      "do": "say",
      "speaker": "old_k",
      "text": "現在大家都用蓋章的，好久沒看到用寫的了喔。",
      "ja": "今はみんな判子だ。手書きなんぞ久しぶりに見たぞ。",
      "en": "Everybody uses stamps now. It's been a long time since I saw one written by hand."
+    }
+   ],
+   "overlay": true
+  },
+  "ch2_t_slip_return": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "我拿去市集還他。",
+     "ja": "市場に行くから、返してくる。",
+     "en": "I'm going to the market. I'll give it back to him."
     },
     {
-     "do": "wait",
-     "time": 0.35
-    },
+     "do": "say",
+     "speaker": "old_k",
+     "text": "那妳順便幫我帶一包茶葉回來喔。",
+     "ja": "なら、ついでに茶葉を一袋買ってきてくれ。",
+     "en": "Then pick me up a bag of tea while you're there."
+    }
+   ],
+   "overlay": true
+  },
+  "ch2_t_slip_egret": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "old_k",
+     "text": "她在樓上泡茶了，快上去。",
+     "ja": "あいつ、上で茶を淹れてるぞ。早く行け。",
+     "en": "She's up there making tea. Go on up."
+    }
+   ],
+   "overlay": true
+  },
+  "ch2_t_slip_keep": {
+   "mode": "animated",
+   "steps": [
     {
      "do": "say",
      "speaker": "rin",
@@ -2745,22 +2802,43 @@
      "en": "That fold's about to give. Don't go stuffing it in your pocket."
     }
    ],
-   "overlay": true,
-   "when": {
-    "flag": "ch2_slip_choice",
-    "equals": "unset"
-   },
-   "results": [
+   "overlay": true
+  },
+  "ch2_t_slip_choice": {
+   "mode": "animated",
+   "steps": [
     {
-     "kind": "item_acquire",
-     "id": "ch2_paid_slip"
-    },
-    {
-     "kind": "flag",
-     "id": "ch2_slip_choice",
-     "value": "keep"
+     "do": "choice",
+     "text": "這張單子要怎麼辦？",
+     "default": "keep",
+     "options": [
+      {
+       "id": "return",
+       "text": "拿去還榕伯",
+       "target": "ch2_t_slip_return",
+       "ja": "榕じいに返す",
+       "en": "Take it back to Old Banyan"
+      },
+      {
+       "id": "sell",
+       "text": "拿去給鷺",
+       "target": "ch2_t_slip_egret",
+       "ja": "鷺に渡す",
+       "en": "Give it to Egret"
+      },
+      {
+       "id": "keep",
+       "text": "先帶在身上",
+       "target": "ch2_t_slip_keep",
+       "ja": "しばらく持っておく",
+       "en": "Hold on to it for now"
+      }
+     ],
+     "ja": "この紙、どうする？",
+     "en": "What do you want to do with this slip?"
     }
-   ]
+   ],
+   "overlay": true
   },
   "ch2_t_s02_intro": {
    "mode": "animated",
@@ -9823,6 +9901,325 @@
      "flag": "ch2_yong_subdued",
      "equals": true
     }
+   }
+  },
+  "ch2_t_slip_sell": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "這張妳要不要？上面有阿勇簽的名字。",
+     "ja": "これ、いる？　勇の署名が入ってる。",
+     "en": "You want this? It's got Yong's signature on it."
+    },
+    {
+     "do": "say",
+     "speaker": "egret",
+     "text": "妳去哪裡翻出來的？借我用，我拿錢跟妳換。榕伯那邊我去講。",
+     "ja": "どこで見つけたのさ。貸しな、金は出す。榕じいにはあたしから言っとく。",
+     "en": "Where'd you dig that up? Let me borrow it. I'll pay you, and I'll square it with Banyan."
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "這樣太少了吧。",
+     "ja": "少なくない？",
+     "en": "That's not very much."
+    },
+    {
+     "do": "wait",
+     "time": 0.35
+    },
+    {
+     "do": "say",
+     "speaker": "egret",
+     "text": "妳跟老頭子學壞了。……好啦，再加二十。",
+     "ja": "爺さんの悪い癖がうつったね。……わかった、あと二十。",
+     "en": "The old man's rubbing off on you. ...Fine, twenty more."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "all": [
+     {
+      "flag": "ch2_slip_choice",
+      "equals": "sell"
+     },
+     {
+      "not": {
+       "flag": "ch2_slip_lent",
+       "equals": true
+      }
+     }
+    ]
+   }
+  },
+  "ch2_t_slip_banyan_return": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "banyan",
+     "text": "我就說少了一張紙。這張我壓在錶下面，壓了三年欸。",
+     "ja": "紙が一枚足りんと思っとったんだ。三年も時計の下に敷いとったんだぞ。",
+     "en": "I knew I was missing a piece of paper. I've kept that under the watch for three years."
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "阿勇以前還會自己寫喔？",
+     "ja": "勇、昔は自分で書いてたんだ。",
+     "en": "Yong used to write them himself?"
+    },
+    {
+     "do": "say",
+     "speaker": "banyan",
+     "text": "會啊。那天他寫完，還順便幫我修那扇拉門，修到天都黑了。",
+     "ja": "書いとったよ。あの日なんか、書き終わったら店の引き戸まで直していった。日が暮れるまでな。",
+     "en": "He did. That day, once he'd signed it, he fixed my sliding door too. Took him till dark."
+    },
+    {
+     "do": "wait",
+     "time": 0.35
+    },
+    {
+     "do": "say",
+     "speaker": "banyan",
+     "text": "就後面這扇，妳拉拉看，一根手指就推得動。",
+     "ja": "この裏のだ。引いてみな、指一本で動く。",
+     "en": "It's this one in back. Give it a pull. You can move it with one finger."
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "……真的欸。",
+     "ja": "……ほんとだ。",
+     "en": "...Huh. It does."
+    },
+    {
+     "do": "say",
+     "speaker": "banyan",
+     "text": "後面通到裝卸間，妳要走就走，門記得幫我帶上。",
+     "ja": "裏は荷捌き場に抜けられる。通るなら、戸は閉めていけよ。",
+     "en": "It lets out by the loading bay. Go on through if you like. Just shut it behind you."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "all": [
+     {
+      "flag": "ch2_slip_choice",
+      "equals": "return"
+     },
+     {
+      "not": {
+       "flag": "ch2_slip_returned",
+       "equals": true
+      }
+     }
+    ]
+   }
+  },
+  "ch2_t_slip_banyan_sold": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "banyan",
+     "text": "鷺跟我借了一張紙，說明天就還。她上次說明天，是好幾年前欸。",
+     "ja": "鷺が紙を一枚貸せと言ってな、明日返すとさ。前に「明日」と言われたのは、何年も前だぞ。",
+     "en": "Egret borrowed a paper of mine. Says I'll have it tomorrow. Last time she said tomorrow was years ago."
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "那她後來有還嗎？",
+     "ja": "で、返してくれたの？",
+     "en": "Did you get it back?"
+    },
+    {
+     "do": "say",
+     "speaker": "banyan",
+     "text": "有啊，多還了我兩個茶壺。",
+     "ja": "返ってきたよ。急須が二つ、おまけについてな。",
+     "en": "I did. With two extra teapots."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "all": [
+     {
+      "flag": "ch2_slip_lent",
+      "equals": true
+     },
+     {
+      "not": {
+       "flag": "ch2_slip_banyan_asked",
+       "equals": true
+      }
+     }
+    ]
+   }
+  },
+  "ch2_t_slip_banyan_kept": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "banyan",
+     "text": "我錶下面那張紙，是不是在妳那裡？",
+     "ja": "時計の下の紙、お前さんのところか？",
+     "en": "That paper from under my watch. Have you got it?"
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "在我這裡，我等一下要用。",
+     "ja": "持ってる。あとで使いたいんだ。",
+     "en": "Yeah. I need it for something later."
+    },
+    {
+     "do": "say",
+     "speaker": "banyan",
+     "text": "那妳不要弄濕喔，我就只有那一張。",
+     "ja": "濡らさんでくれよ。あれ一枚きりなんだ。",
+     "en": "Don't get it wet, then. It's the only one I've got."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "all": [
+     {
+      "flag": "ch2_slip_choice",
+      "equals": "keep"
+     },
+     {
+      "not": {
+       "flag": "ch2_slip_banyan_asked",
+       "equals": true
+      }
+     }
+    ]
+   }
+  },
+  "ch2_t_slip_vig": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "vig",
+     "text": "這個字真有精神。可是簿子上沒有這一筆，我就沒辦法算您的。",
+     "ja": "実に勢いのある字ですね。ただ、帳簿に載っていないものは、私どもでは数えられないんですよ。",
+     "en": "What a spirited hand. But it isn't in my book, so I'm afraid I can't count it."
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "這是榕伯三年前還清的。",
+     "ja": "榕じいが三年前に払い終わった分だよ。",
+     "en": "Old Banyan paid this off three years ago."
+    },
+    {
+     "do": "say",
+     "speaker": "vig",
+     "text": "那您請他明天帶著，來帳房排隊問問看。",
+     "ja": "でしたら明日、それを持って帳場にお並びいただけますか。",
+     "en": "Then please have him bring it to the ledger room tomorrow. There's a line."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "all": [
+     {
+      "flag": "ch2_slip_choice",
+      "equals": "keep"
+     },
+     {
+      "flag": "ch2_market_contact_done",
+      "equals": true
+     },
+     {
+      "not": {
+       "flag": "ch2_slip_vig_seen",
+       "equals": true
+      }
+     }
+    ]
+   }
+  },
+  "ch2_b_slip_doorman": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "ledger_guard",
+     "text": "這是勇哥的字欸。……好啦，妳上去。",
+     "ja": "これ、勇さんの字だ。……いいよ、上がんな。",
+     "en": "That's Yong's writing. ...All right, go on up."
+    }
+   ],
+   "when": {
+    "all": [
+     {
+      "flag": "ch2_slip_choice",
+      "equals": "keep"
+     },
+     {
+      "not": {
+       "flag": "ch2_yong_subdued",
+       "equals": true
+      }
+     }
+    ]
+   }
+  },
+  "ch2_b_slip_yong_egret": {
+   "mode": "radio",
+   "lines": [
+    {
+     "speaker": "egret",
+     "text": "阿勇，這個字是不是你寫的？",
+     "ja": "勇、この字、あんたが書いたんだろ？",
+     "en": "Yong, is this your writing?"
+    },
+    {
+     "speaker": "yong",
+     "text": "……妳從哪裡拿來的？",
+     "ja": "……どこで手に入れた？",
+     "en": "...Where did you get that?"
+    }
+   ]
+  },
+  "ch2_t_slip_yong_after": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "榕伯那扇拉門，現在一根手指就推得動。",
+     "ja": "榕じいの引き戸、指一本で動いたよ。",
+     "en": "Old Banyan's sliding door. I moved it with one finger."
+    },
+    {
+     "do": "say",
+     "speaker": "yong",
+     "text": "廢話，那個輪子是我自己車的。",
+     "ja": "当たり前だ。あの戸車は俺が削ったんだ。",
+     "en": "Course you did. I cut those wheels myself."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "all": [
+     {
+      "flag": "ch2_slip_returned",
+      "equals": true
+     },
+     {
+      "flag": "ch2_original_ledger_taken",
+      "equals": true
+     }
+    ]
    }
   },
   "ch2_b_yong_guards_debt": {
@@ -18361,6 +18758,27 @@
     },
     {
      "when": {
+      "all": [
+       {
+        "flag": "ch2_slip_choice",
+        "equals": "keep"
+       },
+       {
+        "flag": "ch2_market_contact_done",
+        "equals": true
+       },
+       {
+        "not": {
+         "flag": "ch2_slip_vig_seen",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch2_t_slip_vig"
+    },
+    {
+     "when": {
       "flag": "ch2_market_contact_done",
       "equals": true
      },
@@ -18469,6 +18887,57 @@
   "ch2_dispatch_banyan": {
    "mode": "dispatch",
    "routes": [
+    {
+     "when": {
+      "all": [
+       {
+        "flag": "ch2_slip_choice",
+        "equals": "return"
+       },
+       {
+        "not": {
+         "flag": "ch2_slip_returned",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch2_t_slip_banyan_return"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "flag": "ch2_slip_lent",
+        "equals": true
+       },
+       {
+        "not": {
+         "flag": "ch2_slip_banyan_asked",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch2_t_slip_banyan_sold"
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "flag": "ch2_slip_choice",
+        "equals": "keep"
+       },
+       {
+        "not": {
+         "flag": "ch2_slip_banyan_asked",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch2_t_slip_banyan_kept"
+    },
     {
      "when": {
       "all": [

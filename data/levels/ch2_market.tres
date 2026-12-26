@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="LevelData" load_steps=21 format=3]
+[gd_resource type="Resource" script_class="LevelData" load_steps=22 format=3]
 
 [ext_resource type="Script" path="res://data/scripts/level_data.gd" id="1_level_data"]
 [ext_resource type="Resource" path="res://data/props/credits_small.tres" id="2_credits_small"]
@@ -103,6 +103,18 @@ height = 44
 style = "road"
 
 [sub_resource type="Resource" id="Resource_7"]
+script = ExtResource("3_portal_data")
+id = &"market_banyan"
+target_level = "res://data/levels/ch2_loading.tres"
+target_portal = &"loading_banyan"
+requires_flag = &"ch2_slip_returned"
+locked_text = "榕伯攤子後面的拉門關著。"
+prompt = "{interact} 從榕伯攤子後面去裝卸間"
+width = 32
+height = 68
+style = "door"
+
+[sub_resource type="Resource" id="Resource_8"]
 script = ExtResource("10_lighting_zone")
 start_tile = 0
 blend_tiles = 12
@@ -129,7 +141,8 @@ legend = Dictionary[String, Resource]({
 "Ⓥ": ExtResource("6_ch2_vig"),
 "Ⓦ": ExtResource("7_ch2_rent_window"),
 "ⓐ": ExtResource("8_ch2_ali_market"),
-"ⓗ": ExtResource("9_ch2_hawker")
+"ⓗ": ExtResource("9_ch2_hawker"),
+"㊋": SubResource("Resource_7")
 })
 hints = PackedStringArray("可以在雨棚上行走。")
 chapter = &"ch2_heron"
@@ -137,7 +150,7 @@ persistent_world = true
 show_chapter_card = false
 environment = ExtResource("12_ch2_market")
 layout_path = "res://data/levels/ch2_market_map.json"
-lighting_zones = Array[ExtResource("10_lighting_zone")]([SubResource("Resource_7")])
+lighting_zones = Array[ExtResource("10_lighting_zone")]([SubResource("Resource_8")])
 collector_round = "res://data/collector_round/market.json"
 story_triggers = PackedStringArray()
 unarmed = true

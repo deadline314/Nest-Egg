@@ -1975,12 +1975,26 @@ func _has_line_of_sight() -> bool:
 	return get_world_2d().direct_space_state.intersect_ray(query).is_empty()
 
 
+## 說好讓她過去（NE-614）：先動手打他們就不算數。
+var waves_through := false
+
+
+## 看過單子就讓她過去；已經被打過的人不算。
+func let_pass() -> void:
+	if _dying or health.current < health.max_health:
+		return
+	waves_through = true
+	_alert_left = 0.0
+	if not data.relaxed_states.has(String(fsm.current)) and not data.relaxed_states.is_empty():
+		fsm.transition(StringName(data.relaxed_states[0]))
+
+
 ## 目標在偵測範圍內、高度差可接受、且視線未被阻擋。
 func _can_see_target(max_range: float, max_height_diff := 120.0) -> bool:
 	var target := _target()
 	if target == null:
 		return false
-	if not is_engaged() and HidingSpot.conceals(target):
+	if not is_engaged() and (waves_through or HidingSpot.conceals(target)):
 		return false  # 蹲在門簾後面（NE-426）：還沒進入戰鬥的敵人看不到，走過面前也一樣
 	if _alert_left > 0.0:
 		max_range *= ALERT_RANGE_SCALE
@@ -2011,7 +2025,7 @@ func _can_see_target(max_range: float, max_height_diff := 120.0) -> bool:
 func _spares_hidden_player(other: Hurtbox) -> bool:
 	if hurtbox.outline != null and not hurtbox.outline.contact(other.corners()).is_finite():
 		return true  # 框碰到了，身體還沒碰到
-	return other.team == Combat.Team.PLAYER and not is_engaged() and HidingSpot.conceals(_target())
+	return other.team == Combat.Team.PLAYER and not is_engaged() and (waves_through or HidingSpot.conceals(_target()))
 
 
 ## 自己和目標之間有沒有蒸汽牆（NE-409）。只在地形不擋、距離也夠的時候才多打這一條射線。
