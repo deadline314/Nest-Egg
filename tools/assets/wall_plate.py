@@ -50,6 +50,7 @@ PROMPT = (
 FOOT = "The plain dark strip at the bottom is the ground: leave it exactly as it is."
 # 下緣切在牆中間的小塊：說有地面，模型就會自己補一條，把整面牆往上擠
 NO_FOOT = "This is only the upper part of the wall: it carries on below the picture, so paint wall right down to the bottom edge, with no ground, no pavement and no base line."
+# edges（選填）：兩棟房子的接縫，見 house_corners
 # walls（選填）：[從, 到（世界像素）, 這一段是什麼牆, 磚縫不必對齊 true]。整面沒有門窗的牆不說清楚，模型會把木板改畫成磚、再自己加門窗
 MOODS = ROOT / "assets_src/pipeline/wall_moods.json"  # 每張地圖是什麼地方、什麼氣氛、髒在哪裡；沒寫的不能重畫，免得全部長成同一種鏽
 SKY = (24, 32, 48)
@@ -123,6 +124,21 @@ def wall_shadows(picture: np.ndarray, layout: dict) -> None:
         picture[y0:y1, x0:x1, :3] = (picture[y0:y1, x0:x1, :3] * part).round().astype(np.uint8)
 
 
+def house_corners(picture: np.ndarray, edges: list[int], px: int) -> None:
+    """兩棟房子只隔一條直線，像圖拼錯：前面那棟的牆角一條亮邊、一條暗縫，在後面那棟的牆上落一道影子。
+    edges 是接縫的 x（世界像素）；正的是左邊那棟在前面，負的是右邊那棟。"""
+    reach = 11 * px
+    fall = 1 - 0.5 * (1 - np.arange(reach, dtype=np.float32) / reach) ** 1.5
+    fall[:px] = 0.4
+    for edge in edges:
+        x, side = abs(edge) * px, 1 if edge > 0 else -1
+        view = picture[:, x:x + reach] if side > 0 else picture[:, x - reach:x][:, ::-1]
+        corner = picture[:, x - px:x] if side > 0 else picture[:, x:x + px]
+        both = (corner[:, :1, 3] > 0) & (view[:, :1, 3] > 0)  # 高出去的那一截後面是天空，沒有牆可以接影子
+        view[..., :3] = (view[..., :3] * np.where(both, fall, 1)[..., None]).round().astype(np.uint8)
+        corner[..., :3] = np.clip(corner[..., :3] * np.where(both, 1.35, 1)[..., None], 0, 255).round().astype(np.uint8)
+
+
 def normals(folder: Path, level: str, picture: np.ndarray, repainted: bool) -> np.ndarray:
     """原本立面的法線打底（門窗、窗台的立體不變），重畫的圖再加上筆觸的細凹凸。"""
     raw = straight(load(folder, f"{level}_wall_n.png"))
@@ -164,9 +180,11 @@ def cut(folder: Path, level: str, picture_path: Path | None) -> int:
         painted = folder / f"{level}_done.png"
         area = (np.asarray(Image.open(painted)) > 0) if painted.exists() else np.ones(original.shape[:2], bool)
         picture = keep_tone(picture, original, area & (original[..., 3] == 255))
+        mood = json.loads(MOODS.read_text(encoding="utf-8")).get(level, {})
+        house_corners(picture, mood.get("edges", []), px)
         lit = picture.copy()
         wall_shadows(picture, layout)
-        for x0, y0, x1, y1 in json.loads(MOODS.read_text(encoding="utf-8")).get(level, {}).get("far", []):  # 矮牆後面很遠的樓，接不到近處擺設的影子
+        for x0, y0, x1, y1 in mood.get("far", []):  # 矮牆後面很遠的樓，接不到近處擺設的影子
             far = np.s_[y0 * px:y1 * px, x0 * px:x1 * px]
             picture[far] = lit[far]
         picture[..., 3] = original[..., 3]

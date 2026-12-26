@@ -138,6 +138,17 @@ class Align(unittest.TestCase):
         self.assertGreater(seen[10:20, 20:24].max(), 0)  # beside the window's own module
         self.assertEqual(seen[:, 0].max(), 0)  # far away
 
+    def test_the_house_in_front_shades_the_one_behind(self):
+        wall = np.full((80, 400, 4), 100, np.uint8)
+        wall[:20, 200:, 3] = 0  # the left house is taller: only sky beside its top
+        wall_plate.house_corners(wall, [50, -25], 4)
+        self.assertLess(wall[40, 201, 0], 60)
+        self.assertGreater(wall[40, 198, 0], 120)
+        self.assertEqual(wall[40, 260, 0], 100)
+        self.assertEqual(wall[10, 198, 0], 100)
+        self.assertLess(wall[40, 98, 0], 60)  # the right house in front
+        self.assertGreater(wall[40, 101, 0], 120)
+
 
 if __name__ == "__main__":
     unittest.main()
