@@ -45,6 +45,7 @@ func run() -> void:
 	await _test_waist_gear()
 	await _test_cloth_and_heads()
 	await _test_weapon_marks()
+	await _test_spatter()
 
 
 ## 每一筆都要真的演得出來：反應存在、動作存在而且是他自己的。
@@ -1152,3 +1153,102 @@ func _test_weapon_marks() -> void:
 
 func _marks(enemy: Enemy) -> Array[Node]:
 	return enemy.find_children("*", "MeleeMark", true, false)
+
+
+## 每種敵人噴自己的東西；護甲沒打穿只有火花；同一瞬間只噴一次；血可以在設定裡關掉（NE-691）。
+func _test_spatter() -> void:
+	var errors := Spatter.validate()
+	check(errors.is_empty(), "what comes out of enemies has no errors: %s" % ", ".join(errors))
+	for entry: Array in [["collector_caller", "blood"], ["mortar", "blood"], ["shock_hound", "oil"], ["watchdog", "oil"], ["wall_gecko", "ichor"], ["cloud_jelly", "gel"], ["mimic", ""]]:
+		var data := load("res://data/enemies/%s.tres" % entry[0]) as EnemyData
+		check(Spatter.fluid_of(data) == entry[1], "%s has %s inside (%s)" % [entry[0], entry[1], Spatter.fluid_of(data)])
+	var slasher := load("res://data/enemies/slasher.tres") as EnemyData
+	check(Spatter.fluid_of(slasher, &"arm_front_lower") == "oil" and Spatter.fluid_of(slasher, &"head") == "blood", "his blade arms leak oil, the rest of him bleeds")
+	await open_level(10.0)
+	var field := Fx.spatter()
+	var person := spawn("res://data/enemies/collector_caller.tres", 20.0)
+	var guard := spawn("res://data/enemies/grunt.tres", 26.0)
+	for foe: Enemy in [person, guard]:
+		foe.health.setup(99, 0.0)
+		foe.facing = -1
+	await physics_frames(20)
+	_strike_at(guard, guard.global_position - Vector2(0.0, 36.0), &"arm_front_upper")
+	check(field.flying() == 0, "armour that holds only sparks")
+	guard.health.current = 40
+	_strike_at(guard, guard.global_position - Vector2(0.0, 36.0), &"arm_front_upper")
+	check(field.flying() > 0, "once it is beaten through he bleeds")
+	field._size.fill(0.8)
+	await physics_frames(90)
+	var before := field.stains().size()
+	check(before > 0 and field.flying() == 0, "what flew has landed and left marks (%d)" % before)
+	_strike_at(person, person.global_position - Vector2(0.0, 36.0), &"chest")
+	var first := field.flying()
+	check(first >= 3 and first <= 11, "a light hit throws a few drops (%d)" % first)
+	_strike_at(person, person.global_position - Vector2(0.0, 30.0), &"chest")
+	check(field.flying() == first, "pellets of one shot do not each add their own")
+	for i in Spatter.DROPS:
+		if field._life[i] > 0.0:
+			check(field._pos[i].x < person.global_position.x, "it leaves on the far side of the shot")
+			break
+	await physics_frames(90)
+	Settings.set_value(Settings.DISPLAY_SECTION, "blood", false)
+	_strike_at(person, person.global_position - Vector2(0.0, 36.0), &"chest")
+	check(field.flying() == 0, "with blood off nothing red flies")
+	var hound := spawn("res://data/enemies/shock_hound.tres", 32.0)
+	hound.health.setup(99, 0.0)
+	await physics_frames(5)
+	_strike_at(hound, hound.hurtbox.center())
+	check(field.flying() > 0, "machines still leak oil")
+	var gecko := spawn("res://data/enemies/wall_gecko.tres", 64.0)
+	check(Spatter.color_in(gecko, &"") == Spatter._fluids["ichor"]["color"] and Spatter.color_in(null, &"") == HitFeedback.BLOOD, "the puff at the wound has the colour of what is inside")
+	Settings.set_value(Settings.DISPLAY_SECTION, "blood", true)
+	await end_level(level)
+	await _test_stains()
+
+
+## 落在哪裡就貼在哪裡：斜坡順著斜、平台邊不伸出去、牆上貼著牆；有數量上限；會乾掉。
+func _test_stains() -> void:
+	await open_level(10.0)
+	var field := Fx.spatter()
+	var at := Vector2(40.0 * 16.0, FLOOR_Y - 200.0)
+	var ground := StaticBody2D.new()
+	ground.collision_layer = Layers.WORLD
+	for outline: PackedVector2Array in [
+			PackedVector2Array([Vector2(0, 0), Vector2(80, 40), Vector2(80, 60), Vector2(0, 60)]),
+			PackedVector2Array([Vector2(120, 0), Vector2(180, 0), Vector2(180, 60), Vector2(120, 60)])]:
+		var shape := CollisionPolygon2D.new()
+		shape.polygon = outline
+		ground.add_child(shape)
+	ground.position = at
+	level.add_child(ground)
+	await physics_frames(3)
+	var blood: Dictionary = Spatter._fluids["blood"]
+	field._burst_out(at + Vector2(140.0, -6.0), at + Vector2(150.0, 12.0), Vector2(0.5, 0.85).normalized(), 3, 200.0, blood)
+	var under := range(Spatter.DROPS).filter(func(i: int) -> bool: return field._life[i] > 0.0 and field._pos[i].y > at.y)
+	check(field.flying() == 3 and under.is_empty(), "a shot that comes out into the floor splashes off it (%d under)" % under.size())
+	field._life.fill(0.0)
+	field._throw(at + Vector2(40.0, 0.0), Vector2(0.0, 60.0), blood)
+	field._throw(at + Vector2(179.2, -20.0), Vector2(0.0, 60.0), blood)
+	field._throw(at + Vector2(100.0, 30.0), Vector2(400.0, -60.0), blood)
+	field._size.fill(0.8)
+	await physics_frames(40)
+	var stains := field.stains()
+	check(stains.size() == 3, "slope, edge and wall each keep one (%d)" % stains.size())
+	for stain in stains:
+		var local: Vector2 = stain["at"] - at
+		if local.x < 90.0:
+			check(absf(absf((stain["along"] as Vector2).angle_to(Vector2(80.0, 40.0))) - PI * 0.5) > 1.5, "on the slope it lies along the slope (%s)" % stain["along"])
+		elif stain["wall"]:
+			check(absf(local.x - 120.0) < 0.5, "on the wall it sticks to the wall (%s)" % local)
+		else:
+			check(local.x + float(stain["half"]) <= 180.7, "it does not hang over the edge (%.1f)" % (local.x + float(stain["half"])))
+	for i in Spatter.STAINS * 2:
+		field._throw(at + Vector2(125.0 + randf() * 50.0, -6.0), Vector2(0.0, 80.0), blood)
+		field._size.fill(0.8)
+		if i % 20 == 0:
+			await physics_frames(12)
+	await physics_frames(20)
+	check(field.stains().size() <= Spatter.STAINS, "there is a limit to how many stay (%d)" % field.stains().size())
+	field._process(float(blood["stays"]))
+	check(field.stains().is_empty(), "they dry up and are gone")
+	await end_level(level)

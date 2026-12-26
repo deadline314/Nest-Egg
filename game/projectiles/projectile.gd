@@ -418,6 +418,7 @@ func _strike(hurtbox: Hurtbox, bone: StringName = &"", part: Hurtbox = null) -> 
 			var surface := HitSurface.of(hurtbox, info)
 			if struck != null and surface == HitFeedback.CLOTH:
 				flags["cloth"] = struck.skin_color(info)
+			flags["inside"] = Spatter.color_in(struck, info.bone)
 			_landed = HitFeedback.play(surface, struck.spark_point(impact, velocity, info.weak_hit) if struck != null else impact, -velocity.normalized(), spec.color, flags)
 			if team == Combat.Team.PLAYER:
 				EventBus.hit_confirmed.emit(impact, hurtbox.health.is_dead)

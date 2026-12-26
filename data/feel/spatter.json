@@ -1,0 +1,22 @@
+{
+ "description": "打中敵人時噴出什麼（Spatter 讀取，NE-691）。enemies：敵人的 id 或外觀（rig_skin，角色資料夾名）對到 fluids 裡的一種；沒列的看敵人資料的 hit_material（by_material）；空字串＝身體裡沒有東西會流出來。寫成 {default, bones} 時，bones 是骨頭名的開頭（例如裝上去的手臂）。fluids：color 剛噴出來的顏色、dry 乾掉的顏色、shine 濕的時候邊上的反光、gore＝設定關掉「血」時不出現、stays 在地上和牆上留幾秒、stick 濺到牆上會不會往下流、size 一滴多粗（1＝血）。",
+ "fluids": {
+  "blood": {"color": "#6e0f16", "dry": "#2e0c0e", "shine": "#a8474a", "gore": true, "stays": 11.0, "stick": 1.0},
+  "ichor": {"color": "#6f7434", "dry": "#33361c", "shine": "#b0b56c", "size": 1.2, "gore": true, "stays": 8.0, "stick": 0.7},
+  "oil": {"color": "#2a231c", "dry": "#141210", "shine": "#a39a8c", "size": 1.35, "gore": false, "stays": 11.0, "stick": 1.0},
+  "gel": {"color": "#7fa9b5", "dry": "#4c6670", "shine": "#d5e8ec", "gore": false, "stays": 5.0, "stick": 0.4}
+ },
+ "by_material": {"flesh": "blood", "armor": "blood", "cloth": "blood", "metal": "oil", "machine": "oil", "glass": "gel", "wood": "", "energy": ""},
+ "enemies": {
+  "mortar": "blood",
+  "warden": "oil",
+  "watchdog": "oil",
+  "janus": "oil",
+  "slasher": {"default": "blood", "bones": {"arm_front_lower": "oil", "arm_back_lower": "oil"}},
+  "wall_gecko": "ichor",
+  "buoy_worm": "ichor",
+  "buoy_worm_small": "ichor",
+  "cloud_serpent": "ichor",
+  "cloud_jelly": "gel"
+ }
+}

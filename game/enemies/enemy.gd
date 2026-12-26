@@ -1413,6 +1413,7 @@ func _on_damaged(info: DamageInfo) -> void:
 	_update_damage_stage()
 	_flash_left = FLASH_TIME
 	_show_hit(info)
+	Spatter.hit(self, info, tier if health.current > 0 else 3, HitSurface.of(hurtbox, info))
 	if rig != null:
 		rig.flash(0.5 if tier == HitTier.LIGHT else 1.0, Color.WHITE, _struck_from(info))
 		rig.set_armor_ratio(health.ratio())

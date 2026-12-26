@@ -64,6 +64,7 @@ var _soft: ParticleField  # 一般混合層（煙、灰塵、碎片）
 var _arcs: ArcField
 var _sprites: SpriteField
 var _marks: SpriteField
+var _spatter: Spatter
 var _numbers: DamageNumbers
 var _bore: WallBore
 var _fire: FireFx  # 不屬於任何人的火：炸開的火球、地上的油火
@@ -114,6 +115,8 @@ func bind_container(container: Node2D) -> void:
 	_bore.z_as_relative = false
 	_bore.z_index = WorldLayers.TERRAIN + 1
 	container.add_child(_bore)
+	_spatter = Spatter.new()
+	container.add_child(_spatter)
 	_sprites = SpriteField.new(SPRITE_CAPACITY)
 	_sprites.z_index = 5
 	container.add_child(_sprites)
@@ -148,6 +151,7 @@ func _on_container_exiting(container: Node2D) -> void:
 	_soft = null
 	_sprites = null
 	_marks = null
+	_spatter = null
 	_numbers = null
 	_fire = null
 	_arcs = null
@@ -230,6 +234,11 @@ func sprites() -> SpriteField:
 
 func marks() -> SpriteField:
 	return _marks
+
+
+## 打中敵人噴出來的血和油（Spatter）；沒有綁定關卡時為 null。
+func spatter() -> Spatter:
+	return _spatter if is_instance_valid(_spatter) else null
 
 
 ## 診斷：目前被凍結的節點數。

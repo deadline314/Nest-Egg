@@ -42,6 +42,8 @@ const COPY := {
 	"hud_full_hint": ["關閉時，任務、信用點和武器只在需要時顯示。", "オフのとき、目標、クレジット、武器は必要なときだけ表示します。", "When off, quests, credits, and weapons appear only when needed."],
 	"torn_clothes": ["衣服破損", "服の破れ", "Torn clothes"],
 	"torn_clothes_hint": ["凜受傷時，衣服會破。", "凛が傷つくと、服が破れます。", "Rin's clothes tear when she is hurt."],
+	"blood": ["血", "血の表現", "Blood"],
+	"blood_hint": ["打中人和動物時會噴血。", "人や動物に当てると、血が出ます。", "People and animals bleed when hit."],
 	"fight_camera": ["打鬥時鏡頭照顧對手", "戦闘中は相手も映す", "Keep opponents in view"],
 	"fight_camera_hint": ["打鬥時，鏡頭對準凜和對手的中間。", "戦闘中、凛と相手の真ん中を映します。", "In fights, the camera centers between Rin and her opponent."],
 	"quest_objective": ["顯示任務目標列", "現在の目標を表示", "Show quest objective"],
@@ -157,6 +159,7 @@ var _zoom_pulse: CheckButton
 var _damage_numbers: CheckButton
 var _fight_camera: CheckButton
 var _torn_clothes: CheckButton
+var _blood: CheckButton
 var _feel_sliders: Dictionary[String, HSlider] = {}
 var _feel_values: Dictionary[String, Label] = {}
 var _quest_toggles: Dictionary[String, CheckButton] = {}
@@ -393,6 +396,8 @@ func _build_display_tab() -> Control:
 	box.add_child(_hud_full)
 	_torn_clothes = _saved_toggle("torn_clothes")
 	box.add_child(_torn_clothes)
+	_blood = _saved_toggle("blood")
+	box.add_child(_blood)
 	box.add_child(_build_brightness_row())
 	box.add_child(_build_quality_row())
 	_reduce_flashes = CheckButton.new()
@@ -1010,6 +1015,7 @@ func _reset_current_tab() -> void:
 	else:
 		Settings.reset_display()
 		_torn_clothes.set_pressed_no_signal(true)
+		_blood.set_pressed_no_signal(true)
 		_sync_story_language_selection()
 		_hud_auto_hide.set_pressed_no_signal(Settings.get_hud_auto_hide())
 		_hud_full.set_pressed_no_signal(Settings.get_hud_density() == HudRules.FULL)

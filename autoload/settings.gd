@@ -245,6 +245,12 @@ func get_torn_clothes() -> bool:
 	return value if typeof(value) == TYPE_BOOL else true
 
 
+## 打中人和動物時會不會噴血（NE-691）。機器的油、火花和聲音不受影響。
+func get_blood() -> bool:
+	var value: Variant = get_value(DISPLAY_SECTION, "blood", true)
+	return value if typeof(value) == TYPE_BOOL else true
+
+
 ## 打鬥時鏡頭看主角與對手的中間（NE-669）；關閉時跟平常一樣往面向的那邊看。
 func get_fight_camera() -> bool:
 	var value: Variant = get_value(DISPLAY_SECTION, "fight_camera", false)
@@ -394,6 +400,7 @@ func reset_display() -> void:
 	if _config.has_section_key(DISPLAY_SECTION, STORY_LANGUAGE_KEY):
 		_config.erase_section_key(DISPLAY_SECTION, STORY_LANGUAGE_KEY)
 	set_value(DISPLAY_SECTION, "torn_clothes", true)
+	set_value(DISPLAY_SECTION, "blood", true)
 	for key: String in FEEL_KEYS:
 		set_feel_scale(key, 1.0)
 	set_zoom_pulse(true)

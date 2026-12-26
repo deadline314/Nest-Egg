@@ -10,10 +10,15 @@ const FALLBACK := &"generic"
 ## 碎屑與火花往子彈彈開的方向偏多少：斜著打的牆，火花會順著彈道飛出去。
 const BOUNCE_LEAN := 0.9
 const CLOTH := &"cloth"
+const FLESH := &"flesh"
+## 沒說打中的是誰時，傷口那團霧的顏色。
+const BLOOD := Color("6b1216")
 ## 重的命中：碎片放大多少、白熱的點多寬（像素）。
 const HEAVY_CHIP := 1.6
 const HEAVY_PUFF := 1.8
 const HEAVY_SPOT := 15.0
+## 設定關掉「血」時，命中的那一小團霧是這個顏色。
+const NO_BLOOD := "#8f877d"
 const PLAIN_CLOTH := Color("8a8378")  ## 不知道是哪件衣服時的布色
 
 static var _data: Dictionary = {}
@@ -151,7 +156,7 @@ static func impact_event(style: StringName) -> StringName:
 
 ## 在 position 播放材質回饋。normal 是命中面朝外的方向；color 是攻擊方的顏色（材質設定成 projectile 時用）。
 ## flags：weak（弱點）、ricochet（跳彈／被擋）、impact（子彈外觀，疊上「什麼打中」層；不給就不疊）、
-## quiet_db（聲音再小幾分貝）、incoming（子彈的速度，火花順著彈開的方向飛）、cloth（那件衣服的顏色）、own_sparks（攻擊的人已經噴了自己的火花，材質的火花就不噴）、marks（打在不會動的牆上，留彈痕）、heavy（軌道槍、砲彈、重彈：碎片多一倍也大一號，金屬有一塊白熱的點，牆上的彈痕大一號、邊緣燒黑）、
+## quiet_db（聲音再小幾分貝）、incoming（子彈的速度，火花順著彈開的方向飛）、cloth（那件衣服的顏色）、inside（身體裡流的是什麼顏色）、own_sparks（攻擊的人已經噴了自己的火花，材質的火花就不噴）、marks（打在不會動的牆上，留彈痕）、heavy（軌道槍、砲彈、重彈：碎片多一倍也大一號，金屬有一塊白熱的點，牆上的彈痕大一號、邊緣燒黑）、
 ## through（子彈從背後穿出去的那一點，順著彈道再噴一次）、cut（切割光束：燒紅的切口與往下滴的鐵水）。回傳實際使用的材質 id。
 static func play(material: StringName, position: Vector2, normal: Vector2, color: Color, flags: Dictionary = {}) -> StringName:
 	_ensure_loaded()
@@ -168,6 +173,8 @@ static func play(material: StringName, position: Vector2, normal: Vector2, color
 		def = materials[String(id)]
 	if id == CLOTH:
 		color = flags.get("cloth", PLAIN_CLOTH)
+	elif id == FLESH:
+		color = flags.get("inside", BLOOD)
 	var own_sparks := bool(flags.get("own_sparks", false))
 	if own_sparks and def.has("sparks"):
 		def = def.duplicate()
@@ -227,6 +234,8 @@ static func _apply(def: Dictionary, position: Vector2, normal: Vector2, out: Vec
 			Fx.sparks(position, _color_of(s.get("color"), color), count, float(s.get("speed", 240.0)), float(s.get("life", 0.25)), out, 1.3, 420.0)
 	var puff: Variant = def.get("puff")
 	if typeof(puff) == TYPE_DICTIONARY and _spend(1) > 0:
+		if (puff as Dictionary).get("gore", false) and not Settings.get_blood():
+			puff = (puff as Dictionary).merged({"tint": NO_BLOOD}, true)
 		GunFx.puff(puff, position, out, color, HEAVY_PUFF if heavy else 1.0)
 	var chips: Variant = def.get("chips")
 	if typeof(chips) == TYPE_DICTIONARY and LightQuality.tier() != LightQuality.Tier.LOW:

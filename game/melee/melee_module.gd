@@ -879,7 +879,7 @@ func hit_pass() -> void:
 			var cloth := struck.skin_color(info) if struck != null and surface == HitFeedback.CLOTH else HitFeedback.PLAIN_CLOTH
 			if marks:
 				MeleeMark.leave(set_in_use.mark(), struck, entered, held_direction(def), direction(def), surface, color_of(def), cloth)
-			HitFeedback.play(surface, shown, Vector2(-host.facing, -0.2), Palette.CYAN, {"weak": info.weak_hit, "quiet_db": MATERIAL_UNDER_MELEE_DB, "cloth": cloth, "own_sparks": marks})
+			HitFeedback.play(surface, shown, Vector2(-host.facing, -0.2), Palette.CYAN, {"weak": info.weak_hit, "quiet_db": MATERIAL_UNDER_MELEE_DB, "cloth": cloth, "inside": Spatter.color_in(struck, info.bone), "own_sparks": marks})
 	if landed_now and not feedback_done:
 		feedback_done = true
 		if host._visual != null:
