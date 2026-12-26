@@ -1738,6 +1738,7 @@
   "art/environment/scene_props/film/cloud_sea.png": {"sha": "cbf8bf3e60904c5f", "verdict": "none", "read": "whole"},
   "art/environment/scene_props/film/factory_arm.png": {"sha": "d02293d15c7ba488", "verdict": "none", "read": "whole"},
   "art/environment/scene_props/film/flood_cartons.png": {"sha": "f094e2578fac53ba", "verdict": "none", "read": "whole"},
+  "art/environment/scene_props/film/gray_grille.png": {"sha": "ef0e3dbeb25a268c", "verdict": "none", "read": "whole"},
   "art/environment/scene_props/film/lift_back.png": {"sha": "7cfa0605cb1fc458", "verdict": "none", "read": "whole"},
   "art/environment/scene_props/film/lift_front.png": {"sha": "28a48b8ffae8dd95", "verdict": "none", "read": "whole"},
   "art/environment/scene_props/film/pump_ring.png": {"sha": "111f2b02692b69f5", "verdict": "none", "read": "whole"},

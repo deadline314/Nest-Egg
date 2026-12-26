@@ -8,6 +8,7 @@ const STALL := "res://data/levels/ch1_stall.tres"
 const LOADING := "res://data/levels/ch2_loading.tres"
 const EDGE := "res://data/levels/ch3_glass_edge.tres"
 const PUMP := "res://data/levels/ch3_pump.tres"
+const GRAY := "res://data/levels/ch5_gray_path.tres"
 const FACTORY := "res://data/levels/ch4_factory_loading.tres"
 const HEAD_TOP := 12.0  ## 頭頂比頭的骨頭高多少
 const BOX := &"dock_warehouse__closed_container"
@@ -25,6 +26,7 @@ func run() -> void:
 	await _test_lift()
 	await _test_pump()
 	await _test_arms()
+	await _test_passage()
 	await _test_glance()
 	AreaFilm.enabled = false
 
@@ -358,6 +360,52 @@ func _idle(arms: FactoryArms, steps: int) -> void:
 	for i in steps:
 		for bay in arms._bays:
 			arms._move(bay, 1.0 / 60.0)
+
+
+## 灰道：短片裡關卡的燈全暗，前面的人肩上都有人，最後一個空著手停下來，把燈籠掛上鐵柵；燈籠之後一直在，隔一陣子有一個人走過去。
+func _test_passage() -> void:
+	var film := await _enter(GRAY, &"gray_archive")
+	var passage := level.get_node_or_null(^"GrayPassage") as GrayPassage
+	check(film != null and passage != null, "the first visit to the gray road shows the passage behind the bars")
+	if film == null or passage == null:
+		return
+	await physics_frames(5)
+	check(passage._row.size() == GrayPassage.CARRIERS + 1 and passage._row.slice(0, -1).all(func(one: Dictionary) -> bool: return one["rider"] != null) and passage._row[-1]["rider"] == null, "everyone carries someone, except the last")
+	check(not passage._lantern.visible, "the lantern is not on the bars yet")
+	var darkest := 1.0
+	var quiet := false
+	var stopped := false
+	var on_shoulder := true
+	for i in 1300:
+		await physics_frames(1)
+		if not is_instance_valid(film) or film._over:
+			break
+		darkest = minf(darkest, passage._lamps.map(func(lamp: Lamp) -> float: return lamp.dimmer).max())
+		quiet = quiet or Music.current_cue() == &""
+		stopped = stopped or passage._row[-1].has("stopped") and not passage._hung
+		for one in passage._row:
+			var rider: CharacterRig = one["rider"]
+			if rider != null and rider.visible and film.time > 3.0:
+				on_shoulder = on_shoulder and rider.bone(&"hip").global_position.distance_to((one["porter"] as HaulPorter).shoulder()) < 6.0
+	check(darkest < 0.01 and quiet, "the lamps go out and the music stops")
+	check(on_shoulder, "the ones being carried stay on the shoulder")
+	check(stopped and passage._lantern.visible, "the last one stops and leaves his lantern on the bars")
+	check(passage._row.is_empty() and passage._lamps.all(func(lamp: Lamp) -> bool: return lamp.dimmer == 1.0) and Music.current_cue() != &"", "afterwards the lamps and the music are back and the row is gone")
+	EventBus.player_shot.emit(passage._lantern.global_position + Vector2(60.0, 0.0))
+	await physics_frames(12)
+	check(absf(passage._swing) > 0.01, "a shot makes the lantern swing")
+	await end_level(level)
+	film = await _enter(GRAY, &"gray_phone")
+	passage = level.get_node_or_null(^"GrayPassage") as GrayPassage
+	check(film == null and passage != null and passage._lantern.visible, "coming back, the lantern is still there and nothing plays")
+	passage._add_walker(GrayPassage.COAT, GrayPassage.PEOPLE[0], 0.0)
+	passage._place(passage._row[0], 13.0 * 16.0, true)
+	for i in 400:
+		if passage._row.is_empty():
+			break
+		await physics_frames(1)
+	check(passage._row.is_empty(), "now and then one of them walks past and is gone again")
+	await end_level(level)
 
 
 func _check_after_ride(when: String) -> void:

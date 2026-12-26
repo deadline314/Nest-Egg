@@ -19,6 +19,9 @@ const STANCES := {
 	&"swing": {"pose": &"idle", "front": Vector2(13, -55), "back": Vector2(13, -40), "hold": &"back", "tilt": -0.26},
 	&"pull": {"pose": &"idle", "front": Vector2(9, -38), "back": Vector2(11, -40), "hold": &"", "tilt": 0.0},
 	&"carry": {"pose": &"walk", "front": Vector2(14, -43), "back": Vector2(14.5, -37), "back_angle": 0.1, "hold": &"front", "clasp": &"back", "tilt": 0.42},
+	&"bear": {"pose": &"walk", "front": Vector2(15, -27), "back": Vector2(14.5, -37), "back_angle": 0.1, "hold": &"", "lantern": &"front", "clasp": &"back", "tilt": 0.0},
+	&"light": {"pose": &"idle", "front": Vector2(13, -29), "hold": &"", "lantern": &"front", "tilt": 0.0},
+	&"show": {"pose": &"idle", "front": Vector2(17, -47), "hold": &"", "lantern": &"front", "tilt": 0.0},
 	&"toss": {"pose": &"idle", "front": Vector2(13, -46), "item": &"can", "back": Vector2(13, -40), "hold": &"back", "tilt": -0.26},
 	&"call": {"pose": &"idle", "front": Vector2(7, -51), "item": &"whistle", "back": Vector2(13, -40), "hold": &"back", "tilt": -0.26},
 	&"block": {"pose": &"idle", "front": Vector2(15, -45), "back": Vector2(13, -35), "hold": &"", "tilt": 0.0},
@@ -304,6 +307,12 @@ func show_lantern(amount: float) -> void:
 	_light.energy = LANTERN_ENERGY * amount
 	if lantern_whole:
 		_lantern.modulate = Color(LANTERN_TINT, amount)
+
+
+## 燈籠照得比平常亮幾倍（x）、遠幾倍（y）。
+func lantern_reach(times: Vector2) -> void:
+	_light.energy = LANTERN_ENERGY * times.x
+	_light.texture_scale *= times.y
 
 
 func shoulder() -> Vector2:

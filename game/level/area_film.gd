@@ -19,6 +19,7 @@ extends Node2D
 ##   lift     {ride, cloud, fade} 搭玻璃電梯穿過雲上來，停在她平常進來的地方，見 film_lift.gd
 ##   pump     泵室的集水槽與葉輪，平常也在關卡裡，見 pump_sump.gd
 ##   arms     舊廠天花板上的機械臂，平常也在關卡裡，見 factory_arms.gd
+##   passage  灰道後牆鐵柵窗後面的走道，平常也在關卡裡，見 gray_passage.gd
 ##   portal   只有從這個出入口進來才演
 ##   people   [{npc, from, at, speed, turn}, …] 這一區本來就在的人：先站在第 from 格，第 at 秒走回他平常站的地方；
 ##            只寫 turn: [秒, 方向] 的人留在原地轉過去看
@@ -96,6 +97,7 @@ var _flood: FilmFlood
 var _lift: FilmLift
 var _pump: PumpSump
 var _arms: FactoryArms
+var _passage: GrayPassage
 var _people: Array[Dictionary] = []
 var _shade := Node2D.new()
 var _sling_art: Texture2D
@@ -130,6 +132,8 @@ static func leave_traces(level: Level) -> void:
 	var loaded := read(file)
 	if loaded.has("arms"):
 		FactoryArms.install(level, loaded["arms"])
+	if loaded.has("passage"):
+		GrayPassage.install(level, loaded["passage"])
 	if loaded.has("pump"):
 		PumpSump.install(level, loaded["pump"])
 	if loaded.has("flood") and seen(level.data.id) and not level.has_node(^"FilmFlood"):
@@ -223,6 +227,10 @@ static func problem_in(raw: Variant) -> String:
 			return wrong
 	if raw.has("arms"):
 		var wrong := FactoryArms.problem_in(raw["arms"])
+		if wrong != "":
+			return wrong
+	if raw.has("passage"):
+		var wrong := GrayPassage.problem_in(raw["passage"])
 		if wrong != "":
 			return wrong
 	if raw.has("pump"):
@@ -335,6 +343,8 @@ func _ready() -> void:
 		_flood.open(_level._back_wall)
 	if spec.has("arms"):
 		_arms = FactoryArms.install(_level, spec["arms"])
+	if spec.has("passage"):
+		_passage = GrayPassage.install(_level, spec["passage"])
 	if spec.has("pump"):
 		_pump = PumpSump.install(_level, spec["pump"])
 	if spec.has("lift"):
@@ -356,7 +366,7 @@ func _ready() -> void:
 	_shade.draw.connect(_draw_shade)
 	_hud_shown = _level.hud.visible
 	_level.hud.visible = false
-	_level.player.set_watching(true, _movers[0]["node"] if not _movers.is_empty() else null)
+	_level.player.set_watching(true, _movers[0]["node"] if not _movers.is_empty() else _looked_at())
 	_level.camera.acquire_presentation_focus(self, _level.camera.rest_point())
 	_show_hint()
 	if _still:
@@ -412,6 +422,8 @@ func _step(delta: float) -> void:
 		_flood.show_at(time, delta)
 	if _arms != null:
 		_arms.show_at(time, delta)
+	if _passage != null:
+		_passage.show_at(time, delta)
 	if _pump != null:
 		_pump.show_at(time, delta)
 	if _lift != null:
@@ -555,6 +567,15 @@ func _direct() -> void:
 			actor.turn(int(row["turn"][1]))
 
 
+## 沒有借擺設來演的短片：她看著「減少動態」時鏡頭停的那一點，不跟著滑鼠轉。那一點就在她身上時不管。
+func _looked_at() -> Node2D:
+	var at: Array = spec["still"]["at"]
+	var spot := Node2D.new()
+	spot.position = Vector2(float(at[0]) * TILE, _level.player.global_position.y)
+	add_child(spot)
+	return spot if absf(spot.position.x - _level.player.global_position.x) > TILE * 2.0 else null
+
+
 ## 玩家站著看的時候誰都不能打她。
 func _quiet(delta: float) -> void:
 	_level.player.health.grant_invulnerability(delta * 2.0 + SAFE_TAIL, false)
@@ -607,6 +628,8 @@ func _put_back() -> void:
 		_lift.done()
 	if is_instance_valid(_arms):
 		_arms.rest()
+	if is_instance_valid(_passage):
+		_passage.rest()
 	if is_instance_valid(_pump):
 		_pump.rest()
 	for mover in _movers:
