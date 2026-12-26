@@ -222,7 +222,7 @@
       "*.###############################.................",
       "..###############################.................",
       "..###############################*................",
-      "..###############################.................",
+      "..###############################......*..........",
       "..###############################.................",
       "..########################.....*..................",
       "..########################........................",
@@ -342,6 +342,6 @@
   "street_acts": ["res://data/street_acts/ch1_canteen_boots.json", "res://data/street_acts/ch1_dropped_keys.json", "res://data/street_acts/ch1_dog_wound_up.json", "res://data/street_acts/ch1_truck_stopped.json", "res://data/street_acts/ch1_truck_search.json", "res://data/street_acts/ch1_veg_truck.json"],
   "voices": [{"cell": [191, 51], "speaker": "wh_guard"}, {"cell": [192, 51], "speaker": "wh_guard_b"}],
   "interior_backs": [[176, 181, 49, 51]],
-  "lamp_fixtures": {"181,49": {"fixture": "cage_worklight", "glow": 0.4, "energy": 0.45}, "183,46": {"fixture": "bulkhead_wall", "glow": 0.5, "energy": 0.75}, "11,44": "gooseneck_sign", "31,44": "gooseneck_sign", "54,44": "street_head", "78,27": "gooseneck_sign", "126,44": "neon_tube_bracket", "150,44": "street_head", "176,32": "led_lantern", "201,44": "bulkhead_wall", "109,27": {"fixture": "bulkhead_wall", "glow": 1.0, "energy": 0.8, "wall_shadow": false}, "62,47": {"fixture": "bulkhead_wall", "glow": 0.5, "energy": 0.6, "wall_shadow": false}, "69,27": {"fixture": "tripod_flood", "glow": 0.5, "energy": 0.6}, "104,26": {"fixture": "gooseneck_sign", "glow": 1.0, "energy": 1.0, "wall_shadow": false}},
+  "lamp_fixtures": {"181,49": {"fixture": "cage_worklight", "glow": 0.4, "energy": 0.45}, "183,46": {"fixture": "bulkhead_wall", "glow": 0.5, "energy": 0.75}, "11,44": "gooseneck_sign", "31,44": "gooseneck_sign", "54,44": "street_head", "126,44": "neon_tube_bracket", "150,44": "street_head", "176,32": "led_lantern", "201,44": "bulkhead_wall", "78,27": {"fixture": "gooseneck_sign", "glow": 0.7, "energy": 0.35}, "109,27": {"fixture": "bulkhead_wall", "glow": 1.0, "energy": 0.8, "wall_shadow": false}, "62,47": {"fixture": "bulkhead_wall", "glow": 0.5, "energy": 0.6, "wall_shadow": false}, "69,27": {"fixture": "tripod_flood", "glow": 0.5, "energy": 0.6}, "189,47": {"fixture": "bulkhead_wall", "glow": 0.5, "energy": 0.5, "radius": 0.5, "wall_shadow": false}, "104,26": {"fixture": "gooseneck_sign", "glow": 1.0, "energy": 1.0, "wall_shadow": false}},
   "key_light": {"source": "lamp", "x": 104, "y": 26, "color": [0.78, 0.9, 1.0], "energy": 0.45, "light_radius": 320, "halo_radius": 56, "halo_alpha": 0.3, "front_wash": 0.03, "shafts": {"count": 0}, "occlusion": [0.05, 0.3], "period": 36}
 }

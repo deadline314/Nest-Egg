@@ -140,7 +140,7 @@
       "..................................................",
       "..................................................",
       "..................................................",
-      "..................................................",
+      ".........................................*........",
       "..................................................",
       "..................................................",
       "..................................................",
@@ -224,7 +224,7 @@
     {"id": "dumpster", "x": 114, "ground": true},
     {"id": "fire_escape", "x": 106, "y": 16, "support": "wall"},
     {"id": "trash_can", "x": 90, "ground": true},
-    {"id": "graffiti", "x": 144, "y": 15, "support": "wall"},
+    {"id": "graffiti", "x": 128, "y": 19, "support": "wall"},
     {"id": "billboard_ad", "x": 148, "ground": true},
     {"id": "worker_hut", "x": 163, "ground": true},
     {"id": "forklift", "x": 170, "ground": true},
@@ -266,7 +266,6 @@
     {"id": "hazard_sign", "x": 326, "ground": true},
     {"id": "tree_island", "x": 7, "ground": true, "allow_overlap": true},
     {"id": "tree_pine_1", "x": 27, "ground": true, "allow_overlap": true},
-    {"id": "tree_quiver", "x": 41, "ground": true},
     {"id": "tree_pine_1", "x": 50, "ground": true},
     {"id": "tree_jacaranda", "x": 96, "ground": true},
     {"id": "tree_fir_1", "x": 142, "ground": true},
@@ -274,5 +273,6 @@
     {"id": "tree_stump", "x": 205, "ground": true},
     {"id": "tree_branch", "x": 217, "ground": true},
     {"id": "tree_pine_2", "x": 233, "ground": true}
-  ]
+  ],
+  "lamp_fixtures": {"291,9": {"fixture": "bulkhead_wall", "glow": 0.5, "energy": 0.3, "radius": 0.7, "wall_shadow": false, "emergency": true}}
 }

@@ -2,6 +2,7 @@
   "touch_up": {
     "torso": [{"erase": [[166, 44], [172, 0], [205, 0], [205, 44]]}, {"add": [[156, 30], [168, 30], [169, 56], [158, 52]], "like": [150, 40]}]
   },
+  "tone": [[0, 0], [8, 10], [20, 38], [30, 58], [46, 78], [70, 98], [110, 118], [255, 255]],
   "description": "精銳保全（trooper_elite）的建置配方：build_character.py 依這份檔案從頭產出角色。每個步驟的輸入輸出見 design/03-art-pipeline/CHARACTER_PIPELINE.md。",
   "id": "trooper_elite",
   "name": "精銳保全",

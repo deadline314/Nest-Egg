@@ -147,6 +147,7 @@ put(308, 19, 'V')                          # 電磁軌道砲（頭目戰前）
 put(309, 19, 'i')                         # 醫療針
 for x in (250, 262, 270, 282, 290, 300, 322, 332, 340):
     put(x, 4, '*')
+put(291, 9, '*')                         # 緊急燈（見最後的 lamp_fixtures）
 
 # ---------------------------------------------------------------------------
 # S5 頭目機庫（310..349）
@@ -233,7 +234,7 @@ props = [
     prop("vending_machine", 88), prop("street_lamp", 82), prop("street_lamp", 128), prop("utility_pole", 75, dx=-16),
     prop("utility_pole", 156, dx=-16), prop("puddle", 100), prop("puddle", 118), prop("puddle", 136),
     prop("bus_stop", 134), prop("bench", 121), prop("dumpster", 114), prop("fire_escape", 106, False, 19),
-    prop("trash_can", 90), prop("graffiti", 144, False, 18), prop("billboard_ad", 148, False, 12),
+    prop("trash_can", 90), prop("graffiti", 128, False, 19), prop("billboard_ad", 148, False, 12),
     # S3 貨運站：起重機、堆高機、棧板、貨箱、柵欄、休息室
     prop("worker_hut", 163), prop("forklift", 170), prop("pallet_stack", 174), prop("crane_arm", 189),
     prop("crates_stack", 190), prop("fence", 196), prop("fence", 212), prop("crane_arm", 224), prop("barrels", 227),
@@ -251,18 +252,20 @@ props = [
     prop("hangar_light", 342, False, 4), prop("fuel_tank", 313), prop("fuel_tank", 345), prop("floor_marking", 322),
     prop("floor_marking", 336), prop("hazard_sign", 326, False, 14),
     # 植物（NE-64）：屋頂花園與街角的樹，前景的樹半透明、不擋敵人與子彈
-    prop("tree_island", 7), prop("tree_pine_front", 27), prop("tree_quiver", 36), prop("tree_pine_1", 50),
-    prop("tree_jacaranda", 96), prop("tree_fir_1", 142), prop("tree_fir_front", 157),
+    prop("tree_island", 7), prop("tree_pine_1", 27), prop("tree_pine_1", 50),
+    prop("tree_jacaranda", 96), prop("tree_fir_1", 142), prop("tree_fir_1", 157),
     prop("tree_stump", 205), prop("tree_branch", 217), prop("tree_pine_2", 233),
 ]
 
 # Existing authored foreground overlaps are intentional and must survive regeneration.
 for entry in props:
-    if (entry["id"], entry["x"]) in [('rooftop_hut', 25), ('fire_escape', 29), ('fence', 212), ('cables_hang', 266), ('cables_hang', 296), ('tree_island', 7), ('tree_pine_front', 27)]:
+    if (entry["id"], entry["x"]) in [('rooftop_hut', 25), ('fire_escape', 29), ('fence', 212), ('cables_hang', 266), ('cables_hang', 296), ('tree_island', 7), ('tree_pine_1', 27)]:
         entry["allow_overlap"] = True
 
 prepare_grid(grid, "level_01")
 props = prepare_props(props, "level_01")
 
 grid.write("level_01", (os.path.dirname(__file__), '..', '..', 'data', 'levels', 'level_01_map.json'),
-           {"regions": regions, "props": props})
+           {"regions": regions, "props": props,
+            # 敵人和背後要分得開（BG-158）：擲彈兵那一段停電，高台後面的牆上一盞電池式緊急燈；塗鴉螢幕與白樹幹移開，保全背後是暗的牆
+            "lamp_fixtures": {"291,9": {"fixture": "bulkhead_wall", "glow": 0.5, "energy": 0.3, "radius": 0.7, "wall_shadow": False, "emergency": True}}})

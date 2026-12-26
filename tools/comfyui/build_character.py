@@ -222,6 +222,10 @@ class Build:
         from ink_back import ink_character  # the back behind the arm gets its outline
         for line in ink_character(self.char_dir, rig_path=self.rig):
             log(f"  joint {line}")
+        if self.recipe.get("tone"):
+            from tone_parts import tone_character  # last: the joints above compare their colours with the untouched parts
+            for line in tone_character(self.char_dir, self.recipe["tone"]):
+                log(f"  {line}")
         if any(self.work.glob("poses/*/redraw.json")):  # hip and thighs redrawn for one pose (sit, crouch, kneel)
             from pose_redraw import cut_character
             cut_character(self.id, self.work)

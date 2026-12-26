@@ -702,7 +702,7 @@
 		"res://data/levels/ch1_street.tres": {
 			"layout": "res://data/levels/ch1_street_map.json",
 			"level_sha256": "8a5350950db4afc1116b3a51dfb6276432a73c6460ee192f410a79c145eb76b1",
-			"layout_sha256": "d9f3e93c21aac2ccf750f61f0df98beb79c2584ac5f992a72d775e28a35cd4ac",
+			"layout_sha256": "a697c2c15aaaabfcd83bdabb2e4ad27a509c32ed3729b0ad1d7813374f640666",
 			"paths": {
 				"res://art/environment/scene_props/harbor_street/harbor_street__chained_stall.png": true,
 				"res://art/environment/scene_props/harbor_street/harbor_street__chained_stall_n.png": false,
@@ -1058,7 +1058,7 @@
 		"res://data/levels/ch1_warehouse.tres": {
 			"layout": "res://data/levels/ch1_warehouse_map.json",
 			"level_sha256": "5a6ecd66fa156175bef55037b024b5faaaae179ccbc25cd2bbb01ae4ee67a825",
-			"layout_sha256": "90037471af94fa1db6cae411c4e9e4e9988b5a5b07638f572572b327a08eecf4",
+			"layout_sha256": "f5b212921009d2b343b4923e7c757f6fc0b233f02ade68186b709af1d83134ec",
 			"paths": {
 				"res://art/environment/scene_props/dock_warehouse/dock_warehouse__watchdog_dock.png": true,
 				"res://art/environment/scene_props/dock_warehouse/dock_warehouse__watchdog_dock_n.png": false,
@@ -5037,7 +5037,7 @@
 		"res://data/levels/level_01.tres": {
 			"layout": "res://data/levels/level_01_map.json",
 			"level_sha256": "dc1ce65a0e943da89b506a7ddd438bcd904ef6f76c87832939346c2e675ec8ac",
-			"layout_sha256": "2d2b56a10556ebfd14bf5412dbeec71cbf979372b1ecb9217cb123db324148ba",
+			"layout_sha256": "4c56963967a35014204560e4a43e90fa5e52344f82e4483f249b6919b37997d3",
 			"paths": {
 				"res://art/environment/props/antenna.png": true,
 				"res://art/environment/props/antenna_n.png": false,
@@ -5165,9 +5165,6 @@
 				"res://art/environment/props/tree_pine_1.png": true,
 				"res://art/environment/props/tree_pine_1_n.png": false,
 				"res://art/environment/props/tree_pine_1_glow.png": false,
-				"res://art/environment/props/tree_quiver.png": true,
-				"res://art/environment/props/tree_quiver_n.png": false,
-				"res://art/environment/props/tree_quiver_glow.png": false,
 				"res://art/environment/props/tree_jacaranda.png": true,
 				"res://art/environment/props/tree_jacaranda_n.png": false,
 				"res://art/environment/props/tree_jacaranda_glow.png": false,
@@ -5549,7 +5546,7 @@
 		"res://data/levels/level_02.tres": {
 			"layout": "res://data/levels/level_02_map.json",
 			"level_sha256": "2da0dc7eda51fc00c6ea11ca9da6af34fddb8c330759c960ce3ae1f6c55c132a",
-			"layout_sha256": "9557d0ba0f7876ee877c4c8bc26cb3fc9a96046e62467626154304d2266a2599",
+			"layout_sha256": "4a5287fc06624b571c29ccfd18b09e030955fbcecf211fa5edeed98b4fa587f3",
 			"paths": {
 				"res://art/environment/props/elevator_door.png": true,
 				"res://art/environment/props/elevator_door_n.png": false,

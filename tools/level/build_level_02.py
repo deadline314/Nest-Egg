@@ -437,8 +437,13 @@ place("floor_marking", 484); place("floor_marking", 498); place("hazard_sign", 4
 if problems:
     raise SystemExit("\n".join(problems))
 
+# 精銳保全站的地方，頭上的吊燈是壞的（BG-158）：後面的牆上各一盞小壁燈，看得到是誰
+WALL_LAMPS = [(45, 13), (120, 7), (177, 13), (357, 16)]
+for x, y in WALL_LAMPS:
+    put(x, y, "*")
 prepare_grid(grid, "level_02")
 props = prepare_props(props, "level_02")
 
 grid.write("level_02", (os.path.dirname(__file__), '..', '..', 'data', 'levels', 'level_02_map.json'),
-           {"regions": regions, "props": props})
+           {"regions": regions, "props": props,
+            "lamp_fixtures": {f"{x},{y}": {"fixture": "bulkhead_wall", "glow": 0.6, "energy": 0.5, "radius": 0.8, "wall_shadow": False} for x, y in WALL_LAMPS}})

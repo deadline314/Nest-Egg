@@ -2361,14 +2361,18 @@ def build_street():
                                         'face': 'res://art/environment/walls/quay_face.webp'}   # 往上走的兩面高牆是碼頭的擋土牆，不是一片死黑
     # 一段路一種燈（BG-114）：住家這段是牆上的鵝頸燈，低街是招牌的粉紅燈管，收帳人的路障掛紅燈籠；電線桿上維持原本的路燈。燈色照區段的，不動。
     # 重生看板的燈裝在看板上方的牆上，看板前面不立桿子。
-    area.fixed_lamps({(11, 44): 'gooseneck_sign', (31, 44): 'gooseneck_sign', (54, 44): 'street_head', (78, 27): 'gooseneck_sign',
+    area.fixed_lamps({(11, 44): 'gooseneck_sign', (31, 44): 'gooseneck_sign', (54, 44): 'street_head',
                       (126, 44): 'neon_tube_bracket', (150, 44): 'street_head', (176, 32): 'led_lantern', (201, 44): 'bulkhead_wall'}, existing=True)
+    # 清掃兵的衣服和這面灰泥牆一樣淺：燈壓低，牆暗下來他才跳得出來（BG-158）。
+    area.fixed_lamps({(78, 27): 'gooseneck_sign'}, glow=0.7, energy=0.35, existing=True)
     # 其餘的燈都打得壞；每一段路留一盞打不壞的（BG-147）：市政路燈是鋼殼的（54、150），看板旁的燈桿與倉庫門邊是防水的籠燈（109、201）。
     area.fixed_lamps({(109, 27): 'bulkhead_wall'}, energy=0.8, wall_shadow=False)
     # 左邊樓梯的樓梯口在電線桿的燈外面，矮房子的牆上留一盞（右邊那座在電線桿底下）。
     area.fixed_lamps({(62, 47): 'bulkhead_wall'}, glow=0.5, energy=0.6, wall_shadow=False)
     # 倒掉的攤子還沒拆完，拆工留下一支工作燈（BG-140）。
     area.fixed_lamps({(69, 27): 'tripod_flood'}, glow=0.5, energy=0.6)
+    # 吃麵的守衛頭上一盞小燈，只照桌子這一塊（BG-158）；最亮的還是左邊的裂牆。
+    area.fixed_lamps({(189, 47): 'bulkhead_wall'}, glow=0.5, energy=0.5, radius=0.5, wall_shadow=False)
     # 街後面的工業區冷光：遠樓、中景樓前面各一層霧，缺角的屋簷、鋼架與歪掉的電線桿才從背景浮出來（BG-140）。
     # 不要近處那層電線桿剪影（BG-157）：它的十字桿和街上的電線桿、燈疊在一起，每個畫面都多一根搶眼的桿子。
     area.backdrop = BACKDROP[:2]
@@ -2511,6 +2515,8 @@ def build_warehouse_pair():
     # 每一段留一盞打不壞的（BG-147）：水泵上方的籠燈；守衛的後門上一盞壁燈，桌子、配電箱和門才看得見；中段架子旁一盞，水管與電纜才打得到；上鎖的電話亭旁一盞，原本是一塊全黑的長方形（BG-154）。
     front.fixed_lamps({(87, 37): 'cage_worklight'}, existing=True)
     front.fixed_lamps({(71, 42): 'bulkhead_wall', (79, 43): 'bulkhead_wall', (105, 41): 'bulkhead_wall'}, energy=0.8, wall_shadow=False)
+    # 打手穿深色衣服：背後的牆各一盞壁燈，他站在亮的牆前面（BG-158）。
+    front.fixed_lamps({(94, 42): 'bulkhead_wall', (115, 41): 'bulkhead_wall'}, energy=0.8, radius=0.7, wall_shadow=False)
     back.features.update(loop='上層維修門回港區街道；原交接出口仍保留', vertical='入口、資料盤平台、上層走道')
     # 補光（NE-462）：倉庫深處的燈都在第 37 列，資料盤所在的保險箱平台（第 29 列）與上層走道（第 13 列，鎖場）照不到：
     # 保險箱天花板下一盞日光燈、走道後牆三盞壁燈；燈具寫明、不壞不閃（見 Level._lamp_fixture_overrides）。

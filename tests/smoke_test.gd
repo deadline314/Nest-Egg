@@ -1290,7 +1290,7 @@ func _test_lighting() -> void:
 	var lit_lamps := 0
 	for node in level._world.get_children():
 		var lamp := node as Lamp
-		if lamp != null and not lamp.dead:
+		if lamp != null and not lamp.dead and not lamp.emergency:  # 緊急燈停電才亮（BG-168）
 			working_lamps += 1
 			lit_lamps += 1 if lamp._light.enabled else 0
 	_check(working_lamps > 0 and lit_lamps == 0, "a blackout switches every working lamp off (%d of %d lit)" % [lit_lamps, working_lamps])
@@ -1388,7 +1388,7 @@ func _test_lighting() -> void:
 	var all_on := true
 	for node in level._world.get_children():
 		var lamp := node as Lamp
-		if lamp != null and not lamp.dead:
+		if lamp != null and not lamp.dead and not lamp.emergency:
 			all_on = all_on and lamp._light.enabled
 	_check(all_on, "restoring power switches every lamp back on")
 
@@ -1658,7 +1658,7 @@ func _test_lighting() -> void:
 	var lamp_total := 0
 	for node in level._world.get_children():
 		var lamp := node as Lamp
-		if lamp == null:
+		if lamp == null or lamp.emergency:
 			continue
 		lamp_total += 1
 		var lamp_tile := int(lamp.position.x / tile)
