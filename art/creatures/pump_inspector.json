@@ -106,6 +106,8 @@
     }
    ]
   },
+  "brace": {"channels": [{"part": "body", "prop": "rot", "base": -0.05, "amp": 0.012, "freq": 11.0, "vfreq": 0.0}, {"part": "body", "prop": "y", "base": 0.45, "amp": 0.0, "freq": 1.0, "vfreq": 0.0}]},
+  "spray": {"channels": [{"part": "body", "prop": "rot", "base": -0.07, "amp": 0.01, "freq": 19.0, "vfreq": 0.0}, {"part": "body", "prop": "x", "base": -0.7, "amp": 0.18, "freq": 21.0, "vfreq": 0.0}]},
   "dead": {
    "channels": [
     {

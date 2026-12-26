@@ -13,7 +13,9 @@ func _begin(info: DamageInfo) -> void:
 	Fx.shards(at, PAPER, 16, 130.0, 1.2, 5.0)
 	Sfx.play(&"foley_paper", -2.0, 0.1)
 	_go(&"clutch", StringName(str(rule.get("pose", ""))), maxf(float(rule.get("seconds", 1.2)), _dazed))
-	_tempt(_spill(at, signf(info.knockback.x) if info.knockback.x != 0.0 else -float(enemy.facing)), info)
+	var cash := _spill(at, signf(info.knockback.x) if info.knockback.x != 0.0 else -float(enemy.facing))
+	enemy.set(&"spilled", cash.duplicate())  # 換打法的人（Slasher）演完會自己去撿
+	_tempt(cash, info)
 
 
 func _tick(delta: float) -> void:

@@ -42,6 +42,9 @@ const SCENES := {
 	"escort_ram": {"id": "ch2_escort", "at": 11.0, "facing": -1, "hit": &"hand_front", "after": 9.0, "life": 50},
 	"shield_throw": {"id": "shield_rusher", "at": 11.0, "facing": -1, "hit": &"chest", "after": 7.0, "life": 50, "worn": 3, "until": &"_shield_lost"},
 	"collector_throw": {"id": "collector_shield", "at": 11.0, "facing": -1, "hit": &"chest", "after": 7.0, "life": 50, "worn": 3, "until": &"_shield_lost"},
+	"pump_spray": {"id": "pump_inspector", "at": 9.0, "facing": -1, "hit": &"body", "friends": [2.6], "after": 9.0, "life": 50, "worn": 1, "until": &"_dry"},
+	"probe_drag": {"id": "insulation_inspector", "at": 5.0, "facing": -1, "hit": &"probe", "after": 7.0, "up": 70.0, "life": 50, "pools": [3.5, 7.0], "friends": [7.4]},
+	"pouch_leak": {"id": "collector_brute", "at": 9.0, "facing": -1, "hit": &"cash_pouch", "after": 9.0, "ready": 0.05, "life": 50},
 	"ch2_bill_thrower": {"at": 9.0, "facing": -1, "hit": &"hand_front", "after": 3.4},
 }
 ## 沒有反應元件、用自己的狀態演的。
@@ -122,6 +125,8 @@ func _show_part(id: String, scene: Dictionary) -> void:
 	var gang: Dictionary = scene.get("gang", {})
 	for id_near: String in gang:
 		spawn_enemy("res://data/enemies/%s.tres" % id_near, _x / TILE + float(gang[id_near]), _floor).facing = -1
+	for at: float in scene.get("pools", []):
+		SpilledWater.spill(level, Vector2(_x + at * TILE, _floor), 38.0, 60.0, 1, 3)
 	foe.health.damaged.connect(func(info: DamageInfo) -> void: print("PART %s hit bone=%s amount=%d left=%d" % [id, info.bone, info.amount, foe.health.current]))
 	print("PART %s start frame=%d" % [id, Engine.get_process_frames()])
 	if scene.has("dark"):

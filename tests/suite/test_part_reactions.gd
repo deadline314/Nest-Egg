@@ -608,20 +608,23 @@ func _test_cart_ram() -> void:
 	await end_level(level)
 
 
-## 換了打法的人，離開再回來還是換過的打法（NE-649）：三種各記自己的數字，照數字還原。
+## 換了打法的人，離開再回來還是換過的打法（NE-649）：每種各記自己的數字，照數字還原。
 func _test_habit_kept() -> void:
 	await open_level(4.0)
 	level.player.global_position.x = 40.0
-	for one: Array in [["drone", &"wing_near", 3], ["ch2_escort", &"hand_front", 3], ["shield_rusher", &"", 5], ["shield_rusher", &"", 7], ["shield_rusher", &"", 9]]:
+	for one: Array in [["drone", &"wing_near", 3], ["ch2_escort", &"hand_front", 3], ["shield_rusher", &"", 5], ["shield_rusher", &"", 7], ["shield_rusher", &"", 9],
+			["pump_inspector", &"body", 3], ["insulation_inspector", &"probe", 3], ["collector_brute", &"hip", 3]]:
 		var path := "res://data/enemies/%s.tres" % one[0]
 		var first := spawn(path, 28.0)
 		first.facing = -1
 		await physics_frames(10)
 		check(first.habit() == 0, "%s starts out whole" % one[0])
 		for i in (int(one[2]) if one[1] == &"" else 1):
-			var info := hit(1 if one[1] == &"" else int(one[2]), false, first.global_position + Vector2(60.0 * first.facing, -20.0))
+			var info := hit(1 if one[1] == &"" else int(one[2]), false, first.global_position + Vector2(60.0 * first.facing * (-1.0 if one[0] == "pump_inspector" else 1.0), -20.0))
 			info.bone = one[1]
 			first.hurtbox.receive(info)
+		if one[0] in ["pump_inspector", "insulation_inspector", "collector_brute"]:
+			await physics_frames(150)  # 演完才換
 		var kept := first.habit()
 		check(kept > 0, "%s has something to remember (%d)" % [one[0], kept])
 		if is_instance_valid(first.get(&"cart")):
@@ -632,7 +635,7 @@ func _test_habit_kept() -> void:
 		again.restore_habit(kept)
 		await physics_frames(20)
 		check(again.habit() == kept, "%s comes back the way he was left (%d, then %d)" % [one[0], kept, again.habit()])
-		if one[0] != "shield_rusher":
+		if one[0] in ["drone", "ch2_escort"]:
 			check(again.reaction != null, "%s goes on with his other way of fighting" % one[0])
 		elif kept == 9:
 			check(not again.call(&"_guard_active"), "his shield is still gone")

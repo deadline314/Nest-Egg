@@ -1,6 +1,7 @@
 extends Enemy
 ## 切割者（近戰突進）
 ## 行為：巡邏 → 發現玩家後蹲伏蓄力（刀刃亮起、頭上驚嘆號）→ 朝玩家所在位置撲出一記斬擊 → 落地後有一段硬直。
+## 腰包破了的收帳打手（NE-649）：每砍一刀就再掉一疊錢，回頭彎腰撿起來才砍下一刀。錢從他自己的賞金裡扣，總數不變。
 ## 應對：撲出的瞬間用衝刺（無敵）穿過去、或跳起來閃開；在牠斬到你之前完美格擋會讓牠暈眩，可以直接終結；
 ##       落地硬直是輸出的空檔。數值：ability_speed = 水平速度，ability_time = 硬直秒數，ability_damage = 斬擊傷害。
 
@@ -8,8 +9,13 @@ const LEAP_VELOCITY := 210.0
 ## 蓄力期間前段追蹤玩家，最後這段比例鎖定方向（讓玩家有時間反應）。
 const LOCK_RATIO := 0.65
 const MIN_AIR_TIME := 0.12
+## 腰包破了之後，每一刀掉出多少。
+const SPILL := 3
 
 var _cooldown := 0.4
+var _leaking := false
+## 他掉在地上、還沒撿回來的錢。
+var spilled: Array[CreditPickup] = []
 
 
 func _setup_states() -> void:
@@ -61,6 +67,7 @@ func _leap_enter() -> void:
 
 
 func _leap_exit() -> void:
+	_drop_cash()
 	if contact != null:
 		contact.damage = data.contact_damage
 		contact.source_id = data.contact_source_id
@@ -78,6 +85,41 @@ func _recover_tick(delta: float) -> void:
 		_face_target()
 		_cooldown = _scaled_cooldown(data.attack_cooldown)
 		fsm.transition(&"patrol")
+		_go_after_cash()
+
+
+func habit() -> int:
+	return 1 if _leaking else 0
+
+
+## 腰包剛破，或離開再回來：撿得到的就先去撿。
+func restore_habit(_habit: int) -> void:
+	_leaking = true
+	if _wear != null:
+		var rule := _wear.already_broken(&"pouch")
+		if spilled.is_empty():  # 不是剛剛打破的：把破掉的腰包換上
+			PartReaction.wear_looks(self, rule)
+	_go_after_cash()
+
+
+## 落地那一下腰包又甩出一疊，掉在他身後。
+func _drop_cash() -> void:
+	var amount := mini(SPILL, data.credit_value + credits_moved)
+	if not _leaking or amount <= 0 or get_parent() == null:
+		return
+	credits_moved -= amount
+	var pile := CreditPickup.new()
+	pile.value = amount
+	Pickup.toss(get_parent(), pile, _center(), -facing * 26.0)
+	spilled.append(pile)
+	Fx.shards(_center(), Color(0.68, 0.74, 0.58), 5, 90.0, 0.9, 4.0)
+	Sfx.play(&"foley_paper", -5.0, 0.1)
+
+
+func _go_after_cash() -> void:
+	spilled = spilled.filter(func(pile: Variant) -> bool: return is_instance_valid(pile) and not (pile as CreditPickup).is_queued_for_deletion() and not (pile as CreditPickup).collected)
+	if _leaking and not spilled.is_empty() and reaction == null and not is_dying():
+		PartReaction.start(self, {"kind": "grab_cash", "pose": String(data.id), "cash": spilled, "fetch": true}, DamageInfo.new())
 
 
 ## 骨架外觀：蓄力時蹲伏、刀臂朝後上方；撲出時刀臂朝前。

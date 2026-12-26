@@ -3,6 +3,7 @@ class_name PartReaction
 extends RefCounted
 ## 打壞敵人身上某樣東西之後，只有他會做的事（NE-610）。一種反應一個檔案，放在 game/enemies/reactions/，
 ## 哪個敵人的哪個部位用哪一種寫在 data/combat/part_breaks.json 的 reaction（kind＝檔名，其餘是那種反應自己的設定）。
+## 演完就換一種打法的（NE-649）在 reaction 寫 habit：演完呼叫敵人的 restore_habit(那個數字)。
 ## 演的時候由它代替敵人自己的狀態機；演完把 enemy.reaction 清空，敵人照常打。一般情況下敵人身上沒有這個物件。
 
 const DIR := "res://game/enemies/reactions/%s.gd"
@@ -52,17 +53,26 @@ func tick(delta: float) -> void:
 func _change_looks() -> void:
 	var looks: Array = rule.get("looks", [])
 	while _next_look < looks.size() and _age >= float(looks[_next_look][0]):
-		var look: Array = looks[_next_look]
 		_next_look += 1
-		var part := enemy.rig.contact_part(StringName(str(look[1])))
-		var art: Dictionary = (RigLibrary.character(enemy.data.rig_skin).get("textures", {}) as Dictionary).get(str(look[2]), {})
-		if part == null or art.is_empty():
-			RigLibrary.report_once("look:%s:%s" % [enemy.data.id, look[1]], "[PartReaction] %s 的 looks 找不到零件 %s 或貼圖 %s，外觀不變" % [enemy.data.id, look[1], look[2]])
-			continue
-		part.texture = LitTextures.load_texture(RigLibrary.character_dir(enemy.data.rig_skin).path_join(str(art["file"])), Vector2i(RigLibrary.vec2(art["size"])))
-		for glow in part.get_children():  # 原圖的燈條不會剛好對上新圖
-			if glow is CanvasItem:
-				glow.visible = false
+		_wear_look(enemy, looks[_next_look - 1])
+
+
+## 早就壞了的（離開再回來）：一次換成最後的樣子。
+static func wear_looks(on: Enemy, spec: Dictionary) -> void:
+	for look: Array in spec.get("looks", []):
+		_wear_look(on, look)
+
+
+static func _wear_look(on: Enemy, look: Array) -> void:
+	var part := on.rig.contact_part(StringName(str(look[1])))
+	var art: Dictionary = (RigLibrary.character(on.data.rig_skin).get("textures", {}) as Dictionary).get(str(look[2]), {})
+	if part == null or art.is_empty():
+		RigLibrary.report_once("look:%s:%s" % [on.data.id, look[1]], "[PartReaction] %s 的 looks 找不到零件 %s 或貼圖 %s，外觀不變" % [on.data.id, look[1], look[2]])
+		return
+	part.texture = LitTextures.load_texture(RigLibrary.character_dir(on.data.rig_skin).path_join(str(art["file"])), Vector2i(RigLibrary.vec2(art["size"])))
+	for glow in part.get_children():  # 原圖的燈條不會剛好對上新圖
+		if glow is CanvasItem:
+			glow.visible = false
 
 
 func pose_progress() -> float:
@@ -105,6 +115,8 @@ func _go(phase: StringName, action: StringName = &"", seconds := 0.5) -> void:
 func _finish() -> void:
 	stop()
 	enemy.reaction = null
+	if rule.has("habit") and not enemy.is_dying():
+		enemy.restore_habit(int(rule["habit"]))
 
 
 ## 往 way 跑；前面沒路（牆、平台邊、通電的水）就停下並回傳 false。

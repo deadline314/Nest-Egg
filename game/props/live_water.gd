@@ -12,6 +12,8 @@ const WATER_HEIGHT := 3.0
 const SHOCK_HEIGHT := 7.0
 ## 站在通電的水裡，每隔幾秒被電一下。
 const SHOCK_EVERY := 0.5
+## 外殼絕緣、站在通電的水裡也沒事的受擊框所在的群組。
+const INSULATED := &"insulated"
 const WATER_COLOR := Color(0.32, 0.5, 0.62, 0.7)
 const LIVE_COLOR := Color(0.55, 0.9, 1.0)
 ## 大片的水面看得進去多深；離水邊多近開始變薄變淡（往兩側攤開，不是一刀切齊）。
@@ -46,7 +48,7 @@ var _rim := PackedColorArray()
 var _ripple_shade := PackedColorArray()
 
 
-## spares：回傳 true 的受擊框不受傷（例如穿絕緣靴的人）。
+## spares：回傳 true 的受擊框不受傷（例如穿絕緣靴的人）；沒寫的話，INSULATED 群組裡的機器不怕水裡的電。
 func setup(p_width: float, damage: int, source: StringName, spares := Callable()) -> void:
 	_ripple.resize(9)
 	_ripple_shade.resize(9)
@@ -64,8 +66,12 @@ func _make_shock(team: Combat.Team, damage: int, source: StringName, spares: Cal
 	box.environmental = true
 	box.repeat_every = SHOCK_EVERY
 	box.active = false
-	box.spares = spares
+	box.spares = spares if spares.is_valid() else _is_insulated
 	return box
+
+
+static func _is_insulated(hurtbox: Hurtbox) -> bool:
+	return (hurtbox.main if hurtbox.main != null else hurtbox).is_in_group(INSULATED)
 
 
 ## 觸電範圍在世界座標的矩形（測試與量測用）。

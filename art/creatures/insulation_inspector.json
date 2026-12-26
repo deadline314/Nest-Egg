@@ -60,6 +60,9 @@
     }
    ]
   },
+  "slack": {"channels": []},
+  "arm": {"channels": [{"part": "carriage", "prop": "x", "base": 0.0, "amp": 0.14, "freq": 14.0, "vfreq": 0.0}]},
+  "drag": {"channels": [{"part": "carriage", "prop": "rot", "base": 0.05, "amp": 0.012, "freq": 9.0, "vfreq": 0.0}]},
   "dead": {
    "channels": [
     {

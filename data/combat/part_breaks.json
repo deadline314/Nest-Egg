@@ -66,11 +66,11 @@
   },
   "insulation_inspector": {
    "probe": {"bones": ["probe"], "health": 0.4,
-    "reaction": {"kind": "short_out", "seconds": 1.8, "radius": 70, "damage": 1}}
+    "reaction": {"kind": "short_out", "seconds": 1.8, "radius": 70, "damage": 1, "habit": 1}}
   },
   "pump_inspector": {
    "valve": {"bones": ["body", "track", "wheel"], "behind": true, "health": 0.15,
-    "reaction": {"kind": "gas_rush", "seconds": 1.1, "push": 190, "damage": 2, "hole": [13, -11]}}
+    "reaction": {"kind": "gas_rush", "seconds": 1.1, "push": 190, "damage": 2, "hole": [13, -11], "habit": 1}}
   },
   "mimic": {
    "lid": {"bones": ["open", "lid", "tongue", "foot_front"], "health": 0.4,
@@ -118,7 +118,7 @@
   },
   "collector_brute": {
    "pouch": {"bones": ["hip"], "health": 0.28, "through": true,
-    "reaction": {"kind": "spill_cash", "pose": "collector_brute.clutch", "seconds": 1.3, "looks": [[0.0, "cash_pouch", "cash_pouch_torn"]], "share": 0.5, "piles": 3, "reach": 150,
+    "reaction": {"kind": "spill_cash", "pose": "collector_brute.clutch", "seconds": 1.3, "habit": 1, "looks": [[0.0, "cash_pouch", "cash_pouch_torn"]], "share": 0.5, "piles": 3, "reach": 150,
      "tempts": ["collector_brute", "collector_gunner"]}}
   },
   "collector_gunner": {
