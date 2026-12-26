@@ -16,7 +16,7 @@ const SKIP: Array[StringName] = [&"ch2_evidence_collection", &"ch2_market_reconc
 const AFTER := &"ch2_original_ledger_taken"
 const ART := "res://art/minigames/collector_round/%s.png"
 ## 每樣東西在世界裡多高（像素）。
-const HEIGHTS := {"ledger": 11.0, "receipt": 9.0, "list": 9.5, "token": 5.0, "basket": 17.0}
+const HEIGHTS := {"ledger": 11.0, "receipt": 9.0, "list": 9.5, "token": 5.0, "basket": 17.0, "notes": 5.0, "pouch": 10.0}
 ## 快過這個速度的腳步在雨小的時候聽得到（蹲著走是 60）。
 const NOISY := 72.0
 ## 站著走多快就聽得到；跟著他的步子走也算。
@@ -52,7 +52,7 @@ const FINGERS := {
 	&"ledger_hand": {"wrist": Vector2(175, 333), "scale": 0.0352, "over": "ledger_fingers"},   # over：手上夾得住東西的手指，畫在東西前面
 }
 ## 圖上的膚色是利息的，別人的手乘上這個。
-const SKIN := {&"ch2_window_clerk": Color(1.2, 1.36, 1.55), &"banyan": Color(0.81, 0.82, 0.81), &"ch2_hawker": Color(1.05, 1.07, 0.98)}
+const SKIN := {&"ch2_window_clerk": Color(1.2, 1.36, 1.55), &"banyan": Color(0.81, 0.82, 0.81), &"ch2_hawker": Color(1.05, 1.07, 0.98), &"resident": Color(0.93, 0.93, 0.95)}
 ## 手比利息小的人，捏著的手也照著縮小。
 const HAND_SIZE := {&"ch2_window_clerk": 0.72}
 ## 捏東西的指尖、帳本的中心離手腕多遠（手掌朝前時）。
@@ -204,7 +204,7 @@ func _physics_process(delta: float) -> void:
 		_npc = _find(str(_spec["npc"]))
 		if _npc != null:
 			_npc.set_meta(MapBubbles.LISTENED, true)
-		_home = _at()
+			_home = (_npc.cell.x + 0.5) * 16.0   # 進場短片可能正讓他從別的地方走過來
 		return
 	if state == State.OFF:
 		if not finished() and GameState.has_flag(STARTED) and not Story.is_cinematic_active():
@@ -795,7 +795,7 @@ func _item(id: String, who: NpcActor, hand: StringName) -> Sprite2D:
 	var sprite := _sprite(id, self)
 	if who != null:
 		who.give(sprite, hand)
-		_held[id] = {"who": who, "hand": hand, "off": Vector2.ZERO, "turn": 0.0, "open": 1.0}
+		_held[id] = {"who": who, "hand": hand, "off": Vector2.ZERO, "turn": 0.0, "open": 1.0, "art": id}
 	_items[id] = sprite
 	return sprite
 
@@ -906,20 +906,20 @@ func _clamp_book() -> void:
 
 
 ## 夾到腋下：遠側的手往回收，帳本跟著滑進上臂和身體中間。
-func _tuck_book() -> void:
+func _tuck_book(seconds := 0.6) -> void:
 	_reading_book = false
 	_release(_npc, &"front")
 	_npc.act(&"", UPRIGHT)
-	_npc.reach({"hand": "back", "space": "chest", "to": [TUCK_HAND.x, TUCK_HAND.y], "angle": TUCK_ANGLE, "time": 0.6})
+	_npc.reach({"hand": "back", "space": "chest", "to": [TUCK_HAND.x, TUCK_HAND.y], "angle": TUCK_ANGLE, "time": seconds})
 
 
 ## 從腋下拿到面前翻。
-func _open_book() -> void:
+func _open_book(seconds := 0.7) -> void:
 	_reading_book = true
 	_npc.act(&"", READ)
 	var side := Vector2(_npc.looks(), 1.0)
-	_reach(_npc, &"back", _npc.global_position + OPEN_HAND * side, 0.7, OPEN_ANGLE)
-	_pinch(_npc, &"front", _npc.global_position + OPEN_PAGE * side, 0.7, -0.5)
+	_reach(_npc, &"back", _npc.global_position + OPEN_HAND * side, seconds, OPEN_ANGLE)
+	_pinch(_npc, &"front", _npc.global_position + OPEN_PAGE * side, seconds, -0.5)
 
 
 func _carry() -> void:
@@ -941,7 +941,7 @@ func _carry() -> void:
 		var sprite: Sprite2D = _items[id]
 		sprite.global_position = at
 		sprite.rotation = turn * side.x
-		var size := float(HEIGHTS["receipt" if id == "kept" else id]) / sprite.texture.get_height()
+		var size := float(HEIGHTS[hold["art"]]) / sprite.texture.get_height()
 		sprite.scale = Vector2(size, size * open)
 
 

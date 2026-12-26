@@ -6690,7 +6690,7 @@ digests = Dictionary[String, String]({
 "res://data/levels/ch2_ali_home.tres": "742bb71c6d5111299208f0bb7b2b4b4ed95e34d52ab2289b65c1a133f0e18c1e",
 "res://data/levels/ch2_harbor_street.tres": "e5d9ea93bfd663414d667de535ac2177482e6c2c3f6444cea0586f2a0972366e",
 "res://data/levels/ch2_ledger_front.tres": "14ec4dd714afd70a1312744fed11fd1f1774c4f053bf5517fb85aa18cdede917",
-"res://data/levels/ch2_ledger_office.tres": "3f81cf9eec2b4f3fe906ef2776a88150d26538c59be4eeb4b1f153bdce00f097",
+"res://data/levels/ch2_ledger_office.tres": "a9a53075456336edb4afbd3bae7c7ea2e1120eeb518f632a74b61d28e70e1306",
 "res://data/levels/ch2_loading.tres": "4fb2c386f0668f0c2eb49d6373ee8a94b06a318e88738678e3d7aa1c14003900",
 "res://data/levels/ch2_lounge_front.tres": "c8cad2f5cf90796b1d67a8675b9a3a523a1d3b8699f52ad83f6fdff54e7c8cf3",
 "res://data/levels/ch2_market.tres": "5c0246551d4cedd6e5b25aab30cba903e58a2f05ac5dd6c1a0da79aa045e7271",

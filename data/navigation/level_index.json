@@ -141,7 +141,7 @@
 			"height": 24.0,
 			"id": "ch2_ledger_office",
 			"layout_path": "res://data/levels/ch2_ledger_office_map.json",
-			"sha256": "3f81cf9eec2b4f3fe906ef2776a88150d26538c59be4eeb4b1f153bdce00f097",
+			"sha256": "a9a53075456336edb4afbd3bae7c7ea2e1120eeb518f632a74b61d28e70e1306",
 			"tile_size": 16.0
 		},
 		{

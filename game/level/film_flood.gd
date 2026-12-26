@@ -1,7 +1,7 @@
 class_name FilmFlood
 extends Node2D
 ## 進場短片裡的一次潰水（NE-638 裝卸場）：對開的大鐵門先滲水、被撞響兩下，門閂斷了往兩邊滑開，水帶著紙箱衝出來，往右漫過整條貨道再退掉。
-## 整段照短片的秒數算，跳到哪一秒都是同一個樣子。演完留下散在地上的紙箱，之後每次進這一區都在（AreaFilm.leave_traces）。
+## 整段照短片的秒數算，跳到哪一秒都是同一個樣子。演完留下散在地上的紙箱和淺淺一層水，之後每次進這一區都在（AreaFilm.leave_traces）。
 ## 資料：{door 門中間是第幾格, at 第幾秒衝開, close 第幾秒開始關上, ground 地面在第幾列}
 
 const WATER := preload("res://game/level/film_flood_water.gd")
@@ -35,6 +35,10 @@ const KICK := 0.55
 const KICK_FROM := 60.0
 const KICK_SLOWS := 5.0
 const STRAY := 40.0
+## 踩在留下的水裡：每一步濺幾顆水珠、落地濺幾顆；水面只算鏡頭附近這麼寬。
+const STEP_DROPS := 3
+const LAND_DROPS := 9
+const AROUND := 60.0
 
 var _spec: Dictionary
 var _time := 0.0
@@ -48,6 +52,10 @@ var _doors: Node2D
 var _panels: Array[Texture2D] = []
 var _corner := Vector2.ZERO
 var _splashed := -1.0
+var _plate: WallPlate
+var _whole := Vector2.ZERO
+var _wading := false
+var _falling := 0.0
 
 
 static func problem_in(raw: Variant) -> String:
@@ -72,8 +80,7 @@ static func create(spec: Dictionary) -> FilmFlood:
 	return flood
 
 
-## 開演：接上牆面的門與水。
-func open(walls: BackWall) -> void:
+func _fill() -> void:
 	_water = WATER.new()
 	_water.middle = _middle
 	_water.half = HALF
@@ -85,8 +92,16 @@ func open(walls: BackWall) -> void:
 	add_child(_water)
 	var behind := _layer(WorldLayers.TERRAIN + 1)
 	_water.setup(behind, _layer(WorldLayers.ABOVE_CHARACTERS))
+	_water.set_plain(LightQuality.tier() == LightQuality.Tier.LOW)
+	_water.body_x = -9999.0
+
+
+## 開演：接上牆面的門與水。
+func open(walls: BackWall) -> void:
+	_fill()
 	if walls == null:
 		return
+	_plate = walls.plate
 	var column := int((float(_spec["door"]) - 1.0) / BackWall.PANEL_TILES)
 	var modules: Array = walls.geometry.modules[column] if column < walls.geometry.modules.size() else []
 	if modules.is_empty() or str(modules[0]["path"]).get_file() != CLOSED[0]:
@@ -127,13 +142,15 @@ func show_at(time: float, delta: float) -> void:
 		_doors.queue_redraw()
 
 
-## 水退光、門關好，紙箱停在最後的地方。
+## 水退到只剩淺淺一層、門關好，紙箱停在最後的地方。
 func rest() -> void:
 	_resting = true
-	if _water != null:
-		_water.close()
-		_water.queue_free()
-		_water = null
+	if _water == null:
+		_fill()
+	_water.since = INF
+	_whole = _water.view
+	if not EventBus.footfall.is_connected(_stepped):
+		EventBus.footfall.connect(_stepped)
 	if is_instance_valid(_doors):
 		_doors.queue_free()
 	_cartons = _cartons.filter(func(carton: Dictionary) -> bool: return carton["stays"])
@@ -145,6 +162,7 @@ func _physics_process(delta: float) -> void:
 	if not _resting or level == null or not is_instance_valid(level.player):
 		return
 	var player := level.player
+	_wade(player)
 	var kicks := player.is_on_floor() and absf(player.velocity.x) > KICK_FROM and absf(player.global_position.y - _ground) < CARTON.y
 	var moved := false
 	for carton in _cartons:
@@ -159,6 +177,40 @@ func _physics_process(delta: float) -> void:
 				carton["slide"] = 0.0
 	if moved:
 		queue_redraw()
+
+
+## 留在地上的水：只算鏡頭看得到的那一段，整灘在鏡頭外就停著。
+func _process(delta: float) -> void:
+	if not _resting or _water == null:
+		return
+	var seen := get_viewport().get_canvas_transform().affine_inverse() * get_viewport_rect()
+	var from := maxf(_whole.x, snappedf(seen.position.x - AROUND, WATER.STEP))
+	var to := minf(_whole.y, snappedf(seen.end.x + AROUND, WATER.STEP))
+	var shows := to - from > WATER.STEP and seen.end.y > _ground - AROUND and seen.position.y < _ground + AROUND
+	for layer: Node2D in [_water._back, _water._front]:
+		layer.visible = shows
+	if shows:
+		_water.view = Vector2(from, to)
+		_water.advance(delta, get_viewport().get_canvas_transform().get_scale().y / get_viewport_rect().size.y)
+
+
+## 她踩在水裡：腳步變成水聲，跳下來濺得比較大。只有聲音和水花，不影響跑跳。
+func _wade(player: Player) -> void:
+	var depth := _water.depth_at(player.global_position.x) if absf(player.global_position.y - _ground) < 4.0 else 0.0
+	var wading := depth > 1.0
+	if wading and not _wading and _falling > 120.0:
+		_water.splash(Vector2(player.global_position.x, _ground - depth), player.velocity.x * 0.4, LAND_DROPS)
+		Sfx.play(&"land_wet", -6.0)
+	if wading != _wading:
+		_wading = wading
+		player.surface_override = &"wet" if wading else &""
+	_falling = player.velocity.y
+	_water.body_x = player.global_position.x if wading else -9999.0
+
+
+func _stepped(at: Vector2, loudness: float) -> void:
+	if _wading:
+		_water.splash(Vector2(at.x, _ground - _water.depth_at(at.x)), randf_range(-70.0, 70.0) * loudness, STEP_DROPS)
 
 
 func resting_places() -> Array:
@@ -205,13 +257,13 @@ func _draw_carton(on: Node2D, carton: Dictionary, moved: float) -> void:
 		angle += clampf(float(carton["slide"]) * 0.0025, -0.2, 0.2)
 	else:
 		depth = _water.depth_at(x)
-		var afloat := clampf(depth / 9.0, 0.0, 1.0)
+		var afloat := clampf((depth - WATER.LEFT) / 9.0, 0.0, 1.0)
 		# 從門裡堆著的高度掉下來，碰到水面就浮著；不會比門還高。
 		bottom = minf(minf(floor_at, _ground - depth + size.y * 0.4), _ground - float(carton["high"]) + FALL * moved * moved)
 		angle += float(carton["spin"]) * exp(-moved / 0.8) + sin(_time * 2.6 + float(carton["phase"])) * 0.16 * afloat
 	var reach := absf(cos(angle)) * size.y + absf(sin(angle)) * size.x
 	var tone := lerpf(0.5, 0.74, carton["lane"])
-	if depth < 1.0 and moved > 1.0:
+	if depth <= WATER.LEFT + 0.1 and moved > 1.0:
 		on.draw_texture_rect(LightKit.soft_texture(), Rect2(x - size.x * 0.62, floor_at - 2.5, size.x * 1.24, 5.0), false, Color(0.0, 0.0, 0.0, 0.5))
 	on.draw_set_transform(Vector2(x, bottom - reach * 0.5), angle, Vector2(-1.0 if carton["flip"] else 1.0, 1.0))
 	on.draw_texture_rect_region(_art, Rect2(-size * 0.5, size), Rect2(float(carton["kind"]) * _art.get_width() / CARTON_KINDS, 0.0, float(_art.get_width()) / CARTON_KINDS, _art.get_height()), Color(tone, tone * 0.98, tone * 1.04))
@@ -261,8 +313,9 @@ func _draw_doors() -> void:
 				_draw_stacked(carton)
 	for i in 2:
 		var leaf := Rect2(_corner + Vector2(i * PIXELS * TILE, 0.0) + LEAVES[i].position / PIXELS, LEAVES[i].size / PIXELS)
-		leaf.position.x += gap * (-1.0 if i == 0 else 1.0)
-		_doors.draw_texture_rect_region(_panels[i], leaf, LEAVES[i])
+		var slid := Vector2(gap * (-1.0 if i == 0 else 1.0), 0.0)
+		if _plate == null or not _plate.draw_part(_doors, leaf, slid):   # 地圖那面牆整張重畫過：門板就是牆上那一扇，不換圖
+			_doors.draw_texture_rect_region(_panels[i], Rect2(leaf.position + slid, leaf.size), LEAVES[i])
 
 
 func _draw_stacked(carton: Dictionary) -> void:

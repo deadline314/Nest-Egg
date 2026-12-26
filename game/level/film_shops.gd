@@ -1,15 +1,17 @@
 class_name FilmShops
 extends Node2D
-## 進場短片裡的一排店（NE-638 市集）：鐵門一扇接一扇拉起、店裡的燈亮，之後又一間一間熄掉。
-## 每一間是 [從左邊數第幾格, 幾秒開始拉, 拉到多高（1＝全開）, 幾秒熄燈]；是哪一種店看那一格牆面用的圖。
+## 進場短片裡的一排店（NE-638 市集）：一間一間來，鐵門捲上去、店裡的燈泡亮、門口的燈籠一顆接一顆亮，做完才輪到下一間。樓上的燈不動。
+## 每一間是 [從左邊數第幾格, 幾秒開始拉, 拉到多高（1＝全開）]；是哪一種店看那一格牆面用的圖。什麼時候熄由收錢的人決定（darken）。
 ## 掛在 BackWall 底下，和牆面受同樣的光；演完整個拿掉，留下的就是平常的店。
 
 const TILE := 16.0
 const ART := "res://art/environment/facades/"
 ## 牆面圖是世界的幾倍大。
 const PIXELS := 4.0
-const RAISE := 0.75
-const LIGHT_UP := 0.35
+const RAISE := 0.42
+## 門開始拉以後幾秒，燈泡才亮。
+const LIGHT_AFTER := 0.34
+const LIGHT_UP := 0.12
 const GO_DARK := 0.22
 const LAMP := Color(1.0, 0.7, 0.4)
 const LAMP_STRENGTH := 0.1
@@ -27,16 +29,14 @@ const SHOPS := {
 	"street_stall_g4.png": {"open": Rect2(40, 40, 412, 238), "front": "stall_front_c.png"},
 }
 
-## 紅燈籠的正中央（牆面圖的像素）：店門口的一串，和樓上陽台外面那一串。門拉起來之後一顆接一顆亮。
+## 紅燈籠的正中央（牆面圖的像素）：店門口的一串，燈泡亮了以後一顆接一顆亮。
 const LANTERNS := {
 	"stall_front_a.png": [Vector2(15, 93)],
 	"stall_front_b.png": [],
 	"stall_front_c.png": [Vector2(10, 66), Vector2(70, 78), Vector2(148, 86), Vector2(230, 89), Vector2(305, 86), Vector2(374, 78)],
-	"street_stall_b2.png": [Vector2(70, 112), Vector2(141, 114), Vector2(182, 128), Vector2(228, 133)],
-	"street_stall_b3.png": [Vector2(34, 130), Vector2(92, 114), Vector2(151, 103), Vector2(205, 86)],
 }
-const LANTERN_AFTER := 0.45
-const LANTERN_STEP := 0.09
+const LANTERN_AFTER := 0.46
+const LANTERN_STEP := 0.04
 const LANTERN_CORE := Color(1.0, 0.42, 0.2, 0.55)
 const LANTERN_HALO := Color(1.0, 0.3, 0.14, 0.16)
 
@@ -79,15 +79,11 @@ func _claim(walls: BackWall, rows: Array) -> void:
 		var lanterns: Array[Vector2] = []
 		for at: Vector2 in LANTERNS[look["front"]]:
 			lanterns.append(front_at + at / PIXELS)
-		for beside in 2:
-			for module: Dictionary in walls.geometry.modules[col + beside] if col + beside < walls.geometry.modules.size() else []:
-				for at: Vector2 in LANTERNS.get(str(module["path"]).get_file(), []):
-					lanterns.append((module["rect"] as Rect2).position + at / PIXELS)
 		_shops.append({
 			"lanterns": lanterns, "goods": goods,
 			"open": Rect2(corner + open.position / PIXELS, open.size / PIXELS),
 			"front": walls.lit_texture(ART + str(look["front"]), Vector2i(16, 16)), "front_at": front_at,
-			"ground": (modules[0]["rect"] as Rect2).end.y, "up": float(row[1]), "to": float(row[2]), "dark": float(row[3])})
+			"ground": (modules[0]["rect"] as Rect2).end.y, "at": float(row[0]), "up": float(row[1]), "to": float(row[2]), "dark": INF})
 
 
 func _ready() -> void:
@@ -113,6 +109,18 @@ func show_at(time: float) -> void:
 	_spill.queue_redraw()
 
 
+## 從左邊數第 at 格那一間現在熄燈。
+func darken(at: float) -> void:
+	for shop in _shops:
+		if shop["at"] == at:
+			shop["dark"] = minf(shop["dark"], _time)
+
+
+## 那一間的門拉起來、燈也亮了沒有；沒有這一間就當作開著。
+func open_at(at: float) -> bool:
+	return _shops.all(func(shop: Dictionary) -> bool: return shop["at"] != at or lit(shop) >= 1.0 or _time > shop["dark"])
+
+
 ## 0＝關著、1＝全開：先頓一下，再一口氣捲上去，到頂時彈一小下。
 func raised(shop: Dictionary) -> float:
 	var t := clampf((_time - float(shop["up"])) / RAISE, 0.0, 1.0)
@@ -121,7 +129,7 @@ func raised(shop: Dictionary) -> float:
 
 ## 燈有多亮：門一離地就亮，熄的時候閃一下才滅。
 func lit(shop: Dictionary) -> float:
-	var on := clampf((_time - float(shop["up"]) - 0.1) / LIGHT_UP, 0.0, 1.0)
+	var on := clampf((_time - float(shop["up"]) - LIGHT_AFTER) / LIGHT_UP, 0.0, 1.0)
 	var off := clampf((_time - float(shop["dark"])) / GO_DARK, 0.0, 1.0)
 	return on * (1.0 if off <= 0.0 else 0.0 if off >= 1.0 or (off > 0.3 and off < 0.55) else 0.6)
 

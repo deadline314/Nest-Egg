@@ -2409,7 +2409,7 @@ func _test_doors() -> void:
 		"door looks follow the area")
 	var level := await start_level(level_data())
 	# 單扇門可以指定外觀（NE-462）：寫了就用那一扇的，寫錯的退回區域的外觀。
-	for case: Array in [[&"iron_gate", "iron_gate"], [&"no_such_look", "steel"]]:
+	for case: Array in [[&"old_iron", "old_iron"], [&"no_such_look", "steel"]]:
 		var gate_data := PortalData.new()
 		gate_data.id = StringName("ne462_" + String(case[0]))
 		gate_data.width = 28
@@ -2439,7 +2439,7 @@ func _test_doors() -> void:
 	level.add_child(street)
 	check(street._art != null and street._art.flip_h and street._art.texture == FixtureArt.texture(&"exit_sign_side"), "a street exit has a real sign that points left")
 	street.queue_free()
-	check(family_look == &"iron_gate", "the ledger office's family exit is the S13 stage's chained iron gate (%s)" % family_look)
+	check(family_look == &"old_iron", "the ledger office's family exit is the S13 stage's old iron door (%s)" % family_look)
 	var doors := {}
 	for state: StringName in [Portal.STATE_OPEN, Portal.STATE_LOCKED, Portal.STATE_STORY]:
 		var data := PortalData.new()

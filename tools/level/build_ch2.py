@@ -145,7 +145,7 @@ PORTALS = {
     'ⅲ': dict(id='office_front', to=AREA('ledger_front'), target='front_office', mode=0, prompt='{interact} 回前室', style='door', w=28, h=56),
     'ⅳ': dict(id='office_family', to=AREA('market_gate'), target='gate_family', mode=0, prompt='{interact} 走家屬出口到市集電話亭', style='door', w=28, h=56,
               requires='ch2_egret_transport_done', locked='先撐開家屬出口。',
-              look='iron_gate'),   # 過場舞台 S13 的家屬出口：加鍊子的鐵柵門（NE-462）
+              look='old_iron'),   # 和過場舞台 S13 同一扇舊鐵門（NE-638）
     # 阿梨小廚房的後窗（NE-299）：和公眾攤道雨棚上層的「market_roof」互通
     '⇥': dict(id='home_roof', to=AREA('market'), target='market_roof', mode=0, prompt='{interact} 從後窗爬到雨棚上', style='door', w=24, h=44),
     # 復原館外

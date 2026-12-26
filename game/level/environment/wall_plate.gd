@@ -118,6 +118,17 @@ func _refresh_normals() -> void:
 			cell.take()
 
 
+## 把牆上的一塊挪開 by 再畫一次（短片裡滑開的門）；那一塊有還沒載入的就不畫，回傳 false。
+func draw_part(canvas: CanvasItem, area: Rect2, by: Vector2) -> bool:
+	var under := _cells.filter(func(cell: _Cell) -> bool: return cell.rect.intersects(area))
+	if under.is_empty() or under.any(func(cell: _Cell) -> bool: return cell.texture == null):
+		return false
+	for cell: _Cell in under:
+		var part := cell.rect.intersection(area)
+		canvas.draw_texture_rect_region(cell.texture, Rect2(part.position + by, part.size), Rect2((part.position - cell.rect.position) * PX, part.size * PX))
+	return true
+
+
 ## 現在在記憶體裡的塊數（量測與測試用）。
 func held() -> int:
 	return _cells.reduce(func(sum: int, cell: _Cell) -> int: return sum + int(cell.texture != null), 0)

@@ -66,7 +66,9 @@ def main():
     for im in [frame,frame_n]:
         a=np.array(im);a[:,34:236,3]=0;im.paste(Image.fromarray(a))
     publish('exit_frame',frame,frame_n)
-    publish('exit_panel',*masked('gate',(32,44,238,449)))
+    # 門板是另外畫的舊鐵門，和地圖上的家屬出口同一扇（tools/assets/old_iron_door.py）。
+    panel=ROOT/config['output']/(config['prefix']+'exit_panel.png')
+    publish('exit_panel',Image.open(panel).convert('RGBA'),Image.open(panel.with_name(panel.stem+'_n.png')).convert('RGBA'))
     publish('exit_sill',*masked('bed',(120,128,420,137)))
     target=ROOT/config['output']
     for name,im in outputs.items():

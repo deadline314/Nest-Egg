@@ -90,8 +90,8 @@
     "ch2_ledger_front.front_loading": "steel",
     "ch2_ledger_front.front_office": "stairs_up",
     "ch2_ledger_office.office_front": "stairs_down",
-    "ch2_ledger_office.office_family": "iron_gate",
-    "ch2_market_gate.gate_family": "iron_gate",
+    "ch2_ledger_office.office_family": "old_iron",
+    "ch2_market_gate.gate_family": "old_iron",
     "ch3_plaza.plaza_street": "wood",
     "ch3_pawnshop.pawn_front": "wood",
     "ch3_mezzanine.mezz_lift": "goods_lift",
@@ -242,20 +242,24 @@
         "locked": "door_locked"
       }
     },
-    "iron_gate": {
-      "frame": "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__exit_frame.png",
-      "leaf": "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__exit_panel.png",
+    "old_iron": {
+      "frame": "res://art/environment/scene_props/door_parts/door_parts__old_iron_frame.png",
+      "leaf": "res://art/environment/scene_props/door_parts/door_parts__old_iron_leaf.png",
       "opening": [
-        0.126,
-        0.07,
-        0.896,
-        0.93
+        0.1648,
+        0.1147,
+        0.7994,
+        0.9503
       ],
       "lamp": [
         0.5,
-        0.04
+        0.095
       ],
-      "motion": "slide",
+      "size": [
+        36.4,
+        72.4
+      ],
+      "motion": "swing",
       "hinge": "left",
       "sounds": {
         "open": "door_steel_open",

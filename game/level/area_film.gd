@@ -14,7 +14,8 @@ extends Node2D
 ##   slings   {from, to, until}：捲揚機（props 第幾個）和貨（props 第幾個）之間的鋼索與吊具，到第幾秒斷；斷了吊具落在貨頂上
 ##   actors   [{enemy, at, part}, …] 敵人露一下臉：第幾秒開始，part 照 enemy_entrance.gd 的 cameo
 ##            寫 under（props 第幾個）的話不是一個人：那件東西經過誰頭上，誰就演這一段（停下來抬頭看）
-##   shops    [[格, 秒, 開多高, 熄燈的秒], …] 牆面上的店把鐵門拉起來、開燈，見 film_shops.gd
+##   shops    [[格, 秒, 開多高], …] 牆面上的店把鐵門拉起來、開燈，見 film_shops.gd
+##   rent     收帳人沿街收錢，收完一間那一間才熄燈，要和 shops 一起寫，見 film_rent.gd
 ##   flood    {door, at, close, ground} 牆上的大滑門被水衝開，紙箱跟著沖出來，見 film_flood.gd；演完紙箱留在地上
 ##   lift     {ride, cloud, fade} 搭玻璃電梯穿過雲上來，停在她平常進來的地方，見 film_lift.gd
 ##   pump     泵室的集水槽與葉輪，平常也在關卡裡，見 pump_sump.gd
@@ -34,7 +35,7 @@ signal ended
 const DIR := "res://data/area_films"
 const SEEN := "seen_area_%s"
 const TRACKS := {"sounds": 3, "shakes": 3, "dust": 5, "sparks": 4}
-const LENGTH_MAX := 20.0
+const LENGTH_MAX := 26.0
 const FADE := 0.35
 ## 小區：拉出去、停著看、推回來各幾秒。
 const GLANCE := [0.9, 1.5, 1.2]
@@ -96,6 +97,7 @@ var _over := false
 var _view := Rect2()
 var _slings := Node2D.new()
 var _shops: FilmShops
+var _rent: FilmRent
 var _flood: FilmFlood
 var _lift: FilmLift
 var _tower: StationTower
@@ -220,9 +222,13 @@ static func problem_in(raw: Variant) -> String:
 			return "props 第 %d 個的 after 要是秒數" % (i + 1)
 		if (row["path"] as Array).is_empty() or row["path"][-1].slice(1) != [0.0, 0.0, 0.0]:
 			return "props 第 %d 個的 path 最後一筆要回到 0, 0, 0" % (i + 1)
-	var shops := _rows_problem((raw.get("shops", []) as Array).map(func(row: Variant) -> Variant: return row.slice(1) if row is Array else row) if raw.get("shops", []) is Array else null, 3, length)
+	var shops := _rows_problem((raw.get("shops", []) as Array).map(func(row: Variant) -> Variant: return row.slice(1) if row is Array else row) if raw.get("shops", []) is Array else null, 2, length)
 	if shops != "":
 		return "shops %s" % shops
+	if raw.has("rent"):
+		var rent := FilmRent.problem_in(raw["rent"])
+		if rent != "" or not raw.has("shops"):
+			return rent if rent != "" else "rent 要和 shops 一起寫"
 	var people: Variant = raw.get("people", [])
 	if not people is Array:
 		return "people 要是清單"
@@ -359,6 +365,8 @@ func _ready() -> void:
 	_claim_people()
 	if spec.has("shops") and _level._back_wall != null:
 		_shops = FilmShops.attach(_level._back_wall, spec["shops"])
+		if spec.has("rent"):
+			_rent = FilmRent.start(_level, spec["rent"], _shops)
 	if spec.has("flood"):
 		_flood = FilmFlood.create(spec["flood"])
 		_level.add_child(_flood)
@@ -444,6 +452,8 @@ func _step(delta: float) -> void:
 	_direct()
 	if _shops != null:
 		_shops.show_at(time)
+	if _rent != null:
+		_rent.show_at(time, delta)
 	if _flood != null:
 		_flood.show_at(time, delta)
 	if _arms != null:
@@ -660,6 +670,8 @@ func _put_back() -> void:
 				actor.turn_holding(person["facing"])
 			actor.global_position = person["home"]
 			actor.turn(person["facing"])
+	if is_instance_valid(_rent):
+		_rent.done()
 	if is_instance_valid(_shops):
 		_shops.queue_free()
 	if is_instance_valid(_flood):

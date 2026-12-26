@@ -6,6 +6,7 @@ extends EnemySuiteBase
 const WAREHOUSE := "res://data/levels/ch1_warehouse.tres"
 const STALL := "res://data/levels/ch1_stall.tres"
 const LOADING := "res://data/levels/ch2_loading.tres"
+const MARKET := "res://data/levels/ch2_market.tres"
 const EDGE := "res://data/levels/ch3_glass_edge.tres"
 const PUMP := "res://data/levels/ch3_pump.tres"
 const GRAY := "res://data/levels/ch5_gray_path.tres"
@@ -28,6 +29,7 @@ func run() -> void:
 	await _test_story_takes_over()
 	await _test_reduced()
 	await _test_flood()
+	await _test_market()
 	await _test_lift()
 	await _test_pump()
 	await _test_arms()
@@ -71,6 +73,9 @@ func _test_data() -> void:
 	var dry := good.duplicate(true)
 	dry["flood"] = {"door": 20.0, "at": 9.0, "close": 3.0, "ground": 36.0}
 	check(AreaFilm.problem_in(dry).contains("flood"), "the flood door cannot close before it opens")
+	var unpaid := (JSON.parse_string(FileAccess.get_file_as_string(AreaFilm.DIR + "/ch2_market.json")) as Dictionary)
+	unpaid["rent"]["stops"][0].erase("payer")
+	check(AreaFilm.problem_in(unpaid).contains("rent"), "a stall where nobody pays is named")
 	var still := (JSON.parse_string(FileAccess.get_file_as_string(AreaFilm.DIR + "/ch3_pump.json")) as Dictionary)
 	still["pump"].erase("flag")
 	check(AreaFilm.problem_in(still).contains("pump"), "a pump that nothing can turn on is named")
@@ -242,15 +247,21 @@ func _test_flood() -> void:
 		dry_feet = dry_feet and flood._water.depth_at(level.player.global_position.x) <= 0.0
 	check(widest >= 1.0 and wet > 20.0, "the door flies open and the water comes out (%.2f, %.0f px)" % [widest, wet])
 	check(dry_feet, "it runs out before it reaches her")
-	check(flood._water == null and level.player.health.current == health, "no water is left and nobody got hurt")
+	var deep := flood._water.depth_at(flood._middle + 200.0)
+	check(deep > 1.0 and deep < 5.0 and level.player.health.current == health, "a thin sheet of water stays and nobody got hurt (%.1f px)" % deep)
+	check(flood._plate == level._back_wall.plate and flood._plate != null, "the door that slides is the one painted on the wall")
 	var left := flood.resting_places()
 	check(left.size() == FilmFlood.STAY, "the cartons stay on the ground")
 	await end_level(level)
 	film = await _enter_again(LOADING, &"loading_market")
 	flood = level.get_node_or_null(^"FilmFlood") as FilmFlood
-	check(film == null and flood != null and flood.resting_places() == left and flood._water == null, "coming back, the same cartons lie in the same places")
+	check(film == null and flood != null and flood.resting_places() == left and is_equal_approx(flood._water.depth_at(flood._middle + 200.0), deep), "coming back, the same cartons and the same water are there")
 	Input.action_press(&"move_right")
-	await physics_frames(150)
+	var waded := false
+	for i in 150:
+		await physics_frames(1)
+		waded = waded or flood._wading and level.player.surface_override == &"wet"
+	check(waded and level.player.velocity.x > level.player.tuning.run_speed * 0.8, "she runs through it at full speed, her steps sound wet")
 	Input.action_release(&"move_right")
 	await physics_frames(60)
 	var strayed := 0.0
@@ -265,8 +276,63 @@ func _test_flood() -> void:
 	press.pressed = true
 	film._input(press)
 	flood = level.get_node_or_null(^"FilmFlood") as FilmFlood
-	check(film._over and flood.resting_places() == left and flood._water == null, "skipping in the middle of the wave leaves the same")
+	check(film._over and flood.resting_places() == left and is_equal_approx(flood._water.depth_at(flood._middle + 200.0), deep), "skipping in the middle of the wave leaves the same")
 	await end_level(level)
+
+
+## 攤子一間一間亮；收帳人每一間都拿到錢、記完帳、走開，那一間才暗。演完和跳過都回到平常。
+func _test_market() -> void:
+	var film := await _enter(MARKET, &"market_gate")
+	check(film != null and film._rent != null, "the first visit to the market plays its film")
+	if film == null or film._rent == null:
+		return
+	var rent := film._rent
+	var walker := rent._npc
+	var home := rent._home
+	var stops: Array = rent._film["stops"]
+	var lit := {}
+	var paid := {}
+	var early := ""
+	for i in 1700:
+		await physics_frames(1)
+		if not is_instance_valid(film) or film._over:
+			break
+		for shop: Dictionary in film._shops._shops:
+			if not lit.has(shop["at"]) and film._shops.lit(shop) >= 1.0:
+				lit[shop["at"]] = film.time
+		for n in stops.size():
+			var held: Dictionary = rent._held.get(rent._money(n), {})
+			if held.get("who") == walker:
+				paid[n] = true
+			for shop: Dictionary in film._shops._shops:
+				if shop["at"] == stops[n]["shop"] and shop["dark"] < INF and not paid.has(n):
+					early = "shop %d" % shop["at"]
+	var times := lit.values()
+	var steps := range(1, times.size()).map(func(n: int) -> float: return times[n] - times[n - 1])
+	check(lit.size() == stops.size() and lit.keys() == _sorted(lit.keys()) and steps.min() > 0.4, "the shops light up one after another, left to right (%s)" % [times])
+	check(paid.size() == stops.size() and early == "", "he is paid at all %d stalls before each goes dark (%d, %s)" % [stops.size(), paid.size(), early])
+	check(not is_instance_valid(rent) or rent._darkened == stops.size(), "every stall has gone dark by the end")
+	await physics_frames(3)
+	check(is_instance_valid(walker) and is_equal_approx(walker.global_position.x, home) and not walker.occupied, "he ends up where the map has him")
+	check(level.find_child("FilmRent", true, false) == null and level.get_tree().get_nodes_in_group(NpcActor.GROUP).all(func(who: NpcActor) -> bool: return not String(who.data.id).begins_with("film_") or who.is_queued_for_deletion()), "nothing made for the film is left")
+	await end_level(level)
+	film = await _enter(MARKET, &"market_gate")
+	await physics_frames(500)
+	walker = film._rent._npc
+	home = film._rent._home
+	var press := InputEventAction.new()
+	press.action = &"ui_cancel"
+	press.pressed = true
+	film._input(press)
+	await physics_frames(30)
+	check((not is_instance_valid(film) or film._over) and is_equal_approx(walker.global_position.x, home) and not walker.occupied, "skipping halfway puts him back too")
+	await end_level(level)
+
+
+func _sorted(list: Array) -> Array:
+	var copy := list.duplicate()
+	copy.sort()
+	return copy
 
 
 ## 電梯穿過雲上來：只有搭電梯進來才演；演完、跳過，關卡的燈、鏡頭邊界與她身上的顏色都回到平常。

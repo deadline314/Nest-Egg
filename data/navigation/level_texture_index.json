@@ -1429,7 +1429,7 @@
 		},
 		"res://data/levels/ch2_ledger_office.tres": {
 			"layout": "res://data/levels/ch2_ledger_office_map.json",
-			"level_sha256": "3f81cf9eec2b4f3fe906ef2776a88150d26538c59be4eeb4b1f153bdce00f097",
+			"level_sha256": "a9a53075456336edb4afbd3bae7c7ea2e1120eeb518f632a74b61d28e70e1306",
 			"layout_sha256": "4203d542cc81afc27726bd19749737968c0b5a7db0528c97d71f4fa57c0f6446",
 			"paths": {
 				"res://art/environment/scene_props/yong_hideout/yong_hideout__xiaowei_bed.png": true,
