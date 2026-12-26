@@ -136,7 +136,7 @@ def note_steps():
         # 鷺來電
         sfx("phone_ring", -16), wait(0.6),
         _reach(EARPIECE, time=0.5), wait(0.2),   # 按著耳機聽
-        say("egret", "妳起床了嗎？我已經在病房外面的櫃檯了。……沒關係，妳慢慢過來就好。"),
+        say("egret", "妳起床了嗎？我已經在病房外面的櫃檯了。沒關係，妳慢慢過來就好。"),
         _let_go(0.5), wait(0.4),
         # 看一眼門邊的傘桶，沒有拿
         dict(cam(**SHOT_SHOP, t=1.4, feet=FEET), wait=False),

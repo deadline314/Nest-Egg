@@ -28,7 +28,7 @@ def add_ward_letter(source, dispatch, consent: str, collected: str):
     source.add("ch4_t_read_linden_letter", "15", (
         ("ward_letter", "妳想知道我的事，就去市集找榕伯，他一定會說我翻過他的攤子。復原館有一個阿梨，她煮的湯很好喝。"),
         ("ward_letter", "當舖的老K嘴巴很硬，妳要多問他幾次。還有一個，是那天幫妳辦住院的護理員。"),
-        ("ward_letter", "他們講的一定都不一樣，妳喜歡哪一個就信哪一個。"),
+        ("ward_letter", "他們一定都會講我壞話，妳聽一半就好。"),
     ), when=available, options=(
         Option("note", "把四個地方抄進自己的筆記。", "ch4_t_note_linden_witnesses", "信留在棠的床頭櫃。", when=negate(flag(WITNESS_NOTED))),
         Option("leave", "把信放回棠伸手拿得到的地方。", None, "下次回病房還能再問。"),
@@ -41,5 +41,5 @@ def add_ward_letter(source, dispatch, consent: str, collected: str):
     dispatch["ward_scarf"] = [WARD_SCARF]
     source.add(WARD_SCARF, "15", (
         ("rin", "圍巾上面沒有名字，只有寫床號。"),
-        ("rin", "……摸起來還溫溫的，剛剛應該有人拿過。"),
+        ("rin", "摸起來還溫溫的，剛剛應該有人拿過。"),
     ), mode="animated", completion=(set_flag(SCARF_SEEN),), repeats=True)

@@ -24,8 +24,8 @@ DOCUMENT = {
 # 戰鬥中他說的話：同一步被打斷過一次的下一輪、卡住重複時、關門時、每解開一條安全帶、去吃飯與回來。
 LINES = {
     "stutter_call": "下一位……下、下一位……", "stutter_scan": "我再幫您……再幫您……", "stutter_pass": "可以了……可、可以了……",
-    "stuck_call": "下一位請到門口。……下一位請到門口。", "stuck_scan": "我再幫您查一次。……我再幫您查一次。",
-    "stuck_pass": "可以了，您請進。……可以了，您請進。",
+    "stuck_call": "下一位請到……，下一位請到門口。", "stuck_scan": "我再幫您……，我再幫您查一次。",
+    "stuck_pass": "可以了，您……，您請進。",
     "noon": "十二點了，不好意思，我去吃個飯。", "back": "讓您久等了。請問您有預約嗎？",
     "closing": "要關門了，請您往後站一點，小心夾到手。",
     "strap_1": "不好意思，要麻煩您再等我一下。", "strap_2": "這條好緊喔……我年紀大了，手沒什麼力氣。",
@@ -54,12 +54,12 @@ def install(source, dispatch) -> None:
         ("janus", "三十七號，請您到這邊來。"),
         ("rin", "我不是三十七號，我叫凜。"),
         ("janus", "凜小姐，好，我幫您寫上去了。"),
-        ("janus", "……三十七號，請您到這邊來。")), mode="bubbles")
+        ("janus", "三十七號……，請您到這邊來。")), mode="bubbles")
     source.add("ch3_b_janus_pinned", "C11", (
         ("gantry", "本日作業結束，大門關閉。"),
         ("janus", "不好意思，這個好像把我夾住了。"),
         ("rin", "你手先不要動，我過去幫你。"),
         ("janus", "沒關係，您先請。後面還有人在等。")), mode="bubbles")
-    source.add("ch3_608_noon_after", "C12", (("janus", "今天中午有人等我把飯吃完。……那個人是妳嗎？"),),
+    source.add("ch3_608_noon_after", "C12", (("janus", "今天中午有人等我把飯吃完。那個人是妳嗎？"),),
                when=all_of(flag("ch3_janus_aftercare_done"), flag(LUNCH), negate(flag(THANKED))), mode="animated", completion=(set_flag(THANKED),))
     dispatch["gatekeeper"].insert(-1, "ch3_608_noon_after")

@@ -32,7 +32,7 @@ def add_pear_testimony(source, dispatch, chapter):
     source.add(RECORD, "5.03", (
         ("ali", "妳翻到杯墊背面看，每一張都有蓋章。他每個月都是同一天來，都帶現金。"),
         ("ali", "他都坐那個位子，把收條壓在杯子下面，等人來蓋章。……旁邊那個杯子妳先不要動，那是鷺姐的。"),
-        ("rin", "……好。他有沒有講過是誰叫他來的？"),
+        ("rin", "好。他有沒有講過是誰叫他來的？"),
         ("ali", "沒有，他都不跟我聊天的。可是我看他每次都是從妳家後面那條巷子走過來。"),
     ), when=ready, mode="animated", completion=(grant(DOCUMENT), set_flag(DATES)),
        cancel_on_skip=True)
@@ -56,11 +56,11 @@ def _review(source):
     ), reference_items=(DOCUMENT,), cancel_choice_on_back=True)
     evidence = (
         ("receipt", "看店裡的收條", "看看收條上寫了什麼。",
-         "這是搬運費的收條。……上面沒有寫是誰收的。"),
+         "這是搬運費的收條，可是上面沒有寫是誰收的。"),
         ("dates", "看阿梨的交班日期", "看看蓋章的日期。",
-         "每次來的都是同一個人。……那是誰拿錢給他的？"),
+         "每次來的都是同一個人。那是誰拿錢給他的？"),
         ("ledger", "看舊廠的原帳", "看看原帳留下的記號。",
-         "這裡也沒有寫是誰付的錢。……老K會不會知道？"),
+         "這裡也沒有寫是誰付的錢。老K會不會知道？"),
     )
     options = []
     for short_id, text, explanation, line in evidence:

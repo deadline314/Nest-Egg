@@ -66,10 +66,10 @@ def add_su_hat(source, dispatch) -> None:
             ("scarf", True, (("rin", "他床邊掛著一條女人的圍巾。"), ("su", "我以前也有一條圍巾，不知道丟在哪裡了。"))),
             ("plain", False, (("su", "他有沒有說帽子不見了？"), ("rin", "晚上不能進去，我沒有看到他。")))):
         add(SU, f"ch6_t_hat_tell_{name}", beats(
-            ("rin", "找到了，他就住在裡面那間病房。……妳要去看他嗎？"), *middle, ("su", "……帽沿有一段線鬆掉了，我先把它補好。")),
+            ("rin", "找到了，他就住在裡面那間病房。妳要去看他嗎？"), *middle, ("su", "帽沿有一段線鬆掉了，我先把它補好。")),
             all_of(found, negate(told), _is(SCARF_SEEN, seen)), completion=(set_flag(TOLD),))
         add(REGISTER, f"ch6_t_register_search_{name}", beats(
-            ("caregiver", "名冊放在這裡看就好，不要拿走喔。"), ("rin", "……有了，桐。以前是開碼頭吊車的，住在裡面那間病房。"),
+            ("caregiver", "名冊放在這裡看就好，不要拿走喔。"), ("rin", "有了，桐。以前是開碼頭吊車的，住在裡面那間病房。"),
             *((("rin", "這個床號我看過，就寫在那條圍巾上面。"),) if seen else ()), ("rin", "訪客那一欄是空的，都沒有人來看過他。")),
             all_of(asked, negate(found), _is(SCARF_SEEN, seen)), completion=(set_flag(FOUND),))
     add(SU, "ch6_t_hat_told", beats(("su", "帽子還沒有補好。妳要是先看到他，不要跟他說我是誰。")), told)

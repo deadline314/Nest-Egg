@@ -73,7 +73,7 @@ def install(source, dispatch) -> None:
         ("rin", "她就死在妳面前，妳連看都不看一眼。"),
         ("atropos", "那一份已經做完了。"),
         ("rin", "她叫鷺。"),
-        ("atropos", "名單上只有編號。……還剩一份。")), mode="bubbles")
+        ("atropos", "名單上只有編號。還剩一份。")), mode="bubbles")
 
     source.add(WITH_EGRET, "10", (
         ("egret", "小鬼，妳先坐一下，喘口氣再上去。"),
@@ -81,5 +81,5 @@ def install(source, dispatch) -> None:
     ), mode="radio")
     source.add(ALONE, "11", (
         ("lamp", "妳先坐一下，不要急著站起來。"),
-        ("lamp", "鷺姐早上傳了一句話給我，只打到一半。……我本來想等她回來再問的。"),
+        ("lamp", "鷺姐早上傳了一句話給我，只打到一半。我本來想等她回來再問的。"),
     ), mode="radio")

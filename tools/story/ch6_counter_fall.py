@@ -183,7 +183,7 @@ def talk_steps() -> tuple[dict, ...]:
         say("old_k", "小朋友，妳是誰家的孩子啊？"), wait(1.0),
         say("rin", "……我住在隔壁，我常常來你這裡玩。"), wait(0.6),
         _look_up(), wait(0.4),
-        say("old_k", "都這麼晚了，妳怎麼還在外面跑。……帶傘了嗎？"), wait(0.8),
+        say("old_k", "都這麼晚了，妳怎麼還在外面跑。帶傘了嗎？"), wait(0.8),
         cam(**SHOT_HAND, t=2.0, feet=FEET), wait(0.8),
         _reach("k", grope, 0.8, angle=1.4), wait(0.3),
         _reach("k", [grope[0] + 8.0, grope[1]], 0.5, angle=1.4), wait(0.2),
@@ -207,7 +207,7 @@ def add_counter_fall(source, dispatch) -> None:
     dispatch["old_k_counter"] = [NOW]
 
     memory = say("old_k", "我們家那個不吃紅蘿蔔喔。我都已經切得很細了，她還是可以全部挑出來。")
-    source.add(CARROT_KNOWN, "6.10", steps=[memory, say("rin", "……他本子上明明有寫，下次不要買。")],
+    source.add(CARROT_KNOWN, "6.10", steps=[memory, say("rin", "他本子上明明有寫下次不要買。")],
                when=all_of(settled, flag(CARROT_NOTE)), mode="animated")
     source.add(CARROT, "6.10", steps=[memory], when=settled, mode="animated")
     dispatch["carrot_board"] = [CARROT_KNOWN, CARROT]

@@ -17,8 +17,8 @@ def install(source, dispatch):
     ]
     source.add("ch4_t_roof_transmission", "16", (
         ("lamp", "欸，妳知道嗎？電話亭那句「歡迎回來」是我錄的，那時候我十二歲。"),
-        ("rin", "……所以每次跟我說歡迎回來的，都是你啊。"),
-        ("lamp", "他們每次都說明天就會換新的，講了好幾年都沒有換。……今天鷺姐那台，連那句都沒有播出來。"),
+        ("rin", "所以每次跟我說歡迎回來的都是你啊。"),
+        ("lamp", "他們每次都說明天就會換新的，講了好幾年都沒有換。可是今天鷺姐那台連那句都沒有播出來。"),
     ), when=all_of(ledger_saved, negate(heard)), mode="animated", cancel_on_skip=True,
         completion=(set_flag(ROOF_HEARD),))
     source.add("ch4_t_lamp_offer", "16", (
@@ -51,7 +51,7 @@ def install(source, dispatch):
     ), when=all_of(requested, item(MICROPHONE), negate(recorded)), mode="animated", silence_music=True,
         cancel_on_skip=True, completion=(transfer(MICROPHONE, DESTINATION), set_flag(MESSAGE_RECORDED)))
     source.add("ch4_t_lamp_bedside_revisit", "16", (
-        ("lamp", "我剛剛好像看到她的手動了一下。……應該是我看錯了吧。"),
+        ("lamp", "我剛剛好像看到她的手動了一下。應該是我看錯了吧。"),
     ), when=recorded)
 
     source.quests.append(Quest(

@@ -146,7 +146,7 @@ def explain_steps(say):
         wait(0.6),
         cam(**CLOSE_RIN, t=0.0, feet=RIN_FEET), wait(2.2),
         cam(**SHOT_RIN, t=0.0, feet=FLOOR), wait(0.3),
-        say("rin", "那我的備份呢？……你拿去跟他們換了什麼？"),
+        say("rin", "那我的備份呢？你拿去跟他們換了什麼？"),
         # 他走到錨椅後面，手擱在椅背上
         cam(**SHOT_TWO, t=2.0),
         move("old_k", K_CHAIR_X, FLOOR, t=2.0), face("old_k", 1),

@@ -1297,9 +1297,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "……這個聲音，我好像在哪裡聽過。",
-     "ja": "……この声、どこかで聞いたことある気がする。",
-     "en": "...I think I've heard this voice somewhere."
+     "text": "這個聲音我好像在哪裡聽過。",
+     "ja": "この声、どこかで聞いたことある気がする。",
+     "en": "I think I've heard this voice somewhere."
     },
     {
      "do": "wait",
@@ -1446,13 +1446,13 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "帳本我有帶在身上。……我們是要搭貨梯上去嗎？",
-     "ja": "帳簿は持ってきたよ。……貨物エレベーターで上がるの？",
-     "en": "I've got the ledger with me. ...Do we take the freight elevator up?"
+     "text": "帳本我有帶在身上。我們是要搭貨梯上去嗎？",
+     "ja": "帳簿は持ってきたよ。貨物エレベーターで上がるの？",
+     "en": "I've got the ledger with me. Do we take the freight elevator up?"
     },
     {
      "do": "choice",
-     "text": "帳本我有帶在身上。……我們是要搭貨梯上去嗎？",
+     "text": "帳本我有帶在身上。我們是要搭貨梯上去嗎？",
      "default": "leave",
      "options": [
       {
@@ -1476,8 +1476,8 @@
       }
      ],
      "cancel_choice_on_back": true,
-     "ja": "帳簿は持ってきたよ。……貨物エレベーターで上がるの？",
-     "en": "I've got the ledger with me. ...Do we take the freight elevator up?"
+     "ja": "帳簿は持ってきたよ。貨物エレベーターで上がるの？",
+     "en": "I've got the ledger with me. Do we take the freight elevator up?"
     }
    ],
    "pose_policy": "supported",
@@ -1573,9 +1573,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "水都淹到第一格上面了。……泵房根本沒有在抽水。",
-     "ja": "一目盛り目より上まで水が来てる。……ポンプが全然動いてないんだ。",
-     "en": "The water's already over the first mark. ...The pumps aren't running at all."
+     "text": "水都淹到第一格上面了。泵房根本沒有在抽水。",
+     "ja": "一目盛り目より上まで水が来てる。ポンプが全然動いてないんだ。",
+     "en": "The water's already over the first mark. The pumps aren't running at all."
     }
    ],
    "overlay": true,
@@ -1783,9 +1783,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "水開始退了。……再退一點就好。",
-     "ja": "水が引き始めた。……もう少しだ。",
-     "en": "The water's starting to go down. ...Just a little more."
+     "text": "水開始退了。再退一點就好。",
+     "ja": "水が引き始めた。もう少しだ。",
+     "en": "The water's starting to go down. Just a little more."
     }
    ],
    "overlay": true,
@@ -2074,9 +2074,9 @@
       {
        "do": "say",
        "speaker": "su",
-       "text": "還在，還沒有人來領。……我們先看稿子吧。",
-       "ja": "ありますよ。まだ誰も取りに来ていません。……先に原稿を見ましょう。",
-       "en": "Yes, no one's come for it yet. ...Let's look at the script first."
+       "text": "還在，還沒有人來領。我們先看稿子吧。",
+       "ja": "ありますよ。まだ誰も取りに来ていません。先に原稿を見ましょう。",
+       "en": "Yes, no one's come for it yet. Let's look at the script first."
       }
      ]
     },
@@ -2683,9 +2683,9 @@
     {
      "do": "say",
      "speaker": "ali",
-     "text": "燈，你有在嗎？有人一直站在我家門口不走。……你可以幫我找凜嗎？",
-     "ja": "灯くん、いる？　うちの前にずっと立ってる人がいるの。……凛を探してもらえる？",
-     "en": "Wick, are you there? Someone's standing outside my door and won't leave. ...Can you find Rin for me?"
+     "text": "燈，你有在嗎？有人一直站在我家門口不走。你可以幫我找凜嗎？",
+     "ja": "灯くん、いる？　うちの前にずっと立ってる人がいるの。凛を探してもらえる？",
+     "en": "Wick, are you there? Someone's standing outside my door and won't leave. Can you find Rin for me?"
     },
     {
      "do": "wait",
@@ -2768,9 +2768,9 @@
     {
      "do": "say",
      "speaker": "lamp",
-     "text": "可是線只有一條。……我把電話轉給凜的話，蘇那邊就會斷掉。",
-     "ja": "でも、回線は一本しかないんだ。……凛に電話を回したら、蘇さんのほうが切れちゃう。",
-     "en": "But there's only one line. ...If I put the call through to Rin, Wake will get cut off."
+     "text": "可是線只有一條。我把電話轉給凜的話，蘇那邊就會斷掉。",
+     "ja": "でも、回線は一本しかないんだ。凛に電話を回したら、蘇さんのほうが切れちゃう。",
+     "en": "But there's only one line. If I put the call through to Rin, Wake will get cut off."
     },
     {
      "do": "wait",
@@ -2815,7 +2815,7 @@
     },
     {
      "do": "choice",
-     "text": "可是線只有一條。……我把電話轉給凜的話，蘇那邊就會斷掉。",
+     "text": "可是線只有一條。我把電話轉給凜的話，蘇那邊就會斷掉。",
      "default": "leave",
      "options": [
       {
@@ -2858,8 +2858,8 @@
       }
      ],
      "cancel_choice_on_back": true,
-     "ja": "でも、回線は一本しかないんだ。……凛に電話を回したら、蘇さんのほうが切れちゃう。",
-     "en": "But there's only one line. ...If I put the call through to Rin, Wake will get cut off."
+     "ja": "でも、回線は一本しかないんだ。凛に電話を回したら、蘇さんのほうが切れちゃう。",
+     "en": "But there's only one line. If I put the call through to Rin, Wake will get cut off."
     }
    ],
    "pose_policy": "supported",
@@ -2888,9 +2888,9 @@
     {
      "do": "say",
      "speaker": "lamp",
-     "text": "凜，阿梨打來說有人站在她家門口。……妳快點過去，這邊我來顧。",
-     "ja": "凛、梨から電話。家の前に誰か立ってるんだって。……早く行ってあげて。こっちは僕が見てるから。",
-     "en": "Rin, it's Pear. She says there's someone standing outside her door. ...Hurry over there. I'll look after things here."
+     "text": "凜，阿梨打來說有人站在她家門口。妳快點過去，這邊我來顧。",
+     "ja": "凛、梨から電話。家の前に誰か立ってるんだって。早く行ってあげて。こっちは僕が見てるから。",
+     "en": "Rin, it's Pear. She says there's someone standing outside her door. Hurry over there. I'll look after things here."
     },
     {
      "do": "say",
@@ -3044,9 +3044,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "我沒有去過她家。……先往有燈的那條街找找看。",
-     "ja": "梨の家には行ったことないんだ。……明かりのついてる通りから探してみよう。",
-     "en": "I've never been to her place. ...I'll start with the street that has lights on."
+     "text": "我沒有去過她家。先往有燈的那條街找找看。",
+     "ja": "梨の家には行ったことないんだ。明かりのついてる通りから探してみよう。",
+     "en": "I've never been to her place. I'll start with the street that has lights on."
     }
    ],
    "overlay": true,
@@ -3089,13 +3089,13 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "她家在三樓，從代收處旁邊的外梯上去。……還好粉筆畫的箭頭還在。",
-     "ja": "梨の家は三階で、集金所の横の外階段から上がる。……チョークの矢印、まだ残っててよかった。",
-     "en": "Pear lives on the third floor, up the outside stairs by the collection office. ...Good, the chalk arrow's still there."
+     "text": "她家在三樓，從代收處旁邊的外梯上去。還好粉筆畫的箭頭還在。",
+     "ja": "梨の家は三階で、集金所の横の外階段から上がる。チョークの矢印、まだ残っててよかった。",
+     "en": "Pear lives on the third floor, up the outside stairs by the collection office. Good, the chalk arrow's still there."
     },
     {
      "do": "choice",
-     "text": "她家在三樓，從代收處旁邊的外梯上去。……還好粉筆畫的箭頭還在。",
+     "text": "她家在三樓，從代收處旁邊的外梯上去。還好粉筆畫的箭頭還在。",
      "default": "leave",
      "options": [
       {
@@ -3129,8 +3129,8 @@
       }
      ],
      "cancel_choice_on_back": true,
-     "ja": "梨の家は三階で、集金所の横の外階段から上がる。……チョークの矢印、まだ残っててよかった。",
-     "en": "Pear lives on the third floor, up the outside stairs by the collection office. ...Good, the chalk arrow's still there."
+     "ja": "梨の家は三階で、集金所の横の外階段から上がる。チョークの矢印、まだ残っててよかった。",
+     "en": "Pear lives on the third floor, up the outside stairs by the collection office. Good, the chalk arrow's still there."
     }
    ],
    "overlay": true,
@@ -3292,9 +3292,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "是我，我在樓下，那個人已經走了。……妳要去哪裡？",
-     "ja": "私だよ、下にいる。あの人はもう行ったよ。……どこに行くの？",
-     "en": "It's me, I'm downstairs. That man's gone. ...Where are you going?"
+     "text": "是我，我在樓下，那個人已經走了。妳要去哪裡？",
+     "ja": "私だよ、下にいる。あの人はもう行ったよ。どこに行くの？",
+     "en": "It's me, I'm downstairs. That man's gone. Where are you going?"
     },
     {
      "do": "say",
@@ -3427,9 +3427,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "那傘就先放在妳這裡。……她回來的話，妳跟她說我有來過。",
-     "ja": "じゃあ、傘はそのまま預かってて。……帰ってきたら、私が来たって伝えて。",
-     "en": "Then hold on to the umbrella for now. ...When she gets back, tell her I came by."
+     "text": "那傘就先放在妳這裡。她回來的話，妳跟她說我有來過。",
+     "ja": "じゃあ、傘はそのまま預かってて。帰ってきたら、私が来たって伝えて。",
+     "en": "Then hold on to the umbrella for now. When she gets back, tell her I came by."
     }
    ],
    "overlay": true,
@@ -6214,9 +6214,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "妳剛剛有聽到廣播嗎？……這樣妳還要排？",
-     "ja": "さっきの放送、聞いた？　……それでもまだ並ぶの？",
-     "en": "Did you hear the broadcast? ...And you're still going to wait in line?"
+     "text": "妳剛剛有聽到廣播嗎？這樣妳還要排？",
+     "ja": "さっきの放送、聞いた？　それでもまだ並ぶの？",
+     "en": "Did you hear the broadcast? And you're still going to wait in line?"
     },
     {
      "do": "gesture",
@@ -6693,9 +6693,9 @@
     {
      "do": "say",
      "speaker": "old_k",
-     "text": "我自己站得好好的喔。……是浴室那張凳子會滑啦。",
-     "ja": "自分でちゃんと立っとるぞ。……浴室の腰掛けが滑るだけだ。",
-     "en": "I can stand just fine by myself. ...It's that stool in the bathroom. It slips."
+     "text": "我自己站得好好的喔。是浴室那張凳子會滑啦。",
+     "ja": "自分でちゃんと立っとるぞ。浴室の腰掛けが滑るだけだ。",
+     "en": "I can stand just fine by myself. It's that stool in the bathroom. It slips."
     }
    ],
    "overlay": true,
@@ -8392,9 +8392,9 @@
     {
      "do": "say",
      "speaker": "old_k",
-     "text": "都這麼晚了，妳怎麼還在外面跑。……帶傘了嗎？",
-     "ja": "こんな遅くに、まだ外で遊んでるのか。……傘は持ったか？",
-     "en": "It's so late. What are you still doing outside? ...Did you bring an umbrella?"
+     "text": "都這麼晚了，妳怎麼還在外面跑。帶傘了嗎？",
+     "ja": "こんな遅くに、まだ外で遊んでるのか。傘は持ったか？",
+     "en": "It's so late. What are you still doing outside? Did you bring an umbrella?"
     },
     {
      "do": "wait",
@@ -8521,9 +8521,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "……他本子上明明有寫，下次不要買。",
-     "ja": "……手帳には、次は買わないって書いてたのに。",
-     "en": "...He wrote it in his notebook. Don't buy them next time."
+     "text": "他本子上明明有寫下次不要買。",
+     "ja": "手帳には、次は買わないって書いてたのに。",
+     "en": "He wrote it in his notebook. Don't buy them next time."
     }
    ],
    "overlay": true,
@@ -12280,9 +12280,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "……他們不是說星期三才會來嗎？",
-     "ja": "……水曜日に来るって言ってなかった？",
-     "en": "...Didn't they say they were coming on Wednesday?"
+     "text": "他們不是說星期三才會來嗎？",
+     "ja": "水曜日に来るって言ってなかった？",
+     "en": "Didn't they say they were coming on Wednesday?"
     }
    ],
    "overlay": true,
@@ -12304,9 +12304,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "……他們已經來過了。",
-     "ja": "……もう来てたんだ。",
-     "en": "...They've already been here."
+     "text": "他們已經來過了。",
+     "ja": "もう来てたんだ。",
+     "en": "They've already been here."
     }
    ],
    "overlay": true
@@ -12434,9 +12434,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "……沒有聲音，這支電話還沒有接好。",
-     "ja": "……何も聞こえない。この電話、まだつながってないんだ。",
-     "en": "...There's no sound. They haven't hooked this phone up yet."
+     "text": "沒有聲音，這支電話還沒有接好。",
+     "ja": "何も聞こえない。この電話、まだつながってないんだ。",
+     "en": "There's no sound. They haven't hooked this phone up yet."
     },
     {
      "do": "sfx",
@@ -12750,9 +12750,9 @@
     {
      "do": "say",
      "speaker": "lamp",
-     "text": "他們說要把我媽的病床收走。……今天晚上，她要睡在哪裡？",
-     "ja": "母さんのベッドを片づけるって言われた。……今夜、母さんはどこで寝ればいいの？",
-     "en": "They said they're taking my mom's bed away. ...Where's she going to sleep tonight?"
+     "text": "他們說要把我媽的病床收走。那今天晚上她要睡在哪裡？",
+     "ja": "母さんのベッドを片づけるって言われた。じゃあ今夜、母さんはどこで寝ればいいの？",
+     "en": "They said they're taking my mom's bed away. So where's she going to sleep tonight?"
     },
     {
      "do": "say",
@@ -12814,9 +12814,9 @@
     {
      "do": "say",
      "speaker": "lamp",
-     "text": "他們說要把我媽的病床收走。……今天晚上，她要睡在哪裡？",
-     "ja": "母さんのベッドを片づけるって言われた。……今夜、母さんはどこで寝ればいいの？",
-     "en": "They said they're taking my mom's bed away. ...Where's she going to sleep tonight?"
+     "text": "他們說要把我媽的病床收走。那今天晚上她要睡在哪裡？",
+     "ja": "母さんのベッドを片づけるって言われた。じゃあ今夜、母さんはどこで寝ればいいの？",
+     "en": "They said they're taking my mom's bed away. So where's she going to sleep tonight?"
     },
     {
      "do": "say",
@@ -13007,9 +13007,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "請問是灰道安養處嗎？你們還有沒有空的床？……晚上會有人顧嗎？……那要多少錢？",
-     "ja": "灰の道の療養所ですか？　空いてるベッドはありますか？　……夜は誰かいてくれますか？　……いくらですか？",
-     "en": "Is this the Gray Road care home? Do you have a bed free? ...Is there someone there at night? ...How much would it be?"
+     "text": "請問是灰道安養處嗎？你們還有沒有空的床？有喔……，那晚上會有人顧嗎？要多少錢？",
+     "ja": "灰の道の療養所ですか？　空いてるベッドはありますか？　そうですか……、夜は誰かいてくれますか？　いくらですか？",
+     "en": "Is this the Gray Road care home? Do you have a bed free? You do... And is there someone there at night? How much would it be?"
     },
     {
      "do": "say",
@@ -13067,9 +13067,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "……等一下，我要先去問在這邊照顧她的人。",
-     "ja": "……ちょっと待って。先に、ここで世話してる人に聞いてくる。",
-     "en": "...Hold on. I need to ask the person who's been looking after her here first."
+     "text": "等一下，我要先去問在這邊照顧她的人。",
+     "ja": "ちょっと待って。先に、ここで世話してる人に聞いてくる。",
+     "en": "Hold on. I need to ask the person who's been looking after her here first."
     },
     {
      "do": "sfx",
@@ -13197,9 +13197,9 @@
     {
      "do": "say",
      "speaker": "lamp",
-     "text": "安養處的人已經把我媽接過去了。……錢我一定會還給妳。",
-     "ja": "療養所の人が母さんを迎えに来てくれたよ。……お金は絶対に返すから。",
-     "en": "The care home people came and got my mom. ...I'll pay you back, I promise."
+     "text": "安養處的人已經把我媽接過去了。錢我一定會還給妳。",
+     "ja": "療養所の人が母さんを迎えに来てくれたよ。お金は絶対に返すから。",
+     "en": "The care home people came and got my mom. I'll pay you back, I promise."
     },
     {
      "do": "sfx",
@@ -13317,9 +13317,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "我錢不夠。……先讓她睡在這裡，我去想辦法。",
-     "ja": "お金が足りない。……先にここで寝ててもらって、なんとかするよ。",
-     "en": "I don't have enough. ...Let her sleep here for now. I'll figure something out."
+     "text": "我錢不夠。先讓她睡在這裡，我去想辦法。",
+     "ja": "お金が足りない。先にここで寝ててもらって、なんとかするよ。",
+     "en": "I don't have enough. Let her sleep here for now. I'll figure something out."
     }
    ],
    "overlay": true,
@@ -13872,9 +13872,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "找到了，他就住在裡面那間病房。……妳要去看他嗎？",
-     "ja": "見つけたよ。あの中の病室にいる。……会いに行く？",
-     "en": "I found him. He's in the inner ward. ...Do you want to go see him?"
+     "text": "找到了，他就住在裡面那間病房。妳要去看他嗎？",
+     "ja": "見つけたよ。あの中の病室にいる。会いに行く？",
+     "en": "I found him. He's in the inner ward. Do you want to go see him?"
     },
     {
      "do": "say",
@@ -13897,9 +13897,9 @@
     {
      "do": "say",
      "speaker": "su",
-     "text": "……帽沿有一段線鬆掉了，我先把它補好。",
-     "ja": "……つばの糸が少しほつれていますね。先に直しておきます。",
-     "en": "...The stitching's come loose on part of the brim. I'll mend that first."
+     "text": "帽沿有一段線鬆掉了，我先把它補好。",
+     "ja": "つばの糸が少しほつれていますね。先に直しておきます。",
+     "en": "The stitching's come loose on part of the brim. I'll mend that first."
     }
    ],
    "overlay": true,
@@ -13943,9 +13943,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "……有了，桐。以前是開碼頭吊車的，住在裡面那間病房。",
-     "ja": "……あった、桐さん。前は埠頭でクレーンを動かしてた人で、中の病室にいる。",
-     "en": "...Here he is. Paulownia. He used to run a crane at the docks. He's in the inner ward."
+     "text": "有了，桐。以前是開碼頭吊車的，住在裡面那間病房。",
+     "ja": "あった、桐さん。前は埠頭でクレーンを動かしてた人で、中の病室にいる。",
+     "en": "Here he is. Paulownia. He used to run a crane at the docks. He's in the inner ward."
     },
     {
      "do": "say",
@@ -14000,9 +14000,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "找到了，他就住在裡面那間病房。……妳要去看他嗎？",
-     "ja": "見つけたよ。あの中の病室にいる。……会いに行く？",
-     "en": "I found him. He's in the inner ward. ...Do you want to go see him?"
+     "text": "找到了，他就住在裡面那間病房。妳要去看他嗎？",
+     "ja": "見つけたよ。あの中の病室にいる。会いに行く？",
+     "en": "I found him. He's in the inner ward. Do you want to go see him?"
     },
     {
      "do": "say",
@@ -14025,9 +14025,9 @@
     {
      "do": "say",
      "speaker": "su",
-     "text": "……帽沿有一段線鬆掉了，我先把它補好。",
-     "ja": "……つばの糸が少しほつれていますね。先に直しておきます。",
-     "en": "...The stitching's come loose on part of the brim. I'll mend that first."
+     "text": "帽沿有一段線鬆掉了，我先把它補好。",
+     "ja": "つばの糸が少しほつれていますね。先に直しておきます。",
+     "en": "The stitching's come loose on part of the brim. I'll mend that first."
     }
    ],
    "overlay": true,
@@ -14073,9 +14073,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "……有了，桐。以前是開碼頭吊車的，住在裡面那間病房。",
-     "ja": "……あった、桐さん。前は埠頭でクレーンを動かしてた人で、中の病室にいる。",
-     "en": "...Here he is. Paulownia. He used to run a crane at the docks. He's in the inner ward."
+     "text": "有了，桐。以前是開碼頭吊車的，住在裡面那間病房。",
+     "ja": "あった、桐さん。前は埠頭でクレーンを動かしてた人で、中の病室にいる。",
+     "en": "Here he is. Paulownia. He used to run a crane at the docks. He's in the inner ward."
     },
     {
      "do": "say",
@@ -14275,9 +14275,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "……好大一雙。",
-     "ja": "……大きい長靴だな。",
-     "en": "...These are huge."
+     "text": "好大一雙。",
+     "ja": "大きい長靴だな。",
+     "en": "These are huge."
     }
    ],
    "overlay": true

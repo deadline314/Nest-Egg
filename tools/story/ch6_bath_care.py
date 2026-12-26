@@ -256,7 +256,7 @@ def home_quests(source) -> None:
 def add_bath_care(source, dispatch):
     home = flag(ANSWERED)
     source.add(ARRIVE, "6.09", when=home, mode="bubbles", completion=(set_flag(HOME),))
-    source.add("ch6_t_bath_ask", "6.09", (("old_k", "我自己站得好好的喔。……是浴室那張凳子會滑啦。"),),
+    source.add("ch6_t_bath_ask", "6.09", (("old_k", "我自己站得好好的喔。是浴室那張凳子會滑啦。"),),
                when=all_of(home, negate(flag(ASKED))), mode="animated", completion=(set_flag(ASKED),), cancel_on_skip=True)
     source.add("ch6_t_bath_ask_revisit", "6.09", (("old_k", "凳子放好了嗎？妳也幫我拿一套乾的衣服過去喔。"),),
                when=flag(ASKED), mode="animated")

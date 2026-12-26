@@ -47,7 +47,7 @@
       {"speaker": "mei", "text": "管線吧。夾層區都是老管線。"}
     ]},
     "c2_radio_corridor": {"mode": "radio", "lines": [
-      {"speaker": "mei", "text": "這條走廊我走過。……我是說圖紙上。"},
+      {"speaker": "mei", "text": "這條走廊我走過……，我是說圖紙上。"},
       {"speaker": "rin", "text": "你先帶路吧。"}
     ], "variants": [
       {"min_deaths": 8, "lines": [

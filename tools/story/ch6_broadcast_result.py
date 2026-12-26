@@ -149,7 +149,7 @@ def _queue_steps() -> tuple[dict, ...]:
                 "pose_reason": "和蹲著的人平視說話", "pose_support": "雙腳踩在廣場地面"},
         *(dict(do="reach", id="rin", hand=hand, space="actor", to=[-at[0], at[1]], time=0.0, wait=True) for hand, at in plaza.KNEES.items()),
         *people, letterbox(), wait(0.8),
-        say("rin", "妳剛剛有聽到廣播嗎？……這樣妳還要排？"),
+        say("rin", "妳剛剛有聽到廣播嗎？這樣妳還要排？"),
         dict(do="gesture", id=NURSE, name="chin_up"), wait(0.4),
         say(WOMAN, "我有聽到。可是他還沒有回來，我還是要排。"),
         wait(1.8),

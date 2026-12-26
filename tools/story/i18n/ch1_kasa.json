@@ -955,9 +955,9 @@
   "ja": "踏み板は穴の底か。踏んだら頭まで水が来る。",
   "en": "The plate's at the bottom of the pit. If I stand on it, the water goes over my head."
  },
- "嗯。水漲滿之後門才會打開。……就是，妳要先死一次。": {
-  "ja": "うん。水がいっぱいになったら扉が開くよ。……つまり、先に一回死なないとだめ。",
-  "en": "Yeah. Once the pit's full, the gate opens. So... you have to die first."
+ "嗯。水漲滿之後門才會打開。就是……，妳要先死一次。": {
+  "ja": "うん。水がいっぱいになったら扉が開くよ。つまり……、先に一回死なないとだめ。",
+  "en": "Yeah. Once the pit's full, the gate opens. So, um... you have to die first."
  },
  "那我死了之後，門會關回去嗎？": {
   "ja": "私が死んだら、扉は閉まる？",
@@ -971,9 +971,9 @@
   "ja": "どこが便利だよ。さっきからずっと、君の声が聞こえるのを待ってたんだから。",
   "en": "Convenient, my foot. I was waiting to hear you say something. It took forever."
  },
- "歡迎回來。……錢扣了。": {
-  "ja": "おかえり。……お金、引かれたよ。",
-  "en": "Welcome back. ...They took the fee."
+ "歡迎回來。錢扣掉了。": {
+  "ja": "おかえり。お金、引かれたよ。",
+  "en": "Welcome back. They took the fee."
  },
  "來吃飯了喔。妳今天那四十不用給我啦。": {
   "ja": "飯だぞ。今日の四十はいらん。",
@@ -1111,9 +1111,9 @@
   "ja": "あそこから出てきた人は、みんな自分の手を触るの。あなた、もう三回目。",
   "en": "Everyone who's just woken up keeps touching their own hands. That's three times since you walked in."
  },
- "……有什麼熱的可以喝？": {
-  "ja": "……何か温かいもの、ある？",
-  "en": "...Got anything hot to drink?"
+ "有什麼熱的可以喝？": {
+  "ja": "何か温かいもの、ある？",
+  "en": "Got anything hot to drink?"
  },
  "妳手上還綁著診間的紙帶，是剛登記完嗎？": {
   "ja": "手首、診療所の紙テープがついたまま。登録してきたところ？",
@@ -1235,7 +1235,11 @@
   "ja": "鍋は洗ったよ。屋台はすぐ外。",
   "en": "Pot's washed. The noodle stall's right outside."
  },
- "欸，妳等我一下啦。": {"ja": "ねえ、ちょっと待ってよ。", "en": "Hey, wait up a second!"}, "現在還是熱的，要坐嗎？": {
+ "欸，妳等我一下啦。": {
+  "ja": "ねえ、ちょっと待ってよ。",
+  "en": "Hey, wait up a second!"
+ },
+ "現在還是熱的，要坐嗎？": {
   "ja": "まだ熱いよ。座る？",
   "en": "It's still hot. Want to sit?"
  },
@@ -1287,13 +1291,13 @@
   "ja": "あるよ。一回あぶったら、給料ひと月分が消えた。",
   "en": "Once. There went a whole month's pay."
  },
- "……湯還可以。": {
-  "ja": "……スープは悪くなかった。",
-  "en": "...The soup was all right."
+ "湯還可以。": {
+  "ja": "スープは悪くなかった。",
+  "en": "The soup was all right."
  },
- "……我錢不夠，明天才會拿到錢。": {
-  "ja": "……足りない。金が入るのは明日だ。",
-  "en": "...I'm short. I don't get my money till tomorrow."
+ "我錢不夠，明天才會拿到錢。": {
+  "ja": "足りない。金が入るのは明日だ。",
+  "en": "I'm short. I don't get my money till tomorrow."
  },
  "那就先欠著啊。還是妳要坐下來吃麵？這樣今天就都算我請的。": {
   "ja": "じゃあ、つけで。じゃなきゃ座って麺を食べて。今夜は全部私が持つから。",
@@ -1383,9 +1387,9 @@
   "ja": "いつか自分の屋台でこれを出すの。まずかったら言ってね。",
   "en": "I want to sell this at my own stall someday. If it's bad, tell me straight."
  },
- "有點太甜了。……還有湯嗎？": {
-  "ja": "甘すぎ。……スープ、まだある？",
-  "en": "It's kind of too sweet. ...Is there any soup left?"
+ "有點太甜了。那還有湯嗎？": {
+  "ja": "甘すぎ。スープ、まだある？",
+  "en": "It's kind of too sweet. Is there any soup left?"
  },
  "妳來的路上應該有遇到穿黃衣服的人吧？他們也在找我。": {
   "ja": "来る途中、黄色い服の連中に会ったでしょう。あの人たち、私も探してるの。",
@@ -1407,9 +1411,9 @@
   "ja": "いや。見たら払おうとするでしょ。そういう顔してる。",
   "en": "No. You'd look at it and want to pay it. You've got that kind of face."
  },
- "……妳住哪？": {
-  "ja": "……家、どこ？",
-  "en": "...Where do you live?"
+ "妳住在哪裡？": {
+  "ja": "家、どこ？",
+  "en": "Where do you live?"
  },
  "我住市集後面那棟的三樓，從代收處旁邊的外梯走上來就到了。": {
   "ja": "市場の裏の建物の三階。集金所の横の外階段を上がってくればすぐよ。",
@@ -1431,9 +1435,9 @@
   "ja": "用のない日なんかない。",
   "en": "When do I not have a reason to be somewhere?"
  },
- "那就有事的時候順便來。": {
-  "ja": "じゃあ、用のついでに来て。",
-  "en": "Then come by on your way there."
+ "那妳肚子餓了就過來。": {
+  "ja": "じゃあ、おなかがすいたらおいで。",
+  "en": "Then come over when you're hungry."
  },
  "回去吧，都已經幾點了。": {
   "ja": "帰りなよ、もう何時だと思ってるの。",
@@ -1515,9 +1519,9 @@
   "ja": "誰のでもないなら、もらっていく。",
   "en": "If it's nobody's, I'm taking it."
  },
- "欸，那是人家的。……算了，當我沒看到。": {
-  "ja": "ちょっと、人のだよそれ。……いいや、見なかったことにする。",
-  "en": "Hey, that's somebody's. ...Never mind. I didn't see that."
+ "欸，那是人家的。算了，當我沒看到。": {
+  "ja": "ちょっと、人のだよそれ。いいや、見なかったことにする。",
+  "en": "Hey, that's somebody's. Never mind. I didn't see that."
  },
  "先放在這裡吧，搞不好他會回來拿。": {
   "ja": "置いとくか。取りに戻るかもしれないし。",
@@ -1559,9 +1563,9 @@
   "ja": "わしはここで十分だ。洗濯物は何日か余分に干しときゃ乾く。",
   "en": "I'm fine right here. Hang the clothes a few more days and they dry."
  },
- "你有多久沒曬到太陽了？……那一成我會照樣給你，你不要把我的保單停掉。": {
-  "ja": "最後に日に当たったの、いつだよ？　……一割はちゃんと渡すから、保険は切るなよ。",
-  "en": "When's the last time you saw the sun? ...You'll get your ten percent. Just don't let my policy lapse."
+ "你有多久沒曬到太陽了？那一成我會照樣給你，你不要把我的保單停掉。": {
+  "ja": "最後に日に当たったの、いつだよ？　一割はちゃんと渡すから、保険は切るなよ。",
+  "en": "When's the last time you saw the sun? You'll get your ten percent. Just don't let my policy lapse."
  },
  "後面剛收了一批靶，妳去試試看，試完再來吃飯。": {
   "ja": "裏に的をひと山仕入れた。試してきてくれ。終わったら飯だ。",
@@ -1759,9 +1763,9 @@
   "ja": "弦もないのに、なんで引き取った？",
   "en": "It doesn't even have strings. Why'd you take it?"
  },
- "那個人每次都彈得很大聲，吵死了。……留著啦，又不佔位子。": {
-  "ja": "弾いてたやつがな、うるさくてかなわんかった。……置いとけ、場所も取らん。",
-  "en": "The fellow who played it was loud. Drove me up the wall. ...Leave it. It doesn't take up any room."
+ "那個人每次都彈得很大聲，吵死了。留著啦，又不佔位子。": {
+  "ja": "弾いてたやつがな、うるさくてかなわんかった。置いとけ、場所も取らん。",
+  "en": "The fellow who played it was loud. Drove me up the wall. Leave it. It doesn't take up any room."
  },
  "不要靠著牆放，木頭會受潮喔。": {
   "ja": "壁に立てかけるな、木が湿気る。",
@@ -1779,9 +1783,9 @@
   "ja": "袖は二回繕ったんだが、また破れた。",
   "en": "I've mended that sleeve twice. It tore again."
  },
- "這個不賣的。……妳也不要往裡面丟錢喔，那不是存錢筒。": {
-  "ja": "これは売らん。……金を入れるなよ、貯金箱じゃないんだ。",
-  "en": "Not for sale. ...And don't go dropping money in it. It's not a piggy bank."
+ "這個不賣的。妳也不要往裡面丟錢喔，那不是存錢筒。": {
+  "ja": "これは売らん。金を入れるなよ、貯金箱じゃないんだ。",
+  "en": "Not for sale. And don't go dropping money in it. It's not a piggy bank."
  },
  "那一罐不要動喔。": {
   "ja": "その缶には触るなよ。",
@@ -1839,9 +1843,9 @@
   "ja": "いい。あとで話そう。",
   "en": "Never mind. We'll talk later."
  },
- "喔。……好。": {
-  "ja": "あ。……うん。",
-  "en": "Oh. ...Okay."
+ "喔……，好。": {
+  "ja": "あ……、うん。",
+  "en": "Oh... Okay."
  },
  "妳不要再問喇叭的事了啦。": {
   "ja": "もうスピーカーの話はやめてよ。",
@@ -1867,9 +1871,9 @@
   "ja": "もう一回汲んでくる。座ってろ。",
   "en": "I'll fill it again. You sit."
  },
- "……剛剛啊。火是我關的。": {
-  "ja": "……さっきだよ。火を止めたの、私だろ。",
-  "en": "...Just now. I'm the one who turned the stove off."
+ "剛剛啊。火是我關的。": {
+  "ja": "さっきだよ。火を止めたの、私だろ。",
+  "en": "Just now. I'm the one who turned the stove off."
  },
  "我知道啊，我是在考妳。": {
   "ja": "分かっとるよ。試しただけだ。",
@@ -1975,9 +1979,9 @@
   "ja": "うん、もう一回やろう。",
   "en": "Okay, let's try again."
  },
- "歡迎回來。……沒事，妳在亭子裡。": {
-  "ja": "おかえり。……大丈夫、電話ボックスの中だよ。",
-  "en": "Welcome back. ...It's okay, you're in the booth."
+ "歡迎回來。沒事，妳在亭子裡。": {
+  "ja": "おかえり。大丈夫、電話ボックスの中だよ。",
+  "en": "Welcome back. It's okay, you're in the booth."
  },
  "歡迎回來。路我幫妳記著。": {
   "ja": "おかえり。道は僕が覚えてるから。",
@@ -2003,9 +2007,9 @@
   "ja": "鉤に倉庫の札が結んである。「荷を一箱破損。弁償が済むまで道具は預かる」",
   "en": "A warehouse slip is tied to the hook: \"One crate broken. Tool held until it's paid for.\""
  },
- "鉤子都被扣走了，他要拿什麼去賠？": {
-  "ja": "これ取られたら、どうやって稼いで返すの。",
-  "en": "How's he supposed to pay them back without this?"
+ "沒有鉤子，他明天要怎麼上班？": {
+  "ja": "鉤がないと、明日どうやって仕事するんだろう。",
+  "en": "How's he supposed to work tomorrow without his hook?"
  },
  "食堂的人": {
   "ja": "食堂の人",
@@ -2056,20 +2060,20 @@
   "en": "Yeah. Then he came back and hit the boss up for thick socks."
  },
  "裡面怎麼那麼大聲？": {
-   "ja": "中、なんであんなにうるさいんだ？",
-   "en": "What's all that noise in there?"
+  "ja": "中、なんであんなにうるさいんだ？",
+  "en": "What's all that noise in there?"
  },
  "牠的燈又壞了啦。": {
-   "ja": "またあいつのライトが壊れたんだよ。",
-   "en": "Its lights are out again."
+  "ja": "またあいつのライトが壊れたんだよ。",
+  "en": "Its lights are out again."
  },
  "你有沒有聽到有東西在拖？": {
-   "ja": "なんか引きずってる音、聞こえないか？",
-   "en": "You hear something dragging?"
+  "ja": "なんか引きずってる音、聞こえないか？",
+  "en": "You hear something dragging?"
  },
  "那個底座不是釘在地板上嗎？": {
-   "ja": "あの台座、床に打ちつけてあるんじゃないのか？",
-   "en": "Isn't that dock bolted to the floor?"
+  "ja": "あの台座、床に打ちつけてあるんじゃないのか？",
+  "en": "Isn't that dock bolted to the floor?"
  },
  "狗今天睡得很熟欸。": {
   "ja": "犬、今日はぐっすりだな。",
@@ -2099,9 +2103,9 @@
   "ja": "通りで。取り立て屋が屋台にぶつかって、落ちてきた。",
   "en": "On the street. A debt collector hit the stall, and it fell off."
  },
- "燈拿過來一點。……天線斷掉了，裡面沒有壞喔。": {
-  "ja": "明かりをもう少しこっちへ。……アンテナは折れてるが、中は無事だぞ。",
-  "en": "Bring the lamp closer. ...The antenna's snapped, but the inside's fine."
+ "燈拿過來一點。天線斷掉了，可是裡面沒有壞喔。": {
+  "ja": "明かりをもう少しこっちへ。アンテナは折れてるが、中は無事だぞ。",
+  "en": "Bring the lamp closer. The antenna's snapped, but the inside's fine."
  },
  "這個字跟傳單背面的一樣。": {
   "ja": "この字、ビラの裏のと同じだ。",
@@ -2167,9 +2171,9 @@
   "ja": "持ち主には言ったのか？",
   "en": "Did you tell her that?"
  },
- "……我等一下遇到再講。": {
-  "ja": "……会ったら言う。",
-  "en": "...I'll tell her when I see her."
+ "我等一下遇到再講。": {
+  "ja": "会ったら言う。",
+  "en": "I'll tell her when I see her."
  },
  "這台怎麼會在妳那裡？收帳的一來我就先跑了，來不及拿。": {
   "ja": "それ、なんであんたが？　取り立て屋が来たから、持ってくる暇がなかったの。",
@@ -2240,7 +2244,7 @@
   "en": "...What color was it?"
  },
  "紅的啊。算了，我再去上面找一次。": {
-  "ja": "赤いの。……いいや、もう一回上を見てくる。",
+  "ja": "赤いの。いいや、もう一回上を見てくる。",
   "en": "Red. Never mind, I'll go look up there again."
  },
  "我的錄音機還在上面那個棚子，等那些人走了我再去拿。": {

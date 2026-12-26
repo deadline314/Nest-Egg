@@ -1005,7 +1005,7 @@
         {
           "do": "say",
           "speaker": "old_k",
-          "text": "……先吃早餐啦。",
+          "text": "先吃早餐啦。",
           "ja": "まず今日の帳簿を片付けな。朝飯まで抜くんじゃないよ。",
           "en": "Sort out today's books first. And don't skip breakfast either."
         },
@@ -9579,7 +9579,7 @@
         {
           "kind": "line",
           "speaker": "lamp",
-          "text": "歡迎回來。……沒事，妳在亭子裡。",
+          "text": "歡迎回來。沒事，妳在亭子裡。",
           "time": 1.8,
           "ja": "おかえり、また電話ボックスに戻ったよ。",
           "en": "Welcome back. You're back at the phone booth."

@@ -13,8 +13,8 @@ ASK = "ch5_t_ye_ahan"
 
 OFFER_LINES = (
     ("ye", "我們願意付妳四十八萬信用點。妳之後照常工作，帳本的事就不要再查了。"),
-    ("rin", "剛好可以買一間晴岸的房子。……妳們連我想買房子都去查了。"),
-    ("ye", "妳是我們最好的樣本，我們當然會查。文件就在桌上，妳簽好名，今天就可以領到錢。"),
+    ("rin", "剛好可以買一間晴岸的房子。妳們連我想買房子都去查了。"),
+    ("ye", "跟妳有關的事情，我們都有紀錄。文件在桌上，妳簽好名，今天就可以領到錢。"),
 )
 REFUSAL = Option("refuse", "不簽這份保密要約", REFUSE, "帳本跟紀錄都留在自己手上。")
 QUESTION = Option("ask_ahan", "問她手背上的名字", ASK, "問她阿翰是誰。")
@@ -48,7 +48,7 @@ def _negotiation(source, dispatch):
         ("ye", "正本我已經收回來了。桌上那份是影本，妳可以留著。"),
     ), when=all_of(entered, closed), mode="animated")
     source.add(ASK, "5.09", steps=(
-        say("rin", "妳手上寫的是阿翰。……為什麼要寫在手上？"),
+        say("rin", "妳手上寫的是阿翰。為什麼要寫在手上？"),
         wait(0.45),
         say("ye", "他是我哥哥。我每天早上都要重寫一次，因為洗手就會洗掉。"),
     ), when=can_ask, mode="animated", cancel_on_skip=True, completion=(set_flag(ASKED),))
@@ -59,9 +59,9 @@ def _read_papers(source, dispatch):
     quote = ("label", "保密要約上寫著 480,000 信用點，還沒簽名。")
     selection = flag("sq3_room_proposal_done")
     proposals = (
-        ("morning", "剛好是早上有太陽那間的價錢。……我都還沒有問過他喜不喜歡。"),
-        ("quiet", "剛好是很安靜那間的價錢。……我都還沒有問過他喜不喜歡。"),
-        ("late", "剛好是下午有太陽那間的價錢。……我都還沒有問過他喜不喜歡。"),
+        ("morning", "剛好是早上有太陽那間的價錢。可是我都還沒有問過他喜不喜歡。"),
+        ("quiet", "剛好是很安靜那間的價錢。可是我都還沒有問過他喜不喜歡。"),
+        ("late", "剛好是下午有太陽那間的價錢。可是我都還沒有問過他喜不喜歡。"),
     )
     entries = []
     for room, line in proposals:

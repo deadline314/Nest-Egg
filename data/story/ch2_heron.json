@@ -1505,9 +1505,9 @@
     {
      "do": "say",
      "speaker": "old_k",
-     "text": "……先吃早餐啦。",
-     "ja": "……先に朝飯を食え。",
-     "en": "...Eat your breakfast."
+     "text": "先吃早餐啦。",
+     "ja": "先に朝飯を食え。",
+     "en": "Eat your breakfast."
     },
     {
      "do": "say",
@@ -3458,9 +3458,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "她還在念。……林兆安，對，就是這個名字。",
-     "ja": "まだ読んでる。……林兆安、そうだ、林兆安。",
-     "en": "She's still reading them. ...Lin Zhao'an. Right, that was the name."
+     "text": "她還在念。林兆安……，對，就是這個名字。",
+     "ja": "まだ読んでる。林兆安……、そうだ、林兆安。",
+     "en": "She's still reading them. Lin Zhao'an... Right, that was the name."
     }
    ],
    "overlay": true,
@@ -4527,9 +4527,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "去查表啦。……順便看一下房子。",
-     "ja": "表を調べに行くんだよ。……ついでに家もちょっと見る。",
-     "en": "To check the sheet. ...And maybe look at a house while I'm there."
+     "text": "去查表啦，順便看一下房子。",
+     "ja": "表を調べに行くんだよ。ついでに家もちょっと見る。",
+     "en": "To check the sheet. And maybe look at a house while I'm there."
     },
     {
      "do": "say",
@@ -4617,9 +4617,9 @@
     {
      "do": "say",
      "speaker": "egret",
-     "text": "……原來妳有在聽我講話嘛。",
-     "ja": "……なんだ、ちゃんと聞いてたのかい。",
-     "en": "...So you do listen to me."
+     "text": "原來妳有在聽我講話嘛。",
+     "ja": "なんだ、ちゃんと聞いてたのかい。",
+     "en": "So you do listen to me."
     }
    ],
    "pose_policy": "supported",
@@ -6146,9 +6146,9 @@
     {
      "do": "say",
      "speaker": "ali",
-     "text": "……我不是叫妳不要付嗎。那四十我會還妳。",
-     "ja": "……払わないでって言ったのに。その四十、返すからね。",
-     "en": "...I told you not to pay. I'm giving you that forty back."
+     "text": "我不是叫妳不要付嗎。那四十我會還妳。",
+     "ja": "払わないでって言ったのに。その四十、返すからね。",
+     "en": "I told you not to pay. I'm giving you that forty back."
     }
    ],
    "pose_policy": "supported",
@@ -6277,9 +6277,9 @@
     {
      "do": "say",
      "speaker": "vig",
-     "text": "……存根您可以看，正本就真的不方便借您了。",
-     "ja": "……控えでしたらご覧いただけます。原本は、あいにくお貸しできかねますので。",
-     "en": "...You may look at the stub. The original, I'm afraid, I really can't lend out."
+     "text": "存根您可以看，正本就真的不方便借您了。",
+     "ja": "控えでしたらご覧いただけます。原本は、あいにくお貸しできかねますので。",
+     "en": "You may look at the stub. The original, I'm afraid, I really can't lend out."
     }
    ],
    "pose_policy": "supported",
@@ -7414,9 +7414,9 @@
     {
      "do": "say",
      "speaker": "banyan",
-     "text": "不收我的錶就算了嘛。……茶還是可以來喝啊。",
-     "ja": "時計を取らんのなら、それでいいさ。……茶くらいはまた飲みに来な。",
-     "en": "Don't want my watch? Fine, then. ...You can still come by for tea."
+     "text": "不收我的錶就算了嘛。茶還是可以來喝啊。",
+     "ja": "時計を取らんのなら、それでいいさ。茶くらいはまた飲みに来な。",
+     "en": "Don't want my watch? Fine, then. You can still come by for tea."
     }
    ],
    "when": {
@@ -7651,9 +7651,9 @@
    "lines": [
     {
      "speaker": "lamp",
-     "text": "呼。……我可以呼吸了嗎？",
-     "ja": "ふう。……もう息していい？",
-     "en": "Phew. ...Can I breathe now?"
+     "text": "呼……，我可以呼吸了嗎？",
+     "ja": "ふう……、もう息していい？",
+     "en": "Phew... Can I breathe now?"
     }
    ]
   },
@@ -8009,9 +8009,9 @@
     },
     {
      "speaker": "banyan",
-     "text": "每次都這樣。……拿去啦，我還要做生意。",
-     "ja": "毎回これだ。……持ってけ。こっちは商売があるんだ。",
-     "en": "It's like this every time. ...Fine, take it. I've got a stall to run."
+     "text": "每次都這樣。拿去啦，我還要做生意。",
+     "ja": "毎回これだ。持ってけ。こっちは商売があるんだ。",
+     "en": "It's like this every time. Fine, take it. I've got a stall to run."
     }
    ]
   },
@@ -8448,9 +8448,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "……再給我一碗。",
-     "ja": "……もう一杯。",
-     "en": "...Can I have another bowl?"
+     "text": "再給我一碗。",
+     "ja": "もう一杯。",
+     "en": "Can I have another bowl?"
     }
    ],
    "overlay": true,
@@ -8586,9 +8586,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "……再給我一碗。",
-     "ja": "……もう一杯。",
-     "en": "...Can I have another bowl?"
+     "text": "再給我一碗。",
+     "ja": "もう一杯。",
+     "en": "Can I have another bowl?"
     }
    ],
    "overlay": true,
@@ -8658,9 +8658,9 @@
     },
     {
      "speaker": "lamp",
-     "text": "那橋上就沒有電了，妳可以走過去。……可是是誰剪的啊？",
-     "ja": "じゃあ橋に電気は来てない、渡れるよ。……誰が切ったんだろ。",
-     "en": "Then there's no power on the bridge. You can walk across. ...But who cut it?"
+     "text": "那橋上就沒有電了，妳可以走過去。可是是誰剪的啊？",
+     "ja": "じゃあ橋に電気は来てない、渡れるよ。誰が切ったんだろ。",
+     "en": "Then there's no power on the bridge. You can walk across. But who cut it?"
     }
    ]
   },
@@ -9789,9 +9789,9 @@
     {
      "do": "say",
      "speaker": "lamp",
-     "text": "小薇還坐在那張椅子上。……妳準備好了就進去吧。",
-     "ja": "小薇ちゃん、まだあの椅子に座ってる。……準備ができたら入って。",
-     "en": "Wei's still sitting in that chair. ...Go in when you're ready."
+     "text": "小薇還坐在那張椅子上。妳準備好了就進去吧。",
+     "ja": "小薇ちゃん、まだあの椅子に座ってる。準備ができたら入って。",
+     "en": "Wei's still sitting in that chair. Go in when you're ready."
     }
    ],
    "when": {
@@ -9934,9 +9934,9 @@
     {
      "do": "say",
      "speaker": "egret",
-     "text": "妳跟老頭子學壞了。……好啦，再加二十。",
-     "ja": "爺さんの悪い癖がうつったね。……わかった、あと二十。",
-     "en": "The old man's rubbing off on you. ...Fine, twenty more."
+     "text": "妳跟老頭子學壞了。好啦，再加二十。",
+     "ja": "爺さんの悪い癖がうつったね。わかった、あと二十。",
+     "en": "The old man's rubbing off on you. Fine, twenty more."
     }
    ],
    "overlay": true,
@@ -9993,9 +9993,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "……真的欸。",
-     "ja": "……ほんとだ。",
-     "en": "...Huh. It does."
+     "text": "真的推得動欸。",
+     "ja": "ほんとだ。",
+     "en": "Huh. It does."
     },
     {
      "do": "say",
@@ -10153,9 +10153,9 @@
    "lines": [
     {
      "speaker": "ledger_guard",
-     "text": "這是勇哥的字欸。……好啦，妳上去。",
-     "ja": "これ、勇さんの字だ。……いいよ、上がんな。",
-     "en": "That's Yong's writing. ...All right, go on up."
+     "text": "這是勇哥的字欸。好啦，妳可以上去。",
+     "ja": "これ、勇さんの字だ。いいよ、上がんな。",
+     "en": "That's Yong's writing. All right, go on up."
     }
    ],
    "when": {
@@ -10299,9 +10299,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "拔不出來。……這是用多大的力氣打的啊。",
-     "ja": "抜けない。……どんな力で叩いたんだ、これ。",
-     "en": "It won't come out. ...How hard did he hit this thing?"
+     "text": "拔不出來。這是用多大的力氣打的啊。",
+     "ja": "抜けない。どんな力で叩いたんだ、これ。",
+     "en": "It won't come out. How hard did he hit this thing?"
     }
    ],
    "overlay": true
@@ -10329,9 +10329,9 @@
    "lines": [
     {
      "speaker": "yong",
-     "text": "……這張是我寫的。",
-     "ja": "……これ、俺が書いたやつだ。",
-     "en": "...This is my writing."
+     "text": "這張……，是我寫的。",
+     "ja": "これ……、俺が書いたやつだ。",
+     "en": "This... This is my writing."
     },
     {
      "speaker": "rin",
@@ -10469,9 +10469,9 @@
     },
     {
      "speaker": "yong",
-     "text": "……沒關係，我們從一開始。",
-     "ja": "……いいよ、また一から始めよう。",
-     "en": "...That's all right. We'll start again from one."
+     "text": "沒關係，我們從頭開始數。",
+     "ja": "いいよ、最初から数え直そう。",
+     "en": "That's all right. We'll count from the start again."
     }
    ]
   },
@@ -11966,9 +11966,9 @@
     {
      "do": "say",
      "speaker": "lamp",
-     "text": "旁邊這行有寫，要收多少是照診所的月報。……診所在夾層。",
-     "ja": "横に書いてある。いくら取るかは診療所の月報で決めるって。……診療所は中層だよ。",
-     "en": "It says here next to it, they go by the clinic's monthly report. ...The clinic's on the mezzanine."
+     "text": "旁邊這行有寫，要收多少是照診所的月報。那間診所在夾層。",
+     "ja": "横に書いてある。いくら取るかは診療所の月報で決めるって。診療所は中層だよ。",
+     "en": "It says here next to it, they go by the clinic's monthly report. The clinic's on the mezzanine."
     },
     {
      "do": "wait",
@@ -14034,9 +14034,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "傘也要一起幫她帶走。……怎麼又斷了一根。",
-     "ja": "傘も持ってって。……また一本折れてる。",
-     "en": "Take her umbrella too. ...There goes another rib."
+     "text": "傘也要一起幫她帶走。怎麼又斷了一根。",
+     "ja": "傘も持ってって。また一本折れてる。",
+     "en": "Take her umbrella too. There goes another rib."
     },
     {
      "do": "reach",
@@ -15259,9 +15259,9 @@
     {
      "do": "say",
      "speaker": "lamp",
-     "text": "……那個，現在可以去把帳傳上去了。終端機就在復原館外面。",
-     "ja": "……あの、帳簿はもう送れるよ。端末は復元館の外。",
-     "en": "...Um, you can go upload the ledger now. The terminal's right outside the Restoration Hall."
+     "text": "那個……，現在可以去把帳傳上去了。終端機就在復原館外面。",
+     "ja": "あの……、帳簿はもう送れるよ。端末は復元館の外。",
+     "en": "Um... You can go upload the ledger now. The terminal's right outside the Restoration Hall."
     }
    ],
    "pose_policy": "supported",
@@ -15488,20 +15488,20 @@
     {
      "do": "say",
      "speaker": "ali",
-     "text": "……那兩百是我借的沒錯，可是我沒有借過這六十。",
-     "ja": "……二百は私が借りた。六十なんて借りてない。",
-     "en": "...I did borrow the two hundred. But I never borrowed this sixty."
+     "text": "那兩百是我借的沒錯，可是我沒有借過這六十。",
+     "ja": "二百は私が借りた。六十なんて借りてない。",
+     "en": "I did borrow the two hundred. But I never borrowed this sixty."
     },
     {
      "do": "say",
      "speaker": "ali",
-     "text": "妳沒有偷偷幫我付掉吧？……沒有就好。妳要陪我去跟他們講嗎？還是這張紙先放我這裡？",
-     "ja": "こっそり払ってないよね？　……よし。一緒に言いに来る？　それとも紙だけ置いてく？",
-     "en": "You didn't go and pay it behind my back, did you? ...Okay, good. Do you want to come with me and tell them? Or should I just hang on to this page?"
+     "text": "妳沒有偷偷幫我付掉吧？沒有就好。妳要陪我去跟他們講嗎？還是這張紙先放我這裡？",
+     "ja": "こっそり払ってないよね？　よし。一緒に言いに来る？　それとも紙だけ置いてく？",
+     "en": "You didn't go and pay it behind my back, did you? Okay, good. Do you want to come with me and tell them? Or should I just hang on to this page?"
     },
     {
      "do": "choice",
-     "text": "妳沒有偷偷幫我付掉吧？……沒有就好。妳要陪我去跟他們講嗎？還是這張紙先放我這裡？",
+     "text": "妳沒有偷偷幫我付掉吧？沒有就好。妳要陪我去跟他們講嗎？還是這張紙先放我這裡？",
      "default": "later",
      "options": [
       {
@@ -15534,8 +15534,8 @@
        "explanation_en": "You still have the page. You can give it to her later."
       }
      ],
-     "ja": "こっそり払ってないよね？　……よし。一緒に言いに来る？　それとも紙だけ置いてく？",
-     "en": "You didn't go and pay it behind my back, did you? ...Okay, good. Do you want to come with me and tell them? Or should I just hang on to this page?"
+     "ja": "こっそり払ってないよね？　よし。一緒に言いに来る？　それとも紙だけ置いてく？",
+     "en": "You didn't go and pay it behind my back, did you? Okay, good. Do you want to come with me and tell them? Or should I just hang on to this page?"
     }
    ],
    "overlay": true,
@@ -16288,13 +16288,13 @@
     {
      "do": "say",
      "speaker": "zheng",
-     "text": "妳……問我今天吃了什麼就好，我女兒以前每天都會問我。……她二十六歲那一年，出門之後就沒有回來了。",
-     "ja": "あの……今日何を食べたか、聞いてくれるだけでいいんだ。娘が毎日聞いてくれてね。……二十六の年に、出かけたきり帰ってこなかった。",
-     "en": "Could you... just ask me what I ate today? My daughter used to ask me every day. ...The year she was twenty-six, she went out one day and didn't come back."
+     "text": "妳……問我今天吃了什麼就好，我女兒以前每天都會問我。她二十六歲那一年，出門之後就沒有回來了。",
+     "ja": "あの……今日何を食べたか、聞いてくれるだけでいいんだ。娘が毎日聞いてくれてね。二十六の年に、出かけたきり帰ってこなかった。",
+     "en": "Could you... just ask me what I ate today? My daughter used to ask me every day. The year she was twenty-six, she went out one day and didn't come back."
     },
     {
      "do": "choice",
-     "text": "妳……問我今天吃了什麼就好，我女兒以前每天都會問我。……她二十六歲那一年，出門之後就沒有回來了。",
+     "text": "妳……問我今天吃了什麼就好，我女兒以前每天都會問我。她二十六歲那一年，出門之後就沒有回來了。",
      "default": "back",
      "options": [
       {
@@ -16327,8 +16327,8 @@
        "explanation_en": "You can see the other guests later."
       }
      ],
-     "ja": "あの……今日何を食べたか、聞いてくれるだけでいいんだ。娘が毎日聞いてくれてね。……二十六の年に、出かけたきり帰ってこなかった。",
-     "en": "Could you... just ask me what I ate today? My daughter used to ask me every day. ...The year she was twenty-six, she went out one day and didn't come back."
+     "ja": "あの……今日何を食べたか、聞いてくれるだけでいいんだ。娘が毎日聞いてくれてね。二十六の年に、出かけたきり帰ってこなかった。",
+     "en": "Could you... just ask me what I ate today? My daughter used to ask me every day. The year she was twenty-six, she went out one day and didn't come back."
     }
    ],
    "pose_policy": "supported"
@@ -16394,9 +16394,9 @@
     {
      "do": "say",
      "speaker": "zheng",
-     "text": "……先不要這樣叫。妳叫我鄭先生就好。",
-     "ja": "……まだ、そう呼ばないでくれ。鄭さんでいい。",
-     "en": "...Don't call me that yet. Mr. Zheng is fine."
+     "text": "妳先不要這樣叫……，叫我鄭先生就好。",
+     "ja": "まだ、そう呼ばないで……、鄭さんでいい。",
+     "en": "Don't call me that yet... Mr. Zheng is fine."
     }
    ],
    "pose_policy": "supported",
@@ -16470,9 +16470,9 @@
     {
      "do": "say",
      "speaker": "zheng",
-     "text": "叫鄭先生就好。……妳要是叫我爸爸，我會以為是她回來了。",
-     "ja": "鄭さんでいい。……お父さんなんて呼ばれたら、あの子が帰ってきたのかと思ってしまう。",
-     "en": "Mr. Zheng is fine. ...If you call me Dad, I'll think she's come home."
+     "text": "叫鄭先生就好。妳要是叫我爸爸，我會以為是她回來了。",
+     "ja": "鄭さんでいい。お父さんなんて呼ばれたら、あの子が帰ってきたのかと思ってしまう。",
+     "en": "Mr. Zheng is fine. If you call me Dad, I'll think she's come home."
     },
     {
      "do": "say",
@@ -16583,9 +16583,9 @@
     {
      "do": "say",
      "speaker": "zheng",
-     "text": "……我今天是吃魚。沒關係，我再講一次。",
-     "ja": "……今日は魚を食べたんだ。いいよ、もう一度話そう。",
-     "en": "...I had fish today. It's all right. I'll tell you again."
+     "text": "我今天是吃魚。沒關係，我再講一次。",
+     "ja": "今日は魚を食べたんだ。いいよ、もう一度話そう。",
+     "en": "I had fish today. It's all right. I'll tell you again."
     }
    ],
    "pose_policy": "supported",
@@ -16659,9 +16659,9 @@
     {
      "do": "say",
      "speaker": "zheng",
-     "text": "……對，就放在那裡。她看到我這樣，一定會笑我。",
-     "ja": "……そう、そこに。こんなところを見たら、あの子はきっと笑うな。",
-     "en": "...Yes, right there. She'd laugh if she saw me like this."
+     "text": "對，就放在那裡。她看到我這樣一定會笑我。",
+     "ja": "そう、そこに。こんなところを見たら、あの子はきっと笑うな。",
+     "en": "Yes, right there. She'd laugh if she saw me like this."
     },
     {
      "do": "move",
@@ -16924,16 +16924,16 @@
     {
      "do": "say",
      "speaker": "chen",
-     "text": "每個人看到我，都問我是怎麼死的。我都記得，我只是不想講。……妳這裡有沒有熱的可以喝？",
-     "ja": "みんな、どうやって死んだのか聞くの。はっきり覚えてる。ただ話したくないだけ。……温かいもの、ある？",
-     "en": "Everybody who sees me asks how I died. I remember all of it. I just don't want to talk about it. ...Do you have anything hot to drink?"
+     "text": "每個人看到我，都問我是怎麼死的。我都記得，我只是不想講。妳這裡有沒有熱的可以喝？",
+     "ja": "みんな、どうやって死んだのか聞くの。はっきり覚えてる。ただ話したくないだけ。温かいもの、ある？",
+     "en": "Everybody who sees me asks how I died. I remember all of it. I just don't want to talk about it. Do you have anything hot to drink?"
     },
     {
      "do": "say",
      "speaker": "chen",
-     "text": "她每次幫我掛外套，都會先把帽子翻出來，領子才不會濕掉。……妳可以也幫我翻一下嗎？",
-     "ja": "妻は私の上着を掛けるとき、先にフードを出してくれるの。襟に水が入らないように。……同じようにしてもらえる？",
-     "en": "When she hangs up my coat, she always turns the hood out first, so the collar won't get wet. ...Could you do that for me too?"
+     "text": "她每次幫我掛外套，都會先把帽子翻出來，領子才不會濕掉。妳可以也幫我翻一下嗎？",
+     "ja": "妻は私の上着を掛けるとき、先にフードを出してくれるの。襟に水が入らないように。同じようにしてもらえる？",
+     "en": "When she hangs up my coat, she always turns the hood out first, so the collar won't get wet. Could you do that for me too?"
     },
     {
      "do": "say",
@@ -17044,9 +17044,9 @@
     {
      "do": "say",
      "speaker": "chen",
-     "text": "啊，這碗裡面有蔥。……可以幫我換一碗嗎？",
-     "ja": "あら、ネギが入ってる。……替えてもらってもいい？",
-     "en": "Oh, there are scallions in this one. ...Could I get a different bowl?"
+     "text": "啊，這碗裡面有蔥。可以幫我換一碗嗎？",
+     "ja": "あら、ネギが入ってる。替えてもらってもいい？",
+     "en": "Oh, there are scallions in this one. Could I get a different bowl?"
     }
    ],
    "pose_policy": "supported",
@@ -17320,9 +17320,9 @@
     {
      "do": "say",
      "speaker": "chen",
-     "text": "好香喔。……妳陪我再坐一下就好。",
-     "ja": "いい匂い。……もう少しだけ、一緒に座っていて。",
-     "en": "It smells so good. ...Just sit with me a little longer."
+     "text": "好香喔。妳可以陪我再坐一下嗎？",
+     "ja": "いい匂い。もう少しだけ、一緒に座っていてくれる？",
+     "en": "It smells so good. Could you sit with me a little longer?"
     },
     {
      "do": "move",
@@ -17437,7 +17437,7 @@
      "do": "say",
      "speaker": "hong",
      "text": "我有一個朋友，以前別人問他什麼，都是我幫他回答。後來他就不跟我一起出海了。妳可以……聽我說一下嗎？",
-     "ja": "友達がいてね。誰かに何か聞かれると、いつも俺が代わりに答えてた。そのうち、一緒に船に乗らなくなった。……少し、聞いてくれるかい？",
+     "ja": "友達がいてね。誰かに何か聞かれると、いつも俺が代わりに答えてた。そのうち、一緒に船に乗らなくなった。少し、聞いてくれるかい？",
      "en": "I had a friend. Whenever anybody asked him something, I'd answer for him. After a while he stopped going out to sea with me. Could you... listen to me for a bit?"
     },
     {
@@ -17549,9 +17549,9 @@
     {
      "do": "say",
      "speaker": "ali",
-     "text": "……對不起，這句話不應該是我來說的。您可以再跟我說一次嗎？",
-     "ja": "……ごめんなさい、私が言っていいことじゃなかった。もう一度、話してもらえますか？",
-     "en": "...I'm sorry. That wasn't for me to say. Could you tell me again?"
+     "text": "對不起，這句話不應該是我來說的。您可以再跟我說一次嗎？",
+     "ja": "ごめんなさい、私が言っていいことじゃなかった。もう一度、話してもらえますか？",
+     "en": "I'm sorry. That wasn't for me to say. Could you tell me again?"
     },
     {
      "do": "say",
@@ -17745,9 +17745,9 @@
     {
      "do": "say",
      "speaker": "hong",
-     "text": "……他沒有說過這種話，妳不要幫他說。",
-     "ja": "……あいつはそんなこと言ってない。代わりに言わないでくれ。",
-     "en": "...He never said anything like that. Don't say it for him."
+     "text": "他沒有說過這種話，妳不要幫他說。",
+     "ja": "あいつはそんなこと言ってない。代わりに言わないでくれ。",
+     "en": "He never said anything like that. Don't say it for him."
     }
    ],
    "pose_policy": "supported",
@@ -20036,10 +20036,10 @@
     {
      "kind": "line",
      "speaker": "lamp",
-     "text": "歡迎回來。……沒事，妳在亭子裡。",
+     "text": "歡迎回來。沒事，妳在亭子裡。",
      "time": 1.8,
-     "ja": "おかえり。……大丈夫、電話ボックスの中だよ。",
-     "en": "Welcome back. ...It's okay, you're in the booth."
+     "ja": "おかえり。大丈夫、電話ボックスの中だよ。",
+     "en": "Welcome back. It's okay, you're in the booth."
     },
     {
      "kind": "status",

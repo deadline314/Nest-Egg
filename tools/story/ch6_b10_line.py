@@ -83,7 +83,7 @@ def add_b10_line(source, dispatch) -> None:
 
     source.add("ch6_t_b10_not_connected", "6.12", steps=(
         sfx("phone_pickup", -18), wait(0.3),
-        say("rin", "……沒有聲音，這支電話還沒有接好。"), sfx("phone_hangup", -22),
+        say("rin", "沒有聲音，這支電話還沒有接好。"), sfx("phone_hangup", -22),
         say("label", "電話亭巷的那一座可以打電話。從高架回港區廣場，再走樓梯下去。"),
     ), when=negate(flag(CONNECTED)), mode="animated")
     source.add(TEST, "6.12", steps=_test_steps(), when=all_of(flag(CONNECTED), negate(flag(REGISTERED))), mode="animated",

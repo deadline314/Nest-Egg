@@ -19,7 +19,7 @@ def _counterfoil(source, dispatch):
     dispatch["anchor_counterfoil"] = ["ch5_t_anchor_counterfoil_seen", "ch5_t_anchor_counterfoil_verification"]
     lines = (
         ("label", "這是當舖留底的搬運單，寫著第十七批次，送到復原終端。"),
-        ("rin", "又是這個章。……我的名字就寫這麼大，簽收的人是誰就塗掉。"),
+        ("rin", "又是這個章。我的名字就寫這麼大，簽收的人是誰就塗掉。"),
     )
     source.add("ch5_t_anchor_counterfoil_verification", "5.06", lines,
                when=all_of(known_coat, negate(found)), mode="animated",
@@ -43,7 +43,7 @@ def _chair(source, dispatch):
     variants = (
         ("copy", carried, "又是第十七批，跟舊廠那頁一樣。上面是我的名字，旁邊那格塗黑了。"),
         ("memory", all_of(negate(carried), read), "第十七批，我記得舊廠那本也是這樣。上面是我的名字，旁邊那格塗黑了。"),
-        ("local", all_of(negate(carried), negate(read), local), "回單上寫的是第十七批，還有我的名字。……這張椅子上應該也有寫。"),
+        ("local", all_of(negate(carried), negate(read), local), "回單上寫的是第十七批，還有我的名字。這張椅子上應該也有寫。"),
     )
     entries = ["ch5_t_anchor_revisit"]
     for key, condition, line in variants:
@@ -59,12 +59,12 @@ def _chair(source, dispatch):
     entries.append("ch5_t_anchor_needs_record")
     dispatch["anchor_chair"] = entries
     source.add("ch5_t_anchor_needs_record", "5.06", (
-        ("rin", "我還不知道要對哪一批。……左邊桌上好像有一張搬運的單子。"),
+        ("rin", "我還不知道要對哪一批。左邊桌上好像有一張搬運的單子。"),
     ), when=all_of(pending, negate(verified)), mode="animated")
     source.add(COMPARE, "5.06", (
         ("label", "第十七批次。登記錨人是老K，受錨者是凜。"),
-        ("rin", "……是老K。"),
-        ("rin", "……椅墊都坐凹了。"),
+        ("rin", "是……，是老K。"),
+        ("rin", "椅墊都坐凹了。"),
         ("label", "第一筆在旁邊的記憶片裡。七年前，洪水那一夜。"),
         ("rin", "那天的事我都不記得。右邊那台應該能讀。"),
     ), when=ready, mode="animated", completion=(grant(ANCHOR_RECORD), set_flag(ANCHOR_CONFIRMED)),
@@ -89,7 +89,7 @@ def _notebook(source, dispatch):
         source.add(target, "5.06", (line,), when=known_coat, mode="animated",
                    completion=(set_flag(CARROT_NOTE),) if ident == "carrots" else ())
     source.add("ch5_t_anchor_life_notebook", "5.06", (
-        ("rin", "這是老K的字。……他寫的都是我的事？"),
+        ("rin", "這是老K的字。他寫的……，都是我的事？"),
     ), when=known_coat, options=(*options, Option("leave", "先闔上筆記", None, "之後可以再來看。")),
         cancel_choice_on_back=True)
 

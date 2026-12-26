@@ -726,21 +726,21 @@
   "ja": "ご家族が今も捜している方々です。今日も、もう一度お名前を読みます。",
   "en": "Their families are still looking for them. I'm going to read their names again today."
  },
- "……這個聲音，我好像在哪裡聽過。": {
-  "ja": "……この声、どこかで聞いたことある気がする。",
-  "en": "...I think I've heard this voice somewhere."
+ "這個聲音我好像在哪裡聽過。": {
+  "ja": "この声、どこかで聞いたことある気がする。",
+  "en": "I think I've heard this voice somewhere."
  },
  "店裡那邊我也有幫妳聽著。老K已經睡著了，還在打呼，妳放心。": {
   "ja": "お店のほうも、僕がちゃんと聞いてるからね。老Kはもう寝てて、いびきをかいてるよ。安心して。",
   "en": "I'm listening in on the shop for you, too. Old K's asleep. He's even snoring, so don't worry."
  },
- "帳本我有帶在身上。……我們是要搭貨梯上去嗎？": {
-  "ja": "帳簿は持ってきたよ。……貨物エレベーターで上がるの？",
-  "en": "I've got the ledger with me. ...Do we take the freight elevator up?"
+ "帳本我有帶在身上。我們是要搭貨梯上去嗎？": {
+  "ja": "帳簿は持ってきたよ。貨物エレベーターで上がるの？",
+  "en": "I've got the ledger with me. Do we take the freight elevator up?"
  },
- "水都淹到第一格上面了。……泵房根本沒有在抽水。": {
-  "ja": "一目盛り目より上まで水が来てる。……ポンプが全然動いてないんだ。",
-  "en": "The water's already over the first mark. ...The pumps aren't running at all."
+ "水都淹到第一格上面了。泵房根本沒有在抽水。": {
+  "ja": "一目盛り目より上まで水が来てる。ポンプが全然動いてないんだ。",
+  "en": "The water's already over the first mark. The pumps aren't running at all."
  },
  "水退到白線下面了，現在可以去接電了。": {
   "ja": "水が白い線より下がった。これで電気をつなげる。",
@@ -750,9 +750,9 @@
   "ja": "屋根の雨水が全部ポンプ小屋に流れ込んでいます。ハンドルを最後まで回せば、外の水路へ流れます。",
   "en": "All the rain off the roof is running into the pump house. Turn the wheel as far as it goes, and it'll run into the channel outside."
  },
- "水開始退了。……再退一點就好。": {
-  "ja": "水が引き始めた。……もう少しだ。",
-  "en": "The water's starting to go down. ...Just a little more."
+ "水開始退了。再退一點就好。": {
+  "ja": "水が引き始めた。もう少しだ。",
+  "en": "The water's starting to go down. Just a little more."
  },
  "妳剛剛在廣場念的那三個名字，我有聽到。": {
   "ja": "さっき広場で読んでた三人の名前、聞いたよ。",
@@ -782,33 +782,33 @@
   "ja": "回線は僕がここで見てるね。凛は蘇さんのところの扉を見張ってて。",
   "en": "I'll keep an eye on the lines from here. Rin, go watch the door for her."
  },
- "可是線只有一條。……我把電話轉給凜的話，蘇那邊就會斷掉。": {
-  "ja": "でも、回線は一本しかないんだ。……凛に電話を回したら、蘇さんのほうが切れちゃう。",
-  "en": "But there's only one line. ...If I put the call through to Rin, Wake will get cut off."
+ "可是線只有一條。我把電話轉給凜的話，蘇那邊就會斷掉。": {
+  "ja": "でも、回線は一本しかないんだ。凛に電話を回したら、蘇さんのほうが切れちゃう。",
+  "en": "But there's only one line. If I put the call through to Rin, Wake will get cut off."
  },
- "凜，阿梨打來說有人站在她家門口。……妳快點過去，這邊我來顧。": {
-  "ja": "凛、梨から電話。家の前に誰か立ってるんだって。……早く行ってあげて。こっちは僕が見てるから。",
-  "en": "Rin, it's Pear. She says there's someone standing outside her door. ...Hurry over there. I'll look after things here."
+ "凜，阿梨打來說有人站在她家門口。妳快點過去，這邊我來顧。": {
+  "ja": "凛、梨から電話。家の前に誰か立ってるんだって。早く行ってあげて。こっちは僕が見てるから。",
+  "en": "Rin, it's Pear. She says there's someone standing outside her door. Hurry over there. I'll look after things here."
  },
  "試音都弄好了。可是屋頂上有腳步聲，那不是我這邊的人。妳可以去樓梯看一下嗎？": {
   "ja": "音の確認は終わりました。でも、屋上で足音がします。うちの人ではありません。階段を見てきてもらえますか？",
   "en": "The sound check is done, but I hear footsteps on the roof, and they're not one of ours. Could you go look at the stairs?"
  },
- "我沒有去過她家。……先往有燈的那條街找找看。": {
-  "ja": "梨の家には行ったことないんだ。……明かりのついてる通りから探してみよう。",
-  "en": "I've never been to her place. ...I'll start with the street that has lights on."
+ "我沒有去過她家。先往有燈的那條街找找看。": {
+  "ja": "梨の家には行ったことないんだ。明かりのついてる通りから探してみよう。",
+  "en": "I've never been to her place. I'll start with the street that has lights on."
  },
- "她家在三樓，從代收處旁邊的外梯上去。……還好粉筆畫的箭頭還在。": {
-  "ja": "梨の家は三階で、集金所の横の外階段から上がる。……チョークの矢印、まだ残っててよかった。",
-  "en": "Pear lives on the third floor, up the outside stairs by the collection office. ...Good, the chalk arrow's still there."
+ "她家在三樓，從代收處旁邊的外梯上去。還好粉筆畫的箭頭還在。": {
+  "ja": "梨の家は三階で、集金所の横の外階段から上がる。チョークの矢印、まだ残っててよかった。",
+  "en": "Pear lives on the third floor, up the outside stairs by the collection office. Good, the chalk arrow's still there."
  },
  "我想走到路口有燈的地方，妳陪我走到那裡就好。傘我自己拿。": {
   "ja": "明かりのある角まで歩きたいの。そこまで一緒に来てくれるだけでいいよ。傘は自分で持つから。",
   "en": "I want to walk to the corner where the light is. Just come that far with me. I'll hold my own umbrella."
  },
- "那傘就先放在妳這裡。……她回來的話，妳跟她說我有來過。": {
-  "ja": "じゃあ、傘はそのまま預かってて。……帰ってきたら、私が来たって伝えて。",
-  "en": "Then hold on to the umbrella for now. ...When she gets back, tell her I came by."
+ "那傘就先放在妳這裡。她回來的話，妳跟她說我有來過。": {
+  "ja": "じゃあ、傘はそのまま預かってて。帰ってきたら、私が来たって伝えて。",
+  "en": "Then hold on to the umbrella for now. When she gets back, tell her I came by."
  },
  "剛才訊號斷掉了，後面兩頁沒有播出去。我會再找時間重新播一次。": {
   "ja": "先ほど信号が途切れて、残りの二ページは流れませんでした。日を改めて、もう一度放送します。",
@@ -818,9 +818,9 @@
   "ja": "一ページ目をもう一度読みます。お名前、復元費、それから、誰が代わりに払ったのか。",
   "en": "I'm going to read the first page again. It has the names, the restoration fees, and who paid for them."
  },
- "妳剛剛有聽到廣播嗎？……這樣妳還要排？": {
-  "ja": "さっきの放送、聞いた？　……それでもまだ並ぶの？",
-  "en": "Did you hear the broadcast? ...And you're still going to wait in line?"
+ "妳剛剛有聽到廣播嗎？這樣妳還要排？": {
+  "ja": "さっきの放送、聞いた？　それでもまだ並ぶの？",
+  "en": "Did you hear the broadcast? And you're still going to wait in line?"
  },
  "妳等一下，我要先回家。": {
   "ja": "ちょっと待ってて。先に家に帰る。",
@@ -830,9 +830,9 @@
   "ja": "どうぞ、入ってください。この部屋は雨漏りしません。扉の上のランプがついたら、話さないでくださいね。",
   "en": "Come on in. This room doesn't leak. When the light over the door comes on, please don't talk."
  },
- "還在，還沒有人來領。……我們先看稿子吧。": {
-  "ja": "ありますよ。まだ誰も取りに来ていません。……先に原稿を見ましょう。",
-  "en": "Yes, no one's come for it yet. ...Let's look at the script first."
+ "還在，還沒有人來領。我們先看稿子吧。": {
+  "ja": "ありますよ。まだ誰も取りに来ていません。先に原稿を見ましょう。",
+  "en": "Yes, no one's come for it yet. Let's look at the script first."
  },
  "現在試音。港區今晚有雨，明天也有雨。": {
   "ja": "音の確認です。港区は今夜、雨。明日も雨です。",
@@ -862,9 +862,9 @@
   "ja": "嬢ちゃん、どこの家の子だ？",
   "en": "Hello there, little one. Whose kid are you?"
  },
- "都這麼晚了，妳怎麼還在外面跑。……帶傘了嗎？": {
-  "ja": "こんな遅くに、まだ外で遊んでるのか。……傘は持ったか？",
-  "en": "It's so late. What are you still doing outside? ...Did you bring an umbrella?"
+ "都這麼晚了，妳怎麼還在外面跑。帶傘了嗎？": {
+  "ja": "こんな遅くに、まだ外で遊んでるのか。傘は持ったか？",
+  "en": "It's so late. What are you still doing outside? Did you bring an umbrella?"
  },
  "我們家那個不吃紅蘿蔔喔。我都已經切得很細了，她還是可以全部挑出來。": {
   "ja": "うちの子はにんじんを食わんのだ。細かく切っておいても、全部よけちまう。",
@@ -878,9 +878,9 @@
   "ja": "はしごを下ろしたよ。誰か早く上がってきて。助けてほしいおばさんがいるんだ。",
   "en": "The ladder's down. Somebody get up here, quick. There's a lady who needs help."
  },
- "他們說要把我媽的病床收走。……今天晚上，她要睡在哪裡？": {
-  "ja": "母さんのベッドを片づけるって言われた。……今夜、母さんはどこで寝ればいいの？",
-  "en": "They said they're taking my mom's bed away. ...Where's she going to sleep tonight?"
+ "他們說要把我媽的病床收走。那今天晚上她要睡在哪裡？": {
+  "ja": "母さんのベッドを片づけるって言われた。じゃあ今夜、母さんはどこで寝ればいいの？",
+  "en": "They said they're taking my mom's bed away. So where's she going to sleep tonight?"
  },
  "灰道那邊有一間安養處，我去幫你問。你先去吃點東西。": {
   "ja": "灰の道に療養所があるから、聞いてくるよ。お前は先に何か食べて。",
@@ -898,17 +898,17 @@
   "ja": "聞こえるよ。白いランプの下の電話だね。覚えた。",
   "en": "I can hear you. It's the one under the white light. I'll remember."
  },
- "燈，你有在嗎？有人一直站在我家門口不走。……你可以幫我找凜嗎？": {
-  "ja": "灯くん、いる？　うちの前にずっと立ってる人がいるの。……凛を探してもらえる？",
-  "en": "Wick, are you there? Someone's standing outside my door and won't leave. ...Can you find Rin for me?"
+ "燈，你有在嗎？有人一直站在我家門口不走。你可以幫我找凜嗎？": {
+  "ja": "灯くん、いる？　うちの前にずっと立ってる人がいるの。凛を探してもらえる？",
+  "en": "Wick, are you there? Someone's standing outside my door and won't leave. Can you find Rin for me?"
  },
  "陳海生、周美蘭、林兆安，你們的家人有來找過你們。": {
   "ja": "陳海生さん、周美蘭さん、林兆安さん。ご家族の方が、捜しに来られました。",
   "en": "Chen Haisheng, Zhou Meilan, Lin Zhao'an. Your families have been here looking for you."
  },
- "是我，我在樓下，那個人已經走了。……妳要去哪裡？": {
-  "ja": "私だよ、下にいる。あの人はもう行ったよ。……どこに行くの？",
-  "en": "It's me, I'm downstairs. That man's gone. ...Where are you going?"
+ "是我，我在樓下，那個人已經走了。妳要去哪裡？": {
+  "ja": "私だよ、下にいる。あの人はもう行ったよ。どこに行くの？",
+  "en": "It's me, I'm downstairs. That man's gone. Where are you going?"
  },
  "那個人走了之後，她也出門了，傘放在我這裡。她說她想一個人靜一靜。": {
   "ja": "あの人が帰ってから、梨も出かけたよ。傘は私が預かってる。一人で静かにしていたいんだって。",
@@ -1022,17 +1022,17 @@
   "ja": "封にはこう書いてある。「天穹復元サービス。検査が終わるまで開けないでください」",
   "en": "The seal says, \"Skydome Restoration Service. Do not open until the inspection is complete.\""
  },
- "……他們不是說星期三才會來嗎？": {
-  "ja": "……水曜日に来るって言ってなかった？",
-  "en": "...Didn't they say they were coming on Wednesday?"
+ "他們不是說星期三才會來嗎？": {
+  "ja": "水曜日に来るって言ってなかった？",
+  "en": "Didn't they say they were coming on Wednesday?"
  },
- "……他們已經來過了。": {
-  "ja": "……もう来てたんだ。",
-  "en": "...They've already been here."
+ "他們已經來過了。": {
+  "ja": "もう来てたんだ。",
+  "en": "They've already been here."
  },
- "我自己站得好好的喔。……是浴室那張凳子會滑啦。": {
-  "ja": "自分でちゃんと立っとるぞ。……浴室の腰掛けが滑るだけだ。",
-  "en": "I can stand just fine by myself. ...It's that stool in the bathroom. It slips.",
+ "我自己站得好好的喔。是浴室那張凳子會滑啦。": {
+  "ja": "自分でちゃんと立っとるぞ。浴室の腰掛けが滑るだけだ。",
+  "en": "I can stand just fine by myself. It's that stool in the bathroom. It slips.",
   "note": "6.09 老K：嘴硬"
  },
  "凳子放好了嗎？妳也幫我拿一套乾的衣服過去喔。": {
@@ -1085,14 +1085,14 @@
   "en": "Won't your mother be looking for you? ...You can sit if you want, but don't stay too long.",
   "note": "6.10 老K：以為她是鄰居的孩子"
  },
- "……他本子上明明有寫，下次不要買。": {
-  "ja": "……手帳には、次は買わないって書いてたのに。",
-  "en": "...He wrote it in his notebook. Don't buy them next time.",
+ "他本子上明明有寫下次不要買。": {
+  "ja": "手帳には、次は買わないって書いてたのに。",
+  "en": "He wrote it in his notebook. Don't buy them next time.",
   "note": "6.10 凜：第五章讀過那一頁"
  },
- "……沒有聲音，這支電話還沒有接好。": {
-  "ja": "……何も聞こえない。この電話、まだつながってないんだ。",
-  "en": "...There's no sound. They haven't hooked this phone up yet.",
+ "沒有聲音，這支電話還沒有接好。": {
+  "ja": "何も聞こえない。この電話、まだつながってないんだ。",
+  "en": "There's no sound. They haven't hooked this phone up yet.",
   "note": "6.12 NE-572"
  },
  "廣播站外的電話亭已登記進你的港區線路。": {
@@ -1120,14 +1120,14 @@
   "en": "She's still there. I just checked. Go on home and be with Old K.",
   "note": "6.11 燈"
  },
- "請問是灰道安養處嗎？你們還有沒有空的床？……晚上會有人顧嗎？……那要多少錢？": {
-  "ja": "灰の道の療養所ですか？　空いてるベッドはありますか？　……夜は誰かいてくれますか？　……いくらですか？",
-  "en": "Is this the Gray Road care home? Do you have a bed free? ...Is there someone there at night? ...How much would it be?",
+ "請問是灰道安養處嗎？你們還有沒有空的床？有喔……，那晚上會有人顧嗎？要多少錢？": {
+  "ja": "灰の道の療養所ですか？　空いてるベッドはありますか？　そうですか……、夜は誰かいてくれますか？　いくらですか？",
+  "en": "Is this the Gray Road care home? Do you have a bed free? You do... And is there someone there at night? How much would it be?",
   "note": "6.11 凜：講電話，聽不到對方"
  },
- "……等一下，我要先去問在這邊照顧她的人。": {
-  "ja": "……ちょっと待って。先に、ここで世話してる人に聞いてくる。",
-  "en": "...Hold on. I need to ask the person who's been looking after her here first.",
+ "等一下，我要先去問在這邊照顧她的人。": {
+  "ja": "ちょっと待って。先に、ここで世話してる人に聞いてくる。",
+  "en": "Hold on. I need to ask the person who's been looking after her here first.",
   "note": "6.11 凜"
  },
  "燈答應了，他母親也點了頭。照護者說今晚就能搬。": {
@@ -1135,14 +1135,14 @@
   "en": "Wick said yes, and his mother nodded, too. The caregiver says she can move tonight.",
   "note": "6.11 NE-573"
  },
- "安養處的人已經把我媽接過去了。……錢我一定會還給妳。": {
-  "ja": "療養所の人が母さんを迎えに来てくれたよ。……お金は絶対に返すから。",
-  "en": "The care home people came and got my mom. ...I'll pay you back, I promise.",
+ "安養處的人已經把我媽接過去了。錢我一定會還給妳。": {
+  "ja": "療養所の人が母さんを迎えに来てくれたよ。お金は絶対に返すから。",
+  "en": "The care home people came and got my mom. I'll pay you back, I promise.",
   "note": "6.11 燈：他不說謝謝也不說對不起，說晚點補"
  },
- "我錢不夠。……先讓她睡在這裡，我去想辦法。": {
-  "ja": "お金が足りない。……先にここで寝ててもらって、なんとかするよ。",
-  "en": "I don't have enough. ...Let her sleep here for now. I'll figure something out.",
+ "我錢不夠。先讓她睡在這裡，我去想辦法。": {
+  "ja": "お金が足りない。先にここで寝ててもらって、なんとかするよ。",
+  "en": "I don't have enough. Let her sleep here for now. I'll figure something out.",
   "note": "6.11 凜"
  },
  "今天晚上就先讓她睡在外面這邊吧，我值班的時候不會有人來趕她。你們要接她走也可以，她的東西我都會幫忙收好。": {
@@ -1240,9 +1240,9 @@
   "en": "You can look at the register at night, too. It's still raining out, so be careful on the way.",
   "note": "NE-574；譯文未經母語者審稿"
  },
- "找到了，他就住在裡面那間病房。……妳要去看他嗎？": {
-  "ja": "見つけたよ。あの中の病室にいる。……会いに行く？",
-  "en": "I found him. He's in the inner ward. ...Do you want to go see him?",
+ "找到了，他就住在裡面那間病房。妳要去看他嗎？": {
+  "ja": "見つけたよ。あの中の病室にいる。会いに行く？",
+  "en": "I found him. He's in the inner ward. Do you want to go see him?",
   "note": "NE-574；譯文未經母語者審稿"
  },
  "他床邊掛著一條女人的圍巾。": {
@@ -1265,9 +1265,9 @@
   "en": "They don't let anyone in at night. I didn't get to see him.",
   "note": "NE-574；譯文未經母語者審稿"
  },
- "……帽沿有一段線鬆掉了，我先把它補好。": {
-  "ja": "……つばの糸が少しほつれていますね。先に直しておきます。",
-  "en": "...The stitching's come loose on part of the brim. I'll mend that first.",
+ "帽沿有一段線鬆掉了，我先把它補好。": {
+  "ja": "つばの糸が少しほつれていますね。先に直しておきます。",
+  "en": "The stitching's come loose on part of the brim. I'll mend that first.",
   "note": "NE-574；譯文未經母語者審稿"
  },
  "名冊放在這裡看就好，不要拿走喔。": {
@@ -1275,9 +1275,9 @@
   "en": "You can look at the register here. Just don't take it with you.",
   "note": "NE-574；譯文未經母語者審稿"
  },
- "……有了，桐。以前是開碼頭吊車的，住在裡面那間病房。": {
-  "ja": "……あった、桐さん。前は埠頭でクレーンを動かしてた人で、中の病室にいる。",
-  "en": "...Here he is. Paulownia. He used to run a crane at the docks. He's in the inner ward.",
+ "有了，桐。以前是開碼頭吊車的，住在裡面那間病房。": {
+  "ja": "あった、桐さん。前は埠頭でクレーンを動かしてた人で、中の病室にいる。",
+  "en": "Here he is. Paulownia. He used to run a crane at the docks. He's in the inner ward.",
   "note": "NE-574；譯文未經母語者審稿"
  },
  "這個床號我看過，就寫在那條圍巾上面。": {
@@ -1365,9 +1365,9 @@
   "en": "The boots and the thick gloves next to them both say \"20kV.\"",
   "note": "NE-605 ch6_t_stair_boots"
  },
- "……好大一雙。": {
-  "ja": "……大きい長靴だな。",
-  "en": "...These are huge.",
+ "好大一雙。": {
+  "ja": "大きい長靴だな。",
+  "en": "These are huge.",
   "note": "NE-605 ch6_t_stair_boots"
  },
  "點歌簿翻在這個月。每個禮拜五都有人點《借傘謠》，點歌人都寫守衛室。": {

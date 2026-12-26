@@ -152,7 +152,7 @@ func _test_good_lines_pass() -> void:
 		_say("old_k", "你自己不會算喔。"),
 		_say("rin", "這次不用偷什麼。去接他而已。"),
 		_say("warden", "七號小姐，您終於來取回它了。路上辛苦。"),
-		_say("mei", "貨櫃那邊有東西在發熱。……我是說比你還熱。"),
+		_say("mei", "貨櫃那邊有東西在發熱……，我是說比你還熱。"),
 		_say("system", "天穹集團提醒您，今日降雨持續。為您準備的傘，已放在每一個轉角。"),
 	]
 	check(_unit(good).is_empty(), "good lines from the style guide pass: %s" % [_rules(_unit(good))])
@@ -195,6 +195,18 @@ func _test_punctuation_limits() -> void:
 	check(_has_rule(_unit([_say("rin", "……"), _say("rin", "嗯……"), _say("mei", "喔……")]), "省略號", StoryLint.Level.ERROR), "three ellipses are an error")
 	check(_has_rule(_unit([_say("rin", "……"), _say("rin", "嗯..."), _say("mei", "喔......")]), "省略號", StoryLint.Level.ERROR), "ASCII dots count as ellipses")
 	check(StoryLint.with_rule(_unit([_say("rin", "………………")]), "省略號").is_empty(), "one long run of dots is a single ellipsis")
+	# 停頓放在說不出口的字後面，不放在講完的句子後面（使用者 2026-12-27）。
+	for late: String in ["水漲滿之後門才會打開。……就是，妳要先死一次。", "妳有聽到嗎？……我在這裡。", "「他叫阿翰。」……這種事也要寫。"]:
+		check(_has_rule(_unit([_say("rin", late)]), "省略號位置", StoryLint.Level.ERROR), "a pause after a finished sentence is an error: %s" % late)
+	for fine: String in ["水漲滿之後門才會打開。就是……，妳要先死一次。", "……不想。", "嗯……。"]:
+		check(StoryLint.with_rule(_unit([_say("rin", fine)]), "省略號位置").is_empty(), "a pause after a word is fine: %s" % fine)
+	var hesitant: Array = []
+	for number in StoryLint.MAX_LEADING_ELLIPSES:
+		hesitant.append({"id": "scene_%d" % number, "lines": [_say("rin", "……不知道%d" % number)]})
+	hesitant.append(hesitant[0])
+	check(StoryLint.with_rule(StoryLint.check_chapter("ch", hesitant, {}), "省略號開頭").is_empty(), "five lines in a chapter may open with a pause, repeats count once")
+	hesitant.append({"id": "one_more", "lines": [_say("rin", "……還是不知道")]})
+	check(StoryLint.with_rule(StoryLint.check_chapter("ch", hesitant, {}), "省略號開頭").size() == 1, "a sixth line opening with a pause is an error")
 	# 驚嘆號：最多 1 個，全形半形都算。
 	check(StoryLint.with_rule(_unit([_say("rin", "快跑！")]), "驚嘆號").is_empty(), "one exclamation mark is allowed")
 	check(_has_rule(_unit([_say("rin", "快跑！"), _say("mei", "等等！")]), "驚嘆號", StoryLint.Level.ERROR), "two exclamation marks are an error")

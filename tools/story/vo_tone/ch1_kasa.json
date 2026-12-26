@@ -559,7 +559,7 @@
   "note": "看懂了，語氣平淡"
  },
  "ch1_g10_pit_02": {
-  "text": "嗯。水漲滿之後門才會打開。……就是，妳要先死一次。",
+  "text": "嗯。水漲滿之後門才會打開。就是……，妳要先死一次。",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "normal",
@@ -604,7 +604,7 @@
   "note": "有點氣，因為剛剛真的怕了"
  },
  "ch1_d_back_a_01": {
-  "text": "歡迎回來。……錢扣了。",
+  "text": "歡迎回來。錢扣掉了。",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "normal",
@@ -955,7 +955,7 @@
   "note": "講得很平常，不是在安慰"
  },
  "ch1_t_ali_meet_booth_04": {
-  "text": "……有什麼熱的可以喝？",
+  "text": "有什麼熱的可以喝？",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "normal",
@@ -991,7 +991,7 @@
   "note": "講得很平常"
  },
  "ch1_t_ali_meet_clinic_04": {
-  "text": "……有什麼熱的可以喝？",
+  "text": "有什麼熱的可以喝？",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "normal",
@@ -1459,7 +1459,7 @@
   "note": "自嘲"
  },
  "ch1_t_supper_paid_goodbye_04": {
-  "text": "……湯還可以。",
+  "text": "湯還可以。",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "soft",
@@ -1468,7 +1468,7 @@
   "note": "走了兩步才丟下這句"
  },
  "ch1_t_supper_insufficient_01": {
-  "text": "……我錢不夠，明天才會拿到錢。",
+  "text": "我錢不夠，明天才會拿到錢。",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "soft",
@@ -1702,7 +1702,7 @@
   "note": "笑著說，講到想開攤時認真一點"
  },
  "ch1_t_supper_stay_meal_03": {
-  "text": "有點太甜了。……還有湯嗎？",
+  "text": "有點太甜了。那還有湯嗎？",
   "emotion": "tease",
   "intensity": 1,
   "volume": "normal",
@@ -1756,7 +1756,7 @@
   "note": "搖頭，還是在笑"
  },
  "ch1_t_supper_stay_address_06": {
-  "text": "……妳住哪？",
+  "text": "妳住在哪裡？",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "normal",
@@ -1810,7 +1810,7 @@
   "note": "嘴硬"
  },
  "ch1_t_supper_stay_address_12": {
-  "text": "那就有事的時候順便來。",
+  "text": "那妳肚子餓了就過來。",
   "emotion": "tease",
   "intensity": 1,
   "volume": "soft",
@@ -2026,7 +2026,7 @@
   "note": "真的不知道她回來了，問得很平常"
  },
  "ch1_c14_home_07": {
-  "text": "……剛剛啊。火是我關的。",
+  "text": "剛剛啊。火是我關的。",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "soft",
@@ -2188,7 +2188,7 @@
   "note": "挑剔"
  },
  "ch1_t_label_guitar_02": {
-  "text": "那個人每次都彈得很大聲，吵死了。……留著啦，又不佔位子。",
+  "text": "那個人每次都彈得很大聲，吵死了。留著啦，又不佔位子。",
   "emotion": "warm",
   "intensity": 1,
   "volume": "normal",
@@ -2242,7 +2242,7 @@
   "note": "隨口問"
  },
  "ch1_t_label_fare_02": {
-  "text": "這個不賣的。……妳也不要往裡面丟錢喔，那不是存錢筒。",
+  "text": "這個不賣的。妳也不要往裡面丟錢喔，那不是存錢筒。",
   "emotion": "sad",
   "intensity": 1,
   "volume": "soft",
@@ -2386,7 +2386,7 @@
   "note": "先放過他"
  },
  "ch1_t_lamp_voice_later_02": {
-  "text": "喔。……好。",
+  "text": "喔……，好。",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "normal",
@@ -2449,7 +2449,7 @@
   "note": "已經塞進口袋"
  },
  "ch1_t_clinic_cloth_take_02": {
-  "text": "欸，那是人家的。……算了，當我沒看到。",
+  "text": "欸，那是人家的。算了，當我沒看到。",
   "emotion": "surprised",
   "intensity": 1,
   "volume": "normal",
@@ -2908,7 +2908,7 @@
   "note": "天穹的錄音，溫柔、緩慢"
  },
  "death_sequences_02": {
-  "text": "歡迎回來。……沒事，妳在亭子裡。",
+  "text": "歡迎回來。沒事，妳在亭子裡。",
   "emotion": "warm",
   "intensity": 1,
   "volume": "normal",
