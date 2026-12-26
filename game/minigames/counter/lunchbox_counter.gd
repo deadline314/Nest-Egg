@@ -129,13 +129,12 @@ func _write_on(sheet: Sprite2D, lines: PackedStringArray, area: Rect2, px: int) 
 	sheet.add_child(text)
 
 
+## 盒身的影子往右下落在桌面上，離盒子越遠越淡。
 func _shadow() -> void:
-	var under := Sprite2D.new()
-	under.texture = LightKit.soft_texture()
-	under.scale = Vector2(RIM.x * 3.1, RIM.y * 3.1) / under.texture.get_size()
-	under.position = BOX_AT + Vector2(9, 14)
-	under.modulate = Color(0.02, 0.03, 0.05, 0.62)
-	_strip.add_child(under)
+	for step in 9:
+		var under := _layer("box_base")
+		under.position += Vector2(1.1, 1.6) * (step + 1)
+		under.modulate = Color(0.02, 0.03, 0.05, 0.15)
 
 
 func _run() -> void:

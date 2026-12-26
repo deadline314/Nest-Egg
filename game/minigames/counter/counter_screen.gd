@@ -76,6 +76,8 @@ func _ready() -> void:
 	_blur.material = glass
 	_view.add_child(_blur)
 	_strip = Node2D.new()
+	# 圖比畫面大好幾倍，縮小時細邊線才不會斷成一截一截。
+	_strip.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	_strip.position = Vector2(0, VIEW.y - COUNTER_TOP + 8.0)
 	_view.add_child(_strip)
 	_build_counter()
