@@ -5371,6 +5371,21 @@
       1.0
     ]
   },
+  "door_parts__bar_gate": {
+    "spans": [
+      [
+        0.02679,
+        0.91964
+      ]
+    ],
+    "bottom_margin": 0.0,
+    "bounds": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
   "door_parts__bolt": {
     "spans": [
       [
@@ -5416,11 +5431,105 @@
       1.0
     ]
   },
+  "door_parts__hatch_cover": {
+    "spans": [
+      [
+        0.03333,
+        1.0
+      ]
+    ],
+    "bottom_margin": 0.0,
+    "bounds": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
+  "door_parts__hatch_frame": {
+    "spans": [
+      [
+        0.02187,
+        0.99687
+      ]
+    ],
+    "bottom_margin": 0.0,
+    "bounds": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
   "door_parts__housing": {
     "spans": [
       [
         0.0,
         0.96818
+      ]
+    ],
+    "bottom_margin": 0.0,
+    "bounds": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
+  "door_parts__lane_frame": {
+    "spans": [
+      [
+        0.0,
+        0.23333
+      ],
+      [
+        0.76944,
+        1.0
+      ]
+    ],
+    "bottom_margin": 0.0,
+    "bounds": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
+  "door_parts__lane_gate": {
+    "spans": [
+      [
+        0.00284,
+        0.96875
+      ]
+    ],
+    "bottom_margin": 0.0,
+    "bounds": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
+  "door_parts__lane_view": {
+    "spans": [
+      [
+        0.0,
+        1.0
+      ]
+    ],
+    "bottom_margin": 0.0,
+    "bounds": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
+  "door_parts__lift_cab": {
+    "spans": [
+      [
+        0.0,
+        1.0
       ]
     ],
     "bottom_margin": 0.0,
@@ -5461,11 +5570,71 @@
       1.0
     ]
   },
+  "door_parts__overpass_view": {
+    "spans": [
+      [
+        0.0,
+        1.0
+      ]
+    ],
+    "bottom_margin": 0.0,
+    "bounds": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
+  "door_parts__shaft_view": {
+    "spans": [
+      [
+        0.0,
+        1.0
+      ]
+    ],
+    "bottom_margin": 0.0,
+    "bounds": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
   "door_parts__shutter": {
     "spans": [
       [
         0.00625,
         0.99375
+      ]
+    ],
+    "bottom_margin": 0.0,
+    "bounds": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
+  "door_parts__stairs_down": {
+    "spans": [
+      [
+        0.0,
+        1.0
+      ]
+    ],
+    "bottom_margin": 0.0,
+    "bounds": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
+  "door_parts__stairs_up": {
+    "spans": [
+      [
+        0.0,
+        1.0
       ]
     ],
     "bottom_margin": 0.0,
@@ -5506,6 +5675,66 @@
       1.0
     ]
   },
+  "door_parts__window_frame": {
+    "spans": [
+      [
+        0.0,
+        1.0
+      ]
+    ],
+    "bottom_margin": 0.0,
+    "bounds": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
+  "door_parts__window_kitchen": {
+    "spans": [
+      [
+        0.0,
+        1.0
+      ]
+    ],
+    "bottom_margin": 0.0,
+    "bounds": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
+  "door_parts__window_roofs": {
+    "spans": [
+      [
+        0.0,
+        1.0
+      ]
+    ],
+    "bottom_margin": 0.0,
+    "bounds": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
+  "door_parts__window_sash": {
+    "spans": [
+      [
+        0.00417,
+        1.0
+      ]
+    ],
+    "bottom_margin": 0.0,
+    "bounds": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
   "door_parts__wood_frame": {
     "spans": [
       [
@@ -5526,6 +5755,21 @@
       [
         0.00446,
         0.99554
+      ]
+    ],
+    "bottom_margin": 0.0,
+    "bounds": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
+  "door_parts__yard_view": {
+    "spans": [
+      [
+        0.0,
+        1.0
       ]
     ],
     "bottom_margin": 0.0,
