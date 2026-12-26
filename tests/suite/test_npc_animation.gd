@@ -571,11 +571,16 @@ func _test_keyed_tracks() -> void:
 func _test_motion_data_bones() -> void:
 	var data := RigLibrary.load_json(DATA_PATH)
 	var used: Dictionary = {}
-	for gesture: Variant in (data.get("gestures", {}) as Dictionary).values():
+	var hair: Dictionary = {}  # 用手托頭髮的手勢 → 頭髮的骨頭：只有挑了這個手勢的角色要有
+	for title: String in (data.get("gestures", {}) as Dictionary).keys():
+		var gesture: Dictionary = data["gestures"][title]
 		for section: String in ["pose", "stroke", "sag", "drag", "drag_out"]:
-			for bone: Variant in ((gesture as Dictionary).get(section, {}) as Dictionary).keys():
-				used[str(bone)] = "gestures"
-		for wiggle: Variant in (gesture as Dictionary).get("wiggle", []):
+			for bone: Variant in (gesture.get(section, {}) as Dictionary).keys():
+				if str(bone).begins_with("hair_"):
+					hair.get_or_add(title, []).append(str(bone))
+				else:
+					used[str(bone)] = "gestures"
+		for wiggle: Variant in gesture.get("wiggle", []):
 			used[str((wiggle as Dictionary).get("bone", ""))] = "gestures"
 	for transition: Variant in (data.get("transitions", {}) as Dictionary).values():
 		for bone: Variant in ((transition as Dictionary).get("lead", {}) as Dictionary).keys():
@@ -592,6 +597,7 @@ func _test_motion_data_bones() -> void:
 		for section: String in ["beat", "fidget"]:
 			for gesture_name: Variant in ((life.get(section, {}) as Dictionary).get("vocab", {}) as Dictionary).keys():
 				check((data.get("gestures", {}) as Dictionary).has(gesture_name), "%s's %s gesture exists: %s" % [skin, section, gesture_name])
+				check((hair.get(gesture_name, []) as Array).all(func(bone: String) -> bool: return bones.has(bone)), "%s has the hair used by %s" % [skin, gesture_name])
 
 
 ## 坐（或蹲）3 秒再站起來：骨盆升起 20% 時上身已經比坐著時前傾（先把重心移到腳上）；坐下與起身全程沒有跳格。

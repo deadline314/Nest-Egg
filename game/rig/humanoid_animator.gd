@@ -338,6 +338,8 @@ var _air_legs_w := 0.0
 var _tuck_w := 0.0  # 長槍收到胸前幾成
 var _action_weapon_angle := NAN  # 動作指定的武器角度（NAN＝跟著手轉）
 var _springs: Array[Dictionary] = []
+## 手把頭髮托起來多少（彈簧骨 -> 弧度，手勢資料寫的）；手放開就自己盪回去。
+var _spring_push: Dictionary = {}
 var _spring_tunes: Array[SpringTune] = []
 ## 角色 → [讀進來的原始資料, 補好預設的動作資料]。同一個角色的每副骨架共用一份，只讀不寫。
 static var _motions: Dictionary[String, Array] = {}
@@ -3405,7 +3407,7 @@ func _update_springs(delta: float, v: Vector2, input: RigInput) -> void:
 		var base := trail * spring.trail + lift * spring.lift + breeze * spring.wind
 		if input.dead:
 			base = 0.6
-		var target := spring.rest + base * spring.gain
+		var target := spring.rest + base * spring.gain + float(_spring_push.get(bone_name, 0.0))
 		var droop := pitch * (spring.droop if _action_droop.is_empty() else float(_action_droop.get(str(bone_name), 0.0)))
 		target -= droop
 		var stiffness := spring.stiffness

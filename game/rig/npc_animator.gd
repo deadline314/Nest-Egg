@@ -285,6 +285,7 @@ func _body_pose(delta: float, input: RigInput, v: Vector2, aim_angle: float) -> 
 		_fist[side] = 1.0 if gripping and _fist[side] == 0.0 else move_toward(_fist[side], input.closing[side], delta / FIST_TIME)
 	_speed = v.x
 	_use_npc = _is_npc_state(input)
+	_spring_push = {}
 	if _body != null:
 		_load = input.carry
 		_body.set_load(_load)
@@ -394,6 +395,7 @@ func _posture_pose(delta: float, input: RigInput) -> Dictionary:
 				"steady": _loop_name != &"" and bool(((data.get("loops", {}) as Dictionary).get(String(_loop_name), {}) as Dictionary).get("steady", false)),
 				"thigh": _rig.rest(&"leg_front_lower").length()})
 		_raise_arms_from_standing(pose, data, life["gesture"])
+		_spring_push = life["gesture"]
 		_add_bones(pose, life["bones"], 1.0)
 		_head_cover = life["head_cover"]
 		pose[&"_hip_x"] = float(pose[&"_hip_x"]) + float(life["hip_x"])
