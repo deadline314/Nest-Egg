@@ -20,9 +20,11 @@ extends Node2D
 ##   pump     泵室的集水槽與葉輪，平常也在關卡裡，見 pump_sump.gd
 ##   arms     舊廠天花板上的機械臂，平常也在關卡裡，見 factory_arms.gd
 ##   passage  灰道後牆鐵柵窗後面的走道，平常也在關卡裡，見 gray_passage.gd
+##   tower    廣場看得到的廣播塔與喇叭，平常也在關卡裡，見 station_tower.gd
+##   captions [[秒, 幾秒, {zh, ja, en}], …] 喇叭裡念出來的字，寫在畫面下緣
 ##   portal   只有從這個出入口進來才演
 ##   people   [{npc, from, at, speed, turn}, …] 這一區本來就在的人：先站在第 from 格，第 at 秒走回他平常站的地方；
-##            只寫 turn: [秒, 方向] 的人留在原地轉過去看
+##            只寫 turn: [秒, 方向] 的人留在原地轉過去看；寫 looks: [[秒, 方向, 動作], …] 可以轉好幾次，動作空著＝放下
 ##   sounds   [[秒, 音效, 音量], …]　shakes [[秒, 像素, 秒數], …]　dust [[秒, x, y, 顆數, 散開幾像素], …]　sparks [[秒, x, y, 顆數], …]
 ##   still    {from, until, at: [x, y, 倍率]}：「減少動態」時不走鏡頭，只在這一點淡入看這幾秒
 
@@ -95,6 +97,8 @@ var _slings := Node2D.new()
 var _shops: FilmShops
 var _flood: FilmFlood
 var _lift: FilmLift
+var _tower: StationTower
+var _captions: Control
 var _pump: PumpSump
 var _arms: FactoryArms
 var _passage: GrayPassage
@@ -134,6 +138,8 @@ static func leave_traces(level: Level) -> void:
 		FactoryArms.install(level, loaded["arms"])
 	if loaded.has("passage"):
 		GrayPassage.install(level, loaded["passage"])
+	if loaded.has("tower"):
+		StationTower.install(level, loaded["tower"])
 	if loaded.has("pump"):
 		PumpSump.install(level, loaded["pump"])
 	if loaded.has("flood") and seen(level.data.id) and not level.has_node(^"FilmFlood"):
@@ -219,8 +225,9 @@ static func problem_in(raw: Variant) -> String:
 	for i in (people as Array).size():
 		var row: Variant = people[i]
 		var walks: bool = row is Dictionary and row.get("from") is float and row.get("at") is float and row.get("speed") is float
-		if not row is Dictionary or not row.get("npc") is String or not walks and not (row.get("turn") is Array and _numbers(row["turn"], 2)):
-			return "people 第 %d 個要有 npc，加上 from 與 at 與 speed，或是 turn" % (i + 1)
+		var looks: bool = row is Dictionary and row.get("looks") is Array and _rows_problem(row["looks"], 3, length) == ""
+		if not row is Dictionary or not row.get("npc") is String or not walks and not looks and not (row.get("turn") is Array and _numbers(row["turn"], 2)):
+			return "people 第 %d 個要有 npc，加上 from 與 at 與 speed，或是 turn，或是 looks" % (i + 1)
 	if raw.has("flood"):
 		var wrong := FilmFlood.problem_in(raw["flood"])
 		if wrong != "":
@@ -233,6 +240,13 @@ static func problem_in(raw: Variant) -> String:
 		var wrong := GrayPassage.problem_in(raw["passage"])
 		if wrong != "":
 			return wrong
+	if raw.has("tower"):
+		var wrong := StationTower.problem_in(raw["tower"])
+		if wrong != "":
+			return wrong
+	var said: Variant = raw.get("captions", [])
+	if _rows_problem(said, 3, length) != "" or not (said as Array).all(func(row: Array) -> bool: return row[1] is float and row[2] is Dictionary and row[2].has_all(["zh", "ja", "en"])):
+		return "captions 每一筆都要寫開始和持續的秒數以及中日英三種文字"
 	if raw.has("pump"):
 		var wrong := PumpSump.problem_in(raw["pump"])
 		if wrong != "":
@@ -345,6 +359,8 @@ func _ready() -> void:
 		_arms = FactoryArms.install(_level, spec["arms"])
 	if spec.has("passage"):
 		_passage = GrayPassage.install(_level, spec["passage"])
+	if spec.has("tower"):
+		_tower = StationTower.install(_level, spec["tower"])
 	if spec.has("pump"):
 		_pump = PumpSump.install(_level, spec["pump"])
 	if spec.has("lift"):
@@ -424,6 +440,10 @@ func _step(delta: float) -> void:
 		_arms.show_at(time, delta)
 	if _passage != null:
 		_passage.show_at(time, delta)
+	if _tower != null:
+		_tower.show_at(time, delta)
+	if _captions != null:
+		_captions.queue_redraw()
 	if _pump != null:
 		_pump.show_at(time, delta)
 	if _lift != null:
@@ -547,7 +567,7 @@ func _claim_people() -> void:
 				found = node
 		if found == null:
 			continue  # 劇情走到別的地方時他可能不在：照樣演，少他一個
-		_people.append({"actor": found, "row": row, "home": found.global_position, "facing": found._actor.facing, "went": false})
+		_people.append({"actor": found, "row": row, "home": found.global_position, "facing": found._actor.facing, "went": false, "looked": 0})
 		if row.has("from"):
 			found.global_position.x = (float(row["from"]) + 0.5) * TILE
 			found.reset_physics_interpolation()
@@ -559,6 +579,11 @@ func _direct() -> void:
 		var row: Dictionary = person["row"]
 		if person["went"] or not is_instance_valid(actor):
 			continue
+		while row.has("looks") and person["looked"] < row["looks"].size() and time >= float(row["looks"][person["looked"]][0]):
+			var look: Array = row["looks"][person["looked"]]
+			person["looked"] += 1
+			actor.turn_holding(int(look[1]))
+			actor.act(StringName(str(look[2])))
 		if row.has("from") and time >= float(row["at"]):
 			person["went"] = true
 			actor.stroll_to(person["home"].x, float(row["speed"]))
@@ -618,6 +643,9 @@ func _put_back() -> void:
 		var actor: NpcActor = person["actor"]
 		if is_instance_valid(actor):
 			actor.halt()
+			if person["row"].has("looks"):
+				actor.act(&"")
+				actor.turn_holding(person["facing"])
 			actor.global_position = person["home"]
 			actor.turn(person["facing"])
 	if is_instance_valid(_shops):
@@ -630,6 +658,8 @@ func _put_back() -> void:
 		_arms.rest()
 	if is_instance_valid(_passage):
 		_passage.rest()
+	if is_instance_valid(_tower):
+		_tower.rest()
 	if is_instance_valid(_pump):
 		_pump.rest()
 	for mover in _movers:
@@ -651,6 +681,8 @@ func _put_back() -> void:
 	_slings.queue_redraw()
 	if _hint != null:
 		_hint.get_child(1).visible = false
+	if _captions != null:
+		_captions.visible = false
 	if not is_instance_valid(_level) or not is_instance_valid(_level.camera):
 		return
 	_level.camera.glance_at(Rect2(), 0.0)
@@ -670,7 +702,21 @@ func _show_hint() -> void:
 	_cover.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_hint.add_child(_cover)
 	_hint.add_child(SkipHint.make())
+	if spec.has("captions"):
+		_captions = Control.new()
+		_captions.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_captions.draw.connect(_draw_captions)
+		_hint.add_child(_captions)
 	add_child(_hint)
+
+
+## 喇叭念出來的字，和動畫的字幕同一種寫法。
+func _draw_captions() -> void:
+	_captions.draw_set_transform(Vector2.ZERO, 0.0, _captions.get_viewport_rect().size / FilmShot.FRAME)
+	for row: Array in spec["captions"]:
+		var inside := minf(time - float(row[0]), float(row[0]) + float(row[1]) - time)
+		if inside > 0.0:
+			FilmCaptions.write_on(_captions, UiKit.font(), row[2].get(Story.language, row[2]["zh"]), minf(inside / FilmCaptions.FADE, 1.0))
 
 
 ## 貨往下散開的影子：從貨的頂邊一路蓋到地上，越低越寬、邊緣是軟的；人先暗下來，貨才到。貨落地時縮回貨的後面。

@@ -204,6 +204,12 @@ func strike(kind: LightningBolt.Kind = LightningBolt.Kind.FAR, gap := LIGHTNING_
 	return true
 
 
+## 短片指定時刻的閃電用：下一次可以馬上打。
+func clear_lightning_gap() -> void:
+	_lightning_gap = 0.0
+	_near_gap = 0.0
+
+
 ## 雷聲（BG-106）：近雷先爆裂再隆隆（thunder_near），遠雷低沉、長、小聲、已經低通（thunder_far）；
 ## 主角在室內時近雷也換成悶掉的遠雷。
 func _play_thunder(near: bool) -> void:

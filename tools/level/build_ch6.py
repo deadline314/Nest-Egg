@@ -152,15 +152,15 @@ def configure():
     return queue.register(kit, PREFIX)
 
 
-# 廣播站前庭的雙白燈，從廣場的天際線就看得見（劇本 6.12；BG-138）。
-STATION_LAMPS = "res://art/environment/scene_props/broadcast_outside/broadcast_outside__lamp_mast.png"
+# 廣播塔與塔上的雙白燈，從廣場的天際線就看得見（劇本 6.12；BG-138），由 art_src/environment/broadcast_tower 的腳本拼成。
+STATION_TOWER = "res://art/environment/backdrop/broadcast_tower.png"
 # 高架上望見的廣場與復原隊伍（NE-568），由 art_src/environment/overpass_plaza_view 的腳本從關卡裡的隊伍做成。
 PLAZA_VIEW = "res://art/environment/backdrop/plaza_queue_far.png"
 
 
 def plaza(people):
     room = kit.Area("harbor_plaza", "港區廣場（廣播前）", 68, GROUND)
-    room.landmarks = [(STATION_LAMPS, 330, 178, 0.12, 9, 152)]
+    room.landmarks = [(STATION_TOWER, 318, 292, 0.12, 5, 208, True)]
     room.trigger(b10.NOTICE_COL, "ch6_dispatch_b10_delivery")   # 送達確認（6.12）：條件還沒到就不播，下次進廣場再看
     room.stand(4, "ⅰ")
     room.stand(8, "P")

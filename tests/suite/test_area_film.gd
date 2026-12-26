@@ -9,9 +9,13 @@ const LOADING := "res://data/levels/ch2_loading.tres"
 const EDGE := "res://data/levels/ch3_glass_edge.tres"
 const PUMP := "res://data/levels/ch3_pump.tres"
 const GRAY := "res://data/levels/ch5_gray_path.tres"
+const PLAZA := "res://data/levels/ch6_harbor_plaza.tres"
 const FACTORY := "res://data/levels/ch4_factory_loading.tres"
 const HEAD_TOP := 12.0  ## 頭頂比頭的骨頭高多少
 const BOX := &"dock_warehouse__closed_container"
+
+
+var _drawn := -1
 
 
 func run() -> void:
@@ -27,8 +31,17 @@ func run() -> void:
 	await _test_pump()
 	await _test_arms()
 	await _test_passage()
+	await _test_tower()
 	await _test_glance()
 	AreaFilm.enabled = false
+
+
+## 慢的機器一次會走好幾個物理格才畫一次；跟著畫面走的東西（手上的傘、肩上的人）只在剛畫完那一格量。
+func _drew_since() -> bool:
+	var now := Engine.get_process_frames()
+	var fresh := now != _drawn
+	_drawn = now
+	return fresh
 
 
 func _test_data() -> void:
@@ -362,6 +375,44 @@ func _idle(arms: FactoryArms, steps: int) -> void:
 			arms._move(bay, 1.0 / 60.0)
 
 
+## 港區廣場：喇叭本來沒電，閃電打中塔之後遠的先亮、廣場最後亮；念到一半斷掉。隊伍轉身看，手上的傘跟著手；平常打雷也會打在塔上。
+func _test_tower() -> void:
+	var film := await _enter(PLAZA, &"plaza_phone")
+	var tower := level.get_node_or_null(^"StationTower") as StationTower
+	check(film != null and tower != null and is_instance_valid(tower._tower_lamps), "the first visit to the plaza has the tower and its speakers")
+	if film == null or tower == null:
+		return
+	await physics_frames(5)
+	check(tower._lamps.all(func(lamp: Dictionary) -> bool: return tower._power(lamp) == 0.0), "the speakers start without power")
+	var line: Array = film._people.map(func(person: Dictionary) -> NpcActor: return person["actor"])
+	var outward := true
+	var struck := false
+	var worst := 0.0
+	var turned := false
+	for i in 1300:
+		await physics_frames(1)
+		if not is_instance_valid(film) or film._over:
+			break
+		struck = struck or tower._struck >= 0.0
+		for j in range(1, tower._lamps.size()):
+			outward = outward and (film.time > tower._spec["cut"] or tower._power(tower._lamps[j - 1]) >= tower._power(tower._lamps[j]))
+		if film.time > 11.5 and film.time < 12.0:
+			turned = line.all(func(npc: NpcActor) -> bool: return npc.facing_now() == 1)
+		var drawn := _drew_since()
+		for npc: NpcActor in line:
+			var held := npc._actor.get_node_or_null(^"Held_front") as Node2D
+			if drawn and held != null and film.time > 8.0:
+				worst = maxf(worst, held.global_position.distance_to(npc.palm(&"front")))
+	check(line.size() == 5 and struck and turned, "lightning hits the tower and all five in the queue turn to the speaker")
+	check(outward, "the power reaches the far speakers first and the plaza last")
+	check(worst < 8.0, "the umbrella and the coat stay in the hand while turning (%.1f px)" % worst)
+	check(line.all(func(npc: NpcActor) -> bool: return npc.facing_now() == -1), "afterwards the queue faces the kiosk again")
+	check(tower._lamps.all(func(lamp: Dictionary) -> bool: return tower._power(lamp) == 1.0) and tower._tower_lamps.modulate.a == 1.0, "and the speakers have power")
+	tower.strike()
+	check(tower._struck >= 0.0 and not tower._branches.is_empty(), "later lightning can hit the tower again")
+	await end_level(level)
+
+
 ## 灰道：短片裡關卡的燈全暗，前面的人肩上都有人，最後一個空著手停下來，把燈籠掛上鐵柵；燈籠之後一直在，隔一陣子有一個人走過去。
 func _test_passage() -> void:
 	var film := await _enter(GRAY, &"gray_archive")
@@ -383,9 +434,10 @@ func _test_passage() -> void:
 		darkest = minf(darkest, passage._lamps.map(func(lamp: Lamp) -> float: return lamp.dimmer).max())
 		quiet = quiet or Music.current_cue() == &""
 		stopped = stopped or passage._row[-1].has("stopped") and not passage._hung
+		var drawn := _drew_since()
 		for one in passage._row:
 			var rider: CharacterRig = one["rider"]
-			if rider != null and rider.visible and film.time > 3.0:
+			if drawn and rider != null and rider.visible and film.time > 3.0:
 				on_shoulder = on_shoulder and rider.bone(&"hip").global_position.distance_to((one["porter"] as HaulPorter).shoulder()) < 6.0
 	check(darkest < 0.01 and quiet, "the lamps go out and the music stops")
 	check(on_shoulder, "the ones being carried stay on the shoulder")

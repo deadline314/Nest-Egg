@@ -46,15 +46,19 @@ func _draw() -> void:
 
 
 func _write(line: Dictionary, strength: float) -> void:
-	var text: String = line.get(Story.language, line["zh"])
+	_shade(float(line.get("shade", 0.0)) * strength)
+	write_on(self, _font, line.get(Story.language, line["zh"]), strength)
+
+
+## 一行字幕畫在 on 上（座標是 FilmShot.FRAME 的大小）；區域的進場短片也用這個。
+static func write_on(on: CanvasItem, font: Font, text: String, strength: float) -> void:
 	var size := SIZE
-	while size > 24 and _font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x > ROOM:
+	while size > 24 and font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x > ROOM:
 		size -= 1
 	var at := Vector2((FilmShot.FRAME.x - ROOM) * 0.5, BASELINE)
-	_shade(float(line.get("shade", 0.0)) * strength)
-	draw_string_outline(_font, at + Vector2(0, 2), text, HORIZONTAL_ALIGNMENT_CENTER, ROOM, size, 10, Color(0, 0, 0, 0.45 * strength))
-	draw_string_outline(_font, at, text, HORIZONTAL_ALIGNMENT_CENTER, ROOM, size, 5, Color(0.01, 0.015, 0.02, 0.9 * strength))
-	draw_string(_font, at, text, HORIZONTAL_ALIGNMENT_CENTER, ROOM, size, Color(0.96, 0.95, 0.91, strength))
+	on.draw_string_outline(font, at + Vector2(0, 2), text, HORIZONTAL_ALIGNMENT_CENTER, ROOM, size, 10, Color(0, 0, 0, 0.45 * strength))
+	on.draw_string_outline(font, at, text, HORIZONTAL_ALIGNMENT_CENTER, ROOM, size, 5, Color(0.01, 0.015, 0.02, 0.9 * strength))
+	on.draw_string(font, at, text, HORIZONTAL_ALIGNMENT_CENTER, ROOM, size, Color(0.96, 0.95, 0.91, strength))
 
 
 func _shade(strength: float) -> void:

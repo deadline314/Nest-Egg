@@ -18,6 +18,8 @@ const BUBBLE_POS := Vector2(0, -48)
 const PRESENCE_FADE := 0.6
 ## 走進來的速度（像素／秒）：上了年紀的人慢慢走。
 const ENTER_SPEED := 44.0
+## 轉身時手上的東西跟著手多久（轉身本身約 0.4 秒，手再晚一點才停）。
+const TURN_CARRY := 0.9
 ## 捧起來以前，東西擺在桌上的哪裡（從捧著的位置算）。
 const ON_TABLE := Vector2(4.0, 2.4)
 ## 泡泡底邊離頭頂、提示文字底邊離泡泡頂的距離。
@@ -84,6 +86,7 @@ var _fade: Tween
 ## 正在走進來（NpcData.enter_from_x）：人物離站位還有多遠（像素）；0＝已經站定。
 var _entering := 0.0
 var _stroll_x := NAN
+var _carrying := 0.0
 var _stroll_speed := ENTER_SPEED
 ## 正在忙別的事（例如收帳那一圈）：站著也不能搭話。
 var occupied := false:
@@ -317,6 +320,23 @@ func halt() -> void:
 func turn(direction: int) -> void:
 	if _actor != null and _actor.facing != direction:
 		_actor.face(direction)
+
+
+## 轉身，手上的東西一起換邊：撐著傘、捧著外套的人用這個，傘才不會留在背後。
+func turn_holding(direction: int) -> void:
+	turn(direction)
+	_carrying = TURN_CARRY
+	set_process(true)
+
+
+## 正在轉身：手會自己換到另一邊，傘和外套每一格跟著手掌，圖在身體翻面那一格左右翻過來。
+func _carry_along(delta: float) -> void:
+	_carrying -= delta
+	for rest in _rests():
+		var held := _actor.get_node_or_null("Held_%s" % rest.hand) as Node2D
+		if held != null:
+			held.position = _actor.to_local(palm(rest.hand))
+			held.scale.x = rest.texture_scale * float(data.facing * (-_actor.facing if _actor.turning() else _actor.facing))
 
 
 ## 把一樣東西交到他手上（跟著身體的圖層與光）；位置由拿著它的玩法每一影格擺。
@@ -567,11 +587,13 @@ func is_silent() -> bool:
 
 ## 走路跟著畫面更新：腳步是照兩次更新之間的位移算的，跟著物理更新會有一格沒動，那一格就站直了。
 func _process(delta: float) -> void:
+	if _carrying > 0.0 and _actor != null and _actor.rig != null:
+		_carry_along(delta)
 	if _entering != 0.0:
 		_step_entering(delta)
 	elif is_strolling():
 		_step_stroll(delta)
-	else:
+	elif _carrying <= 0.0:
 		set_process(false)
 
 

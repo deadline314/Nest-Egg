@@ -528,6 +528,17 @@ func strike_lightning(kind := LightningBolt.Kind.NEAR, gap := LightingController
 	return _lighting != null and _lighting.strike(kind, gap, reach)
 
 
+## 短片要在這一刻打閃電：不管上一次是多久以前（進關卡後本來有幾秒不打）。
+func strike_on_cue() -> void:
+	if _lighting != null:
+		_lighting.clear_lightning_gap()
+		_lighting.strike(LightningBolt.Kind.NEAR)
+
+
+func lightning_level() -> float:
+	return _lighting.lightning_level() if _lighting != null else 0.0
+
+
 func _process(delta: float) -> void:
 	if _initialization_complete and not _finished and is_instance_valid(player) and not player.is_dead():
 		GameState.run_time += delta
