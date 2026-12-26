@@ -31,6 +31,8 @@ ammo_icon = &"shell"
 
 [sub_resource type="Resource" id="loose"]
 script = ExtResource("4_charged")
+special = "長按後放開：射出剩下的所有子彈。"
+localized_specials = Dictionary[String, String]({"en": "Hold and release: fire every shell left.", "ja": "長押しして離す：残りの弾を全部撃つ。"})
 shot = SubResource("shot")
 hold_time = 0.45
 move_scale = 0.8
@@ -41,6 +43,8 @@ dump_spread = 6.0
 
 [sub_resource type="Resource" id="tight"]
 script = ExtResource("4_charged")
+special = "長按後放開：射出剩下的所有子彈。"
+localized_specials = Dictionary[String, String]({"en": "Hold and release: fire every shell left.", "ja": "長押しして離す：残りの弾を全部撃つ。"})
 shot = SubResource("shot")
 hold_time = 0.45
 move_scale = 0.8
@@ -83,8 +87,6 @@ slot = &"action"
 order = 20
 display_name = "連放機"
 localized_names = Dictionary[String, String]({"en": "Empty the Tube", "ja": "撃ち切り機関部"})
-good = "長按後放開：射出剩下的所有子彈。"
-localized_goods = Dictionary[String, String]({"en": "Hold and release to fire every shell left.", "ja": "長押しして放すと、残りの弾を全部撃つ。"})
 bad = "之後要從第 1 發開始裝填。"
 localized_bads = Dictionary[String, String]({"en": "You then reload from the first shell.", "ja": "そのあと、1発目から込め直す。"})
 school = &"brawl"

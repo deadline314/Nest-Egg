@@ -15,6 +15,8 @@ const UPGRADE_SLOTS := {
 
 var title := ""
 var good := ""
+## 這個零件給的特殊攻擊（NE-694）；空的＝沒有。
+var special := ""
 var bad := ""
 var level := 0
 var most := 0
@@ -46,7 +48,7 @@ static func list(owner_id: StringName, slot: StringName, weapon: WeaponData, for
 	var parts := PartCatalog.for_slot(owner_id, slot)
 	parts.sort_custom(func(a: PartData, b: PartData) -> bool: return a.order < b.order)
 	for each in parts:
-		choices.append(_of_part(each))
+		choices.append(_of_part(each, weapon))
 	if weapon == null and slot == &"back":
 		for ability in Progression.ability_catalog():
 			choices.append(_of_ability(ability))
@@ -63,7 +65,7 @@ static func list(owner_id: StringName, slot: StringName, weapon: WeaponData, for
 		choices.push_front(_nothing(owner_id, slot, weapon == null))
 	var forge := MeleeForge.part_of(weapon) if slot == &"blade" else null
 	if forge != null:
-		choices.push_front(_of_part(forge))  # 刀自己的等級和刃的零件放在同一個位置（NE-655）
+		choices.push_front(_of_part(forge, weapon))  # 刀自己的等級和刃的零件放在同一個位置（NE-655）
 	return choices
 
 
@@ -86,12 +88,13 @@ static func _nothing(owner_id: StringName, slot: StringName, on_body: bool) -> L
 	return choice
 
 
-static func _of_part(data: PartData) -> LoadoutChoice:
+static func _of_part(data: PartData, weapon: WeaponData) -> LoadoutChoice:
 	var parts := Progression.parts
 	var choice := LoadoutChoice.new()
 	choice.part = data
 	choice.title = data.display_name_for(Story.language)
 	choice.good = data.good_for(Story.language)
+	choice.special = data.special_for(Story.language, weapon)
 	choice.bad = data.bad_for(Story.language)
 	choice.level = parts.level(data.id)
 	choice.most = data.levels.size()

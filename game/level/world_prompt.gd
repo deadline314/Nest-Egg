@@ -24,6 +24,8 @@ const CAP_PADDING := Vector2(3, 1)
 const CAP_GAP := 4.0
 ## 暗暈往外淡出的寬度：靠畫面邊時連它一起留在畫面內，看起來才不像被切掉。
 const SHADE_REACH := 8.0
+## detail 那一行用哪一類的字級。
+const MINOR := &"detail"
 const TOKEN_PATTERN := "\\{([a-z_0-9]+)\\}"
 ## 被拒絕的回饋（NE-432）：按了互動鍵但現在不能做時，文字框左右輕晃、邊線短暫轉成警示色。「減少動態」時只變色。
 const REJECT_TIME := 0.4
@@ -38,6 +40,11 @@ const REST_TIME := Vector2(0.06, 0.12)  ## 秒；取亂數，一張地圖的提�
 @export var text: String = "":
 	set(value):
 		text = value
+		_refresh_text()
+## 說明下面另起一行的補充（撿到武器時的特殊攻擊，NE-694）：字小一號、暗一階，寫法和 text 一樣。
+var detail := "":
+	set(value):
+		detail = value
 		_refresh_text()
 @export var radius: float = 48.0
 @export var offset: Vector2 = Vector2(0, -34)
@@ -156,20 +163,26 @@ func _layout_keycaps() -> Vector2:
 	_line_height = _font.get_ascent(_font_size) + _font.get_descent(_font_size) + CAP_PADDING.y * 2.0
 	# 教學看板有兩句以上時，每句從新的一行開始，不讓自動換行把按鍵帽或句號切到下一行（ST-66）。
 	for sentence in sentences(text):
-		if _cursor.x > 0.0:
-			_cursor = Vector2(0.0, _cursor.y + _line_height)
-		var cursor := 0
-		for found in _token_regex.search_all(sentence):
-			_add_segment(sentence.substr(cursor, found.get_start() - cursor), false)
-			var action := StringName(found.get_string(1))
-			var label := InputBindings.primary_label(action) if InputMap.has_action(action) else found.get_string()
-			_add_segment(label, true)
-			cursor = found.get_end()
-		_add_segment(sentence.substr(cursor), false)
+		_add_sentence(sentence, false)
+	if not detail.is_empty():
+		_add_sentence(detail, true)
 	var width := 0.0
 	for segment in _segments:
 		width = maxf(width, segment["x"] + segment["w"])
 	return Vector2(width, _cursor.y + _line_height)
+
+
+func _add_sentence(sentence: String, minor: bool) -> void:
+	if _cursor.x > 0.0:
+		_cursor = Vector2(0.0, _cursor.y + _line_height)
+	var cursor := 0
+	for found in _token_regex.search_all(sentence):
+		_add_segment(sentence.substr(cursor, found.get_start() - cursor), false, minor)
+		var action := StringName(found.get_string(1))
+		var label := InputBindings.primary_label(action) if InputMap.has_action(action) else found.get_string()
+		_add_segment(label, true, minor)
+		cursor = found.get_end()
+	_add_segment(sentence.substr(cursor), false, minor)
 
 
 ## 把提示切成句子：中文與日文在「。！？」之後、英文在「. ! ?」加空白之後；最後一句之後不切。
@@ -196,13 +209,16 @@ static func sentences(source: String) -> PackedStringArray:
 	return result
 
 
-func _add_segment(part: String, cap: bool) -> void:
+func _add_segment(part: String, cap: bool, minor := false) -> void:
 	if not cap:
 		part = part.strip_edges()
 		if part.is_empty():
 			return
 	var tight := _segments.is_empty() or (not cap and "，。；：！？、）".contains(part.left(1)))
 	var gap := 0.0 if tight or _cursor.x == 0.0 else CAP_GAP
+	if minor and not cap:
+		_add_wrapped(part, MINOR, _cursor.x + gap)  # 太長就在按鍵右邊換行，按鍵不會自己占一行
+		return
 	var width := _font.get_string_size(part, HORIZONTAL_ALIGNMENT_LEFT, -1, _font_size).x if not cap else Keycap.size_of(part).x
 	# 句尾只剩一個標點（「。」「！」）時跟著前一段留在同一行，不單獨掉到下一行。
 	var trailing_mark := not cap and tight and part.length() <= 1
@@ -210,19 +226,27 @@ func _add_segment(part: String, cap: bool) -> void:
 		_cursor = Vector2(0.0, _cursor.y + _line_height)
 		gap = 0.0
 	if not cap and width > _layout_width:
-		var paragraph := WorldText.paragraph(part, text_kind, _layout_width)
-		for i in paragraph.get_line_count():
-			var span := paragraph.get_line_range(i)
-			var line := part.substr(span.x, span.y - span.x).strip_edges()
-			var line_width := _font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, _font_size).x
-			_segments.append({"text": line, "cap": false, "x": 0.0, "y": _cursor.y, "w": line_width})
-			_cursor.x = line_width
-			if i < paragraph.get_line_count() - 1:
-				_cursor = Vector2(0.0, _cursor.y + _line_height)
+		_add_wrapped(part, text_kind, 0.0)
 		return
 	var start := _cursor.x + gap
-	_segments.append({"text": part, "cap": cap, "x": start, "y": _cursor.y, "w": width})
+	_segments.append({"text": part, "cap": cap, "x": start, "y": _cursor.y, "w": width, "size": _font_size, "color": &"ink"})
 	_cursor.x = start + width
+
+
+## 一段字從 left 開始排，放不下就換行。
+func _add_wrapped(part: String, wording: StringName, left: float) -> void:
+	var font_size := WorldText.font_size(wording)
+	var paragraph := WorldText.paragraph(part, wording, _layout_width - left)
+	if paragraph.has_meta(WorldText.CUT):
+		part = part.insert(paragraph.get_meta(WorldText.CUT), "\n")  # 段落在標點後面多加了換行，照同一串字切
+	for i in paragraph.get_line_count():
+		if i > 0:
+			_cursor.y += _line_height
+		var span := paragraph.get_line_range(i)
+		var line := part.substr(span.x, span.y - span.x).strip_edges()
+		var width := _font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
+		_segments.append({"text": line, "cap": false, "x": left, "y": _cursor.y, "w": width, "size": font_size, "color": &"muted" if wording == MINOR else &"ink"})
+		_cursor.x = left + width
 
 
 ## 目前是否在顯示（含淡入淡出中）；PromptLayout 只處理正在顯示的提示。
@@ -248,7 +272,7 @@ func display_alpha() -> float:
 
 
 func shown_text() -> String:
-	return _display_text
+	return (_display_text + "\n" + InputBindings.format(detail)).strip_edges()
 
 
 ## Hidden for lack of space is still eligible for the next layout pass.
@@ -453,7 +477,8 @@ func _draw() -> void:
 			var fill := UiStyle.color(&"accent").lerp(UiStyle.color(&"danger"), clampf(_reject_left / (REJECT_TIME * (1.0 - REJECT_HOLD)), 0.0, 1.0))
 			Keycap.draw(self, cap, segment["text"], _alpha, 12.0, fill)
 			continue
-		draw_string(_font, origin, segment["text"], HORIZONTAL_ALIGNMENT_LEFT, -1, _font_size, Color(UiStyle.color(&"ink"), _alpha))
+		draw_string(_font, origin, segment["text"], HORIZONTAL_ALIGNMENT_LEFT, -1,
+				segment["size"], Color(UiStyle.color(segment["color"]), _alpha))
 
 
 ## 被推開的提示：從文字框邊緣拉一條細線到自己原本位置下方的小圓點（物件上方），一眼看出它屬於誰。

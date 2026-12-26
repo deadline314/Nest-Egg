@@ -47,32 +47,32 @@
 		"mono_dagger": {
 			"blade": {"rects": [[522, 0, 1098, 274]], "slide": [80, 0], "at": [900, 95], "side": "top"},
 			"core": {"rects": [[395, 0, 522, 274]], "slide": [0, 0], "at": [470, 262], "side": "bottom"},
-			"grip": {"rects": [[0, 0, 395, 274]], "slide": [-80, 0], "at": [200, 80], "side": "top"}
+			"grip": {"rects": [[0, 0, 395, 274]], "slide": [-80, 0], "at": [200, 80], "side": "bottom"}
 		},
 		"thermal_blade": {
 			"blade": {"rects": [[570, 0, 2380, 244]], "slide": [120, 0], "at": [1950, 66], "side": "top"},
 			"core": {"rects": [[450, 0, 570, 244]], "slide": [0, 0], "at": [525, 232], "side": "bottom"},
-			"grip": {"rects": [[0, 0, 450, 244]], "slide": [-120, 0], "at": [200, 75], "side": "top", "notch": [134, 106, 34, 6, 16]}
+			"grip": {"rects": [[0, 0, 450, 244]], "slide": [-120, 0], "at": [200, 75], "side": "bottom", "notch": [134, 106, 34, 6, 16]}
 		},
 		"thermal_blade_10": {
 			"blade": {"rects": [[511, 0, 1686, 170]], "slide": [85, 0], "at": [1300, 46], "side": "top", "vents": [0.42, 0.79]},
 			"core": {"rects": [[440, 0, 511, 170]], "slide": [0, 0], "at": [488, 160], "side": "bottom"},
-			"grip": {"rects": [[0, 0, 440, 170]], "slide": [-85, 0], "at": [140, 54], "side": "top", "notch": [212, 80, 25, 4.5, 13]}
+			"grip": {"rects": [[0, 0, 440, 170]], "slide": [-85, 0], "at": [140, 54], "side": "bottom", "notch": [212, 80, 25, 4.5, 13]}
 		},
 		"ion_glaive": {
 			"blade": {"rects": [[2362, 0, 3006, 176]], "slide": [140, 0], "at": [2650, 28], "side": "top"},
 			"core": {"rects": [[1963, 0, 2362, 176]], "slide": [0, 0], "at": [2200, 130], "side": "bottom"},
-			"grip": {"rects": [[0, 0, 736, 176]], "slide": [-140, 0], "at": [300, 52], "side": "top"}
+			"grip": {"rects": [[0, 0, 736, 176]], "slide": [-140, 0], "at": [300, 52], "side": "bottom"}
 		},
 		"hydraulic_maul": {
 			"blade": {"rects": [[2505, 0, 2854, 560]], "slide": [130, 0], "at": [2680, 14], "side": "top"},
 			"core": {"rects": [[2010, 0, 2505, 560]], "slide": [0, 0], "at": [2250, 360], "side": "bottom"},
-			"grip": {"rects": [[0, 0, 710, 560]], "slide": [-130, 0], "at": [300, 225], "side": "top"}
+			"grip": {"rects": [[0, 0, 710, 560]], "slide": [-130, 0], "at": [300, 225], "side": "bottom"}
 		},
 		"mono_whip": {
 			"blade": {"rects": [[662, 0, 846, 270]], "slide": [70, 0], "at": [760, 52], "side": "top"},
 			"core": {"rects": [[436, 0, 662, 270]], "slide": [0, 0], "at": [550, 196], "side": "bottom"},
-			"grip": {"rects": [[0, 0, 436, 270]], "slide": [-70, 0], "at": [300, 64], "side": "top"}
+			"grip": {"rects": [[0, 0, 436, 270]], "slide": [-70, 0], "at": [300, 64], "side": "bottom"}
 		}
 	},
 	"body": {

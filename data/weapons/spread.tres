@@ -28,6 +28,8 @@ ammo_icon = &"shell"
 
 [sub_resource type="Resource" id="charged"]
 script = ExtResource("3_charged")
+special = "長按後放開：擊飛敵人。"
+localized_specials = Dictionary[String, String]({"en": "Hold and release: knock enemies back.", "ja": "長押しして離す：敵を吹き飛ばす。"})
 shot = SubResource("heavy")
 
 [resource]

@@ -21,6 +21,10 @@ func hint_text() -> String:
 	return _describe(weapon.display_name_for(Story.language), weapon.description_for(Story.language))
 
 
+func hint_detail() -> String:
+	return WeaponNote.KEY + weapon.special_for(Story.language) if weapon != null and not weapon.special_for(Story.language).is_empty() else ""
+
+
 func _ready() -> void:
 	if weapon == null:
 		push_error("[WeaponPickup] 未指定 WeaponData，已移除。")

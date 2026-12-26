@@ -121,6 +121,7 @@ func _ready() -> void:
 	if not hint.is_empty():
 		_prompt = WorldPrompt.new()
 		_prompt.text = hint
+		_prompt.detail = hint_detail()
 		# 拾取物的說明：和其他世界文字同一套大小（NE-493）；不排隊，但讓位給正在講話的氣泡（PromptLayout）。
 		_prompt.text_kind = &"pickup"
 		_prompt.radius = 56.0
@@ -183,6 +184,11 @@ func hint_text() -> String:
 	return ""
 
 
+## 說明下面那一行（武器的特殊攻擊）；大部分東西沒有。
+func hint_detail() -> String:
+	return ""
+
+
 static func _pickup_text(key: String) -> String:
 	return NOTICE_COPY.get(Story.language, NOTICE_COPY[StoryLocale.SOURCE_LANGUAGE])[key]
 
@@ -198,6 +204,7 @@ func _refuse(reason: String) -> void:
 	if _prompt == null:
 		return
 	_prompt.text = reason
+	_prompt.detail = ""
 	_prompt.voice = TextTraffic.Voice.ANNOUNCE
 	_prompt.reject()
 	UiCue.fire(&"ui_notify", self)
@@ -212,6 +219,7 @@ func _quiet_prompt() -> void:
 func _restore_hint() -> void:
 	if _prompt != null:
 		_prompt.text = hint_text()
+		_prompt.detail = hint_detail()
 
 
 ## 拾取特效的顏色與種類（PickupFx.KINDS）；子類別依道具覆寫。

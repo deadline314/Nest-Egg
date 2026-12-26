@@ -304,7 +304,7 @@ class _Row:
 
 	func _get_tooltip(_at_position: Vector2) -> String:
 		if weapon != null:
-			return weapon.description_for(Story.language)
+			return "\n".join([weapon.description_for(Story.language), WeaponNote.keyed(weapon)]).strip_edges()
 		return InputBindings.format(WeaponBar.EMPTY_SLOT_HELP.get(Story.language, WeaponBar.EMPTY_SLOT_HELP[StoryLocale.SOURCE_LANGUAGE]))
 
 	func _draw() -> void:

@@ -6,6 +6,9 @@ extends Resource
 ## 解鎖它的技巧（data/upgrades 的 id，效果是 GUN_TECHNIQUE）；空的＝拿到槍就會。
 @export var upgrade: StringName = &""
 @export var shot: WeaponData
+## 這一招怎麼按、會怎樣，一句（NE-694）；寫法見 WeaponData.special。
+@export var special: String = ""
+@export var localized_specials: Dictionary[String, String] = {}
 ## 按住多久才算蓄好（秒）。不能比這把槍的射擊間隔短，不然放開時上一發的間隔還沒過、打不出去。
 @export var hold_time: float = 0.56
 ## 蓄好之後走路的速度倍率。
@@ -27,8 +30,14 @@ extends Resource
 @export var dump_spread: float = 0.0
 
 
+func special_for(language: String) -> String:
+	return StoryLocale.optional_text(localized_specials, language, special)
+
+
 func validate() -> PackedStringArray:
 	var errors := PackedStringArray()
+	if special.strip_edges().is_empty():
+		errors.append("charged/special missing")
 	if not is_finite(hold_time) or hold_time < 0.1 or hold_time > 5.0:
 		errors.append("charged/hold_time must be finite in 0.1–5")
 	if not is_finite(move_scale) or move_scale < 0.0 or move_scale > 1.0:

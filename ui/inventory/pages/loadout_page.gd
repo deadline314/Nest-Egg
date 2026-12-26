@@ -17,6 +17,8 @@ const LIST_AT := Vector2(608, 66)
 const LIST_STEP := 32.0
 const DETAIL_AT := Vector2(LEFT, 236)
 const DETAIL_WIDTH := 330.0
+## 武器的說明在左上角，不能碰到中間的武器。
+const NOTE_WIDTH := 164.0
 const LINE_GAP := 9.0
 ## 端點在手臂上的線，以及它們淡掉要多久。
 const ON_ARMS: Array[StringName] = [GUN, &"left_arm", &"right_hand"]
@@ -54,12 +56,12 @@ var _setup_note := UiKit.label("", 10, UiStyle.color(&"muted"))
 var _money := UiKit.label("", 12)
 var _materials := UiKit.caption("")
 var _weapon_name := UiKit.label("", 16)
-var _weapon_text := UiKit.label("", 10, UiStyle.color(&"muted"))
+var _weapon_text := WeaponNote.new()
 var _weapon_stats := UiKit.label("", 10, UiStyle.color(&"muted"), HORIZONTAL_ALIGNMENT_RIGHT)
 var _path := UiKit.label("", 10, UiStyle.color(&"muted"))
 var _detail_name := UiKit.label("", 20)
 var _detail_ticks := LoadoutLabel.Ticks.new()
-var _detail_good := UiKit.label("", 11)
+var _detail_good := WeaponNote.new()
 var _detail_bad := UiKit.label("", 11, UiStyle.color(&"muted"))
 var _detail_next := UiKit.label("", 10, UiStyle.color(&"muted"))
 var _list := Control.new()
@@ -139,10 +141,10 @@ func _build() -> void:
 
 	_weapon_name.position = Vector2(LEFT, 46)
 	_weapon_text.position = Vector2(LEFT, 68)
-	_weapon_text.size = Vector2(150, 40)
-	_weapon_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_weapon_stats.position = Vector2(408, 262)
-	_weapon_stats.size = Vector2(200, 50)
+	_weapon_text.custom_minimum_size.x = NOTE_WIDTH
+	_weapon_stats.position = Vector2(408, 226)
+	_weapon_stats.size = Vector2(200, 86)  # 往下對齊，五行也不碰到下面的通知和按鍵列
+	_weapon_stats.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
 	for text: Control in [_weapon_name, _weapon_text, _weapon_stats]:
 		_apart.add_child(text)
 
@@ -158,8 +160,9 @@ func _build() -> void:
 	top.add_child(_detail_name)
 	top.add_child(_detail_ticks)
 	column.add_child(top)
-	for text: Label in [_detail_good, _detail_bad, _detail_next]:
-		text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	for text: Control in [_detail_good, _detail_bad, _detail_next]:
+		if text is Label:
+			(text as Label).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		text.custom_minimum_size.x = DETAIL_WIDTH
 		column.add_child(text)
 	_close.add_child(column)
@@ -278,7 +281,7 @@ func _is_held() -> bool:
 
 func _refresh_apart() -> void:
 	_weapon_name.text = _weapon.display_name_for(Story.language)
-	_weapon_text.text = _weapon.description_for(Story.language)
+	_weapon_text.show_weapon(_weapon)
 	_weapon_stats.text = _stats(_weapon)
 	for slot in _slots.keys():
 		if slot not in PartCatalog.slots_of(_weapon):
@@ -339,10 +342,10 @@ func _refresh_close() -> void:
 	var chosen := _chosen()
 	_detail_name.text = Labels.get_text(&"nothing_on" if _close_body else &"stock_part") if chosen == null else chosen.title
 	_detail_ticks.show_level(0 if chosen == null else chosen.level, 0 if chosen == null else chosen.most, Color.WHITE if chosen == null else chosen.tint)
-	_detail_good.text = "" if chosen == null else chosen.good
+	_detail_good.show_text("" if chosen == null else chosen.good, "" if chosen == null else chosen.special)
 	_detail_bad.text = "" if chosen == null else chosen.bad
 	_detail_next.text = _next_text(chosen)
-	for text: Label in [_detail_good, _detail_bad, _detail_next]:
+	for text: Label in [_detail_bad, _detail_next]:
 		text.visible = not text.text.is_empty()
 	legend_changed.emit()
 
@@ -791,7 +794,7 @@ func _line_to_body(id: StringName) -> void:
 func _place_slots() -> void:
 	var order := _slots.keys()
 	order.sort_custom(func(a: StringName, b: StringName) -> bool: return _stage.gun_point(a).x < _stage.gun_point(b).x)
-	var free := {"top": 196.0, "bottom": LEFT}
+	var free := {"top": LEFT + NOTE_WIDTH + 8.0, "bottom": LEFT}
 	for slot: StringName in order:
 		var label := _slots[slot]
 		var side := _stage.gun.side(slot)
@@ -799,7 +802,7 @@ func _place_slots() -> void:
 		var wide := label.text_width()
 		var x := clampf(to.x - wide - 26.0, free[side], 606.0 - wide)
 		label.position = Vector2(x, TOP_ROW if side == "top" else BOTTOM_ROW)
-		free[side] = x + wide + 22.0
+		free[side] = maxf(x + wide + 22.0, to.x + 8.0)  # 下一個名字也不能壓在這條線上
 		var points: PackedVector2Array
 		if to.x > x + wide + LINE_GAP:
 			var from := label.port(true)

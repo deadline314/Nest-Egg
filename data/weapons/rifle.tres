@@ -28,6 +28,8 @@ ammo_icon = &"rifle"
 
 [sub_resource type="Resource" id="charged"]
 script = ExtResource("3_charged")
+special = "按一下，再長按後放開：打掉敵人手上的槍。"
+localized_specials = Dictionary[String, String]({"en": "Tap, hold, release: shoot an enemy's gun away.", "ja": "一度押し、長押しして離す：敵の銃を撃ち落とす。"})
 shot = SubResource("long")
 hold_time = 0.6
 move_scale = 0.4

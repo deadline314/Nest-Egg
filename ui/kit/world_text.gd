@@ -17,6 +17,8 @@ const KINDS := {
 	&"prompt": {"role": &"body", "width": 0.36, "lines": 2},
 	## 拾取物的名稱與說明（物品說明較長：文字 1.2 倍時最長的五件要四行）。
 	&"pickup": {"role": &"body", "width": 0.36, "lines": 4},
+	## 說明下面那一行小字（武器的特殊攻擊，NE-694）：和說明一樣寬。
+	&"detail": {"role": &"caption", "width": 0.36, "lines": 2},
 	## 對凜說的話。
 	&"addressed": {"role": &"body", "width": 0.36, "lines": 3},
 	## 路人閒聊：更小、更窄，可以不讀。

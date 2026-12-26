@@ -657,6 +657,21 @@ func _test_world_text_fits() -> void:
 				continue
 			pickups += 1
 			var count := WorldText.paragraph(text, &"pickup").get_line_count()
+			if resource is WeaponData:
+				var pickup := WeaponPickup.new()
+				pickup.configure(resource)
+				var prompt := WorldPrompt.new()
+				prompt.text_kind = &"pickup"
+				prompt.text = pickup.hint_text()
+				prompt.detail = pickup.hint_detail()
+				runner.add_child(prompt)
+				var rows := {}
+				for segment in prompt._segments:
+					rows[segment["y"]] = true
+				count = maxi(count, rows.size())
+				check(prompt._box.size.x <= WorldText.max_width(&"pickup") + WorldPrompt.PADDING.x * 2.0 + 1.0, "%s 的說明不超出寬度（%s）" % [file, prompt._box])
+				prompt.free()
+				pickup.free()
 			if count > WorldText.max_lines(&"pickup"):
 				over.append("%s（%d 行）" % [file, count])
 	check(pickups > 20, "檢查到拾取物的說明（%d 個）" % pickups)

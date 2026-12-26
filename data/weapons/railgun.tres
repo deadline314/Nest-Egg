@@ -29,6 +29,8 @@ ammo_icon = &"rail"
 
 [sub_resource type="Resource" id="charged"]
 script = ExtResource("3_charged")
+special = "長按後放開：打穿鐵皮牆，命中後面的敵人。"
+localized_specials = Dictionary[String, String]({"en": "Hold and release: pierce metal walls.", "ja": "長押しして離す：鉄板の壁を貫通し、裏の敵に当たる。"})
 shot = SubResource("bore")
 hold_time = 1.1
 move_scale = 0.0
@@ -52,7 +54,7 @@ spread_degrees = 0.0
 random_spread_degrees = 0.0
 description = "子彈可以一次貫穿整排敵人和盾牌。"
 localized_names = Dictionary[String, String]({"en": "Cleanup Crew Railgun", "ja": "清掃隊のレールガン"})
-localized_descriptions = Dictionary[String, String]({"en": "One shot goes through a whole row of enemies and their shields.", "ja": "弾は並んだ敵も盾もまとめて貫通する。"})
+localized_descriptions = Dictionary[String, String]({"en": "Shots pierce a whole row of enemies and shields.", "ja": "弾は並んだ敵も盾も貫通する。"})
 light_range = 330.0
 light_cone_degrees = 16.0
 light_energy = 1.9

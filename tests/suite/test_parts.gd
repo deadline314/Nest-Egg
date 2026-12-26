@@ -34,7 +34,7 @@ func _test_catalog() -> void:
 	for part in PartCatalog.all():
 		check(part.validate().is_empty(), "零件 %s 的資料合理：%s" % [part.id, part.validate()])
 		for language: String in ["en", "ja"]:
-			check(part.localized_names.has(language) and part.localized_goods.has(language) and part.localized_bads.has(language)
+			check(part.localized_names.has(language) and (part.good.is_empty() or part.localized_goods.has(language)) and part.localized_bads.has(language)
 					and part.levels.all(func(level: PartLevelData) -> bool: return level.localized_notes.has(language)), "零件 %s 有 %s 文字" % [part.id, language])
 
 

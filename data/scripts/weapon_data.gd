@@ -36,6 +36,9 @@ const NUMERIC_LIMITS := {
 @export var description: String = ""
 @export var localized_names: Dictionary[String, String] = {}
 @export var localized_descriptions: Dictionary[String, String] = {}
+## 近戰的按住招式，一句（NE-694）；畫面上在說明下面另起一行，前面加攻擊鍵。槍的寫在 charged 裡。空的＝沒有。
+@export var special: String = ""
+@export var localized_specials: Dictionary[String, String] = {}
 
 @export_group("Melee")
 ## 近戰武器：非空字串代表這是近戰武器，值是 data/melee/<id>.json 的檔名（招式組：前搖、出招、後搖、判定、傷害…）。空字串＝槍械。
@@ -100,6 +103,11 @@ func short_name_for(language: String) -> String:
 
 func description_for(language: String) -> String:
 	return StoryLocale.optional_text(localized_descriptions, language, description)
+
+
+## 特殊攻擊那一句，沒有就是空的；換了槍機，charged 跟著換，這一句也跟著換。
+func special_for(language: String) -> String:
+	return StoryLocale.optional_text(localized_specials, language, special) if charged == null else charged.special_for(language)
 
 
 func has_magazine() -> bool:

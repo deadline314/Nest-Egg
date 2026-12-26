@@ -46,7 +46,7 @@ SENTENCE_END = re.compile(r"[。！？!?]")
 
 EQUIPMENT_DIRS = ["weapons", "upgrades", "arm_shield", "consumables", "abilities", "throwables", "melee"]
 INTERACTION_DIRS = ["levels", "props", "npcs", "shops", "puzzles", "weapon_grants", "throwables"]  # navigation 是關卡資料的產生副本，不重複算
-TRES_FIELDS = {"description": "localized_descriptions", "prompt": "localized_prompts", "hint": "localized_hints",
+TRES_FIELDS = {"description": "localized_descriptions", "special": "localized_specials", "prompt": "localized_prompts", "hint": "localized_hints",
                "locked_text": "localized_locked_text", "goal": "localized_goals", "skip_note": "skip_note_i18n",
                "good": "localized_goods", "bad": "localized_bads", "note": "localized_notes",
                "latch_blocked_text": "localized_latch_blocked_text", "start_text": "localized_start_text",
@@ -169,8 +169,8 @@ def _json_fields(pattern: str, category: str, fields: str) -> list[dict]:
 
 def collect() -> list[dict]:
     return (_defeat_hints()
-            + _tres(EQUIPMENT_DIRS, "equipment", ["description", "hint"])
-            + _tres(["parts"], "equipment", ["good", "bad", "note"])
+            + _tres(EQUIPMENT_DIRS, "equipment", ["description", "special", "hint"])
+            + _tres(["parts"], "equipment", ["good", "special", "bad", "note"])
             + _json_fields("data/melee/*.json", "equipment", "hint")
             + _tres(INTERACTION_DIRS, "interaction", ["prompt", "hint", "locked_text"])
             + _tres(["minigames"], "interaction", ["prompt"])

@@ -5,6 +5,8 @@ extends TestSuite
 
 const SHOTGUN := "res://data/weapons/spread.tres"
 const RIFLE := "res://data/weapons/rifle.tres"
+const WEAPON_FILES: Array[String] = ["pistol", "rifle", "spread", "smg", "laser", "launcher", "railgun", "mech_cannon",
+		"melee/melee_blade", "melee/melee_dagger", "melee/melee_glaive", "melee/melee_maul", "melee/melee_whip"]
 const DRAGON := &"spread_dragon"
 const SCREEN := Rect2(0, 0, 640, 360)
 
@@ -26,6 +28,7 @@ func run() -> void:
 	_test_body()
 	_test_setups()
 	_test_calm()
+	await _test_weapon_notes()
 	_test_reforge()
 	await _test_gestures()
 	await end_level(_level)
@@ -165,6 +168,51 @@ func _test_calm() -> void:
 	Settings.set_reduce_ui_motion(before)
 
 
+## 武器說明（NE-694）：有特殊攻擊的分兩行，下面那行的鍵跟著裝置換；換了槍機，下面那行跟著換；三種語言都放得下。
+func _test_weapon_notes() -> void:
+	var language := Story.language
+	var gamepad := InputBindings.using_gamepad
+	var page := _page(false)
+	for file: String in WEAPON_FILES:
+		var weapon := load("res://data/weapons/%s.tres" % file) as WeaponData
+		var hold := MeleeData.set_of(weapon).hold_hint() if weapon.is_melee() else ""
+		check(weapon.special_for("zh").is_empty() == (hold.is_empty() and weapon.charged == null), "%s 有特殊攻擊才有第二行（%s）" % [file, weapon.special_for("zh")])
+		check(weapon.special_for("zh").begins_with(hold), "%s 的第二行和招式資料說的是同一招（%s）" % [file, hold])
+		check(not weapon.description.contains("長按"), "%s 的第一行只寫特點" % file)
+		if weapon.special_for("zh").is_empty():
+			page._weapon_text.show_weapon(weapon)
+			check(not page._weapon_text._row.visible and page._weapon_text.lines()[1] == "", "%s 只有一行，沒有空的第二行" % file)
+			continue
+		var said := {}
+		for each: String in StoryLocale.LANGUAGES:
+			Story.language = each
+			said[weapon.special_for(each)] = true
+			page._weapon_text.show_weapon(weapon)
+			for pad: bool in [false, true]:
+				InputBindings._set_device(pad)
+				check(page._weapon_text.lines()[1] == "%s %s" % [InputBindings.primary_label(&"shoot"), weapon.special_for(each)], "%s 的第二行用現在的攻擊鍵（%s）" % [file, page._weapon_text.lines()[1]])
+			await frames(2)  # 換行要等寬度排好
+			page._weapon_text.reset_size()
+			check(page._weapon_text.size.x <= LoadoutPage.NOTE_WIDTH and page._weapon_text.get_rect().end.y <= page._weapon_stats.position.y,
+					"%s 的說明 %s 放得下（%s）" % [file, each, page._weapon_text.get_rect()])
+		check(said.size() == 3, "%s 的特殊攻擊三種語言都有" % file)
+	Story.language = language
+	InputBindings._set_device(gamepad)
+	page.queue_free()
+
+	Progression.reset_run()
+	var base := load(SHOTGUN) as WeaponData
+	var dump := PartCatalog.find(&"spread_dump")
+	Progression.parts.add_level(dump.id, Vector3i.ZERO)
+	Progression.parts.fit(base.id, dump.slot, dump.id)
+	check(Progression.tuned(base).special_for("zh") == dump.special_for("zh", base) and dump.special_for("zh", base) != base.special_for("zh"), "換了槍機，特殊攻擊那一行跟著換")
+	check(PartCatalog.find(&"spread_slug").special_for("zh", Progression.tuned(base)) == base.special_for("zh"), "原本的槍機寫的是槍原本的那一招")
+	for part in PartCatalog.all():
+		for file: String in WEAPON_FILES:
+			if file.get_file() == String(part.owner):
+				check(part.good.is_empty() != part.special_for("zh", load("res://data/weapons/%s.tres" % file) as WeaponData).is_empty(), "%s 的好處寫在一個地方" % part.id)
+
+
 ## 升到十級會演一段重鑄：演的時候不能亂按，按一下就跳到結果；減少動態時直接換好。
 func _test_reforge() -> void:
 	var before := Settings.get_reduce_ui_motion()
@@ -201,8 +249,15 @@ func _test_gestures() -> void:
 	var before := Settings.get_reduce_ui_motion()
 	Settings.set_reduce_ui_motion(false)
 	var page := _page(false)
-	await frames(3)
-	var life := (page._stage.portrait()._rig.animator as NpcAnimator)._life
+	var animator := page._stage.portrait()._rig.animator as NpcAnimator
+	var started := Time.get_ticks_msec()  # 影格跑得很快時，三格還不夠骨架動第一次
+	while animator._life == null and Time.get_ticks_msec() - started < 2000:
+		await frames(1)
+	var life := animator._life
+	check(life != null, "選單裡的主角開始動了")
+	if life == null:
+		page.queue_free()
+		return
 	var body: Dictionary = LoadoutStage.data()["body"]
 	for slot: String in body:
 		page._stage.look_at_body(StringName(slot))

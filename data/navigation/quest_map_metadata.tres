@@ -7027,13 +7027,13 @@ digests = Dictionary[String, String]({
 "res://data/weapon_grants/ch4_railgun.tres": "4a89b9180e6ac4b8f0273092d855049ffac7df2d56c65593b3cb2969b4cfec88",
 "res://data/weapons/laser.tres": "103d5ef39c9eeb421e95f79ff4035fad15529c992584eac73091d999da7ba09a",
 "res://data/weapons/launcher.tres": "2d867deb3afd164cded932000501bda23596693ca9959ffeb1ec4888457f2b16",
-"res://data/weapons/melee/melee_blade.tres": "d99bb38bafc1ba5d2dfbb2b57073d98a59f04ab529a442d7425aa4b580515844",
-"res://data/weapons/melee/melee_dagger.tres": "cf0e122bdc77c2f3879347c423d3726caed45752f7a3178de68b6b5391179308",
-"res://data/weapons/melee/melee_glaive.tres": "6914e82c098706f42a7499dd8971f5eba382a3eb0c0cfba761c8004a6db06ada",
-"res://data/weapons/melee/melee_maul.tres": "d2440e4436a8085e8b21c89e6bbb0e7760eb04596d1cc126116ff2157e0a50d9",
-"res://data/weapons/melee/melee_whip.tres": "f1438a80813326da05540063252b8ea5312fe27dbfd7a10efeda43d237cdba22",
-"res://data/weapons/railgun.tres": "a76e5daa66ccf5cb8ff142fad11169bd6bd5360431c9a46d8f6f59c90f28e448",
-"res://data/weapons/rifle.tres": "2902a522ae1fcb589eeb1d424f2e89cbdc87a78071dd9180f42ffac19b08628b",
+"res://data/weapons/melee/melee_blade.tres": "88650966f606668d21ad086fad80b032dade9e5bfc0e120c3df60dab6f3c0b67",
+"res://data/weapons/melee/melee_dagger.tres": "f9aca963b5a5d1d4e684a40a437a1ed5716cb2e5f42bec51351fac0acc9fed1f",
+"res://data/weapons/melee/melee_glaive.tres": "5f1fc4d121ebf38de6659715ceebb3a15313f16ab11057dcbd2347436633b245",
+"res://data/weapons/melee/melee_maul.tres": "cd80f48e9f64c7f422e0510d64d49b906c6f454f2f259800760115fa1104b3d0",
+"res://data/weapons/melee/melee_whip.tres": "aa5c594466dfecc098ee203a748409e054dcb488cbf8e968c0db63b9fbfe92b1",
+"res://data/weapons/railgun.tres": "cd3a804ca9a5b1588f2b779cfcfcfd9df0ba5ec7d767c9c669a810fd345a53c6",
+"res://data/weapons/rifle.tres": "b359b73832c100d2305333844829f701400ea3aade49d2b6a5c03b8fb5e61eb5",
 "res://data/weapons/smg.tres": "b2510280785611478f69749e21b2aa243b64362f2b516f210f8fb88e22a34671",
-"res://data/weapons/spread.tres": "b616f5d86082f07c58f6e1c3dbd39f9c5d9efe791e97c48fd01d1abe43dd994f"
+"res://data/weapons/spread.tres": "70655ad78ed79845c45947b7fca1b9bb4f41938b16eab8d7556c2931902e7d46"
 })

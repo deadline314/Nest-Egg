@@ -17,7 +17,7 @@ const SCHOOLS: Array[StringName] = [&"", &"burn", &"shock", &"dismantle", &"braw
 @export var order: int = 0
 @export var display_name: String = ""
 @export var localized_names: Dictionary[String, String] = {}
-## 好處、代價各一句。
+## 好處、代價各一句。好處就是一招的槍機不寫 good，用那一招自己的說明（special_for）。
 @export var good: String = ""
 @export var localized_goods: Dictionary[String, String] = {}
 @export var bad: String = ""
@@ -46,6 +46,14 @@ func good_for(language: String) -> String:
 	return StoryLocale.optional_text(localized_goods, language, good)
 
 
+## 這個零件給的那一招；槍本來就有的槍機是槍自己的招。沒有就是空的。
+func special_for(language: String, weapon: WeaponData) -> String:
+	var move := at_level(1).charged
+	if move == null and stock and slot == &"action" and weapon != null:
+		move = WeaponTuning.base_of(weapon).charged
+	return "" if move == null else move.special_for(language)
+
+
 func bad_for(language: String) -> String:
 	return StoryLocale.optional_text(localized_bads, language, bad)
 
@@ -53,6 +61,10 @@ func bad_for(language: String) -> String:
 ## 第幾級（從 1 算）的樣子；超出範圍就取最接近的一級。
 func at_level(level: int) -> PartLevelData:
 	return levels[clampi(level, 1, levels.size()) - 1]
+
+
+func _brings_move() -> bool:
+	return stock or not levels.is_empty() and levels[0] != null and levels[0].charged != null
 
 
 func validate() -> PackedStringArray:
@@ -64,7 +76,7 @@ func validate() -> PackedStringArray:
 	if school not in SCHOOLS:
 		errors.append("school unknown: %s" % school)
 	for field: String in ["display_name", "good", "bad"].slice(0, 2 if slot == FORGE else 3):
-		if str(get(field)).strip_edges().is_empty():
+		if str(get(field)).strip_edges().is_empty() and not (field == "good" and slot == &"action" and _brings_move()):
 			errors.append(field + " missing")
 	if rarity < Rarity.USED or rarity > Rarity.UNIQUE:
 		errors.append("rarity unknown")

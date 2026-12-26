@@ -11,7 +11,7 @@
 | `id` | 全遊戲不重複，開頭是武器：`spread_dragon` |
 | `owner` | 裝在哪把武器上：`spread`。身上的之後寫 `body` |
 | `slot` | 槍 `muzzle` `action` `magazine` `stock`；近戰 `blade` `core` `grip` |
-| `display_name`、`good`、`bad` | 名字、好處一句、代價一句（各有英日文） |
+| `display_name`、`good`、`bad` | 名字、好處一句、代價一句（各有英日文）。好處就是一招的槍機不寫 `good`，寫在那一招（`charged`）的 `special`；武器、撿起來的提示和零件頁都讀同一句（NE-694） |
 | `school` | `burn` 燒帳、`shock` 斷電、`dismantle` 拆解、`brawl` 貼身、`dark` 摸黑、`credit` 賒命，或空白 |
 | `rarity` | 0 二手、1 原廠、2 軍規、3 孤品；等級上限 2、3、4、5 |
 | `levels` | 一級一筆，第一筆是裝上去就有的樣子 |
@@ -148,4 +148,4 @@ levels:
 - 中途再換，從眼前這一個現在的位置接下去，不用等前一個裝完。
 - 數值、槍口、子彈在按下去那一刻就換好了，動作只是樣子。開槍、換彈、收槍會直接跳到裝好，不會擋住按鍵。
 - 選單的用法：每個位置一個 `PartSwap.new(位置, 現在裝的)`；換的時候 `.to(id)`；每格 `.tick(delta)`，回傳 `OFF`（剛拆下來）或 `SEATED`（裝到底），聲音放在這兩刻；畫 `.shown()` 那個零件，位移 `.offset(零件大小)`，上下縮成 `.squash()` 倍，透明度 `.alpha()`。
-- 看成果：`--scenario=part_swap`。
+- 看成果：`--scenario=gun_look --gun=<武器 id>`，每個零件、換彈、打光、蹲著各裁一格。
