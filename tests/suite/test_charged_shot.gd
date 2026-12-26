@@ -63,6 +63,8 @@ func _ammo() -> int:
 ## 站到 x、拿好霰彈槍、彈匣補滿、冷卻歸零、放開開槍鍵。
 func _reset(x: float) -> void:
 	PadInput.release(&"shoot")
+	for cart in _level.find_children("*", "HandCart", true, false):  # 上一段的押運手不在了，車還停著：被子彈打鬆煞車會滑過來撞人
+		cart.queue_free()
 	var slot := _player.loadout.find_slot(&"spread")
 	_player.loadout.select(slot)
 	_player.teleport_to(Vector2(x, FLOOR))
