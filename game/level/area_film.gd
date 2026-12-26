@@ -17,6 +17,7 @@ extends Node2D
 ##   shops    [[格, 秒, 開多高, 熄燈的秒], …] 牆面上的店把鐵門拉起來、開燈，見 film_shops.gd
 ##   flood    {door, at, close, ground} 牆上的大滑門被水衝開，紙箱跟著沖出來，見 film_flood.gd；演完紙箱留在地上
 ##   lift     {ride, cloud, fade} 搭玻璃電梯穿過雲上來，停在她平常進來的地方，見 film_lift.gd
+##   pump     泵室的集水槽與葉輪，平常也在關卡裡，見 pump_sump.gd
 ##   portal   只有從這個出入口進來才演
 ##   people   [{npc, from, at, speed, turn}, …] 這一區本來就在的人：先站在第 from 格，第 at 秒走回他平常站的地方；
 ##            只寫 turn: [秒, 方向] 的人留在原地轉過去看
@@ -92,6 +93,7 @@ var _slings := Node2D.new()
 var _shops: FilmShops
 var _flood: FilmFlood
 var _lift: FilmLift
+var _pump: PumpSump
 var _people: Array[Dictionary] = []
 var _shade := Node2D.new()
 var _sling_art: Texture2D
@@ -118,13 +120,15 @@ static func attach(level: Level, again := false) -> AreaFilm:
 	return film
 
 
-## 演過以後留在這一區的東西（沖出來的紙箱）：之後每次進來都在。
+## 留在這一區的東西：演過以後沖出來的紙箱、本來就在的集水槽。
 static func leave_traces(level: Level) -> void:
 	var file := "%s/%s.json" % [DIR, level.data.id]
-	if not seen(level.data.id) or level.has_node(^"FilmFlood") or not FileAccess.file_exists(file):
+	if not FileAccess.file_exists(file):
 		return
 	var loaded := read(file)
-	if loaded.has("flood"):
+	if loaded.has("pump"):
+		PumpSump.install(level, loaded["pump"])
+	if loaded.has("flood") and seen(level.data.id) and not level.has_node(^"FilmFlood"):
 		var flood := FilmFlood.create(loaded["flood"])
 		level.add_child(flood)
 		flood.rest()
@@ -211,6 +215,10 @@ static func problem_in(raw: Variant) -> String:
 			return "people 第 %d 個要有 npc，加上 from 與 at 與 speed，或是 turn" % (i + 1)
 	if raw.has("flood"):
 		var wrong := FilmFlood.problem_in(raw["flood"])
+		if wrong != "":
+			return wrong
+	if raw.has("pump"):
+		var wrong := PumpSump.problem_in(raw["pump"])
 		if wrong != "":
 			return wrong
 	if raw.has("lift"):
@@ -317,6 +325,8 @@ func _ready() -> void:
 		_flood = FilmFlood.create(spec["flood"])
 		_level.add_child(_flood)
 		_flood.open(_level._back_wall)
+	if spec.has("pump"):
+		_pump = PumpSump.install(_level, spec["pump"])
 	if spec.has("lift"):
 		_lift = FilmLift.attach(_level, spec["lift"])
 	for track: String in TRACKS:
@@ -390,6 +400,8 @@ func _step(delta: float) -> void:
 		_shops.show_at(time)
 	if _flood != null:
 		_flood.show_at(time, delta)
+	if _pump != null:
+		_pump.show_at(time, delta)
 	if _lift != null:
 		_lift.show_at(time)
 	_quiet(delta)
@@ -581,6 +593,8 @@ func _put_back() -> void:
 		_flood.rest()
 	if is_instance_valid(_lift):
 		_lift.done()
+	if is_instance_valid(_pump):
+		_pump.rest()
 	for mover in _movers:
 		var node: PropNode = mover["node"]
 		if is_instance_valid(node):

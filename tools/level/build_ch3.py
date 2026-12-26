@@ -628,7 +628,7 @@ def build_pump():
     # 集水槽（NE-459，劇本 C02 第 137～145 行）：下槽中段挖下去三列（x=40～61），排水前整槽是水、排水後只剩槽底一層。
     # 入口那一側（左）與配電盤那一側（右）都是乾地；上橋（第 29 列）照舊橫跨整座泵室，觸發格與上層路線不動。
     # 水位與通電由玩法線的「可升降的區域水位」元件接上（LEVEL_VARIETY.md 的 water_zones，旗標 ch3_pump_low、
-    # ch3_wet_branch_isolated）；元件到之前槽是乾的，維修備料靠 ch3_pump_low 才出現。
+    # ch3_wet_branch_isolated）；水的畫面由 game/level/pump_sump.gd 畫（NE-638）；維修備料靠 ch3_pump_low 才出現。
     a.clear(SUMP_X0, SUMP_X1, 36, 38)
     a.block(0, a.w - 1, 39, a.h - 1)   # 槽底下再墊兩列實心（版面高度 42），鏡頭看得到槽底，不會貼著畫面下緣
     a.prop('sluice_hall__water_level_gauge_tower', 42, y=38, react='sump_gauge')   # 槽裡的水位計塔：頂燈排水前紅、到低線轉綠

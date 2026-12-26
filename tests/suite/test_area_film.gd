@@ -7,6 +7,7 @@ const WAREHOUSE := "res://data/levels/ch1_warehouse.tres"
 const STALL := "res://data/levels/ch1_stall.tres"
 const LOADING := "res://data/levels/ch2_loading.tres"
 const EDGE := "res://data/levels/ch3_glass_edge.tres"
+const PUMP := "res://data/levels/ch3_pump.tres"
 const HEAD_TOP := 12.0  ## 頭頂比頭的骨頭高多少
 const BOX := &"dock_warehouse__closed_container"
 
@@ -21,6 +22,7 @@ func run() -> void:
 	await _test_reduced()
 	await _test_flood()
 	await _test_lift()
+	await _test_pump()
 	await _test_glance()
 	AreaFilm.enabled = false
 
@@ -50,6 +52,9 @@ func _test_data() -> void:
 	var dry := good.duplicate(true)
 	dry["flood"] = {"door": 20.0, "at": 9.0, "close": 3.0, "ground": 36.0}
 	check(AreaFilm.problem_in(dry).contains("flood"), "the flood door cannot close before it opens")
+	var still := (JSON.parse_string(FileAccess.get_file_as_string(AreaFilm.DIR + "/ch3_pump.json")) as Dictionary)
+	still["pump"].erase("flag")
+	check(AreaFilm.problem_in(still).contains("pump"), "a pump that nothing can turn on is named")
 	check(AreaFilm.problem_in([]) != "", "a list is not a film")
 
 
@@ -266,6 +271,41 @@ func _test_lift() -> void:
 	await physics_frames(200)
 	film.finish()
 	_check_after_ride("skipped in the rain")
+	await end_level(level)
+
+
+## 泵室的水與葉輪平常就在；短片把水抽掉又灌回來，演完、跳過都是滿的，轉過排水輪才真的退下去。
+func _test_pump() -> void:
+	var film := await _enter(PUMP, &"pump_plaza")
+	var sump := level.get_node_or_null(^"PumpSump") as PumpSump
+	check(film != null and sump != null, "the first visit to the pump room plays its film")
+	if film == null or sump == null:
+		return
+	var full := sump.surface_y()
+	var health := level.player.health.current
+	var lowest := full
+	var fastest := 0.0
+	for i in 1300:
+		await physics_frames(1)
+		if not is_instance_valid(film) or film._over:
+			break
+		lowest = maxf(lowest, sump.surface_y())
+		fastest = maxf(fastest, sump._speed)
+	check(lowest > full + 32.0 and fastest > 1.0, "the wheel turns and the whole sump drops (%.0f px, %.1f turns a second)" % [lowest - full, fastest])
+	check(is_equal_approx(sump.surface_y(), full) and sump._speed == 0.0 and level.player.health.current == health, "the water is back, the wheel stands still and nobody got hurt")
+	await end_level(level)
+	film = await _enter_again(PUMP, &"pump_plaza")
+	sump = level.get_node_or_null(^"PumpSump") as PumpSump
+	check(film == null and sump != null and is_equal_approx(sump.surface_y(), full), "coming back, the sump is full and there is no film")
+	GameState.set_flag(&"ch3_pump_low")
+	await frames(400)
+	check(is_equal_approx(sump.surface_y(), float(sump._spec["low"]) * PumpSump.TILE) and sump._speed == 0.0, "turning the drain wheel lets the water down and the pump stops again (%.0f)" % sump.surface_y())
+	await end_level(level)
+	film = await _enter(PUMP, &"pump_plaza")
+	await physics_frames(420)
+	film.finish()
+	sump = level.get_node_or_null(^"PumpSump") as PumpSump
+	check(is_equal_approx(sump.surface_y(), full) and sump._speed == 0.0 and level.find_children("PumpSump*", "PumpSump", true, false).size() == 1, "skipping with the sump half empty leaves it full")
 	await end_level(level)
 
 
