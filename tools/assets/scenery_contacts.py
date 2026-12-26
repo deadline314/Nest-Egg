@@ -66,7 +66,7 @@ def main():
         if "_glow" in texture.stem or texture.stem.endswith("_n"):
             continue
         with Image.open(texture) as image:
-            alpha = image.getchannel("A")
+            alpha = image.convert("RGBA").getchannel("A")
             pixels = alpha.load()
             top = image.height
             # Roof ornaments and triangular gables do not constitute a full wall surface.
