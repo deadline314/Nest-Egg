@@ -22,9 +22,13 @@ const BAR_STEPS := 300
 const SWINGS: Array[StringName] = [&"slam", &"slam_combo", &"slam_follow", &"poke"]
 ## 她站得比他高這麼多就算在平台上：揮棍和衝都搆不到。
 const UPSTAIRS := 48.0
-const PAGES_PER_WAVE := 3
-## 同一波的三張瞄在她身上的高低（像素）：各走各的線，不擠成一團。
-const PAGE_SPREAD: Array[float] = [-15.0, 4.0, 19.0]
+## 闔上帳本的時間走到這裡，第一波紙就排好（0～1）。
+const PAGES_LINE_UP := 0.5
+## 她正在衝過來的時候，紙照她幾秒後會到的地方讓位置。
+const DASH_LEAD := 0.15
+## 前一波過了她身邊以後，至少隔幾秒才放下一波；離她多近算還沒過。
+const WAVE_CLEAR := 0.4
+const WAVE_NEAR := 130.0
 ## 舉家具時貼多近打才算數；離家具多近才搬得到。
 const SHOVE_REACH := 52.0
 const LIFT_REACH := 12.0
@@ -95,8 +99,7 @@ var _leaning := false
 var _page: Sprite2D
 var _book_rest := 0.0
 var _page_left := 0.0
-var _pages_thrown := 0
-var _page_aim := Vector2.ZERO
+var _waves := 0
 var _load: YongFurniture
 var _lift_hits := 0
 var _wedges := 0
@@ -1090,6 +1093,7 @@ func _custom_windup_enter(kind: StringName) -> void:
 		Sfx.play(&"yong_furniture_lift", 0.0, 0.04, 1)
 	elif kind == &"close_book":
 		ledger.risen = 0
+		_waves = 0
 		Sfx.play(&"yong_ledger_page", 0.0, 0.05)
 
 
@@ -1098,11 +1102,14 @@ func _custom_windup_tick(kind: StringName, _delta: float) -> void:
 	match kind:
 		&"close_book":
 			_face_target()
-			ledger.cross_over(t, _target_point(), _tile_x("floor_left", 8), _tile_x("floor_right", 56))
-			var up := mini(ledger.entries, ceili(ledger.entries * minf(1.0, t / 0.8)))
+			if not ledger.is_lined_up():
+				ledger.cross_over(t, _target_point(), _tile_x("floor_left", 8), _tile_x("floor_right", 56))
+			var up := mini(ledger.entries, ceili(ledger.entries * minf(1.0, t / 0.4)))
 			if up > ledger.risen:
 				ledger.risen = up
 				Sfx.play(&"yong_ledger_page", -6.0, 0.1)
+			if t >= PAGES_LINE_UP and not ledger.is_lined_up():
+				_line_up_pages()
 		&"heave":
 			if _load == null:
 				fsm.transition(&"idle")
@@ -1137,9 +1144,7 @@ func _custom_act_enter(kind: StringName) -> void:
 	match kind:
 		&"close_book":
 			_page_left = 0.0
-			_pages_thrown = 0
 			_book_rest = float(_hook("book_rest", 9.0))
-			ledger.fan(Vector2(facing * 70.0, -26.0))
 			Sfx.play(&"yong_ledger_slam", 0.0, 0.03, 1)
 			Feel.shake_strength(2.5, 0.15)
 		&"heave":
@@ -1170,21 +1175,48 @@ func _custom_act_tick(kind: StringName, delta: float) -> void:
 			_poke_tick()
 
 
-## 紙照數一張一張飛回來，每三張重新對準她站的地方。
+## 三張一波，一波從頭上過、一波貼著地；每一波先排好才飛，中間留得出時間蹲下或跳起來。
+func _line_up_pages() -> void:
+	if ledger.risen <= 0:
+		return
+	var her := _target_point() + Vector2(0.0, TARGET_HEIGHT)
+	her.y = minf(Fx.floor_y_below(her - Vector2(0.0, 8.0), 400.0), global_position.y + 200.0)
+	ledger.line_up(her, _waves % 2 == 1)
+	_waves += 1
+
+
+## 上一波還有紙正朝她飛過去。
+func _pages_coming(her: Player) -> bool:
+	for child: Node in ProjectilePool.container().get_children():
+		var shot := child as Projectile
+		if shot != null and shot.active and shot.spec.source_id == ledger.page.source_id:
+			var gap := (her.global_position.x - shot.global_position.x) * signf(shot.velocity.x)
+			if gap > -12.0 and gap < WAVE_NEAR:
+				return true
+	return false
+
+
 func _return_pages(delta: float) -> void:
 	velocity.x = 0.0
+	var her := _target() as Player
+	if her != null:
+		ledger.keep_room(her.global_position.x)
+		ledger.keep_room(her.global_position.x + her.velocity.x * DASH_LEAD)
+		if ledger.risen % YongLedger.WAVE == 0 and _pages_coming(her):
+			_page_left = maxf(_page_left, WAVE_CLEAR)
 	_page_left -= delta
 	if _page_left > 0.0:
 		return
 	_page_left = _param("interval", 0.12)
 	if ledger.risen > 0:
-		var turn := _pages_thrown % PAGES_PER_WAVE
-		if turn == 0:
-			_page_aim = _target_point()
-			ledger.fan(Vector2(facing * 46.0, -14.0))
+		if not ledger.is_lined_up():
+			_line_up_pages()
 		var from := ledger.take_page()
-		_shoot(ledger.page, from.direction_to(_page_aim + Vector2(0.0, PAGE_SPREAD[turn])), from, 0.2)
-		_pages_thrown += 1
+		_shoot(ledger.page, ledger.heading, from, 0.2)
+		if not ledger.is_lined_up():
+			_page_left = _param("wave_rest", 1.0)
+			_face_target()
+			_line_up_pages()
 		Sfx.play(&"yong_ledger_page", -3.0, 0.14)
 	if ledger.risen <= 0:
 		ledger.clear()

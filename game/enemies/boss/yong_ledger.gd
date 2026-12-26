@@ -21,6 +21,16 @@ const SLIP := preload("res://art/items/icons/doc_paid_slip_hd.png")
 ## 撕掉一半之後，紙飄到她身後多遠；那一邊沒有這麼寬就都留在他這邊（像素）。
 const FAR := 118.0
 const FAR_MIN := 72.0
+## 飛出來之前三張先在他前面排好（NE-693）：排在頭的高度就蹲，排在腳邊就跳。離地多高（像素）。
+## 後飛的排前面一點，飛起來三張差不多齊，一下就過去；離她至少 LINE_ROOM，她貼著他站也來得及動。
+const WAVE := 3
+const HIGH: Array[float] = [42.0, 38.0, 45.0]
+const LOW: Array[float] = [9.0, 13.0, 6.0]
+const LINE_FRONT := 20.0
+const LINE_ROOM := 48.0
+const LINE_GAP := 5.0
+## 她站得比他高或低時，飛的路線最多斜多少（弧度）。
+const LINE_TILT := 0.6
 
 var cap := 10
 var entries := 0
@@ -42,6 +52,12 @@ var _far := Vector2.ZERO
 var _side := 1.0
 ## 浮起來的紙，順序和 page_at 一樣。
 var _pages: Array[PaperSheets.Sheet] = []
+## 排好要飛的那一波：第一張的編號（-1 是還沒排）、地面上的起點、往哪裡飛、是不是貼著地。
+var _line := -1
+var _line_at := Vector2.ZERO
+var _low := false
+var _line_front := LINE_FRONT
+var heading := Vector2.RIGHT
 
 
 func setup(boss: YongBoss, p_cap: int, p_page: ProjectileSpec) -> void:
@@ -77,11 +93,40 @@ func clear() -> void:
 func take_page() -> Vector2:
 	risen -= 1
 	strike_off()
+	if _line >= 0:
+		var from := page_at(risen)
+		if not _pages.is_empty():
+			PaperSheets.here().offered = _pages.pop_back()
+		return from
 	var sheet: PaperSheets.Sheet = _pages.pop_back() if not _pages.is_empty() else null
 	if sheet == null:
 		return page_at(risen)
 	PaperSheets.here().offered = sheet
 	return sheet.at
+
+
+## 接下來那一波排成一排，從現在起方向就不改了。her 是她腳下的地面。
+func line_up(her: Vector2, low: bool) -> void:
+	_line = (risen - 1) / WAVE * WAVE
+	_line_at = _boss.global_position if _stays(_line) else _far
+	_low = low and not torn  # 兩邊都有紙的時候都從頭上過，不會一邊要蹲、另一邊要跳
+	var side := 1.0 if her.x >= _line_at.x else -1.0
+	var rise := her.y - _line_at.y
+	var tilt := 0.0 if absf(rise) < 8.0 else clampf(atan2(rise, absf(her.x - _line_at.x)), -LINE_TILT, LINE_TILT)
+	heading = Vector2(side * cos(tilt), sin(tilt))
+	_line_front = LINE_FRONT
+	keep_room(her.x)
+
+
+## 她在紙排好以後才衝到他旁邊：還沒飛的紙往後讓，不從她身上飛出來；同一波只退不進，才不會散開。已經到另一邊就不用讓。
+func keep_room(her_x: float) -> void:
+	var gap := (her_x - _line_at.x) * signf(heading.x)
+	if gap > 0.0:
+		_line_front = minf(_line_front, gap - LINE_ROOM)
+
+
+func is_lined_up() -> bool:
+	return _line >= 0 and risen > _line
 
 
 ## 他出手的風：吹得到身邊還飄著的紙。
@@ -143,11 +188,11 @@ func tear() -> void:
 func cross_over(t: float, her: Vector2, left: float, right: float) -> void:
 	if not torn:
 		return
-	if t < 0.35:
+	if t < 0.1:
 		_side = 1.0 if her.x >= _boss.global_position.x else -1.0
 	var x := clampf(her.x + _side * FAR, left, right)
 	_far = Vector2(x, _boss.global_position.y) if absf(x - her.x) >= FAR_MIN else _boss.global_position
-	_cross = smoothstep(0.35, 0.9, t)
+	_cross = smoothstep(0.1, 0.5, t)
 
 
 ## 帳本散了：封皮掉下去，夾著的紙飛散。
@@ -168,10 +213,18 @@ func book_at() -> Vector2:
 
 ## 浮在他身邊的第 i 張紙的位置（世界座標）：一排五張，從中間往兩邊排。
 func page_at(i: int) -> Vector2:
+	if _line >= 0 and i >= _line and i < _line + WAVE:
+		var slot := _line + WAVE - 1 - i
+		return _line_at + heading * (_line_front + slot * LINE_GAP) + Vector2.UP * (LOW if _low else HIGH)[slot]
 	var here := _spot(i, _boss.global_position)
-	if not torn or (i / 3) % 2 == 1:
+	if _stays(i):
 		return here
 	return here.lerp(_spot(i, _far), _cross) - Vector2(0.0, sin(_cross * PI) * 24.0)
+
+
+## 這一張留在他身邊；不是的話飄到她身後。
+func _stays(i: int) -> bool:
+	return not torn or (i / WAVE) % 2 == 1
 
 
 func _spot(i: int, center: Vector2) -> Vector2:
@@ -186,6 +239,8 @@ func _physics_process(delta: float) -> void:
 	_time += delta
 	visible = _boss != null and not _boss.is_dying()
 	z_index = _layer()
+	if risen <= 0:
+		_line = -1
 	_tend_pages()
 	queue_redraw()
 

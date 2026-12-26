@@ -160,14 +160,16 @@ func _test_ledger() -> void:
 		early = maxi(early, _sheets())
 		await physics_frames(1)
 	check(windup >= 60 and most_risen == 4 and early == 0, "the slips rise one by one for a second before any of them flies (%d frames, %d up, %d thrown)" % [windup, most_risen, early])
-	var thrown := {}
+	var thrown := 0
+	var up := yong.ledger.risen
 	for i in 120:
-		for shot in _sheet_list():
-			thrown[shot.get_instance_id()] = true
+		if yong.ledger.risen < up and _sheets() > 0:
+			thrown += up - yong.ledger.risen
+		up = yong.ledger.risen
 		if not yong.fsm.is_in(&"act"):
 			break
 		await physics_frames(1)
-	check(thrown.size() == 4, "he returns exactly as many sheets as he wrote down (%d)" % thrown.size())
+	check(thrown == 4, "he returns exactly as many sheets as he wrote down (%d)" % thrown)
 	check(yong.ledger.entries == 0 and yong.ledger.risen == 0, "after that the ledger starts from nothing")
 	yong.ledger._set_entries(3)
 	yong.ledger.risen = 2
@@ -249,6 +251,9 @@ func _test_pages() -> void:
 	check(sheet.state == PaperSheets.State.REST and absf(sheet.at.y - yong.global_position.y) < 4.0, "then slides off and lies on the floor")
 	sheets.gust(sheet.at, 40.0, Vector2(60.0, -50.0))
 	check(sheet.state == PaperSheets.State.FALL, "a gust lifts it again")
+	await end_level(level)
+	await open_level(YONG_TILE - 12.0)
+	await preload("res://tests/helpers/yong_page_checks.gd").run(self, await _spawn_yong() as YongBoss)
 	await end_level(level)
 
 

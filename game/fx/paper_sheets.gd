@@ -22,8 +22,9 @@ const BACK_TIME := 0.3
 const REST_TIME := 6.0
 const FADE_TIME := 0.8
 const PASSING := Vector2(15.0, 70.0)
-## 判定最窄到多少（半徑，像素）：側過去的紙還是碰得到。
-const THINNEST := 1.6
+## 判定比看到的紙小一圈；側過去的紙最窄到多少（半徑，像素）。
+const HIT_SHARE := 0.7
+const THINNEST := 1.0
 const FLOOR_REACH := 420.0
 ## 躺在地上時往後倒多少（弧度）：看得到一點正面，不是一條線。
 const LYING := 1.18
@@ -432,7 +433,7 @@ func _step_flight(sheet: Sheet, own: float, delta: float) -> void:
 	sheet.bend_to = lerpf(1.3, 0.3, fast) + sin(own * 4.4) * 0.4
 	sheet.flap = lerpf(0.55, 0.9, fast) * minf(1.0, sheet.time * 5.0)
 	sheet.grow = minf(1.0, sheet.grow + delta * 4.0)
-	sheet.shot.set_reach(clampf(sheet.half_across(sheet.velocity.normalized()), THINNEST, sheet.shot.spec.radius))
+	sheet.shot.set_reach(clampf(sheet.half_across(sheet.velocity.normalized()) * HIT_SHARE, THINNEST, sheet.shot.spec.radius))
 
 
 ## 往 goal 轉過去，會稍微轉過頭再回來。

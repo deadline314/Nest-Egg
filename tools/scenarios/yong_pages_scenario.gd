@@ -3,6 +3,7 @@ extends ScenarioBase
 ## 阿勇還帳的紙（NE-651）：正式帳房裡讓他闔上帳本還十張；凜開槍打掉一張飄著的、用刀劃開一張飛來的，再跳起來讓其他的打到牆和地上。
 ##   --scale=鏡頭拉近幾倍（預設 1.4）
 ##   --hud   留著介面（看血條下面的帳單跟著飛走，NE-672）
+##   --dodge 疊著受傷範圍（紅圈是紙、青框是她），她看到紙排好才躲：蹲、跳、衝過去；最後站著挨一次（NE-693）
 ##   --cost  不演，只量低階畫質下十張紙飄著時多花多少時間（同一個畫面交替顯示與隱藏，印出中位數）
 ##   godot --path . --fixed-fps 60 --write-movie <檔>.avi res://tools/screenshot.tscn -- --out=<資料夾> --scenario=yong_pages
 
@@ -48,6 +49,11 @@ func run() -> void:
 	level.camera.acquire_presentation_focus(self, Vector2.ZERO)
 	level.camera.drive_presentation(self, Vector2(LOOK_X, _yong.global_position.y - 58.0), zoomed)
 	_yong.facing = 1
+	if "--dodge" in OS.get_cmdline_user_args():
+		await _dodge()
+		AimInput.set_virtual_gamepad(player, false)
+		await finish()
+		return
 	player.health.grant_invulnerability(20.0, false)  # 只看紙：拍的時候她不會受傷
 	player.health.damaged.connect(func(info: DamageInfo) -> void: print("PAGES_HURT %s %d" % [info.source_id, Engine.get_frames_drawn()]))
 	_yong.ledger._set_entries(10)
@@ -106,6 +112,72 @@ func _play() -> void:
 		print("PAGES_LEFT %s %d" % [PaperSheets.State.find_key(state), sheets.count(state)])
 	for action: StringName in [&"shoot", &"melee", &"jump", &"aim_left", &"aim_right", &"aim_up", &"aim_down"]:
 		Input.action_release(action)
+
+
+## 三輪：蹲與跳、衝過去、站著。
+func _dodge() -> void:
+	var boxes := Node2D.new()
+	boxes.z_index = WorldLayers.WORLD_PROMPTS
+	boxes.top_level = true
+	boxes.draw.connect(_draw_boxes.bind(boxes))
+	level.add_child(boxes)
+	get_tree().physics_frame.connect(boxes.queue_redraw)
+	level.camera.drive_presentation(self, Vector2(LOOK_X - 60.0, _yong.global_position.y - 58.0), 1.4)  # 他兩邊都看得到
+	player.health.setup(999, player.tuning.hurt_invulnerability)
+	print("PAGES_FROM %d" % Engine.get_frames_drawn())
+	for way: String in ["duck", "dash", "stand"]:
+		player.teleport_to(Vector2(HER_X, _yong.global_position.y))
+		_yong.global_position.x = HIS_X
+		_yong.contact.active = false
+		_yong.set("_book_rest", 999.0)
+		_yong.ledger._set_entries(9 if way != "stand" else 3)
+		_yong.set("_move_id", &"close_book")
+		_yong.fsm.transition(&"windup")
+		print("PAGES_WAY %s %d" % [way, Engine.get_frames_drawn()])
+		var seen := 0
+		for i in 900:
+			await get_tree().physics_frame
+			var next := _next_page()
+			var ahead: float = next[0]
+			seen = seen + 1 if _yong.ledger.is_lined_up() or ahead < INF else 0
+			if seen == 0 and not _yong.is_kind_active(&"close_book"):
+				break
+			var low: bool = next[1]
+			var ready := seen > 24
+			_press(&"move_down", way == "duck" and ready and not (low and ahead < 60.0))
+			_press(&"jump", way == "duck" and ready and low and ahead < 24.0)
+			# 紙還沒到就先走開，到面前才衝過去（和 yong_page_checks.gd 一樣）
+			var aside := player.global_position.x - _yong.global_position.x
+			var go := -signf(float(next[2])) if ahead < 30.0 else signf(aside) if absf(aside) < 100.0 else 0.0
+			_press(&"move_left", way == "dash" and go < 0.0)
+			_press(&"move_right", way == "dash" and go > 0.0)
+			_press(&"dash", way == "dash" and ready and ahead > 0.0 and ahead < 24.0 and i % 4 < 2)
+		for action: StringName in [&"move_down", &"jump", &"move_left", &"move_right", &"dash"]:
+			_press(action, false)
+		await wait(0.5)
+	print("PAGES_TO %d" % Engine.get_frames_drawn())
+
+
+## 最近一張還沒飛過去的紙：[離她多遠, 是不是貼著地, 往哪邊飛]。
+func _next_page() -> Array:
+	var next: Array = [INF, false, 0.0]
+	for child: Node in ProjectilePool.container().get_children():
+		var shot := child as Projectile
+		if shot == null or not shot.active:
+			continue
+		var gap := (player.global_position.x - shot.global_position.x) * signf(shot.velocity.x)
+		if gap > -12.0 and gap < float(next[0]):
+			next = [gap, shot.global_position.y > _yong.global_position.y - 20.0, shot.velocity.x]
+	return next
+
+
+func _draw_boxes(boxes: Node2D) -> void:
+	var body := (player.hurtbox._shape_node.shape as RectangleShape2D).size
+	boxes.draw_rect(Rect2(player.hurtbox.center() - body * 0.5, body), Color(0.3, 0.95, 1.0), false, 0.8)
+	for child: Node in ProjectilePool.container().get_children():
+		var shot := child as Projectile
+		if shot != null and shot.active:
+			boxes.draw_arc(shot.global_position, shot._shape.radius, 0.0, TAU, 20, Color(1.0, 0.25, 0.3), 0.8)
 
 
 func _cost() -> void:
