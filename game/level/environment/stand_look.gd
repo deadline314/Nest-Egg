@@ -47,6 +47,20 @@ static func kinds() -> Dictionary:
 	return _kinds
 
 
+## 這張地圖上站得上去的東西。實心的同時從地面裡扣掉（layout.fixtures）：後面的房子站在真正的地上，不是站在它們頭上，
+## 所以一定要在蓋背牆之前呼叫。
+static func of_level(data: LevelData, layout: LevelLayout) -> Array[Stand]:
+	var stands: Variant = data.load_layout_value("stands")
+	var slopes: Variant = data.load_layout_value("slopes")
+	var result := resolve(stands if stands is Array else [], layout, data.id)
+	if slopes is Array and not layout.ramps.is_empty():
+		result.append_array(resolve_ramps(slopes, layout, data.id))
+	for stand in result:
+		if stand.solid:
+			layout.fixtures.append(Rect2i(stand.rect.position / layout.tile_size, stand.rect.size / layout.tile_size))
+	return result
+
+
 ## 把地圖寫的 stands 變成要畫的東西。
 static func resolve(raw: Array, layout: LevelLayout, level_id: StringName) -> Array[Stand]:
 	var result: Array[Stand] = []

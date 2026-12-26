@@ -62,6 +62,7 @@ static func _check_level(s: TestSuite, id: String) -> void:
 
 static func _walls(data: LevelData, plate_id: String) -> BackWall:
 	var layout := LevelBuilder.parse(data)
+	StandLook.of_level(data, layout)
 	var walls := BackWall.new()
 	walls.plate_id = plate_id
 	walls.interior_rects = BackWall.interior_from_layout(data.load_layout_value("interior_backs"), layout.tile_size, plate_id)

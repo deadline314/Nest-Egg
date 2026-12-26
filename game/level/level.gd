@@ -292,16 +292,9 @@ func _build_entry() -> void:
 	add_child(_world)
 	add_child(PropLife.new())
 
-	var stands: Variant = data.load_layout_value("stands")
 	RigInput.slopes = _layout.slopes + _layout.ramps
 	RigInput.treads = _layout.stairs
-	_stands = StandLook.resolve(stands if stands is Array else [], _layout, data.id)
-	var slopes: Variant = data.load_layout_value("slopes")
-	if slopes is Array and not _layout.ramps.is_empty():
-		_stands.append_array(StandLook.resolve_ramps(slopes, _layout, data.id))
-	for stand in _stands:
-		if stand.solid:
-			_layout.fixtures.append(Rect2i(stand.rect.position / _layout.tile_size, stand.rect.size / _layout.tile_size))
+	_stands = StandLook.of_level(data, _layout)
 	var back_wall := BackWall.new()
 	back_wall.name = "BackWall"
 	_world.add_child(back_wall)
