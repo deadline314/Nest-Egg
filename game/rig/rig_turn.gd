@@ -289,7 +289,8 @@ func hold_far_hand(point: Vector2) -> void:
 	var length := _spans[arm[1]] + _spans[arm[2]]
 	hand = shoulder + (hand - shoulder).limit_length(length)
 	var bend := sqrt(maxf(0.0, length * length - hand.distance_squared_to(shoulder))) * 0.5
-	_shown[arm[1]].origin = (shoulder + hand) * 0.5 + Vector2(0.0, bend * 0.6)  # 手肘朝下垂，另一部分彎曲朝著鏡頭
+	var hanging := (shoulder + hand) * 0.5 + Vector2(0.0, bend * 0.6)  # 手肘朝下垂，另一部分彎曲朝著鏡頭
+	_shown[arm[1]].origin = hanging.lerp(_shown[arm[1]].origin, smoothstep(0.0, 1.0, _cos[Group.CHEST]))  # 越接近側面越接回平常的手肘
 	_shown[arm[2]].origin = hand
 	_aim_bone(arm[0], _shown[arm[1]].origin, _spans[arm[1]])
 	_aim_bone(arm[1], hand, _spans[arm[2]])
@@ -342,6 +343,8 @@ func before_pose(facing: int) -> void:
 ## 骨架與武器都動完之後：畫出轉到一半的身體。kind 決定用哪一組時間（stand、run、flick）。
 ## lag＝身體在畫面上比這一格的位置落後多少（世界 x）：支撐腳照畫面上的身體來定，才不會滑。
 func present(delta: float, input: RigInput, kind: StringName, lag := 0.0) -> void:
+	if _spinning:
+		finish()  # 招式裡的轉圈演完了：不留著轉完的角度，不然下一招的後手會照轉圈的擺法放
 	_spun = false
 	unblended = _starting or _was_applied
 	_root_x = _rig.global_position.x - lag
@@ -461,6 +464,9 @@ func _project(input: RigInput) -> void:
 	_applied = true
 	var hip_width := _cos[Group.HIP]
 	var origin := Vector2(_flat[_hip].origin.x * hip_width, _flat[_hip].origin.y)
+	if _spinning:  # 招式裡轉身：腳踩在原地，重心往前移多少也不能翻到另一邊，不然背對畫面時整個人倒在腳後面
+		var rest := _rig.rest(&"hip").x
+		origin.x = rest * hip_width + _flat[_hip].origin.x - rest
 	var u := clampf(_time / _length[Group.HIP], 0.0, 1.0)
 	origin.y += _drop * sin(PI * u)
 	if _lean != 0.0:

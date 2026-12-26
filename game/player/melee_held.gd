@@ -284,7 +284,8 @@ func update(delta: float, path: PackedFloat32Array, path_weight := 1.0, ready_an
 	var target := lerp_angle(carry, swing_direction + float(_spec["swing"]), smoothstep(0.0, 1.0, _swing_blend))
 	var fresh := not _settled  # 剛拿出來或換了一把
 	var before := _angle
-	if fresh or facing != _facing:
+	var placed := fresh or facing != _facing
+	if placed:
 		_second_along = NAN
 		# 剛拿出來、或轉身：直接到位，不要掃過半圈。
 		_angle = target
@@ -305,13 +306,19 @@ func update(delta: float, path: PackedFloat32Array, path_weight := 1.0, ready_an
 	elif not _is_whip() and not player.melee.attack.get("aim_follow", false):  # 跟著準星的招式可以從平台往下打
 		_stop_at_floor(player.global_position.y + (PLANT_SINK if player.melee.attack.has("hop") else SWING_SINK))
 	_point(cos(turn))
-	var mirrored := _base_sprite.transform.determinant() < 0.0
+	var drawn: Array[Node2D] = [_base_sprite, _emission, _buried, _buried_glow]
+	var was: Array[Transform2D] = [_base_sprite.transform, _emission.transform, _buried.transform, _buried_glow.transform]
 	_update_base()
-	if fresh or mirrored != (_base_sprite.transform.determinant() < 0.0):  # 圖上下翻面的那一格也不內插，不然會先壓扁、離開手
-		_base_sprite.reset_physics_interpolation()  # 不從原圖大小內插過來，不然會閃一格巨大的武器
-		_emission.reset_physics_interpolation()
-		_buried.reset_physics_interpolation()
-		_buried_glow.reset_physics_interpolation()
+	if placed:
+		for node in drawn:
+			node.reset_physics_interpolation()  # 不從原圖大小內插過來，不然會閃一格巨大的武器
+	elif was[0].determinant() * _base_sprite.transform.determinant() < 0.0:
+		# 圖上下翻面的那一格：從翻好面的上一格接過來。直接內插會壓扁；直接到位，刀會比手早一格。
+		for i in drawn.size():
+			var now := drawn[i].transform
+			drawn[i].transform = Transform2D(was[i].x, -was[i].y, was[i].origin)
+			drawn[i].reset_physics_interpolation()
+			drawn[i].transform = now
 	if weapon.melee_shape == "whip":
 		_whip_waits = rig.turn != null and rig.turn.upper_turning() and not player.melee.is_active()
 		if not _whip_waits:

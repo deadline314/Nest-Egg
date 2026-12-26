@@ -254,7 +254,7 @@ func _test_forge() -> void:
 	var gain := after.damage_per_second() / before.damage_per_second()
 	check(after.combo().size() == before.combo().size() + 1 and gain >= 1.0 and gain <= 1.1, "十級連段多一刀，每秒的傷害是原本的 %.2f 倍" % gain)
 	check(before.combo().all(func(id: Variant) -> bool: return after.attack(str(id))["path"] == before.attack(str(id))["path"]), "沒寫的地方沿用原本的招式")
-	check(blade.melee_profile == "thermal_blade" and before.combo().size() == 3, "原本的武器資料沒被改到")
+	check(blade.melee_profile == "thermal_blade" and before.combo().size() == 4, "原本的武器資料沒被改到")
 	Progression.restore(_through_json(Progression.snapshot()))
 	check(Progression.tuned(blade).melee_profile == top.melee_profile, "存讀之後還是重鑄過的樣子")
 	while PartShop.refund(forge.id):

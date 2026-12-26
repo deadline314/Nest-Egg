@@ -734,7 +734,9 @@ func _strike_ground() -> void:
 ## 刀砍進牆裡：在牆面劃出火花與刮痕，刀被彈回來。一招一次；地板不算，低位的收刀本來就會擦過地面。
 func _strike_wall() -> void:
 	var held := host._visual.melee_held()
-	var query := PhysicsRayQueryParameters2D.create(held.hold().origin, held.tip_point(), Layers.WORLD)
+	var hold := held.hold().origin
+	# 從身體的位置量起：貼著牆揮，手會先伸進牆裡，從手量就碰不到牆面。
+	var query := PhysicsRayQueryParameters2D.create(Vector2(host.global_position.x, hold.y), held.tip_point(), Layers.WORLD)
 	var struck := host.get_world_2d().direct_space_state.intersect_ray(query)
 	if struck.is_empty() or absf((struck["normal"] as Vector2).x) < WALL_NORMAL:
 		return

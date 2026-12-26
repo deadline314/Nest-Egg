@@ -24,6 +24,7 @@ const LIMITS := {
 	"reach_slack": 10.0,
 	"zigzags": 3,          # 軟鞭折成鋸齒的地方（一格裡幾處）
 	"sink": 3.0,
+	"off_feet": 4.0,       # 招式裡轉身時，骨盆超出兩個腳踝多遠（像素）：再多就像整個人往後倒
 }
 
 
@@ -80,6 +81,10 @@ static func sample(player: Player, phase: String, progress: float, origin: Vecto
 		if rig.has_bone(foot):
 			var p := rig.bone(foot).global_position
 			frame["feet"].append([snappedf(p.x * facing, 0.01), snappedf(player.global_position.y - p.y, 0.01)])
+	if rig.turn != null and rig.turn.is_spinning() and frame["feet"].size() == 2:
+		var hip := rig.bone(&"hip").global_position.x * facing
+		var feet := Vector2(minf(frame["feet"][0][0], frame["feet"][1][0]), maxf(frame["feet"][0][0], frame["feet"][1][0]))
+		frame["off_feet"] = snappedf(maxf(feet.x - hip, hip - feet.y), 0.1)
 	return frame
 
 
@@ -124,6 +129,7 @@ static func summarize(frames: Array) -> Dictionary:
 	# 踩地：腳掌前端離地 1 像素以內。量前端不量腳踝：腳跟抬起時腳踝會繞著踩住的前端轉，那不是滑（NE-597）。
 	var sink := 0.0
 	var zigzags := 0
+	var off_feet := 0.0
 	var ankle_low: Array[float] = [INF, INF]
 	for f: Dictionary in frames:
 		for k in mini(2, f["feet"].size()):
@@ -145,6 +151,7 @@ static func summarize(frames: Array) -> Dictionary:
 			reach = maxf(reach, float(f.get("reach", 0.0)))
 			zigzags = maxi(zigzags, int(f.get("zigzags", 0)))
 			sink = maxf(sink, float(f["low"]))
+			off_feet = maxf(off_feet, float(f.get("off_feet", 0.0)))
 			second_gap = maxf(second_gap, float(f["second_gap"]))
 		if i > 0:
 			var g: Dictionary = frames[i - 1]
@@ -188,7 +195,7 @@ static func summarize(frames: Array) -> Dictionary:
 	if peak_phase == "windup" and peak + 1 < phases.size() and phases[peak + 1] == "active":
 		peak_phase = "active"
 	return {"frames": counts, "rom": rom, "hip": {"x": snappedf(hip_x.y - hip_x.x, 0.1), "y": snappedf(hip_y.y - hip_y.x, 0.1)},
-			"sink": snappedf(sink, 0.1), "zigzags": zigzags, "tip_peak": peak_phase, "tip_peak_px": snappedf(top, 0.1), "tip_stalls": stalls,
+			"sink": snappedf(sink, 0.1), "zigzags": zigzags, "off_feet": off_feet, "tip_peak": peak_phase, "tip_peak_px": snappedf(top, 0.1), "tip_stalls": stalls,
 			"anticip": anticip, "slide": snappedf(slide, 0.1), "handoff": handoff_jerk(frames),
 			"grip_gap": snappedf(grip_gap, 0.01), "second_gap": snappedf(second_gap, 0.01), "reach": snappedf(reach, 0.1)}
 
@@ -296,6 +303,8 @@ static func problems(summary: Dictionary, hits: int, two_handed: bool, hit_range
 	# 整圈轉身時骨頭在畫面上會左右翻面，角度量不出頭穩不穩（頭本來就要先轉過去找目標）
 	if not bool(summary.get("spins", false)) and float(rom.get("head", 0.0)) > float(rom.get("chest", 0.0)) + LIMITS["head_over_chest"]:
 		out.append("head turns %.1f° against chest %.1f°" % [float(rom.get("head", 0.0)), float(rom.get("chest", 0.0))])
+	if float(summary.get("off_feet", 0.0)) > LIMITS["off_feet"]:
+		out.append("body is %.1f px outside its feet while turning" % float(summary["off_feet"]))
 	if float(summary["slide"]) > LIMITS["slide"]:
 		out.append("planted feet slide %.1f px" % float(summary["slide"]))
 	if float(summary["handoff"]["deg"]) > LIMITS["handoff_jerk"]:

@@ -21,7 +21,7 @@ extends RefCounted
 ##   behind    [從, 到]（選用）：這段進度武器從身體後面經過，畫在身體後面。
 ##   butt      true＝打人的是桿尾（選用）：刀光畫在桿尾那一頭，打中也不把刃尖停在他身上。
 ##   grip      hands 1＝單手、2＝雙手；選用 shaft_side -1＝桿尾、1＝前手前方，避免不相連握區換邊；
-##             選用 free [從, 到]＝這段進度後手放開桿子、單手帶著武器走（兩頭各留一小段放開與抓回）；再寫 catch -1 或 1＝抓回來握到那一側（換手）。
+##             選用 free [從, 到]＝這段進度後手放開桿子、單手帶著武器走（兩頭各留一小段放開與抓回；到寫 1 就是放開後不抓回來）；再寫 catch -1 或 1＝抓回來握到那一側（換手）。
 ##   feedback  命中回饋：reaction 敵人的反應輕重（light／heavy，要和 stagger 一致）、low 低頻的悶擊聲、high 高頻的切割或撞擊聲。
 ##
 ## 動作進度（角色姿勢與 path 的 t）：前搖 0～0.4、出招 0.4～0.7、收招 0.7～1（跟隨段在收招的最前面）。
@@ -259,7 +259,8 @@ static func second_hold(def: Dictionary, progress: float) -> float:
 	var free: Variant = (grip as Dictionary).get("free") if grip is Dictionary else null
 	if not free is Array:
 		return 1.0
-	return 1.0 - smoothstep(0.0, FREE_BLEND, minf(progress - float(free[0]), float(free[1]) - progress))
+	var back := float(free[1]) if float(free[1]) < 1.0 else INF
+	return 1.0 - smoothstep(0.0, FREE_BLEND, minf(progress - float(free[0]), back - progress))
 
 
 ## 後手握在前手的哪一側；寫了 catch 的招式，放開之後（free 的一半起）抓回來握的是 catch 那一側。

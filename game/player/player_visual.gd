@@ -1221,8 +1221,6 @@ func _present_turn(delta: float) -> void:
 	if _input.melee_flow and _flow.spin != Vector3.ZERO:
 		rig.present_spin(_input, _flow.spin)
 	else:
-		if rig.turn.is_spinning():
-			rig.turn.finish()
 		if player.melee.is_active():
 			rig.turn.snap_upper()  # 出招立刻接上，刀不會從轉到一半的手裡揮出去
 		if _on_shoulder:
@@ -1432,23 +1430,27 @@ func _record_edge() -> void:
 
 ## 熱刃的刀光：從出手前停著的那一格就開始記。最快的一下只有一格，緊接著就是命中的定格，從出手後才記就什麼都看不到。
 func _record_heat() -> void:
-	if not shows_melee_weapon() or not player.melee.is_active():
+	var guard := player.melee.guard
+	var answering := guard.part == MeleeGuard.Part.COUNTER
+	if not shows_melee_weapon() or not (answering or player.melee.is_active()):
 		_wake_open = false
 		return
 	var hold := _melee_held.hold()
-	var progress := player.melee.pose_progress()
-	if progress < MeleeModule.POSE_ACTIVE_FROM:
+	var progress := guard.progress if answering else player.melee.pose_progress()
+	var cut := MeleeGuard.CUT if answering else Vector2(MeleeModule.POSE_ACTIVE_FROM, EDGE_RECORD_TO)
+	if progress < cut.x:
 		_wake_from = hold
 		_wake_open = false
 		return
-	var seconds := float((player.melee.attack["trail"] as Dictionary).get("heat", 0.0))
-	if seconds <= 0.0 or progress > EDGE_RECORD_TO:
+	var trail: Dictionary = guard.move if answering else player.melee.attack["trail"]
+	var seconds := float(trail.get("heat", 0.0))
+	if seconds <= 0.0 or progress > cut.y:
 		return
 	var length := minf(player.melee.set_in_use.contact_span().y, _melee_held.tip_point().distance_to(hold.origin))
 	if not _wake_open:
 		_wake_open = true
 		_wake = (_wake + 1) % _wakes.size()
-		var spun := _flow.spin != Vector3.ZERO
+		var spun: bool = _flow.spin != Vector3.ZERO and not trail.get("upright", false)  # upright：轉身之後往上劈的刀，刀光不是平的一圈
 		_wakes[_wake].begin(seconds, _front_layer() if spun else z_index, spun)
 		_wakes[_wake].add(_wake_from.origin, _wake_from.x, length)
 	_wakes[_wake].add(hold.origin, hold.x, length)

@@ -1,12 +1,12 @@
 extends ScenarioBase
 ## 近戰連段的連續畫面（NE-237），要 Forward+ 原生視窗：
-##   godot --path . res://tools/melee_link_film.tscn --fixed-fps 60 -- --out=<絕對資料夾> --weapon=blade [--combo]（只拍一套連段就結束）
+##   godot --path . res://tools/melee_link_film.tscn --fixed-fps 60 -- --out=<絕對資料夾> --weapon=blade [--profile=thermal_blade_10] [--combo]（只拍一套連段就結束）
 ##   --catch：只拍鞭子按住捲住、放開拉（NE-653）：瞄頭、手、腳各一次，再對太重的人與地上的鐵管各一次。
 ##   --guard：只拍格擋（NE-654）：架著挨押運手一棍 → 放開 → 下一棍完美格擋。他自己走近、自己揮，工具只按格擋。
 ## 一段實際操作（真的按鍵事件，不直接改招式）：連段打完 → 閃避 → 閃避接攻擊再接連段 → 起跳空中招 → 命中後換槍開火。
 ## 每個物理步存一張 <武器>/f0000.jpg；每一格在做什麼（招式、階段、人在不在地上）寫進 <武器>/steps.json。
 
-const DISTANCES := {"dagger": 2.3, "blade": 2.0, "maul": 2.2, "glaive": 3.4, "whip": 5.5}
+const DISTANCES := {"dagger": 2.3, "blade": 2.4, "maul": 2.2, "glaive": 3.4, "whip": 5.5}
 ## 落到離地幾像素時按空中招：輕招落地前正好砍到；往下砸的招早一點按，看得到舉起來。
 const AIR_PRESS := 34.0
 const PLUNGE_PRESS := 60.0
@@ -17,6 +17,7 @@ const BACKDROP := Color(0.62, 0.68, 0.74)
 const START_TILE := 26.0
 
 var _weapon_id := "blade"
+var _profile := ""  # 重鑄後的樣子（例如 thermal_blade_10）；空的＝原本的
 var _combo_only := false
 var _guard_only := false
 var _catch_only := false
@@ -42,6 +43,8 @@ func _ready() -> void:
 			out_dir = argument.trim_prefix("--out=").replace("\\", "/")
 		elif argument.begins_with("--weapon="):
 			_weapon_id = argument.trim_prefix("--weapon=")
+		elif argument.begins_with("--profile="):
+			_profile = argument.trim_prefix("--profile=")
 		elif argument == "--combo":
 			_combo_only = true
 		elif argument == "--guard":
@@ -81,6 +84,9 @@ func _open_stage() -> void:
 func _run() -> void:
 	await _open_stage()
 	var weapon := load("res://data/weapons/melee/melee_%s.tres" % _weapon_id) as WeaponData
+	if not _profile.is_empty():
+		weapon = weapon.duplicate() as WeaponData
+		weapon.melee_profile = _profile
 	player.loadout.equip(weapon)
 	if _guard_only:
 		await _run_guard()
