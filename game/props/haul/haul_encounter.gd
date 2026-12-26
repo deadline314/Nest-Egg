@@ -59,6 +59,9 @@ const ROPE_REACH := 156.0
 const PULL_SECONDS := 0.4
 const CIRCLE_SECONDS := 1.5
 const CIRCLE_SIDE := 74.0
+## 在煙裡身體還看得到多少；過台階時往下走多快。
+const IN_SMOKE := 0.3
+const STEP_DOWN := 200.0
 const CALL_SECONDS := 0.8
 const HELPERS_STAY := 6.0
 const HELPERS_SEEN := 14.0 * TILE   ## 她走到離他們那扇門這麼近才開門：一定看得到人從哪裡出來
@@ -499,7 +502,7 @@ func _physics_process(delta: float) -> void:
 			if _time >= SWING_SECONDS * _slow:
 				_slow = 1.0
 				_release_smoke()
-		Phase.CIRCLE: _circle()
+		Phase.CIRCLE: _circle(delta)
 		Phase.CALL:
 			if _time >= CALL_SECONDS:
 				_after_miss()
@@ -840,19 +843,23 @@ func _tick_smoke(delta: float) -> void:
 	if fmod(_smoke_left, 0.09) < delta:
 		var center := (player.global_position.x + _x()) * 0.5
 		Fx.smoke(Vector2(center + randf_range(-95.0, 95.0), _ground() - randf_range(4.0, 50.0)), 3, 20.0, 1.9, 52.0, Color(0.3, 0.33, 0.37, 0.5))
+		if phase == Phase.CIRCLE:   # 他走到哪裡，煙就濃在哪裡
+			Fx.smoke(Vector2(_x() + randf_range(-16.0, 16.0), porter.actor.position.y - randf_range(6.0, 46.0)), 3, 8.0, 0.9, 40.0, Color(0.3, 0.33, 0.37, 0.75))
 	_smoke_left -= delta
 
 
-## 人在煙裡看不到，只看得到他的燈籠繞到她另一邊；燈籠壞了就只剩腳步聲，他也比較找不準。
-func _circle() -> void:
+## 人在煙裡只剩一個暗影子，看得清楚的是他的燈籠，繞到她另一邊；燈籠壞了就只剩影子和腳步聲，他也比較找不準。
+func _circle(delta: float) -> void:
 	var out := minf(1.0, _time / CIRCLE_SECONDS)
-	porter.show_body(maxf(1.0 - _time * 3.0, (out - 0.8) * 5.0))
+	porter.show_body(maxf(IN_SMOKE, maxf(1.0 - _time * 3.0, (out - 0.75) * 4.0)))
 	var away := CIRCLE_SIDE if porter.lantern_whole else CIRCLE_SIDE * 1.7
 	# 站著等的話繞到她背後；一直往前跑的話，就在她前面等。
 	var to := player.global_position.x - away
 	if player.velocity.x > 60.0:
 		to = player.global_position.x + away + player.velocity.x * (CIRCLE_SECONDS - _time + TELL_SECONDS)
 	porter.actor.position.x = lerpf(_from.x, _lane_x(to), smoothstep(0.0, 1.0, out))
+	porter.actor.position.y = move_toward(porter.actor.position.y, _ground(), STEP_DOWN * delta)
+	porter.actor.ground_y = porter.actor.position.y
 	porter.walking(out < 1.0)
 	porter.face(_toward_player())
 	if fmod(_time, 0.36) < 0.017:

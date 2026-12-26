@@ -15,6 +15,7 @@ func run() -> void:
 	await _test_return()
 	await _test_lend()
 	await _test_doorman()
+	await _test_vig()
 	GameState.start_new_run(GameState.difficulties[1])
 
 
@@ -45,7 +46,7 @@ func _test_data() -> void:
 	var broken := spec.duplicate(true)
 	broken["weights"].pop_back()
 	check(SlipLoop.check(broken).begins_with("weights"), "too few things to weigh it down is named")
-	for id in SlipLoop.scene_ids() + PackedStringArray(SlipLoop.TOLD.keys() + SlipLoop.RECEIVERS.keys() + [SlipLoop.DOORMAN]):
+	for id in SlipLoop.scene_ids() + PackedStringArray(SlipLoop.TOLD.keys() + SlipLoop.RECEIVERS.keys() + SlipLoop.SHOWN_TO.keys() + [SlipLoop.DOORMAN]):
 		check(Story.has_scene(id), "the slip scene exists: %s" % id)
 	# 帶著單子去問利息：付錢那一段照舊從他原本的分流進去，看過單子以後也回到分流。
 	var vig := load("res://data/npcs/ch2_vig.tres") as NpcData
@@ -148,4 +149,18 @@ func _test_doorman() -> void:
 	man.health.take_damage(DamageInfo.create(1, Combat.Team.PLAYER, &"test"))
 	await physics_frames(60)
 	check(man.is_engaged(), "hitting him ends the arrangement")
+	await end_level(level)
+
+
+## 拿給利息看：說話時單子舉在手上，說完收回去，東西還是她的。
+func _test_vig() -> void:
+	var level := await _open(MARKET, "keep")
+	var loop := _loop(level)
+	level.player.global_position.x = _npc(&"ch2_vig").global_position.x - 30.0
+	loop._on_scene_started(&"ch2_t_slip_vig", &"animated")
+	await physics_frames(40)
+	check(is_instance_valid(loop._hands) and loop._hands.out_amount > 0.95 and loop._hands._body.visible, "the slip is in her hand while Interest looks at it")
+	loop._on_scene_finished(&"ch2_t_slip_vig")
+	await physics_frames(40)
+	check(not is_instance_valid(loop._hands) and StoryItems.holds(SlipLoop.ITEM), "and she puts it away again")
 	await end_level(level)

@@ -11,6 +11,7 @@ func run() -> void:
 	await _at("res://data/levels/ch2_loading.tres", 108.0, "loading_open", {&"ch2_slip_returned": true})
 	await _at("res://data/levels/ch2_ledger_front.tres", 21.9, "door", {&"ch2_slip_choice": "keep", &"ch2_named_1": true, &"ch2_named_2": true})
 	await _at("res://data/levels/ch2_market.tres", 74.6, "give", {&"ch2_slip_choice": "return"})
+	await _at("res://data/levels/ch2_market.tres", 29.0, "vig", {&"ch2_slip_choice": "keep"})
 	await finish()
 
 
@@ -20,10 +21,11 @@ func _at(path: String, tile: float, name_of: String, flags: Dictionary) -> void:
 			return
 	GameState.start_new_run(GameState.difficulties[1])
 	GameState.set_flag(&"ch2_brief_done", true)
-	GameState.set_flag(&"ch2_market_contact_done", true)
+	if name_of != "vig":
+		GameState.set_flag(&"ch2_market_contact_done", true)
 	for flag: StringName in flags:
 		GameState.set_flag(flag, flags[flag])
-	if name_of in ["door", "give"]:
+	if name_of in ["door", "give", "vig"]:
 		StoryItems.acquire(SlipLoop.ITEM, false)
 	var data := (load(path) as LevelData).duplicate() as LevelData
 	data.intro_scene = &""
@@ -63,8 +65,46 @@ func _at(path: String, tile: float, name_of: String, flags: Dictionary) -> void:
 		var men := get_tree().get_nodes_in_group(&"enemies").filter(func(node: Node) -> bool: return node is Enemy)
 		await capture("door_past")
 		print("[slip] shown=%s men=%s" % [GameState.has_flag(SlipLoop.SHOWN), men.map(func(man: Enemy) -> Array: return [man.waves_through, man.is_engaged()])])
+	if name_of == "vig":   # 先付四十，再回頭找他，才拿出單子
+		Progression.add_credits(200)
+		var before := Progression.credits
+		Story.restore_progress(["ch2_t_slip_keep"])
+		await _tap(&"interact")
+		await _talk_through("pay")
+		print("[slip] paid=%d contact=%s receipt=%s" % [before - Progression.credits, GameState.has_flag(&"ch2_market_contact_done"), GameState.has_flag(&"ch2_evidence_receipt")])
+		# 他接著去收別攤的錢（NE-663 那一圈），跟完、再回市場時他在自己的桌子後面。
+		for flag: StringName in [&"ch2_round_window", &"ch2_round_banyan", &"ch2_round_hawker", &"ch2_round_done"]:
+			GameState.set_flag(flag, true)
+		level.queue_free()
+		await settle(5)
+		level = Level.new()
+		level.configure(data)
+		add_child(level)
+		await settle(30)
+		player = level.player
+		player.global_position.x = 28.6 * 16.0
+		player.facing = 1
+		snap_camera()
+		await wait(TITLE_CARD_TIME)
+		await _tap(&"interact")
+		await _talk_through("show")
+		print("[slip] shown=%s holds=%s" % [GameState.has_flag(&"ch2_slip_vig_seen"), StoryItems.holds(SlipLoop.ITEM)])
+		await wait(1.0)
 	level.queue_free()
 	await settle(5)
+
+
+## 一句一句按到說完；選項停在第一個（付錢）。
+func _talk_through(tag: String) -> void:
+	await wait(0.6)
+	var quiet := 0
+	for i in 60:
+		quiet = 0 if Story.is_cinematic_active() else quiet + 1
+		if quiet > 2:
+			return
+		await capture("vig_%s_%02d" % [tag, i])
+		await _tap(&"ui_accept")
+		await wait(1.1)
 
 
 func _walk(seconds: float) -> void:

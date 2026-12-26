@@ -27,11 +27,18 @@ func _hung(palm: Vector2) -> Vector2:
 
 ## 舉起來讓他看清楚，再收回去；東西還是她的。
 func show_only(seconds: float) -> void:
+	raise()
+	get_tree().create_timer(RAISE_SECONDS + seconds).timeout.connect(lower)
+
+
+func raise() -> void:
 	_hold_still()
 	out_amount = 0.0
+	create_tween().set_trans(Tween.TRANS_SINE).tween_property(self, ^"out_amount", 1.0, RAISE_SECONDS)
+
+
+func lower() -> void:
 	var hand := create_tween().set_trans(Tween.TRANS_SINE)
-	hand.tween_property(self, ^"out_amount", 1.0, RAISE_SECONDS)
-	hand.tween_interval(seconds)
 	hand.tween_property(self, ^"out_amount", 0.0, RAISE_SECONDS)
 	hand.tween_callback(func() -> void:
 		_let_go()

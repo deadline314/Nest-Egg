@@ -20,6 +20,8 @@ const FOR_EGRET := &"ch2_slip_for_egret"
 const DOORMAN := &"ch2_b_slip_doorman"
 ## 說到這一段時，單子遞給誰。
 const RECEIVERS: Dictionary[StringName, StringName] = {HANDED_BACK: &"ch2_banyan", LENT_OUT: &"ch2_egret"}
+## 說到這一段時，單子舉給誰看，說完收回去。
+const SHOWN_TO: Dictionary[StringName, StringName] = {&"ch2_t_slip_vig": &"ch2_vig"}
 const SHOW_SECONDS := 2.2
 ## 帳房門口的人看過那個字了。
 const SHOWN := &"ch2_slip_door_shown"
@@ -149,6 +151,8 @@ func _hold_out_to(who: StringName) -> SlipHandover:
 func _on_scene_started(scene: StringName, _mode: StringName) -> void:
 	if RECEIVERS.has(scene) and not is_instance_valid(_hands):
 		_hold_out_to(RECEIVERS[scene])
+	elif SHOWN_TO.has(scene) and not is_instance_valid(_hands) and _hold_out_to(SHOWN_TO[scene]) != null:
+		_hands.raise()
 
 
 ## 看過字以後他們就不動手，除非先打他們。
@@ -185,6 +189,8 @@ func _on_scene_finished(scene: StringName) -> void:
 	if TOLD.has(scene):
 		GameState.set_flag(TOLD[scene], true)
 		GameState.request_story_save()
+	if SHOWN_TO.has(scene) and is_instance_valid(_hands):
+		_hands.lower()
 	match scene:
 		FOUND:
 			if String(_level.data.id) == _spec["shop"] and choice() == UNSET:
