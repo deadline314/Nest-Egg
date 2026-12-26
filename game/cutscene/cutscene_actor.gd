@@ -377,10 +377,12 @@ func face(direction: int) -> void:
 			_head_first(false)
 			if rig != null:
 				rig.turn_width = 1.0
+				_keep_feet_down()
 	elif not _turns_in_view():
 		_flip()
 	elif facing != before:
 		_turn_t = 0.0
+		_plant_feet()
 	if _portrait != null:
 		_portrait.flip_h = facing < 0
 
@@ -391,7 +393,14 @@ const TURN_TAIL := 0.22
 const TURN_HEAD := 0.07  ## 頭比身體早多久
 const TURN_WIDTH := 0.74
 const TUCK := 0.55  ## 轉到正面那一刻，拿著東西的手收到肩膀下方多遠（手臂長的幾倍）：再近手肘會折起來
-const TURNING_POSES: Array[StringName] = [&"idle", &"walk", &"run", &"listen", &"wave", &"kneel_both"]
+const TURNING_POSES: Array[StringName] = [&"idle", &"walk", &"run", &"listen", &"wave", &"kneel_both", &"squat", &"half_squat", &"stoop"]
+## 兩腳中間不在原點上的姿勢：照原點翻面，腳會跳到另一邊，所以繞著兩隻鞋底的中間轉（ST-92）。
+## 站著的不在這裡：骨架翻面時會把兩隻腳留在原地，再一腳一腳踏回站姿（NpcAnimator）。雙膝跪著的也不在：重量在臀部下面，身體留在原地、小腿換邊才對。
+const FEET_PIVOT_POSES: Array[StringName] = [&"squat", &"half_squat", &"stoop"]
+var _pivot_x := NAN        ## 轉的時候兩腳中間停在舞台的哪裡
+var _pivot_pose := &""
+var _pivot_rest := NAN     ## 上次轉完停在哪裡：沒有離開過就照原路轉回來，來回轉不會越站越偏
+var _pivot_ahead := 0.0    ## 兩腳中間在原點前面多遠
 var _shown_facing := 1  ## 畫面上現在朝哪邊；facing 是劇本要他朝哪邊
 var _turn_t := INF
 
@@ -423,6 +432,33 @@ func _head_first(value: bool) -> void:
 		rig.bone(&"head").scale.x = -1.0 if value else 1.0
 
 
+func _plant_feet() -> void:
+	if pose not in FEET_PIVOT_POSES or pose == _pivot_pose and position.x == _pivot_rest and not is_nan(_pivot_x):
+		return
+	_pivot_pose = pose
+	_pivot_ahead = (feet_middle() - position.x) * _shown_facing
+	_pivot_x = position.x + _pivot_ahead * _shown_facing
+
+
+## 兩隻鞋底的中間在舞台的哪裡。
+func feet_middle() -> float:
+	var feet := PackedVector2Array([Vector2.ZERO, Vector2.ZERO])
+	if not ShadowPaint.feet_of(rig, self, feet):
+		return position.x
+	return position.x + (feet[0].x + feet[1].x) * 0.5 * scale.x
+
+
+## 身體繞著兩腳翻過去；已經換成走路就不管了。
+func _keep_feet_down() -> void:
+	if is_nan(_pivot_x) or _stage_move_active or pose not in FEET_PIVOT_POSES:
+		_pivot_x = NAN
+		return
+	var x := _pivot_x - _pivot_ahead * _shown_facing * rig.turn_width
+	_last_position.x += x - position.x
+	position.x = x
+	_pivot_rest = position.x
+
+
 func _step_turn(delta: float) -> void:
 	if _turn_t == INF:
 		return
@@ -434,9 +470,11 @@ func _step_turn(delta: float) -> void:
 	if _turn_t >= TURN_LEAD + TURN_TAIL:
 		_turn_t = INF
 		rig.turn_width = 1.0
+		_keep_feet_down()
 		return
 	var closed := smoothstep(0.0, TURN_LEAD, _turn_t) if _turn_t < TURN_LEAD else 1.0 - smoothstep(TURN_LEAD, TURN_LEAD + TURN_TAIL, _turn_t)
 	rig.turn_width = lerpf(1.0, TURN_WIDTH, closed)
+	_keep_feet_down()
 
 
 ## 這個人在舞台上最快走多快（像素／秒）：再快就是跑了。

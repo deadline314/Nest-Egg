@@ -229,6 +229,14 @@
     "shared": {
      "path": "res://art/environment/scene_props/ch6_ending/rin_coat_shared.png"
     },
+    "drop": {
+     "path": "res://art/environment/scene_props/ch6_ending/rin_coat_drop.png",
+     "cells": [
+      4,
+      4,
+      16
+     ]
+    },
     "put_on": {
      "path": "res://art/environment/scene_props/ch6_ending/rin_coat_put_on.png",
      "cells": [

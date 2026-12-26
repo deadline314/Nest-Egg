@@ -55,9 +55,9 @@ FEET = 236.0
 COAT_ART = "res://art/environment/scene_props/ch6_ending/rin_coat_%s.png"
 COAT_SCALE = 0.0833                      # 外套身長約 30 單位（主角身高 116）
 COAT_WIDTH = 680                          # 四張圖同一個畫布寬
-COAT_CELLS = {"put_on": [4, 4, 16], "fold": [4, 4, 16]}      # 披上去、摺起來的連續格子（tools/assets/build_ch6_coat.py）
-COAT_GRIPS = {"default": [90, 30], "draped": [250, 40], "folded": [130, 90], "shared": [22, 40], "put_on": [330, 50], "fold": [330, 50]}
-COAT_ON_BACK = [316.0, 236.5]            # 蓋在他肩上的位置：領口在他脖子前面
+COAT_CELLS = {"drop": [4, 4, 16], "put_on": [4, 4, 16], "fold": [4, 4, 16]}      # 落到他肩上、披著變成提著、摺起來的連續格子（tools/assets/build_ch6_coat.py）
+COAT_GRIPS = {"default": [90, 30], "draped": [250, 40], "folded": [130, 90], "shared": [22, 40], "drop": [330, 50], "put_on": [330, 50], "fold": [330, 50]}
+COAT_ON_BACK = [306.0, 237.0]            # 蓋在他肩上的位置：領口後面在他後頸
 SIT_REASON = "站不住，扶著桌沿滑坐下來。"
 SIT_SUPPORT = "坐在店裡的地板上，背靠櫃台右端。"
 

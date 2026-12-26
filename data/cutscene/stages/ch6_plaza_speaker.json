@@ -35,7 +35,8 @@
    "scale": 0.3119,
    "filter": "linear",
    "source_width": 1024,
-   "support": "放在地面上，和關卡同一個位置"
+   "support": "放在地面上，和關卡同一個位置",
+   "id": "queue_barriers"
   },
   {
    "kind": "sprite",

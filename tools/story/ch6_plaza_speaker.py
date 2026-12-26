@@ -51,12 +51,13 @@ QUEUE = (
 PAUSES = (2.0, 1.4, 1.2, 1.0)  # 開頭只有雨聲的廣場、念完名字、認出聲音、燈說完
 
 
+BARRIERS = "queue_barriers"           # 排隊的矮柱；有人在前面轉身、站起來的鏡頭先收掉，不然柱子會從人背後閃出來
 SET = LevelSet(LEVEL_ID, floor=FLOOR, scale=SCALE, anchor=POLE, anchor_x=POLE_X, centered=True)
 
 STAGE = Stage(
     STAGE_ID, floor=FLOOR, scale=SCALE, shot=(321, 238, 0.875),
     layers=({"kind": "gradient", "top": "#04041a", "bottom": "#000000", "parallax": 0.0},
-            *SET.layers(-36.0),
+            *({**layer, "id": BARRIERS} if BARRIERS in layer["path"] else layer for layer in SET.layers(-36.0)),
             {"kind": "sprite", "id": UMBRELLA, "path": UMBRELLA_ART,
              "source_width": 364, "pos": [144, 155], "scale": UMBRELLA_SCALE, "filter": "linear", "visible": False,
              "depth": "front", "support": "排隊的人撐在手上"},

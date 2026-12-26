@@ -1,8 +1,8 @@
-"""第六章結尾那件外套「摺好」的樣子，和「披上去」「摺起來」的連續格子（ST-92），從畫好的圖算出來。
+"""第六章結尾那件外套「摺好」的樣子，和「落到肩上」「披著」「摺起來」的連續格子（ST-92），從畫好的圖算出來。
 
 做法：把提著的那張圖當成一條布，沿著一條會彎的中線貼上去；最後幾格溶到畫好的那張，布料的線條才是手畫的。
 每一格的畫布和原圖一樣大，手捏著的地方都在 GRIP，過場播的時候只換格子，手不用跟著跳。
-  python tools/assets/build_ch6_coat.py                 寫出摺好的那張和兩張分格圖
+  python tools/assets/build_ch6_coat.py                 寫出摺好的那張和三張分格圖
   python tools/assets/build_ch6_coat.py --preview <png>  排成一張給人看
 """
 from __future__ import annotations
@@ -22,6 +22,7 @@ GRIP = (330.0, 50.0)                     # 每一格裡手捏著的地方
 GRIPS = {"held": (90.0, 30.0), "draped": (250.0, 40.0), "folded": (130.0, 56.0)}
 COLUMNS, ROWS = 4, 4
 HALF = 2                                 # 分格圖存一半大小：遊戲裡最近的鏡頭也夠
+TILT = radians(-24.0)                    # 蓋在他身上時整件往前轉一點：背那一片貼著他的背，袖子順著他的手臂
 LENGTH = 400.0                           # 提著的圖：領口到下襬
 INK = np.array([0.13, 0.05, 0.07], np.float32)      # 輪廓線的顏色（BGR）
 
@@ -129,14 +130,22 @@ def soft(flat: np.ndarray) -> np.ndarray:
 
 
 def put_on(u: float, held: np.ndarray, draped: np.ndarray) -> np.ndarray:
-    """手把領口帶到他肩上，下襬慢一點才甩過去，貼住背之後往下落定。"""
+    """提著的外套變成披著的樣子；倒著播就是他把外套從背上拉下來。"""
     def angle(s: float) -> float:
         late = _ease(u * 1.55 - 0.42 * s)
         arch = radians(52.0) * sin(pi * min(1.0, s * 1.05)) * late      # 中段拱過背
         return pi / 2 + radians(40.0) * late * (0.35 + 0.65 * s) + arch * 0.55 - radians(16.0) * sin(pi * min(1.0, u * 1.3)) * s
     cloth = _along(held, angle)
-    settle = _affine(draped, GRIPS["draped"], angle=radians(-7.0) * (1.0 - _ease((u - 0.62) / 0.38)), sy=1.0 + 0.05 * (1.0 - _ease((u - 0.7) / 0.3)))
+    settle = _affine(draped, GRIPS["draped"], angle=TILT - radians(7.0) * (1.0 - _ease((u - 0.62) / 0.38)), sy=1.0 + 0.05 * (1.0 - _ease((u - 0.7) / 0.3)))
     return _mix(cloth, settle, _ease((u - 0.52) / 0.4))
+
+
+def drop(u: float, draped: np.ndarray) -> np.ndarray:
+    """領口已經在他後頸：堆在肩上的布往下落，蓋住他的背和手臂，最後晃一下停住。"""
+    down = _ease(u / 0.72)
+    sway = sin(pi * min(1.0, max(0.0, (u - 0.6) / 0.4)))
+    return _affine(draped, GRIPS["draped"], angle=TILT + radians(16.0) * (1.0 - down) - radians(3.0) * sway,
+                   sx=0.72 + 0.28 * _ease(u / 0.5), sy=0.22 + 0.78 * down + 0.04 * sway)
 
 
 def fold(u: float, held: np.ndarray, folded: np.ndarray) -> np.ndarray:
@@ -180,7 +189,7 @@ def _straight(image: np.ndarray) -> np.ndarray:
 def main() -> None:
     held, draped = (_read(ART / f"rin_coat_{name}.png") for name in ("held", "draped"))
     folded = soft(_read(FLAT))
-    sheets = {"put_on": sheet(put_on, held, draped), "fold": sheet(fold, held, folded)}
+    sheets = {"drop": sheet(drop, draped), "put_on": sheet(put_on, held, draped), "fold": sheet(fold, held, folded)}
     if "--preview" in sys.argv:
         both = np.vstack(list(sheets.values())).astype(np.float32)
         a = both[..., 3:] / 255

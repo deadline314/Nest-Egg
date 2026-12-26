@@ -71,6 +71,7 @@ def _named(steps: list[dict]) -> list[dict]:
 def _plaza(shot: dict) -> list[dict]:
     """隊伍那邊的舞台，人身上的光亮一點。"""
     return [stage(plaza.STAGE_ID, shot["x"], shot["y"], zoom=shot["zoom"], fade_in=0.0, feet=FLOOR),
+            dict(do="prop_visible", id=plaza.BARRIERS, visible=False),
             dict(do="fx", kind="lights", state="queue", time=0.0)]
 
 

@@ -8555,6 +8555,11 @@
      "fade": 0.0
     },
     {
+     "do": "prop_visible",
+     "id": "queue_barriers",
+     "visible": false
+    },
+    {
      "do": "fx",
      "kind": "lights",
      "state": "queue",
@@ -8796,6 +8801,11 @@
      ],
      "zoom": 1.35,
      "fade": 0.0
+    },
+    {
+     "do": "prop_visible",
+     "id": "queue_barriers",
+     "visible": false
     },
     {
      "do": "fx",
@@ -9341,6 +9351,11 @@
      ],
      "zoom": 1.35,
      "fade": 0.0
+    },
+    {
+     "do": "prop_visible",
+     "id": "queue_barriers",
+     "visible": false
     },
     {
      "do": "fx",
@@ -10091,6 +10106,11 @@
      "fade": 0.0
     },
     {
+     "do": "prop_visible",
+     "id": "queue_barriers",
+     "visible": false
+    },
+    {
      "do": "fx",
      "kind": "lights",
      "state": "queue",
@@ -10370,7 +10390,7 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      398.0,
+      389.0,
       292
      ],
      "facing": -1,
@@ -10378,7 +10398,7 @@
      "weapon": "",
      "hands_still": true,
      "jacket_off_flag": "ch6_counter_care_done",
-     "layer": 2
+     "layer": 0
     },
     {
      "do": "prop_visible",
@@ -10394,7 +10414,7 @@
      "do": "prop_move",
      "id": "rin_coat",
      "to": [
-      378.5,
+      369.5,
       222.5
      ],
      "angle": 0.0,
@@ -10448,101 +10468,60 @@
      "do": "move",
      "id": "rin",
      "to": [
-      354.0,
+      340.0,
       292
      ],
-     "time": 1.2,
+     "time": 1.3,
      "wait": true
-    },
-    {
-     "do": "reach",
-     "id": "rin",
-     "hand": "back",
-     "wait": false,
-     "to": [
-      345.0,
-      232.0
-     ],
-     "time": 0.35
     },
     {
      "do": "wait",
      "time": 0.3
     },
     {
-     "do": "pose",
-     "id": "rin",
-     "pose": "kneel",
-     "pose_reason": "先放一邊的膝蓋，慢慢跪下來。",
-     "pose_support": "後腿的膝蓋在店裡的地板上，前腳踩平。"
-    },
-    {
-     "do": "wait",
-     "time": 0.1
-    },
-    {
-     "do": "reach",
-     "id": "rin",
-     "hand": "back",
-     "wait": false,
-     "to": [
-      337.0,
-      262.0
-     ],
-     "time": 0.7
-    },
-    {
      "do": "reach",
      "id": "rin",
      "hand": "front",
      "to": [
-      334.0,
-      258.0
+      318.0,
+      200.0
      ],
-     "time": 0.75,
-     "wait": false,
-     "angle": 2.2,
-     "grip": true
-    },
-    {
-     "do": "wait",
-     "time": 0.75
-    },
-    {
-     "do": "pose",
-     "id": "rin",
-     "pose": "kneel_both",
-     "pose_reason": "跪到老K跟前，幫他蓋外套。",
-     "pose_support": "兩膝與腳背在店裡的地板上，臀部坐在腳跟上。"
-    },
-    {
-     "do": "reach",
-     "id": "rin",
-     "hand": "back",
-     "wait": false,
-     "release": true,
-     "time": 0.9
-    },
-    {
-     "do": "wait",
-     "time": 0.95
-    },
-    {
-     "do": "reach",
-     "id": "rin",
-     "hand": "front",
-     "to": [
-      336.0,
-      228.0
-     ],
-     "time": 0.85,
+     "time": 0.9,
      "wait": true,
      "angle": 2.2,
      "grip": true
     },
     {
      "do": "wait",
+     "time": 0.1
+    },
+    {
+     "do": "pose",
+     "id": "rin",
+     "pose": "half_squat",
+     "pose_reason": "彎下身，幫坐在地上的老K披外套。",
+     "pose_support": "兩腳踩在店裡的地板上，膝蓋微彎。"
+    },
+    {
+     "do": "wait",
      "time": 0.35
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      306.0,
+      237.0
+     ],
+     "time": 0.9,
+     "wait": true,
+     "angle": 2.2,
+     "grip": true
+    },
+    {
+     "do": "wait",
+     "time": 0.25
     },
     {
      "do": "prop_release",
@@ -10551,35 +10530,24 @@
     {
      "do": "prop",
      "id": "rin_coat",
-     "state": "put_on"
+     "state": "drop"
     },
     {
      "do": "prop_move",
      "id": "rin_coat",
      "to": [
-      308.5,
-      223.8
+      278.5,
+      232.8
      ],
      "angle": 0.0,
      "time": 0.0,
      "wait": false
     },
     {
-     "do": "prop_hold",
-     "id": "rin_coat",
-     "actor": "rin",
-     "hand": "front",
-     "point": [
-      330,
-      50
-     ],
-     "follow_rotation": false
-    },
-    {
      "do": "prop",
      "id": "rin_coat",
-     "state": "put_on",
-     "time": 1.15,
+     "state": "drop",
+     "time": 0.7,
      "wait": false
     },
     {
@@ -10588,29 +10556,8 @@
      "volume": -18
     },
     {
-     "do": "reach",
-     "id": "rin",
-     "hand": "front",
-     "to": [
-      313.0,
-      244.5
-     ],
-     "time": 0.75,
-     "wait": true,
-     "angle": 2.2,
-     "contact": [
-      73,
-      40
-     ],
-     "grip": false
-    },
-    {
      "do": "wait",
-     "time": 0.5
-    },
-    {
-     "do": "prop_release",
-     "id": "rin_coat"
+     "time": 0.7
     },
     {
      "do": "prop",
@@ -10621,28 +10568,58 @@
      "do": "prop_move",
      "id": "rin_coat",
      "to": [
-      292.2,
-      241.2
+      285.6,
+      242.4
      ],
-     "angle": 0.0,
+     "angle": -0.4188790204786391,
      "time": 0.0,
      "wait": false
+    },
+    {
+     "do": "wait",
+     "time": 0.45
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      312.0,
+      215.0
+     ],
+     "time": 0.45,
+     "wait": false,
+     "angle": 2.2,
+     "contact": [
+      73,
+      40
+     ],
+     "grip": false
     },
     {
      "do": "wait",
      "time": 0.2
     },
     {
+     "do": "pose",
+     "id": "rin",
+     "pose": "idle"
+    },
+    {
+     "do": "wait",
+     "time": 0.65
+    },
+    {
      "do": "reach",
      "id": "rin",
      "hand": "front",
      "release": true,
-     "time": 0.8,
+     "time": 0.7,
      "wait": true
     },
     {
      "do": "wait",
-     "time": 0.9
+     "time": 0.8
     },
     {
      "do": "scene",
@@ -10741,10 +10718,10 @@
      "do": "prop_move",
      "id": "rin_coat",
      "to": [
-      292.2,
-      241.2
+      285.6,
+      242.4
      ],
-     "angle": 0.0,
+     "angle": -0.4188790204786391,
      "time": 0.0,
      "wait": false
     },
@@ -10776,8 +10753,8 @@
      "do": "prop_move",
      "id": "rin_coat",
      "to": [
-      285.5,
-      240.3
+      278.5,
+      232.8
      ],
      "angle": 0.0,
      "time": 0.0,

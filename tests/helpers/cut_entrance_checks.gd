@@ -18,6 +18,7 @@ static func run(s: TestSuite) -> void:
 				await _walk(s, "%s#%d" % [id, index], steps[index], setup)
 	s.check(walked > 20, "走過每一場開場就伸手或拿著東西的鏡頭（%d 個）" % walked)
 	await _turn_on_knees(s)
+	await _feet_stay(s)
 
 
 ## 雙膝跪著轉身也要一步一步轉：翻面那一格身體是收窄的，不是直接變成另一邊（ST-92）。
@@ -38,6 +39,65 @@ static func _turn_on_knees(s: TestSuite) -> void:
 		narrowest = minf(narrowest, actor.rig.turn_width)
 	s.check(waited and not actor.turning() and narrowest < 0.9, "跪著轉身會先收窄再翻面（最窄 %.2f）" % narrowest)
 	host.free()
+
+
+## 原地轉身，腳底不能換地方（單位是角色原尺寸的像素）：蹲著、彎著腰的整段都不離開原地；站著的一腳一腳踏過去，踩著的那隻腳不能滑，踏完兩腳中間也還在原地。
+const FEET_STAY := 2.0
+
+
+static func _feet_stay(s: TestSuite) -> void:
+	for pose: StringName in CutsceneActor.FEET_PIVOT_POSES:
+		var actor := await _turner(s, pose)
+		var started := actor.position.x
+		for direction: int in [-1, 1]:
+			var before := actor.feet_middle() / actor.scale.x
+			var farthest := 0.0
+			actor.face(direction)
+			while actor._turn_t != INF:
+				await s.runner.get_tree().process_frame
+				farthest = maxf(farthest, absf(actor.feet_middle() / actor.scale.x - before))
+			s.check(farthest <= FEET_STAY, "%s 轉向 %d：腳底留在原地（最多差 %.2f 像素）" % [pose, direction, farthest])
+		s.check(is_equal_approx(actor.position.x, started), "%s 轉過去再轉回來，站的位置和原來一樣（%.2f → %.2f）" % [pose, started, actor.position.x])
+		actor.get_parent().free()
+	for pose: StringName in [&"idle", &"listen", &"wave"]:
+		var actor := await _turner(s, pose)
+		for direction: int in [-1, 1]:
+			var before := _ankles(actor)
+			var planted := before.duplicate()
+			var slid := 0.0
+			actor.face(direction)
+			for frame in 90:  # 踏完兩步約 0.5 秒
+				await s.runner.get_tree().process_frame
+				var now := _ankles(actor)
+				for i in 2:
+					if absf(now[i].y - before[i].y) > 0.1:
+						planted[i] = Vector2.INF  # 抬起來了：下一次著地重新算
+					elif planted[i] == Vector2.INF:
+						planted[i] = now[i]
+					else:
+						slid = maxf(slid, absf(now[i].x - planted[i].x))
+			var after := _ankles(actor)
+			var moved := absf(after[0].x + after[1].x - before[0].x - before[1].x) * 0.5
+			s.check(slid <= FEET_STAY and moved <= FEET_STAY, "%s 轉向 %d：踩著的腳沒有滑（%.2f 像素），踏完還在原地（差 %.2f 像素）" % [pose, direction, slid, moved])
+		actor.get_parent().free()
+
+
+static func _turner(s: TestSuite, pose: StringName) -> CutsceneActor:
+	var host := Node2D.new()
+	s.runner.add_child(host)
+	var actor := CutsceneActor.new()
+	host.add_child(actor)
+	actor.setup(&"turner", "nurse", "", 1.75, "")
+	actor.position = Vector2(200, 300)
+	actor.ground_y = 300.0
+	actor.set_pose(pose)
+	for frame in 50:
+		await s.runner.get_tree().process_frame
+	return actor
+
+
+static func _ankles(actor: CutsceneActor) -> Array[Vector2]:
+	return [actor.rig.bone(&"foot_front").global_position / actor.scale.x, actor.rig.bone(&"foot_back").global_position / actor.scale.x]
 
 
 static func _flat(steps: Array) -> Array[Dictionary]:

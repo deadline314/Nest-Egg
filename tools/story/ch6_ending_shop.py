@@ -7,7 +7,7 @@
 """
 from __future__ import annotations
 
-from math import cos, sin
+from math import cos, radians, sin
 
 from build_ch1_story import cam, face, fade, letterbox, move, pose, sfx, stage, wait
 from ch1_closure import flag, say
@@ -16,22 +16,22 @@ from ch6_pawnshop_night import COUNTER_DONE
 from ch6_roof_story import END
 
 COAT, HELD, DRAPED, FOLDED, SHARED = "rin_coat", "default", "draped", "folded", "shared"
-PUT_ON, FOLD = "put_on", "fold"        # 照時間換格子的兩段：甩到他背上（倒著播就是拿下來）、摺起來（倒著播就是攤開）
+DROP, PUT_ON, FOLD = "drop", "put_on", "fold"        # 照時間換格子的三段：從後頸落到肩上、披上去（只倒著播：他拿下來）、摺起來（倒著播就是攤開）
+TILT = radians(-24.0)                   # 披著的那張要轉多少；分格圖裡已經轉好（tools/assets/build_ch6_coat.py 的 TILT）
 FLOOR, SCALE = counter.FLOOR, counter.SCALE
 K_X = counter.K_DOWN
-RIN_STOP, RIN_NEAR, RIN_BESIDE = 420.0, 354.0, 371.0     # 她先停在他面前，靠過去蓋外套；之後坐在他旁邊，比他離鏡頭遠一點
+RIN_STOP, RIN_NEAR, RIN_BESIDE = 420.0, 340.0, 371.0     # 她先停在他面前，再站到他另一側（離鏡頭遠）蓋外套；之後坐在他旁邊，比他離鏡頭遠一點
 COAT_MASS = [94, 220]                   # 外套提在手上時的重心（圖上的像素）
-LIFTED = [336.0, 228.0]                 # 她雙膝跪著，把外套提在兩個人中間
-CLEAR = [334.0, FLOOR - 34.0]           # 跪下去的時候手在身體前面，外套下襬剛好離開地板
 TOWARD_HIM = 2.2                        # 手掌朝他、略往下；不寫方向會變成朝她自己背後，手腕轉不過去
-ON_BACK = [counter.COAT_ON_BACK[0] - 3.0, counter.COAT_ON_BACK[1] + 8.0]   # 領口在脖子下面，不擋他的嘴
+ON_BACK = counter.COAT_ON_BACK           # 他的後頸
+OVER = [318.0, 200.0]                   # 她站著先把外套提到他頭頂上方；之後手和外套都從他頭後面下去，不會蓋到臉
+CLEAR = [312.0, 215.0]                  # 抽手的時候剛好離開他的頭頂
 LAPEL = [313.0, 256.0]                  # 他摸到的那一塊：領口下面的邊，手指伸進外套底下
 CHEST = [334.0, 248.0]                  # 他把外套拿到胸前。他坐著時肩膀在 (308, 244)，手只伸得到前面 35 單位
 SHAKEN = [CHEST[0] + 3.0, CHEST[1] - 6.0]    # 提高一點抖一抖、對折的地方
 LAP = [336.0, 250.0]                    # 腿上，摺好的外套
 ON_LAP = [LAP[0], round(LAP[1] - 34 * counter.COAT_SCALE, 1)]     # 摺好的時候手壓在外套上緣
 FAR_HAND = [337.0, 257.0]               # 他另一隻手擱在自己腿上；不放好的話，近的那隻手一往前伸，另一邊的手肘就從背後凸出來
-HER_THIGH, HER_KNEE = [345.0, 232.0], [337.0, 262.0]      # 她跪下去的時候，空著的手先貼著大腿前面，再順著滑到膝蓋下面撐住
 AWAY = [330.0, 248.0]                   # 推遠：往自己懷裡收
 HIS_KNEE, HER_LAP = [342.0, 255.0], [383.0, 262.0]      # 兩個人合蓋：他的手捏著搭在自己膝蓋上的那一頭，她的手壓在自己腿上
 RIN_ARM = ["arm_front_upper", "arm_front_lower", "hand_front"]
@@ -77,7 +77,7 @@ def _seated(shot: dict) -> tuple[dict, ...]:
 
 
 def _show(state: str, at) -> tuple[dict, ...]:
-    return (dict(do="prop_visible", id=COAT, visible=True), *_coat(state, at))
+    return (dict(do="prop_visible", id=COAT, visible=True), *_coat(state, at, angle=TILT if state == DRAPED else 0.0))
 
 
 def _kneeling(x: float = counter.RIN_KNEEL) -> dict:
@@ -98,10 +98,10 @@ def _play(state: str, time: float, back: bool = False) -> dict:
     return dict(do="prop", id=COAT, state=state, time=time, wait=False, **({"back": True} if back else {}))
 
 
-def _carry_in(x: float, layer: int = 0) -> tuple[dict, ...]:
-    """凜手上提著外套站在 x；layer 比老K大的時候，她手上的外套才會蓋在他身上。"""
+def _carry_in(x: float) -> tuple[dict, ...]:
+    """凜手上提著外套站在 x，比老K離鏡頭遠一點。"""
     hand = [x - 12.0, 225.0]
-    return ({**_rin(x, -1), "layer": layer}, *_show(HELD, hand),
+    return ({**_rin(x, -1), "layer": 0}, *_show(HELD, hand),
             dict(do="reach", id="rin", hand="front", space="prop", prop=COAT, to=counter.COAT_GRIPS[HELD], time=0.0, wait=True, angle=TOWARD_HIM, contact=counter.RIN_PALM),
             dict(do="prop_hold", id=COAT, actor="rin", hand="front", point=counter.COAT_GRIPS[HELD], hang=COAT_MASS),
             dict(do="reach", id="rin", hand="front", space="carry", load=0.0, contact=counter.RIN_PALM, time=0.0, wait=True))
@@ -109,11 +109,6 @@ def _carry_in(x: float, layer: int = 0) -> tuple[dict, ...]:
 
 def _back_hand(to: list, time: float) -> dict:
     return dict(do="reach", id="k", hand="back", to=to, time=time, wait=True)
-
-
-def _free_hand(**how) -> dict:
-    """凜沒有拿外套的那隻手。"""
-    return dict(do="reach", id="rin", hand="back", wait=False, **how)
 
 
 def _stroke(at: list, hand: str = "front") -> tuple[dict, ...]:
@@ -127,18 +122,16 @@ def coat_steps() -> tuple[dict, ...]:
         # 店裡只剩他們兩個；她脫下外套，提著走過來
         *_seated(counter.SHOT_SHOP), *_carry_in(counter.RIN_START), letterbox(), fade(0.0, 1.2), wait(0.8),
         move("rin", RIN_STOP, FLOOR, t=2.0), wait(0.6),
-        # 再走近兩步，跪下來，把外套提到兩個人中間
-        *_seated(SHOT_COVER), *_carry_in(RIN_NEAR + 44.0, layer=2), wait(0.2), move("rin", RIN_NEAR, FLOOR, t=1.2), _free_hand(to=HER_THIGH, time=0.35), wait(0.3),
-        # 先放一邊的膝蓋、再放另一邊；手跟著往前提，外套下襬不碰地板，跪穩了才舉起來
-        pose("rin", "kneel", pose_reason="先放一邊的膝蓋，慢慢跪下來。", pose_support="後腿的膝蓋在店裡的地板上，前腳踩平。"), wait(0.1),
-        _free_hand(to=HER_KNEE, time=0.7), dict(counter._reach("rin", CLEAR, 0.75, angle=TOWARD_HIM), wait=False), wait(0.75),
-        pose("rin", "kneel_both", pose_reason="跪到老K跟前，幫他蓋外套。", pose_support="兩膝與腳背在店裡的地板上，臀部坐在腳跟上。"), _free_hand(release=True, time=0.9), wait(0.95),
-        counter._reach("rin", LIFTED, 0.85, angle=TOWARD_HIM), wait(0.35),
-        # 領口送到他脖子邊，下襬甩過他的背，落下來貼住；手才放開
-        *_swap("rin", PUT_ON, LIFTED), _play(PUT_ON, 1.15), sfx("brush_cloth", -18),
-        counter._reach("rin", ON_BACK, 0.75, angle=TOWARD_HIM), wait(0.5),
-        dict(do="prop_release", id=COAT), *_coat(DRAPED, ON_BACK), wait(0.2), counter._let_go("rin", 0.8), wait(0.9),
-        # 他摸到外套的邊，把它從背上拉下來，抖兩下，對折、再壓平。她已經退回去跪好，不然他的手會伸到她臉上
+        # 再走近兩步，站到他另一側；先把外套提到他頭頂上方，再彎下身，從他頭後面放到背後。手不經過他的臉
+        *_seated(SHOT_COVER), *_carry_in(RIN_NEAR + 49.0), wait(0.2), move("rin", RIN_NEAR, FLOOR, t=1.3), wait(0.3),
+        counter._reach("rin", OVER, 0.9, angle=TOWARD_HIM), wait(0.1),
+        pose("rin", "half_squat", pose_reason="彎下身，幫坐在地上的老K披外套。", pose_support="兩腳踩在店裡的地板上，膝蓋微彎。"), wait(0.35),
+        counter._reach("rin", ON_BACK, 0.9, angle=TOWARD_HIM), wait(0.25),
+        dict(do="prop_release", id=COAT), *_coat(DROP, ON_BACK), _play(DROP, 0.7), sfx("brush_cloth", -18), wait(0.7),
+        *_coat(DRAPED, ON_BACK, angle=TILT), wait(0.45),
+        # 手照原路從他頭後面抬起來，人跟著站直，手才放下來
+        dict(counter._reach("rin", CLEAR, 0.45, angle=TOWARD_HIM), wait=False), wait(0.2), pose("rin", "idle"), wait(0.65), counter._let_go("rin", 0.7), wait(0.8),
+        # 他摸到外套的邊，把它從背上拉下來，抖兩下，對折、再壓平。她已經跪下來，不然他的手會伸到她臉上
         *_seated(SHOT_SLEEVE), _kneeling(), *_show(DRAPED, ON_BACK), wait(0.4),
         counter._reach("k", LAPEL, 0.8), wait(0.6),
         *_coat(PUT_ON, ON_BACK), _play(PUT_ON, 1.0, back=True), sfx("brush_cloth", -16),
