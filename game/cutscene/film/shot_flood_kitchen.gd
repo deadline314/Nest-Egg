@@ -8,6 +8,7 @@ const NECK := Vector2(876, 206)
 const HIP := Vector2(800, 1080)
 const EYE := Vector4(161, 121, 17, 8)           ## 眼皮（頭那張圖的座標）
 const FAR_EYE := Vector4(214, 138, 14, 8)
+const LIDS := Vector2(136, 104)                 ## 眼皮那張圖在頭上的位置
 const CHIN := Vector4(180, 214, 40, 26)
 const CURTAIN := Vector4(150, 330, 74, 250)
 const LID := Vector4(552, 436, 74, 26)
@@ -18,6 +19,7 @@ var _world: Node2D
 var _room: Sprite2D
 var _man: Sprite2D
 var _head: Sprite2D
+var _lids: Sprite2D                             ## 閉上的眼皮，眨眼最深的那幾格才出現
 var _table: Sprite2D
 var _away: Texture2D
 var _turned: Texture2D
@@ -36,6 +38,8 @@ func _build() -> void:
 	_head = plate(_man, "flood/kitchen_away", Vector2(750, 0), NECK)
 	_head.position = NECK - HIP
 	tune(_head, {"nudge_count": 3, "nudge_at": [EYE, FAR_EYE, CHIN]})
+	_lids = plate(_head, "flood/kitchen_lids", Vector2(750, 0) + LIDS, NECK)
+	_lids.position = Vector2.ZERO
 	_away = _head.texture
 	_turned = load_art("flood/kitchen_turned")
 	_open = load_art("flood/kitchen_talk")
@@ -82,7 +86,9 @@ func _turn_head(t: float, bleary: float, day: Vector3, breath: float) -> void:
 	_head.position = NECK - HIP + Vector2(lean, -2.2 * breath + 3.0 * absf(squeeze))
 	_head.rotation = 0.012 * sin(t * 1.0) + 0.05 * smoothstep(6.7, 7.2, t) * smoothstep(9.6, 8.8, t) - 0.02 * says * 0.5
 	var shut := maxf(blink(t, 3.2), maxf(blink(t, 6.4), blink(t, 9.5))) if since > SWAP else 0.0
-	tune(_head, {"soft": bleary, "tint": day, "nudge_by": [Vector2(0.0, 7.0) * shut, Vector2(0.0, 6.0) * shut, Vector2(-0.5, 2.0) * says]})
+	tune(_head, {"soft": bleary, "tint": day, "nudge_by": [Vector2(0.0, 7.0) * minf(shut, 0.5), Vector2(0.0, 6.0) * minf(shut, 0.5), Vector2(-0.5, 2.0) * says]})
+	_lids.visible = shut > 0.5
+	tune(_lids, {"soft": bleary, "tint": day})
 
 
 ## 窗簾被風帶起來多少（-1～1）；光跟著它一起擺。

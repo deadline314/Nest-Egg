@@ -8,7 +8,7 @@ const PANEL_SIZE := Vector2(240, 257)
 const KEY := [Vector2(893, 480), Vector2(957, 505), Vector2(906, 543), Vector2(839, 515)]
 const KEY_MIDDLE := Vector2(899, 511)
 const KEY_AREA := Vector4(899, 520, 100, 62)
-const TIP := Vector2(289, 994)          ## 食指指尖（手那張圖）
+const TIP := Vector2(268, 1012)          ## 食指指尖（手那張圖）
 const HAND_SIZE := 1.25
 const REST := Vector2(903, 462)         ## 停在按鍵上面的位置
 const TEAL := Color(0.40, 0.96, 0.82)
@@ -36,9 +36,9 @@ func _build() -> void:
 	_screen_glow = lamp(_camera, Vector2(762, 418), Vector2(330, 250), TEAL)
 	_key_glow = lamp(_camera, KEY_MIDDLE, Vector2(150, 105), TEAL)
 	sketch(_camera, _paint_shadow)
-	_hand = plate(_camera, "flood/hand", Vector2(258, 0), TIP)
+	_hand = plate(_camera, "flood/hand", Vector2(240, 0), TIP)
 	_hand.scale = Vector2.ONE * HAND_SIZE
-	tune(_hand, {"nudge_count": 3, "nudge_at": [Vector4(30, 900, 60, 130), Vector4(150, 860, 110, 110), Vector4(130, 800, 60, 120)]})
+	tune(_hand, {"nudge_count": 3, "nudge_at": [Vector4(28, 918, 60, 130), Vector4(168, 872, 110, 110), Vector4(148, 812, 60, 120)]})
 	sketch(_camera, _paint_drops)
 
 

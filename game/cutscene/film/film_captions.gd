@@ -2,11 +2,14 @@ class_name FilmCaptions
 extends Node2D
 ## 動畫的字幕（ST-89）：畫面下緣置中一行，淡入淡出，不放名牌、不放底框。
 ## 加一句：在 data/films/<名字>.json 的 captions 補一列，時間是「第幾個鏡頭開始後幾秒」，字三種語言都要寫。
+## 字壓在亮的東西上看不清楚時，那一列加 "shade"（0～1），畫面下緣會跟著字慢慢暗下去。
 
 const SIZE := 40
 const BASELINE := 958.0
 const FADE := 0.22
 const ROOM := 1500.0
+const SHADE_FROM := 770.0     ## 從這一列往下慢慢變暗
+const SHADE_FULL := 925.0
 
 var film: Film
 var _font: Font
@@ -48,6 +51,17 @@ func _write(line: Dictionary, strength: float) -> void:
 	while size > 24 and _font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x > ROOM:
 		size -= 1
 	var at := Vector2((FilmShot.FRAME.x - ROOM) * 0.5, BASELINE)
+	_shade(float(line.get("shade", 0.0)) * strength)
 	draw_string_outline(_font, at + Vector2(0, 2), text, HORIZONTAL_ALIGNMENT_CENTER, ROOM, size, 10, Color(0, 0, 0, 0.45 * strength))
 	draw_string_outline(_font, at, text, HORIZONTAL_ALIGNMENT_CENTER, ROOM, size, 5, Color(0.01, 0.015, 0.02, 0.9 * strength))
 	draw_string(_font, at, text, HORIZONTAL_ALIGNMENT_CENTER, ROOM, size, Color(0.96, 0.95, 0.91, strength))
+
+
+func _shade(strength: float) -> void:
+	if strength <= 0.0:
+		return
+	var clear := Color(0.01, 0.015, 0.02, 0.0)
+	var dark := Color(clear, strength)
+	var wide := FilmShot.FRAME.x
+	draw_polygon([Vector2(0, SHADE_FROM), Vector2(wide, SHADE_FROM), Vector2(wide, SHADE_FULL), Vector2(0, SHADE_FULL)], [clear, clear, dark, dark])
+	draw_rect(Rect2(0, SHADE_FULL, wide, FilmShot.FRAME.y - SHADE_FULL), dark)

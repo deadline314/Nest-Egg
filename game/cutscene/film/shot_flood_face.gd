@@ -3,20 +3,23 @@ extends FilmShot
 
 const SPEAKS := [[1.5, 3.3], [4.9, 6.5]]        ## 對著 flood.json 的字幕
 const ANCHOR := Vector2(1024, 1024)             ## 圖的右下角：右邊和下面是裁斷的，要留在畫面外
-const EYE := Vector4(338, 494, 92, 34)          ## 眼皮（臉那張圖的座標，左邊少 128）
-const FAR_EYE := Vector4(190, 500, 48, 26)
+const EYE := Vector4(344, 517, 78, 31)          ## 眼皮（臉那張圖的座標，左邊少 128）；不能碰到眉毛，會糊掉
+const FAR_EYE := Vector4(190, 518, 34, 22)
 const HEAD := Vector4(350, 440, 420, 460)
 const CHIN := Vector4(350, 735, 130, 80)
 const SHOULDER := Vector4(180, 960, 330, 190)
+const LIDS := Vector2(150, 490)                 ## 眼皮那張圖在臉上的位置
 const BROW := Vector4(330, 470, 130, 42)
 ## 臉頰上那道水走的路（原圖座標）。
 const TRICKLE := [Vector2(552, 372), Vector2(549, 450), Vector2(557, 540), Vector2(562, 610), Vector2(548, 690), Vector2(512, 752), Vector2(494, 772)]
+const LAMP := Vector4(60, 200, 760, 900)
 const WET := Color(0.92, 0.95, 0.96)
 
 var _room: Sprite2D
 var _bulb: Sprite2D
 var _man: Node2D
 var _face: Sprite2D
+var _lids: Sprite2D                             ## 閉上的眼皮，眨眼最深的那幾格才出現
 var _shut: Texture2D
 var _open: Texture2D
 
@@ -29,10 +32,17 @@ func _build() -> void:
 	_man = Node2D.new()
 	add_child(_man)
 	_face = plate(_man, "flood/face", Vector2(128, 0) - ANCHOR)
+	_lids = plate(_man, "flood/face_lids", Vector2(128, 0) + LIDS - ANCHOR)
 	_shut = _face.texture
 	_open = load_art("flood/face_talk")
 	tune(_face, {"nudge_count": 6, "nudge_at": [HEAD, CHIN, SHOULDER, EYE, FAR_EYE, BROW]})
+	tune(_lids, {"nudge_count": 2, "nudge_at": [within(HEAD, LIDS), within(BROW, LIDS)]})
 	sketch(_man, _paint_wet)
+
+
+## 把臉上的位置換成貼在 corner 的小圖自己的座標。
+static func within(area: Vector4, corner: Vector2) -> Vector4:
+	return area - Vector4(corner.x, corner.y, 0.0, 0.0)
 
 
 func _show(t: float) -> void:
@@ -61,13 +71,20 @@ func _pose(t: float, push: float, says: float, alive: float) -> void:
 	var breath := sin(t * 2.2) * alive
 	var speaking := says * 0.5
 	var shut := maxf(blink(t, 0.9), maxf(blink(t, 4.2), blink(t, 7.4))) * alive
+	var head := Vector2(3.0 * sin(t * 0.8) - 5.0 * smoothstep(4.4, 5.0, t) * alive, 3.0 * breath + 4.0 * speaking)
+	var brow := Vector2(0.0, -4.0 * speaking)
+	_lids.visible = shut > 0.5
 	tune(_face, {"nudge_by": [
-		Vector2(3.0 * sin(t * 0.8) - 5.0 * smoothstep(4.4, 5.0, t) * alive, 3.0 * breath + 4.0 * speaking),
+		head,
 		Vector2(-1.0, 6.0) * says,
 		Vector2(0.0, -7.0 * breath),
-		Vector2(0.0, 15.0) * shut, Vector2(0.0, 11.0) * shut,
-		Vector2(0.0, -4.0 * speaking)]})
-	tune(_face, {"tint": Vector3(0.30, 0.37, 0.47) * flicker, "lit": Vector4(60, 200, 760, 900), "lit_color": Vector3(0.90, 0.77, 0.59) * flicker})
+		Vector2(0.0, 10.0) * minf(shut, 0.5), Vector2(0.0, 7.0) * minf(shut, 0.5),
+		brow]})
+	tune(_lids, {"nudge_by": [head, brow]})
+	var light := {"tint": Vector3(0.30, 0.37, 0.47) * flicker, "lit": LAMP, "lit_color": Vector3(0.90, 0.77, 0.59) * flicker}
+	tune(_face, light)
+	light["lit"] = within(LAMP, LIDS)
+	tune(_lids, light)
 
 
 func _paint_wet(canvas: Node2D, t: float) -> void:

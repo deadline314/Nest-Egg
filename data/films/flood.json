@@ -9,17 +9,17 @@
   {"id": "flood_room", "seconds": 10.0, "art": ["flood/room", "flood/kneel_body", "flood/kneel_head"]},
   {"id": "flood_hands", "seconds": 7.0, "art": ["flood/hands_room", "flood/hands"]},
   {"id": "flood_screen", "seconds": 10.0, "art": ["flood/armrest", "flood/hand"]},
-  {"id": "flood_face", "seconds": 8.0, "art": ["flood/room", "flood/face", "flood/face_talk"]},
+  {"id": "flood_face", "seconds": 8.0, "art": ["flood/room", "flood/face", "flood/face_talk", "flood/face_lids"]},
   {"id": "flood_press", "seconds": 2.8, "art": ["flood/armrest", "flood/hand"]},
-  {"id": "flood_blank", "seconds": 8.6, "art": ["flood/room", "flood/face", "flood/face_talk", "flood/face_blank"]},
-  {"id": "flood_kitchen", "seconds": 11.0, "art": ["flood/kitchen", "flood/kitchen_man", "flood/kitchen_away", "flood/kitchen_turned", "flood/kitchen_talk", "flood/kitchen_table"]}
+  {"id": "flood_blank", "seconds": 8.6, "art": ["flood/room", "flood/face", "flood/face_talk", "flood/face_lids", "flood/face_blank_1", "flood/face_blank_2", "flood/face_blank_3", "flood/face_blank_4"]},
+  {"id": "flood_kitchen", "seconds": 11.0, "art": ["flood/kitchen", "flood/kitchen_man", "flood/kitchen_away", "flood/kitchen_turned", "flood/kitchen_talk", "flood/kitchen_lids", "flood/kitchen_table"]}
  ],
  "captions": [
   {"shot": "flood_room", "at": 6.6, "for": 3.0, "zh": "凜的記憶已讀取完成，可以復原。", "ja": "凛さんの記憶の読み取りが完了しました。復元できます。", "en": "Rin's memories have been read. She can be restored."},
   {"shot": "flood_screen", "at": 1.0, "for": 5.4, "zh": "復原會用掉錨人的記憶，用掉的不會還。請本人確認。", "ja": "復元には錨の方の記憶を使います。使った記憶は戻りません。ご本人が確認してください。", "en": "Restoration uses the anchor's memories. They will not be returned. The anchor must confirm in person."},
   {"shot": "flood_face", "at": 1.4, "for": 2.1, "zh": "妳現在答不了。", "ja": "お前は今、返事ができんからな。", "en": "You can't answer me right now."},
   {"shot": "flood_face", "at": 4.8, "for": 2.0, "zh": "我來按吧。", "ja": "わしが押すぞ。", "en": "I'll press it for you."},
-  {"shot": "flood_kitchen", "at": 3.7, "for": 2.8, "zh": "妳醒啦？妳睡了三天。", "ja": "起きたか？　三日も寝てたんだぞ。", "en": "You're awake? You slept for three days."},
-  {"shot": "flood_kitchen", "at": 7.1, "for": 2.6, "zh": "先吃飯，菜要涼了。", "ja": "先に飯を食え、おかずが冷めちまう。", "en": "Eat first, the food's getting cold."}
+  {"shot": "flood_kitchen", "at": 3.7, "for": 2.8, "shade": 0.62, "zh": "妳醒啦？妳睡了三天。", "ja": "起きたか？　三日も寝てたんだぞ。", "en": "You're awake? You slept for three days."},
+  {"shot": "flood_kitchen", "at": 7.1, "for": 2.6, "shade": 0.62, "zh": "先吃飯，菜要涼了。", "ja": "先に飯を食え、おかずが冷めちまう。", "en": "Eat first, the food's getting cold."}
  ]
 }
