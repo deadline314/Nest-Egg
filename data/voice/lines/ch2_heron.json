@@ -531,8 +531,16 @@
   "ch2_t_s12_choice": [
    ["ch2_t_s12_choice_01","他的裝甲是靠背後那顆電池在動。妳靠過去的時候小心一點，他還是會還手。","あの装甲は背中の電池で動いてるんだ。近づくときは気をつけて、まだ殴り返してくるから。","His armor runs on the battery on his back. Be careful getting close. He'll still hit back.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
+  "ch2_b_yong_pages": [
+   ["ch2_b_yong_pages_01","妳不要踩到。這張是小薇那次住院的錢。","踏まないでくれ。それ、小薇が入院したときの金なんだ。","Don't step on that. That one's from when Wei was in the hospital.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch2_b_yong_pages_02","你跟榕伯他們收錢，都是拿去付這個？","榕じいたちから集めたお金、全部これに使ってたの？","So that's where Old Banyan's money goes? To pay for this?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch2_b_yong_pages_03","我以前幫人家搬一台冰箱三百塊。要搬幾台才夠，妳算給我聽。","昔、冷蔵庫を一台運んで三百だった。何台運べば足りるか、数えてみてくれよ。","I used to get three hundred for hauling a fridge. You tell me how many fridges that takes.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
   "ch2_s12_dad": [
-   ["ch2_s12_dad_01","爸爸？","パパ？","Dad?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
+   ["ch2_s12_dad_01","爸爸？","パパ？","Dad?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"fast","contour":"question"}],
+   ["ch2_s12_dad_02","爸爸在搬東西，等一下就好。妳先從一數到一百。","パパは荷物を運んでるんだ、すぐ終わるから。一から百まで数えててくれ。","Daddy's moving some things. It won't be long. Count from one to a hundred for me.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"fast","contour":"statement"}],
+   ["ch2_s12_dad_03","我剛剛數到哪裡了？","いま、どこまで数えたっけ？","Where was I just now?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"fast","contour":"question"}],
+   ["ch2_s12_dad_04","……沒關係，我們從一開始。","……いいよ、また一から始めよう。","...That's all right. We'll start again from one.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"fast","contour":"statement"}]
   ],
   "ch2_s12_unplugged": [
    ["ch2_s12_unplugged_01","爸爸，你以後還會回來嗎？","パパ、これからも帰ってくる？","Dad, will you still come back?",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"question"}]

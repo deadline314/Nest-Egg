@@ -7,10 +7,14 @@ extends EnemyEntrance
 ##   camera  [[秒, 對象, 倍率], …]：關鍵格之間平順移動。對象是 rin、boss、頭目自己取的名字（PatternBoss.beat_point），或用 + 連兩個取中間
 ##   cues    [[秒, 名稱], …]：場上跟著發生的事（PatternBoss._beat_cue）。跳過或演短版時，沒演到的直接變成最後的樣子
 ##   dark    [[秒, 多黑 0～1, 淡入幾秒], …]：整個場景蓋成黑的，只剩畫在 WorldLayers.IN_THE_DARK 的東西；演完一定亮回來
+##   talk    [劇本場景, 第幾秒開始講, 第幾秒停下來等]：講完才往下演（各國語言長短不同），等的那一刻要是站定的樣子；跳過或演完就收掉（ST-98）
+##   gun_low 第幾秒起主角把槍放低，演完才舉回來
 ##   first   演完的第一招；slow 是這一招的預兆放慢幾倍（預設 2）
 
 const SAW := "saw_beat_%s_%s_%d"
-const MAX_LENGTH := 5.0
+const MAX_LENGTH := 13.0
+## 等他們把話講完最多多等幾秒。
+const TALK_WAIT := 9.0
 const FIRST_SLOW := 2.0
 const RIN := "rin"
 const BOSS := "boss"
@@ -19,6 +23,8 @@ const VEIL_SIZE := Vector2(3000.0, 2000.0)
 
 var _flag: StringName
 var _whole := true
+var _talking := false
+var _waited := 0.0
 var _veil: Polygon2D
 var _veil_tween: Tween
 
@@ -85,7 +91,7 @@ static func beat_problem(raw: Variant, moves: Array) -> String:
 	shared.erase("path")
 	if raw.get("length") is float and raw["length"] > MAX_LENGTH:
 		return "length 最多 %d 秒" % int(MAX_LENGTH)
-	var problem := problem_in(shared)
+	var problem := problem_in(shared, MAX_LENGTH)
 	if problem != "":
 		return problem
 	var length: float = raw["length"]
@@ -107,6 +113,11 @@ static func beat_problem(raw: Variant, moves: Array) -> String:
 		return "toward 要是 [名稱, 像素]"
 	if not StringName(str(raw.get("first", ""))) in moves:
 		return "first 要是這個階段裡的招式"
+	var talk: Variant = raw.get("talk", ["-", 0.0, 0.0])
+	if not talk is Array or talk.size() != 3 or not talk[0] is String or not talk[1] is float or not talk[2] is float or talk[1] > talk[2] or talk[2] > length:
+		return "talk 要是 [劇本場景, 開始的秒數, 等到講完的秒數]"
+	if not raw.get("gun_low", 0.0) is float:
+		return "gun_low 要是秒數"
 	if not raw.get("slow", FIRST_SLOW) is float or raw.get("slow", FIRST_SLOW) < 1.0:
 		return "slow 不能小於 1"
 	return ""
@@ -189,13 +200,30 @@ func _side_for(word: String) -> int:
 
 func _play(delta: float) -> void:
 	_boss().shield_parts(delta * 2.0)
+	var before := time
 	super._play(delta)
 	if playing:
+		if _whole:
+			_tend_talk(before, delta)
 		_read_rows("cues", func(row: Array) -> void: _boss()._beat_cue(StringName(str(row[1])), false))
 		if _whole:
 			_read_rows("dark", func(row: Array) -> void: _darken(row[1], row[2]))
 			if _veil != null and _camera() != null:
 				_veil.global_position = _camera().get_screen_center_position()
+
+
+func _tend_talk(before: float, delta: float) -> void:
+	var player := enemy._target() as Player
+	if player != null and spec.has("gun_low"):
+		player.gun_lowered = time >= float(spec["gun_low"])
+	if not spec.has("talk"):
+		return
+	if not _talking and time >= float(spec["talk"][1]):
+		_talking = true
+		Story.play(StringName(spec["talk"][0]))
+	elif time >= float(spec["talk"][2]) and before < float(spec["talk"][2]) and _waited < TALK_WAIT and Story.bubbles_showing():
+		_waited += delta
+		time = before
 
 
 ## 黑幕掛在關卡上：演完它自己淡掉，不跟著這個節點一起消失。
@@ -217,6 +245,11 @@ func _darken(alpha: float, fade: float) -> void:
 
 func _release() -> void:
 	super._release()
+	if _talking:
+		Story.drop_bubbles([spec["talk"][0]])
+	var player := enemy._target() as Player
+	if player != null:
+		player.gun_lowered = false
 	if _veil != null and is_instance_valid(_veil) and _veil.is_inside_tree():
 		_darken(0.0, LIGHTS_BACK)
 		_veil_tween.tween_callback(_veil.queue_free)

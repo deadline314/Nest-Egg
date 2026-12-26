@@ -145,7 +145,7 @@
 - 招式種類（程式提供）：`lunge`（沿地面撲咬，到鍊子盡頭會被扯回；`stagger_on_end` 撲完失衡；`until_wall` 不看玩家、衝到撞上牆或落地物件為止，`crash_stagger` 撞上後暈幾秒，`front` 撞上去的部位離身體中心多遠）、`burst`（點射，`lock` 秒前鎖定瞄準）、`bark`（地面震波）、`missiles`（標記轟炸，落點不追蹤）、`pounce`（跳壓）。任何招式都可以設 `break_part`／`break_hits`：預兆中打中該部位幾次就打斷。新頭目先組合既有種類，參數不夠才加種類。
 - 每招可指定 `pose_windup`／`pose_act`，其他狀態用 `poses`：骨架外觀當成骨架動作 id，零件式外觀（例如四足的看門狗）當成零件動畫的狀態名；換外觀時只改資料。階段的 `hide_parts` 在零件式外觀藏起整個零件（例如打壞的砲塔）。
 - `phases` 依序排列，`until` 是這一階段結束的血量比例；最後一階段 `until` 為 0。每階段可設 `cooldown_scale`（兩招之間的待機倍率，節奏用）、`shift_time`（進入這一階段的停頓秒數，預設 1.2）、`shift_pose`（轉換時的姿勢）、`shift_blast`（轉換時在哪個零件上小爆一下，只有特效）。從拴著變成不拴著的轉換會自動演出鍊子繃斷。
-- 階段可以有 `beat`：進入這一階段時在原地演 2～4 秒（NE-650，規則見 [BOSS_BEATS.md](BOSS_BEATS.md) 第 2 節，程式是 `game/enemies/boss/boss_beat.gd`）。有 `beat` 就不用 `shift_time`／`shift_pose` 的停頓。雙方不受傷、按跳過直接到最後的樣子、第二次打只演最後不到 1 秒，都由程式處理，資料只寫內容：
+- 階段可以有 `beat`：進入這一階段時在原地演 2～4 秒，要說話的（`talk`，ST-98）6～12 秒（NE-650，規則見 [BOSS_BEATS.md](BOSS_BEATS.md) 第 2 節，程式是 `game/enemies/boss/boss_beat.gd`）。有 `beat` 就不用 `shift_time`／`shift_pose` 的停頓。雙方不受傷、按跳過直接到最後的樣子、第二次打只演最後不到 1 秒，都由程式處理，資料只寫內容：
 
   | 欄位 | 內容 |
   |---|---|
@@ -156,6 +156,8 @@
   | `face` | `[秒, player／away／keep／subject]`；`subject` 是 `toward` 的東西 |
   | `camera` | `[秒, 看誰, 倍率]`，最後一筆一定是 `rin`。看的對象是 `rin`、`boss` 或頭目自己取的名字，`boss+can` 是兩個的中間 |
   | `cues` | `[秒, 名稱]`，場上跟著發生的事 |
+  | `talk` | `[劇本場景, 第幾秒開始講, 第幾秒停下來等講完]`；講的人在場上用字幕氣泡 |
+  | `gun_low` | 第幾秒起凜把槍放低，演完才舉回來 |
   | `dark` | `[秒, 多黑（0～1）, 淡入幾秒]`：整個場景蓋成黑的，只剩畫在 `WorldLayers.IN_THE_DARK` 的東西（眼睛、線）；演完一定亮回來 |
 
   頭目的程式只要覆寫兩個函式：`beat_point(名稱)` 回傳鏡頭要看的東西在哪裡；`_beat_cue(名稱, 直接到最後)` 做那件事，第二個參數是真的時不要播動畫與聲音，直接變成演完的樣子。演的時候血條和名字先淡掉，演完淡回來。不走 `finish_phase` 停頓的頭目（棘、裁）自己呼叫 `act_out_phase()`，回傳假就照原本的方式換階段。看門狗是範例；看畫面用 `--scenario=watchdog_beats`、`thorn_beats`、`atropos_beats`，加 `--every=0.2` 存圖、加 `--again` 看短版、`--skip=1` 看跳過。

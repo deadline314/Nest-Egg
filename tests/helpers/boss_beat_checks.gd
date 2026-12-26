@@ -45,7 +45,7 @@ static func _data(suite: EnemySuiteBase) -> void:
 				suite.check(bank.has(row[1]), "%s uses a sound that exists: %s" % [file, row[1]])
 	var good := {"length": 3.0, "short": 2.2, "first": "bite", "camera": [[0.0, "boss", 1.0], [2.5, "rin", 1.0]]}
 	suite.check(BossBeat.beat_problem(good, [&"bite"]) == "", "the smallest beat is a camera and a first move")
-	for change: Array in [["length", 9.0], ["first", "bark"], ["camera", [[0.0, "boss", 1.0]]], ["slow", 0.5], ["cues", [[0.5]]], ["dark", [[0.5, 2.0, 0.2]]]]:
+	for change: Array in [["length", 14.0], ["talk", ["x", 2.0]], ["gun_low", 1], ["first", "bark"], ["camera", [[0.0, "boss", 1.0]]], ["slow", 0.5], ["cues", [[0.5]]], ["dark", [[0.5, 2.0, 0.2]]]]:
 		var bad := good.duplicate(true)
 		bad[change[0]] = change[1]
 		suite.check(BossBeat.beat_problem(bad, [&"bite"]).contains(change[0]), "a wrong %s is named" % change[0])
@@ -90,10 +90,10 @@ static func _first_time(suite: EnemySuiteBase, dog: Watchdog) -> void:
 	leg.take_damage(DamageInfo.create(1, Combat.Team.PLAYER, &"test_beat"))
 	suite.check(player.health.current == before and leg.current == leg_before, "nobody is hurt while it plays")
 	var frames := 0
-	while dog.beat() != null and frames < 60 * 6:
+	while dog.beat() != null and frames < 60 * 16:
 		await suite.physics_frames(1)
 		frames += 1
-	suite.check(frames > 60 * 2 and frames <= 60 * 4, "it takes two to four seconds (%.1f)" % (frames / 60.0))
+	suite.check(frames > 60 * 6 and frames <= 60 * 12, "it takes six to twelve seconds (%.1f)" % (frames / 60.0))
 	suite.check(dog._can.state != WatchdogCan.State.STANDING, "the can is bitten flat")
 	suite.check(camera.acquire_presentation_focus(suite, camera.global_position), "the camera is free again")
 	camera.release_presentation_focus(suite)

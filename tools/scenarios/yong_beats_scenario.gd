@@ -66,11 +66,13 @@ func run() -> void:
 		yong.plates.stop()
 		yong.facing = 1  # 帳本是從背後打爛的
 		yong.break_part(&"ledger")
+		Story.auto_skip = false  # 換階段要說話（ST-98）
 		await _record("smash", yong, 1.0)
 		await _record("page", yong, 0.0)
 		if "--throw" in OS.get_cmdline_user_args():
 			await _record("throw", yong, 7.0)
 	if _only != 1:
+		Story.auto_skip = true
 		if yong.phase == 0:
 			EnemyEntrance.enabled = false
 			yong.break_part(&"ledger")
@@ -86,6 +88,7 @@ func run() -> void:
 		yong._move_id = &"heave"
 		yong.fsm.transition(&"windup")
 		await _record("lift", yong, 1.2)
+		Story.auto_skip = false
 		yong.fsm.transition(&"pinned")
 		await _record("pinned", yong, float(yong._hook("pinned_time")) - 0.05)
 		await _record("terminal", yong, 0.0)

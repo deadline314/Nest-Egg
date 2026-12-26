@@ -2034,6 +2034,40 @@
     }
    ]
   },
+  "ch1_b_dog_blind_door": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "wh_guard",
+     "text": "裡面怎麼那麼大聲？",
+     "ja": "中、なんであんなにうるさいんだ？",
+     "en": "What's all that noise in there?"
+    },
+    {
+     "speaker": "wh_guard_b",
+     "text": "牠的燈又壞了啦。",
+     "ja": "またあいつのライトが壊れたんだよ。",
+     "en": "Its lights are out again."
+    }
+   ]
+  },
+  "ch1_b_dog_dock_door": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "wh_guard",
+     "text": "你有沒有聽到有東西在拖？",
+     "ja": "なんか引きずってる音、聞こえないか？",
+     "en": "You hear something dragging?"
+    },
+    {
+     "speaker": "wh_guard_b",
+     "text": "那個底座不是釘在地板上嗎？",
+     "ja": "あの台座、床に打ちつけてあるんじゃないのか？",
+     "en": "Isn't that dock bolted to the floor?"
+    }
+   ]
+  },
   "ch1_b_vault_guards_dog_asleep": {
    "mode": "bubbles",
    "lines": [

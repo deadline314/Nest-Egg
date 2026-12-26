@@ -66,6 +66,8 @@ const VOICE_OF := &"voice_of"
 const VOICE_SIDE := &"voice_side"
 ## 人在門後面、看不到，但聲音的位置在畫面裡：一樣要寫出是誰說的。
 const VOICE_NAMED := &"voice_named"
+## 把人在別處的聲音傳過來的東西（終端、對講機）：本人在另一層樓的時候，話從它這裡出來。
+const VOICE_CARRIED := &"voice_carried"
 const READ_TAIL := 0.9
 var _speeches: Array[LineSpeech] = []
 

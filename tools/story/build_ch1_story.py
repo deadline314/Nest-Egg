@@ -595,6 +595,15 @@ def build():
         ('wh_guard', "他後來有去看醫生嗎？"),
         ('wh_guard_b', "有啊，回來就跟老闆要錢買厚襪子。"),
     ])
+    # 看門狗換階段（ST-98）：牠不說話，說話的是後門外那兩個守衛，隔著門聽到的。
+    lines_scene('ch1_b_dog_blind_door', 'bubbles', [
+        ('wh_guard', "裡面怎麼那麼大聲？"),
+        ('wh_guard_b', "牠的燈又壞了啦。"),
+    ])
+    lines_scene('ch1_b_dog_dock_door', 'bubbles', [
+        ('wh_guard', "你有沒有聽到有東西在拖？"),
+        ('wh_guard_b', "那個底座不是釘在地板上嗎？"),
+    ])
     lines_scene('ch1_b_vault_guards_dog_asleep', 'bubbles', [
         ('wh_guard', "狗今天睡得很熟欸。"),
         ('wh_guard_b', "你小聲一點。上次把牠吵醒，我的便當被牠踩成一片。"),

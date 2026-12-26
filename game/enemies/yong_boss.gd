@@ -756,9 +756,6 @@ func _beat_cue(cue: StringName, settled: bool) -> void:
 		&"comes":
 			if not settled:
 				beat().head_for(_terminal_x())
-		&"child_calls":
-			if not settled:
-				Story.play(StringName(str(_hook("call_scene"))))
 		&"cord_off":
 			cord.unplug(not settled)
 			if not settled:

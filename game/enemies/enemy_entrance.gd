@@ -115,14 +115,14 @@ static func read(file: String) -> Dictionary:
 
 
 ## 回傳第一個寫錯的地方；沒有就是空字串。
-static func problem_in(raw: Variant) -> String:
+static func problem_in(raw: Variant, longest := 10.0) -> String:
 	if not raw is Dictionary:
 		return "不是物件"
 	if raw.get("kind") not in ["foe", "boss", "cameo"]:
 		return "kind 要是 foe、boss 或 cameo"
 	var length: Variant = raw.get("length")
-	if not length is float or length <= 0.0 or length > (3.0 if raw["kind"] == "foe" and not raw.has("stage") else 10.0):
-		return "length 要大於 0，一般敵人最多 3 秒、頭目與有 stage 的最多 10 秒"
+	if not length is float or length <= 0.0 or length > (3.0 if raw["kind"] == "foe" and not raw.has("stage") else longest):
+		return "length 要大於 0，一般敵人最多 3 秒、頭目與有 stage 的最多 %d 秒" % int(longest)
 	if raw.has("stage"):
 		var staged := EntranceStage.problem_in(raw["stage"], length)
 		if staged != "":

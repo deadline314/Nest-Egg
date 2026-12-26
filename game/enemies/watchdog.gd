@@ -1229,6 +1229,10 @@ func beat_point(what: StringName) -> Vector2:
 			return (dock.dragged if dock.state == WatchdogDock.State.TORN else dock.feet()) + Vector2(0.0, -34.0) if dock != null else Vector2.INF
 		&"shutter":
 			return shutter.global_position + Vector2(0.0, -112.0) if shutter != null else Vector2.INF
+		&"door":  # 守衛站在外面講話的那扇門
+			for voice: Node2D in get_tree().get_nodes_in_group(MapBubbles.VOICES):
+				if str(voice.get_meta(MapBubbles.VOICE_OF, "")) == "wh_guard":
+					return voice.global_position + Vector2(-32.0, -34.0)
 	return Vector2.INF
 
 

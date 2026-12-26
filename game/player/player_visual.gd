@@ -1173,10 +1173,10 @@ func _update_readiness(delta: float) -> void:
 	var busy := player.melee.is_active() or player.is_blocking or Input.is_action_pressed(&"shoot") or _input.hurt \
 			or player.state != Player.State.NORMAL and not (_input.gun_down and player.state == Player.State.DASH)
 	_threat_check -= delta
-	if _threat_check <= 0.0 or _input.gun_down:  # 槍垂著時每一格都看，敵人一出現就舉起來
+	if _threat_check <= 0.0 or _input.gun_down or player.gun_lowered:  # 槍垂著時每一格都看，敵人一出現就舉起來
 		_threat_check = THREAT_INTERVAL
-		_threatened = _sees_threat()
-		_input.gun_down = not _threatened and _beside_company()
+		_threatened = not player.gun_lowered and _sees_threat()
+		_input.gun_down = not _threatened and (player.gun_lowered or _beside_company())
 	if busy or _threatened:
 		_combat_hold = COMPANY_HOLD if _input.gun_down else COMBAT_HOLD
 	if player.melee.is_active():

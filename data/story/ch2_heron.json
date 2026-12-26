@@ -10026,19 +10026,60 @@
     }
    }
   },
+  "ch2_b_yong_pages": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "yong",
+     "text": "妳不要踩到。這張是小薇那次住院的錢。",
+     "ja": "踏まないでくれ。それ、小薇が入院したときの金なんだ。",
+     "en": "Don't step on that. That one's from when Wei was in the hospital."
+    },
+    {
+     "speaker": "rin",
+     "text": "你跟榕伯他們收錢，都是拿去付這個？",
+     "ja": "榕じいたちから集めたお金、全部これに使ってたの？",
+     "en": "So that's where Old Banyan's money goes? To pay for this?"
+    },
+    {
+     "speaker": "yong",
+     "text": "我以前幫人家搬一台冰箱三百塊。要搬幾台才夠，妳算給我聽。",
+     "ja": "昔、冷蔵庫を一台運んで三百だった。何台運べば足りるか、数えてみてくれよ。",
+     "en": "I used to get three hundred for hauling a fridge. You tell me how many fridges that takes."
+    }
+   ]
+  },
   "ch2_s12_dad": {
-   "mode": "radio",
+   "mode": "bubbles",
    "lines": [
     {
      "speaker": "xiaowei",
      "text": "爸爸？",
      "ja": "パパ？",
      "en": "Dad?"
+    },
+    {
+     "speaker": "yong",
+     "text": "爸爸在搬東西，等一下就好。妳先從一數到一百。",
+     "ja": "パパは荷物を運んでるんだ、すぐ終わるから。一から百まで数えててくれ。",
+     "en": "Daddy's moving some things. It won't be long. Count from one to a hundred for me."
+    },
+    {
+     "speaker": "xiaowei",
+     "text": "我剛剛數到哪裡了？",
+     "ja": "いま、どこまで数えたっけ？",
+     "en": "Where was I just now?"
+    },
+    {
+     "speaker": "yong",
+     "text": "……沒關係，我們從一開始。",
+     "ja": "……いいよ、また一から始めよう。",
+     "en": "...That's all right. We'll start again from one."
     }
    ]
   },
   "ch2_s12_unplugged": {
-   "mode": "radio",
+   "mode": "bubbles",
    "lines": [
     {
      "speaker": "xiaowei",

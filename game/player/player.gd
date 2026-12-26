@@ -108,6 +108,8 @@ const SHOULDER_DRAW := 1.0
 var shoulder_draw := 0.0
 ## 看頭目登場（NE-577）：不收輸入，但照常落地、站好，不會停在半空。
 var _watching := false
+## 看著的事讓她把槍放低（頭目換階段的演出，ST-98）。
+var gun_lowered := false
 var _watched: Node2D
 ## 護盾能量（格擋消耗、放開後回復）。
 var guard := 100.0

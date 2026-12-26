@@ -534,13 +534,18 @@ func _test_beats() -> void:
 	EnemyEntrance.enabled = true
 	yong.plates.stop()
 	level.player.global_position = Vector2(20 * 16.0, yong.global_position.y)
+	Story.auto_skip = false  # 這兩段要說話（ST-98）
 	yong.break_part(&"ledger")
 	check(yong.beat() == null, "he smashes the floor first")
 	await _until(func() -> bool: return yong.beat() != null, 120)
 	check(yong.aftermath.done and yong.beat() != null, "then he acts, with the pages lying about")
 	await _until(func() -> bool: return yong._page != null, 90)
 	check(yong._page != null and yong._leaning, "he leans on the baton and picks one page up")
-	await _until(func() -> bool: return yong.beat() == null, 300)
+	await physics_frames(120)
+	check(yong._page != null and Story.bubbles_showing(), "he holds on to it while they talk (ST-98)")
+	await _until(func() -> bool: return yong.beat() == null, 1300)
+	check(not Story.bubbles_showing(), "nobody is still talking when the fight goes on")
+	Story.auto_skip = true
 	check(yong._page == null and not yong._leaning and yong.is_armed(), "it is put away and the baton is back in his hand")
 	await _until(func() -> bool: return yong.fsm.is_in(&"windup"), 600)
 	check(yong.current_move() == &"heave" and yong._load != null, "the first thing he does is lift the nearest furniture (%s)" % yong.current_move())
@@ -553,9 +558,15 @@ func _test_beats() -> void:
 	check(yong.phase == 1 and yong.next_piece() != null, "one is left to throw")
 	check(not yong.cord.awake and absf(yong.cord.terminal_at().x - yong._terminal_x()) < 30.0 and absf(yong.cord.terminal_at().y - yong.global_position.y) < 40.0, "the terminal stands on his floor and still asleep")
 	level.player.global_position.x = 20 * 16.0
+	Story.auto_skip = false
 	yong.finish_phase(&"table_down")
 	check(yong.beat() != null and yong.stage == "fight", "the second change is acted out before the choice")
-	await _until(func() -> bool: return yong.beat() == null, 360)
+	check(not level.player.gun_lowered, "her gun is up until she hears the child")
+	await _until(func() -> bool: return level.player.gun_lowered, 900)
+	check(level.player.gun_lowered and Story.bubbles_showing(), "she lowers it while he talks to Wei (ST-98)")
+	Story.auto_skip = true
+	await _until(func() -> bool: return yong.beat() == null, 1300)
+	check(not level.player.gun_lowered, "it comes up again when he is done")
 	check(yong.cord.awake and absf(yong.global_position.x - yong._terminal_x()) < 12.0, "the terminal woke by itself and he stands in front of it (%.0f)" % (yong.global_position.x - yong._terminal_x()))
 	check(yong.stage == "parley", "then the choice comes (%s)" % yong.stage)
 	await _until(func() -> bool: return yong.stage == "cut_box", 400)

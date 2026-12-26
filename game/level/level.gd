@@ -621,6 +621,10 @@ func _bubble_anchor(speaker_id: String) -> Node2D:
 		var npc := node as NpcActor
 		if npc != null and npc.data != null and npc.data.kind == NpcData.Kind.PERSON and npc.is_present() \
 				and (npc.data.speaker == speaker_id or String(npc.data.id) == speaker_id):
+			for voice: Node2D in get_tree().get_nodes_in_group(MapBubbles.VOICES):
+				if voice.has_meta(MapBubbles.VOICE_CARRIED) and String(voice.get_meta(MapBubbles.VOICE_OF, &"")) == speaker_id and is_instance_valid(player) \
+						and absf(voice.global_position.y - player.global_position.y) < absf(npc.global_position.y - player.global_position.y):
+					return voice
 			return npc
 	var nearest: Enemy = null  # 頭目開打前後說的話（NE-567）；同一種有好幾個時是離玩家最近的那個
 	for node in get_tree().get_nodes_in_group(&"enemies"):

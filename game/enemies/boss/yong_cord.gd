@@ -5,6 +5,8 @@ extends Node2D
 ## 什麼時候跑、亮、掉由 YongBoss 決定。
 
 const THICKNESS := 1.7
+## 字出在講話的東西上面 MapBubbles.HEAD_HEIGHT，螢幕沒有人那麼高，往下移這麼多。
+const VOICE_BELOW := Vector2(0.0, 30.0)
 const TINT := Color(0.62, 0.58, 0.62)
 const LIVE_COLOR := Color(0.5, 1.0, 0.65)
 ## 插在背上的哪裡（胸口骨頭的座標）、離地多高算躺在地上、離他多遠開始貼地。
@@ -92,6 +94,14 @@ func setup(boss: YongBoss, box_x: float, floor_y: float, screen: PropNode) -> vo
 		_light.enabled = false
 		add_child(_light)
 		_light.global_position = terminal_at()
+		var voice := Node2D.new()  # 小薇從終端說話：字出在螢幕上面
+		voice.set_meta(MapBubbles.LISTENED, true)
+		voice.set_meta(MapBubbles.VOICE_NAMED, true)
+		voice.set_meta(MapBubbles.VOICE_OF, "xiaowei")
+		voice.set_meta(MapBubbles.VOICE_CARRIED, true)  # 她本人在樓上
+		voice.add_to_group(MapBubbles.VOICES)
+		add_child(voice)
+		voice.global_position = terminal_at() + VOICE_BELOW
 	else:
 		push_warning("[YongCord] 房間裡沒有 data/bosses/yong.json hooks.terminal 的擺設，線只接到箱子，看不到終端亮")
 

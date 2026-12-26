@@ -63,6 +63,7 @@ func run() -> void:
 		dog.chain._turned = PI * WatchdogChain.CAUGHT
 		dog.fsm.transition(&"caught")
 		await _record("caught", dog, 0.6)
+		Story.auto_skip = false  # 門外的人要講話（ST-98）
 		dog.break_part(&"collar")
 		await _record("blind", dog, 0.0)
 	if _only != 1:
@@ -77,6 +78,7 @@ func run() -> void:
 		snap_camera()
 		dog.fsm.transition(&"idle")
 		await _record("ram", dog, 0.5)
+		Story.auto_skip = false
 		dog.call(&"_ram_dock")
 		await _record("loose", dog, 0.0)
 	Input.action_release(&"aim_right")
