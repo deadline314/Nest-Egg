@@ -1,10 +1,11 @@
 class_name GrayPassage
 extends Node2D
 ## 灰道後牆鐵柵窗後面的走道（NE-638）：灰衣人提著燈籠、肩上扛著人，從右往左走過去。走道另外畫在自己的畫面裡，只從窗洞看得到。
-## 進場短片照秒數推它（show_at）：燈全暗、沒有聲音，一整排走過去；最後一個是必安，肩上是空的，停下來看她，把燈籠掛在鐵柵上留給她。
+## 進場短片照秒數推它（show_at）：燈從第一格就關著、沒有聲音，一整排走過去；最後一個是必安，肩上是空的，停下來看她，把燈籠掛在鐵柵上留給她。
+## 這一關的燈是感應的（SensorLamps）：短片裡不亮，演完她走到哪，燈才亮到哪。
 ## 平常燈籠一直掛在那裡，隔一陣子有一個人走過去；附近開槍，燈籠會晃。
-## 資料：{windows [欄, …] 每扇窗的中心, floor 走道地面在第幾列, hook 燈籠掛在第幾欄, dark [秒, 秒] 關卡的燈從右暗到左,
-##   from 第一個人從第幾欄開始, enter 第幾秒開始走, hang 第幾秒把燈籠掛上去, go 第幾秒走開, lit 第幾秒關卡的燈再亮}
+## 資料：{windows [欄, …] 每扇窗的中心, floor 走道地面在第幾列, hook 燈籠掛在第幾欄,
+##   from 第一個人從第幾欄開始, enter 第幾秒開始走, hang 第幾秒把燈籠掛上去, go 第幾秒走開}
 
 const ART := "res://art/environment/scene_props/film/gray_grille.png"
 const WALL := "res://art/environment/materials/gray_brick_body.png"
@@ -15,10 +16,13 @@ const OPENING := Rect2(10, 10, 152, 82)
 const DETAIL := 3                                   ## 走道的畫面一個遊戲單位幾點
 const AMBIENT := Color(0.3, 0.32, 0.38)
 const WARM := Color(0.7, 0.65, 0.59)               ## 燈籠的暖色蓋在人身上
+const CARRIED := Color(0.54, 0.58, 0.62)           ## 被搬的人蓋冷一點：這裡的調色會把膚色拉成亮橘
 const CARRIERS := 6
 const GAP := 47.0
 const LAST_GAP := 64.0                              ## 最後一個人和前面隔得比較開
 const PACE := 50.0
+const OUT_OF_STEP := 0.23                           ## 每個人比前一個早幾秒起步，腳步才不會整排一樣
+const BUILD := 0.018                                 ## 每個人高矮差一點
 const COAT := "ch2_greycoat"
 const LAST := "bian_uncoated"
 const PEOPLE: Array[String] = ["resident", "night_worker", "guest_hong", "repairman_chen", "station_carer", "guest_zheng"]
@@ -27,7 +31,6 @@ const STEP := 0.9                                   ## 肩上的人多久晃一�
 const HOOK_HEIGHT := 47.0                           ## 鉤子離走道地面多高
 const STOP_AHEAD := 17.0                            ## 他停下來時離鉤子多遠
 const LOOK := 0.7                                   ## 停下來多久才把燈籠舉起來
-const LAMP_FADE := 0.6
 const SPILL := 2.2                                  ## 燈籠照到窗外的光
 const HUNG_LIGHT := 1.9
 const HUNG_REACH := 120.0
@@ -40,7 +43,7 @@ var _spec: Dictionary
 var _view: SubViewport
 var _spills: Array[PointLight2D] = []
 var _row: Array[Dictionary] = []
-var _lamps: Array[Lamp] = []
+var _sensors := SensorLamps.new()
 var _lantern: Sprite2D
 var _lantern_light: PointLight2D
 var _lantern_inside: PointLight2D                   ## 同一盞燈籠照到走道裡的光
@@ -57,9 +60,7 @@ static func problem_in(raw: Variant) -> String:
 		return "passage 要是物件"
 	if not raw.get("windows") is Array or raw["windows"].is_empty() or not AreaFilm._numbers(raw["windows"], raw["windows"].size()):
 		return "passage 的 windows 要是幾個數字"
-	if not raw.get("dark") is Array or not AreaFilm._numbers(raw["dark"], 2) or raw["dark"][0] >= raw["dark"][1]:
-		return "passage 的 dark 要是由小到大的兩個數字"
-	for key: String in ["floor", "hook", "from", "enter", "hang", "go", "lit"]:
+	for key: String in ["floor", "hook", "from", "enter", "hang", "go"]:
 		if not raw.get(key) is float or float(raw[key]) <= 0.0:
 			return "passage 要有 %s（大於 0 的數字）" % key
 	return ""
@@ -73,13 +74,16 @@ static func install(level: Level, spec: Dictionary) -> GrayPassage:
 	var passage := GrayPassage.new()
 	passage.name = "GrayPassage"
 	passage._spec = spec
-	for node in level.find_children("*", "Lamp", true, false):
-		passage._lamps.append(node as Lamp)
 	level.add_child(passage)
+	var lamps: Array[Lamp] = []
+	lamps.assign(level.find_children("*", "Lamp", true, false))
+	passage.add_child(passage._sensors)
+	passage._sensors.setup(lamps)
 	return passage
 
 
 func _ready() -> void:
+	process_priority = 1   # 等扛人的這一格走完，肩上的人才跟上去
 	z_as_relative = false
 	z_index = WorldLayers.DECOR
 	var floor_y := float(_spec["floor"]) * TILE
@@ -174,15 +178,13 @@ func _build_lantern(at: Vector2) -> void:
 	_view.add_child(_lantern_inside)
 
 
-## 平常的樣子：燈亮著，燈籠掛在鐵柵上。
+## 平常的樣子：燈有人走近才亮，燈籠掛在鐵柵上。
 func rest() -> void:
 	if _filming:
 		Music.enter_level(_level().data.id)
 		Ambience.set_zone(Ambience.current_zone())
 	_filming = false
-	for lamp in _lamps:
-		if is_instance_valid(lamp):
-			lamp.dimmer = 1.0
+	_sensors.hold_dark(false)
 	_hang(true)
 	_clear_row()
 
@@ -209,9 +211,10 @@ func _clear_row() -> void:
 	_view.render_target_update_mode = SubViewport.UPDATE_ONCE
 
 
-func show_at(time: float, delta: float) -> void:
+func show_at(time: float) -> void:
 	if not _filming:
 		_filming = true
+		_sensors.hold_dark(true)
 		_clear_row()
 		_hang(time >= float(_spec["hang"]))
 		for i in CARRIERS:
@@ -219,19 +222,15 @@ func show_at(time: float, delta: float) -> void:
 		_add_walker(LAST, "", (CARRIERS - 1) * GAP + LAST_GAP)
 		Music.stop(1.4)
 		Ambience.stop_all(1.4)
-	var dark: Array = _spec["dark"]
-	for lamp in _lamps:
-		var share := inverse_lerp(float(_spec["windows"][-1]) * TILE, float(_spec["windows"][0]) * TILE, lamp.position.x)
-		var off := lerpf(float(dark[0]), float(dark[1]), clampf(share, 0.0, 1.0))
-		lamp.dimmer = 1.0 - smoothstep(0.0, LAMP_FADE, time - off) * (1.0 - smoothstep(0.0, 1.6, time - float(_spec["lit"])))
 	var from := float(_spec["from"]) * TILE
-	var gone := PACE * maxf(0.0, time - float(_spec["enter"]))
-	for walker in _row:
+	for i in _row.size():
+		var walker := _row[i]
+		var early := OUT_OF_STEP * fposmod(i * 2.0, 5.0)
+		var gone := PACE * (maxf(0.0, time - float(_spec["enter"]) + early) - early)
 		if walker["rider"] == null:
 			_lead_last(walker, time, from + float(walker["behind"]) - gone)
 		else:
 			_place(walker, from + float(walker["behind"]) - gone, true)
-	_after(delta)
 
 
 ## 必安：停在鉤子旁邊看她，把燈籠舉起來、掛上去，再空著手走開。
@@ -258,7 +257,7 @@ func _lead_last(walker: Dictionary, time: float, x: float) -> void:
 
 func _add_walker(rig_id: String, person: String, behind: float) -> void:
 	var porter := HaulPorter.new()
-	porter.z_index = WorldLayers.level_actor_z(_row.size() * 2 + 1)
+	porter.z_index = WorldLayers.level_actor_z(_row.size() * 3 + 2)   # 每個人三組：遠側的手臂、肩上的人、他自己
 	_view.add_child(porter)
 	if not porter.setup(rig_id, {}):
 		porter.queue_free()
@@ -270,6 +269,7 @@ func _add_walker(rig_id: String, person: String, behind: float) -> void:
 	_light_up(porter.actor.rig)
 	porter.reachable(false)
 	porter.face(-1)
+	porter.actor.scale *= 1.0 - BUILD * fposmod(_row.size() * 2.0, 3.0)
 	var rider: CharacterRig = null
 	var input := RigInput.new()
 	if person != "":
@@ -283,10 +283,12 @@ func _add_walker(rig_id: String, person: String, behind: float) -> void:
 			rider = null
 		else:
 			_light_up(rider)
+			rider.modulate = CARRIED
 	porter.take(&"bear" if rider != null else &"light", 0.0)
 	input.facing = 1
 	input.on_floor = false
 	input.action = HANG
+	input.action_t = fposmod(_row.size() * 0.37, 1.0)
 	_row.append({"porter": porter, "rider": rider, "input": input, "behind": behind})
 
 
@@ -334,6 +336,7 @@ func _process(delta: float) -> void:
 	_swing += _swing_speed * minf(delta, 0.05)
 	_lantern.rotation = _swing
 	if _filming:
+		_after(delta)
 		return
 	if _row.is_empty():
 		_wait -= delta

@@ -170,6 +170,9 @@ var gun_down := false
 var gun_tucked := false
 var gun_tuck := Vector3.ZERO
 
+## 有東西從面前衝過去：x 是迎面吹來的風（像素／秒，頭髮和衣襬往後飄），y 是縮肩、往後靠多少（0～1）。
+var buffeted := Vector2.ZERO
+
 ## 一次性事件（擁有者在那一影格設定，動畫器讀完由擁有者清掉）：起跳、落地（衝擊 0~1；0＝沒有落地）、衝刺開始。
 var jumped := false
 var landed := 0.0

@@ -120,6 +120,8 @@ var _watching := false
 var watch_height := 0.5
 ## 看著的事讓她把槍放低（頭目換階段的演出，ST-98）。
 var gun_lowered := false
+## 有東西從面前衝過去（NE-638）：x 是風往哪邊吹（像素／秒，正＝往右），y 是身體縮起來多少（0～1）。
+var buffeted := Vector2.ZERO
 ## 這一區現在不拿槍（關卡決定）；道具借走她的手再還回來時不會蓋掉。
 var unarmed_here := false
 var _watched: Node2D

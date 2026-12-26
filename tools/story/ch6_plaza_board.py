@@ -123,9 +123,8 @@ def _grip(who: str, to: list, time: float) -> dict:
 
 
 def _carry(facing: int, lift: float = 0.0, time: float = 0.35) -> list[dict]:
-    """兩隻手抱著外套；轉身時手跟著換到身體前面。"""
-    front, back = ([at[0] * -facing, at[1] - lift] for at in (plaza.COAT_HAND, plaza.COAT_FAR_HAND))
-    return [_grip(LAST, front, time), dict(do="reach", id=LAST, hand="back", space="actor", to=back, time=time, wait=False)]
+    """拿著外套的手；轉身時跟著換到身體前面。"""
+    return [_grip(LAST, [plaza.COAT_HAND[0] * -facing, plaza.COAT_HAND[1] - lift], time)]
 
 
 def _leave(who: str, time: float) -> list[dict]:

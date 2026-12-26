@@ -18,8 +18,8 @@ const STANCES := {
 	&"float": {"pose": &"jump", "back": Vector2(7, -59), "hold": &"back", "tilt": -0.1},
 	&"swing": {"pose": &"idle", "front": Vector2(13, -55), "back": Vector2(13, -40), "hold": &"back", "tilt": -0.26},
 	&"pull": {"pose": &"idle", "front": Vector2(9, -38), "back": Vector2(11, -40), "hold": &"", "tilt": 0.0},
-	&"carry": {"pose": &"walk", "front": Vector2(14, -43), "back": Vector2(14.5, -37), "back_angle": 0.1, "hold": &"front", "clasp": &"back", "tilt": 0.42},
-	&"bear": {"pose": &"walk", "front": Vector2(15, -27), "back": Vector2(14.5, -37), "back_angle": 0.1, "hold": &"", "lantern": &"front", "clasp": &"back", "tilt": 0.0},
+	&"carry": {"pose": &"walk", "front": Vector2(14, -43), "back": Vector2(10.1, -40.5), "back_angle": -0.1, "hold": &"front", "clasp": &"back", "tilt": 0.42},
+	&"bear": {"pose": &"walk", "front": Vector2(15, -27), "back": Vector2(10.1, -40.5), "back_angle": -0.1, "hold": &"", "lantern": &"front", "clasp": &"back", "tilt": 0.0},
 	&"light": {"pose": &"idle", "front": Vector2(13, -29), "hold": &"", "lantern": &"front", "tilt": 0.0},
 	&"show": {"pose": &"idle", "front": Vector2(17, -47), "hold": &"", "lantern": &"front", "tilt": 0.0},
 	&"toss": {"pose": &"idle", "front": Vector2(13, -46), "item": &"can", "back": Vector2(13, -40), "hold": &"back", "tilt": -0.26},
@@ -40,6 +40,8 @@ const STANCES := {
 }
 ## 扛著人時，她的腰擱在肩膀前緣、比肩關節高一點。
 const ON_SHOULDER := Vector2(8.5, -4.0)
+## 遠側那隻手臂從底下托著她的腿：整條排到她後面去。她比他低一組圖層，所以手臂要再低一組。
+const UNDER_LOAD := -2 * WorldLayers.CHARACTER_SPAN
 ## 傘裡、骨架放在他身後，靠近我們的布在前面：頭在傘底下，手指包住木柄。
 const UMBRELLA_DEPTHS: Array[int] = [-9, -8, 7]
 ## 用靠近我們的手拿時，傘桿在身體和手臂前面、手指後面。
@@ -90,6 +92,7 @@ var _body_box: Hurtbox
 var _canopy_box: Hurtbox
 var _opening := 0.0
 var _lantern_box: Hurtbox
+var _arm_is_under := false
 var _tilt := 0.0
 var _swing := 0.0
 var _last_x := 0.0
@@ -237,6 +240,7 @@ func take(next: StringName, time := 0.2) -> void:
 		if was_open:
 			_umbrella_sound(&"umbrella_close", time)
 	stance = next
+	_arm_under(entry.has("clasp"))
 	if actor.pose != entry["pose"]:
 		actor.set_pose(entry["pose"])
 	for hand: String in ["front", "back"]:
@@ -248,6 +252,15 @@ func take(next: StringName, time := 0.2) -> void:
 		var angle: float = entry.get(hand + "_angle", (at - Vector2(-2, -48)).angle())
 		actor.set_hand_target({"hand": hand, "space": "actor", "to": [toward.x, toward.y], "time": time,
 			"angle": angle if actor.facing > 0 else PI - angle, "grip": StringName(hand) in [entry["hold"], entry.get("lantern", &""), entry.get("leans", &""), entry.get("clasp", &"")] and actor.rig.has_hand_grip(StringName(hand))})   # 沒有握拳圖的外觀張著手拿
+
+
+func _arm_under(on: bool) -> void:
+	if on == _arm_is_under:
+		return
+	_arm_is_under = on
+	for row: Array in actor.rig.body_items():
+		if row[1] in [&"arm_back_upper", &"arm_back_lower", &"hand_back"]:
+			(row[0] as CanvasItem).z_index += UNDER_LOAD if on else -UNDER_LOAD
 
 
 func _umbrella_sound(id: StringName, time := 1.0) -> void:

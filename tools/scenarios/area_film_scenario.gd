@@ -2,7 +2,7 @@ class_name AreaFilmScenario
 extends ScenarioBase
 ## 進場短片（NE-638）：從出入口第一次走進正式關卡，照玩家看到的演完，再交還操作往前走幾步。
 ##   --area=ch1_warehouse　--from=wh_street（從哪個出入口進來）　--reduced 打開「減少動態」　--skip=秒 到這一秒按跳過
-##   --shots=秒,秒,… 各存一張圖　--survey=x,x,… 不演，只在這幾欄各拍一張拉遠的全景（擺位置用），--row= 換高度
+##   --shots=秒,秒,… 各存一張圖　--survey=x,x,… 不演，只在這幾欄各拍一張拉遠的全景（擺位置用），--row= 換高度　--walk=秒 演完往右走多久
 ## 每個物理影格印一行 FILM_TRACE：秒、鏡頭 x y 倍率、第一件擺設的 x y 角度；
 ## 最後一行 FILM_RESULT 說演了幾秒、交還時鏡頭離平常的位置多遠、那一格跳了多少、玩家能不能動、有沒有受傷。
 ## 用法：godot res://tools/screenshot.tscn -- --out=<資料夾> --scenario=area_film --area=ch1_warehouse --from=wh_street
@@ -76,7 +76,7 @@ func _watch(reduced: bool) -> void:
 	await wait(0.8)
 	var from := player.global_position.x
 	Input.action_press(&"move_right")
-	await wait(0.9)
+	await wait(float(_option("--walk=", "0.9")))
 	Input.action_release(&"move_right")
 	print("FILM_RESULT seconds=%.2f handed_back_off_by=%.1f jump=%.1f moved=%.0f hurt=%d hud=%s seen=%s" % [
 			played, off, jump, player.global_position.x - from, health - player.health.current, level.hud.visible, AreaFilm.seen(level.data.id)])

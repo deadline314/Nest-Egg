@@ -156,9 +156,11 @@ func _test_film() -> void:
 	Input.action_release(&"move_right")
 	check(not is_instance_valid(film) or film._over, "it ends by itself")
 	check(absf(player.global_position.x - stood) < 1.0, "she stands still and watches")
+	var spent := Time.get_ticks_usec()
 	await physics_frames(2)
+	spent = Time.get_ticks_usec() - spent
 	check(jump < 24.0, "the camera never leaps (%.1f px in one frame)" % jump)
-	check(level.camera.get_screen_center_position().distance_to(last) < 6.0, "and hands over without a jump")
+	check(level.camera.get_screen_center_position().distance_to(last) < 6.0 * maxf(1.0, spent / 50000.0), "and hands over without a jump")   # 電腦忙到一格拖很久時，鏡頭一次走完那段時間該走的路
 	check(_box_is_home(), "the container stays where the level has it")
 	check(in_front and box.z_index < WorldLayers.FRONT_PROPS, "it passes in front of everyone, and only then goes back behind them")
 	check(clear > 0.0 and clear < 40.0, "the container never touches the guards it passes over (%.1f px)" % clear)
@@ -393,15 +395,20 @@ func _test_crash() -> void:
 	await physics_frames(5)
 	check(crash._stalls.all(func(stall: Dictionary) -> bool: return not crash._broken(stall)) and crash.sign_power() == 1.0, "the stalls stand and the sign is lit before the truck comes")
 	var in_time := true
+	var tucked := 0.0
+	var early := false
 	for i in 1300:
 		await physics_frames(1)
 		if not is_instance_valid(film) or film._over:
 			break
+		tucked = maxf(tucked, level.player.buffeted.y)
+		early = early or level.player.buffeted != Vector2.ZERO and crash.truck_at(crash._time) > level.player.global_position.x + StreetCrash.BUFFET.x
 		for stall in crash._stalls:
 			var edge: float = stall["x"] + float(stall["wide"]) * 0.5
 			var ahead := crash.truck_at(crash._time) - edge
 			in_time = in_time and (absf(ahead) < 6.0 or crash._broken(stall) == (ahead < 0.0))
 	check(in_time, "each stall breaks when the bumper reaches it")
+	check(tucked == 1.0 and not early and level.player.buffeted == Vector2.ZERO, "she shrinks back as the truck goes past, not before, and stands up again after")
 	_check_wreck(crash, "after the film")
 	check(crash._truck == null or not is_instance_valid(crash._truck) or crash._truck.is_queued_for_deletion(), "the truck is gone")
 	var shoe: Dictionary = crash._pieces.filter(func(piece: Dictionary) -> bool: return piece.get("kick", false))[0]
@@ -463,7 +470,7 @@ func _test_tower() -> void:
 				worst = maxf(worst, held.global_position.distance_to(npc.palm(&"front")))
 	check(line.size() == 5 and struck and turned, "lightning hits the tower and all five in the queue turn to the speaker")
 	check(outward, "the power reaches the far speakers first and the plaza last")
-	check(worst < 8.0, "the umbrella and the coat stay in the hand while turning (%.1f px)" % worst)
+	check(worst < 1.0, "the umbrella and the coat stay in the hand while turning (%.1f px)" % worst)
 	check(line.all(func(npc: NpcActor) -> bool: return npc.facing_now() == -1), "afterwards the queue faces the kiosk again")
 	check(tower._lamps.all(func(lamp: Dictionary) -> bool: return tower._power(lamp) == 1.0) and tower._tower_lamps.modulate.a == 1.0, "and the speakers have power")
 	tower.strike()
@@ -471,7 +478,7 @@ func _test_tower() -> void:
 	await end_level(level)
 
 
-## 灰道：短片裡關卡的燈全暗，前面的人肩上都有人，最後一個空著手停下來，把燈籠掛上鐵柵；燈籠之後一直在，隔一陣子有一個人走過去。
+## 灰道：從第一格起燈就全關著，前面的人肩上都有人，最後一個空著手停下來，把燈籠掛上鐵柵；燈籠之後一直在，隔一陣子有一個人走過去。
 func _test_passage() -> void:
 	var film := await _enter(GRAY, &"gray_archive")
 	var passage := level.get_node_or_null(^"GrayPassage") as GrayPassage
@@ -481,26 +488,37 @@ func _test_passage() -> void:
 	await physics_frames(5)
 	check(passage._row.size() == GrayPassage.CARRIERS + 1 and passage._row.slice(0, -1).all(func(one: Dictionary) -> bool: return one["rider"] != null) and passage._row[-1]["rider"] == null, "everyone carries someone, except the last")
 	check(not passage._lantern.visible, "the lantern is not on the bars yet")
-	var darkest := 1.0
+	var lit := func() -> float: return passage._sensors._lamps.map(func(lamp: Lamp) -> float: return lamp.dimmer).max()
+	var brightest: float = lit.call()
+	var under := true
 	var quiet := false
 	var stopped := false
-	var on_shoulder := true
+	var off_shoulder := 0.0
 	for i in 1300:
 		await physics_frames(1)
 		if not is_instance_valid(film) or film._over:
 			break
-		darkest = minf(darkest, passage._lamps.map(func(lamp: Lamp) -> float: return lamp.dimmer).max())
+		brightest = maxf(brightest, lit.call())
 		quiet = quiet or Music.current_cue() == &""
 		stopped = stopped or passage._row[-1].has("stopped") and not passage._hung
 		var drawn := _drew_since()
 		for one in passage._row:
 			var rider: CharacterRig = one["rider"]
 			if drawn and rider != null and rider.visible and film.time > 3.0:
-				on_shoulder = on_shoulder and rider.bone(&"hip").global_position.distance_to((one["porter"] as HaulPorter).shoulder()) < 6.0
-	check(darkest < 0.01 and quiet, "the lamps go out and the music stops")
-	check(on_shoulder, "the ones being carried stay on the shoulder")
+				off_shoulder = maxf(off_shoulder, rider.bone(&"hip").global_position.distance_to((one["porter"] as HaulPorter).shoulder()))
+				under = under and _far_arm_is_under(one["porter"], rider)
+	check(brightest == 0.0 and quiet, "every lamp is off from the first frame to the last, and there is no music")
+	check(under, "the far arm of the one carrying is behind the one carried, and his body and near arm are in front")
+	check(off_shoulder < 1.0, "the ones being carried stay on the shoulder (%.1f px)" % off_shoulder)
 	check(stopped and passage._lantern.visible, "the last one stops and leaves his lantern on the bars")
-	check(passage._row.is_empty() and passage._lamps.all(func(lamp: Lamp) -> bool: return lamp.dimmer == 1.0) and Music.current_cue() != &"", "afterwards the lamps and the music are back and the row is gone")
+	check(passage._row.is_empty() and lit.call() == 0.0 and Music.current_cue() != &"", "afterwards the music is back, the row is gone and only the lantern is lit (%d in the row, %s, %s)" % [passage._row.size(), passage._sensors._levels, Music.current_cue()])
+	var near: Lamp = passage._sensors._lamps.reduce(func(a: Lamp, b: Lamp) -> Lamp: return a if a.global_position.x < b.global_position.x else b)
+	level.player.global_position.x = near.global_position.x - 30.0
+	await physics_frames(20)
+	check(near.dimmer == 1.0 and passage._sensors._lamps.all(func(lamp: Lamp) -> bool: return lamp == near or lamp.dimmer == 0.0), "the lamp she walks up to comes on, the ones further on stay off (%s)" % [passage._sensors._levels])
+	level.player.global_position.x = near.global_position.x + 130.0
+	await physics_frames(60 * 7)
+	check(is_equal_approx(near.dimmer, SensorLamps.LOW), "behind her it sinks to a low light, not to black")
 	EventBus.player_shot.emit(passage._lantern.global_position + Vector2(60.0, 0.0))
 	await physics_frames(12)
 	check(absf(passage._swing) > 0.01, "a shot makes the lantern swing")
@@ -508,6 +526,7 @@ func _test_passage() -> void:
 	film = await _enter(GRAY, &"gray_phone")
 	passage = level.get_node_or_null(^"GrayPassage") as GrayPassage
 	check(film == null and passage != null and passage._lantern.visible, "coming back, the lantern is still there and nothing plays")
+	check(passage._sensors._lamps.all(func(lamp: Lamp) -> bool: return lamp.dimmer > SensorLamps.LOW - 0.01), "on a later visit the lamps wait at their low light")
 	passage._add_walker(GrayPassage.COAT, GrayPassage.PEOPLE[0], 0.0)
 	passage._place(passage._row[0], 13.0 * 16.0, true)
 	for i in 400:
@@ -516,6 +535,22 @@ func _test_passage() -> void:
 		await physics_frames(1)
 	check(passage._row.is_empty(), "now and then one of them walks past and is gone again")
 	await end_level(level)
+
+
+func _far_arm_is_under(porter: HaulPorter, rider: CharacterRig) -> bool:
+	var low := INF
+	var high := -INF
+	for row: Array in rider.body_items():
+		low = minf(low, rider.z_index + (row[0] as CanvasItem).z_index)
+		high = maxf(high, rider.z_index + (row[0] as CanvasItem).z_index)
+	for row: Array in porter.actor.rig.body_items():
+		var z := porter.z_index + (row[0] as CanvasItem).z_index
+		if String(row[1]) in ["arm_back_upper", "arm_back_lower", "hand_back"]:
+			if z >= low:
+				return false
+		elif z <= high:
+			return false
+	return true
 
 
 func _check_after_ride(when: String) -> void:

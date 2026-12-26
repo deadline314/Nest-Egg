@@ -449,7 +449,7 @@ func _step(delta: float) -> void:
 	if _arms != null:
 		_arms.show_at(time, delta)
 	if _passage != null:
-		_passage.show_at(time, delta)
+		_passage.show_at(time)
 	if _tower != null:
 		_tower.show_at(time, delta)
 	if _crash != null:

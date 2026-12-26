@@ -1160,18 +1160,6 @@
      "angle": 1.5707963267948966
     },
     {
-     "do": "reach",
-     "id": "queue_last",
-     "hand": "back",
-     "space": "actor",
-     "to": [
-      -11.0,
-      -60.0
-     ],
-     "time": 0.0,
-     "wait": true
-    },
-    {
      "do": "wait",
      "time": 2.0
     },
@@ -1305,18 +1293,6 @@
       -64.0
      ],
      "angle": 1.5707963267948966
-    },
-    {
-     "do": "reach",
-     "id": "queue_last",
-     "hand": "back",
-     "space": "actor",
-     "to": [
-      -11.0,
-      -60.0
-     ],
-     "time": 0.0,
-     "wait": true
     },
     {
      "do": "say",
@@ -1466,18 +1442,6 @@
       -64.0
      ],
      "angle": 1.5707963267948966
-    },
-    {
-     "do": "reach",
-     "id": "queue_last",
-     "hand": "back",
-     "space": "actor",
-     "to": [
-      -11.0,
-      -60.0
-     ],
-     "time": 0.0,
-     "wait": true
     },
     {
      "do": "say",
@@ -4375,18 +4339,6 @@
      "angle": 1.5707963267948966
     },
     {
-     "do": "reach",
-     "id": "queue_last",
-     "hand": "back",
-     "space": "actor",
-     "to": [
-      -11.0,
-      -60.0
-     ],
-     "time": 0.0,
-     "wait": true
-    },
-    {
      "do": "wait",
      "time": 2.2
     },
@@ -4765,18 +4717,6 @@
       -64.0
      ],
      "angle": 1.5707963267948966
-    },
-    {
-     "do": "reach",
-     "id": "queue_last",
-     "hand": "back",
-     "space": "actor",
-     "to": [
-      -11.0,
-      -60.0
-     ],
-     "time": 0.0,
-     "wait": true
     },
     {
      "do": "wait",
@@ -5174,18 +5114,6 @@
      "angle": 1.5707963267948966
     },
     {
-     "do": "reach",
-     "id": "queue_last",
-     "hand": "back",
-     "space": "actor",
-     "to": [
-      -11.0,
-      -60.0
-     ],
-     "time": 0.0,
-     "wait": true
-    },
-    {
      "do": "wait",
      "time": 2.2
     },
@@ -5538,18 +5466,6 @@
       -64.0
      ],
      "angle": 1.5707963267948966
-    },
-    {
-     "do": "reach",
-     "id": "queue_last",
-     "hand": "back",
-     "space": "actor",
-     "to": [
-      -11.0,
-      -60.0
-     ],
-     "time": 0.0,
-     "wait": true
     },
     {
      "do": "wait",
@@ -6285,18 +6201,6 @@
       -64.0
      ],
      "angle": 1.5707963267948966
-    },
-    {
-     "do": "reach",
-     "id": "queue_last",
-     "hand": "back",
-     "space": "actor",
-     "to": [
-      -11.0,
-      -60.0
-     ],
-     "time": 0.0,
-     "wait": true
     },
     {
      "do": "letterbox",
@@ -8773,18 +8677,6 @@
      "angle": 1.5707963267948966
     },
     {
-     "do": "reach",
-     "id": "queue_last",
-     "hand": "back",
-     "space": "actor",
-     "to": [
-      -11.0,
-      -60.0
-     ],
-     "time": 0.0,
-     "wait": true
-    },
-    {
      "do": "actor",
      "id": "queue_umbrella",
      "kind": "resident",
@@ -9021,18 +8913,6 @@
      "angle": 1.5707963267948966
     },
     {
-     "do": "reach",
-     "id": "queue_last",
-     "hand": "back",
-     "space": "actor",
-     "to": [
-      -11.0,
-      -60.0
-     ],
-     "time": 0.0,
-     "wait": true
-    },
-    {
      "do": "actor",
      "id": "queue_umbrella",
      "kind": "resident",
@@ -9213,18 +9093,6 @@
      "wait": false
     },
     {
-     "do": "reach",
-     "id": "queue_last",
-     "hand": "back",
-     "space": "actor",
-     "to": [
-      -11.0,
-      -67.0
-     ],
-     "time": 0.35,
-     "wait": false
-    },
-    {
      "do": "wait",
      "time": 0.45
     },
@@ -9241,18 +9109,6 @@
      "contact": [
       75.5,
       40.0
-     ],
-     "time": 0.6,
-     "wait": false
-    },
-    {
-     "do": "reach",
-     "id": "queue_last",
-     "hand": "back",
-     "space": "actor",
-     "to": [
-      -11.0,
-      -60.0
      ],
      "time": 0.6,
      "wait": false
@@ -9571,18 +9427,6 @@
      "angle": 1.5707963267948966
     },
     {
-     "do": "reach",
-     "id": "queue_last",
-     "hand": "back",
-     "space": "actor",
-     "to": [
-      -11.0,
-      -60.0
-     ],
-     "time": 0.0,
-     "wait": true
-    },
-    {
      "do": "actor",
      "id": "queue_umbrella",
      "kind": "resident",
@@ -9883,18 +9727,6 @@
      "wait": false
     },
     {
-     "do": "reach",
-     "id": "queue_last",
-     "hand": "back",
-     "space": "actor",
-     "to": [
-      11.0,
-      -60.0
-     ],
-     "time": 0.35,
-     "wait": false
-    },
-    {
      "do": "wait",
      "time": 0.5
     },
@@ -10089,18 +9921,6 @@
       -64.0
      ],
      "angle": 1.5707963267948966
-    },
-    {
-     "do": "reach",
-     "id": "queue_last",
-     "hand": "back",
-     "space": "actor",
-     "to": [
-      -11.0,
-      -60.0
-     ],
-     "time": 0.0,
-     "wait": true
     },
     {
      "do": "actor",

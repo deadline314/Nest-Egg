@@ -28,6 +28,8 @@ const KICK_SLOWS := 5.0
 const STRAY := 26.0
 const GRAVITY := 300.0
 const LOOKS_AFTER := 0.5                              ## 車開走以後她再看它幾秒
+const BUFFET := Vector3(110.0, 40.0, 0.9)             ## 車頭離她這麼近開始縮、車頭離她這麼近縮到底、車尾過去後幾秒站直
+const DRAFT := 300.0                                 ## 車子帶起來的風（像素／秒）
 const LOOKS_DOWN := 5.4                               ## 看完腳邊的招牌，抬頭看整條街
 const PAPER := Vector2(5.0, 3.6)
 const FLYER := Color(0.74, 0.76, 0.74)
@@ -179,10 +181,24 @@ func show_at(time: float, _delta: float) -> void:
 		_beam = LightKit.create_point_light(WARM, 150.0, 0.0, false, false)
 		add_child(_beam)
 	_time = time
+	if is_instance_valid(_level.player):
+		_level.player.buffeted = _buffet(_level.player.global_position.x)
 	_refresh()
 
 
+## 車子從她面前擦過去：車頭快到時往門板靠、縮一下，車身經過時頭髮和外套被風帶著走，車尾過去才站直。
+func _buffet(x: float) -> Vector2:
+	var nose := truck_at(_time)
+	if not _driving() and nose > x:
+		return Vector2.ZERO
+	var past := _time - _reached(x - TRUCK_SIZE.x)
+	var gone := smoothstep(0.0, BUFFET.z, past)
+	return Vector2(-DRAFT * smoothstep(30.0, -40.0, nose - x) * (1.0 - gone), smoothstep(BUFFET.x, BUFFET.y, nose - x) * (1.0 - gone))
+
+
 func rest() -> void:
+	if _filming and is_instance_valid(_level.player):
+		_level.player.buffeted = Vector2.ZERO
 	_filming = false
 	_wrecked = true
 	_time = INF

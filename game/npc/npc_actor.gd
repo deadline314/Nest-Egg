@@ -326,6 +326,7 @@ func turn(direction: int) -> void:
 func turn_holding(direction: int) -> void:
 	turn(direction)
 	_carrying = TURN_CARRY
+	process_priority = 1   # 等身體這一格轉完，東西才擺上去；畫面跑得慢也不會離手
 	set_process(true)
 
 
@@ -617,6 +618,8 @@ func is_silent() -> bool:
 func _process(delta: float) -> void:
 	if _carrying > 0.0 and _actor != null and _actor.rig != null:
 		_carry_along(delta)
+		if _carrying <= 0.0:
+			process_priority = 0
 	if _entering != 0.0:
 		_step_entering(delta)
 	elif is_strolling():

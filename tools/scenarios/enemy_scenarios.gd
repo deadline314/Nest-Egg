@@ -123,6 +123,7 @@ const SCENARIOS := {
 	"collector_round": "res://tools/scenarios/collector_round_scenario.gd",
 	"watchdog_loop": "res://tools/scenarios/watchdog_loop_scenario.gd",
 	"watchdog_beats": "res://tools/scenarios/watchdog_beats_scenario.gd",
+	"shoulder_carry": "res://tools/scenarios/shoulder_carry_scenario.gd",
 	"thorn_beats": "res://tools/scenarios/thorn_beats_scenario.gd",
 	"atropos_beats": "res://tools/scenarios/atropos_beats_scenario.gd",
 	"gatekeeper": "res://tools/scenarios/gatekeeper_scenario.gd",

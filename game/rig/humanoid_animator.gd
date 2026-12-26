@@ -149,6 +149,8 @@ const STEP_IN_SPEED := 5.5
 const SOFT_KNEE := 0.9965
 ## 受擊時頭與骨盆跟著身體的幅度（頭是胸的比例，骨盆往後頂的像素 / 弧度）。
 const HURT_HEAD_RATIO := 0.6
+## 有東西從面前衝過去時縮一下（RigInput.buffeted）：往後靠、膝蓋彎一點、收下巴。
+const FLINCH := {&"chest": -0.15, &"neck": 0.12, &"head": 0.14, &"_hip_x": -2.0, &"_hip_y": 3.0}
 const HURT_HIP_PUSH := 8.0
 ## 重擊致死時倒下的時間縮短到幾倍、倒下角度加大幾倍。
 const DEATH_FORCE_TIME := 0.6
@@ -674,7 +676,7 @@ func update(delta: float, input: RigInput) -> void:
 	_hip_offset = _hip_offset.lerp(Vector2(target.get(&"_hip_x", 0.0), target.get(&"_hip_y", 0.0)), blend)
 	_turn_body(Vector2(target.get(&"_yaw_hip", 0.0), target.get(&"_yaw_chest", 0.0)), blend)
 
-	_update_springs(delta, local_velocity + Vector2(_head_rush(delta, input), 0.0), input)
+	_update_springs(delta, local_velocity + Vector2(_head_rush(delta, input) + input.buffeted.x, 0.0), input)
 	_snap_action = false
 	_update_torso_follow(delta)
 	var floor_pose := input.on_floor and not input.dead and not input.dashing and not is_lying()
@@ -1080,6 +1082,9 @@ func _body_pose(delta: float, input: RigInput, v: Vector2, aim_angle: float) -> 
 		pose[&"head"] = float(pose[&"head"]) + readiness.head()
 		if not input.crouching:
 			pose[&"_hip_y"] += readiness.hip_drop() * (1.0 - _run_w)  # 走動時步態自己決定身體高度
+	if input.buffeted.y > 0.0:
+		for key: StringName in FLINCH:
+			pose[key] = float(pose.get(key, 0.0)) + float(FLINCH[key]) * input.buffeted.y
 	return pose
 
 

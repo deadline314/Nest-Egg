@@ -33,8 +33,7 @@ UMBRELLA_SCALE = 0.235                # 傘面寬 0.73H
 UMBRELLA_HAND = [-24.0, -70.0]        # 手握在胸口前面，長柄把傘面撐到頭頂上：手不擋臉
 COAT_GRIP = [41.0, 34.0]
 COAT_SCALE = 0.28
-COAT_HAND = [-10.0, -64.0]            # 抱在胸腹前，另一隻手在底下托著
-COAT_FAR_HAND = [-11.0, -60.0]
+COAT_HAND = [-10.0, -64.0]            # 夾在胸腹前；另一隻手垂在身側（兩隻手疊在一起，後面那隻看起來會像從手腕長出來）
 PALM = [75.5, 40.0]
 KNEES = dict(front=[-13.0, -33.0], back=[-19.0, -34.0])     # 蹲著的人兩隻手擱在自己膝上，不碰到前面的人
 QUEUE = (
@@ -45,8 +44,7 @@ QUEUE = (
     dict(ident="queue_umbrella", kind="resident", x=206, phase=4.2, holds=(UMBRELLA, UMBRELLA_GRIP, UMBRELLA_HAND)),
     # 隊尾：手上抱著要給裡面那個人換的外套。
     # 外觀不能用當過有名字或有台詞角色的人（玩家會認成同一個人）
-    dict(ident="queue_last", kind="harbor_lamplighter_demo", x=254, phase=3.5, holds=(COAT, COAT_GRIP, COAT_HAND),
-         hands=dict(back=COAT_FAR_HAND)),
+    dict(ident="queue_last", kind="harbor_lamplighter_demo", x=254, phase=3.5, holds=(COAT, COAT_GRIP, COAT_HAND)),
 )
 PAUSES = (2.0, 1.4, 1.2, 1.0)  # 開頭只有雨聲的廣場、念完名字、認出聲音、燈說完
 

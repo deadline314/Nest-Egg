@@ -1070,6 +1070,7 @@ func _physics_process(delta: float) -> void:
 	_show_effects()
 	# 骨架自己的像素：凜的身體放大過，不換算的話踩著的腳每一步都往後滑（NE-704）
 	_input.velocity = Vector2(player.velocity.x / rig.body_scale(), player.velocity.y)
+	_input.buffeted = Vector2(-player.buffeted.x * player.facing, player.buffeted.y)
 	var aim := player.aim_dir
 	var progress := player.loadout.reload_progress()
 	var charging := 0.0
