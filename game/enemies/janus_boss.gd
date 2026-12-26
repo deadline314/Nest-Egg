@@ -115,6 +115,12 @@ func _setup_states() -> void:
 	gantry.name = "Gantry"
 	add_child(gantry)
 	_seat_him()
+	var voice := Node2D.new()  # 機器自己報下班時字從這裡出來
+	voice.position = JanusGantry.WINDOW_AT
+	voice.set_meta(MapBubbles.VOICE_OF, "gantry")
+	voice.set_meta(MapBubbles.VOICE_NAMED, true)
+	voice.add_to_group(MapBubbles.VOICES)
+	add_child(voice)
 	works = JanusWorks.new()
 	add_child(works)
 	works.setup(self)
@@ -709,7 +715,7 @@ func _tear_comm() -> void:
 	_save_progress("comm_flag", true)
 
 
-## 扯掉的那一下門架猛地一抽，把站在頂上、掛在旁邊的人甩到他面前的地上：接下來要看他拍玻璃，不能擋在中間。
+## 扯掉的那一下門架猛地一抽，把站在頂上、掛在旁邊的人甩到他面前的地上：接下來要看他被夾住，不能擋在中間。
 func _shake_off(player: Player) -> void:
 	var pull := player.tuning.gravity
 	var falls := (SHAKE_LIFT + sqrt(SHAKE_LIFT * SHAKE_LIFT + 2.0 * pull * maxf(0.0, global_position.y - player.global_position.y))) / pull
@@ -765,9 +771,11 @@ func beat_point(what: StringName) -> Vector2:
 		&"hatch":
 			return gantry.global_position + gantry.mirror(JanusGantry.HATCH_AT + Vector2(0.0, 14.0))
 		&"seat":
-			return gantry.global_position + gantry.mirror(JanusGantry.WINDOW_AT + Vector2(0.0, 34.0))  # 底下留出字幕的位置，不然字幕會被底盤擠到旁邊
+			return gantry.global_position + gantry.mirror(JanusGantry.WINDOW_AT + Vector2(0.0, -4.0))  # 頭頂留出說話的位置
 		&"comm":
 			return gantry.comm_point() + Vector2(0.0, 14.0)
+		&"queue":  # 他說後面還有人在等的那條空的排隊線
+			return hall.global_position + JanusHall.QUEUE_AT
 	return Vector2.INF
 
 
@@ -784,18 +792,15 @@ func _beat_cue(cue: StringName, settled: bool) -> void:
 				gantry.shake = 1.4
 		&"sheet", &"sheet_down":
 			gantry.sheet = cue == &"sheet"
-		&"same_number":
-			if not settled:
-				_play_if_written(&"ch3_608_stutter_call")
-		&"announce":
-			if not settled:
-				_play_if_written(&"ch3_608_shutdown")
+		&"signs", &"forgets":
+			gantry.sheet_signed = cue == &"signs"
 		&"arms_out":
 			closing.unfold(settled)
-		&"knock":
+		&"grip", &"let_go":
+			closing.gripping = cue == &"grip" and not settled
+		&"bitten", &"pushes":
 			if not settled:
-				gantry.shake = 0.8
-				Sfx.play(&"janus_glass_slap", 0.0, 0.05)
+				gantry.shake = 1.4 if cue == &"bitten" else 0.6
 
 
 func _phase_shift_tick(delta: float) -> void:

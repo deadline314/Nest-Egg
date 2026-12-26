@@ -13,6 +13,7 @@ static func run(suite: EnemySuiteBase) -> void:
 	await _stuck_call(suite)
 	await _lunch(suite)
 	await _closing(suite)
+	await _beats(suite)
 	await _old_saves(suite)
 
 
@@ -120,7 +121,7 @@ static func _forget(suite: EnemySuiteBase) -> void:
 	await _until(suite, func() -> bool: return not player.is_on_floor(), 1200)  # 頓幀照真實時間算，無頭測試的影格跑得比較快
 	await _until(suite, func() -> bool: return player.is_on_floor(), 120)
 	var aside := (player.global_position.x - boss.global_position.x) * front
-	suite.check(aside > 70.0, "the jerk throws her down in front of the gate, not between the viewer and the man behind the glass (%.0f)" % aside)
+	suite.check(aside > 70.0, "the jerk throws her down in front of the gate, not between the viewer and the man in the clamps (%.0f)" % aside)
 	await close(suite)
 
 
@@ -215,6 +216,55 @@ static func _closing(suite: EnemySuiteBase) -> void:
 	EventBus.mechanism_toggled.disconnect(on_toggle)
 	if Story.is_cinematic_active():
 		Story.skip_cinematic()
+	await close(suite)
+
+
+## 換階段兩段（ST-98）：叫號、寫名字、鈴一響又忘；夾臂夾住他，說完話才放開，接著照常打。
+static func _beats(suite: EnemySuiteBase) -> void:
+	var boss := await open(suite)
+	EnemyEntrance.enabled = false
+	_stand(suite, boss, -170.0)
+	await _until(suite, func() -> bool: return boss.is_awake() and boss.fsm.is_in(&"idle"), 300)
+	EnemyEntrance.enabled = true
+	Story.auto_skip = false
+	for id in JanusBoss.BOLTS:
+		boss._lose_part(id)
+		boss._on_part_broken(id)
+	suite.check(await _until(suite, func() -> bool: return boss.beat() != null and boss.gantry.sheet, 120), "he picks up the sheet before he calls anyone")
+	suite.check(not Story.bubbles_showing(), "nobody talks before that")
+	suite.check(await _until(suite, func() -> bool: return boss.gantry.sheet_signed, 900) and Story.bubbles_showing(), "he writes her name down while they talk")
+	suite.check(await _until(suite, func() -> bool: return boss.beat() == null, 1300) and not Story.bubbles_showing(), "nobody is still talking when the fight goes on")
+	suite.check(not boss.gantry.sheet and not boss.gantry.sheet_signed and boss.gantry.powered and boss._opening in [&"call", &"call_again"], "then he calls again as if nothing was written (%s, sheet %s %s, power %s)" % [boss._opening, boss.gantry.sheet, boss.gantry.sheet_signed, boss.gantry.powered])
+	boss._tear_comm()
+	var front := 1 if boss.facing > 0 else 0
+	suite.check(await _until(suite, func() -> bool: return boss.beat() != null and boss.closing.closed[front] >= JanusClosing.GRIP_FRONT, 400), "the arms close on him")
+	suite.check(not suite.level.player.gun_lowered, "her gun is up until he asks for help")
+	suite.check(await _until(suite, func() -> bool: return suite.level.player.gun_lowered, 900) and boss.closing.gripping, "she lowers it while he is held")
+	suite.check(await _until(suite, func() -> bool: return boss.beat() == null, 1500) and not Story.bubbles_showing(), "they finish talking first")
+	suite.check(not suite.level.player.gun_lowered and boss.closing.closed[front] < 0.1, "the arms are open again before she has to hold them (%.2f)" % boss.closing.closed[front])
+	suite.check(await _until(suite, func() -> bool: return boss.closing.active, 600), "then the gate starts to close")
+	await close(suite)
+	boss = await open(suite)
+	EnemyEntrance.enabled = false
+	_stand(suite, boss, -170.0)
+	await _until(suite, func() -> bool: return boss.is_awake() and boss.fsm.is_in(&"idle"), 300)
+	for id in JanusBoss.BOLTS:
+		boss._lose_part(id)
+		boss._on_part_broken(id)
+	await _until(suite, func() -> bool: return boss.phase == 1 and boss.fsm.is_in(&"idle"), 300)
+	EnemyEntrance.enabled = true
+	GameState.set_flag(&"saw_beat_janus_default_2", false)
+	boss._tear_comm()
+	suite.check(await _until(suite, func() -> bool: return boss.closing.gripping and Story.bubbles_showing(), 400), "the arms hold him and he speaks (phase %d, beat %s, grip %s, talk %s)" % [boss.phase, boss.beat(), boss.closing.gripping, Story.bubbles_showing()])
+	var cancel := InputEventAction.new()
+	cancel.action = &"ui_cancel"
+	cancel.pressed = true
+	if boss.beat() != null:
+		boss.beat()._input(cancel)
+	await suite.physics_frames(3)
+	suite.check(boss.beat() == null and not Story.bubbles_showing() and not boss.closing.gripping and not suite.level.player.is_watching(), "skipping lets go of him, stops the talk and gives control back")
+	Story.auto_skip = true
+	EnemyEntrance.enabled = false
 	await close(suite)
 
 

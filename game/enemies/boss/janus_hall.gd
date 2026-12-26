@@ -10,6 +10,8 @@ const CLOCK := "res://art/weapons/janus_gantry/clock.png"
 const FACE := 22.0
 ## 鐘掛在離地多高、離他的位置多遠。
 const CLOCK_AT := Vector2(-104.0, -138.0)
+## 紅龍柱排出來的那條隊伍，離他的位置多遠。
+const QUEUE_AT := Vector2(-365.0, -40.0)
 const HITS := 3
 const HIT_GAP := 0.12
 const START := -PI * 0.5

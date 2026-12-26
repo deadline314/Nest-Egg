@@ -81,6 +81,8 @@ var comm_gone := false
 var hatch_gone := false
 ## 他把叫號的單子拿起來看。
 var sheet := false
+## 他在單子上幫人寫了名字。
+var sheet_signed := false
 var glass_cracked := false
 var powered := true
 var shake := 0.0
@@ -425,6 +427,8 @@ func _draw_sheet(tint: Color) -> void:
 	draw_set_transform_matrix(_mirrored() * _frame() * Transform2D(-0.35, SHEET_AT))
 	draw_colored_polygon(PackedVector2Array([Vector2(-3.4, -4.4), Vector2(0.4, -4.9), Vector2(3.5, -4.2), Vector2(3.2, 3.6), Vector2(2.2, 4.5), Vector2(-3.0, 4.2)]), Color("cfc8b4") * tint)
 	draw_polyline(PackedVector2Array([Vector2(0.4, -4.8), Vector2(0.1, 0.0), Vector2(0.3, 4.3)]), Color(0.45, 0.42, 0.36, 0.45), 0.5, true)
+	if sheet_signed:
+		draw_polyline(PackedVector2Array([Vector2(-2.2, 3.3), Vector2(-1.5, 2.5), Vector2(-1.2, 3.4), Vector2(-0.5, 2.6), Vector2(-0.1, 3.3), Vector2(0.9, 2.8), Vector2(1.7, 3.0)]), Color("1d2a4a"), 0.55, true)
 	for i in 4:
 		draw_line(Vector2(-2.3, -2.8 + 1.6 * i), Vector2(1.9 - 0.7 * (i % 2), -2.9 + 1.6 * i), Color(0.3, 0.29, 0.27, 0.6), 0.45, true)
 	draw_set_transform_matrix(Transform2D.IDENTITY)

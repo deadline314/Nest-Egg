@@ -117,6 +117,14 @@
    "portrait": "res://art/portraits/resident.png",
    "color": "#c0a080"
   },
+  "gantry": {
+   "name": "門禁工作架",
+   "name_en": "Entrance Machine",
+   "name_ja": "入口の機械",
+   "color": "#9ad7ff",
+   "portrait": "res://art/portraits/system.png",
+   "formal": true
+  },
   "clinic_waiter_b": {
    "name": "旁邊的候診人",
    "name_en": "Neighboring Patient",
@@ -4394,17 +4402,6 @@
     }
    ]
   },
-  "ch3_608_shutdown": {
-   "mode": "radio",
-   "lines": [
-    {
-     "speaker": "panel",
-     "text": "本日作業結束，大門關閉。",
-     "ja": "本日の業務は終了しました。扉を閉めます。",
-     "en": "Work for the day is finished. The gate is closing."
-    }
-   ]
-  },
   "ch3_608_closing": {
    "mode": "radio",
    "lines": [
@@ -4446,6 +4443,64 @@
      "text": "小姐，妳撐很久了，手會不會痠？",
      "ja": "お嬢さん、ずっと支えてて、腕がだるくないかい。",
      "en": "You've been holding that a long time, miss. Aren't your arms sore?"
+    }
+   ]
+  },
+  "ch3_b_janus_number": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "janus",
+     "text": "三十七號，請您到這邊來。",
+     "ja": "三十七番の方、こちらへどうぞ。",
+     "en": "Number thirty-seven, over here, please."
+    },
+    {
+     "speaker": "rin",
+     "text": "我不是三十七號，我叫凜。",
+     "ja": "三十七番じゃないよ。凜っていうの。",
+     "en": "I'm not thirty-seven. My name's Rin."
+    },
+    {
+     "speaker": "janus",
+     "text": "凜小姐，好，我幫您寫上去了。",
+     "ja": "凜さんですね。はい、書いておきました。",
+     "en": "Miss Rin. All right, I've written you down."
+    },
+    {
+     "speaker": "janus",
+     "text": "……三十七號，請您到這邊來。",
+     "ja": "……三十七番の方、こちらへどうぞ。",
+     "en": "...Number thirty-seven, over here, please."
+    }
+   ]
+  },
+  "ch3_b_janus_pinned": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "gantry",
+     "text": "本日作業結束，大門關閉。",
+     "ja": "本日の業務は終了しました。扉を閉めます。",
+     "en": "Work for the day is finished. The gate is closing."
+    },
+    {
+     "speaker": "janus",
+     "text": "不好意思，這個好像把我夾住了。",
+     "ja": "すみません、これに挟まれちゃったみたいで。",
+     "en": "I'm sorry, I think this thing has got hold of me."
+    },
+    {
+     "speaker": "rin",
+     "text": "你手先不要動，我過去幫你。",
+     "ja": "手、動かさないで。今そっち行くから。",
+     "en": "Don't move your hands. I'm coming over."
+    },
+    {
+     "speaker": "janus",
+     "text": "沒關係，您先請。後面還有人在等。",
+     "ja": "大丈夫です、お先にどうぞ。後ろでお待ちの方がいますので。",
+     "en": "That's all right, you go ahead. There are people waiting behind you."
     }
    ]
   },

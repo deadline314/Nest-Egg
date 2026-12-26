@@ -11,7 +11,10 @@ const PROMPT := {"zh": "{interact} 把夾臂頂住", "ja": "{interact} アーム
 const STRAP_TIME := 4.5
 const CLOSE_TIME := 7.0
 const OPEN_SPEED := 0.6
-const FIRST_BITE := 0.35
+## 換階段的演出：背後那隻頂住他的背、前面那隻抵到胸口（各收了多少），收得比平常快。
+const GRIP_BACK := 0.8
+const GRIP_FRONT := 2.0
+const GRIP_SPEED := 1.6
 const PROP_REACH := 20.0
 const SIDE_AT := 50.0
 const CLAMP_SIZE := Vector2(44.0, 16.0)
@@ -31,6 +34,8 @@ const SCAN_REACH := 150.0
 var active := false
 ## 夾臂已經伸出來了（換階段的演出先伸，之後門架再開到關門的位置）。
 var unfolded := false
+## 演出時夾住他了；放開以後兩邊退回去，之後才換她來頂。
+var gripping := false
 ## 左、右夾臂各收了多少：0＝全開，1＝收到底。
 var closed: Array[float] = [0.0, 0.0]
 ## 現在夾的是哪一邊（0 左、1 右）。
@@ -91,14 +96,15 @@ func _physics_process(delta: float) -> void:
 	if active or not unfolded:
 		return
 	_time += delta
-	var goal := FIRST_BITE if _boss.beat() != null else 0.0
 	for i in 2:
-		closed[i] = move_toward(closed[i], goal if _time > RAIL_TIME else 0.0, delta * OPEN_SPEED * 0.5)
+		var grip := GRIP_FRONT if (i == 1) == (_boss.facing > 0) else GRIP_BACK
+		closed[i] = move_toward(closed[i], grip if gripping and _time > RAIL_TIME else 0.0, delta * GRIP_SPEED)
 	queue_redraw()
 
 
 func start(p_straps: int) -> void:
 	active = true
+	gripping = false
 	if not unfolded:
 		unfold()
 	straps = p_straps
@@ -116,6 +122,7 @@ func start(p_straps: int) -> void:
 func stop() -> void:
 	active = false
 	unfolded = false
+	gripping = false
 	_prompt.enabled = false
 	_strike.disarm()
 	for hose in _hoses:

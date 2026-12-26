@@ -2218,5 +2218,40 @@
  "每一碗妳都盛得差不多欸。平常一定有人跑來跟我說，隔壁那碗比較多。": {
   "ja": "どのお椀も同じくらいによそってくれたのね。いつもは、隣のほうが多いって言いに来る人がいるのよ。",
   "en": "You filled every bowl about the same. Someone always tells me next door got more."
+ },
+ "三十七號，請您到這邊來。": {
+  "ja": "三十七番の方、こちらへどうぞ。",
+  "en": "Number thirty-seven, over here, please.",
+  "note": "ST-98"
+ },
+ "我不是三十七號，我叫凜。": {
+  "ja": "三十七番じゃないよ。凜っていうの。",
+  "en": "I'm not thirty-seven. My name's Rin.",
+  "note": "ST-98"
+ },
+ "凜小姐，好，我幫您寫上去了。": {
+  "ja": "凜さんですね。はい、書いておきました。",
+  "en": "Miss Rin. All right, I've written you down.",
+  "note": "ST-98"
+ },
+ "……三十七號，請您到這邊來。": {
+  "ja": "……三十七番の方、こちらへどうぞ。",
+  "en": "...Number thirty-seven, over here, please.",
+  "note": "ST-98"
+ },
+ "不好意思，這個好像把我夾住了。": {
+  "ja": "すみません、これに挟まれちゃったみたいで。",
+  "en": "I'm sorry, I think this thing has got hold of me.",
+  "note": "ST-98"
+ },
+ "你手先不要動，我過去幫你。": {
+  "ja": "手、動かさないで。今そっち行くから。",
+  "en": "Don't move your hands. I'm coming over.",
+  "note": "ST-98"
+ },
+ "沒關係，您先請。後面還有人在等。": {
+  "ja": "大丈夫です、お先にどうぞ。後ろでお待ちの方がいますので。",
+  "en": "That's all right, you go ahead. There are people waiting behind you.",
+  "note": "ST-98"
  }
 }

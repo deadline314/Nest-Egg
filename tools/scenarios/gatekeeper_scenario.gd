@@ -168,6 +168,8 @@ func _play_damage() -> void:
 ## 螺栓打掉看第一段，歇一下再扯通訊器看第二段。
 func _play_beats() -> void:
 	_press_move(0.0, false)
+	_set_stick(Vector2.RIGHT)  # 她看著他，不照滑鼠停的地方背對過去
+	Story.auto_skip = false  # 換階段要說話（ST-98）
 	EnemyEntrance.enabled = true
 	_calm = _calm + get_physics_process_delta_time() if _boss.is_awake() and _boss.beat() == null else 0.0
 	if _calm < 1.2:

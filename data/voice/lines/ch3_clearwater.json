@@ -298,6 +298,18 @@
   "ch3_608_strap_3": [
    ["ch3_608_strap_3_01","小姐，妳撐很久了，手會不會痠？","お嬢さん、ずっと支えてて、腕がだるくないかい。","You've been holding that a long time, miss. Aren't your arms sore?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
   ],
+  "ch3_b_janus_number": [
+   ["ch3_b_janus_number_01","三十七號，請您到這邊來。","三十七番の方、こちらへどうぞ。","Number thirty-seven, over here, please.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_b_janus_number_02","我不是三十七號，我叫凜。","三十七番じゃないよ。凜っていうの。","I'm not thirty-seven. My name's Rin.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_b_janus_number_03","凜小姐，好，我幫您寫上去了。","凜さんですね。はい、書いておきました。","Miss Rin. All right, I've written you down.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_b_janus_number_04","……三十七號，請您到這邊來。","……三十七番の方、こちらへどうぞ。","...Number thirty-seven, over here, please.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_b_janus_pinned": [
+   ["ch3_b_janus_pinned_01","本日作業結束，大門關閉。","本日の業務は終了しました。扉を閉めます。","Work for the day is finished. The gate is closing.",{"emotion":"tense","intensity":2,"volume":"shout","pace":"fast","contour":"statement"}],
+   ["ch3_b_janus_pinned_02","不好意思，這個好像把我夾住了。","すみません、これに挟まれちゃったみたいで。","I'm sorry, I think this thing has got hold of me.",{"emotion":"tense","intensity":2,"volume":"shout","pace":"fast","contour":"statement"}],
+   ["ch3_b_janus_pinned_03","你手先不要動，我過去幫你。","手、動かさないで。今そっち行くから。","Don't move your hands. I'm coming over.",{"emotion":"tense","intensity":2,"volume":"shout","pace":"fast","contour":"statement"}],
+   ["ch3_b_janus_pinned_04","沒關係，您先請。後面還有人在等。","大丈夫です、お先にどうぞ。後ろでお待ちの方がいますので。","That's all right, you go ahead. There are people waiting behind you.",{"emotion":"tense","intensity":2,"volume":"shout","pace":"fast","contour":"statement"}]
+  ],
   "ch3_608_noon_after": [
    ["ch3_608_noon_after_01","今天中午有人等我把飯吃完。……那個人是妳嗎？","今日の昼、食べ終わるまで待っててくれた人がいてね。……あれは、あんたかい。","Somebody waited for me to finish my lunch today. ...Was that you?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"question"}]
   ],
