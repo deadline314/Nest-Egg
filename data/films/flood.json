@@ -7,7 +7,7 @@
  "shots": [
   {"id": "flood_stairs", "seconds": 9.0, "art": ["flood/stairs", "flood/carry_body", "flood/carry_front", "flood/carry_back", "flood/carry_lining"]},
   {"id": "flood_room", "seconds": 10.0, "art": ["flood/room", "flood/kneel_body", "flood/kneel_head"]},
-  {"id": "flood_hands", "seconds": 7.0, "art": ["flood/hands_room", "flood/hands"]},
+  {"id": "flood_hands", "seconds": 7.0, "art": ["flood/hands_room", "flood/hands", "flood/hands_held"]},
   {"id": "flood_screen", "seconds": 10.0, "art": ["flood/armrest", "flood/hand"]},
   {"id": "flood_face", "seconds": 8.0, "art": ["flood/room", "flood/face", "flood/face_talk", "flood/face_lids"]},
   {"id": "flood_press", "seconds": 2.8, "art": ["flood/armrest", "flood/hand"]},

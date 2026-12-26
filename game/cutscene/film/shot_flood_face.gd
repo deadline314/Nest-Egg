@@ -3,12 +3,10 @@ extends FilmShot
 
 const SPEAKS := [[1.5, 3.3], [4.9, 6.5]]        ## 對著 flood.json 的字幕
 const ANCHOR := Vector2(1024, 1024)             ## 圖的右下角：右邊和下面是裁斷的，要留在畫面外
-const EYE := Vector4(344, 517, 78, 31)          ## 眼皮（臉那張圖的座標，左邊少 128）；不能碰到眉毛，會糊掉
-const FAR_EYE := Vector4(190, 518, 34, 22)
-const HEAD := Vector4(350, 440, 420, 460)
+const HEAD := Vector4(350, 440, 420, 460)          ## 臉那張圖的座標，左邊少 128
 const CHIN := Vector4(350, 735, 130, 80)
 const SHOULDER := Vector4(180, 960, 330, 190)
-const LIDS := Vector2(150, 490)                 ## 眼皮那張圖在臉上的位置
+const LIDS := Vector2(146, 470)                 ## 眼皮那張圖在臉上的位置
 const BROW := Vector4(330, 470, 130, 42)
 ## 臉頰上那道水走的路（原圖座標）。
 const TRICKLE := [Vector2(552, 372), Vector2(549, 450), Vector2(557, 540), Vector2(562, 610), Vector2(548, 690), Vector2(512, 752), Vector2(494, 772)]
@@ -19,7 +17,7 @@ var _room: Sprite2D
 var _bulb: Sprite2D
 var _man: Node2D
 var _face: Sprite2D
-var _lids: Sprite2D                             ## 閉上的眼皮，眨眼最深的那幾格才出現
+var _lids: Sprite2D                             ## 閉上的眼皮，眨眼時直接換上
 var _shut: Texture2D
 var _open: Texture2D
 
@@ -35,7 +33,7 @@ func _build() -> void:
 	_lids = plate(_man, "flood/face_lids", Vector2(128, 0) + LIDS - ANCHOR)
 	_shut = _face.texture
 	_open = load_art("flood/face_talk")
-	tune(_face, {"nudge_count": 6, "nudge_at": [HEAD, CHIN, SHOULDER, EYE, FAR_EYE, BROW]})
+	tune(_face, {"nudge_count": 4, "nudge_at": [HEAD, CHIN, SHOULDER, BROW]})
 	tune(_lids, {"nudge_count": 2, "nudge_at": [within(HEAD, LIDS), within(BROW, LIDS)]})
 	sketch(_man, _paint_wet)
 
@@ -57,6 +55,11 @@ static func mouth(t: float) -> float:
 	return 0.0
 
 
+## 眼睛是不是閉著：眨兩次；決定要按之後，閉起來停一下。
+static func closed(t: float) -> bool:
+	return maxf(blink(t, 0.9), blink(t, 4.2)) > 0.9 or (t > 7.15 and t < 7.7)
+
+
 ## push：鏡頭推多近（0～1）；says：嘴巴開多大；alive：呼吸和抬眉的力氣。
 func _pose(t: float, push: float, says: float, alive: float) -> void:
 	var zoom := lerpf(1.24, 1.36, push)
@@ -70,15 +73,13 @@ func _pose(t: float, push: float, says: float, alive: float) -> void:
 	_man.position = Vector2(1952.0 + 26.0 * push, 1112.0) + Vector2(2.0 * sin(t * 0.9), 2.0 * sin(t * 1.3))
 	var breath := sin(t * 2.2) * alive
 	var speaking := says * 0.5
-	var shut := maxf(blink(t, 0.9), maxf(blink(t, 4.2), blink(t, 7.4))) * alive
 	var head := Vector2(3.0 * sin(t * 0.8) - 5.0 * smoothstep(4.4, 5.0, t) * alive, 3.0 * breath + 4.0 * speaking)
 	var brow := Vector2(0.0, -4.0 * speaking)
-	_lids.visible = shut > 0.5
+	_lids.visible = closed(t)
 	tune(_face, {"nudge_by": [
 		head,
 		Vector2(-1.0, 6.0) * says,
 		Vector2(0.0, -7.0 * breath),
-		Vector2(0.0, 10.0) * minf(shut, 0.5), Vector2(0.0, 7.0) * minf(shut, 0.5),
 		brow]})
 	tune(_lids, {"nudge_by": [head, brow]})
 	var light := {"tint": Vector3(0.30, 0.37, 0.47) * flicker, "lit": LAMP, "lit_color": Vector3(0.90, 0.77, 0.59) * flicker}

@@ -19,7 +19,7 @@ def events() -> list:
     out += [["flood_room", at, "door_drip", db, pan, 0] for at, db, pan in ((3.3, 0, 0.3), (4.1, -3, 0.45), (4.9, 0, 0.2), (5.6, -2, 0.35), (7.4, -3, 0.3), (8.6, -4, 0.45))]
     out += [["flood_room", 6.0, "yong_terminal_wake", 0, -0.6, 0]]
     # 他捏了一下她的手，再放開。
-    out += [["flood_hands", 2.35, "brush_cloth", -4, -0.2, 1800], ["flood_hands", 4.0, "brush_cloth", -9, -0.2, 1500]]
+    out += [["flood_hands", 2.28, "brush_cloth", -7, -0.2, 1800], ["flood_hands", 3.88, "brush_cloth", -10, -0.2, 1500]]
     out += [["flood_hands", at, "door_drip", db, pan, 0] for at, db, pan in ((0.9, -2, 0.2), (2.7, -4, 0.1), (4.7, 0, 0.2), (6.4, -3, 0.0))]
     out += [["flood_screen", 0.70, "yong_terminal_wake", 1, -0.1, 0]]
     out += [["flood_screen", 1.2 + 0.75 * row + 0.09 * k, "ui_type", 2, 0, 0] for row, count in enumerate((5, 4, 5)) for k in range(count)]

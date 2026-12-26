@@ -16,7 +16,7 @@ func _build() -> void:
 	for i in SWEEPS.size():
 		var step := plate(_man, "flood/face_blank_%d" % (i + 1), Vector2(128, 0) + EYES - ANCHOR)
 		_man.move_child(step, i + 1)
-		tune(step, {"nudge_count": 6, "nudge_at": [HEAD, CHIN, SHOULDER, EYE, FAR_EYE, BROW].map(within.bind(EYES))})
+		tune(step, {"nudge_count": 4, "nudge_at": [HEAD, CHIN, SHOULDER, BROW].map(within.bind(EYES))})
 		_steps.append(step)
 
 
