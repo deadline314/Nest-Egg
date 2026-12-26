@@ -200,6 +200,150 @@
         150
       ],
       "note": "tools/comfyui/pose_redraw.py"
+    },
+    "leg_back_upper_sit": {
+      "file": "parts/leg_back_upper_sit.png",
+      "size": [
+        161,
+        285
+      ],
+      "pivot": [
+        80.87,
+        9.14
+      ],
+      "note": "tools/comfyui/pose_redraw.py"
+    },
+    "leg_back_lower_sit": {
+      "file": "parts/leg_back_lower_sit.png",
+      "size": [
+        110,
+        227
+      ],
+      "pivot": [
+        84.5,
+        22.51
+      ],
+      "note": "tools/comfyui/pose_redraw.py"
+    },
+    "leg_front_upper_sit": {
+      "file": "parts/leg_front_upper_sit.png",
+      "size": [
+        184,
+        385
+      ],
+      "pivot": [
+        108.87,
+        95.14
+      ],
+      "note": "tools/comfyui/pose_redraw.py"
+    },
+    "leg_front_lower_sit": {
+      "file": "parts/leg_front_lower_sit.png",
+      "size": [
+        130,
+        266
+      ],
+      "pivot": [
+        73.5,
+        70.51
+      ],
+      "note": "tools/comfyui/pose_redraw.py"
+    },
+    "leg_back_upper_crouch": {
+      "file": "parts/leg_back_upper_crouch.png",
+      "size": [
+        155,
+        352
+      ],
+      "pivot": [
+        74.87,
+        20.14
+      ],
+      "note": "tools/comfyui/pose_redraw.py"
+    },
+    "leg_back_lower_crouch": {
+      "file": "parts/leg_back_lower_crouch.png",
+      "size": [
+        138,
+        352
+      ],
+      "pivot": [
+        73.5,
+        84.51
+      ],
+      "note": "tools/comfyui/pose_redraw.py"
+    },
+    "leg_front_upper_crouch": {
+      "file": "parts/leg_front_upper_crouch.png",
+      "size": [
+        203,
+        448
+      ],
+      "pivot": [
+        116.87,
+        122.14
+      ],
+      "note": "tools/comfyui/pose_redraw.py"
+    },
+    "leg_front_lower_crouch": {
+      "file": "parts/leg_front_lower_crouch.png",
+      "size": [
+        132,
+        305
+      ],
+      "pivot": [
+        67.5,
+        83.51
+      ],
+      "note": "tools/comfyui/pose_redraw.py"
+    },
+    "leg_back_upper_low_kneel": {
+      "file": "parts/leg_back_upper_low_kneel.png",
+      "size": [
+        194,
+        301
+      ],
+      "pivot": [
+        117.87,
+        10.14
+      ],
+      "note": "tools/comfyui/pose_redraw.py"
+    },
+    "leg_back_lower_low_kneel": {
+      "file": "parts/leg_back_lower_low_kneel.png",
+      "size": [
+        162,
+        270
+      ],
+      "pivot": [
+        106.5,
+        69.51
+      ],
+      "note": "tools/comfyui/pose_redraw.py"
+    },
+    "leg_front_upper_low_kneel": {
+      "file": "parts/leg_front_upper_low_kneel.png",
+      "size": [
+        190,
+        463
+      ],
+      "pivot": [
+        110.87,
+        152.14
+      ],
+      "note": "tools/comfyui/pose_redraw.py"
+    },
+    "leg_front_lower_low_kneel": {
+      "file": "parts/leg_front_lower_low_kneel.png",
+      "size": [
+        138,
+        261
+      ],
+      "pivot": [
+        77.5,
+        64.51
+      ],
+      "note": "tools/comfyui/pose_redraw.py"
     }
   },
   "parts": [
@@ -312,5 +456,124 @@
       "z": 4,
       "tint": 1.7
     }
-  ]
+  ],
+  "pose_parts": {
+    "sit": {
+      "parts": [
+        {
+          "slot": "leg_back_upper",
+          "texture": "leg_back_upper_sit",
+          "bone": "leg_back_upper",
+          "tint": 1.0,
+          "rigid": true
+        },
+        {
+          "slot": "leg_back_lower",
+          "texture": "leg_back_lower_sit",
+          "bone": "leg_back_lower",
+          "tint": 1.0,
+          "rigid": true
+        },
+        {
+          "slot": "leg_front_upper",
+          "texture": "leg_front_upper_sit",
+          "bone": "leg_front_upper",
+          "tint": 1.0,
+          "rigid": true
+        },
+        {
+          "slot": "leg_front_lower",
+          "texture": "leg_front_lower_sit",
+          "bone": "leg_front_lower",
+          "tint": 1.0,
+          "rigid": true
+        }
+      ],
+      "switch": 0.85,
+      "legs": [
+        -1.464,
+        1.458,
+        -1.449,
+        1.635
+      ]
+    },
+    "crouch": {
+      "parts": [
+        {
+          "slot": "leg_back_upper",
+          "texture": "leg_back_upper_crouch",
+          "bone": "leg_back_upper",
+          "tint": 1.0,
+          "rigid": true
+        },
+        {
+          "slot": "leg_back_lower",
+          "texture": "leg_back_lower_crouch",
+          "bone": "leg_back_lower",
+          "tint": 1.0,
+          "rigid": true
+        },
+        {
+          "slot": "leg_front_upper",
+          "texture": "leg_front_upper_crouch",
+          "bone": "leg_front_upper",
+          "tint": 1.0,
+          "rigid": true
+        },
+        {
+          "slot": "leg_front_lower",
+          "texture": "leg_front_lower_crouch",
+          "bone": "leg_front_lower",
+          "tint": 1.0,
+          "rigid": true
+        }
+      ],
+      "switch": 0.85,
+      "legs": [
+        -1.821,
+        2.277,
+        -1.335,
+        2.421
+      ]
+    },
+    "low_kneel": {
+      "parts": [
+        {
+          "slot": "leg_back_upper",
+          "texture": "leg_back_upper_low_kneel",
+          "bone": "leg_back_upper",
+          "tint": 1.0,
+          "rigid": true
+        },
+        {
+          "slot": "leg_back_lower",
+          "texture": "leg_back_lower_low_kneel",
+          "bone": "leg_back_lower",
+          "tint": 1.0,
+          "rigid": true
+        },
+        {
+          "slot": "leg_front_upper",
+          "texture": "leg_front_upper_low_kneel",
+          "bone": "leg_front_upper",
+          "tint": 1.0,
+          "rigid": true
+        },
+        {
+          "slot": "leg_front_lower",
+          "texture": "leg_front_lower_low_kneel",
+          "bone": "leg_front_lower",
+          "tint": 1.0,
+          "rigid": true
+        }
+      ],
+      "switch": 0.94,
+      "legs": [
+        -2.132,
+        1.714,
+        -0.308,
+        1.722
+      ]
+    }
+  }
 }

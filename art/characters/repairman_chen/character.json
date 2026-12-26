@@ -196,6 +196,54 @@
         162
       ],
       "note": "tools/comfyui/pose_redraw.py"
+    },
+    "leg_back_upper_crouch": {
+      "file": "parts/leg_back_upper_crouch.png",
+      "size": [
+        151,
+        357
+      ],
+      "pivot": [
+        89.19,
+        18.84
+      ],
+      "note": "tools/comfyui/pose_redraw.py"
+    },
+    "leg_back_lower_crouch": {
+      "file": "parts/leg_back_lower_crouch.png",
+      "size": [
+        165,
+        356
+      ],
+      "pivot": [
+        75.46,
+        85.42
+      ],
+      "note": "tools/comfyui/pose_redraw.py"
+    },
+    "leg_front_upper_crouch": {
+      "file": "parts/leg_front_upper_crouch.png",
+      "size": [
+        206,
+        436
+      ],
+      "pivot": [
+        116.19,
+        108.84
+      ],
+      "note": "tools/comfyui/pose_redraw.py"
+    },
+    "leg_front_lower_crouch": {
+      "file": "parts/leg_front_lower_crouch.png",
+      "size": [
+        155,
+        340
+      ],
+      "pivot": [
+        69.46,
+        95.42
+      ],
+      "note": "tools/comfyui/pose_redraw.py"
     }
   },
   "parts": [
@@ -301,5 +349,46 @@
       "bone": "hip",
       "z": 4
     }
-  ]
+  ],
+  "pose_parts": {
+    "crouch": {
+      "parts": [
+        {
+          "slot": "leg_back_upper",
+          "texture": "leg_back_upper_crouch",
+          "bone": "leg_back_upper",
+          "tint": 1.0,
+          "rigid": true
+        },
+        {
+          "slot": "leg_back_lower",
+          "texture": "leg_back_lower_crouch",
+          "bone": "leg_back_lower",
+          "tint": 1.0,
+          "rigid": true
+        },
+        {
+          "slot": "leg_front_upper",
+          "texture": "leg_front_upper_crouch",
+          "bone": "leg_front_upper",
+          "tint": 1.0,
+          "rigid": true
+        },
+        {
+          "slot": "leg_front_lower",
+          "texture": "leg_front_lower_crouch",
+          "bone": "leg_front_lower",
+          "tint": 1.0,
+          "rigid": true
+        }
+      ],
+      "switch": 0.85,
+      "legs": [
+        -1.93,
+        2.297,
+        -1.47,
+        2.418
+      ]
+    }
+  }
 }

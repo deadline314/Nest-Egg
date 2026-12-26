@@ -6,8 +6,30 @@
   "scale": 1.0,
   "description": "外觀（skin）定義：textures 是零件圖片的尺寸與支點；parts 是把圖片掛到骨頭上的方式。由 tools/comfyui/cut_layers.py 依分件圖層切出。",
   "textures": {
-    "cash_pouch_torn": {"file": "parts/cash_pouch_torn.png", "size": [192, 144], "pivot": [96, 22], "note": "打破的腰包，和 cash_pouch 同框（NE-610）"},
-    "cash_pouch": {"file": "parts/cash_pouch.png", "size": [192, 144], "pivot": [96, 22], "note": "腰包（NE-610）"},
+    "cash_pouch_torn": {
+      "file": "parts/cash_pouch_torn.png",
+      "size": [
+        192,
+        144
+      ],
+      "pivot": [
+        96,
+        22
+      ],
+      "note": "打破的腰包，和 cash_pouch 同框（NE-610）"
+    },
+    "cash_pouch": {
+      "file": "parts/cash_pouch.png",
+      "size": [
+        192,
+        144
+      ],
+      "pivot": [
+        96,
+        22
+      ],
+      "note": "腰包（NE-610）"
+    },
     "pelvis": {
       "file": "parts/pelvis.png",
       "size": [
@@ -59,7 +81,15 @@
       ],
       "touched_up": true,
       "hip_fitted": true,
-      "joint_edges": [-5.73, -5.79, -5.66, -5.3, -5.52, -5.51, -5.01],
+      "joint_edges": [
+        -5.73,
+        -5.79,
+        -5.66,
+        -5.3,
+        -5.52,
+        -5.51,
+        -5.01
+      ],
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
     "leg_lower": {
@@ -72,7 +102,15 @@
         106.76,
         12.01
       ],
-      "joint_edges": [-5.73, -5.79, -5.66, -5.3, -5.52, -5.51, -5.01],
+      "joint_edges": [
+        -5.73,
+        -5.79,
+        -5.66,
+        -5.3,
+        -5.52,
+        -5.51,
+        -5.01
+      ],
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
     "foot": {
@@ -98,7 +136,15 @@
         77.44,
         57.17
       ],
-      "joint_edges": [3.48, 3.22, 3.36, 3.4, 3.46, 3.33, 2.93],
+      "joint_edges": [
+        3.48,
+        3.22,
+        3.36,
+        3.4,
+        3.46,
+        3.33,
+        2.93
+      ],
       "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
     },
     "arm_lower": {
@@ -111,7 +157,15 @@
         73.28,
         58.03
       ],
-      "joint_edges": [3.48, 3.22, 3.36, 3.4, 3.46, 3.33, 2.93],
+      "joint_edges": [
+        3.48,
+        3.22,
+        3.36,
+        3.4,
+        3.46,
+        3.33,
+        2.93
+      ],
       "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
     },
     "hand": {
@@ -138,6 +192,54 @@
       ],
       "touched_up": true,
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+    },
+    "leg_back_upper_low_kneel": {
+      "file": "parts/leg_back_upper_low_kneel.png",
+      "size": [
+        236,
+        368
+      ],
+      "pivot": [
+        128.83,
+        25.65
+      ],
+      "note": "tools/comfyui/pose_redraw.py"
+    },
+    "leg_back_lower_low_kneel": {
+      "file": "parts/leg_back_lower_low_kneel.png",
+      "size": [
+        207,
+        300
+      ],
+      "pivot": [
+        115.76,
+        91.01
+      ],
+      "note": "tools/comfyui/pose_redraw.py"
+    },
+    "leg_front_upper_low_kneel": {
+      "file": "parts/leg_front_upper_low_kneel.png",
+      "size": [
+        281,
+        506
+      ],
+      "pivot": [
+        133.83,
+        173.65
+      ],
+      "note": "tools/comfyui/pose_redraw.py"
+    },
+    "leg_front_lower_low_kneel": {
+      "file": "parts/leg_front_lower_low_kneel.png",
+      "size": [
+        182,
+        327
+      ],
+      "pivot": [
+        99.76,
+        85.01
+      ],
+      "note": "tools/comfyui/pose_redraw.py"
     }
   },
   "parts": [
@@ -227,7 +329,16 @@
       "bone": "hip",
       "z": 4
     },
-    {"name": "cash_pouch", "texture": "cash_pouch", "bone": "hip", "z": 4, "offset": [3.6, -3.4]},
+    {
+      "name": "cash_pouch",
+      "texture": "cash_pouch",
+      "bone": "hip",
+      "z": 4,
+      "offset": [
+        3.6,
+        -3.4
+      ]
+    },
     {
       "name": "head",
       "texture": "head",
@@ -252,5 +363,46 @@
       "bone": "hand_front",
       "z": 9
     }
-  ]
+  ],
+  "pose_parts": {
+    "low_kneel": {
+      "parts": [
+        {
+          "slot": "leg_back_upper",
+          "texture": "leg_back_upper_low_kneel",
+          "bone": "leg_back_upper",
+          "tint": 1.0,
+          "rigid": true
+        },
+        {
+          "slot": "leg_back_lower",
+          "texture": "leg_back_lower_low_kneel",
+          "bone": "leg_back_lower",
+          "tint": 1.0,
+          "rigid": true
+        },
+        {
+          "slot": "leg_front_upper",
+          "texture": "leg_front_upper_low_kneel",
+          "bone": "leg_front_upper",
+          "tint": 1.0,
+          "rigid": true
+        },
+        {
+          "slot": "leg_front_lower",
+          "texture": "leg_front_lower_low_kneel",
+          "bone": "leg_front_lower",
+          "tint": 1.0,
+          "rigid": true
+        }
+      ],
+      "switch": 0.94,
+      "legs": [
+        -2.021,
+        1.596,
+        -0.369,
+        1.672
+      ]
+    }
+  }
 }

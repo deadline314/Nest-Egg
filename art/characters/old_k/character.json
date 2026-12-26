@@ -213,6 +213,18 @@
         116.77
       ],
       "note": "tools/comfyui/pose_redraw.py"
+    },
+    "coat_tail_crouch": {
+      "file": "parts/coat_tail_crouch.png",
+      "size": [
+        468,
+        401
+      ],
+      "pivot": [
+        250.06,
+        122.77
+      ],
+      "note": "tools/comfyui/pose_redraw.py"
     }
   },
   "parts": [
@@ -339,6 +351,23 @@
           "tint": 1.0,
           "rigid": true
         }
+      ]
+    },
+    "crouch": {
+      "parts": [
+        {
+          "slot": "coat_tail",
+          "texture": "coat_tail_crouch",
+          "bone": "coat_1",
+          "tint": 1.0,
+          "rigid": true
+        }
+      ],
+      "legs": [
+        -1.811,
+        2.245,
+        -1.367,
+        2.349
       ]
     }
   }
