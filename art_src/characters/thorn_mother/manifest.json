@@ -1,0 +1,120 @@
+[
+  {
+    "step": "parts",
+    "seconds": 1728.8,
+    "outputs": [
+      "art_src\\characters\\thorn_mother\\06_parts",
+      "art_src\\characters\\thorn_mother\\06_parts\\ownership.png"
+    ]
+  },
+  {
+    "step": "refine",
+    "seconds": 5.9,
+    "outputs": [
+      "art_src\\characters\\thorn_mother\\07_refined"
+    ]
+  },
+  {
+    "step": "refine",
+    "seconds": 3.5,
+    "outputs": [
+      "art_src\\characters\\thorn_mother\\07_refined"
+    ]
+  },
+  {
+    "step": "refine",
+    "seconds": 3.6,
+    "outputs": [
+      "art_src\\characters\\thorn_mother\\07_refined"
+    ]
+  },
+  {
+    "step": "textures",
+    "seconds": 4.3,
+    "outputs": [
+      "art\\characters\\thorn_mother\\character.json",
+      "art\\rigs\\thorn_mother.json",
+      "art\\characters\\thorn_mother\\parts",
+      "art\\portraits\\thorn_mother.png"
+    ]
+  },
+  {
+    "step": "parts",
+    "seconds": 3.9,
+    "outputs": [
+      "art_src\\characters\\thorn_mother\\06_parts",
+      "art_src\\characters\\thorn_mother\\06_parts\\ownership.png"
+    ]
+  },
+  {
+    "step": "refine",
+    "seconds": 3.1,
+    "outputs": [
+      "art_src\\characters\\thorn_mother\\07_refined"
+    ]
+  },
+  {
+    "step": "textures",
+    "seconds": 4.4,
+    "outputs": [
+      "art\\characters\\thorn_mother\\character.json",
+      "art\\rigs\\thorn_mother.json",
+      "art\\characters\\thorn_mother\\parts",
+      "art\\portraits\\thorn_mother.png"
+    ]
+  },
+  {
+    "step": "normals",
+    "seconds": 1976.8,
+    "outputs": [
+      "art\\characters\\thorn_mother\\parts"
+    ]
+  },
+  {
+    "step": "textures",
+    "seconds": 6.5,
+    "outputs": [
+      "art\\characters\\thorn_mother\\character.json",
+      "art\\rigs\\thorn_mother.json",
+      "art\\characters\\thorn_mother\\parts",
+      "art\\portraits\\thorn_mother.png"
+    ]
+  },
+  {
+    "step": "textures",
+    "seconds": 5.5,
+    "outputs": [
+      "art\\characters\\thorn_mother\\character.json",
+      "art\\rigs\\thorn_mother.json",
+      "art\\characters\\thorn_mother\\parts",
+      "art\\portraits\\thorn_mother.png"
+    ]
+  },
+  {
+    "step": "textures",
+    "seconds": 5.9,
+    "outputs": [
+      "art\\characters\\thorn_mother\\character.json",
+      "art\\rigs\\thorn_mother.json",
+      "art\\characters\\thorn_mother\\parts",
+      "art\\portraits\\thorn_mother.png"
+    ]
+  },
+  {
+    "step": "normals",
+    "seconds": 1135.3,
+    "outputs": [
+      "art\\characters\\thorn_mother\\parts"
+    ]
+  },
+  {
+    "step": "textures",
+    "seconds": 5.5,
+    "outputs": [
+      "art\\characters\\thorn_mother\\character.json",
+      "art\\rigs\\thorn_mother.json",
+      "art\\characters\\thorn_mother\\parts",
+      "art\\portraits\\thorn_mother.png"
+    ]
+  }
+]

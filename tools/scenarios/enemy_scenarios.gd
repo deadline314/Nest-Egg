@@ -136,6 +136,7 @@ const SCENARIOS := {
 	"thorn_fight": "res://tools/scenarios/thorn_fight_scenario.gd",
 	"live_arcs": "res://tools/scenarios/live_arcs_scenario.gd",
 	"thorn_loop": "res://tools/scenarios/thorn_loop_scenario.gd",
+	"thorn_care": "res://tools/scenarios/thorn_care_scenario.gd",
 	"atropos_loop": "res://tools/scenarios/atropos_loop_scenario.gd",
 	"boss_shared_rules": "res://tools/scenarios/boss_shared_rules_scenario.gd",
 	"boss_entrances": "res://tools/scenarios/boss_entrances_scenario.gd",

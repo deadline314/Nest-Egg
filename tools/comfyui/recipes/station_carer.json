@@ -1,0 +1,16 @@
+{
+  "description": "護理員（station_carer）的建置配方。功能姿勢文生圖，seed 25821；原始來源與提示保持，分件及後續步驟另驗。",
+  "id": "station_carer",
+  "name": "護理員",
+  "spec": "tools/comfyui/specs/station_carer_side.json",
+  "rig": "art/rigs/station_carer.json",
+  "work": "art_src/characters/station_carer",
+  "design": {
+    "size": [
+      832,
+      1216
+    ],
+    "prompt": "Anime cel-shaded character art in the style of Studio Trigger's Cyberpunk Edgerunners: flat muted colors, bold clean black outlines, hard-edged two-tone shading, at most one small lit accent. Full body, strict side view facing right, the whole figure from the top of the head to the soles inside the frame, tall in the frame: the figure fills nine tenths of the picture height. The character stands upright and still, like a model sheet: weight evenly on both feet, hips and shoulders level, the spine vertical, the chest not pushed out and the lower back not arched, the head level. The near arm hangs straight down beside the thigh with an open empty hand; it is not swept back. The far arm is hidden behind the torso. The feet are a small step apart with the far foot half a step ahead, so the far shin and the far shoe show in front of the near leg. A night-shift caregiver at a broadcasting station in a harbour town, a man of fifty-four, clearly a man: about seven heads tall, thick in the middle, round sloping shoulders and strong forearms from years of lifting patients, standing upright. A broad plain weathered face with a wide flat nose, heavy cheeks, a grey stubbled double chin, deep lines beside the mouth and one eyebrow a little lower than the other; patient and tired, not smiling. Short thinning grey hair cropped close, balding at the crown. He wears a washed-out plum work tunic with short sleeves and a plain round neck that ends at the belt line, well above the thighs, over a dark brown long-sleeved undershirt pushed up to the elbows; straight charcoal trousers; flat black rubber-soled work shoes with scuffed toes. A plain black elastic support strap round the wrist. Nothing on the back, no pocket contents, no badge. Empty hands. Uneven rough hand-inked linework with varied line weight, gritty grime and fabric wrinkles where the cloth bends, slightly asymmetrical, lived-in and worn, matte not glossy, not airbrushed, no idealized perfect face. Few large plain shapes, no decorative details beyond the ones described. Even overcast light, no glow, no bloom, no text.",
+    "pick": 25821
+  }
+}

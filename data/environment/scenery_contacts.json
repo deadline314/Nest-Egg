@@ -3202,6 +3202,40 @@
       1.0
     ]
   },
+  "broadcast_roof__care_door": {
+    "spans": [
+      [
+        0.0,
+        0.97393
+      ]
+    ],
+    "bottom_margin": 0.0,
+    "bounds": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
+  "broadcast_roof__chair_step": {
+    "spans": [
+      [
+        0.02941,
+        0.30882
+      ],
+      [
+        0.71324,
+        1.0
+      ]
+    ],
+    "bottom_margin": 0.0,
+    "bounds": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
   "broadcast_roof__exhaust_vent": {
     "spans": [
       [
@@ -3250,16 +3284,16 @@
   "broadcast_roof__glass_dome_chair": {
     "spans": [
       [
-        0.0632,
-        0.94796
+        0.0177,
+        0.98673
       ]
     ],
-    "bottom_margin": 0.0,
+    "bottom_margin": 0.00729927,
     "bounds": [
       0.0,
-      0.0,
+      0.21167883,
       1.0,
-      1.0
+      0.99270073
     ]
   },
   "broadcast_roof__guy_mast": {

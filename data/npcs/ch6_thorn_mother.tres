@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="NpcData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://data/scripts/npc_data.gd" id="1_npc_data"]
+[ext_resource type="Script" path="res://data/scripts/npc_talk.gd" id="2_npc_talk"]
+
+[resource]
+script = ExtResource("1_npc_data")
+id = &"ch6_thorn_mother"
+display_name = "棘的母親"
+speaker = "thorn_mother"
+rig_id = "thorn_mother"
+pose = &"sit"
+facing = -1
+prompt = ""
+talks = Array[ExtResource("2_npc_talk")]([])
+bystander = true

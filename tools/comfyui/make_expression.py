@@ -7,7 +7,8 @@ The blink pictures (make_eye_states.py) only move the eyelid; a scene sometimes 
   1. Qwen redraws the head crop (<work>/eyes/raw/head_reference.png, made by make_eye_states.py) with the expression's
      prompt; a finished job is reused, so only the first run needs the GPU.
   2. every changed blob larger than a few pixels (eye, mouth) becomes part of the mask, as boxes grown by 3 px,
-     unless the spec already has a reviewed mask for this expression.
+     unless the spec already has a reviewed mask for this expression. With "local": true next to that mask Qwen redraws only
+     inside it, for a head whose whole face moved when it was free to change everything.
   3. <work>/eyes/<name>.png = 07_refined/head.png with only the pixels inside the mask replaced (not the 2 px next to
      transparency, so the outline stays the original), alpha untouched;
      its hash goes into the spec. cut_layers renders it like the blink pictures (texture eye_states.expressions.<name>.texture).
@@ -38,6 +39,11 @@ EXPRESSIONS = {
                "Close the mouth: the lips are pressed together in a flat, tired line, no teeth showing, no smile, the corner of the mouth "
                "level or slightly down, the cheek relaxed without a smile line. The eye stays open, looking straight ahead, worried and tired. "
                "Same skin tone, same line weight and shading. Keep the hair, hair stick, ear, neck and outline exactly unchanged."),
+    "faded": (461, "head_faded",
+              "Make the face absent, like someone who has forgotten why she is here: the upper eyelid sinks halfway over the eye, the pupil is "
+              "a little paler and looks slightly down at nothing, the lips have come apart a finger's width of shadow with no teeth showing, "
+              "the cheek slack. The eye stays open. Same skin tone, same line weight and shading. "
+              "Keep the hair, ear, contact pad, neck and outline exactly unchanged."),
 }
 RGBA = ("This is an RGBA image with transparency. ", " The image has alpha channel and the background is transparent.")
 OUTLINE = (38, 24, 20)
@@ -87,9 +93,18 @@ def main() -> None:
     os.environ["OUT_DIR"] = str(eyes / "raw")
     sys.path.insert(0, str(Path(__file__).parent))
     from comfy_api import qwen  # after OUT_DIR: the module reads it on import
-    made = qwen(RGBA[0] + prompt + RGBA[1], images=[str(reference)], seed=seed, resolution=1024, prefix=f"{spec['id']}_{args.name}_s{seed}")[0]
     box = tuple(state["head_box"])
     side = box[2] - box[0]
+    registered = state.get("expressions", {}).get(args.name, {})
+    options = {"resolution": 1024}
+    if registered.get("local"):
+        size = Image.open(reference).size
+        area = Image.new("L", size, 0)
+        for polygon in registered["mask"]:
+            ImageDraw.Draw(area).polygon([((x - box[0]) * size[0] / side, (y - box[1]) * size[1] / side) for x, y in polygon], fill=255)
+        area.convert("RGB").save(eyes / "raw" / f"{args.name}_mask.png")
+        options = {"resolution": 0, "mask": str(eyes / "raw" / f"{args.name}_mask.png")}
+    made = qwen(RGBA[0] + prompt + RGBA[1], images=[str(reference)], seed=seed, prefix=f"{spec['id']}_{args.name}_s{seed}", **options)[0]
     edit = np.asarray(Image.open(made).convert("RGB").resize((side, side), Image.LANCZOS))
 
     x0, y0, x1, y1 = box
@@ -119,7 +134,7 @@ def main() -> None:
         ImageDraw.Draw(sheet).polygon([(x - x0 + side, y - y0) for x, y in polygon], outline=(255, 255, 0, 255))
     sheet.convert("RGB").save(eyes / f"{args.name}_review.png")
     expressions[args.name] = {"texture": texture, "path": target.relative_to(ROOT).as_posix(), "sha256": sha256(target),
-                              "mask": polygons, "seed": seed}
+                              "mask": polygons, "seed": seed, **({"local": True} if entry.get("local") else {})}
     with open(spec_path, "w", encoding="utf8", newline="\n") as handle:   # LF like the rest of the repo, also on Windows
         handle.write(json.dumps(spec, ensure_ascii=False, indent=2) + "\n")
     print(f"  expression {args.name} registered in {spec_path.relative_to(ROOT)}; check {(eyes / f'{args.name}_review.png').relative_to(ROOT)}")

@@ -469,6 +469,7 @@
  },
  "harbor_street__tin_eave": {"m": 0.46, "kind": "reacts", "why": "倉庫後門邊的小桌子上方", "made_of": ["metal"], "who": "倉庫守衛", "use": "下雨時在底下吃宵夜不會淋到"},
  "common__stairwell_hut_shut": {"m": 3.1, "kind": "reacts", "why": "這棟樓上屋頂的另一個樓梯間，早就封起來了", "made_of": ["stone", "metal"], "who": "蓋樓的人", "use": "以前上下屋頂的門，現在用木板釘死"},
+ "broadcast_roof__care_door": {"m": 3.1, "kind": "reacts", "why": "接棘的母親進屋的門，平常關著", "made_of": ["stone", "metal"], "who": "廣播站", "use": "看護從這裡出來接她"},
  "common__house_entry": {"m": 2.64, "kind": "reacts", "why": "港區街上的住家，門前三階石階", "made_of": ["wood", "stone"], "who": "樓上的住戶", "use": "搬家具上樓要先過這三階"},
  "common__door_intercom": {"m": 0.44, "kind": "moves", "why": "帳房的門鎖著，要先按對講機", "made_of": ["metal", "power"], "who": "帳房的人", "use": "裡面的人看小燈知道有人在門口"},
  "common__wall_speaker": {"m": 0.53, "kind": "reacts", "why": "夾層走廊叫號、播通知", "made_of": ["metal", "power"], "who": "設施的管理員", "use": "等叫號的人靠在底下聽"},
@@ -2800,6 +2801,14 @@
   "who": "雨",
   "use": "踏板之間的低處積了水"
  },
+ "broadcast_roof__chair_step": {
+  "m": 0.23,
+  "kind": "still",
+  "why": "上下椅台踩的踏階",
+  "made_of": ["metal"],
+  "who": "護理員",
+  "use": "椅台太高，扶人上下時先踩這一階"
+ },
  "broadcast_roof__exhaust_vent": {
   "m": 1.32,
   "kind": "moves",
@@ -2833,7 +2842,7 @@
   "use": "照護出口前面地勢低，水排不掉"
  },
  "broadcast_roof__glass_dome_chair": {
-  "m": 1.49,
+  "m": 1.67,
   "kind": "moves",
   "why": "錨椅",
   "made_of": ["glass"],

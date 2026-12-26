@@ -586,6 +586,8 @@ func _set_the_roof() -> void:
 	chair = ThornChair.new()
 	add_child(chair)
 	chair.setup(data.id, pattern.hooks)
+	if pattern.hooks.has("care"):
+		chair.seat_her(get_parent(), pattern.hooks, StringName(str(GameState.get_flag(END_FLAG, ""))))
 	cut_box = ThornDisconnect.new()
 	add_child(cut_box)
 	cut_box.setup(self, pattern.hooks)
@@ -1361,6 +1363,8 @@ func _light_the_roof() -> void:
 
 
 func _report() -> void:
+	if chair.care != null:
+		chair.care.ended(_outcome)
 	GameState.set_flag(END_FLAG, String(_outcome))
 	resolved.emit(_outcome, reads)
 

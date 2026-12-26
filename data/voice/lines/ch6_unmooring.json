@@ -106,6 +106,18 @@
   "ch6_t_roof_mother_cut": [
    ["ch6_t_roof_mother_cut_01","你擋到門了，讓我看一下外面。我兒子應該快回來了。","扉の前に立ってると、外が見えないわ。息子がそろそろ帰ってくるはずなの。","You're blocking the door. Let me look outside. My son should be home soon.",{"emotion":"afraid","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}]
   ],
+  "ch6_t_roof_care_cut_1": [
+   ["ch6_t_roof_care_cut_1_01","南姨，雨下大了，我扶妳進去。","南さん、雨が強くなってきたから、中に入りましょう。支えますね。","Miss Nan, it's really coming down. Let me help you inside.",{"emotion":"afraid","intensity":2,"volume":"normal","pace":"fast","contour":"statement"}]
+  ],
+  "ch6_t_roof_care_cut_2": [
+   ["ch6_t_roof_care_cut_2_01","可是我兒子還沒來，他會找不到我。","でも、息子がまだなの。ここにいないと、私を見つけられないわ。","But my son isn't here yet. He won't know where to find me.",{"emotion":"afraid","intensity":2,"volume":"normal","pace":"fast","contour":"statement"}]
+  ],
+  "ch6_t_roof_care_cut_3": [
+   ["ch6_t_roof_care_cut_3_01","他找得到，他知道妳在哪裡。","大丈夫、見つけてくれますよ。どこにいるか、ちゃんと知ってますから。","He'll find you. He knows where you are.",{"emotion":"afraid","intensity":2,"volume":"normal","pace":"fast","contour":"statement"}]
+  ],
+  "ch6_t_roof_care_refused": [
+   ["ch6_t_roof_care_refused_01","南姨，門我先開著，你們坐夠了再進來。","南さん、扉は開けておきますね。お二人とも、ゆっくりしてから入ってきてください。","Miss Nan, I'll leave the door open. You two come in whenever you're ready.",{"emotion":"afraid","intensity":2,"volume":"normal","pace":"fast","contour":"statement"}]
+  ],
   "ch6_t_roof_ladder_cut_before": [
    ["ch6_t_roof_ladder_cut_before_01","梯子放下去了。你們快點上來一個人，這裡有一個阿姨要人幫忙。","はしごを下ろしたよ。誰か早く上がってきて。助けてほしいおばさんがいるんだ。","The ladder's down. Somebody get up here, quick. There's a lady who needs help.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],

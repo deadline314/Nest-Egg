@@ -332,6 +332,19 @@ func shoulder_point(hand: StringName) -> Vector2:
 	return _from_rig(animator.shoulder_of(hand)) if animator != null else Vector2.ZERO
 
 
+## 這隻手往 point 伸：太遠就停在同樣高度伸得到的地方，手肘留一點彎。
+func within_reach(hand: StringName, point: Vector2) -> Vector2:
+	if rig == null:
+		return point
+	var chain: Array = HumanoidAnimator.ARM_CHAINS[0 if hand == &"front" else 1]
+	var arm := (rig.rest(chain[1]).length() + rig.rest(chain[2]).length()) * absf(rig.scale.y * scale.y) * REACH_BENT
+	var shoulder := shoulder_point(hand) - body_ride(hand)  # 走路的起伏之後才加到手上，先扣掉
+	var away := point - shoulder
+	away.y = clampf(away.y, -arm, arm)
+	var across := sqrt(arm * arm - away.y * away.y)
+	return shoulder + Vector2(clampf(away.x, -across, across), away.y)
+
+
 ## 走路時身體隨步伐起伏多少：手端在身前的東西跟著身體動，不會釘在空中。
 func body_ride(_hand: StringName) -> Vector2:
 	var animator := rig.animator as NpcAnimator if rig != null else null
@@ -640,6 +653,7 @@ func _step_stage_actor(delta: float) -> void:
 ## 伸手差一點搆不到時上身可以往前傾多少（弧度）；躺著、靠著、被抬著的人身體有東西托著，不傾。
 ## 跪著的人臀部坐在腳跟上，去扶地上或面前的人時整個上身往前俯，可以傾得多一些。
 const REACH_LEAN := 0.35
+const REACH_BENT := 0.92  ## 手伸到最遠時用到手臂長度的幾成
 const KNEEL_REACH_LEAN := 0.8
 func reach_lean_limit() -> float:
 	if pose in [&"kneel", &"low_kneel", &"kneel_both"]:

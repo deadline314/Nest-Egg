@@ -2,7 +2,7 @@
 
 打的過程（NE-605 搶雷）在 data/bosses/thorn.json 與 game/enemies/thorn_boss.gd；頭目只寫 END（怎麼結束），存成一筆的是檢修梯這一場：
 凜從內側打開檢修梯，結束方式、棘後續在場、母親被讀過沒有、檢修梯已開，連同 ROOF 一次寫入。中途離開什麼都不寫，梯子還在那裡等。
-母親的名字與外觀還沒定（BOSS_THORN.md），她說的話從椅子那裡傳出來；護理員接她走的那一段等她有外觀再放。
+母親（南）坐在玻璃椅裡；梯子打開以後護理員從照護出口過來，斷了線就扶她進屋，棘自己按掉復原就只說門開著（game/enemies/boss/thorn_care.gd）。
 """
 from __future__ import annotations
 
@@ -18,11 +18,13 @@ THORN = "ch6_thorn_present"         # 棘後續在場
 READ = "ch6_mother_read"            # 母親這一場被讀走過一次
 LADDER = "ch6_roof_ladder_open"
 LATCH = "roof_latch"
-MOTHER = "thorn_mother"             # 名字與外觀還沒定（BOSS_THORN.md），只有地圖上的氣泡用得到
+MOTHER = "thorn_mother"             # 名牌照關係寫「棘的母親」，護理員叫她南姨
+CARER = "station_carer"             # 廣播站的護理員，不是第四章那一位
+CARE_SEEN = "ch6_roof_care_seen"    # 接她進屋（或把門留著）演完了，thorn_care.gd 寫
 OPENING, REFUSE = "ch6_t_roof_open", "ch6_t_roof_refuse"
 ENDS = {"cut_before": False, "cut_after": True, "refused": True}    # 結束方式 → 母親被讀過沒有
 DERIVED = {READY: any_of(flag(ARRIVED), all_of(flag(DECIDED), negate(flag(RELAYED))))}
-FLAG_DEFAULTS = {ROOF: False, END: ""}
+FLAG_DEFAULTS = {ROOF: False, END: "", CARE_SEEN: False}
 
 
 def add_roof(source, dispatch):
@@ -36,7 +38,7 @@ def add_roof(source, dispatch):
     # 他自己按掉復原：整段是畫好的動畫（ST-99，data/films/thorn.json）。別的結局不播。
     source.add(REFUSE, "6.06", steps=[{"do": "film", "id": "thorn"}], mode="animated", title="第六章　他自己來按", budget=50.0)
     source.speakers[MOTHER] = {"name": "棘的母親", "name_en": "Thorn's Mother", "name_ja": "棘の母", "color": "#d8c7b4",
-                               "portrait": "res://art/portraits/system.png"}
+                               "portrait": "res://art/portraits/thorn_mother.png"}
     for number, answer in enumerate((
         "你今天怎麼這麼早就回來了？肚子餓不餓？",
         "先生不好意思，我在等我兒子，他下班就會來接我了。",
@@ -53,6 +55,16 @@ def add_roof(source, dispatch):
     ), 1):
         source.add(f"ch6_b_mother_knows_{number}", "6.06", ((MOTHER, words),), mode="bubbles")
     source.add("ch6_t_roof_mother_cut", "6.06", ((MOTHER, "你擋到門了，讓我看一下外面。我兒子應該快回來了。"),), mode="bubbles")
+    source.speakers[CARER] = {"name": "護理員", "name_en": "Caregiver", "name_ja": "介護士", "color": "#b8a3c4",
+                              "portrait": "res://art/portraits/station_carer.png"}
+    # 一句一場：中間隔著蹲下、站起來、看一眼護欄邊的棘（thorn_care.gd）
+    for number, (speaker, words) in enumerate((
+        (CARER, "南姨，雨下大了，我扶妳進去。"),
+        (MOTHER, "可是我兒子還沒來，他會找不到我。"),
+        (CARER, "他找得到，他知道妳在哪裡。"),
+    ), 1):
+        source.add(f"ch6_t_roof_care_cut_{number}", "6.06", ((speaker, words),), mode="bubbles")
+    source.add("ch6_t_roof_care_refused", "6.06", ((CARER, "南姨，門我先開著，你們坐夠了再進來。"),), mode="bubbles")
     dispatch[LATCH] = []
     for end, read in ENDS.items():
         scene = f"ch6_t_roof_ladder_{end}"

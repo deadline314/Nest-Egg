@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="NpcData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://data/scripts/npc_data.gd" id="1_npc_data"]
+[ext_resource type="Script" path="res://data/scripts/npc_talk.gd" id="2_npc_talk"]
+
+[resource]
+script = ExtResource("1_npc_data")
+id = &"ch6_station_carer"
+display_name = "護理員"
+speaker = "station_carer"
+rig_id = "station_carer"
+pose = &"idle"
+facing = -1
+prompt = ""
+talks = Array[ExtResource("2_npc_talk")]([])
+bystander = true

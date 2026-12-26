@@ -1,0 +1,487 @@
+{
+  "id": "thorn_mother",
+  "display_name": "棘的母親",
+  "rig": "res://art/rigs/thorn_mother.json",
+  "texture_scale": 0.05,
+  "scale": 1.0,
+  "eye_states": {
+    "part": "head",
+    "half_texture": "head_half",
+    "closed_texture": "head_closed",
+    "timing": {},
+    "expressions": {
+      "faded": "head_faded"
+    }
+  },
+  "description": "外觀（skin）定義：textures 是零件圖片的尺寸與支點；parts 是把圖片掛到骨頭上的方式。由 tools/comfyui/cut_layers.py 依分件圖層切出。",
+  "textures": {
+    "pelvis": {
+      "file": "parts/pelvis.png",
+      "size": [
+        228,
+        215
+      ],
+      "pivot": [
+        110.1,
+        127.22
+      ],
+      "hip_fitted": true,
+      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+    },
+    "torso": {
+      "file": "parts/torso.png",
+      "size": [
+        240,
+        371
+      ],
+      "pivot": [
+        118.17,
+        339.52
+      ],
+      "back_inked": true,
+      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+    },
+    "head": {
+      "file": "parts/head.png",
+      "size": [
+        177,
+        178
+      ],
+      "pivot": [
+        77.31,
+        198.74
+      ],
+      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+    },
+    "leg_upper": {
+      "file": "parts/leg_upper.png",
+      "size": [
+        208,
+        358
+      ],
+      "pivot": [
+        103.76,
+        94.25
+      ],
+      "hip_fitted": true,
+      "joint_edges": [-3.48, -3.52, -3.39, -3.63, -3.49, -3.38, -3.65],
+      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+    },
+    "leg_lower": {
+      "file": "parts/leg_lower.png",
+      "size": [
+        138,
+        297
+      ],
+      "pivot": [
+        76.93,
+        12.23
+      ],
+      "joint_edges": [-3.48, -3.52, -3.39, -3.63, -3.49, -3.38, -3.65],
+      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+    },
+    "foot": {
+      "file": "parts/foot.png",
+      "size": [
+        185,
+        133
+      ],
+      "pivot": [
+        55.91,
+        58.24
+      ],
+      "leg_trimmed": true,
+      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+    },
+    "arm_upper": {
+      "file": "parts/arm_upper.png",
+      "size": [
+        123,
+        230
+      ],
+      "pivot": [
+        58.83,
+        39.72
+      ],
+      "joint_edges": [2.81, 2.81, 2.71, 3.04, 2.93, 2.86, 2.48],
+      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+    },
+    "arm_lower": {
+      "file": "parts/arm_lower.png",
+      "size": [
+        123,
+        203
+      ],
+      "pivot": [
+        61.41,
+        12.37
+      ],
+      "joint_edges": [2.81, 2.81, 2.71, 3.04, 2.93, 2.86, 2.48],
+      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+    },
+    "hand": {
+      "file": "parts/hand.png",
+      "size": [
+        130,
+        80
+      ],
+      "pivot": [
+        18.45,
+        39.46
+      ],
+      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+    },
+    "head_half": {
+      "file": "parts/head_half.png",
+      "size": [
+        177,
+        178
+      ],
+      "pivot": [
+        77.31,
+        198.74
+      ],
+      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+    },
+    "head_closed": {
+      "file": "parts/head_closed.png",
+      "size": [
+        177,
+        178
+      ],
+      "pivot": [
+        77.31,
+        198.74
+      ],
+      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+    },
+    "head_faded": {
+      "file": "parts/head_faded.png",
+      "size": [
+        177,
+        178
+      ],
+      "pivot": [
+        77.31,
+        198.74
+      ],
+      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+    },
+    "torso_sit": {
+      "file": "parts/torso_sit.png",
+      "size": [
+        248,
+        464
+      ],
+      "pivot": [
+        131.17,
+        324.52
+      ],
+      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+    },
+    "arm_upper_sit": {
+      "file": "parts/arm_upper_sit.png",
+      "size": [
+        147,
+        268
+      ],
+      "pivot": [
+        55.28,
+        37.5
+      ],
+      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+    },
+    "arm_lower_sit": {
+      "file": "parts/arm_lower_sit.png",
+      "size": [
+        111,
+        200
+      ],
+      "pivot": [
+        39.95,
+        13.92
+      ],
+      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+    },
+    "hand_sit": {
+      "file": "parts/hand_sit.png",
+      "size": [
+        192,
+        66
+      ],
+      "pivot": [
+        5.0,
+        38.29
+      ],
+      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+    },
+    "pelvis_sit": {
+      "file": "parts/pelvis_sit.png",
+      "size": [
+        160,
+        116
+      ],
+      "pivot": [
+        124.1,
+        56.22
+      ],
+      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+    },
+    "leg_upper_sit": {
+      "file": "parts/leg_upper_sit.png",
+      "size": [
+        169,
+        437
+      ],
+      "pivot": [
+        78.39,
+        124.33
+      ],
+      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+    },
+    "leg_upper_far_sit": {
+      "file": "parts/leg_upper_far_sit.png",
+      "size": [
+        169,
+        326
+      ],
+      "pivot": [
+        78.39,
+        13.78
+      ],
+      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+    },
+    "leg_lower_sit": {
+      "file": "parts/leg_lower_sit.png",
+      "size": [
+        143,
+        307
+      ],
+      "pivot": [
+        75.24,
+        63.95
+      ],
+      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+    },
+    "foot_sit": {
+      "file": "parts/foot_sit.png",
+      "size": [
+        196,
+        159
+      ],
+      "pivot": [
+        69.91,
+        52.24
+      ],
+      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+    },
+    "arm_lower_far_sit": {
+      "file": "parts/arm_lower_far_sit.png",
+      "size": [
+        123,
+        198
+      ],
+      "pivot": [
+        61.41,
+        15.37
+      ],
+      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+    },
+    "hand_far_sit": {
+      "file": "parts/hand_far_sit.png",
+      "size": [
+        218,
+        69
+      ],
+      "pivot": [
+        31.09,
+        40.49
+      ],
+      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+    }
+  },
+  "parts": [
+    {
+      "name": "arm_back_upper",
+      "texture": "arm_upper",
+      "bone": "arm_back_upper",
+      "z": -7,
+      "tint": 0.8
+    },
+    {
+      "name": "arm_back_lower",
+      "texture": "arm_lower",
+      "bone": "arm_back_lower",
+      "z": -7,
+      "tint": 0.8
+    },
+    {
+      "name": "hand_back",
+      "texture": "hand",
+      "bone": "hand_back",
+      "z": -6,
+      "tint": 0.8
+    },
+    {
+      "name": "leg_back_upper",
+      "texture": "leg_upper",
+      "bone": "leg_back_upper",
+      "z": -5,
+      "tint": 0.8
+    },
+    {
+      "name": "leg_back_lower",
+      "texture": "leg_lower",
+      "bone": "leg_back_lower",
+      "z": -5,
+      "tint": 0.8
+    },
+    {
+      "name": "foot_back",
+      "texture": "foot",
+      "bone": "foot_back",
+      "z": -5,
+      "tint": 0.8
+    },
+    {
+      "name": "pelvis",
+      "texture": "pelvis",
+      "bone": "hip",
+      "z": 0
+    },
+    {
+      "name": "torso",
+      "texture": "torso",
+      "bone": "chest",
+      "z": 1
+    },
+    {
+      "name": "leg_front_upper",
+      "texture": "leg_upper",
+      "bone": "leg_front_upper",
+      "z": 3
+    },
+    {
+      "name": "leg_front_lower",
+      "texture": "leg_lower",
+      "bone": "leg_front_lower",
+      "z": 3
+    },
+    {
+      "name": "foot_front",
+      "texture": "foot",
+      "bone": "foot_front",
+      "z": 3
+    },
+    {
+      "name": "head",
+      "texture": "head",
+      "bone": "head",
+      "z": 5
+    },
+    {
+      "name": "arm_front_upper",
+      "texture": "arm_upper",
+      "bone": "arm_front_upper",
+      "z": 8
+    },
+    {
+      "name": "arm_front_lower",
+      "texture": "arm_lower",
+      "bone": "arm_front_lower",
+      "z": 8
+    },
+    {
+      "name": "hand_front",
+      "texture": "hand",
+      "bone": "hand_front",
+      "z": 10
+    }
+  ],
+  "pose_parts": {
+    "sit": {
+      "parts": [
+        {
+          "slot": "torso",
+          "texture": "torso_sit",
+          "bone": "chest",
+          "rigid": true,
+          "z": 4
+        },
+        {
+          "slot": "arm_front_upper",
+          "texture": "arm_upper_sit",
+          "bone": "arm_front_upper",
+          "rigid": true
+        },
+        {
+          "slot": "arm_front_lower",
+          "texture": "arm_lower_sit",
+          "bone": "arm_front_lower",
+          "rigid": true
+        },
+        {
+          "slot": "hand_front",
+          "texture": "hand_sit",
+          "bone": "hand_front",
+          "rigid": true
+        },
+        {
+          "slot": "pelvis",
+          "texture": "pelvis_sit",
+          "bone": "hip",
+          "rigid": true
+        },
+        {
+          "slot": "leg_front_upper",
+          "texture": "leg_upper_sit",
+          "bone": "leg_front_upper",
+          "rigid": true
+        },
+        {
+          "slot": "leg_back_upper",
+          "texture": "leg_upper_far_sit",
+          "bone": "leg_back_upper",
+          "rigid": true
+        },
+        {
+          "slot": "leg_back_lower",
+          "texture": "leg_lower_sit",
+          "bone": "leg_back_lower",
+          "rigid": true
+        },
+        {
+          "slot": "leg_front_lower",
+          "texture": "leg_lower_sit",
+          "bone": "leg_front_lower",
+          "rigid": true
+        },
+        {
+          "slot": "foot_back",
+          "texture": "foot_sit",
+          "bone": "foot_back",
+          "rigid": true
+        },
+        {
+          "slot": "foot_front",
+          "texture": "foot_sit",
+          "bone": "foot_front",
+          "rigid": true,
+          "z": 2
+        },
+        {
+          "slot": "arm_back_lower",
+          "texture": "arm_lower_far_sit",
+          "bone": "arm_back_lower",
+          "rigid": true
+        },
+        {
+          "slot": "hand_back",
+          "texture": "hand_far_sit",
+          "bone": "hand_back",
+          "rigid": true
+        }
+      ]
+    }
+  }
+}

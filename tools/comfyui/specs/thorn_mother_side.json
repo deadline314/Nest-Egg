@@ -1,0 +1,1011 @@
+{
+  "description": "棘的母親（thorn_mother）的分件規格，由 tools/comfyui/field_spec.py 依姿勢關鍵點產生（功能姿勢來源：自然走姿、四肢分開）。欄位說明同 rin_side.json；做法見 .claude/skills/character-art-pipeline 的「功能姿勢來源與關節處理」。產生後的調整直接改這份檔案。",
+  "id": "thorn_mother",
+  "display_name": "棘的母親",
+  "scale": 1.0,
+  "height": 57.0,
+  "seam": 12,
+  "illustration_px_per_wp": 20.49,
+  "tex_px_per_wp": 20.0,
+  "ground_y": 1188,
+  "joints": {
+    "hip": [
+      414,
+      618
+    ],
+    "neck": [
+      405,
+      226
+    ],
+    "head": [
+      405,
+      220
+    ],
+    "head_top": [
+      413,
+      20
+    ],
+    "waist": [
+      411,
+      480
+    ],
+    "shoulder": [
+      353,
+      296
+    ],
+    "elbow": [
+      349,
+      477
+    ],
+    "palm": [
+      392,
+      653
+    ],
+    "fingertip": [
+      405,
+      762
+    ],
+    "knee": [
+      395,
+      874
+    ],
+    "ankle": [
+      380,
+      1119
+    ],
+    "toe": [
+      497,
+      1167
+    ]
+  },
+  "groups": {
+    "arm": {
+      "sam": [],
+      "points": {
+        "pos": [
+          [
+            351,
+            386
+          ],
+          [
+            370,
+            565
+          ],
+          [
+            405,
+            706
+          ]
+        ],
+        "neg": [
+          [
+            405,
+            226
+          ],
+          [
+            395,
+            874
+          ]
+        ]
+      }
+    },
+    "leg_far": {
+      "sam": [],
+      "seeded": true,
+      "y": [
+        874,
+        1216
+      ],
+      "points": {
+        "pos": [
+          [
+            440,
+            992
+          ],
+          [
+            430,
+            1087
+          ],
+          [
+            471,
+            1131
+          ]
+        ],
+        "neg": [
+          [
+            395,
+            874
+          ],
+          [
+            380,
+            1119
+          ],
+          [
+            414,
+            618
+          ],
+          [
+            392,
+            653
+          ]
+        ]
+      }
+    },
+    "head": {
+      "sam": [
+        "head"
+      ]
+    },
+    "body": {
+      "sam": [],
+      "rest": true,
+      "rest_gap": 1,
+      "complete": {
+        "stage": "P",
+        "occluders": [
+          "arm"
+        ],
+        "near": 260,
+        "trim": 20,
+        "gap_grow": 30,
+        "edge_trim": 1,
+        "check_removed": [
+          310,
+          653,
+          487,
+          788
+        ],
+        "keep_rim": true,
+        "stage_silhouette": true
+      }
+    }
+  },
+  "parts": {
+    "pelvis": {
+      "group": "body",
+      "from": "waist",
+      "to": "hip",
+      "mode": "upright",
+      "pivot": "hip",
+      "y": [
+        500,
+        606
+      ],
+      "unclaimed": [
+        606,
+        644
+      ],
+      "caps": [
+        {
+          "joint": "hip",
+          "radius": 78,
+          "feather": 1.5
+        }
+      ],
+      "uses": [
+        {
+          "name": "pelvis",
+          "bone": "hip",
+          "z": 0
+        }
+      ]
+    },
+    "torso": {
+      "group": "body",
+      "from": "waist",
+      "to": "neck",
+      "mode": "upright",
+      "pivot": "waist",
+      "y": [
+        0,
+        500
+      ],
+      "uses": [
+        {
+          "name": "torso",
+          "bone": "chest",
+          "z": 1
+        }
+      ]
+    },
+    "head": {
+      "group": "head",
+      "from": "head",
+      "to": "head_top",
+      "mode": "upright",
+      "pivot": "head",
+      "uses": [
+        {
+          "name": "head",
+          "bone": "head",
+          "z": 5
+        }
+      ]
+    },
+    "leg_upper": {
+      "group": "body",
+      "from": "hip",
+      "to": "knee",
+      "mode": "bone",
+      "y": [
+        638,
+        874
+      ],
+      "front_line": {
+        "far": "leg_far"
+      },
+      "caps": [
+        {
+          "joint": "hip",
+          "radius": 88,
+          "feather": 10
+        }
+      ],
+      "uses": [
+        {
+          "name": "leg_back_upper",
+          "bone": "leg_back_upper",
+          "z": -5,
+          "tint": 0.8
+        },
+        {
+          "name": "leg_front_upper",
+          "bone": "leg_front_upper",
+          "z": 3
+        }
+      ]
+    },
+    "leg_lower": {
+      "group": "body",
+      "from": "knee",
+      "to": "ankle",
+      "mode": "bone",
+      "y": [
+        874,
+        1133
+      ],
+      "end_disc": "foot",
+      "caps": [
+        {
+          "joint": "ankle",
+          "radius": 33,
+          "feather": 1.5
+        }
+      ],
+      "uses": [
+        {
+          "name": "leg_back_lower",
+          "bone": "leg_back_lower",
+          "z": -5,
+          "tint": 0.8
+        },
+        {
+          "name": "leg_front_lower",
+          "bone": "leg_front_lower",
+          "z": 3
+        }
+      ]
+    },
+    "foot": {
+      "group": "body",
+      "from": "ankle",
+      "to": "toe",
+      "mode": "upright",
+      "pivot": "ankle",
+      "y": [
+        1111,
+        3000
+      ],
+      "caps": [
+        {
+          "joint": "ankle",
+          "radius": 50,
+          "feather": 6
+        }
+      ],
+      "uses": [
+        {
+          "name": "foot_back",
+          "bone": "foot_back",
+          "z": -5,
+          "tint": 0.8
+        },
+        {
+          "name": "foot_front",
+          "bone": "foot_front",
+          "z": 3
+        }
+      ]
+    },
+    "arm_upper": {
+      "group": "arm",
+      "from": "shoulder",
+      "to": "elbow",
+      "mode": "bone",
+      "y": [
+        0,
+        477
+      ],
+      "uses": [
+        {
+          "name": "arm_back_upper",
+          "bone": "arm_back_upper",
+          "z": -7,
+          "tint": 0.8
+        },
+        {
+          "name": "arm_front_upper",
+          "bone": "arm_front_upper",
+          "z": 8
+        }
+      ]
+    },
+    "arm_lower": {
+      "group": "arm",
+      "from": "elbow",
+      "to": "palm",
+      "mode": "bone",
+      "y": [
+        477,
+        653
+      ],
+      "uses": [
+        {
+          "name": "arm_back_lower",
+          "bone": "arm_back_lower",
+          "z": -7,
+          "tint": 0.8
+        },
+        {
+          "name": "arm_front_lower",
+          "bone": "arm_front_lower",
+          "z": 8
+        }
+      ]
+    },
+    "hand": {
+      "group": "arm",
+      "from": "palm",
+      "to": "fingertip",
+      "mode": "hand",
+      "pivot": "palm",
+      "y": [
+        653,
+        3000
+      ],
+      "uses": [
+        {
+          "name": "hand_back",
+          "bone": "hand_back",
+          "z": -6,
+          "tint": 0.8
+        },
+        {
+          "name": "hand_front",
+          "bone": "hand_front",
+          "z": 10
+        }
+      ]
+    }
+  },
+  "glow": {},
+  "bones": [
+    {
+      "name": "hip",
+      "parent": "",
+      "from": "ground_hip"
+    },
+    {
+      "name": "chest",
+      "parent": "hip",
+      "at": "waist"
+    },
+    {
+      "name": "neck",
+      "parent": "chest",
+      "at": "neck"
+    },
+    {
+      "name": "head",
+      "parent": "neck",
+      "at": "head"
+    },
+    {
+      "name": "arm_back_upper",
+      "parent": "chest",
+      "at": "shoulder",
+      "dx": -0.6,
+      "tip": "elbow"
+    },
+    {
+      "name": "arm_back_lower",
+      "parent": "arm_back_upper",
+      "tip": "palm"
+    },
+    {
+      "name": "hand_back",
+      "parent": "arm_back_lower",
+      "tip": "fingertip"
+    },
+    {
+      "name": "arm_front_upper",
+      "parent": "chest",
+      "at": "shoulder",
+      "dx": 0.0,
+      "tip": "elbow"
+    },
+    {
+      "name": "arm_front_lower",
+      "parent": "arm_front_upper",
+      "tip": "palm"
+    },
+    {
+      "name": "hand_front",
+      "parent": "arm_front_lower",
+      "tip": "fingertip"
+    },
+    {
+      "name": "leg_back_upper",
+      "parent": "hip",
+      "at": "hip",
+      "dx": -0.7,
+      "tip": "knee"
+    },
+    {
+      "name": "leg_back_lower",
+      "parent": "leg_back_upper",
+      "tip": "ankle"
+    },
+    {
+      "name": "foot_back",
+      "parent": "leg_back_lower"
+    },
+    {
+      "name": "leg_front_upper",
+      "parent": "hip",
+      "at": "hip",
+      "dx": 0.0,
+      "tip": "knee"
+    },
+    {
+      "name": "leg_front_lower",
+      "parent": "leg_front_upper",
+      "tip": "ankle"
+    },
+    {
+      "name": "foot_front",
+      "parent": "leg_front_lower"
+    }
+  ],
+  "weapon_anchor": {
+    "bone": "chest",
+    "from": "waist",
+    "to": "shoulder",
+    "dx": 0.8,
+    "dy": 0.6,
+    "reach": 10.36
+  },
+  "stages": [
+    {
+      "name": "P",
+      "from": null,
+      "seed": 54,
+      "prompt": "Edit this character drawing and keep it the same drawing: same old woman standing, same position, same size, same ink line and flat colours. Remove her near arm completely, from the shoulder to the fingertips: the sleeve with its elbow patch, the cuff, the forearm, the white wristband and the hand. Nothing of the arm or the hand remains and no skin is drawn there. Paint what was hidden behind it: the side of the oatmeal knitted cardigan runs smooth and unbroken from the collar down to the ribbed hem at the hip, with the same fine knitting and one soft shadow, no armhole, no seam; her back is one clean gently curved outline. The ribbed hem of the cardigan is complete all the way round. Below it the grey-green trouser leg is plain cloth without a hand and without a hand's shadow. Everything else stays exactly as it is: the head, the collar, the buttons, the legs, the socks, the slippers. Transparent background, no text, nothing else."
+    }
+  ],
+  "neck_trim": true,
+  "refine": {
+    "defringe": {
+      "width": 2
+    },
+    "speckle": 600,
+    "smooth_alpha": {
+      "parts": [
+        "pelvis",
+        "torso",
+        "leg_upper",
+        "leg_lower",
+        "foot",
+        "arm_upper",
+        "arm_lower",
+        "hand"
+      ],
+      "sigma": 1.0
+    },
+    "fill_holes": {
+      "parts": [
+        "pelvis",
+        "torso",
+        "leg_upper",
+        "leg_lower",
+        "foot",
+        "arm_upper",
+        "arm_lower",
+        "hand",
+        "head"
+      ],
+      "max_area": 800
+    },
+    "close_fill": {
+      "parts": [
+        "hand",
+        "foot",
+        "arm_lower",
+        "arm_upper",
+        "torso",
+        "head",
+        "pelvis",
+        "leg_upper"
+      ],
+      "radius": 4
+    },
+    "inpaint": [
+      {
+        "part": "torso",
+        "poly": [
+          [
+            410,
+            344
+          ],
+          [
+            408,
+            369
+          ],
+          [
+            399,
+            391
+          ],
+          [
+            387,
+            409
+          ],
+          [
+            371,
+            420
+          ],
+          [
+            353,
+            424
+          ],
+          [
+            335,
+            420
+          ],
+          [
+            319,
+            409
+          ],
+          [
+            307,
+            391
+          ],
+          [
+            298,
+            369
+          ],
+          [
+            296,
+            344
+          ],
+          [
+            298,
+            319
+          ],
+          [
+            307,
+            297
+          ],
+          [
+            319,
+            279
+          ],
+          [
+            335,
+            267
+          ],
+          [
+            353,
+            263
+          ],
+          [
+            371,
+            267
+          ],
+          [
+            387,
+            279
+          ],
+          [
+            399,
+            297
+          ],
+          [
+            408,
+            319
+          ]
+        ],
+        "flat": true
+      }
+    ],
+    "underlap": [
+      {
+        "part": "torso",
+        "under": "head",
+        "poly": [
+          [
+            448,
+            180
+          ],
+          [
+            442,
+            197
+          ],
+          [
+            437,
+            211
+          ],
+          [
+            434,
+            221
+          ],
+          [
+            432,
+            224
+          ],
+          [
+            417,
+            221
+          ],
+          [
+            403,
+            211
+          ],
+          [
+            393,
+            197
+          ],
+          [
+            390,
+            180
+          ],
+          [
+            393,
+            163
+          ],
+          [
+            403,
+            149
+          ],
+          [
+            417,
+            139
+          ],
+          [
+            434,
+            136
+          ],
+          [
+            451,
+            139
+          ],
+          [
+            459,
+            149
+          ],
+          [
+            454,
+            163
+          ]
+        ],
+        "material_point": [
+          406,
+          192
+        ]
+      },
+      {
+        "part": "torso",
+        "under": "head",
+        "poly": [
+          [
+            411,
+            186
+          ],
+          [
+            408,
+            201
+          ],
+          [
+            399,
+            214
+          ],
+          [
+            386,
+            223
+          ],
+          [
+            371,
+            226
+          ],
+          [
+            366,
+            223
+          ],
+          [
+            366,
+            214
+          ],
+          [
+            366,
+            201
+          ],
+          [
+            366,
+            186
+          ],
+          [
+            366,
+            171
+          ],
+          [
+            366,
+            158
+          ],
+          [
+            366,
+            149
+          ],
+          [
+            371,
+            146
+          ],
+          [
+            386,
+            149
+          ],
+          [
+            399,
+            158
+          ],
+          [
+            408,
+            171
+          ]
+        ],
+        "material_point": [
+          406,
+          192
+        ]
+      },
+      {
+        "part": "torso",
+        "under": "arm_upper",
+        "poly": [
+          [
+            379,
+            296
+          ],
+          [
+            377,
+            306
+          ],
+          [
+            371,
+            314
+          ],
+          [
+            363,
+            320
+          ],
+          [
+            353,
+            322
+          ],
+          [
+            343,
+            320
+          ],
+          [
+            335,
+            314
+          ],
+          [
+            329,
+            306
+          ],
+          [
+            327,
+            296
+          ],
+          [
+            329,
+            286
+          ],
+          [
+            335,
+            278
+          ],
+          [
+            343,
+            272
+          ],
+          [
+            353,
+            270
+          ],
+          [
+            363,
+            272
+          ],
+          [
+            371,
+            278
+          ],
+          [
+            377,
+            286
+          ]
+        ]
+      }
+    ]
+  },
+  "dialog_portrait": {
+    "box": [
+      246,
+      12,
+      535,
+      300
+    ],
+    "out": "art/portraits/thorn_mother.png",
+    "size": 256
+  },
+  "eye_states": {
+    "part": "head",
+    "half_texture": "head_half",
+    "closed_texture": "head_closed",
+    "timing": {},
+    "head_box": [
+      288,
+      0,
+      544,
+      256
+    ],
+    "sources": {
+      "original_head": {
+        "path": "art_src/characters/thorn_mother/07_refined/head.png",
+        "sha256": "29c909410a75b4d544fb83980e8a0559afac836e6892a6110685f2e1c4ce2d4f"
+      },
+      "half": {
+        "path": "art_src/characters/thorn_mother/eyes/half.png",
+        "sha256": "0db1ac192dd8cb6d19fb5f25c48e706566da23a7d43798e1f27fdc28152ca3ba"
+      },
+      "closed": {
+        "path": "art_src/characters/thorn_mother/eyes/closed.png",
+        "sha256": "57dacbe3f77faf500ba65900cf22ff0ba6677ba30e68adf4940dc3a4c5868ff7"
+      }
+    },
+    "eye_mask": [
+      [
+        444,
+        84
+      ],
+      [
+        474,
+        84
+      ],
+      [
+        474,
+        110
+      ],
+      [
+        444,
+        110
+      ]
+    ],
+    "expressions": {
+      "faded": {
+        "texture": "head_faded",
+        "path": "art_src/characters/thorn_mother/eyes/faded.png",
+        "sha256": "a529149faecdae8cdd0d831d1dbddeb21a39ad6451d7ef8743bb8dcf6dc6bd6f",
+        "mask": [
+          [
+            [
+              446,
+              85
+            ],
+            [
+              473,
+              85
+            ],
+            [
+              473,
+              118
+            ],
+            [
+              446,
+              118
+            ]
+          ],
+          [
+            [
+              464,
+              140
+            ],
+            [
+              494,
+              140
+            ],
+            [
+              494,
+              164
+            ],
+            [
+              464,
+              164
+            ]
+          ]
+        ],
+        "seed": 461,
+        "local": true
+      }
+    }
+  },
+  "pose_parts": {
+    "sit": {
+      "rigid": true,
+      "parts": [
+        "torso",
+        {
+          "part": "arm_upper",
+          "slots": [
+            "arm_front_upper"
+          ]
+        },
+        {
+          "part": "arm_lower",
+          "slots": [
+            "arm_front_lower"
+          ]
+        },
+        {
+          "part": "hand",
+          "slots": [
+            "hand_front"
+          ]
+        },
+        "pelvis",
+        {
+          "part": "leg_upper",
+          "slots": [
+            "leg_front_upper"
+          ]
+        },
+        {
+          "part": "leg_upper",
+          "picture": "leg_upper_far",
+          "slots": [
+            "leg_back_upper"
+          ]
+        },
+        "leg_lower",
+        "foot",
+        {
+          "part": "arm_lower",
+          "picture": "arm_lower_far",
+          "slots": [
+            "arm_back_lower"
+          ]
+        },
+        {
+          "part": "hand",
+          "picture": "hand_far",
+          "slots": [
+            "hand_back"
+          ]
+        }
+      ],
+      "slot_z": {
+        "torso": 4,
+        "foot_front": 2
+      }
+    }
+  }
+}

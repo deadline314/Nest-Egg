@@ -515,25 +515,32 @@ def main() -> None:
     min_depth, max_depth = min(base_depths, default=0), max(base_depths, default=0)
     for pose, config in spec.get("pose_parts", {}).items():
         entries = []
-        for name in config.get("parts", []):
-            path = work / "poses" / pose / f"{name}.png"
+        for item in config.get("parts", []):  # {"part", "picture", "slots"}: a part whose near and far copies are drawn differently in this pose
+            item = item if isinstance(item, dict) else {"part": item}
+            name, picture = item.get("part"), item.get("picture", item.get("part"))
+            path = work / "poses" / pose / f"{picture}.png"
             if name not in spec["parts"] or not path.exists():
                 raise ValueError(f"spec.pose_parts.{pose}: {name} must be a part of this spec with a picture at {path}")
             with Image.open(path) as image:
                 src = image.convert("RGBA")
-            if src.size != Image.open(work / "base_rgba.png").size:
-                raise ValueError(f"{path}: a pose piece is a full-canvas layer of base_rgba.png, got {src.size}")
+            canvas = Image.open(work / "base_rgba.png").size
+            if src.width < canvas[0] or src.height < canvas[1]:  # the same corner; it may run on below, where a shoe drawn for the pose ends lower
+                raise ValueError(f"{path}: a pose piece is a layer on the canvas of base_rgba.png {canvas}, got {src.size}")
             transform = part_transform(src, {key: value for key, value in spec["parts"][name].items() if key != "y"}, J, k)
             if transform is None:
                 raise ValueError(f"{path}: the pose piece is empty")
             transform = reach_joint(transform)
             _, cw, ch, piv = transform
-            texture = f"{name}_{pose}"
+            if not (0 <= piv[0] <= cw and 0 <= piv[1] <= ch):
+                raise ValueError(f"{path}: the pose piece does not reach its joint, the rig would reject the whole set")
+            texture = f"{picture}_{pose}"
             if texture in textures:
                 raise ValueError(f"spec.pose_parts.{pose}: texture name {texture} is already taken")
             Image.fromarray(render_part(src, transform, k, crop_phase=spec["parts"][name].get("crop_phase"))).save(out_parts / f"{texture}.png")
             textures[texture] = {"file": f"parts/{texture}.png", "size": [cw, ch], "pivot": [round(float(piv[0]), 2), round(float(piv[1]), 2)], "note": NOTE}
-            entries += [{"slot": use["name"], "texture": texture, "bone": use["bone"]} for use in spec["parts"][name]["uses"]]
+            rigid = {"rigid": True} if config.get("rigid") else {}  # every joint is drawn bent already: the rig does not bend it again
+            entries += [{"slot": use["name"], "texture": texture, "bone": use["bone"], **rigid} for use in spec["parts"][name]["uses"]
+                        if use["name"] in item.get("slots", [use["name"]])]
             print(f"  {texture}: {cw}x{ch} pivot=({piv[0]:.1f},{piv[1]:.1f})")
         if "same_as" not in config:
             entries = pose_slot_depths(entries, config.get("slot_z", {}), min_depth, max_depth, f"spec.pose_parts.{pose}")

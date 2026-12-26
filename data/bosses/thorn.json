@@ -249,6 +249,17 @@
     "box_hold": 1.8,
     "box_levers": 3,
     "chair_prop": "broadcast_roof__glass_dome_chair",
+    "care": {
+      "mother": "res://data/npcs/ch6_thorn_mother.tres",
+      "carer": "res://data/npcs/ch6_station_carer.tres",
+      "seat": [1110.35, 299.0],
+      "door": 1219,
+      "door_prop": "broadcast_roof__care_door",
+      "door_open": "res://data/environment/scene_props/broadcast_roof/broadcast_roof__stairwell_hut.tres",
+      "beside": 1078,
+      "watch": 1142,
+      "floor": [[1056, 304], [1150, 304], [1153, 312], [1164, 312], [1167, 320], [1300, 320]]
+    },
     "read_at": [2.2, 1.4],
     "rise_at": [3.4, 1.8],
     "rise_time": 2.2,

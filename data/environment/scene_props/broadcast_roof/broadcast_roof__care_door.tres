@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="PropData" format=3]
+
+[ext_resource type="Script" path="res://data/scripts/prop_data.gd" id="1_prop"]
+
+[resource]
+script = ExtResource("1_prop")
+id = &"broadcast_roof__care_door"
+display_name = "屋頂的照護出口（關著、沒有燈）"
+texture = "res://art/environment/scene_props/broadcast_roof/broadcast_roof__care_door.png"
+size = Vector2(103.6, 106)
+category = &"scene"
+scar_regions = Dictionary[Rect2, StringName]({
+Rect2(0.36, 0.35, 0.34, 0.65): &"metal",
+Rect2(0.08, 0.7, 0.28, 0.28): &"metal",
+Rect2(0.0, 0.18, 1.0, 0.82): &"stone"
+})
+impacts = PackedStringArray("metal", "stone")

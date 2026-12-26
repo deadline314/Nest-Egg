@@ -356,6 +356,11 @@ func reach(step: Dictionary) -> bool:
 	return _actor != null and _actor.set_hand_target(step)
 
 
+## 這隻手往 point 伸，最遠到哪裡（都從他腳下算）。
+func within_reach(hand: StringName, point: Vector2) -> Vector2:
+	return _actor.within_reach(hand, point) if _actor != null else point
+
+
 func act(gesture: StringName, loop: StringName = &"") -> void:
 	if _actor == null:
 		return
@@ -990,6 +995,11 @@ func present_pose(pose: StringName) -> bool:
 		return false
 	_actor.set_pose(pose)
 	return true
+
+
+## 演出中換一張固定的臉（外觀 eye_states.expressions 裡的名稱）；沒有這張臉就維持原樣並回傳 false。
+func present_expression(expression: StringName) -> bool:
+	return _actor != null and is_instance_valid(_actor) and _actor.set_expression(expression)
 
 
 ## 骨架某根骨頭在世界的位置（沒有骨架或沒有這根骨頭時回傳 INF）。

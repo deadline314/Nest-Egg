@@ -114,7 +114,9 @@ func _test_poses_touch_the_ground() -> void:
 			input.npc_pose = pose
 			for i in 90:
 				rig.animate(1.0 / 60.0, input)
-			var floating := rig.animator.ground_level() - rig.animator._lowest_foot_y()
+			# 這裡量的是腳踝骨頭；另外畫的鞋比較厚的人（npc.body.feet 的 <姿勢>_sole）先扣掉那一截，看得到的鞋底由 ContactLimitsSuite 量。
+			var sole := NpcAnimator._num(SoftBody.tuning("feet", skin), String(pose) + "_sole", 0.0) * rig.rest(&"leg_front_lower").length()
+			var floating := rig.animator.ground_level() - rig.animator._lowest_foot_y() - sole
 			check(absf(floating) <= 0.8, "%s %s: the lowest foot is on the ground (%.2f px off)" % [skin, pose, floating])
 			var foot_angle := absf(rig.animator.foot_angle(&"foot_front"))
 			check(foot_angle <= 0.35, "%s %s: the foot lies flat (%.2f rad)" % [skin, pose, foot_angle])

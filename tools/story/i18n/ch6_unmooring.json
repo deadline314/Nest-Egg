@@ -1621,5 +1621,25 @@
   "ja": "はいはい、今日も仕事はなしだな。",
   "en": "All right. No work again today.",
   "note": "ST-90"
+ },
+ "南姨，雨下大了，我扶妳進去。": {
+  "ja": "南さん、雨が強くなってきたから、中に入りましょう。支えますね。",
+  "en": "Miss Nan, it's really coming down. Let me help you inside.",
+  "note": "6.06 打完之後，護理員蹲在棘的母親面前"
+ },
+ "可是我兒子還沒來，他會找不到我。": {
+  "ja": "でも、息子がまだなの。ここにいないと、私を見つけられないわ。",
+  "en": "But my son isn't here yet. He won't know where to find me.",
+  "note": "6.06 兒子就站在護欄邊，她不知道"
+ },
+ "他找得到，他知道妳在哪裡。": {
+  "ja": "大丈夫、見つけてくれますよ。どこにいるか、ちゃんと知ってますから。",
+  "en": "He'll find you. He knows where you are.",
+  "note": "6.06 護理員先看了棘一眼才回答"
+ },
+ "南姨，門我先開著，你們坐夠了再進來。": {
+  "ja": "南さん、扉は開けておきますね。お二人とも、ゆっくりしてから入ってきてください。",
+  "en": "Miss Nan, I'll leave the door open. You two come in whenever you're ready.",
+  "note": "6.06 棘自己按掉復原的結局，母子坐在一起"
  }
 }

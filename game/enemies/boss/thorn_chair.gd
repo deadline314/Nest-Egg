@@ -12,9 +12,12 @@ const OFF := Color(0.16, 0.2, 0.22)
 ## 她在劇本裡的講者代號；聲音離畫面邊緣至少這麼遠。
 const SPEAKER := &"thorn_mother"
 const VOICE_EDGE := 24.0
+## 坐著的時候嘴巴離腳多高。
+const HEAD := Vector2(-4.0, -40.0)
 
 var lit := LAMPS
 var voice: Node2D
+var care: ThornCare
 
 var _chair: PropNode
 var _reading := 0.0
@@ -50,6 +53,13 @@ func setup(boss_id: StringName, hooks: Dictionary) -> bool:
 	return true
 
 
+## 她坐在裡面；among 是角色們的父節點，outcome 是這一場以前怎麼結束的（還沒打完是空的）。
+func seat_her(among: Node, hooks: Dictionary, outcome: StringName) -> void:
+	care = ThornCare.new()
+	add_child(care)
+	care.setup(_chair, among, hooks, outcome)
+
+
 ## 她說一句話。椅子不在就不說。
 func say(scene: StringName) -> bool:
 	if _chair == null:
@@ -60,9 +70,12 @@ func say(scene: StringName) -> bool:
 
 
 func _place_voice() -> void:
+	var from := global_position
+	if care != null and is_instance_valid(care.mother):
+		from = care.mother.global_position + HEAD
 	var view := get_viewport().get_canvas_transform().affine_inverse() * get_viewport_rect()
-	voice.global_position = Vector2(clampf(global_position.x, view.position.x + VOICE_EDGE, view.end.x - VOICE_EDGE), clampf(global_position.y, view.position.y, view.end.y))
-	voice.set_meta(MapBubbles.VOICE_SIDE, int(signf(global_position.x - voice.global_position.x)))
+	voice.global_position = Vector2(clampf(from.x, view.position.x + VOICE_EDGE, view.end.x - VOICE_EDGE), clampf(from.y, view.position.y, view.end.y))
+	voice.set_meta(MapBubbles.VOICE_SIDE, int(signf(from.x - voice.global_position.x)))
 
 
 ## 讀走一格：玻璃罩亮一下再暗回來，最右邊那一盞閃兩下熄掉。
@@ -73,6 +86,8 @@ func read_once() -> void:
 		return
 	_reading = READ_TIME
 	Sfx.play(&"power_down", -3.0, 0.0, 1, 0.8)
+	if care != null:
+		care.forget()
 	set_process(true)
 
 

@@ -1,0 +1,92 @@
+[
+  {
+    "step": "parts",
+    "seconds": 2619.9,
+    "outputs": [
+      "art_src\\characters\\station_carer\\06_parts",
+      "art_src\\characters\\station_carer\\06_parts\\ownership.png"
+    ]
+  },
+  {
+    "step": "refine",
+    "seconds": 3.3,
+    "outputs": [
+      "art_src\\characters\\station_carer\\07_refined"
+    ]
+  },
+  {
+    "step": "parts",
+    "seconds": 4.4,
+    "outputs": [
+      "art_src\\characters\\station_carer\\06_parts",
+      "art_src\\characters\\station_carer\\06_parts\\ownership.png"
+    ]
+  },
+  {
+    "step": "refine",
+    "seconds": 3.7,
+    "outputs": [
+      "art_src\\characters\\station_carer\\07_refined"
+    ]
+  },
+  {
+    "step": "parts",
+    "seconds": 3.9,
+    "outputs": [
+      "art_src\\characters\\station_carer\\06_parts",
+      "art_src\\characters\\station_carer\\06_parts\\ownership.png"
+    ]
+  },
+  {
+    "step": "refine",
+    "seconds": 3.5,
+    "outputs": [
+      "art_src\\characters\\station_carer\\07_refined"
+    ]
+  },
+  {
+    "step": "parts",
+    "seconds": 2.2,
+    "outputs": [
+      "art_src\\characters\\station_carer\\06_parts",
+      "art_src\\characters\\station_carer\\06_parts\\ownership.png"
+    ]
+  },
+  {
+    "step": "refine",
+    "seconds": 3.3,
+    "outputs": [
+      "art_src\\characters\\station_carer\\07_refined"
+    ]
+  },
+  {
+    "step": "textures",
+    "seconds": 4.7,
+    "outputs": [
+      "art\\characters\\station_carer\\character.json",
+      "art\\rigs\\station_carer.json",
+      "art\\characters\\station_carer\\parts",
+      "art\\portraits\\station_carer.png"
+    ]
+  },
+  {
+    "step": "textures",
+    "seconds": 5.5,
+    "outputs": [
+      "art\\characters\\station_carer\\character.json",
+      "art\\rigs\\station_carer.json",
+      "art\\characters\\station_carer\\parts",
+      "art\\portraits\\station_carer.png"
+    ]
+  },
+  {
+    "step": "textures",
+    "seconds": 5.2,
+    "outputs": [
+      "art\\characters\\station_carer\\character.json",
+      "art\\rigs\\station_carer.json",
+      "art\\characters\\station_carer\\parts",
+      "art\\portraits\\station_carer.png"
+    ]
+  }
+]

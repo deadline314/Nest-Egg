@@ -1,0 +1,14 @@
+{
+  "source": "art_src/characters/thorn_mother/01_design/adopted_rgba.png",
+  "sha256": "2fe4812eb51beefb18e9f82234fe14856581ba5efb822dc132effe58195577e8",
+  "dimensions": [
+    832,
+    1216
+  ],
+  "provider": "Qwen Image 2.1（本機）",
+  "artifact": "design_s25701.png -> design_s25702.png，compose.py",
+  "seed": null,
+  "model_job": null,
+  "description": "棘的母親南的定稿立繪（2026-12-25 主線同意）。",
+  "portrait": "art/portraits/thorn_mother.png"
+}

@@ -1,7 +1,8 @@
 """Doors on props that lead nowhere must look shut from afar (BG-165). Paints that onto the finished pictures.
 
 python tools/assets/shut_doors.py    writes common__stairwell_hut_shut{,_n}.png (the lit stairwell with its door closed, boarded and
-                                     its lamp dead) and puts a padlocked bar across the pump hut's door (does nothing the second time)
+                                     its lamp dead), broadcast_roof__care_door{,_n}.png (the same door closed but not boarded:
+                                     the caregiver comes out of it later) and puts a padlocked bar across the pump hut's door (does nothing the second time)
 """
 from pathlib import Path
 
@@ -11,6 +12,7 @@ from PIL import Image, ImageDraw, PngImagePlugin
 PROPS = Path("art/environment/scene_props")
 HUT = PROPS / "rooftop/rooftop__stairwell_hut"
 SHUT = PROPS / "common/common__stairwell_hut_shut"
+CARE = PROPS / "broadcast_roof/broadcast_roof__care_door"
 PUMP = PROPS / "broadcast_outside/broadcast_outside__pump_hut"
 SS = 4  # supersampling
 INK, WOOD, STEEL, GREEN = (22, 24, 30), (104, 88, 72), (112, 120, 128), (36, 66, 56)
@@ -76,7 +78,7 @@ def plank(s, x0, y0, x1, y1, wide, seed):
             s.dot(*at(along, side), 1.5, shade(STEEL, 0.75), 150)
 
 
-def stairwell():
+def stairwell(target, boarded):
     picture, normal = Image.open(f"{HUT}.png").convert("RGBA"), Image.open(f"{HUT}_n.png").convert("RGBA")
     s = Sheet(picture.size)
     s.rect(166, 164, 279, 413, INK, 0, 0)
@@ -92,8 +94,9 @@ def stairwell():
     s.rect(270, 360, 277, 378, shade(STEEL, 0.6), 80, 0.9)
     s.rect(178, 288, 192, 312, shade(STEEL, 0.7), 80, 0.9)
     s.dot(185, 296, 3.6, STEEL, 120)
-    plank(s, 150, 262, 294, 236, 21, 3)
-    plank(s, 152, 330, 292, 352, 22, 8)
+    if boarded:
+        plank(s, 150, 262, 294, 236, 21, 3)
+        plank(s, 152, 330, 292, 352, 22, 8)
     out, bumps = s.onto(picture, normal)
     a = np.asarray(out).copy()
     lamp = a[118:172, 84:132, :3].astype(float)
@@ -101,8 +104,8 @@ def stairwell():
     lit[:, :5] = lit[:, 43:] = lit[:4] = False  # the wall around it
     lamp[lit] = lamp[lit].mean(axis=1, keepdims=True) * [0.30, 0.33, 0.36]  # the bulb is dead
     a[118:172, 84:132, :3] = lamp.clip(0, 255)
-    Image.fromarray(a, "RGBA").save(f"{SHUT}.png", optimize=True)
-    bumps.save(f"{SHUT}_n.png", optimize=True)
+    Image.fromarray(a, "RGBA").save(f"{target}.png", optimize=True)
+    bumps.save(f"{target}_n.png", optimize=True)
 
 
 def pump():
@@ -132,5 +135,6 @@ def pump():
 
 
 if __name__ == "__main__":
-    stairwell()
+    stairwell(SHUT, True)
+    stairwell(CARE, False)
     pump()

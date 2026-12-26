@@ -30,7 +30,7 @@ static func problems(r: Dictionary, skin := "") -> PackedStringArray:
 
 
 ## 走路是角色設定、步子本來就小的角色（原因寫在這裡，不放寬門檻）。
-const SHORT_STEPS := {"ah_po": "阿婆是老人家，走路小步是角色設定"}
+const SHORT_STEPS := {"ah_po": "阿婆是老人家，走路小步是角色設定", "thorn_mother": "棘的母親久坐體弱，要人扶著小步走"}
 ## 主角凜（NE-481）：她的站姿本來就是定案的持槍半蹲（站著時骨盆約 0.77 L、膝約 49 度），走路的門檻改成「不低於她自己的站姿」：
 ## 骨盆不比站姿低超過 PROTAGONIST_HIP_SLACK、膝蓋不比站姿多彎超過 PROTAGONIST_KNEE_SLACK；小跑段（PROTAGONIST_JOG）的骨盆另外不得低於滿速跑（0.68 L）。
 const PROTAGONIST := "rin"

@@ -180,7 +180,7 @@
    - 錢不夠不會卡住：她留在原處，有人照看，之後隨時可以回來。
 7. **M6 的記憶**（6.10 之後可選）：用什麼形式給（記憶片、物品、對話）。**暫定、可推翻（2026-12-22，NE-571）：用物品給。** 陪老 K 坐過以後，廚房矮桌的砧板上有切好的紅蘿蔔，凜去看才會想起，不看也不影響任何進度。理由：這段記憶講的就是切紅蘿蔔，東西在眼前比多做一種收藏介面清楚；《Gone Home》《What Remains of Edith Finch》也是讓玩家自己走過去看東西，才帶出一段往事（[Gone Home 的設計限制](https://www.gamedeveloper.com/design/how-i-gone-home-i-s-design-constraints-lead-to-a-powerful-story)、[Edith Finch 的分析](https://dl.digra.org/index.php/dl/article/download/2943/2927/2986)）。這兩篇談的是整體做法，沒有直接比較「物品」和「收藏品」哪個好。M1～M5 還沒有共用的記憶收藏；日後要做的話，這一段可以搬過去。
 8. **章末條件**：第六章在 6.10 當舖收束就結束，還是要等 6.12 B10 登記；劇本說玩家可以留在當舖、下次經過廣播站再登記。**暫定、可推翻（2026-12-22，NE-572）：主線在 6.10 結束，B10 登記是可做可不做的支線。** 理由：劇本自己寫了可以留在當舖、下次再登記；6.10 是這一章情緒的收尾，後面再要玩家跑一趟廣播站會把它沖淡。支線不急、錯過不罰，也是常見的節奏做法（[支線的節奏](https://pulsegeek.com/articles/pace-side-quests-without-derailing-the-plot)、[不能回頭的點對設計的影響](https://www.gamedeveloper.com/design/points-of-no-returns-and-their-impact-on-game-design)）。主線負責人 2026-12-24 定案：6.10 做完播結尾和章末畫面，之後回到世界，支線照樣能做（ST-86）。第七章開工時讀 `ch6_counter_care_done`。
-9. **棘的母親**：劇本沒有名字與外觀。卡住 NE-566 的母親部分。
+9. **棘的母親**：劇本沒有名字與外觀。**已定（2026-12-25，使用者交給我們決定）：南，68 歲**，外觀與生平見 [CHARACTERS.md](CHARACTERS.md) 3.9，名字的由來見 [NAMES.md](NAMES.md)。
 
 ## 台詞的場景編號與說話者
 
@@ -188,7 +188,7 @@ ST-73 先把 6.06～6.12 已有逐字稿的台詞譯好、寫好配音情境。�
 
 | 劇本 | 場景編號開頭 | 新的說話者（中／英／日） |
 |---|---|---|
-| 6.06 | `ch6_t_roof_` | 棘／Thorn／棘（[NAMES.md](NAMES.md)）；棘的母親的名牌等第 9 題 |
+| 6.06 | `ch6_t_roof_` | 棘／Thorn／棘（[NAMES.md](NAMES.md)）；棘的母親的名牌就寫「棘的母親」／Thorn's Mother／棘の母 |
 | 6.07 | `ch6_t_broadcast_result` | 排隊的女人／Woman in Line／列に並ぶ女性 |
 | 6.08 | `ch6_t_shen_call` | 接線提示／Line Notice／回線案内 |
 | 6.09 | `ch6_t_bath_` | — |

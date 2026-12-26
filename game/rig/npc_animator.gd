@@ -1085,10 +1085,14 @@ func _feet_of(def: Dictionary) -> Dictionary:
 
 
 ## 坐姿的高度照共用資料，兩腳前後的位置照這個人自己的習慣。
+## 這個姿勢另外畫的鞋比站著時厚的話，寫 <姿勢>_sole（大腿長的倍數）：腳踝和骨盆一起抬高這麼多，鞋底才剛好踩地。
 func _with_own_feet(posture: StringName, shared: Dictionary) -> Dictionary:
 	if not _leg_feet.has(posture):
 		var own := shared.duplicate(true)
 		own["x"] = SoftBody.numbers(_own_feet, String(posture), shared.get("x", [0.0, 0.0]), "feet", _rig.skin_id)
+		var sole := _num(_own_feet, String(posture) + "_sole", 0.0)
+		own["ankle_up"] = _num(own, "ankle_up", 0.0) + sole
+		own["sag"] = _num(own, "sag", 0.0) - sole * _rig.rest(&"leg_front_lower").length() / _leg_length
 		_leg_feet[posture] = own
 	return _leg_feet[posture]
 

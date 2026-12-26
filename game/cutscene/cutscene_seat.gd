@@ -64,7 +64,7 @@ static func measure(actor: CutsceneActor, holder: Node2D) -> Dictionary:
 	var rear := span.x if actor.facing >= 0 else span.y
 	var sole := Vector2(0.0, -INF)
 	for part: Variant in parts if parts is Array else []:
-		if part is Node2D and (part as Node2D).is_visible_in_tree() and String((part as Node2D).name).begins_with("foot"):
+		if part is Node2D and (part as Node2D).is_visible_in_tree() and (String((part as Node2D).name).begins_with("foot") or String((part as Node2D).name).contains("__foot")):
 			var point := _lowest(part as Node2D, holder)
 			if point.is_finite() and point.y > sole.y:
 				sole = point

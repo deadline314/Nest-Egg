@@ -255,13 +255,14 @@ def roof():
     room.stand(59, "⤉")
     # 檢修梯從女兒牆外側爬上來，屋頂這邊只看得到冒出牆頭的梯頂（原本整截梯子立在屋頂中間，上下都沒接到東西）；燈由琥珀轉白＝打開了（prop_reactions.json）
     room.prop("broadcast_roof__ladder_head", 59, y=18, dx=4.8, dy=-8, support="roof", react="ch6_roof_ladder")
-    # 角落的玻璃隔間：護欄、底座上的錨椅、後方封死的照護出口（另一座樓梯間）。
+    # 角落的玻璃隔間：護欄、底座上的錨椅、後方關著的照護出口（另一座樓梯間）。
     room.prop("broadcast_roof__roof_railing", 61)
     room.block(66, 71, 19, 19)
     room.region(66, 71, 19, 19, "steel_plate")       # 錨椅的底座
     room.prop("broadcast_roof__puddle_door", 77)      # 照護出口門前的積水
     room.prop("broadcast_roof__glass_dome_chair", 68, y=18, support="ground")
-    room.prop("common__stairwell_hut_shut", 73, flip=True)   # 不能進：門釘死、沒有燈（BG-165）
+    room.prop("broadcast_roof__chair_step", 72)       # 半個台高的踏階：看護扶著母親從這裡下來（NE-567）
+    room.prop("broadcast_roof__care_door", 73, flip=True)   # 平常關著、沒有燈（BG-165）；看護出來時換成亮著的門（NE-567）
     # 安全站點：斷開復原連線（NE-560），不在戰區裡；和前面那段一模一樣的護欄與雨衣拿掉（BG-140）。
     room.prop("broadcast_roof__sparking_box", 83)
     room.zone(0, "alley_calm")
