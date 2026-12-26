@@ -1,27 +1,36 @@
 {
-"note": "標題畫面（NE-674）。座標都是底圖的像素（canvas）；layers 由後往前。人的 neck、head_degrees、rise、sway 是動作的幅度。window_items：存檔裡有那個旗標，東西就擺在櫥窗裡。",
-"canvas": [2752, 1536],
-"push": {"at": [2020, 840], "zoom": 1.4, "seconds": 1.9},
-"sea": [0, 964, 864, 1122],
-"ground": 1284,
-"rain": {"rain": 0.42, "opacity": 0.2, "wind": -0.12, "gust": 0.4, "floor": 318, "shelters": [{"x": [462, 637], "top": 101, "drip": "edge"}]},
-"sign": {"text": "什麼都收，不收命", "center": [2366, 387], "size": 16, "color": "f0b25e", "lamp": 2},
-"lamps": [
-{"at": [1732, 920], "radius": 420, "dip": 0.10},
-{"at": [2378, 566], "radius": 520, "dip": 0.12},
-{"at": [2366, 387], "radius": 460, "dip": 0.16}
-],
-"layers": [
-{"id": "base", "art": "res://art/title/base.webp", "at": [0, 0], "size": [2752, 1536]},
-{"id": "oldk", "art": "res://art/title/oldk.png", "at": [1504, 768], "size": [256, 256], "weights": "res://art/title/oldk_move.png",
- "neck": [120, 112], "head_degrees": 3.0, "rise": 2.0, "sway": 2.0, "breath": 5.6},
-{"id": "window_items"},
-{"id": "bars", "art": "res://art/title/bars.png", "at": [1036, 612], "size": [859, 425]},
-{"id": "rin_shadow", "art": "res://art/title/rin_shadow.png", "at": [1866, 586], "size": [400, 860]},
-{"id": "rin", "art": "res://art/title/rin.png", "at": [1920, 624], "size": [288, 768], "weights": "res://art/title/rin_move.png",
- "neck": [172, 150], "head_degrees": 2.2, "rise": 3.0, "sway": 4.0, "breath": 4.0}
-],
-"window_items": [
-{"id": "soup_ticket", "flag": "ch1_ticket_pawned", "art": "res://art/items/icons/doc_flyer_hd.png", "at": [1280, 936], "size": [56, 56], "tint": "b98a52"}
+"note": "主選單「天光」（NE-674）。holds：槍握在哪（以前肩為準的骨架單位，x 往面向的方向、y 往下）、朝哪（度，0 朝前、90 朝下、負的朝上）。acts：凜的動作，t 是秒；fore 後手扶護木、bolt 拉槍機、pocket 插口袋、shield 舉手擋光，都是 0～1；head、chest 是度，負的往上抬。weight 0 的只在有事時做。needs：long 要長槍、gun 要有槍。poles：會晃的天線（底圖像素：左、右、頂、底）。",
+"home": [336.7, 287.4],
+"rain": {"rain": 0.3, "opacity": 0.15, "wind": -0.1, "gust": 0.4, "color": "9fb2ac"},
+"poles": [[288, 310, 560, 646], [221, 231, 625, 684], [312, 326, 614, 646], [1186, 1208, 544, 604], [1284, 1300, 546, 604], [1126, 1140, 604, 648]],
+"traffic": {"first": 14, "every": [40, 70]},
+"holds": {
+ "low": {"gun": [1.5, 18.0], "angle": 66},
+ "lift": {"gun": [8.5, 9.0], "angle": -20},
+ "shoulder": {"gun": [10.2, 1.2], "angle": -145},
+ "over": {"gun": [-3.0, -9.5], "angle": -246},
+ "past": {"gun": [9.5, -1.0], "angle": -290},
+ "pocket": {"gun": [4.6, 8.6], "angle": -318},
+ "check": {"gun": [6.0, 8.5], "angle": -12},
+ "tilt": {"gun": [6.5, 7.5], "angle": -34},
+ "knee": {"gun": [6.0, 11.0], "angle": 20}
+},
+"acts": [
+{"id": "pocket", "weight": 3, "needs": "long", "keys": [
+ {"t": 0.0, "head": 6, "chest": 2}, {"t": 0.2, "hold": "lift"}, {"t": 0.5, "hold": "shoulder", "chest": -2}, {"t": 0.8, "hold": "over", "head": 8}, {"t": 1.25, "slung": 1}, {"t": 1.5, "hold": "past", "chest": 0}, {"t": 1.75, "hold": "pocket", "head": -2},
+ {"t": 3.4, "head": -9}, {"t": 6.6, "head": 7}, {"t": 9.2, "head": 3, "hold": "past"}, {"t": 9.45, "hold": "over", "chest": 3}, {"t": 9.95, "slung": 0}, {"t": 10.25, "hold": "shoulder", "chest": -2}, {"t": 10.55, "hold": "lift", "head": 0}, {"t": 10.85, "hold": "low", "chest": 0}, {"t": 11.8, "end": true}]},
+{"id": "shoulder", "weight": 3, "needs": "long", "keys": [
+ {"t": 0.0, "chest": 3, "head": 4}, {"t": 0.18, "hold": "lift", "chest": -2}, {"t": 0.5, "hold": "shoulder", "head": -5}, {"t": 5.0, "head": 6}, {"t": 7.6, "head": 0},
+ {"t": 8.4, "hold": "lift"}, {"t": 8.75, "hold": "low", "chest": 0}, {"t": 9.6, "end": true}]},
+{"id": "crouch", "weight": 2, "keys": [
+ {"t": 0.0, "head": 12}, {"t": 0.35, "pose": "crouch", "hold": "knee"}, {"t": 1.4, "head": 20, "fore": 1}, {"t": 4.2, "head": 10}, {"t": 6.4, "head": 22}, {"t": 8.8, "fore": 0, "head": 0},
+ {"t": 9.0, "pose": "stand_easy"}, {"t": 9.5, "hold": "low"}, {"t": 10.6, "end": true}]},
+{"id": "check", "weight": 3, "needs": "gun", "keys": [
+ {"t": 0.0, "head": 10}, {"t": 0.12, "hold": "check", "fore": 1}, {"t": 0.9, "head": 20, "chest": 5}, {"t": 2.2, "hold": "tilt"}, {"t": 3.3, "hold": "check"}, {"t": 3.6, "fore": 0, "bolt": 1}, {"t": 4.15, "bolt": 0, "fore": 1, "chest": -1},
+ {"t": 4.9, "fore": 0, "head": -3}, {"t": 5.1, "hold": "lift", "chest": 0}, {"t": 5.35, "hold": "low"}, {"t": 6.3, "head": 0}, {"t": 6.8, "end": true}]},
+{"id": "look_up", "weight": 0, "keys": [
+ {"t": 0.0, "head": -12}, {"t": 0.8, "head": -30, "chest": -5}, {"t": 7.0, "head": -36, "chest": -7}, {"t": 12.5, "head": -24, "chest": -4}, {"t": 15.0, "head": -8}, {"t": 16.0, "head": 0, "chest": 0}, {"t": 17.0, "end": true}]},
+{"id": "look_away", "weight": 0, "keys": [
+ {"t": 0.0, "head": 16, "chest": 5}, {"t": 0.1, "shield": 1}, {"t": 1.7, "shield": 0, "head": 8}, {"t": 2.6, "head": 0, "chest": 0}, {"t": 3.2, "end": true}]}
 ]
 }

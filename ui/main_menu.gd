@@ -1,10 +1,9 @@
 class_name MainMenu
 extends Control
-## 主選單：左邊的選項、難度選擇，背景是雨夜的當舖（TitleScene，NE-674）。
+## 主選單：左邊的選項、難度選擇，背景是沉下去的城市和照到屋頂的天光（TitleScene，NE-674）。
 ## 每個選項都有一句重點說明（游標或焦點移上去時顯示在選單下方，同時是 tooltip）。
-## 版面（NE-592）：左上是遊戲名與中文副標；選項由上往下排成一列，第一項（開始或繼續）字最大，選到時左邊一條細線。
-## 選項只佔左邊的海面，不壓到招牌、櫥窗和人；版本號是右下角一行小字。
-## 按下出發後選項淡掉，鏡頭往櫥窗推近，推到一半交給轉場接開場。
+## 版面：左上是手繪的片名，選項由上往下排成一列，第一項（繼續或新遊戲）字最大；選到的變亮、底下一筆手繪的線。
+## 按下繼續或出發後選項淡掉，凜跑向天光、跳下屋頂，跳出去時交給轉場。
 
 signal start_requested(difficulty: DifficultyData)
 signal quit_requested
@@ -13,30 +12,29 @@ var continue_available := false
 ## 接續存檔所在的區域（LevelData 路徑）；空白時「繼續遊戲」的說明不帶地名。
 var continue_level := ""
 var overwrite_required := false
-## 接續存檔裡的劇情旗標：櫥窗照它擺東西。
-var progress_flags: Dictionary = {}
+## 接續的存檔：凜照裡面的生命與武器穿戴。
+var continue_data: Dictionary = {}
 var save_notice := ""
 var _overwrite_dialog: RunOverwritePrompt
 var _continue_button: Button
 
 const VERSION_TEXT := "DEMO 0.1"
-## 推近做到幾成時開始轉場；轉場沒有接手（例如正忙）的話，過 RETURN_AFTER 秒選單回來。
-const HAND_OVER := 0.5
+## 轉場沒有接手（例如正忙）的話，凜跳出去後過這麼多秒選單回來。
 const RETURN_AFTER := 2.0
 const DIFFICULTY_DIM := Color(0.42, 0.42, 0.48)
 ## 選項的左上角、寬度，以及第一項與其他項的字級。
-const LIST_AT := Vector2(20, 106)
-const LIST_WIDTH := 176.0
-const HERO_SIZE := 24
-const ROW_SIZE := 16
-const TITLE_SIZE := 60
-const TITLE_AT := Vector2(30, 18)
+const LIST_AT := Vector2(47, 143)
+const LIST_WIDTH := 170.0
+const HINT_Y := 307.0
+const HINT_WIDTH := 440.0
+const HERO_SIZE := 21
+const ROW_SIZE := 17
+const TITLE_AT := Vector2(46.4, 34.5)
 const CARD_SIZE := Vector2(184, 194)
 const COPY := {
-	"subtitle": ["巢中之卵", "巣の卵", ""],
-	"resume": ["繼續遊戲", "続きから", "Continue"],
+	"resume": ["繼續", "つづきから", "Continue"],
 	"resume_hint": ["從上次的存檔繼續。", "前回のセーブから続けます。", "Continue from your last save."],
-	"start": ["開始任務", "任務を始める", "Start mission"],
+	"start": ["新遊戲", "最初から", "New game"],
 	"start_hint": ["選難度，從頭開始", "難易度を選んで、最初から始めます。", "Pick a difficulty and start from the beginning."],
 	"codex": ["圖鑑", "図鑑", "Codex"],
 	"codex_hint": ["查看死法紀錄，重看過場。", "死に方の記録と、見たムービーを見返します。", "View your deaths and rewatch cutscenes."],
@@ -73,6 +71,8 @@ var _selected: DifficultyData
 var everything := false
 var _scene: TitleScene
 var _leaving := false
+## 凜跳出去之後要做的事（開始或繼續）。
+var _begin := Callable()
 var _ui: Control
 var _main_page: Control
 var _difficulty_page: Control
@@ -83,6 +83,7 @@ var _menu_focus: Button
 var _tags: Array[UiButton] = []
 var _confirm_button: Button
 var _dev_button: Button
+var _title: TitleLettering
 var _cards: Array[UiCard] = []
 var _menu_legend: KeyLegend
 var _difficulty_legend: KeyLegend
@@ -98,7 +99,7 @@ func _ready() -> void:
 	UiKit.set_cursor_visible(true)
 	Music.show_menu()
 	_scene = TitleScene.new()
-	_scene.flags = progress_flags
+	_dress_scene()
 	add_child(_scene)
 
 	var layer := CanvasLayer.new()
@@ -108,7 +109,6 @@ func _ready() -> void:
 	_ui.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_ui.theme = UiKit.theme()
 	layer.add_child(_ui)
-	_ui.add_child(_make_shade())
 	_build_main_page()
 	_build_difficulty_page()
 	InputBindings.bindings_changed.connect(_refresh_legends)
@@ -117,7 +117,14 @@ func _ready() -> void:
 	(_continue_button if _continue_button != null else _start_button).grab_focus.call_deferred()
 
 
+func _process(_delta: float) -> void:
+	_title.follow(_scene.day)
+
+
 func _unhandled_input(event: InputEvent) -> void:
+	if _leaving and event.is_action_pressed(&"ui_accept"):
+		_hand_over()
+		return
 	if not _leaving and _difficulty_page.visible and event.is_action_pressed(&"ui_cancel"):
 		_show_page(_main_page)
 		_start_button.grab_focus()
@@ -128,41 +135,14 @@ func _unhandled_input(event: InputEvent) -> void:
 # 版面
 # ---------------------------------------------------------------------------
 
-func _make_shade() -> Control:
-	# 左側淡淡一層暗色：海面本來就暗，只壓住窗光和水光，字讀得清楚、景還看得到。
-	var dark := UiStyle.color(&"panel").darkened(0.5)
-	var gradient := Gradient.new()
-	gradient.colors = PackedColorArray([Color(dark, 0.5), Color(dark, 0.4), Color(dark, 0.0)])
-	gradient.offsets = PackedFloat32Array([0.0, 0.44, 1.0])
-	var tex := GradientTexture2D.new()
-	tex.gradient = gradient
-	tex.fill_from = Vector2(0, 0)
-	tex.fill_to = Vector2(1, 0)
-	tex.width = 256
-	tex.height = 4
-	var rect := TextureRect.new()
-	rect.texture = tex
-	rect.stretch_mode = TextureRect.STRETCH_SCALE
-	rect.set_anchors_preset(Control.PRESET_FULL_RECT)
-	rect.anchor_right = 0.36
-	rect.offset_right = 0.0
-	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	return rect
-
-
 func _build_main_page() -> void:
 	_main_page = Control.new()
 	_main_page.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_ui.add_child(_main_page)
-	UiSelector.attach(_main_page)
 
-	var title := UiKit.pixel("NEST EGG", TITLE_SIZE, UiStyle.color(&"accent"))
-	title.material = UiStyle.title_material()
-	title.position = TITLE_AT
-	_main_page.add_child(title)
-	var subtitle := UiKit.pixel(_text("subtitle"), 12)
-	subtitle.position = Vector2(TITLE_AT.x + 2.0, 88)
-	_main_page.add_child(subtitle)
+	_title = TitleLettering.new()
+	_title.position = TITLE_AT
+	_main_page.add_child(_title)
 
 	_menu_list = VBoxContainer.new()
 	_menu_list.position = LIST_AT
@@ -171,7 +151,7 @@ func _build_main_page() -> void:
 	_main_page.add_child(_menu_list)
 	if continue_available:
 		# 接續存檔的說明講出會回到哪一章、哪個地點（章節名只在這類地方出現）。
-		_continue_button = _menu_button(_text("resume"), continue_requested.emit, PlaceNames.resume_line(continue_level, Story.language))
+		_continue_button = _menu_button(_text("resume"), _depart.bind(continue_requested.emit), PlaceNames.resume_line(continue_level, Story.language))
 	_start_button = _menu_button(_text("start"), _open_difficulty, _text("start_hint"))
 	_menu_button(_text("codex"), _open_codex, _text("codex_hint"))
 	_menu_button(_text("settings"), _open_settings, _text("settings_hint"))
@@ -179,12 +159,10 @@ func _build_main_page() -> void:
 	_link_focus(_tags)
 
 	_hint = UiKit.label("", UiKit.FS_BODY, UiStyle.color(&"muted"))
-	_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # 地名長的語言換行，不把選項撐到牆上
-	var hint_box := MarginContainer.new()
-	hint_box.add_theme_constant_override(&"margin_left", int(UiTheme.ROW_PADDING.x))
-	hint_box.add_theme_constant_override(&"margin_top", 0)  # 放大字又換行時也不壓到下面的按鍵說明
-	hint_box.add_child(_hint)
-	_menu_list.add_child(hint_box)
+	_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_hint.position = Vector2(LIST_AT.x + TitleOption.PAD.x, HINT_Y)  # 寫在屋頂下面的暗處，不壓到屋頂的邊
+	_hint.size.x = HINT_WIDTH
+	_main_page.add_child(_hint)
 	if not save_notice.is_empty():
 		var notice_panel := PanelContainer.new()
 		notice_panel.theme_type_variation = &"TooltipPanel"
@@ -197,7 +175,7 @@ func _build_main_page() -> void:
 		notice_panel.add_child(notice)
 
 	_menu_legend = _add_legend(_main_page)
-	_menu_legend.position = Vector2(TITLE_AT.x + 2.0, 332)
+	_menu_legend.position = Vector2(LIST_AT.x + 3.0, 332)
 	# 發行版標出收錄範圍，玩家一眼知道這份程式玩到哪一章；存檔也依此分開保存。
 	var edition := CampaignEdition.current()
 	var version_text := VERSION_TEXT if edition.development else "%s　%s" % [edition.version if not edition.version.is_empty() else VERSION_TEXT, edition.title(Story.language)]
@@ -207,7 +185,7 @@ func _build_main_page() -> void:
 	version.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT, Control.PRESET_MODE_MINSIZE, 10)
 	_build_dev_entry()
 
-	UiMotion.stagger_in([title, subtitle] + _tags)
+	UiMotion.stagger_in(_tags)
 
 
 ## 編輯器與除錯版才有的開發工具入口：不依賴 F5 能不能送到遊戲視窗（編輯器可能先攔走 F5）。
@@ -228,8 +206,10 @@ func _build_dev_entry() -> void:
 
 ## 加一個選項；第一個是主要動作，字大一級。
 func _menu_button(text: String, on_pressed: Callable, tooltip: String) -> UiButton:
-	var b := UiKit.button(text, on_pressed, tooltip) as UiButton
-	b.make_nav(HERO_SIZE if _tags.is_empty() else ROW_SIZE)
+	var b := TitleOption.new(HERO_SIZE if _tags.is_empty() else ROW_SIZE)
+	b.text = text
+	b.tooltip_text = tooltip
+	b.pressed.connect(on_pressed)
 	_menu_list.add_child(b)
 	_tags.append(b)
 	_bind_menu_highlight(b)
@@ -409,34 +389,60 @@ func _on_back() -> void:
 
 func _on_start() -> void:
 	if not overwrite_required:
-		_depart()
+		_start_run()
 		return
 	if is_instance_valid(_overwrite_dialog):
 		return
 	_overwrite_dialog = RunOverwritePrompt.new()
-	_overwrite_dialog.confirmed.connect(_depart)
+	_overwrite_dialog.confirmed.connect(_start_run)
 	UiOverlay.open(_ui, _overwrite_dialog)
 
 
-## 選項淡掉，鏡頭往櫥窗推近，推到一半開始轉場。「減少介面動態」時直接開始。
-func _depart() -> void:
+func _start_run() -> void:
+	_depart(func() -> void: start_requested.emit(_selected))
+
+
+## 選項淡掉，凜跳下屋頂，跳出去時開始轉場（進場後才離開選單）。「減少介面動態」時直接開始；路上再按一次確認就不等了。
+func _depart(begin: Callable) -> void:
 	if _leaving:
 		return
 	if Settings.get_reduce_ui_motion():
-		start_requested.emit(_selected)
+		begin.call()
 		return
 	_leaving = true
+	_begin = begin
 	get_viewport().gui_release_focus()
 	_ui.process_mode = Node.PROCESS_MODE_DISABLED
-	var seconds := _scene.push_seconds()
 	_dim_scene(Color.WHITE)
 	create_tween().tween_property(_ui, "modulate:a", 0.0, 0.3)
-	create_tween().tween_method(_scene.push, 0.0, 1.0, seconds).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	var hand_over := create_tween()
-	hand_over.tween_interval(seconds * HAND_OVER)
-	hand_over.tween_callback(func() -> void: start_requested.emit(_selected))
-	hand_over.tween_interval(seconds * (1.0 - HAND_OVER) + RETURN_AFTER)
-	hand_over.tween_callback(_stay)
+	_scene.departed.connect(_hand_over, CONNECT_ONE_SHOT)
+	_scene.depart()
+
+
+func _hand_over() -> void:
+	if not _begin.is_valid():
+		return
+	var begin := _begin
+	_begin = Callable()
+	begin.call()
+	create_tween().tween_callback(_stay).set_delay(RETURN_AFTER)
+
+
+## 凜照存檔的樣子：生命剩幾成（衣服破損）、手上拿的槍；拿的不是槍就換身上有的那把。
+func _dress_scene() -> void:
+	var runtime: Dictionary = continue_data.get("runtime", {}) if continue_data.get("runtime") is Dictionary else {}
+	var ratio := 1.0
+	var difficulty := load(str(continue_data.get("difficulty", ""))) as DifficultyData if ResourceLoader.exists(str(continue_data.get("difficulty", ""))) else null
+	if difficulty != null and runtime.has("health"):
+		ratio = clampf(float(runtime["health"]) / maxf(1.0, difficulty.player_max_health), 0.05, 1.0)
+	var tuning := load(Loadout.TUNING_PATH) as PlayerTuning
+	var carried := Loadout.new()
+	carried.restore(runtime.get("loadout", {}) if runtime.get("loadout") is Dictionary else {}, tuning.default_weapon if tuning != null else null)
+	var held: Array[WeaponData] = [carried.active_weapon()]
+	for slot in carried.slot_count():
+		held.append(carried.weapon_in(slot))
+	var guns := held.filter(func(weapon: WeaponData) -> bool: return weapon != null and not weapon.is_melee() and not weapon.visual_id.is_empty())
+	_scene.dress(ratio, (guns[0] as WeaponData).visual_id if not guns.is_empty() else "")
 
 
 func _dim_scene(tint: Color) -> void:
@@ -448,11 +454,11 @@ func _stay() -> void:
 	if Transition.is_active():
 		return
 	_leaving = false
-	_scene.push(0.0)
-	_dim_scene(DIFFICULTY_DIM)
+	_scene.stay()
+	_dim_scene(DIFFICULTY_DIM if _difficulty_page.visible else Color.WHITE)
 	_ui.modulate.a = 1.0
 	_ui.process_mode = Node.PROCESS_MODE_INHERIT
-	_confirm_button.grab_focus()
+	(_confirm_button if _difficulty_page.visible else _continue_button if _continue_button != null else _start_button).grab_focus()
 
 
 func _open_settings() -> void:

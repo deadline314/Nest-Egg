@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://wa6yxjmysshg"
-path="res://.godot/imported/rin_shadow.png-858046c0a11c0f11a30f5ca71be3f687.ctex"
+uid="uid://ddjfke1514fwe"
+path="res://.godot/imported/freighter_b.png-3ffd18176c2c18ae44782ed1e449d5e4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/title/rin_shadow.png"
-dest_files=["res://.godot/imported/rin_shadow.png-858046c0a11c0f11a30f5ca71be3f687.ctex"]
+source_file="res://art/title/freighter_b.png"
+dest_files=["res://.godot/imported/freighter_b.png-3ffd18176c2c18ae44782ed1e449d5e4.ctex"]
 
 [params]
 

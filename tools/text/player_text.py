@@ -77,7 +77,6 @@ VISIBLE = [
     ("data/difficulty/*.tres", "*", "ui"),
     ("data/release/*.json", "title", "ui"),
     ("data/ui/*.json", "zh", "ui"),
-    ("data/ui/title_scene.json", "text", "prompt"),
     ("ui/quest_*.gd", "*", "quest"),
     ("core/navigation/quest_map_index.gd", "*", "quest"),
     ("ui/place_names.gd", "*", "place"),

@@ -1,57 +1,114 @@
 extends RefCounted
-## 標題畫面的雨夜當舖（NE-674）：每一層的圖都在、兩個人不同時動、推近不拍到圖外、櫥窗照存檔擺東西、減少動態時不動。
+## 主選單的天光（NE-674）：每一層的圖都在、貨船真的把光擋住再放回來、船和動作都會輪到、
+## 凜跳出屋頂才交給轉場、減少動態時不動、選項缺字與筆畫。
 
 
 static func run(suite: TestSuite) -> void:
 	var motion := Settings.get_reduce_ui_motion()
 	Settings.set_reduce_ui_motion(false)
-	var data := TitleScene._read()
-	var item: Dictionary = data["window_items"][0]
-	var bare := await _open(suite, {})
-	var full := await _open(suite, {item["flag"]: true})
-	suite.check(full._art.get_child_count() == bare._art.get_child_count() + 1 and bare._art.get_child_count() == (data["layers"] as Array).size() - 1,
-			"every layer is drawn, and what was pawned is in the window only once the save says so")
-	bare.queue_free()
-
-	var seen: Dictionary[StringName, bool] = {}
-	var alone := true
-	var steady := true
-	for i in 3000:
-		full._process(0.1)
-		seen[full._act] = true
-		var busy := TitleScene.ACTS.keys().filter(func(id: StringName) -> bool: return full.act_amount(id) > 0.0)
-		alone = alone and busy.size() <= 1
-		for lamp in (data["lamps"] as Array).size():
-			steady = steady and full.lamp_level(lamp) >= 0.8 and full.lamp_level(lamp) <= 1.0
-	suite.check(alone and seen.size() == TitleScene.ACTS.size() + 1, "she looks up, he nods and moves his hand, never two at once, with pauses between")
-	suite.check(steady, "the lamps only dip a little")
-
-	var corner := full._art.position
-	var far := corner + TitleScene._point(data["canvas"], Vector2.ZERO) * full._art.scale
-	var inside := true
-	for i in 21:
-		full.push(i / 20.0)
-		var half := TitleScene.VIEW * 0.5 / full.camera.zoom.x
-		var from := full.camera.position - half
-		var to := full.camera.position + half
-		inside = inside and from.x >= corner.x - 0.01 and from.y >= corner.y - 0.01 and to.x <= far.x + 0.01 and to.y <= far.y + 0.01
-	suite.check(inside and full.camera.zoom.x > 1.2, "the push towards the window never shows past the edge of the picture")
+	seed(674)
+	var scene := TitleScene.new()
+	scene.dress(1.0, "rifle")
+	suite.runner.add_child(scene)
+	await suite.frames(2)
+	suite.check(scene.rin != null and scene.rin.has_rig() and scene.traffic != null, "the city, the roof and Rin are all there")
+	_ships(suite, scene)
+	_acts(suite, scene)
+	_beam(suite, scene)
+	_leave(suite, scene)
+	var tier := LightQuality.tier()
+	for wanted: int in [LightQuality.Tier.LOW, LightQuality.Tier.HIGH]:
+		Settings.set_light_quality(wanted)
+		scene._on_display_changed()
+		suite.check(scene._shaft.visible == (wanted == LightQuality.Tier.HIGH), "low quality leaves the light shaft out, high quality draws it")
+	Settings.set_light_quality(tier)
 
 	Settings.set_reduce_ui_motion(true)
-	var rin: ShaderMaterial = full._people["rin"]["material"]
-	var before: Array = [rin.get_shader_parameter(&"turn"), rin.get_shader_parameter(&"rise"), rin.get_shader_parameter(&"sway")]
-	for i in 50:
-		full._process(0.2)
-	suite.check(before == [rin.get_shader_parameter(&"turn"), rin.get_shader_parameter(&"rise"), rin.get_shader_parameter(&"sway")] and full.lamp_level(0) == 1.0,
-			"with reduced motion the people and the lamps stay still")
-	full.queue_free()
+	scene.stay()
+	scene._on_display_changed()
+	var before := [scene.day, scene.rin.at, scene.traffic.kind, scene.details.clock]
+	for i in 60:
+		scene._step(0.5)
+	suite.check(scene.day == 1.0 and [scene.day, scene.rin.at, scene.traffic.kind, scene.details.clock].slice(1) == before.slice(1) and not scene.traffic.visible, "with reduced motion nothing moves and no ship passes")
+	var gone := [0]
+	scene.departed.connect(func() -> void: gone[0] += 1)
+	scene.depart()
+	await suite.frames(2)
+	suite.check(gone[0] == 1, "with reduced motion leaving does not wait for the jump")
+	scene.queue_free()
 	await suite.frames(2)
 	Settings.set_reduce_ui_motion(motion)
 
+	for key: String in ["resume", "start", "codex", "settings", "quit"]:
+		for text: String in MainMenu.COPY[key]:
+			for i in text.length():
+				suite.check(text[i] == " " or TitleOption.FACE.has_char(text.unicode_at(i)), "the menu font has every letter of %s (%s)" % [text, text[i]])
 
-static func _open(suite: TestSuite, flags: Dictionary) -> TitleScene:
-	var scene := TitleScene.new()
-	scene.flags = flags
-	suite.runner.add_child(scene)
-	await suite.frames(2)
-	return scene
+
+static func _ships(suite: TestSuite, scene: TitleScene) -> void:
+	var traffic := scene.traffic
+	for id: StringName in TitleTraffic.SHIPS:
+		for path: String in TitleTraffic.SHIPS[id]:
+			suite.check(ResourceLoader.exists(path), "ship picture %s" % path)
+	for i in 6:   # 兩個方向都要從頭到尾：暗下來、再亮回來
+		traffic.launch(&"freighter")
+		var darkest := 1.0
+		var seconds := 0.0
+		while traffic.kind != &"" and seconds < 90.0:
+			scene._step(0.1)
+			darkest = minf(darkest, scene.day)
+			seconds += 0.1
+		for j in 30:
+			scene._step(0.1)
+		suite.check(darkest < 0.35 and traffic.shade == 0.0 and seconds < 60.0, "the freighter takes the light away and gives it back (%.2f after %.0f s)" % [darkest, seconds])
+	suite.check(traffic.wait >= 36.0 and traffic.wait <= 70.0, "the next ship is 40 to 70 seconds away")
+
+
+static func _acts(suite: TestSuite, scene: TitleScene) -> void:
+	var rin := scene.rin
+	rin._end_act()
+	var seen: Dictionary[StringName, bool] = {}
+	var steady := true
+	var last := {}
+	for i in 6000:
+		rin._process(0.05)
+		seen[rin.act] = true
+		for key: StringName in TitleRin.FOLLOW:
+			steady = steady and is_finite(rin._values[key]) and absf(rin._values[key] - float(last.get(key, rin._values[key]))) < 6.0
+			last[key] = rin._values[key]
+	suite.check(seen.size() == 5 and steady, "she puts a hand in the pocket, shoulders the gun, squats, checks the gun and rests in between: %s" % [seen.keys()])
+	rin.carry("")
+	for i in 40:
+		rin._end_act()
+		rin.play()
+		suite.check(rin.act in [&"crouch"], "without a gun she only does what needs no gun")
+	rin.carry("rifle")
+	rin._end_act()
+
+
+static func _beam(suite: TestSuite, scene: TitleScene) -> void:
+	scene.rin.wait(100.0)
+	scene.traffic.launch(&"patrol")
+	var turned := false
+	var lit := 0.0
+	while scene.traffic.kind != &"":
+		scene._step(0.05)
+		lit = maxf(lit, scene.rin.spot)
+		turned = turned or scene.rin.act == &"look_away"
+	suite.check(turned and lit > 0.5, "the patrol boat's lamp crosses her and she turns her face away")
+	scene.rin._end_act()
+
+
+static func _leave(suite: TestSuite, scene: TitleScene) -> void:
+	var gone := [0]
+	scene.departed.connect(func() -> void: gone[0] += 1)
+	var top := scene.rin.home.y
+	var seconds := 0.0
+	scene.depart()
+	while gone[0] == 0 and seconds < 6.0:
+		scene.rin._process(0.02)
+		top = minf(top, scene.rin.at.y)
+		seconds += 0.02
+	suite.check(gone[0] == 1 and seconds < 3.2 and top < scene.rin.home.y - 15.0 and not scene.rin.visible, "she runs up, jumps and is gone behind the roof in %.1f s" % seconds)
+	scene.stay()
+	suite.check(scene.rin.visible and scene.rin.at == scene.rin.home and scene.rin.is_free(), "she is back in her place when the run did not start")

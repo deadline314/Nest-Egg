@@ -87,11 +87,14 @@ func _test_main_menu() -> void:
 	menu._cards[GameState.difficulties.size() - 1].pressed.emit()
 	menu._on_start()
 	menu._on_start()
-	check(started.is_empty(), "先推鏡頭，不是一按就換畫面")
-	await motion(menu._scene.push_seconds() * MainMenu.HAND_OVER + 0.3)
+	check(started.is_empty(), "凜先跳下屋頂，不是一按就換畫面")
+	for i in 200:
+		if not started.is_empty():
+			break
+		await motion(0.05)
 	check(started.size() == 1 and started[0] == hardcore, "選了哪張卡片就以那個難度開始，連按兩下也只開始一次")
-	await motion(menu._scene.push_seconds() + MainMenu.RETURN_AFTER)
-	check(menu._ui.modulate.a == 1.0 and menu._scene.camera.zoom == Vector2.ONE and menu._confirm_button.has_focus(), "沒有走成的話鏡頭和選項都回來")
+	await motion(MainMenu.RETURN_AFTER + 0.3)
+	check(menu._ui.modulate.a == 1.0 and menu._scene.rin.visible and menu._scene.rin.at == menu._scene.rin.home and menu._confirm_button.has_focus(), "沒有走成的話凜和選項都回來")
 	var back_event := InputEventAction.new()
 	back_event.action = &"ui_cancel"
 	back_event.pressed = true
@@ -155,8 +158,8 @@ func _test_title_mixed_input() -> void:
 	InputBindings._set_device(previous_pad, previous_device)
 
 
-## 主選單背景裡當舖的牆從這裡開始（畫面座標）。
-const WALL := 204.0
+## 主選單的選項只佔左邊的暗處，不碰到中間的樓和凜（畫面座標）。
+const WALL := 222.0
 
 
 func _test_title_language() -> void:
@@ -167,9 +170,9 @@ func _test_title_language() -> void:
 	var previous_device := InputBindings.active_device
 	Settings.set_ui_text_scale(1.2)
 	Settings.set_reduce_ui_motion(true)
-	for entry: Array in [["zh", "開始任務", "硬核", "檢查點回復生命　沒有"],
-			["ja", "任務を始める", "ハードコア", "チェックポイントで回復　なし"],
-			["en", "Start mission", "Hardcore", "Checkpoint healing: No"]]:
+	for entry: Array in [["zh", "新遊戲", "硬核", "檢查點回復生命　沒有"],
+			["ja", "最初から", "ハードコア", "チェックポイントで回復　なし"],
+			["en", "New game", "Hardcore", "Checkpoint healing: No"]]:
 		Story.language = entry[0]
 		InputBindings._set_device(false)
 		var menu := MainMenu.new()
@@ -178,14 +181,14 @@ func _test_title_language() -> void:
 		runner.add_child(menu)
 		await frames(4)
 		check(menu._continue_button.has_focus() and menu._menu_list.get_global_rect().end.x <= WALL and menu._hint.get_global_rect().end.y <= menu._menu_legend.get_global_rect().position.y,
-				"the place to continue from wraps instead of pushing the options onto the wall (%s, %.0f)" % [entry[0], menu._menu_list.get_global_rect().end.x])
+				"the place to continue from wraps instead of pushing the options over the city (%s, %.0f)" % [entry[0], menu._menu_list.get_global_rect().end.x])
 		menu._start_button.grab_focus()
 		check(menu._hint.get_global_rect().end.y <= menu._menu_legend.get_global_rect().position.y,
 				"at 120 percent with Continue, focus help has its own row " + entry[0])
 		var dev := menu._dev_button
-		check(dev == null or not dev.get_global_rect().intersects(menu._scene._sign.get_global_rect()) and dev.get_global_rect().end.x <= menu._ui.size.x + 0.5,
-				"at 120 percent the developer button stays on screen and off the shop sign " + entry[0])
-		check(menu._menu_list.get_global_rect().end.x <= WALL, "the options stay over the water, clear of the shop (%s, %.0f)" % [entry[0], menu._menu_list.get_global_rect().end.x])
+		check(dev == null or not dev.get_global_rect().intersects(menu._title.get_global_rect()) and dev.get_global_rect().end.x <= menu._ui.size.x + 0.5,
+				"at 120 percent the developer button stays on screen and off the title " + entry[0])
+		check(menu._menu_list.get_global_rect().end.x <= WALL, "the options stay in the dark on the left (%s, %.0f)" % [entry[0], menu._menu_list.get_global_rect().end.x])
 		check(menu._start_button.text == entry[1] and menu._hint.text == menu._start_button.tooltip_text,
 				"new game action and focus hint use the title language " + entry[0])
 		menu._open_difficulty()

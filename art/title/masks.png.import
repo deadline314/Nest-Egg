@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dun1th4tl88x5"
-path="res://.godot/imported/rin_move.png-cb05633aefed5db7b4a6226db73498fd.ctex"
+uid="uid://bwylbhh16tody"
+path="res://.godot/imported/masks.png-704eb1ce857529d5be7ca4b9c722f2f4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/title/rin_move.png"
-dest_files=["res://.godot/imported/rin_move.png-cb05633aefed5db7b4a6226db73498fd.ctex"]
+source_file="res://art/title/masks.png"
+dest_files=["res://.godot/imported/masks.png-704eb1ce857529d5be7ca4b9c722f2f4.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ch456sbotj05m"
-path="res://.godot/imported/bars.png-b249697cbd6bf11fbd9b8f9f62a514c2.ctex"
+uid="uid://blpxnqwwr6rbn"
+path="res://.godot/imported/roof.png-c4ee999042d9cacc004280a68748d2b4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/title/bars.png"
-dest_files=["res://.godot/imported/bars.png-b249697cbd6bf11fbd9b8f9f62a514c2.ctex"]
+source_file="res://art/title/roof.png"
+dest_files=["res://.godot/imported/roof.png-c4ee999042d9cacc004280a68748d2b4.ctex"]
 
 [params]
 

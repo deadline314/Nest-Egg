@@ -107,7 +107,7 @@ func _walk_flow() -> void:
 	_check(_focus() == menu._start_button, "new-game entry has visible initial focus")
 	await _button(JOY_BUTTON_DPAD_DOWN)
 	await _button(JOY_BUTTON_DPAD_UP)
-	if not await _focus_button("開始任務", JOY_BUTTON_DPAD_DOWN):
+	if not await _focus_button(MainMenu.COPY["start"][0], JOY_BUTTON_DPAD_DOWN):
 		return
 	await _shot("main-menu")
 	await _button(JOY_BUTTON_A)

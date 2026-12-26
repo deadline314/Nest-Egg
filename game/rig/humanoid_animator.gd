@@ -3387,7 +3387,7 @@ class SpringTune:
 
 func _update_springs(delta: float, v: Vector2, input: RigInput) -> void:
 	# 往前跑時向後飄；下落時被氣流往上掀；上升時下垂。
-	var trail := clampf(v.x / 220.0, -0.4, 1.0) * 0.9
+	var trail := clampf(v.x / 220.0, -0.4, 1.0) * 0.9 + input.breeze
 	var lift := clampf(v.y / 420.0, -0.3, 1.0) * 0.6
 	var wind := sin(_time * WIND_RATE) * WIND_AMOUNT
 	var steps := maxi(1, ceili(delta / (1.0 / 120.0)))

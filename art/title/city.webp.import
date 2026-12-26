@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d14u5ifu5b5mw"
-path="res://.godot/imported/rin.png-2d112f1dc96994ea79c5f55a39002d51.ctex"
+uid="uid://cvcw44qk5a16s"
+path="res://.godot/imported/city.webp-041de609d082b5d9742c14971d8e86e6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/title/rin.png"
-dest_files=["res://.godot/imported/rin.png-2d112f1dc96994ea79c5f55a39002d51.ctex"]
+source_file="res://art/title/city.webp"
+dest_files=["res://.godot/imported/city.webp-041de609d082b5d9742c14971d8e86e6.ctex"]
 
 [params]
 

@@ -197,13 +197,13 @@ func _open_main_menu() -> void:
 	menu.continue_level = str(_continue_data.get("level", ""))
 	menu.overwrite_required = _run_store.exists()
 	menu.save_notice = _save_notice(lineage)
-	menu.progress_flags = (_continue_data.get("story", {}) as Dictionary).get("flags", {})
+	menu.continue_data = _continue_data
 	for issue in _run_store.issues:
 		push_warning("[RunSave] %s" % issue)
 	menu.continue_requested.connect(_on_continue_requested, CONNECT_DEFERRED)
 	menu.start_requested.connect(func(difficulty: DifficultyData) -> void: _on_start_requested(difficulty, menu.everything), CONNECT_DEFERRED)
 	menu.quit_requested.connect(_quit, CONNECT_DEFERRED)
-	await _switch_to(menu, Transition.SYSTEM)
+	await _switch_to(menu, Transition.WORLD)
 
 
 ## 本版本自己的存檔優先；沒有時才找較舊累積版本的存檔接續（原檔保留）。
@@ -264,7 +264,7 @@ static func _edition_save_notice(edition: CampaignEdition, can_resume: bool) -> 
 func _on_start_requested(difficulty: DifficultyData, everything := false) -> void:
 	if _route_pending():
 		return
-	# 主選單的鏡頭正往櫥窗推近：用黑色淡出接開場，不用選單的掃描線。
+	# 凜正跳下屋頂：用黑色淡出接開場，不用選單的掃描線。
 	await _cover_route(Transition.WORLD, _start_run.bind(difficulty, everything))
 
 
@@ -291,7 +291,7 @@ func _start_run(difficulty: DifficultyData, everything := false) -> void:
 func _on_continue_requested() -> void:
 	if _route_pending():
 		return
-	await _cover_route(Transition.SYSTEM, _continue_run)
+	await _cover_route(Transition.WORLD, _continue_run)
 
 
 func _continue_run() -> void:

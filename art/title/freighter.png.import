@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://03abslmjc3qb"
-path="res://.godot/imported/base.webp-7420bb5249023350432cdfb652d11383.ctex"
+uid="uid://bu0t5xfy0aqtg"
+path="res://.godot/imported/freighter.png-4559c793936836194724166b4b7896c7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/title/base.webp"
-dest_files=["res://.godot/imported/base.webp-7420bb5249023350432cdfb652d11383.ctex"]
+source_file="res://art/title/freighter.png"
+dest_files=["res://.godot/imported/freighter.png-4559c793936836194724166b4b7896c7.ctex"]
 
 [params]
 

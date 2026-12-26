@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bcg54i2aqsgmy"
-path="res://.godot/imported/oldk.png-980d58b00a00f472bbabf9f21b33eaf1.ctex"
+uid="uid://di22stlxp4t4"
+path="res://.godot/imported/well.png-a2f2e2b5b28456a6610038ad5351c68e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/title/oldk.png"
-dest_files=["res://.godot/imported/oldk.png-980d58b00a00f472bbabf9f21b33eaf1.ctex"]
+source_file="res://art_src/title/well.png"
+dest_files=["res://.godot/imported/well.png-a2f2e2b5b28456a6610038ad5351c68e.ctex"]
 
 [params]
 
