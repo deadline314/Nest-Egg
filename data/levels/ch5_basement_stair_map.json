@@ -188,12 +188,12 @@
   ],
   "regions": [
     {"x0": 52, "x1": 87, "y0": 0, "y1": 12, "material": "brick_storey"},
-    {"x0": 96, "x1": 97, "y0": 19, "y1": 19, "material": "brick"},
     {"x0": 104, "x1": 105, "y0": 0, "y1": 20, "material": "brick"},
     {"x0": 50, "x1": 51, "y0": 0, "y1": 14, "material": "poured_concrete"},
     {"x0": 86, "x1": 87, "y0": 13, "y1": 19, "material": "poured_concrete"},
     {"x0": 64, "x1": 87, "y0": 18, "y1": 18, "material": "poured_concrete_warm"},
     {"x0": 96, "x1": 105, "y0": 18, "y1": 18, "material": "poured_concrete_warm"},
+    {"x0": 96, "x1": 97, "y0": 19, "y1": 19, "material": "poured_concrete_warm"},
     {"x0": 52, "x1": 63, "y0": 19, "y1": 23, "material": "brick_stairs", "stairs": true},
     {"x0": 124, "x1": 131, "y0": 29, "y1": 31, "material": "brick_stairs", "stairs": true},
     {"x0": 142, "x1": 149, "y0": 33, "y1": 35, "material": "brick_stairs", "stairs": true}

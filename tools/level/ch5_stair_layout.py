@@ -61,13 +61,13 @@ def _lights(alley):
 def _masonry(alley):
     """實心的地方是什麼做的：廚房那棟是紅磚，樓上有窗；樓板是水泥；樓梯是磚砌的外面抹水泥，踏面磨舊了。"""
     alley.region(52, 87, 0, 12, "brick_storey")
-    for x0, x1, y0, y1 in ((96, 97, 19, 19), (104, 105, 0, 20)):
-        alley.region(x0, x1, y0, y1, "brick")
+    alley.region(104, 105, 0, 20, "brick")
     # 隔開室內外的牆：後面的牆也是磚，同一種磚會看起來像一條影子，抹了水泥才看得出是一道牆。
     for x0, x1, y0, y1 in ((50, 51, 0, 14), (86, 87, 13, 19)):
         alley.region(x0, x1, y0, y1, "poured_concrete")
     alley.region(64, 87, 18, 18, "poured_concrete_warm")
     alley.region(96, 105, 18, 18, "poured_concrete_warm")
+    alley.region(96, 97, 19, 19, "poured_concrete_warm")   # 樑底下加厚的那一截，和樑是同一塊
     for x0, row, count in STEPS:
         alley.region(x0, x0 + count * 2 - 1, row + 1, row + count - 1, "brick_stairs", stairs=True)
 

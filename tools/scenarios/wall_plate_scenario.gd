@@ -43,8 +43,8 @@ func run() -> void:
 	for node: PropNode in get_tree().get_nodes_in_group(PropNode.GROUP):
 		var rect := Rect2(node.home, node.data.size)
 		var acts := not node.data.impacts.is_empty() or node.data.platform.size.x > 0.0 or node.find_children("*", "PropReaction", true, false).size() > 0
-		# 會掉、會晃、會依劇情搬走的，影子不能畫死在牆上
-		var stays := node.data.layer == PropData.Layer.BACK and node.find_children("*", "PropReaction", true, false).is_empty() \
+		# 會掉、會晃、會依劇情搬走或晚一點才出現的，影子不能畫死在牆上
+		var stays := node.visible and node.data.layer == PropData.Layer.BACK and node.find_children("*", "PropReaction", true, false).is_empty() \
 				and not node.data.impacts.has("swing") and not node.data.impacts.has("hang")
 		props.append({"stays": stays, "id": String(node.data.id), "texture": node.data.texture, "rect": [rect.position.x, rect.position.y, rect.size.x, rect.size.y], "flip": node.flip, "acts": acts})
 		if acts:
