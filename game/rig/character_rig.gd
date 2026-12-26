@@ -49,6 +49,8 @@ var _glow_items: Array[CanvasItem] = []
 var _glow_bases: Array[Color] = []
 ## 用敵人的補光倍率（LightKit.enemy_fill）而不是主角的；敵人的骨架設成 true。
 var use_enemy_fill := false
+## 這個人的補光再乘幾倍（NpcData.light_gain）。
+var light_gain := 1.0
 var animator: HumanoidAnimator  # 或它的子類別（NpcAnimator）
 ## 轉身的演出（NE-590）；null＝翻面就翻面。用 enable_turn() 打開，並在每格最後呼叫 present_turn()。
 var turn: RigTurn
@@ -513,7 +515,7 @@ func out_of_view(margin: float) -> bool:
 
 
 func _follow_lighting() -> void:
-	_apply_fill((LightKit.enemy_fill if use_enemy_fill else LightKit.character_fill) if use_level_lighting else 1.0)
+	_apply_fill((LightKit.enemy_fill if use_enemy_fill else LightKit.character_fill) * light_gain if use_level_lighting else 1.0)
 	if not use_level_lighting:
 		_apply_light_cap(LightKit.character_light_cap_for(_local_ambient_luma, 1.0))
 	elif is_inside_tree():

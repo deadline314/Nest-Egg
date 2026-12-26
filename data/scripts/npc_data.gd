@@ -61,6 +61,8 @@ const MAX_OFFSET := 8.0
 @export var hand_rests_loop: StringName = &""
 ## 一直維持的表情（角色外觀 eye_states.expressions 的名稱）；空白＝平常的臉。
 @export var expression: StringName = &""
+## 身上的光比場景給的亮幾倍（1～1.6）：衣服跟背後的牆太像的人，才不會糊在一起。只調光，不換顏色。
+@export var light_gain := 1.0
 ## 登場前先讓待機動作走幾秒：站在一起的人才不會同一個拍子。
 @export var start_phase := 0.0
 ## 站位微調（像素，半格以內）：人與人的間距不必是整格。
@@ -158,6 +160,8 @@ func validate() -> PackedStringArray:
 		problems.append("人物 %s 缺少名稱" % id)
 	if talks.is_empty() and not bystander:
 		problems.append("人物 %s 沒有任何對話" % id)
+	if light_gain < 1.0 or light_gain > 1.6:
+		problems.append("人物 %s 的 light_gain 要在 1～1.6" % id)
 	if facing != -1 and facing != 1:
 		problems.append("人物 %s 的面向必須是 -1 或 1" % id)
 	if not CutsceneActor.POSES.has(String(pose)):

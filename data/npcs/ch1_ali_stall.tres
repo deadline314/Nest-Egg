@@ -29,6 +29,7 @@ id = &"ch1_ali_stall"
 display_name = "阿梨"
 speaker = "ali"
 rig_id = "ali"
+light_gain = 1.4
 spawn_requires_flag = &"ch1_lounge_evening_done"
 loop = &"stir"
 facing = -1

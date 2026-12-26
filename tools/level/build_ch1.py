@@ -1549,9 +1549,9 @@ NPCS = {
                       talks=[('ch1_dispatch_brief', 0)]),
     # 阿梨說完今晚的話就收店去門外麵攤：館內與麵攤不會同時有兩個阿梨。
     'ch1_ali_lounge': dict(name='阿梨', speaker='ali', rig='ali', loop='wipe_hands', facing=-1, prompt='{interact} 和阿梨說話',
-                           talks=[('ch1_dispatch_ali_lounge', 0)], spawn_unless_flag='ch1_ali_walked_out', keep_talking_flag='ch1_met_ali'),
+                           talks=[('ch1_dispatch_ali_lounge', 0)], spawn_unless_flag='ch1_ali_walked_out', keep_talking_flag='ch1_met_ali', light_gain=1.4),
     'ch1_ali_stall': dict(name='阿梨', speaker='ali', rig='ali', loop='stir', facing=-1, prompt='{interact} 和阿梨說話',
-                          talks=[('ch1_dispatch_ali_stall', 0)], spawn_requires_flag='ch1_lounge_evening_done'),
+                          talks=[('ch1_dispatch_ali_stall', 0)], spawn_requires_flag='ch1_lounge_evening_done', light_gain=1.4),
     # 物件（kind=1）：玩家按互動鍵讀或使用，台詞由分派場景依進度挑選。
     'ch1_handoff_cabinet': dict(name='委託交接櫃', speaker='terminal', rig='', loop='', facing=1, kind=1,
                                 prompt='{interact} 打開委託交接櫃', talks=[('ch1_dispatch_cabinet', 0)]),
@@ -1675,6 +1675,8 @@ def write_npc_files():
             lines += [f'pose_before_flag = &"{n["pose_before_flag"]}"', f'pose_before = &"{n["pose_before"]}"']
         if n.get('rig_before_flag'):  # 旗標寫入前用 rig_before（ST-97：早上褲管還是濕的）
             lines += [f'rig_before_flag = &"{n["rig_before_flag"]}"', f'rig_before = "{n["rig_before"]}"']
+        if n.get('light_gain'):  # 衣服和牆同一個灰的人，身上的光加亮一點
+            lines.append(f'light_gain = {n["light_gain"]}')
         if n.get('pause_work_near_player'):
             lines.append('pause_work_near_player = true')
         lines += [f'loop = &"{n["loop"]}"', f'facing = {n["facing"]}', f'prompt = {json.dumps(n["prompt"], ensure_ascii=False)}']

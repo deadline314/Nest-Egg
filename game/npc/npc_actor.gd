@@ -444,6 +444,7 @@ func _build_visual() -> void:
 	_actor.stand_in_level()
 	if _actor.rig != null:
 		_actor.rig.use_level_lighting = true
+		_actor.rig.light_gain = data.light_gain
 	_actor.set_pose(data.current_pose(GameState.has_flag))
 	_actor.set_loop(data.current_loop(GameState.has_flag), data.loop_scale)
 	_actor.face(data.facing)

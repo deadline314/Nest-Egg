@@ -8,7 +8,7 @@ const LOUNGE := "res://data/levels/ch1_lounge.tres"
 ## 走到交盤之前應該做完的事：任務欄才會是對的那一件。
 const BEFORE: Array[StringName] = [&"ch1_prologue_bench_done", &"ch1_prologue_jump_done", &"ch1_prologue_shot_done", &"ch1_prologue_melee_done",
 	&"ch1_prologue_guard_done", &"ch1_prologue_dash_done", &"ch1_prologue_service_heard", &"ch1_prologue_exit", &"ch1_dinner_done", &"ch1_heard_brief",
-	&"watchdog_defeated", &"ch1_flood_gate_open", &"ledger_disk_obtained"]
+	&"watchdog_defeated", &"ch1_flood_gate_open", &"ledger_disk_obtained", &"ability_dash", &"weapon_blade_taken", &"ability_block"]
 
 var _main: Node
 

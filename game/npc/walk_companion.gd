@@ -13,6 +13,10 @@ const LEAD := 26.0
 const SLACK := 26.0
 ## 主角站住時她如果落在後面，走到身邊這麼遠就好。
 const BESIDE := 24.0
+## 到了以後跟主角隔開一步；主角還往前走就多走幾步讓出位置，最多讓這麼遠。貼到 CLOSE 以內才再讓。
+const ROOM := 40.0
+const ROOM_MAX := 24.0
+const CLOSE := 30.0
 ## 主角到了目的地附近：她自己走完最後幾步，不用等主角再往前。
 const NEAR := 72.0
 ## 落後多少喊人；追到身邊以後才會再喊一次。HURRY 是落後時最快的倍率（不會快到變成小跑）。
@@ -51,6 +55,9 @@ var _wait := 0.0
 var _may_call := true
 var _beside := 0.0
 var _said := false
+## 她往哪一邊走；走到了以後還記得自己是從哪一邊來的。
+var _way := 1.0
+var _there := false
 
 
 static func attach(level: Level, layout: LevelLayout) -> void:
@@ -143,10 +150,14 @@ func _change() -> void:
 
 func _step(delta: float) -> void:
 	var at := npc.global_position.x
+	if _there:
+		_keep_room(at)
+		return
 	var way := signf(_to - at)
 	if absf(_to - at) < 3.0:
 		_arrive()
 		return
+	_way = way
 	var lead := (at - player.global_position.x) * way
 	var speed := float(_spec.get("speed", NpcActor.ENTER_SPEED))
 	var near := absf(_to - player.global_position.x) < NEAR
@@ -203,9 +214,26 @@ func _arrive() -> void:
 		_led = true
 		_write(&"out")
 	else:
+		_there = true
+		_keep_room(npc.global_position.x)
+		return
+	queue_free()
+
+
+## 已經走到了：站定等主角開口；主角貼上來就再讓一步。開始說話就結束。
+func _keep_room(at: float) -> void:
+	if Story.is_cinematic_active():
+		queue_free()
+		return
+	var gap := (at - player.global_position.x) * _way
+	var goal := _to + _way * clampf((player.global_position.x - _to) * _way + ROOM, 0.0, ROOM_MAX)
+	var ahead := (goal - at) * _way
+	if gap > 0.0 and ahead > 3.0 and (npc.is_strolling() or npc.occupied or gap < CLOSE):
+		npc.acting = true
+		npc.stroll_to(goal, float(_spec.get("speed", NpcActor.ENTER_SPEED)))
+	elif not npc.is_strolling():
 		npc.acting = false
 		npc.occupied = false
-	queue_free()
 
 
 ## 往她要去的方向按住就並肩走；超前很多時放回全速（衝刺、跳都不受影響）。

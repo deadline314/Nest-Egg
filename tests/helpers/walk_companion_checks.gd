@@ -70,9 +70,16 @@ static func _walk(s: TestSuite, level: Level, companion: WalkCompanion) -> void:
 	await s.physics_frames(20)
 	s.check(companion.calls == 1 and npc.is_strolling() and npc.global_position.x < player.global_position.x - 100.0, "running off makes her call once and hurry, not jump")
 	player.global_position.x = companion._to - 40.0
-	var held: WeakRef = weakref(companion)
-	await _until(s, func() -> bool: return held.get_ref() == null, 600)
-	s.check(held.get_ref() == null and not npc.occupied and not npc.is_strolling(), "close to the stall she finishes the walk by herself and can be talked to")
+	await _until(s, func() -> bool: return not npc.occupied, 600)
+	s.check(not npc.occupied and not npc.is_strolling() and absf(npc.global_position.x - companion._to) < 4.0, "close to the stall she finishes the walk by herself and can be talked to")
+	player.global_position.x = companion._to - 14.0
+	await s.physics_frames(90)
+	lead = npc.global_position.x - player.global_position.x
+	s.check(not npc.is_strolling() and not npc.occupied and lead > WalkCompanion.CLOSE and lead < WalkCompanion.ROOM + 4.0 and npc.looks() == -1, "walking right up to her, she steps back one step and faces her (%.0f)" % lead)
+	from = npc.global_position.x
+	player.global_position.x = from + 12.0
+	await s.physics_frames(30)
+	s.check(is_equal_approx(npc.global_position.x, from), "walking past her does not push her along")
 
 
 static func _until(s: TestSuite, done: Callable, limit: int) -> void:

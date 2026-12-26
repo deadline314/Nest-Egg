@@ -29,6 +29,7 @@ id = &"ch1_ali_lounge"
 display_name = "阿梨"
 speaker = "ali"
 rig_id = "ali"
+light_gain = 1.4
 spawn_unless_flag = &"ch1_ali_walked_out"
 keep_talking_flag = &"ch1_met_ali"
 loop = &"wipe_hands"
