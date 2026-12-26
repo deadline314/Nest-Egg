@@ -57,6 +57,11 @@ const WIPE_REACH := 0.4
 const WIPE_LET_GO := 0.25
 const WIPE_PATH: Array[Vector2] = [Vector2(0.2, 0.32), Vector2(0.64, 0.34), Vector2(0.54, 0.66), Vector2(0.18, 0.7)]
 const WIPE_LEAN := 0.5
+## 對女兒說話時手放在螢幕邊上：上緣到下緣之間慢慢摸過哪一段（寬高的幾成）、摸一趟幾秒、伸手和收手各幾秒。
+const TOUCH_TOP := Vector2(0.03, 0.08)
+const TOUCH_LOW := Vector2(0.03, 0.4)
+const TOUCH_STROKE := 2.4
+const TOUCH_REACH := 0.45
 ## 他擦螢幕的時候音樂壓低多少、多久。
 const HUSH_DB := -8.0
 const HUSH_TIME := 2.6
@@ -96,6 +101,10 @@ var _smash_due := false
 var _smashed := false
 ## 撿紙的時候棍子換到另一隻手撐著地。
 var _leaning := false
+var _touching := false
+var _touch := 0.0
+var _touch_time := 0.0
+var _holds_cord := false
 var _page: Sprite2D
 var _book_rest := 0.0
 var _page_left := 0.0
@@ -758,6 +767,13 @@ func _beat_cue(cue: StringName, settled: bool) -> void:
 		&"comes":
 			if not settled:
 				beat().head_for(_terminal_x())
+		&"touches":
+			_touching = not settled
+			_touch_time = 0.0
+		&"lets_go":
+			_touching = false
+		&"holds_cord":
+			_holds_cord = true
 		&"cord_off":
 			cord.unplug(not settled)
 			if not settled:
@@ -806,6 +822,24 @@ func _wipe_screen() -> void:
 func _drive_rig(delta: float) -> void:
 	super._drive_rig(delta)
 	_wipe_screen()
+	_touch_screen(delta)
+	if cord != null:
+		cord.held_by(anchor_node(&"hand_back") if _holds_cord or fsm.is_in(&"parley") and _busy else null, delta)
+
+
+## 對女兒說話時，手一直貼著螢幕邊上慢慢摸。等台詞講完的時候演出的時間是停的，所以自己計時。
+func _touch_screen(delta: float) -> void:
+	_touch = move_toward(_touch, 1.0 if _touching else 0.0, delta / TOUCH_REACH)
+	var shoulder := anchor_node(&"arm_front_upper")
+	if _touch <= 0.0 or shoulder == null:
+		return
+	_touch_time += delta
+	var spot := TOUCH_TOP.lerp(TOUCH_LOW, 0.5 - 0.5 * cos(_touch_time / TOUCH_STROKE * TAU))
+	if facing < 0:
+		spot.x = 1.0 - spot.x
+	var at := cord.screen_point(spot)
+	if at.is_finite():
+		rig.place_hand(&"front", at, shoulder.global_position.angle_to_point(at), smoothstep(0.0, 1.0, _touch), null, WIPE_LEAN)
 
 
 ## 蹲下撿起來的那一張，夾在前手的指頭裡。
@@ -834,6 +868,9 @@ func _drop_page() -> void:
 func _on_beat_ended(told: Dictionary) -> void:
 	_drop_page()
 	_leaning = false
+	_touching = false
+	_touch = 0.0
+	_holds_cord = false
 	_wipe_from = -1.0
 	rig.set_expression(&"")
 	super._on_beat_ended(told)

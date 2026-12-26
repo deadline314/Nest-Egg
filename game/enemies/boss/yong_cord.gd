@@ -17,6 +17,10 @@ const RISE_POINTS := 8
 const LIE_POINTS := 12
 ## 演出裡他走路時，每走幾像素線就在地上拖一聲。
 const DRAG_STEP := 24.0
+## 握在手裡時：掌心離手腕多遠、從背上到手裡用幾個點、握住要幾秒。
+const PALM_AT := Vector2(5.0, 1.0)
+const GRIP_POINTS := 3
+const GRIP_TIME := 0.12
 ## 亮著的一小段有多長（全長的幾成）、亮起來之後多快閃一次（秒）、暗的時候剩多少。
 const BEAD := 0.05
 const BLINK := 0.42
@@ -66,6 +70,8 @@ var _calm := 0.0
 var _beat := 0.0
 var _loose_from := Vector2.ZERO
 var _fallen := 0.0
+var _hand: Node2D
+var _grip := 0.0
 var _dust: Image
 var _dust_shown: ImageTexture
 
@@ -138,6 +144,13 @@ func unplug(shown := true) -> void:
 		create_tween().tween_property(self, ^"_fallen", 1.0, FALL_TIME)
 	else:
 		_fallen = 1.0
+
+
+## 他把線抓在手裡：從背上先到手，再垂到地上。hand 是 null 就放開。每一格都要叫。
+func held_by(hand: Node2D, delta: float) -> void:
+	if hand != null:
+		_hand = hand
+	_grip = move_toward(_grip, 1.0 if hand != null and attached else 0.0, delta / GRIP_TIME)
 
 
 ## 終端不再催他：急著閃慢慢變成一亮一暗。
@@ -233,10 +246,23 @@ func _lay() -> void:
 	for i in RISE_POINTS:
 		var t := float(i) / (RISE_POINTS - 1)
 		_points[i] = back.lerp(under, t).lerp(under.lerp(touch, t), t)
+	if _grip > 0.0 and is_instance_valid(_hand):
+		_through_hand(back, touch)
 	var last := terminal_at().x
 	for i in range(1, LIE_POINTS + 1):
 		_points[RISE_POINTS - 1 + i] = Vector2(lerpf(touch.x, _box_x, float(i) / LIE_POINTS), ground)
 	_points[-1] = Vector2(last, ground)
+
+
+func _through_hand(back: Vector2, touch: Vector2) -> void:
+	var palm := _hand.to_global(PALM_AT)
+	var under := Vector2(lerpf(palm.x, touch.x, 0.2), touch.y)
+	for i in RISE_POINTS:
+		var to := back.lerp(palm, float(i) / GRIP_POINTS)
+		if i > GRIP_POINTS:
+			var t := float(i - GRIP_POINTS) / (RISE_POINTS - 1 - GRIP_POINTS)
+			to = palm.lerp(under, t).lerp(under.lerp(touch, t), t)
+		_points[i] = _points[i].lerp(to, _grip)
 
 
 func _draw() -> void:

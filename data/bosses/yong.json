@@ -100,18 +100,18 @@
       "first": "heave"
     }},
     {"until": 0.0, "moves": ["jab", "charge"], "armored": true, "speed": 1.0, "event": "choice", "beat": {
-      "_doc": "桌子壓垮了，他跪在那裡，沒有聲音。背後的線亮了一下，一路跑到牆邊，終端自己醒過來，小薇叫他。他撐著走過去，跟她說在搬東西，叫她數到一百。她數一數忘了，他轉過來擋在前面，跟她說從一開始；凜一直聽著，槍已經放低了。",
-      "length": 12.2,
-      "short": 11.5,
-      "talk": ["ch2_s12_dad", 1.7, 11.4],
+      "_doc": "桌子壓垮了，他跪在那裡，沒有聲音。背後的線亮了一下，一路跑到牆邊，終端自己醒過來，小薇叫他。他撐著走過去，跟她說在搬東西，叫她數到一百。她數一數忘了，他低頭停一下，彎下去一隻手放到螢幕邊上，跟她說從一開始；講完才直起來轉身，往背後抓住那條線往身邊收。凜一直聽著，槍已經放低了。",
+      "length": 13.0,
+      "short": 12.3,
+      "talk": ["ch2_s12_dad", 1.7, 10.8],
       "gun_low": 8.0,
       "toward": ["terminal", 0.0],
-      "poses": [[0.0, "yong.buckled"], [2.5, ""], [9.7, "yong.shield"]],
-      "face": [[0.0, "keep"], [2.5, "subject"], [9.7, "player"]],
+      "poses": [[0.0, "yong.buckled"], [2.5, ""], [9.2, "yong.tells_her"], [11.35, "yong.takes_cord"]],
+      "face": [[0.0, "keep"], [2.5, "subject"], [11.35, "player"]],
       "path": [[2.5, 0.0, 0.0], [3.7, 190.0, 0.0]],
       "sounds": [[0.8, "yong_cord_wake", 0.0], [1.65, "yong_terminal_wake", 0.0]],
-      "camera": [[0.0, "boss", 1.25], [0.8, "boss", 1.25], [1.6, "terminal", 1.25], [3.6, "terminal", 1.4], [11.5, "terminal", 1.4], [12.1, "rin", 1.0]],
-      "cues": [[0.8, "stirs"], [1.65, "terminal_on"], [2.49, "comes"]],
+      "camera": [[0.0, "boss", 1.25], [0.8, "boss", 1.25], [1.6, "terminal", 1.25], [3.6, "terminal", 1.4], [12.3, "terminal", 1.4], [12.8, "rin", 1.0]],
+      "cues": [[0.8, "stirs"], [1.65, "terminal_on"], [2.49, "comes"], [9.95, "touches"], [10.95, "lets_go"], [11.88, "holds_cord"]],
       "first": "charge"
     }}
   ],

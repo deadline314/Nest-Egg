@@ -564,7 +564,12 @@ func _test_beats() -> void:
 	check(not level.player.gun_lowered, "her gun is up until she hears the child")
 	await _until(func() -> bool: return level.player.gun_lowered, 900)
 	check(level.player.gun_lowered and Story.bubbles_showing(), "she lowers it while he talks to Wei (ST-98)")
+	await _until(func() -> bool: return yong._touch >= 1.0, 900)
+	await _check_hand_on_screen(yong)
 	Story.auto_skip = true
+	await _until(func() -> bool: return yong.cord._grip >= 1.0, 600)
+	check(yong.facing == signi(roundi(level.player.global_position.x - yong.global_position.x)) and not Story.bubbles_showing(), "only when he is done talking he turns round and takes the cord")
+	check(yong.cord._points[YongCord.GRIP_POINTS].distance_to(yong.anchor_node(&"hand_back").global_position) < 7.0, "the cord runs through his hand")
 	await _until(func() -> bool: return yong.beat() == null, 1300)
 	check(not level.player.gun_lowered, "it comes up again when he is done")
 	check(yong.cord.awake and absf(yong.global_position.x - yong._terminal_x()) < 12.0, "the terminal woke by itself and he stands in front of it (%.0f)" % (yong.global_position.x - yong._terminal_x()))
@@ -604,6 +609,17 @@ func _test_unplugged(yong: YongBoss) -> void:
 	await physics_frames(100)
 	check(yong.is_subdued() and yong.battery_out and not yong.battery_lit(), "without the battery the armour is dead")
 	check(yong.anchor_node(&"head").global_position.y > yong.global_position.y - 48.0, "and it takes him down on one knee")
+
+
+## 對女兒說最後一句時，他面向螢幕，手一直貼在螢幕上。
+func _check_hand_on_screen(yong: YongBoss) -> void:
+	var farthest := 0.0
+	var turned := false
+	while yong._touching:
+		farthest = maxf(farthest, yong.anchor_node(&"hand_front").global_position.distance_to(yong.cord.screen_point(YongBoss.TOUCH_TOP.lerp(YongBoss.TOUCH_LOW, 0.5))))
+		turned = turned or yong.facing != signi(roundi(yong.cord.terminal_at().x - yong.global_position.x))
+		await physics_frames(1)
+	check(farthest < 12.0 and not turned, "he faces his daughter and his hand stays on the screen till he is done talking (%.1f px)" % farthest)
 
 
 func _dust_on(cord: YongCord) -> float:
