@@ -45,6 +45,7 @@ func run() -> void:
 	_test_sweep_bounds()
 	await _test_reach_and_dead_zone()
 	await _test_stops_in_body()
+	await _test_bodies_apart()
 	await _test_single_hit_and_windows()
 	await _test_charge()
 	await _test_ui()
@@ -545,6 +546,32 @@ func _test_stops_in_body() -> void:
 		var covered := MeleeBite.surface(box, from, Vector2.RIGHT, 60.0)
 		check(plain > 0.0 and covered > 0.0 and covered < INF, "stop in body: %s, something loose behind the hand does not hide the weapon (%.1f, %.1f)" % [id, plain, covered])
 		await end_level(level)
+
+
+## 貼著人出刀：被打中的人被頂開，兩個身體不疊在一起；打到的點都在主角前面，不會在她身後。
+func _test_bodies_apart() -> void:
+	await open_level(10.0)
+	var player := _arm("melee_dagger")
+	var foe := _dummy(14.0)
+	foe.data.move_speed = 0.001
+	player.health.grant_invulnerability(9.0, false)  # 貼著敵人本來就會受傷
+	var contacts: Array[float] = []
+	foe.hurtbox.hit_received.connect(func(info: DamageInfo) -> void: contacts.append(info.contact_point.x - player.global_position.x))
+	await physics_frames(3)
+	player.melee.try_attack()
+	await physics_frames(20)
+	var gap := foe.global_position.x - player.global_position.x
+	check(gap > 33.0, "bodies apart: a stab pushes someone standing on top of her out to the point of the blade (%.1f)" % gap)
+	foe.global_position.x = player.global_position.x + 14.0
+	contacts.clear()
+	player.melee.end(false)
+	player.melee.cooldown_left = 0.0
+	player.melee.index = 1
+	player.melee.combo_left = 1.0
+	player.melee.try_attack()
+	await physics_frames(40)
+	check(player.melee.index == 2 and not contacts.is_empty() and contacts.min() > 0.0, "bodies apart: the slash that starts behind her lands in front of her (%s)" % [contacts])
+	await end_level(level)
 
 
 func _test_single_hit_and_windows() -> void:

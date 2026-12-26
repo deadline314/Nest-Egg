@@ -19,6 +19,7 @@ func run() -> void:
 	_test_order()
 	_test_feet_hold()
 	_test_alternates()
+	_test_close_blow()
 	_test_ends_where_it_started()
 	_test_heavies_stay()
 	_test_armour_feels_it()
@@ -27,6 +28,7 @@ func run() -> void:
 	_test_falls_back()
 	await _test_frozen()
 	await _test_light_hop()
+	await _test_gun_steady()
 
 
 func _test_data() -> void:
@@ -135,6 +137,20 @@ func _test_alternates() -> void:
 		for k in 12:
 			_tick(body, false)
 	check(used[0] != used[1] and used[1] != used[2] and used[2] != used[3], "hits in a row alternate between the two poses (%s)" % [used])
+	_free(body)
+
+
+## 被近身砍中：不管輪到哪個姿勢，槍口都往下撥開，不會往上穿過對方的臉。
+func _test_close_blow() -> void:
+	var body := _body(SKIN)
+	body.input.hit_close = true
+	for zone in ZONES:
+		for i in 2:
+			_strike(body, zone, 1.0, 0)
+			for k in 8:
+				_tick(body, true)
+			var gun := body.rig.animator.reaction.gun()
+			check(gun > 0.5, "%s: a blade up close knocks the muzzle down (%.2f)" % [zone, gun])
 	_free(body)
 
 
@@ -357,6 +373,36 @@ func _test_light_hop() -> void:
 		check(left_floor and worst < 1.5, "%s: a light hit that lifts him a little does not swap his legs for a frame (%.2f px)" % [enemy.data.id, worst])
 		enemy.queue_free()
 		await physics_frames(2)
+	await end_level(level)
+
+
+## 槍被近身的一刀打偏之後慢慢轉回來，不會一格偏一格正。
+func _test_gun_steady() -> void:
+	await open_level(10.0)
+	var enemy := spawn(GRUNT_PATH, 60.0)
+	enemy.data = enemy.data.duplicate()
+	enemy.data.detect_range = 0.0
+	enemy.data.move_speed = 0.0
+	enemy.health.setup(999, 0.0)
+	await physics_frames(60)
+	var info := hit(1)
+	info.source_id = &"melee"
+	info.impact = 3.0
+	info.bypass_guard = true
+	info.origin = enemy.global_position + Vector2(30.0 * enemy.facing, 0.0)
+	enemy.hurtbox.receive(info)
+	await physics_frames(8)
+	var flips := 0
+	var before := enemy.rig.weapon_root().global_rotation
+	var turned := 0.0
+	for i in 16:
+		await physics_frames(1)
+		var now := enemy.rig.weapon_root().global_rotation
+		var step := angle_difference(before, now)
+		flips += int(step * turned < 0.0 and minf(absf(step), absf(turned)) > 0.05)
+		turned = step
+		before = now
+	check(flips == 0, "a gun knocked aside swings back once, it does not flicker (%d reversals)" % flips)
 	await end_level(level)
 
 

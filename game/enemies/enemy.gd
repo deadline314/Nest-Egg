@@ -794,6 +794,8 @@ func _pose_can_wait() -> bool:
 	var turn := Engine.get_physics_frames() + _pose_turn
 	if not _posed or turn % 4 == 0 or _dying or data.is_boss or rig.facing != facing or is_telegraphing():
 		return false
+	if rig.animator != null and rig.animator.is_gun_knocked():
+		return false  # 瞄準每格都把被打偏的槍轉回去算，少畫一格槍就上下跳
 	if _rig_input.action != &"" or _rig_input.hurt or _rig_input.staggered or _rig_input.recoil > 0.0 or _rig_input.landed > 0.0:
 		return false
 	if rig.out_of_view(0.0):
@@ -1106,7 +1108,7 @@ func _physics_process(delta: float) -> void:
 	_update_telegraph_light(delta)
 	move_and_slide()
 	if _nudge_left != 0.0:
-		var step := clampf(_nudge_left, -NUDGE_SPEED * delta, NUDGE_SPEED * delta)
+		var step := clampf(_nudge_left, -_nudge_speed * delta, _nudge_speed * delta)
 		_nudge_left -= step
 		move_and_collide(Vector2(step, 0.0))
 	if _flight.active:
@@ -1640,15 +1642,17 @@ func _shove_back(info: DamageInfo) -> void:
 
 
 const NUDGE_SPEED := 40.0
+var _nudge_speed := NUDGE_SPEED
 ## 被鞭子纏著拖慢還剩幾秒（只有頭目用，PatternBoss）。
 var dragged_left := 0.0
 
 ## 被頂著往後挪 distance 像素（右為正），手上的動作不中斷。頭目、推不動的、背後沒有地的不挪。
-func nudge(distance: float) -> void:
+func nudge(distance: float, speed := NUDGE_SPEED) -> void:
 	if data.is_boss or data.knockback_scale <= 0.0 or data.move_speed <= 0.0 or not data.uses_gravity:
 		return
 	if _ground_under(signf(distance) * (data.body_size.x * 0.5 + EDGE_ROOM)):
 		_nudge_left = distance
+		_nudge_speed = speed
 
 
 ## 打斷正在準備的動作，停頓這麼久。頭目有自己的硬直，會覆寫它。
@@ -1743,6 +1747,9 @@ func _resolve_hit_tier(info: DamageInfo) -> HitTier:
 	return HitTier.LIGHT
 
 
+## 出刀的人站得比這更近（像素）：槍口已經伸到對方身上，要被撥開。
+const CLOSE_BLOW := 48.0
+
 ## 告訴骨架這一下打在哪裡、從哪邊、多重（NE-598）；只影響畫面。
 func _feel_hit(info: DamageInfo, tier: HitTier, blocked: bool) -> void:
 	_rig_input.hurt = true
@@ -1752,6 +1759,7 @@ func _feel_hit(info: DamageInfo, tier: HitTier, blocked: bool) -> void:
 	_rig_input.hit_zone = HitReaction.zone_of(info, global_position.y, data.body_size.y)
 	_rig_input.hit_impact = info.get_impact()
 	_rig_input.hit_blocked = blocked
+	_rig_input.hit_close = info.source_id == &"melee" and absf(info.origin.x - global_position.x) < CLOSE_BLOW
 
 
 func _apply_hit_tier(tier: HitTier, info: DamageInfo) -> void:

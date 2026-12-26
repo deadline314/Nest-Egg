@@ -685,9 +685,7 @@ func _bury(from: float, to: float) -> void:
 		_buried_glow.modulate.a = float(split)
 		_emission.part = Vector2(0.0, 1.0)
 		if split:
-			_buried.texture = texture
-			for piece: Node2D in [_base_sprite, _emission, _buried, _buried_glow]:
-				piece.reset_physics_interpolation()  # 刺中的那一格直接停在身上，不從穿過去的位置滑回來
+			_buried.texture = texture  # 位置照樣從上一格補間過來：直接到位的話，手還沒到，刀會離開手一格
 	_shown_tip = minf(_tip * _shortened, to) if split else INF
 	if not split:
 		return

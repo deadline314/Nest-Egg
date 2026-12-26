@@ -19,6 +19,11 @@ const MATERIAL_UNDER_MELEE_DB := -6.0
 ## 擊退吃不到這麼多的敵人（很重），一走路就把擊退蓋掉；刺中時另外頂退這一小步（像素）。
 const STAB_LIGHT := 0.15
 const STAB_STEP := 3.0
+## 打中時兩個人的身體至少離這麼遠（主角中心到對方身體邊緣，像素），太近的人用這個速度頂開。
+const BODY_GAP := 29.0
+const BODY_GAP_SPEED := 240.0
+## 打到的點離主角中心不到這麼遠（像素）：刀從身後掃出來就先碰到伸過來的手腳，火花改放在離刀尖最近的地方。
+const TOO_NEAR := 14.0
 ## 牆面朝外的方向多水平才算砍到牆。
 const WALL_NORMAL := 0.7
 ## 動作進度上三段的分界（角色姿勢依它播放）：前搖 0～0.4、出招 0.4～0.7、收招 0.7～1。
@@ -813,6 +818,8 @@ func hit_pass() -> void:
 		if hit_ids.has(id):
 			continue
 		var contact := host.whip_catch.snag_point() if yanks else last_contact if visible_contact else target_hurtbox.closest_point(strike)
+		if visible_contact and not yanks and (contact.x - host.global_position.x) * swing_facing < TOO_NEAR:
+			contact = target_hurtbox.closest_point(host._visual.melee_held().striking_end(def))
 		last_contact = contact
 		var info := DamageInfo.create(_damage_now(def), Combat.Team.PLAYER, &"melee", Vector2(swing_facing * float(knock[0]), float(knock[1])))
 		info.stagger = int(def["stagger"])
@@ -852,6 +859,8 @@ func hit_pass() -> void:
 				host.whip_catch.wrap(struck, direction(def))
 			elif yanks:
 				host.whip_catch.pull_in()
+			if struck != null and not yanks and not def.get("coil", false):
+				_keep_apart(struck)
 			var entered := contact
 			var shown := struck.spark_point(contact, Vector2(host.facing, 0.0), info.weak_hit) if struck != null else contact
 			if visible_contact and stabs:
@@ -891,6 +900,16 @@ func hit_pass() -> void:
 		_window_sound_done = true
 		# 輕重依招式的 feedback.reaction（data/audio/melee_hits.json，BG-112）：重招壓低音高、疊一層重量。
 		MeleeHitSounds.play(def, MeleeMove.hit_layers(def), last_contact)
+
+
+## 貼得太近的人往外頂開，兩個人的身體不疊在一起。
+func _keep_apart(foe: Enemy) -> void:
+	if foe.data.knockback_scale < STAB_LIGHT:
+		return  # 很重的人頂不開，只有刺中時那一小步
+	var offset := foe.global_position.x - host.global_position.x
+	var short := BODY_GAP + foe.data.body_size.x * 0.5 - absf(offset)
+	if short > 0.0:
+		foe.nudge(short * (float(swing_facing) if offset == 0.0 else signf(offset)), BODY_GAP_SPEED)
 
 
 ## Broadphase may nominate an open weak point that the actual blade never reaches.

@@ -2547,6 +2547,7 @@ func _set_hand_closed(entry: Dictionary, closed: bool) -> void:
 	sprite.offset = -entry["grip_pivot"] if closed else -entry["open_pivot"]
 	sprite.scale = entry["grip_scale"] if closed else entry["open_scale"]
 	entry["closed"] = closed
+	sprite.reset_physics_interpolation()  # 兩張圖的大小不同：不從舊的大小補間過來，不然會閃一格巨大的手
 
 
 func _texture_glow_gain(value: Variant, tex_name: String) -> float:

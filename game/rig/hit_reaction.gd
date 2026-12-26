@@ -30,6 +30,7 @@ const STEP_LIFT := 3.0
 const HOME := 1.2          ## 腳離站姿不到這麼多像素就算站回來了
 const HOP := 0.22          ## 被刀頂離地不到這麼多秒，腳仍當成踩在地上（只有兩三像素高）
 const GUN_BACK := 7.0      ## 挨了一刀還在開槍：槍口偏到底之後幾格轉回來
+const CLOSE_GUN := 0.75    ## 被近身砍中時槍口至少往下撥幾弧度
 const LET_GO := 4.0        ## 被轟飛時幾格讓給飛行的姿勢
 const TIRED := 0.28        ## 硬直久了，姿勢慢慢鬆掉幾成
 const TIRED_TIME := 26.0
@@ -352,6 +353,8 @@ func begin(input: RigInput, ankles: Array[Vector2], body_sag: float) -> void:
 	_peak[HIP_X] *= _push
 	if absf(input.hurt_swing) > 0.25:
 		_peak[GUN] = absf(_peak[GUN]) * signf(input.hurt_swing)  # 槍口跟著刀走
+	if input.hit_close and input.hurt_dir >= 0.0:
+		_peak[GUN] = maxf(absf(_peak[GUN]), CLOSE_GUN)
 	if _peak[GUN] < 0.0:
 		_peak[GUN] *= float(_profile.get("gun_up", 1.0))
 	var loose := float(rules["arms"]) * float(_profile.get("arms", 1.0))

@@ -6,7 +6,7 @@ extends ScenarioBase
 ## 一段實際操作（真的按鍵事件，不直接改招式）：連段打完 → 閃避 → 閃避接攻擊再接連段 → 起跳空中招 → 命中後換槍開火。
 ## 每個物理步存一張 <武器>/f0000.jpg；每一格在做什麼（招式、階段、人在不在地上）寫進 <武器>/steps.json。
 
-const DISTANCES := {"dagger": 1.3, "blade": 2.0, "maul": 2.2, "glaive": 3.4, "whip": 5.5}
+const DISTANCES := {"dagger": 2.3, "blade": 2.0, "maul": 2.2, "glaive": 3.4, "whip": 5.5}
 ## 落到離地幾像素時按空中招：輕招落地前正好砍到；往下砸的招早一點按，看得到舉起來。
 const AIR_PRESS := 34.0
 const PLUNGE_PRESS := 60.0

@@ -99,6 +99,7 @@ var hit_profile := &""
 var hit_zone := &"body"
 var hit_impact := 0.0   ## 這一下的力道；重裝被一刀砍中不會頓住，但看得出挨了多重
 var hit_blocked := false  ## 被裝甲擋下，沒有受傷
+var hit_close := false    ## 被近身砍中：槍口往下撥開，不會穿過對方的身體
 var hit_tier := 0
 var stagger_left := 0.0
 ## 整個人被轟飛（LaunchedBody）：姿勢是專屬動作，中招反應只留下停頓中的小抖。
