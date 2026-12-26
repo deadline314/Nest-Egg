@@ -2805,6 +2805,13 @@ func _test_near_foreground() -> void:
 	await end_level(level)
 
 
+## 色帶第 at 個頂點起的那一條直線（霧頂、平順後的地面、地面）在高度 y 有多濃。
+func _fog_at(fog: FogLayer, at: int, y: float) -> float:
+	if y <= fog._points[at].y:
+		return 0.0
+	return fog._colors[at + 1].a * clampf(inverse_lerp(fog._points[at].y, fog._points[at + 1].y, y), 0.0, 1.0)
+
+
 ## 中景與立面空氣感（BG-69）：中景依規則排、不重疊不擋實體、密度有上限且戰鬥範圍更少、站在地上；
 ## 立面霧只在室外、低畫質隱藏；有主光的區段窗光往主光色靠，沒有主光的區段不改。
 func _test_midground_and_haze() -> void:
@@ -2835,6 +2842,24 @@ func _test_midground_and_haze() -> void:
 			wrong += int(roof._drops_off(beside, here, 0.0) != gap)
 	check(open_ends > 0 and wrong == 0, "ground mist fades where the roof ends (%d ends, %d wrong)" % [open_ends, wrong])
 	roof.free()
+	# 台階上的霧接得起來：同一條格線的左右兩邊，同一個高度一樣濃（NE-559）。
+	var stairs := FogLayer.new()
+	stairs.layout = LevelBuilder.parse(load("res://data/levels/ch5_basement_stair.tres") as LevelData)
+	var seams := 0
+	var steps_met := 0
+	for row: int in [20, 28]:
+		stairs._build_band(100, 165, row * 16.0, 16.0, Color.WHITE)
+		for i in range(3, stairs._points.size() - 3, 6):
+			if not is_equal_approx(stairs._points[i].x, stairs._points[i + 3].x):
+				continue
+			var higher := minf(stairs._points[i + 2].y, stairs._points[i + 5].y)
+			if absf(stairs._points[i + 2].y - stairs._points[i + 5].y) > FogLayer.LOW_STEP:
+				continue
+			steps_met += int(not is_equal_approx(stairs._points[i + 2].y, stairs._points[i + 5].y))
+			for y in range(int(higher) - 70, int(higher), 7):
+				seams += int(absf(_fog_at(stairs, i, y) - _fog_at(stairs, i + 3, y)) > 0.02)
+	check(steps_met > 5 and seams == 0, "ground mist on stairs has no upright edges (%d steps, %d seams)" % [steps_met, seams])
+	stairs.free()
 	# 鏡頭左緣剛過格線、兩邊地面高度不同時，會剩下不到 0.1 像素寬的色帶，引擎切不出三角形。
 	# 霧層要略過這一條；沒略過時輸出會多一行「Invalid polygon data」，測試腳本把它算成失敗。
 	var view := SubViewport.new()

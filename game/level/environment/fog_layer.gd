@@ -2,14 +2,15 @@ class_name FogLayer
 extends Node2D
 ## 地面霧氣：貼地的半透明色帶與緩慢飄移的霧團，只畫在鏡頭範圍內。
 ## 霧貼著每一欄實心的地面（鏡頭中央往下第一個實心格的頂面），不畫進地面的剖面，也不積在懸空的單向走道上；
+## 台階上的霧頂是一條平順的線，相鄰兩階接得起來，不會一階一塊直邊的長方形（NE-559）。
 ## 霧團是邊緣淡出的柔光，不是實心圓。
 
 const BAND_HEIGHT := 70.0
-## 色帶窄於這個寬度就不畫：鏡頭邊緣剛過格線時會留下不到 0.1 像素的一條，引擎切不出三角形而報錯。
-const MIN_BAND_WIDTH := 1.0
 ## 地面斷掉的那一端（屋頂邊緣、坑口）色帶用這麼長淡出；旁邊是牆，或只是矮一點的台階就不淡。
 const END_FADE := 56.0
 const LOW_STEP := 32.0
+## 霧頂的高度取左右各幾欄地面的平均。
+const SMOOTH := 4
 const BLOBS := 7
 ## 光源染色的影響距離與染色程度、光源清單的更新間隔（秒）。
 const TINT_RANGE := 240.0
@@ -35,7 +36,11 @@ var _time := 0.0
 ## 附近光源（染色用），定期更新，不在每影格配置陣列。
 var _tint_sources: Array[PointLight2D] = []
 var _tint_refresh := 0.0
-
+## 色帶的網格：看得到的欄、找地面的那一列、顏色都沒變就沿用。
+var _band_key := []
+var _points := PackedVector2Array()
+var _colors := PackedColorArray()
+var _triangles := PackedInt32Array()
 
 func _ready() -> void:
 	LightKit.mark_emissive(self)
@@ -63,26 +68,15 @@ func _draw() -> void:
 	var left := top_left.x
 	var right := bottom_right.x
 	var from_y := (top_left.y + bottom_right.y) * 0.5 - FLOOR_SEARCH_ABOVE
-	var band_alpha := clampf(0.16 * density, 0.0, 1.0)
-	var clear := Color(color, 0.0)
-	var solid := Color(color, band_alpha)
-	# 色帶：同一個地面高度的相鄰欄合成一塊。兩側多看 END_FADE，剛出畫面的斷口才不會讓淡出突然跳掉。
-	var step := float(layout.tile_size) if layout != null else right - left
-	var from_x := floorf((left - END_FADE) / step) * step if layout != null else left  # 對齊格子，霧才不會伸進旁邊的實心牆
-	var to_x := right + END_FADE if layout != null else right
-	var run_start := from_x
-	var run_floor := _floor_at(from_x, from_y)
-	var x := from_x + step
-	while x <= to_x + step:
-		var floor_here := _floor_at(x, from_y) if x < to_x else INF
-		if x >= to_x or not is_equal_approx(floor_here, run_floor) or _slope_ends_at(x):
-			var run_end := minf(x, to_x)
-			if run_floor != INF and run_end - run_start >= MIN_BAND_WIDTH:
-				_draw_band(run_start, run_end, run_floor, clear, solid,
-						_drops_off(run_start - 1.0, run_floor, from_y), x < to_x and _drops_off(run_end + 1.0, run_floor, from_y))
-			run_start = run_end
-			run_floor = floor_here
-		x += step
+	var step := float(layout.tile_size) if layout != null else BAND_HEIGHT
+	# 兩側多看一段：剛出畫面的斷口與台階才不會讓霧突然跳掉。
+	var margin := ceili(END_FADE / step) + SMOOTH
+	var key := [floori(left / step) - margin, ceili(right / step) + margin, floori(from_y / step), Color(color, clampf(0.16 * density, 0.0, 1.0))]
+	if key != _band_key:
+		_band_key = key
+		_build_band(key[0], key[1], from_y, step, key[3])
+	if not _triangles.is_empty():
+		RenderingServer.canvas_item_add_triangle_array(get_canvas_item(), _triangles, _points, _colors)
 	var soft := LightKit.soft_texture()
 	for i in BLOBS:
 		var span := right - left + 200.0
@@ -96,33 +90,64 @@ func _draw() -> void:
 				Color(_tinted(blob), clampf(BLOB_ALPHA * density, 0.0, 1.0)))
 
 
-## 一塊色帶：往上淡掉；地面斷掉的那一端再往外淡掉，不留垂直的硬邊。
-func _draw_band(from_x: float, to_x: float, floor_y: float, clear: Color, solid: Color, fade_left: bool, fade_right: bool) -> void:
-	var fade := minf(END_FADE, (to_x - from_x) * 0.5)
-	var inner_left := from_x + fade if fade_left else from_x
-	var inner_right := to_x - fade if fade_right else to_x
-	if fade_left:
-		_draw_strip(from_x, inner_left, floor_y, clear, clear, solid)
-	if inner_right - inner_left >= MIN_BAND_WIDTH:
-		_draw_strip(inner_left, inner_right, floor_y, clear, solid, solid)
-	if fade_right:
-		_draw_strip(inner_right, to_x, floor_y, clear, solid, clear)
+## 色帶：連著走得過去的欄是一段，每一欄三排頂點（霧頂、平順後的地面、真正的地面）。
+func _build_band(first: int, last: int, from_y: float, step: float, tint: Color) -> void:
+	_points.clear()
+	_colors.clear()
+	_triangles.clear()
+	var floors := PackedFloat32Array()
+	for column in range(first, last):
+		floors.append(_floor_at((column + 0.5) * step, from_y))
+	var start := 0
+	while start < floors.size():
+		var end := start + 1
+		if floors[start] != INF:
+			while end < floors.size() and absf(floors[end] - floors[end - 1]) <= LOW_STEP:
+				end += 1
+			var from_x := (first + start) * step
+			var to_x := (first + end) * step
+			var fade := minf(END_FADE, (to_x - from_x) * 0.5)
+			var fade_left := start > 0 and _thins_out(from_x - 1.0, floors[start], from_y)
+			var fade_right := end < floors.size() and _thins_out(to_x + 1.0, floors[end - 1], from_y)
+			for i in range(start, end):
+				for side in 2:
+					var x := (first + i + side) * step
+					var alpha := tint.a
+					if fade_left:
+						alpha *= clampf((x - from_x) / fade, 0.0, 1.0)
+					if fade_right:
+						alpha *= clampf((to_x - x) / fade, 0.0, 1.0)
+					var ground := _lie(clampf(x, (first + i) * step + 0.01, (first + i + 1) * step - 0.01), floors[i])
+					var even := _even(floors, i + side, start, end, first * step, step)
+					var top := minf(even - BAND_HEIGHT, ground)
+					var low := minf(even, ground)
+					var thick := Color(tint, alpha * (low - top) / BAND_HEIGHT)
+					_points.append_array([Vector2(x, top), Vector2(x, low), Vector2(x, ground)])
+					_colors.append_array([Color(tint, 0.0), thick, thick])
+				var base := _points.size() - 6
+				_triangles.append_array([base, base + 3, base + 4, base, base + 4, base + 1, base + 1, base + 4, base + 5, base + 1, base + 5, base + 2])
+		start = end
 
 
-func _draw_strip(from_x: float, to_x: float, floor_y: float, top: Color, left_color: Color, right_color: Color) -> void:
-	var left := _lie(from_x, floor_y)
-	var right := _lie(to_x, floor_y)
-	draw_polygon(PackedVector2Array([Vector2(from_x, left - BAND_HEIGHT), Vector2(to_x, right - BAND_HEIGHT),
-			Vector2(to_x, right), Vector2(from_x, left)]), PackedColorArray([top, top, right_color, left_color]))
+## 第 edge 條格線上平順後的地面：左右各 SMOOTH 欄（只算同一段）的平均。
+func _even(floors: PackedFloat32Array, edge: int, start: int, end: int, origin: float, step: float) -> float:
+	var total := 0.0
+	var from := maxi(start, edge - SMOOTH)
+	var to := mini(end, edge + SMOOTH)
+	for i in range(from, to):
+		total += _lie(origin + (i + 0.5) * step, floors[i])
+	return total / (to - from)
 
 
-## 霧的底邊：斜坡上貼著斜面，不照格子一階一階切（BG-164）。
+## 地面的高度：斜坡上貼著斜面，不照格子一階一階切（BG-164）。
 func _lie(x: float, floor_y: float) -> float:
 	return minf(floor_y, layout.slope_height(x, floor_y)) if layout != null else floor_y
 
 
-func _slope_ends_at(x: float) -> bool:
-	return layout != null and layout.slopes.any(func(slope: Vector4) -> bool: return is_equal_approx(slope.x, x) or is_equal_approx(slope.z, x))
+## 這一段的霧到這裡要淡掉：隔壁往下掉很多，或是一道比霧矮的牆。
+func _thins_out(world_x: float, floor_y: float, from_y: float) -> bool:
+	var rise := floor_y - _floor_at(world_x, from_y)
+	return _drops_off(world_x, floor_y, from_y) or (rise > LOW_STEP and rise < BAND_HEIGHT)
 
 
 ## 站在 floor_y 的地面上，隔壁 world_x 那一欄是不是空的（往下掉很多或沒有底）；是牆、矮台階或地圖外就不是。

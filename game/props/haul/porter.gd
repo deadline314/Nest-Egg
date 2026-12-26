@@ -23,6 +23,7 @@ const STANCES := {
 	&"call": {"pose": &"idle", "front": Vector2(7, -51), "item": &"whistle", "back": Vector2(13, -40), "hold": &"back", "tilt": -0.26},
 	&"block": {"pose": &"idle", "front": Vector2(15, -45), "back": Vector2(13, -35), "hold": &"", "tilt": 0.0},
 	&"wave_off": {"pose": &"idle", "front": Vector2(11, -31), "back": Vector2(15, -42), "hold": &"", "tilt": 0.0},
+	&"empty": {"pose": &"idle", "hold": &"", "tilt": 0.0},
 	&"bent": {"pose": &"stoop", "front": Vector2(12, -30), "hold": &"", "leans": &"front", "tilt": 0.0},
 	&"tend": {"pose": &"idle", "front": Vector2(14, -46), "back": Vector2(12, -44), "hold": &"", "tilt": 0.0},
 	&"cover": {"pose": &"idle", "back": Vector2(14, -45), "hold": &"back", "tilt": 0.35},

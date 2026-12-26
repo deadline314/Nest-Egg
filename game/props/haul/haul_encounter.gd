@@ -61,6 +61,11 @@ const CIRCLE_SECONDS := 1.5
 const CIRCLE_SIDE := 74.0
 const CALL_SECONDS := 0.8
 const HELPERS_STAY := 6.0
+const HELPERS_SEEN := 14.0 * TILE   ## 她走到離他們那扇門這麼近才開門：一定看得到人從哪裡出來
+const HELPER_PACE := 62.0
+const HELPER_SHIFT := 13.0          ## 跟著她左右挪這麼遠，擋在她前面
+const HELPER_ARMS := 0.9
+const HELPER_REACH := 78.0         ## 她靠到這麼近才伸手攔，其他時候手垂著
 const CARRY_SPEED := 95.0
 ## 扛著走這麼久還沒到入口就轉暗，亮起來已經在入口。
 const CARRY_MAX := 2.2
@@ -140,7 +145,10 @@ var _door_halo: Sprite2D
 var _dropped: Sprite2D
 var _handed_back := false
 var _helpers: Array[HaulPorter] = []
-var _helpers_left := 0.0
+var _helpers_time := -1.0   ## 負的就是沒有人在外面
+var _helpers_due := false
+var _helper_door: HaulDoor
+var _helper_stand: Array = []
 var _called := false
 var _brought := false
 var _curtain: ColorRect
@@ -173,6 +181,9 @@ static func read(path: String) -> Dictionary:
 					or not place.has("row") or float(place.get("x", 0)) <= float(part["from"]) or float(place["x"]) > float(part["end"]):
 				push_error("[HaulEncounter] %s：第 %d 段有一個地方寫錯：%s" % [path, i, place])
 				return {}
+		if part.has("helpers") and not (part["helpers"] is Dictionary and part["helpers"].has_all(["door", "row", "scale", "stand"])):
+			push_error("[HaulEncounter] %s：第 %d 段的 helpers 要有門、地面列、門的大小和兩個人站的地方" % [path, i])
+			return {}
 		for thing: Dictionary in part["blocks"]:
 			if not thing.has_all(["id", "kind", "cells", "use"]) or not HaulBlock.KINDS.has(StringName(str(thing["kind"]))) or not parsed["words"].has(thing["kind"]):
 				push_error("[HaulEncounter] %s：第 %d 段有一樣擋路的東西寫錯：%s" % [path, i, thing])
@@ -264,6 +275,12 @@ func configure(spec: Dictionary, layout: LevelLayout, p_player: Player, coat: Np
 			block.setup(thing, _words(str(thing["kind"])))
 			block.changed.connect(func() -> void: _lane_from(_x(), _ground()))
 			_blocks.append(block)
+		if part.has("helpers"):
+			_helper_door = HaulDoor.new()
+			_helper_door.position = Vector2(_px(float(part["helpers"]["door"])), float(part["helpers"]["row"]) * TILE)
+			_helper_door.scale = Vector2.ONE * float(part["helpers"]["scale"])
+			_helper_stand = part["helpers"]["stand"]
+			add_child(_helper_door)
 	_coat.set_local_available(false)
 	_coat_prop.hide()
 	_vanish()
@@ -753,7 +770,7 @@ func _after_miss() -> void:
 		_set_phase(Phase.CALL)
 		if whistle:
 			Sfx.play(&"iron_whistle", 0.0)
-			_call_helpers()
+			_helpers_due = true
 	elif _tries >= TRIES or absf(player.global_position.x - _x()) > PASSED or not _on_his_floor():
 		_begin_leave()
 	elif _move == "rope":
@@ -849,26 +866,57 @@ func _call_helpers() -> void:
 		body.break_umbrella(true)
 		body.break_lantern(true)
 		body.plain = true
+		body.reachable(false)
+		body.take(&"empty", 0.0)
+		body.show_body(0.0)
+		body.actor.position = _helper_door.position
 		_helpers.append(body)
-	_helpers_left = HELPERS_STAY
-	for i in _helpers.size():
-		_helpers[i].actor.position = Vector2(_px(float(_part()["helpers"][i])), _layout.floor_below(int(_part()["helpers"][i]), int(_part()["entry"][1])))
-		_helpers[i].reachable(false)
-		_helpers[i].face(-1)
-		_helpers[i].take([&"block", &"wave_off"][i], 0.3)
-		_helpers[i].visible = true
+	_helpers_time = 0.0
+	Sfx.play(&"door_steel_open", -4.0)
 
 
-## 灰衣人的同伴只張開手站在路上；從頭上過去就好，撞上去會被推回來。
+## 灰衣人的兩個同伴從後門走出來，張著手擋在路上，跟著她左右挪；從頭上過去就好，撞上去會被推回來。站夠了就走回門裡。
 func _tick_helpers(delta: float) -> void:
-	if _helpers_left <= 0.0:
+	if _helpers_due and absf(player.global_position.x - _helper_door.position.x) < HELPERS_SEEN:
+		_helpers_due = false
+		_call_helpers()
+	if _helpers_time < 0.0:
 		return
-	_helpers_left -= delta
-	for body in _helpers:
-		body.show_body(minf(clampf((HELPERS_STAY - _helpers_left) / 0.5, 0.0, 1.0), clampf(_helpers_left / 0.6, 0.0, 1.0)))
-		if body.shown > 0.8 and player.global_position.distance_to(body.actor.position) < 13.0:
-			player.velocity.x = -190.0 if player.global_position.x < body.actor.position.x else 190.0
-		body.visible = _helpers_left > 0.0
+	_helpers_time += delta
+	# 攔不到了（老鬼不追了）就不站在原地，直接回去。
+	var away := _helpers_time > HELPERS_STAY or phase == Phase.FAREWELL
+	var inside := 0
+	for i in _helpers.size():
+		var body := _helpers[i]
+		var at := body.actor.position
+		var here := player.global_position.x
+		var goal := _px(float(_helper_stand[i]))
+		if away:
+			goal = _helper_door.position.x
+		else:
+			goal += clampf(here - goal, -HELPER_SHIFT, HELPER_SHIFT)
+		var out := _helpers_time > 0.35 + 0.8 * i
+		var moving := out and absf(goal - at.x) > (1.0 if away else 5.0) or body.actor.pose == &"walk" and absf(goal - at.x) > 1.0
+		if moving:
+			body.actor.position.x = move_toward(at.x, goal, HELPER_PACE * delta)
+			body.face(signi(int(goal - at.x)) if away or absf(goal - at.x) > HELPER_SHIFT * 2.0 else signi(int(here - at.x)))
+		elif not away:
+			body.face(signi(int(here - at.x)))
+		var arms: StringName = &"empty"
+		if not away and out and absf(goal - at.x) < 26.0 and absf(here - at.x) < HELPER_REACH:
+			arms = &"block" if int(_helpers_time / HELPER_ARMS + 0.5 * i) % 2 == 0 else &"wave_off"
+		if body.stance != arms:
+			body.take(arms, 0.35)
+		body.walking(moving)
+		var gone := away and not moving
+		body.show_body(move_toward(body.shown, 0.0 if gone or not out else 1.0, delta * 3.0))
+		body.visible = body.shown > 0.0
+		inside += int(gone and not body.visible)
+		if out and body.shown > 0.8 and player.global_position.distance_to(body.actor.position) < 13.0:
+			player.velocity.x = -190.0 if here < at.x else 190.0
+	_helper_door.goal = 0.0 if inside == _helpers.size() or _helpers_time > 2.4 and not away else 1.0
+	if inside == _helpers.size():
+		_helpers_time = -1.0
 
 
 # --- 扛著走 -----------------------------------------------------------------

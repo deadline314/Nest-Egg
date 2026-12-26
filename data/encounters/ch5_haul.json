@@ -37,7 +37,7 @@
     {"id": "alley_shutter", "kind": "shutter", "cells": [86, 87, 20, 23], "use": [88, 24]},
     {"id": "alley_bolt", "kind": "bolt", "cells": [78, 78, 13, 17], "use": [80, 18]},
     {"id": "store_gate", "kind": "lift", "cells": [104, 105, 21, 23], "use": [103, 24]}]},
-  {"from": 106, "entry": [106, 25], "end": 158, "detour": 6.5, "helpers": [150, 153],
+  {"from": 106, "entry": [106, 25], "end": 158, "detour": 6.5, "helpers": {"door": 156.1, "row": 36, "scale": 0.84, "stand": [151.2, 153.6]},
    "act": {"kind": "coat", "at": [155.6, 31], "rail": [154.4, 29.55], "lamps": [143, 125, 110], "next": {"x": 134, "row": 32, "by": "fog", "move": "smoke"}},
    "exits": [
     {"x": 110, "row": 27, "by": "fog", "move": "grab"},

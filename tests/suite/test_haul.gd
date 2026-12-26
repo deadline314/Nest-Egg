@@ -29,6 +29,7 @@ func run() -> void:
 	await _test_running_past()
 	await _test_acts_between()
 	await _test_cart_slides()
+	await _test_helpers_come_out()
 
 
 func _test_data() -> void:
@@ -461,6 +462,36 @@ func _watch_act(skipped: bool) -> float:
 		steps += 1
 	check(_level.player.health.current == health, "nothing hurts her while she watches")
 	return steps / 60.0
+
+
+## 哨子叫來的兩個人（主線看片退回過：站在牆上動也不動）：從門裡走出來、手會動、走回門裡。
+func _test_helpers_come_out() -> void:
+	await _open(120.0)
+	_stand(120.0, 28)
+	_haul._helpers_due = true
+	await physics_frames(30)
+	check(_haul._helpers.is_empty(), "nobody comes out while she cannot see the door")
+	_stand(147.0, 31)
+	await physics_frames(3)
+	check(_haul._helpers.size() == 2 and _haul._helpers.all(func(body: HaulPorter) -> bool: return not body.visible or absf(body.actor.position.x - _haul._helper_door.position.x) < 8.0), "both start in the doorway")
+	var farthest := 0.0
+	var stances := {}
+	var jump := 0.0
+	for i in 60 * 12:
+		var before := _haul._helpers.map(func(body: HaulPorter) -> float: return body.actor.position.x)
+		if i == 150:
+			_stand(148.4, 36)
+		await physics_frames(1)
+		for k in 2:
+			var body := _haul._helpers[k]
+			jump = maxf(jump, absf(body.actor.position.x - float(before[k])))
+			farthest = maxf(farthest, absf(body.actor.position.x - _haul._helper_door.position.x))
+			stances[body.stance] = true
+		if _haul._helpers_time < 0.0:
+			break
+	check(farthest > 60.0 and jump < 3.0 and stances.size() == 3, "they walk to their places and keep moving their arms (%.0f px, %.1f a step, %s)" % [farthest, jump, stances.keys()])
+	check(_haul._helpers_time < 0.0 and _haul._helpers.all(func(body: HaulPorter) -> bool: return not body.visible) and _haul._helper_door.goal == 0.0, "they go back in and the door shuts")
+	await end_level(_level)
 
 
 ## 坡上的推車滑下去：貼著坡、到底才擋人。
