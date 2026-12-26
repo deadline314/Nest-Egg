@@ -873,12 +873,16 @@ func rest_aim(direction: Vector2) -> void:
 
 ## 還沒瞄準之前，走哪邊就面向哪邊（滑鼠還停在選單按鈕上，不能讓她倒著走）。手把沒有這個問題：不推搖桿方向就不變。
 func _keep_aim_resting() -> bool:
-	var mouse := get_viewport().get_mouse_position()
-	if _rest_mouse == Vector2.INF or Transition.is_active():
-		_rest_mouse = mouse
-	if AimInput.uses_gamepad(self) or AimInput.right_stick() != Vector2.ZERO or mouse.distance_to(_rest_mouse) >= InputBindings.MOUSE_SWITCH_DISTANCE:
+	if AimInput.uses_gamepad(self) or AimInput.right_stick() != Vector2.ZERO:
 		_aim_resting = false
 		return false
+	if AimInput.can_read_mouse(self):
+		var mouse := get_viewport().get_mouse_position()
+		if _rest_mouse == Vector2.INF or Transition.is_active():
+			_rest_mouse = mouse
+		if mouse.distance_to(_rest_mouse) >= InputBindings.MOUSE_SWITCH_DISTANCE:
+			_aim_resting = false
+			return false
 	var walk := Input.get_axis(&"move_left", &"move_right")
 	if absf(walk) > 0.05:
 		aim_dir = Vector2(signf(walk), 0.0)

@@ -34,7 +34,7 @@ static func uses_gamepad(node: Node2D) -> bool:
 	return using_gamepad or node.get_meta(VIRTUAL_GAMEPAD_META, false) == true
 
 
-static func _can_read_mouse(node: Node2D) -> bool:
+static func can_read_mouse(node: Node2D) -> bool:
 	var determinant := node.get_canvas_transform().determinant()
 	return is_finite(determinant) and absf(determinant) > 0.000001
 
@@ -72,7 +72,7 @@ static func direction_from(node: Node2D, origin: Vector2, fallback: Vector2) -> 
 		return InputFeel.assist(origin, _last_stick_dir, targets, turn_rate, true, protected_distance) if is_finite(protected_distance) else assisted
 	if uses_gamepad(node):
 		return _last_stick_dir
-	if not _can_read_mouse(node):
+	if not can_read_mouse(node):
 		return fallback
 	var offset := node.get_global_mouse_position() - origin
 	return offset.normalized() if offset.length_squared() > 4.0 else fallback
@@ -96,6 +96,6 @@ static func _protected_explosive_distance(node: Node2D, origin: Vector2, directi
 
 ## 準星應顯示的世界座標（手把時放在角色前方固定距離）。
 static func target_point(node: Node2D, origin: Vector2, direction: Vector2, gamepad_distance := CROSSHAIR_DISTANCE) -> Vector2:
-	if uses_gamepad(node) or not _can_read_mouse(node):
+	if uses_gamepad(node) or not can_read_mouse(node):
 		return origin + direction * gamepad_distance
 	return node.get_global_mouse_position()
