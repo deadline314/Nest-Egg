@@ -69,6 +69,7 @@
   "art/characters/atropos/parts/arm_upper.png": {"sha": "676ef68a369ef77b", "verdict": "none", "read": "whole"},
   "art/characters/atropos/parts/foot.png": {"sha": "e47650a54b34e3f1", "verdict": "none", "read": "whole"},
   "art/characters/atropos/parts/hand.png": {"sha": "bb6c483969ef17ec", "verdict": "none", "read": "whole"},
+  "art/characters/atropos/parts/hand_grip.png": {"sha": "e41454f15b694f09", "verdict": "none", "read": "whole"},
   "art/characters/atropos/parts/head.png": {"sha": "b271d4ffe37a8d92", "verdict": "none", "read": "whole"},
   "art/characters/atropos/parts/leg_lower.png": {"sha": "6b46a92ea9aeb8c1", "verdict": "none", "read": "whole"},
   "art/characters/atropos/parts/leg_upper.png": {"sha": "9c18784275ddea97", "verdict": "none", "read": "whole"},
