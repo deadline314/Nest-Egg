@@ -69,7 +69,6 @@
     {"id": "broadcast_roof__roof_railing", "x": 61, "ground": true},
     {"id": "broadcast_roof__puddle_door", "x": 77, "ground": true},
     {"id": "broadcast_roof__glass_dome_chair", "x": 68, "y": 18, "support": "ground"},
-    {"id": "broadcast_roof__chair_step", "x": 72, "ground": true},
     {"id": "broadcast_roof__care_door", "x": 73, "flip": true, "ground": true},
     {"id": "broadcast_roof__sparking_box", "x": 83, "ground": true}
   ],
@@ -81,6 +80,9 @@
     {"x0": 40, "x1": 43, "y0": 18, "y1": 18, "material": "dry_board"},
     {"x0": 48, "x1": 53, "y0": 18, "y1": 19, "material": "poured_concrete"},
     {"x0": 66, "x1": 71, "y0": 19, "y1": 19, "material": "steel_plate"}
+  ],
+  "slopes": [
+    {"x0": 72, "x1": 73, "y0": 19, "y1": 20, "kind": "steel_stair", "why": "從錨椅的台子走到照護出口：坐久了的人要有扶手、一階一階下來（NE-567）"}
   ],
   "ground_section": {"style": "steel", "start": 14, "min_level": 0.16, "fade_depth": 260, "under_deck": 1.0, "fade": 0.6, "piles": [56, 104], "pipes": 0.5, "lip_shadow": 0.7},
   "roof_anchors": {"retry": [6, 19], "arena": [12, 58], "ji_post": [37, 19], "antenna_node": [29, 19], "mother_chair": [69, 18], "care_exit": [75, 19], "disconnect_station": [83, 19]}

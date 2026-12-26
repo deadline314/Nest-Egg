@@ -810,6 +810,8 @@ func _bend_ankles() -> void:
 		return
 	for i in LEG_CHAINS.size():
 		var foot := _rig.bone(LEG_CHAINS[i][2])
+		if i == 0 and is_zero_approx(float((ankle as Array)[0])):
+			continue  # 單膝跪的前腳一直平踩著：跪下、起身時小腿往前倒，跟著轉的話鞋尖會插進地裡（NE-661）
 		if foot != null:
 			foot.rotation = lerp_angle(foot.rotation, float((ankle as Array)[i]), follow)
 	_forward_kinematics()

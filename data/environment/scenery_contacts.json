@@ -3217,15 +3217,11 @@
       1.0
     ]
   },
-  "broadcast_roof__chair_step": {
+  "broadcast_roof__care_door_open": {
     "spans": [
       [
-        0.02941,
-        0.30882
-      ],
-      [
-        0.71324,
-        1.0
+        0.0,
+        0.97393
       ]
     ],
     "bottom_margin": 0.0,

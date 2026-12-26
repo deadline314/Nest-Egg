@@ -45,7 +45,6 @@ LIST = {
     "broadcast_outside__burnt_ladder": ("燒剩半支的梯子", 7.5, "flat", 'wall_shadow = true\nimpacts = PackedStringArray("metal")\n'),
     "broadcast_outside__boot_hooks": ("門邊的兩個掛鉤", 26.6, "pillow", 'wall_shadow = true\n'),
     "broadcast_outside__glue_pot": ("補膠罐", 7.6, "pillow", ""),
-    "broadcast_roof__chair_step": ("椅台旁的鐵踏階", 8.0, "pillow", 'impacts = PackedStringArray("metal")\n'),   # 半個台高，護理員扶棘的母親下來踩的（NE-567）
     "recording_booth__request_book": ("點歌簿", 10.1, "flat", ""),
     "recording_booth__request_slips": ("夾好的點歌單", 6.4, "flat", ""),
     "dawn_noodle_stall__ali_noodle_cart": ("阿梨的小麵攤車", 66.0, "flat", ""),   # 這四件照過場背景重畫（BG-150），過場和地圖才是同一件

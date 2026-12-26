@@ -67,7 +67,7 @@ var half_width := 10.0:
 		half_width = maxf(2.0, value)
 		_place_rays()
 
-var _on_slope := false
+var _slope := 0.0  ## 腳下的坡面有多斜（弧度）；0＝平地
 var _rays: Array[RayCast2D] = []
 var _stride_rays: Array[RayCast2D] = []
 var _lean_rays: Array[RayCast2D] = []
@@ -274,14 +274,18 @@ func _lie_on_slope() -> void:
 		var left := _slant(_rays[SAMPLES / 2 - 1])
 		if left != 0.0 and is_equal_approx(left, _slant(_rays[SAMPLES / 2 + 1])):
 			angle = left
-	if angle != 0.0 or _on_slope:
+	if angle != 0.0 or _slope != 0.0:
 		global_rotation = angle
-	_on_slope = angle != 0.0
+	_slope = angle
 
 
 ## 這支射線打到的面有多斜（弧度）；平的、太陡的或沒打到是 0。
 func _slant(ray: RayCast2D) -> float:
 	ray.force_raycast_update()
+	return _tilt(ray)
+
+
+func _tilt(ray: RayCast2D) -> float:
 	var angle := ray.get_collision_normal().angle() + PI * 0.5 if ray.is_colliding() else 0.0
 	return angle if absf(angle) > 0.02 and absf(angle) < STEEPEST else 0.0
 
@@ -299,10 +303,14 @@ func _probe_lean(surface: float) -> void:
 			return
 
 
-## 這支射線打到的高度（本地 y）；沒打到是 INF。
+## 這支射線打到的高度（本地 y）；沒打到是 INF。旁邊那一面和腳下的斜度不同（樓梯口、坡頂）也算沒打到：
+## 影子是一段一段平的，畫過去會變成懸在樓梯上的黑方塊。
 func _hit(ray: RayCast2D) -> float:
 	ray.force_raycast_update()
-	return to_local(ray.get_collision_point()).y if ray.is_colliding() else INF
+	if not ray.is_colliding():
+		return INF
+	var y := to_local(ray.get_collision_point()).y
+	return y if absf(y) <= 0.5 or absf(_tilt(ray) - _slope) < 0.02 else INF
 
 
 ## 離地時旁邊上方有平台（落點 y 比 surface 高）：地面在平台底下還有延續的話，影子照樣鋪過去，不在平台邊切出一條直線。

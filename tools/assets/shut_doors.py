@@ -2,7 +2,8 @@
 
 python tools/assets/shut_doors.py    writes common__stairwell_hut_shut{,_n}.png (the lit stairwell with its door closed, boarded and
                                      its lamp dead), broadcast_roof__care_door{,_n}.png (the same door closed but not boarded:
-                                     the caregiver comes out of it later) and puts a padlocked bar across the pump hut's door (does nothing the second time)
+                                     the caregiver comes out of it later), broadcast_roof__care_door_open{,_n,_glow}.png (the same door swung
+                                     right back into a lit passage) and puts a padlocked bar across the pump hut's door (does nothing the second time)
 """
 from pathlib import Path
 
@@ -108,6 +109,52 @@ def stairwell(target, boarded):
     bumps.save(f"{target}_n.png", optimize=True)
 
 
+def open_care():
+    """The leaf stands back against the side of the passage, so people walk in through the light and are gone behind the wall."""
+    x0, x1, y0, y1 = 166, 278, 163, 413
+    picture, normal = Image.open(f"{HUT}.png").convert("RGBA"), Image.open(f"{HUT}_n.png").convert("RGBA")
+    glow = Image.open(f"{HUT}_glow.png").convert("RGBA")
+    art = np.asarray(picture).copy()
+    strip = art[y0:y1, 169:180, :3].astype(float).mean(axis=1)                   # the lit wall seen through the gap, row by row
+    for band in ((0, 135), (150, 228)):                                          # no cracks and scratches smeared across
+        rows = np.arange(*band)
+        for c in range(3):
+            strip[rows, c] = np.polyval(np.polyfit(rows, strip[rows, c], 3), rows)
+    xs = np.linspace(0, 1, x1 - x0)
+    fall = 1.0 - 0.34 * np.abs(xs - 0.42) ** 1.5 * 2.0                           # brightest under the passage lamp
+    art[y0:y1, x0:x1, :3] = (strip[:, None] * fall[None, :, None]).clip(0, 255)
+    art[y0:y1, x0:x1, 3] = 255
+    picture = Image.fromarray(art, "RGBA")
+    s = Sheet(picture.size)
+    s.poly([(x0, y0), (x1, y0), (x1, y0 + 4), (x0, y0 + 4)], (120, 88, 40), 20, 0)                   # under the lintel
+    s.line((x0, 317), (x1, 317), (134, 98, 40), 1.4)                                                 # where the paint changes
+    s.line((x0, 396), (x1, 396), (74, 54, 28), 1.2)                                                  # skirting
+    s.line((x0, 401), (x1, 401), (74, 54, 28), 1.0)
+    for x in (188, 232):                                                                             # a handrail along the passage
+        s.line((x, 322), (x, 331), (92, 76, 48), 2.4)
+    s.line((x0, 321), (253, 321), (*INK,), 5.0)
+    s.line((x0, 321), (253, 321), (176, 160, 122), 2.8)
+    leaf = [(252, y0 + 8), (x1 - 2, y0 + 1), (x1 - 2, y1 - 1), (252, y1 - 8)]
+    s.poly(leaf, shade(GREEN, 0.8), 40)
+    s.poly([(252, y0 + 8), (256, y0 + 7), (256, y1 - 7), (252, y1 - 8)], shade(GREEN, 1.7), 60, 0.8)  # its edge catches the light
+    s.poly([(260, 196), (270, 194), (270, 222), (260, 223)], (26, 32, 40), 30, 0.8)
+    for y in (188, 360):
+        s.rect(272, y, 279, y + 18, shade(STEEL, 0.6), 80, 0.9)
+    s.rect(257, 289, 262, 306, shade(STEEL, 0.8), 80, 0.8)
+    out, bumps = s.onto(picture, normal)
+    flat = np.asarray(normal).copy()
+    flat[y0:y1, x0:x1] = (128, 128, 255, 255)
+    bumps = s.onto(picture, Image.fromarray(flat, "RGBA"))[1]
+    out.save(f"{CARE}_open.png", optimize=True)
+    bumps.save(f"{CARE}_open_n.png", optimize=True)
+    g = np.asarray(glow).copy()
+    shine = np.asarray(out)[y0:y1, x0:x1].astype(float)
+    shine[..., :3] *= 0.62
+    shine[:, 252 - x0:] = 0                                                      # the leaf does not shine
+    g[y0:y1, x0:x1] = shine.round().astype("uint8")
+    Image.fromarray(g, "RGBA").save(f"{CARE}_open_glow.png", optimize=True)
+
+
 def pump():
     if Image.open(f"{PUMP}.png").info.get("bar"):
         return
@@ -137,4 +184,5 @@ def pump():
 if __name__ == "__main__":
     stairwell(SHUT, True)
     stairwell(CARE, False)
+    open_care()
     pump()

@@ -334,12 +334,12 @@ func shoulder_point(hand: StringName) -> Vector2:
 	return _from_rig(animator.shoulder_of(hand)) if animator != null else Vector2.ZERO
 
 
-## 這隻手往 point 伸：太遠就停在同樣高度伸得到的地方，手肘留一點彎。
-func within_reach(hand: StringName, point: Vector2) -> Vector2:
+## 這隻手往 point 伸：太遠就停在同樣高度伸得到的地方，手肘留一點彎。palm 是掌心比手腕多伸出去多遠。
+func within_reach(hand: StringName, point: Vector2, palm := 0.0) -> Vector2:
 	if rig == null:
 		return point
 	var chain: Array = HumanoidAnimator.ARM_CHAINS[0 if hand == &"front" else 1]
-	var arm := (rig.rest(chain[1]).length() + rig.rest(chain[2]).length()) * absf(rig.scale.y * scale.y) * REACH_BENT
+	var arm := (rig.rest(chain[1]).length() + rig.rest(chain[2]).length()) * absf(rig.scale.y * scale.y) * REACH_BENT + palm
 	var shoulder := shoulder_point(hand) - body_ride(hand)  # 走路的起伏之後才加到手上，先扣掉
 	var away := point - shoulder
 	away.y = clampf(away.y, -arm, arm)

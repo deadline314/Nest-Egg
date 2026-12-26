@@ -651,7 +651,6 @@
 | `broadcast_roof__sparking_box` | 冒火花的接線箱 | 屋頂牆上的接線箱，門被風吹得開開關關，裡面迸出藍白火花。 | 1.2 m | 完成 |
 | `broadcast_roof__roof_railing` | 屋頂護欄 | 屋頂邊緣的鏽鐵護欄，鏈條垂著，雨從上面成串滴下。 | 1.1 m | 完成 |
 | `broadcast_roof__magnet_coil` | 磁吸線圈塔 | 頭目戰的機關：粗大的銅線圈柱，頂端會放出藍白色電弧。 | 2.8 m | 完成 |
-| `broadcast_roof__chair_step` | 椅台旁的鐵踏階 | 椅台右緣的矮鐵踏階，止滑踏面磨得發亮，高度是椅台的一半（NE-567）。 | 0.23 m | 完成 |
 | `broadcast_roof__storm_shelter` | 避雨的帆布棚 | 屋頂角落用鋼管撐起的帆布棚，裡面一張折疊桌與一盞提燈。 | 2.2 m | 完成 |
 
 ## 雨中追逐（小巷）（`rain_chase_alley`）

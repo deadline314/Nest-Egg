@@ -12,7 +12,7 @@ const WORRY := &"ch6_t_roof_care_cut_2"
 const ANSWER := &"ch6_t_roof_care_cut_3"
 const LEAVE_BE := &"ch6_t_roof_care_refused"
 const FADED := &"faded"
-const KEYS := ["mother", "carer", "door", "beside", "watch", "floor", "seat"]
+const KEYS := ["mother", "carer", "door", "jamb", "inside", "beside", "watch", "stairs", "floor", "seat"]
 const GLASS := "res://art/environment/scene_props/broadcast_roof/broadcast_roof__glass_dome_%s.png"
 ## 罩子的下緣在圖的第幾成；沉下去要多久。
 const GLASS_FOOT := 0.88
@@ -23,15 +23,30 @@ const FRAME_UP := 50.0
 const FARTHEST_VIEW := 0.72
 const WALK := 30.0
 const SLOW_WALK := 13.0
-## 扶著走時他走在她後面多遠；手扶在她身上的哪裡（從她腳下算，x 正＝離他較遠的那邊）。
-## 她面對他站起來時扶住兩隻手肘；轉身往門走以後，一隻托著手肘、一隻扶在背上。
-const BEHIND := 9.0
-const RISING := {"front": Vector2(-3.0, -34.0), "back": Vector2(-2.0, -37.0)}
-const WALKING := {"front": Vector2(1.5, -33.0), "back": Vector2(-3.0, -36.0)}
-const LOWEST_HOLD := -32.0  # 她先踏下一階時，手改扶上臂與肩膀，不往下追手肘
+## 扶著走：他慢半步走在她旁邊，兩人之間看得到空隙；一手貼著她的背，一手從下面托著她的前臂。手的位置都從她腳下算（x 正＝往前）。
+const BESIDE := 17.0
+const ON_BACK := Vector2(-8.0, -37.0)
+const UNDER_ARM := Vector2(-4.0, -32.5)
+const FOREARM := Vector2(8.0, -30.0)
+## 他面對她伸手：掌心離自己多遠、多高；牽著她下樓、倒退著走時離她多遠。
+const OFFER := Vector2(19.0, -28.0)
+const OFFER_STAND := Vector2(14.0, -32.0)
+const AHEAD := 27.0
+const LEAD_ARM := 16.0
+const LEAD_UP := Vector2(-31.0, -35.0)  ## 牽著的手離她、離他的地面各多高，取中間
+## 扶手在踏板上方多高；她的手在自己前面多遠扶著它。
+const RAIL := 26.0
+const RAIL_AHEAD := 5.0
+const PALM := 5.0  ## 掌心比手腕多伸出去多遠
 ## 站起來時腳落在椅子前面多遠。
 const STEP_OUT := -13.0
-const REGRIP := 0.35
+const SILL := 5.2
+const SILL_NEAR := 9.0
+const SILL_SPEED := 14.0
+const REGRIP := 0.45
+const LEAF := Rect2(168.0, 166.0, 110.0, 246.0)  ## 門板在關著那張圖上的位置（像素）
+const LEAF_TIME := 0.7
+const CLIP := Vector2(200.0, 120.0)
 
 var mother: NpcActor
 var carer: NpcActor
@@ -42,14 +57,17 @@ var _spec := {}
 var _glass: Array[Sprite2D] = []
 var _lip: Sprite2D  ## 底環的前緣，在她的鞋前面
 var _open_door: PropNode
+var _leaf_open := 0.0
 var _sunk := 0.0
 var _sinking := false
 var _todo: Array[Callable] = []
 var _time := 0.0
+var _risen := 0.0  ## 她站起來多少
 var _started := false
-var _supporting := false
-var _gripped := 0.0
-var _hold := {}
+var _holds := {}  ## 正扶著、牽著的手：「人:手」→ 每一格去哪裡
+var _sill := {}  ## 每個人現在踩高了多少
+var _entering: NpcActor  ## 正要進門（或剛要出門）的人
+var _walled: NpcActor  ## 正被牆擋著的人
 var _framing := false
 var _saying := &""
 var _said := false
@@ -112,7 +130,7 @@ func _place(among: Node, who: String, at: Vector2) -> NpcActor:
 		push_warning("[ThornCare] 找不到 hooks.care.%s 指的人物資料 %s" % [who, _spec[who]])
 		return null
 	var npc := NpcActor.new()
-	npc.configure(data, Vector2i(at / 16.0))
+	npc.configure(data.duplicate(), Vector2i(at / 16.0))  # 自己的一份：站起來以後，停下腳步不再坐回去
 	npc.position = at
 	among.add_child(npc)
 	return npc
@@ -175,6 +193,8 @@ func _physics_process(delta: float) -> void:
 		if carer == null or _outcome == &"" or not GameState.has_flag(RESOLVED) or not _frame_them():
 			return
 		_started = true
+		mother.hold_still()
+		carer.hold_still()
 		_todo = _refused_steps() if _outcome == &"refused" else _cut_steps()
 	if _todo.is_empty():
 		return
@@ -183,8 +203,7 @@ func _physics_process(delta: float) -> void:
 	if _todo[0].call():
 		_todo.pop_front()
 		_time = 0.0
-	if _supporting:
-		_support()
+	_keep_holds(delta)
 
 
 func _process(delta: float) -> void:
@@ -193,9 +212,11 @@ func _process(delta: float) -> void:
 		_lay_glass()
 	if not _started:
 		return
+	if _walled != null:
+		_clip(_walled)
 	for npc: NpcActor in [mother, carer]:
-		if npc != null and npc.is_strolling():
-			npc.global_position.y = _floor_at(npc.global_position.x)
+		if npc != null and (npc.is_strolling() or _sill.has(npc)):
+			npc.global_position.y = _floor_at(npc.global_position.x) - _over_sill(npc, delta)
 
 
 ## 鏡頭同時看得到凜和他們；玩家照常走動，走遠了就放開鏡頭。別的演出佔著鏡頭時等它。
@@ -230,49 +251,78 @@ func _floor_at(x: float) -> float:
 	return float(points.back()[1])
 
 
+## 門檻比屋頂高一點：正要進門或在門裡的人踩在門檻上，從門前走過的人不會。
+func _over_sill(npc: NpcActor, delta: float) -> float:
+	if not _sill.has(npc):
+		return 0.0
+	var inside := _entering == npc and (absf(npc.global_position.x - float(_spec["door"])) < SILL_NEAR or npc == _walled)
+	_sill[npc] = move_toward(float(_sill[npc]), SILL if inside else 0.0, delta * SILL_SPEED)
+	return smoothstep(0.0, SILL, float(_sill[npc])) * SILL
+
+
 func _cut_steps() -> Array[Callable]:
+	var stairs := Vector2(float(_spec["stairs"][0]), float(_spec["stairs"][1]))
+	var door := float(_spec["door"])
 	return [
-		_appear, _walk_to(carer, float(_spec["beside"]), WALK),
+		_open_up, _come_out, _walk_to(carer, float(_spec["beside"]), WALK),
 		_do(func() -> void:
-			carer.turn(1)
+			_face(carer, 1)
 			_sinking = true
 			Sfx.play(&"power_down", -8.0, 0.0, 0, 0.7)),
 		_wait(SINK_TIME - 0.6),
 		_do(func() -> void: carer.present_pose(&"half_squat")), _wait(0.9),
 		_say(ASK), _wait(0.3), _say(WORRY), _wait(0.35),
 		_do(func() -> void: carer.present_pose(&"idle")), _wait(0.7),
-		_do(func() -> void: carer.turn(-1)), _wait(1.3),   # 看一眼護欄邊的棘
-		_do(func() -> void: carer.turn(1)), _wait(0.5),
+		_do(_face.bind(carer, -1)), _wait(1.3),   # 看一眼護欄邊的棘
+		_do(_face.bind(carer, 1)), _wait(0.5),
 		_say(ANSWER),
-		_do(func() -> void: _supporting = true), _wait(0.6),
-		_rise, _wait(0.5),
-		_leave_together,
+		_do(func() -> void: carer.present_pose(&"half_squat")), _wait(0.7),   # 蹲低一點伸手，和她一起站起來
+		_do(_offer_both), _wait(0.8),
+		_do(_take_both), _wait(0.8),
+		_rise, _wait(0.4),
+		_do(_let_go_all), _wait(0.3),
+		_come_alongside, _wait(0.4),
+		_walk_beside.bind(stairs.x - 6.0), _wait(0.3),
+		# 台邊：她扶著欄杆等，他先踩下去，轉過來伸手；她搭上來，兩人一階一階下去，再到門邊
+		_do(_let_go_all),
+		_do(func() -> void: _hold(mother, "back", _on_rail, 0.9)), _wait(0.4),
+		_walk_to(carer, stairs.x - 6.0 + AHEAD, SLOW_WALK * 1.4),
+		_do(_face.bind(carer, -1)), _wait(0.5),
+		_do(func() -> void: _hold(carer, "front", _palm_ahead, PI + 0.1)), _wait(0.6),
+		_do(func() -> void: _hold(mother, "front", func() -> Vector2: return carer.palm(&"front"), 0.1)), _wait(0.7),
+		_lead_to(door),
+		_do(_let_go_all), _wait(0.3),
+		_go_in(mother), _wait(0.2),
+		_to_door(carer), _go_in(carer),
+		_shut_door,
 		_do(_finish),
 	]
 
 
 func _refused_steps() -> Array[Callable]:
 	return [
-		_appear, _walk_to(carer, float(_spec["watch"]), WALK), _wait(1.6),
+		_open_up, _come_out, _walk_to(carer, float(_spec["watch"]), WALK), _wait(1.6),
 		_say(LEAVE_BE), _wait(0.6),
-		_walk_to(carer, float(_spec["door"]), WALK),
-		_do(func() -> void: _fade(carer)), _wait(0.7),
-		_do(_finish),
+		_to_door(carer), _go_in(carer), _do(_finish),
 	]
 
 
-## 從門縫的光裡走出來。
-func _appear() -> bool:
-	if not carer.visible:
+## 門板往裡收到旁邊，整個門洞亮著。
+func _open_up() -> bool:
+	if _open_door == null and _time <= 0.02:
 		_show_door()
-		carer.show()
-		carer.modulate.a = 0.0
+		_swing_leaf(1.0, 0.0)
 		Sfx.play(&"door_steel_open", -10.0, 0.04, 0, 1.0)
-	carer.modulate.a = minf(1.0, _time / 0.6)
-	return _time >= 0.6
+	return _time >= LEAF_TIME
 
 
-## 關著的門換成亮著的那一張，蓋在同一個位置。
+func _shut_door() -> bool:
+	if _time <= 0.02:
+		_swing_leaf(0.0, 1.0)
+	return _time >= LEAF_TIME
+
+
+## 關著的門換成開著的那一張，蓋在同一個位置。
 func _show_door() -> void:
 	var shut := PropNode.find(get_tree(), StringName(str(_spec.get("door_prop", ""))))
 	var path := str(_spec.get("door_open", ""))
@@ -285,11 +335,104 @@ func _show_door() -> void:
 	shut.add_child(_open_door)
 
 
+## 門板繞著鉸鏈轉：從正面看就是越來越窄。
+func _swing_leaf(from: float, to: float) -> void:
+	var shut := _open_door.get_parent() as PropNode if _open_door != null else null
+	if shut == null:
+		return
+	var leaf := Sprite2D.new()
+	leaf.texture = shut._sprite.texture
+	leaf.material = shut._sprite.material
+	leaf.centered = false
+	leaf.region_enabled = true
+	leaf.region_rect = LEAF
+	leaf.flip_h = shut.flip
+	var unit := shut.data.size / leaf.texture.get_size()
+	var hinge := LEAF.end.x if not shut.flip else leaf.texture.get_size().x - LEAF.end.x
+	var place := func(open: float) -> void:
+		_leaf_open = 1.0 - open
+		leaf.scale = Vector2(unit.x * maxf(open, 0.001), unit.y)
+		leaf.position = Vector2(hinge - (0.0 if shut.flip else LEAF.size.x * open), LEAF.position.y) * unit
+	place.call(from)
+	_open_door.add_child(leaf)
+	var swing := leaf.create_tween()
+	swing.tween_method(place, from, to, LEAF_TIME).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	if to < from:
+		swing.tween_callback(leaf.queue_free)
+
+
+## 從門裡的走道走出來：先被牆擋著，到了門洞中間才走到門外。
+func _come_out() -> bool:
+	if not carer.visible:
+		carer.global_position.x = float(_spec["inside"])
+		carer.show()
+		_behind_wall(carer)
+		_entering = carer
+		_sill[carer] = SILL
+		carer.stroll_to(float(_spec["door"]) - SILL_NEAR, WALK)
+	if carer.is_strolling():
+		return false
+	_behind_wall(null)
+	_entering = null
+	return true
+
+
+## 走到門洞中間，踩上門檻。
+func _to_door(npc: NpcActor) -> Callable:
+	return func() -> bool:
+		if _time <= 0.02:
+			_entering = npc
+			_sill.get_or_add(npc, 0.0)
+			npc.stroll_to(float(_spec["door"]), SLOW_WALK * 1.4)
+		return not npc.is_strolling()
+
+
+## 站在門洞中間以後往裡走，被牆擋住就看不見了。
+func _go_in(npc: NpcActor) -> Callable:
+	return func() -> bool:
+		if _time <= 0.02:
+			_behind_wall(npc)
+			npc.stroll_to(float(_spec["inside"]), SLOW_WALK * 1.4)
+		if npc.is_strolling():
+			return false
+		npc.hide()
+		_behind_wall(null)
+		return true
+
+
+## 門洞右邊是牆：走進去的人過了門框就看不見。
+func _behind_wall(npc: NpcActor) -> void:
+	if _walled != null:
+		_walled.draw.disconnect(_clip)
+		RenderingServer.canvas_item_set_clip(_walled.get_canvas_item(), false)
+		RenderingServer.canvas_item_set_custom_rect(_walled.get_canvas_item(), false)
+	_walled = npc
+	if npc != null:
+		npc.draw.connect(_clip.bind(npc))
+		_clip(npc)
+
+
+## 重畫會把裁切清掉，所以每次重畫、每次移動都再設一次。
+func _clip(npc: NpcActor) -> void:
+	var left := float(_spec["jamb"]) - npc.global_position.x - CLIP.x
+	RenderingServer.canvas_item_set_custom_rect(npc.get_canvas_item(), true, Rect2(left, -CLIP.y, CLIP.x, CLIP.y * 2.0))
+	RenderingServer.canvas_item_set_clip(npc.get_canvas_item(), true)
+
+
+## 轉身；之後停下腳步也朝著這一邊。
+func _face(npc: NpcActor, direction: int) -> void:
+	npc.data.facing = direction
+	npc.turn(direction)
+
+
 ## 她從椅子上站起來：腳從腳踏移到底座上，身體往前一點；跨過底環以後，前緣就在她後面了。
 func _rise() -> bool:
 	if _time <= 0.02:
+		mother.data.pose = &"idle"
 		mother.present_pose(&"idle")
+		carer.present_pose(&"idle")
 	var t := smoothstep(0.0, 1.5, _time)
+	_risen = t
 	mother.global_position = _seat().lerp(Vector2(_seat().x + STEP_OUT, _floor_at(_seat().x)), t)
 	if _lip != null:
 		_lay_glass()
@@ -297,41 +440,87 @@ func _rise() -> bool:
 	return _time >= 1.6
 
 
-func _leave_together() -> bool:
-	var door := float(_spec["door"])
-	if not mother.is_strolling() and mother.global_position.x < door - 2.0:
-		mother.stroll_to(door, SLOW_WALK)
-	if _supporting:  # 她轉身時他跟上來，之後兩人一樣慢
-		var gap := mother.global_position.x - carer.global_position.x
-		carer.stroll_to(door - BEHIND, SLOW_WALK * (2.0 if gap > BEHIND + 1.0 else 1.0))
-	if mother.global_position.x < door - 2.0:
+## 他面對坐著的她，兩手掌心朝上伸過去；她站起來時，他的手跟著抬高。
+func _offer_both() -> void:
+	for hand: String in ["front", "back"]:
+		var aside := Vector2.ZERO if hand == "front" else Vector2(-2.0, -1.5)
+		_hold(carer, hand, func() -> Vector2: return carer.global_position + OFFER.lerp(OFFER_STAND, _risen) + aside, -0.12)
+
+
+func _take_both() -> void:
+	for hand: String in ["front", "back"]:
+		_hold(mother, hand, func() -> Vector2: return carer.palm(StringName(hand)), PI - 0.1)
+
+
+## 她轉身，他走到她旁邊慢半步：一手貼著她的背，一手托著她的前臂。
+func _come_alongside() -> bool:
+	if _time <= 0.02:
+		_face(mother, 1)
+	var spot := mother.global_position.x - BESIDE
+	if absf(carer.global_position.x - spot) > 0.5 and not carer.is_strolling():
+		carer.stroll_to(spot, SLOW_WALK * 1.4)
+	if carer.is_strolling() or _time < 0.6:
 		return false
-	if _supporting:
-		_supporting = false
-		for hand in ["front", "back"]:
-			carer.reach({"hand": hand, "release": true, "time": 0.4})
-		_fade(mother)
-		_fade(carer)
-	return _time >= 0.7 and mother.modulate.a <= 0.01
+	_hold(mother, "front", func() -> Vector2: return mother.global_position + FOREARM, 0.3)
+	_hold(carer, "front", func() -> Vector2: return mother.global_position + UNDER_ARM, 0.0)
+	_hold(carer, "back", func() -> Vector2: return mother.global_position + ON_BACK, -1.15, "flat")
+	return true
 
 
-## 他的兩隻手一直跟著她，還搆不到時先伸著等她；換地方扶的時候慢慢移過去。
-func _support() -> void:
-	var hold: Dictionary = WALKING if mother.is_strolling() else RISING
-	if hold != _hold:
-		_hold = hold
-		_gripped = 0.0
-	_gripped += get_physics_process_delta_time()
-	var under := mother.global_position if mother.is_strolling() else Vector2(mother.global_position.x, _floor_at(mother.global_position.x))  # 還坐著時從地面算，不從椅面算
-	for hand: String in hold:
-		var point: Vector2 = under + hold[hand] - carer.global_position
-		point.y = minf(point.y, LOWEST_HOLD)
-		var at: Vector2 = carer.within_reach(StringName(hand), point)
-		carer.reach({"hand": hand, "space": "actor", "to": [at.x, at.y], "angle": 0.0, "time": maxf(0.0, REGRIP - _gripped)})
+## 兩人一起走，中間一直隔著同樣的距離。
+func _walk_beside(x: float) -> bool:
+	if _time <= 0.02:
+		mother.stroll_to(x, SLOW_WALK)
+		carer.stroll_to(x - BESIDE, SLOW_WALK)
+	return not mother.is_strolling() and not carer.is_strolling()
 
 
-func _fade(npc: NpcActor) -> void:
-	npc.create_tween().tween_property(npc, "modulate:a", 0.0, 0.6)
+## 牽著她倒退著走，停在門的另一邊。
+func _lead_to(door: float) -> Callable:
+	return func() -> bool:
+		if _time <= 0.02:
+			_entering = mother
+			_sill[mother] = 0.0
+			mother.stroll_to(door, SLOW_WALK)
+			carer.stroll_to(door + AHEAD, SLOW_WALK, true)
+		if mother.global_position.x > float(_spec["stairs"][1]) - RAIL_AHEAD:
+			_let_go(mother, "back")
+		return not mother.is_strolling() and not carer.is_strolling()
+
+
+## 他站得比她低時手抬高一點，停在兩個人之間。
+func _palm_ahead() -> Vector2:
+	return Vector2(carer.global_position.x - LEAD_ARM, (mother.global_position.y + LEAD_UP.x + carer.global_position.y + LEAD_UP.y) * 0.5)
+
+
+## 樓梯的扶手跟著樓梯往下斜；過了樓梯就放手。
+func _on_rail() -> Vector2:
+	var x := mother.global_position.x + RAIL_AHEAD
+	return Vector2(x, _floor_at(x) - RAIL)
+
+
+## 讓一隻手跟著 at 算出來的點（世界座標）；還搆不到時先伸著等。
+func _hold(npc: NpcActor, hand: String, at: Callable, angle: float, shape := "") -> void:
+	_holds["%s:%s" % [npc.name, hand]] = {"npc": npc, "hand": hand, "at": at, "angle": angle, "shape": shape, "since": 0.0}
+
+
+func _keep_holds(delta: float) -> void:
+	for hold: Dictionary in _holds.values():
+		var npc: NpcActor = hold["npc"]
+		hold["since"] += delta
+		var to := npc.within_reach(StringName(hold["hand"]), (hold["at"] as Callable).call() - npc.global_position, PALM)
+		npc.reach({"hand": hold["hand"], "space": "actor", "to": [to.x, to.y], "angle": hold["angle"], "grip": true, "shape": hold["shape"], "open_early": true,
+				"time": maxf(0.0, REGRIP - float(hold["since"]))})
+
+
+func _let_go(npc: NpcActor, hand: String) -> void:
+	if _holds.erase("%s:%s" % [npc.name, hand]):
+		npc.reach({"hand": hand, "release": true, "time": REGRIP})
+
+
+func _let_go_all() -> void:
+	for hold: Dictionary in _holds.values():
+		_let_go(hold["npc"], hold["hand"])
 
 
 func _finish() -> void:

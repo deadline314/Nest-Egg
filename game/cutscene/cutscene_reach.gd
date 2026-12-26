@@ -32,6 +32,8 @@ var _follow_rotation := false
 var _grip := false
 var _via := false  ## 只是經過這一點，到了也不合手
 var _over_face := false
+var _open_early := false  ## 攤開手伸給人：手一離開身側就換好手形，收回到身側才換回來
+const OPEN_EARLY := 0.3
 var _shut := false  ## 手指已經合起來：碰到東西那一刻才合，收手那一刻張開
 var _published := false
 ## 提著東西（space: carry）：手垂在身側、跟著肩膀走，不是舞台上的定點（NE-585）。
@@ -66,6 +68,8 @@ static func problem(step: Dictionary) -> String:
 			return "release retains its grip until the hand returns"
 		if step["grip"] and step.has("contact"):
 			return "closed grip uses its registered palm point, not a resting-hand source pixel"
+	if step.has("open_early") and (not step["open_early"] is bool or not step.get("grip", false)):
+		return "reach open_early must be boolean and requires grip: true"
 	if step.has("shape") and (not step["shape"] is String or not step.get("grip", false)):
 		return "reach shape names a way of gripping and requires grip: true"
 	if step.get("space", "stage") not in ["stage", "actor", "prop", "part", "carry", "chest"]:
@@ -130,6 +134,7 @@ func configure(step: Dictionary, actor_position := Vector2.ZERO) -> void:
 	if _wanted > 0.0:
 		_grip = bool(step.get("grip", _grip if weight > 0.0 else false))
 		_via = bool(step.get("via", false))
+		_open_early = bool(step.get("open_early", false))
 		_over_face = step.get("part", "") == "head"  # 擦頭髮、摸臉：手本來就要到頭上
 		_shut = _shut and _grip and weight > 0.0  # 已經握著的，拿去別的地方途中不鬆手
 		var previous_stage_point := target + actor_position if _actor_space else target
@@ -146,7 +151,7 @@ func configure(step: Dictionary, actor_position := Vector2.ZERO) -> void:
 		angle = _from_angle
 	else:
 		# 路徑走到一半就收手時，從當下接觸點放開，不能繼續追尚未到達的目標。
-		_shut = false
+		_shut = _shut and _open_early
 		_keep_offset()
 		_from_target = target
 		_to_target = target
@@ -205,6 +210,8 @@ func apply(actor: CutsceneActor, delta: float) -> void:
 	angle = lerp_angle(_from_angle, _to_angle, progress)
 	weight = move_toward(weight, _wanted, delta / maxf(_duration, 0.0001))
 	_shut = _shut or (closing() and settled() and not _via)
+	if _open_early:
+		_shut = weight >= OPEN_EARLY
 	if weight <= 0.0:
 		_published = true
 		return

@@ -557,6 +557,12 @@ func _test_kneeling() -> void:
 			_run(rig, _input(posture), 2.5)
 			check(rig.bone(&"foot_back").rotation < 0.3, "%s: the back foot follows the shin in %s, toes on the floor" % [skin, posture])
 			check(_at(rig, &"leg_back_lower").y > -0.33 * thigh, "%s: the back knee is on the floor in %s" % [skin, posture])
+		var dip := 0.0
+		for posture: StringName in [&"stand", &"low_kneel", &"stand", &"kneel", &"stand"]:
+			for i in 130:
+				rig.animate(DT, _input(posture))
+				dip = maxf(dip, (rig.animator as HumanoidAnimator)._global_angle[&"foot_front"])
+		check(dip < 0.06, "%s: the front toes never dig into the floor going down on one knee or getting up (%.2f)" % [skin, dip])
 		var jump := 0.0
 		for posture: StringName in [&"kneel", &"kneel_both", &"stand", &"low_kneel", &"stand"]:
 			var before := _at(rig, &"hip")

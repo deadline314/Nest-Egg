@@ -267,8 +267,8 @@ func _place_figure(x: float) -> void:
 		_shadow.position.x = x
 
 
-## 走到另一個位置再停下來（陪玩家走一段路的人）；走路時不能搭話。
-func stroll_to(x: float, speed := ENTER_SPEED * 1.5) -> void:
+## 走到另一個位置再停下來（陪玩家走一段路的人）；走路時不能搭話。backwards：臉不轉過去，倒退著走。
+func stroll_to(x: float, speed := ENTER_SPEED * 1.5, backwards := false) -> void:
 	_stroll_speed = speed
 	if _actor == null or _actor.rig == null or not _present or is_entering() or absf(x - global_position.x) < 2.0:
 		return
@@ -279,7 +279,8 @@ func stroll_to(x: float, speed := ENTER_SPEED * 1.5) -> void:
 	_stroll_x = x
 	set_process(true)
 	queue_redraw()
-	_actor.face(1 if x > global_position.x else -1)
+	if not backwards:
+		_actor.face(1 if x > global_position.x else -1)
 
 
 func _step_stroll(delta: float) -> void:
@@ -357,8 +358,8 @@ func reach(step: Dictionary) -> bool:
 
 
 ## 這隻手往 point 伸，最遠到哪裡（都從他腳下算）。
-func within_reach(hand: StringName, point: Vector2) -> Vector2:
-	return _actor.within_reach(hand, point) if _actor != null else point
+func within_reach(hand: StringName, point: Vector2, palm := 0.0) -> Vector2:
+	return _actor.within_reach(hand, point, palm) if _actor != null else point
 
 
 func act(gesture: StringName, loop: StringName = &"") -> void:
@@ -369,6 +370,12 @@ func act(gesture: StringName, loop: StringName = &"") -> void:
 		_actor.release_gesture()
 	else:
 		_actor.play_gesture(gesture, true)
+
+
+## 演出中不做自己的小動作（搓手、揉脖子）：手要留給演出用。
+func hold_still() -> void:
+	if _actor != null:
+		_actor.set_idle_actions(false, false)
 
 
 ## 放下手邊的事，自然站著（跟人走路的時候）。

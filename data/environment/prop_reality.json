@@ -2801,14 +2801,6 @@
   "who": "雨",
   "use": "踏板之間的低處積了水"
  },
- "broadcast_roof__chair_step": {
-  "m": 0.23,
-  "kind": "still",
-  "why": "上下椅台踩的踏階",
-  "made_of": ["metal"],
-  "who": "護理員",
-  "use": "椅台太高，扶人上下時先踩這一階"
- },
  "broadcast_roof__exhaust_vent": {
   "m": 1.32,
   "kind": "moves",

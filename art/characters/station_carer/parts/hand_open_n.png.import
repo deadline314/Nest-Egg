@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c3ooqma2jcvdn"
-path="res://.godot/imported/broadcast_roof__chair_step.png-fc3f5b95ce4731938af69b0f5c622de7.ctex"
+uid="uid://b016appctluaq"
+path="res://.godot/imported/hand_open_n.png-08c543875a121b99c2f21365b1372a6e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/environment/scene_props/broadcast_roof/broadcast_roof__chair_step.png"
-dest_files=["res://.godot/imported/broadcast_roof__chair_step.png-fc3f5b95ce4731938af69b0f5c622de7.ctex"]
+source_file="res://art/characters/station_carer/parts/hand_open_n.png"
+dest_files=["res://.godot/imported/hand_open_n.png-08c543875a121b99c2f21365b1372a6e.ctex"]
 
 [params]
 
@@ -23,7 +23,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""
@@ -36,5 +36,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=68
+process/size_limit=0
 detect_3d/compress_to=1

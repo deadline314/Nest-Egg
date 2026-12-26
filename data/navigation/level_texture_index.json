@@ -4470,7 +4470,7 @@
 		"res://data/levels/ch6_broadcast_roof.tres": {
 			"layout": "res://data/levels/ch6_broadcast_roof_map.json",
 			"level_sha256": "e3943619bcd8cc308ce10da39ec160d9dfed02a0b7394fb6f0c48bde06c90c71",
-			"layout_sha256": "beb0d0d478d81ecba4bb6b1b06f02a9419fd2dda9f69d69a32918ae937d44b45",
+			"layout_sha256": "eee633ac9a8730979cdbd888612462065ae45df47cc5d82d302cdc046a071e88",
 			"paths": {
 				"res://art/environment/scene_props/rooftop/rooftop__stairwell_hut.png": true,
 				"res://art/environment/scene_props/rooftop/rooftop__stairwell_hut_n.png": false,
@@ -4514,9 +4514,6 @@
 				"res://art/environment/scene_props/broadcast_roof/broadcast_roof__glass_dome_chair.png": true,
 				"res://art/environment/scene_props/broadcast_roof/broadcast_roof__glass_dome_chair_n.png": false,
 				"res://art/environment/scene_props/broadcast_roof/broadcast_roof__glass_dome_chair_glow.png": false,
-				"res://art/environment/scene_props/broadcast_roof/broadcast_roof__chair_step.png": true,
-				"res://art/environment/scene_props/broadcast_roof/broadcast_roof__chair_step_n.png": false,
-				"res://art/environment/scene_props/broadcast_roof/broadcast_roof__chair_step_glow.png": false,
 				"res://art/environment/scene_props/broadcast_roof/broadcast_roof__care_door.png": true,
 				"res://art/environment/scene_props/broadcast_roof/broadcast_roof__care_door_n.png": false,
 				"res://art/environment/scene_props/broadcast_roof/broadcast_roof__care_door_glow.png": false,

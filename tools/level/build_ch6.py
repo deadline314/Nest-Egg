@@ -261,7 +261,7 @@ def roof():
     room.region(66, 71, 19, 19, "steel_plate")       # 錨椅的底座
     room.prop("broadcast_roof__puddle_door", 77)      # 照護出口門前的積水
     room.prop("broadcast_roof__glass_dome_chair", 68, y=18, support="ground")
-    room.prop("broadcast_roof__chair_step", 72)       # 半個台高的踏階：看護扶著母親從這裡下來（NE-567）
+    room.slope(72, 73, 19, 20, '從錨椅的台子走到照護出口：坐久了的人要有扶手、一階一階下來（NE-567）', kind='steel_stair')
     room.prop("broadcast_roof__care_door", 73, flip=True)   # 平常關著、沒有燈（BG-165）；看護出來時換成亮著的門（NE-567）
     # 安全站點：斷開復原連線（NE-560），不在戰區裡；和前面那段一模一樣的護欄與雨衣拿掉（BG-140）。
     room.prop("broadcast_roof__sparking_box", 83)
