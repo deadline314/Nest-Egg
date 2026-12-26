@@ -79,9 +79,6 @@
    ["ch6_t_roof_open_02","坐在椅子上的那位是誰？","椅子に座ってる人は誰？","Who's that sitting in the chair?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
    ["ch6_t_roof_open_03","她是我母親。請妳退到門外面去。","私の母です。扉の外まで下がってください。","She's my mother. Please go back outside the door.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
-  "ch6_t_roof_refuse": [
-   ["ch6_t_roof_refuse_01","媽，這次我自己來按。妳坐著就好。","母さん、今度は俺が自分で押すよ。座ってて。","Mom, I'll press it myself this time. You just sit.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
-  ],
   "ch6_t_roof_mother_1": [
    ["ch6_t_roof_mother_1_01","你今天怎麼這麼早就回來了？肚子餓不餓？","今日はどうしてこんなに早く帰ってきたの？　お腹すいてない？","How come you're home so early today? Are you hungry?",{"emotion":"afraid","intensity":2,"volume":"normal","pace":"slow","contour":"question"}]
   ],
