@@ -148,6 +148,11 @@
   "ch3_janus_lunch_break": false,
   "ch3_608_note_taken": false,
   "ch3_608_lunch_thanked": false,
+  "ch3_lunchbox_taken": false,
+  "ch3_lunchbox_choice": "unset",
+  "ch3_lunchbox_returned": false,
+  "ch3_lunchbox_pawned": false,
+  "ch3_lunchbox_pawn_asked": false,
   "ch3_breakfast_heard": false,
   "ch3_departure_done": false,
   "sq9_badge_asked": false,
@@ -4251,19 +4256,6 @@
     }
    }
   },
-  "ch3_608_lunchbox": {
-   "mode": "animated",
-   "steps": [
-    {
-     "do": "say",
-     "speaker": "label",
-     "text": "鐵便當盒用橡皮筋綁得緊緊的，蓋子上貼了一張紙：「十二點」。",
-     "ja": "弁当箱は輪ゴムできつく留めてある。ふたに紙が貼ってあり、「十二時」と書いてある。",
-     "en": "The metal lunchbox is held shut with a tight rubber band. A note on the lid says \"12:00.\""
-    }
-   ],
-   "overlay": true
-  },
   "ch3_608_roster": {
    "mode": "animated",
    "steps": [
@@ -4541,6 +4533,339 @@
      "value": true
     }
    ]
+  },
+  "ch3_t_lunchbox_shelf": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "架子最上層有一個鐵便當盒，積了一層灰，蓋子上貼著「十二點」。",
+     "ja": "棚の一番上に鉄の弁当箱がある。ほこりをかぶっていて、ふたに「十二時」と貼ってある。",
+     "en": "An iron lunch box sits on the top shelf under a layer of dust. The label on the lid says \"12 o'clock.\""
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "拿起來好重，結果裡面是空的。",
+     "ja": "重いのに、中は空っぽだ。",
+     "en": "It's so heavy, and there's nothing in it."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "not": {
+     "flag": "ch3_lunchbox_taken",
+     "equals": true
+    }
+   },
+   "results": [
+    {
+     "kind": "item_acquire",
+     "id": "ch3_iron_lunchbox"
+    },
+    {
+     "kind": "flag",
+     "id": "ch3_lunchbox_taken",
+     "value": true
+    }
+   ]
+  },
+  "ch3_t_lunchbox_open": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "蓋子裡面貼著一張紙，用鉛筆寫滿了名字。最後一行是芷姐，後面寫著「不用看證件」。",
+     "ja": "ふたの裏に紙が貼ってあって、鉛筆で名前がびっしり書いてある。最後の行は芷さんで、「証明書は見なくていい」と書いてある。",
+     "en": "There's a sheet of paper taped inside the lid, covered in names in pencil. The last line is Zhi: \"No need to check her pass.\""
+    }
+   ],
+   "overlay": true
+  },
+  "ch3_t_lunchbox_zhi": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "這個便當盒是誰的？",
+     "ja": "このお弁当箱、誰の？",
+     "en": "Whose lunch box is this?"
+    },
+    {
+     "do": "say",
+     "speaker": "zhi",
+     "text": "老賈的。他以前十二點一到就下樓吃飯，客人排到門口他也照走。",
+     "ja": "賈さんの。昔は十二時になると、お客さんが戸口まで並んでても、さっさと食べに行っちゃったの。",
+     "en": "Jia's. The minute it hit twelve he'd go down to eat, even with visitors lined up out the door."
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "蓋子裡面都是名字。",
+     "ja": "ふたの裏、名前だらけだよ。",
+     "en": "The inside of the lid is all names."
+    },
+    {
+     "do": "wait",
+     "time": 0.35
+    },
+    {
+     "do": "say",
+     "speaker": "zhi",
+     "text": "他一邊吃一邊背。我的名字，他背了一個禮拜才會。",
+     "ja": "食べながら覚えてたのよ。私の名前なんか、一週間もかかって。",
+     "en": "He'd study them while he ate. Mine took him a whole week."
+    }
+   ],
+   "overlay": true
+  },
+  "ch3_t_lunchbox_choice": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "choice",
+     "text": "這個便當盒要怎麼辦？",
+     "default": "keep",
+     "options": [
+      {
+       "id": "return",
+       "text": "放回他桌上",
+       "target": "ch3_t_lunchbox_return",
+       "ja": "机に戻す",
+       "en": "Put it back on his desk"
+      },
+      {
+       "id": "keep",
+       "text": "先帶在身上",
+       "target": "ch3_t_lunchbox_keep",
+       "ja": "しばらく持っておく",
+       "en": "Hold on to it for now"
+      }
+     ],
+     "ja": "この弁当箱をどうする？",
+     "en": "What should she do with the lunch box?"
+    }
+   ],
+   "overlay": true
+  },
+  "ch3_t_lunchbox_return": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "我等一下會經過，幫他放在桌上。",
+     "ja": "あとで通るから、机に置いとく。",
+     "en": "I'm going past there anyway. I'll put it on his desk."
+    },
+    {
+     "do": "say",
+     "speaker": "zhi",
+     "text": "放右邊喔，他都用右手拿。",
+     "ja": "右側にね。あの人、右手で取るから。",
+     "en": "On the right. That's the hand he uses."
+    }
+   ],
+   "overlay": true
+  },
+  "ch3_t_lunchbox_keep": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "這個先借我，它敲起來很大聲。",
+     "ja": "これ、ちょっと貸して。叩くといい音がする。",
+     "en": "Can I borrow this? It's really loud when you knock on it."
+    },
+    {
+     "do": "say",
+     "speaker": "zhi",
+     "text": "小心不要敲凹喔，以前誰碰這個，他都會生氣。",
+     "ja": "へこませないでね。昔は誰かが触ると、すごく怒ったんだから。",
+     "en": "Careful not to dent it. He used to get mad at anybody who touched that thing."
+    }
+   ],
+   "overlay": true
+  },
+  "ch3_t_lunchbox_desk": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "label",
+     "text": "桌子右邊有一圈淡淡的印子，便當盒放上去剛剛好。",
+     "ja": "机の右側に、うっすら四角い跡がある。弁当箱を置くと、ぴったり収まった。",
+     "en": "There's a faint mark on the right side of the desk. The lunch box fits it exactly."
+    }
+   ],
+   "overlay": true
+  },
+  "ch3_b_lunch_noon_box": {
+   "mode": "radio",
+   "lines": [
+    {
+     "speaker": "janus",
+     "text": "咦，今天已經有人幫我拿好了。",
+     "ja": "おや、今日はもう用意してくださって。",
+     "en": "Oh. Somebody's already set it out for me."
+    }
+   ]
+  },
+  "ch3_b_lunch_knock": {
+   "mode": "radio",
+   "lines": [
+    {
+     "speaker": "janus",
+     "text": "不好意思，請問現在幾點了？",
+     "ja": "恐れ入ります、今、何時でしょうか？",
+     "en": "Excuse me, could you tell me what time it is?"
+    }
+   ]
+  },
+  "ch3_t_lunchbox_after": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "janus",
+     "text": "不好意思，這個是哪位客人忘了拿？",
+     "ja": "恐れ入ります、こちらはどなたのお忘れ物でしょうか？",
+     "en": "Excuse me, which visitor left this behind?"
+    },
+    {
+     "do": "say",
+     "speaker": "zhi",
+     "text": "那是你的啦，我幫你洗好了。",
+     "ja": "賈さんのよ。洗っといたからね。",
+     "en": "That's yours, Jia. I washed it for you."
+    },
+    {
+     "do": "say",
+     "speaker": "janus",
+     "text": "這樣啊。……那請幫我放在右邊。",
+     "ja": "さようでございますか。……では、右側にお願いします。",
+     "en": "Is that so. ...Then on the right, please."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "flag": "ch3_lunchbox_returned",
+    "equals": true
+   }
+  },
+  "ch3_t_lunchbox_offer": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "old_k",
+     "text": "妳手上拿的那個是什麼？",
+     "ja": "その手に持っとるのは何だ？",
+     "en": "What's that you've got there?"
+    },
+    {
+     "do": "choice",
+     "text": "妳手上拿的那個是什麼？",
+     "default": "keep",
+     "options": [
+      {
+       "id": "pawn",
+       "text": "當給老K。",
+       "explanation": "拿80信用點。",
+       "target": "ch3_t_lunchbox_pawn",
+       "ja": "老Kに質入れする。",
+       "en": "Pawn it to Old K.",
+       "explanation_ja": "80クレジットを受け取る。",
+       "explanation_en": "Get 80 credits."
+      },
+      {
+       "id": "keep",
+       "text": "還是帶著。",
+       "explanation": "便當盒還在凜身上。",
+       "ja": "まだ持っておく。",
+       "en": "Keep it.",
+       "explanation_ja": "弁当箱は凛が持っている。",
+       "explanation_en": "Rin still has the lunch box."
+      }
+     ],
+     "ja": "その手に持っとるのは何だ？",
+     "en": "What's that you've got there?"
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "all": [
+     {
+      "item": "ch3_iron_lunchbox"
+     },
+     {
+      "flag": "ch3_lunchbox_choice",
+      "equals": "keep"
+     },
+     {
+      "not": {
+       "flag": "ch3_lunchbox_pawn_asked",
+       "equals": true
+      }
+     }
+    ]
+   },
+   "results": [
+    {
+     "kind": "flag",
+     "id": "ch3_lunchbox_pawn_asked",
+     "value": true
+    }
+   ]
+  },
+  "ch3_t_lunchbox_pawn": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "old_k",
+     "text": "鐵的欸，這種現在都買不到了喔。",
+     "ja": "鉄か。こういうのは、もう売っとらんぞ。",
+     "en": "Iron, huh? You can't buy these anymore."
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "夾層那邊顧門的老先生的。可以當多少？",
+     "ja": "中層で門番してるおじいさんの。いくらになる？",
+     "en": "It belongs to the old man on the door up at the clinic. How much?"
+    },
+    {
+     "do": "say",
+     "speaker": "old_k",
+     "text": "那他明天中午要用什麼裝飯？",
+     "ja": "じゃあ、その人は明日の昼、何に飯を入れるんだ？",
+     "en": "Then what's he going to put his lunch in tomorrow?"
+    },
+    {
+     "do": "wait",
+     "time": 0.35
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "……他們那邊有碗。",
+     "ja": "……お椀ならあっちにある。",
+     "en": "...They have bowls up there."
+    },
+    {
+     "do": "say",
+     "speaker": "old_k",
+     "text": "我先幫他收著，錢妳拿去。他想到要找的話，叫他來拿喔。",
+     "ja": "預かっとくから、金は持ってけ。思い出して探しとったら、取りに来いと言ってやれ。",
+     "en": "I'll hold on to it for him. You take the money. If he remembers and goes looking, tell him to come and get it."
+    }
+   ],
+   "overlay": true
   },
   "ch3_t_m3_record": {
    "mode": "animated",
@@ -10813,15 +11138,6 @@
     }
    ]
   },
-  "ch3_dispatch_jia_lunchbox": {
-   "mode": "dispatch",
-   "routes": [
-    {
-     "when": {},
-     "target": "ch3_608_lunchbox"
-    }
-   ]
-  },
   "ch3_dispatch_jia_roster": {
    "mode": "dispatch",
    "routes": [
@@ -10852,6 +11168,30 @@
       ]
      },
      "target": "ch3_608_note_pickup"
+    }
+   ]
+  },
+  "ch3_dispatch_jia_lunchbox": {
+   "mode": "dispatch",
+   "routes": [
+    {
+     "when": {
+      "all": [
+       {
+        "not": {
+         "flag": "ch3_lunchbox_taken",
+         "equals": true
+        }
+       },
+       {
+        "not": {
+         "flag": "ch3_lunchbox_taken",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch3_t_lunchbox_shelf"
     }
    ]
   },

@@ -716,10 +716,10 @@ func place_hand(which: StringName, world_target: Vector2, world_angle: float, we
 
 
 ## 看著手上的事：上身往前傾一點、頭再低一點（弧度）。先傾再 place_hand，手才會放在傾過的肩膀搆得到的地方。
-func bow(chest: float, head: float) -> void:
-	if not _valid or animator == null or not is_finite(chest) or not is_finite(head):
+func bow(chest: float, head: float, sink := 0.0) -> void:
+	if not _valid or animator == null or not is_finite(chest) or not is_finite(head) or not is_finite(sink):
 		return
-	animator.bow(chest, head)
+	animator.bow(chest, head, sink)
 	refresh_limbs()
 
 

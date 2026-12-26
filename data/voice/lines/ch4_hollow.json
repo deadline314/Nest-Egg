@@ -46,6 +46,17 @@
   "ch4_t_nurse_egret_gone": [
    ["ch4_t_nurse_egret_gone_01","鷺今天怎麼還沒有簽退？妳等一下看到她，幫我跟她講一聲。","鷺さん、今日はまだ退室のサインがないの。会ったら、ひとこと伝えてもらえる？","Egret hasn't signed out yet today. When you see her, could you let her know?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
+  "ch4_t_lunchbox_nurse_returned": [
+   ["ch4_t_lunchbox_nurse_returned_01","老賈這禮拜十二點都自己坐下來吃飯欸，我們全部看傻了。","賈さん、今週は十二時になると自分で座って食べるの。みんなぽかんとしちゃった。","All week, Jia's been sitting down to lunch at twelve on his own. We just stood there staring.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch4_t_lunchbox_nurse_pawned": [
+   ["ch4_t_lunchbox_nurse_pawned_01","老賈中午一直去摸那個架子，問他找什麼，他說他也不知道。","賈さん、お昼になるとあの棚をずっと触ってるの。何を探してるのって聞いても、わからないって。","At noon Jia keeps feeling around on that shelf. I ask what he's looking for, and he says he doesn't know.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch4_t_lunchbox_nurse_pawned_02","……架子上本來放什麼？","……その棚、前は何が置いてあったの？","...What used to be on it?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch4_t_lunchbox_nurse_pawned_03","一個便當盒吧？我剛來的時候就在那裡了。","お弁当箱、だったかな。私が来たときにはもうあったの。","A lunch box, I think? It was there when I started.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch4_t_lunchbox_nurse_kept": [
+   ["ch4_t_lunchbox_nurse_kept_01","那個便當盒還在妳那裡喔？老賈最近都用湯碗，灑得到處都是。","あのお弁当箱、まだ持ってる？　賈さん、最近は汁椀で食べるから、こぼしてばっかりで。","Do you still have that lunch box? Jia's been eating out of a soup bowl, and it goes everywhere.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
   "ch4_t_list_pickup": [
    ["ch4_t_list_pickup_01","這是病房的單子，怎麼會丟在這裡？","これ、病室の紙だ。なんでこんな所に捨ててあるの？","This list is from the ward. Why's it been thrown away here?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
   ],

@@ -457,6 +457,11 @@
    "hide_flag": "ch3_608_note_taken"
   }
  },
+ "lunchbox_taken": {
+  "presence": {
+   "hide_flag": "ch3_lunchbox_taken"
+  }
+ },
  "staff_badge_found": {
   "presence": {
    "show_flag": "sq9_badge_asked",

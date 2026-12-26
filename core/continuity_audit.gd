@@ -98,6 +98,9 @@ static func flag_table(scenes: Dictionary, death_tables: Dictionary, text_files:
 		if path == RecorderLoop.PATH:
 			for flag in RecorderLoop.flags():
 				_add(table, flag, "writes", "%s 的錄音機" % path)
+		if path == LunchboxLoop.PATH:
+			for flag in LunchboxLoop.flags():
+				_add(table, flag, "writes", "%s 的便當盒" % path)
 		if path == SlipLoop.PATH:
 			for flag in SlipLoop.flags():
 				_add(table, flag, "writes", "%s 的單子" % path)
@@ -474,6 +477,10 @@ static func level_model(datas: Dictionary, layouts: Dictionary, scenes: Dictiona
 			for id in SlipLoop.scene_ids():
 				scene_entries.append({"id": id, "after": ""})
 			level_flags.append_array(SlipLoop.flags())
+		if data.id == &"ch3_clinic":
+			for id in LunchboxLoop.scene_ids():
+				scene_entries.append({"id": id, "after": ""})
+			level_flags.append_array(LunchboxLoop.flags())
 		for act: String in StreetAct.listed(data):
 			for id in StreetAct.scene_ids(act):
 				scene_entries.append({"id": id, "after": ""})

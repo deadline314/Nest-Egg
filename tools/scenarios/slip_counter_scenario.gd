@@ -5,7 +5,7 @@ const LEVEL := "res://data/levels/ch2_pawnshop.tres"
 ## 手怎麼走：哪一樣放到哪一個角。第一次先把鈴放在字上，再拿開。
 const MOVES := [[&"stamp", Vector2(92, -116)], [&"teacup", Vector2(-91, 116)], [&"bell", Vector2(2, 70)], [&"bell", Vector2(91, 116)]]
 
-var _screen: CounterScreen
+var _screen: SlipCounter
 var _shots := false
 
 

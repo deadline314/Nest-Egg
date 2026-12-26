@@ -2119,10 +2119,6 @@
   "ja": "賈さん、弁当食べてるんだよ。座ってな、食べ終わったら呼んでくれるから。",
   "en": "Mr. Jia's having his lunch. Take a seat. He'll call you when he's done."
  },
- "鐵便當盒用橡皮筋綁得緊緊的，蓋子上貼了一張紙：「十二點」。": {
-  "ja": "弁当箱は輪ゴムできつく留めてある。ふたに紙が貼ってあり、「十二時」と書いてある。",
-  "en": "The metal lunchbox is held shut with a tight rubber band. A note on the lid says \"12:00.\""
- },
  "作息表貼在員工門上，中午那一格被紅筆畫了一個很大的圈。": {
   "ja": "職員用の扉に時間割が貼ってある。昼の欄だけ、赤ペンで大きく丸がつけてある。",
   "en": "A daily schedule is taped to the staff door. The noon slot has a big red circle around it."
@@ -2210,7 +2206,7 @@
  "可以了……可、可以了……": {
   "ja": "はい、どう……どうぞ……",
   "en": "All set... a-all set..."
-  },
+ },
  "昨天有個小女孩來，問我她手上那把黃傘是誰的。她爸爸一直說，那是妳的啊。": {
   "ja": "昨日、小さな女の子が来てね。手に持った黄色い傘が誰のか聞くの。お父さんは、お前のだよって何度も言ってた。",
   "en": "A little girl asked me whose yellow umbrella she had. Her dad kept saying, it's yours."
@@ -2253,5 +2249,129 @@
   "ja": "大丈夫です、お先にどうぞ。後ろでお待ちの方がいますので。",
   "en": "That's all right, you go ahead. There are people waiting behind you.",
   "note": "ST-98"
+ },
+ "架子最上層有一個鐵便當盒，積了一層灰，蓋子上貼著「十二點」。": {
+  "ja": "棚の一番上に鉄の弁当箱がある。ほこりをかぶっていて、ふたに「十二時」と貼ってある。",
+  "en": "An iron lunch box sits on the top shelf under a layer of dust. The label on the lid says \"12 o'clock.\""
+ },
+ "拿起來好重，結果裡面是空的。": {
+  "ja": "重いのに、中は空っぽだ。",
+  "en": "It's so heavy, and there's nothing in it."
+ },
+ "蓋子裡面貼著一張紙，用鉛筆寫滿了名字。最後一行是芷姐，後面寫著「不用看證件」。": {
+  "ja": "ふたの裏に紙が貼ってあって、鉛筆で名前がびっしり書いてある。最後の行は芷さんで、「証明書は見なくていい」と書いてある。",
+  "en": "There's a sheet of paper taped inside the lid, covered in names in pencil. The last line is Zhi: \"No need to check her pass.\""
+ },
+ "這個便當盒是誰的？": {
+  "ja": "このお弁当箱、誰の？",
+  "en": "Whose lunch box is this?"
+ },
+ "老賈的。他以前十二點一到就下樓吃飯，客人排到門口他也照走。": {
+  "ja": "賈さんの。昔は十二時になると、お客さんが戸口まで並んでても、さっさと食べに行っちゃったの。",
+  "en": "Jia's. The minute it hit twelve he'd go down to eat, even with visitors lined up out the door."
+ },
+ "蓋子裡面都是名字。": {
+  "ja": "ふたの裏、名前だらけだよ。",
+  "en": "The inside of the lid is all names."
+ },
+ "他一邊吃一邊背。我的名字，他背了一個禮拜才會。": {
+  "ja": "食べながら覚えてたのよ。私の名前なんか、一週間もかかって。",
+  "en": "He'd study them while he ate. Mine took him a whole week."
+ },
+ "我等一下會經過，幫他放在桌上。": {
+  "ja": "あとで通るから、机に置いとく。",
+  "en": "I'm going past there anyway. I'll put it on his desk."
+ },
+ "放右邊喔，他都用右手拿。": {
+  "ja": "右側にね。あの人、右手で取るから。",
+  "en": "On the right. That's the hand he uses."
+ },
+ "這個先借我，它敲起來很大聲。": {
+  "ja": "これ、ちょっと貸して。叩くといい音がする。",
+  "en": "Can I borrow this? It's really loud when you knock on it."
+ },
+ "小心不要敲凹喔，以前誰碰這個，他都會生氣。": {
+  "ja": "へこませないでね。昔は誰かが触ると、すごく怒ったんだから。",
+  "en": "Careful not to dent it. He used to get mad at anybody who touched that thing."
+ },
+ "桌子右邊有一圈淡淡的印子，便當盒放上去剛剛好。": {
+  "ja": "机の右側に、うっすら四角い跡がある。弁当箱を置くと、ぴったり収まった。",
+  "en": "There's a faint mark on the right side of the desk. The lunch box fits it exactly."
+ },
+ "不好意思，十二點了，我先去吃個飯。": {
+  "ja": "恐れ入ります、十二時ですので、お昼をいただいてまいります。",
+  "en": "I'm very sorry. It's twelve, so I'll be going to lunch."
+ },
+ "咦，今天已經有人幫我拿好了。": {
+  "ja": "おや、今日はもう用意してくださって。",
+  "en": "Oh. Somebody's already set it out for me."
+ },
+ "不好意思，請問現在幾點了？": {
+  "ja": "恐れ入ります、今、何時でしょうか？",
+  "en": "Excuse me, could you tell me what time it is?"
+ },
+ "不好意思，這個是哪位客人忘了拿？": {
+  "ja": "恐れ入ります、こちらはどなたのお忘れ物でしょうか？",
+  "en": "Excuse me, which visitor left this behind?"
+ },
+ "那是你的啦，我幫你洗好了。": {
+  "ja": "賈さんのよ。洗っといたからね。",
+  "en": "That's yours, Jia. I washed it for you."
+ },
+ "這樣啊。……那請幫我放在右邊。": {
+  "ja": "さようでございますか。……では、右側にお願いします。",
+  "en": "Is that so. ...Then on the right, please."
+ },
+ "鐵的欸，這種現在都買不到了喔。": {
+  "ja": "鉄か。こういうのは、もう売っとらんぞ。",
+  "en": "Iron, huh? You can't buy these anymore."
+ },
+ "夾層那邊顧門的老先生的。可以當多少？": {
+  "ja": "中層で門番してるおじいさんの。いくらになる？",
+  "en": "It belongs to the old man on the door up at the clinic. How much?"
+ },
+ "那他明天中午要用什麼裝飯？": {
+  "ja": "じゃあ、その人は明日の昼、何に飯を入れるんだ？",
+  "en": "Then what's he going to put his lunch in tomorrow?"
+ },
+ "……他們那邊有碗。": {
+  "ja": "……お椀ならあっちにある。",
+  "en": "...They have bowls up there."
+ },
+ "我先幫他收著，錢妳拿去。他想到要找的話，叫他來拿喔。": {
+  "ja": "預かっとくから、金は持ってけ。思い出して探しとったら、取りに来いと言ってやれ。",
+  "en": "I'll hold on to it for him. You take the money. If he remembers and goes looking, tell him to come and get it."
+ },
+ "放回他桌上": {
+  "ja": "机に戻す",
+  "en": "Put it back on his desk"
+ },
+ "先帶在身上": {
+  "ja": "しばらく持っておく",
+  "en": "Hold on to it for now"
+ },
+ "當給老K。": {
+  "ja": "老Kに質入れする。",
+  "en": "Pawn it to Old K."
+ },
+ "還是帶著。": {
+  "ja": "まだ持っておく。",
+  "en": "Keep it."
+ },
+ "便當盒還在凜身上。": {
+  "ja": "弁当箱は凛が持っている。",
+  "en": "Rin still has the lunch box."
+ },
+ "拿80信用點。": {
+  "ja": "80クレジットを受け取る。",
+  "en": "Get 80 credits."
+ },
+ "這個便當盒要怎麼辦？": {
+  "ja": "この弁当箱をどうする？",
+  "en": "What should she do with the lunch box?"
+ },
+ "妳手上拿的那個是什麼？": {
+  "ja": "その手に持っとるのは何だ？",
+  "en": "What's that you've got there?"
  }
 }

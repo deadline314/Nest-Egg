@@ -10,12 +10,13 @@ scene = &"ch3_dispatch_jia_lunchbox"
 [resource]
 script = ExtResource("1_npc_data")
 id = &"ch3_jia_lunchbox"
-display_name = "綁著橡皮筋的便當盒"
+display_name = "櫃子上的便當盒"
 speaker = "label"
 rig_id = ""
 kind = 1
+spawn_unless_flag = &"ch3_lunchbox_taken"
 loop = &""
 facing = 1
-prompt = "{interact} 看綁著橡皮筋的便當盒"
-localized_prompts = Dictionary[String, String]({"en": "{interact} Look at the lunchbox with a rubber band", "ja": "{interact} 輪ゴムで留めた弁当箱を見る"})
+prompt = "{interact} 拿櫃子上的便當盒"
+localized_prompts = Dictionary[String, String]({"en": "{interact} Take the lunch box off the cabinet", "ja": "{interact} 棚の上の弁当箱を取る"})
 talks = Array[ExtResource("2_npc_talk")]([SubResource("Resource_0")])

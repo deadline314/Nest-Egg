@@ -32,7 +32,7 @@ const TOLD: Dictionary[StringName, StringName] = {
 
 var _spec: Dictionary
 var _level: Level
-var _screen: CounterScreen
+var _screen: SlipCounter
 var _spot: LampSearch.Spot
 var _hands: SlipHandover
 
@@ -80,7 +80,7 @@ static func check(spec: Variant) -> String:
 
 
 static func scene_ids() -> PackedStringArray:
-	return CounterScreen.scene_ids()
+	return SlipCounter.scene_ids()
 
 
 static func flags() -> PackedStringArray:
@@ -169,9 +169,9 @@ func _can_look() -> bool:
 
 
 ## 彎身看櫃台。測試與開發快捷也走這裡。
-func look() -> CounterScreen:
+func look() -> SlipCounter:
 	if not is_instance_valid(_screen):
-		_screen = CounterScreen.new()
+		_screen = SlipCounter.new()
 		_screen.configure(_spec, _level.player)
 		_screen.decided.connect(_on_decided)
 		add_child(_screen)

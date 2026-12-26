@@ -1,0 +1,33 @@
+{
+ "_doc": "第三章老賈的鐵便當盒（NE-614，design/27-one-loop）。位置是世界像素；玩法在 game/minigames/counter/lunchbox_counter.gd 與 game/level/lunchbox_loop.gd。",
+ "pawn_credits": 80,
+ "rust": [1, 1, 2, 1, 3, 2, 1, 1],
+ "reception": {"level": "ch3_clinic", "stand": [410, 462], "nurse": 392},
+ "desk": {"level": "ch3_gate_hall", "stand": [488, 536], "at": [522, 298]},
+ "book": {"level": "ch3_pawnshop", "stand": [834, 878], "from": "ch3_trade_overheard"},
+ "label": {"zh": "十二點", "ja": "十二時", "en": "12 o'clock"},
+ "names": [
+  {"zh": "陳伯，禮拜二，量血壓", "ja": "陳さん　火曜　血圧", "en": "Mr. Chen. Tuesdays. Blood pressure."},
+  {"zh": "小梅，帶兩個小孩", "ja": "メイさん　子ども二人", "en": "Mei. Has two kids with her."},
+  {"zh": "郭先生，怕打針", "ja": "郭さん　注射がこわい", "en": "Mr. Kuo. Scared of needles."},
+  {"zh": "阿水嬸，眼睛不好，扶她一下", "ja": "水おばさん　目が悪い　手を貸す", "en": "Auntie Shui. Bad eyes. Take her arm."},
+  {"zh": "送報紙的，六點半", "ja": "新聞屋さん　六時半", "en": "Paper boy. Half past six."},
+  {"zh": "芷，早班，不用看證件", "ja": "芷　早番　証明書は見なくていい", "en": "Zhi. Morning shift. No need to check her pass."}
+ ],
+ "ledger": {
+  "today": {"zh": "今天", "ja": "今日", "en": "Today"},
+  "payer": {"zh": "付錢的人", "ja": "払った人", "en": "Paid by"},
+  "return": {"zh": "鐵便當盒一個　夾層顧門的　凜放回去了", "ja": "鉄の弁当箱一つ　中層の門番のもの　凛が戻した", "en": "Iron lunch box ×1. The clinic doorman's. Rin put it back."},
+  "keep": {"zh": "鐵便當盒一個　夾層顧門的　在凜那裡", "ja": "鉄の弁当箱一つ　中層の門番のもの　凛が持っている", "en": "Iron lunch box ×1. The clinic doorman's. Rin has it."},
+  "pawn": {"zh": "鐵便當盒一個　夾層顧門的　給凜 {amount}，等他來拿", "ja": "鉄の弁当箱一つ　中層の門番のもの　凛に{amount}、持ち主待ち", "en": "Iron lunch box ×1. The clinic doorman's. Gave Rin {amount}. Waiting for him to come."}
+ },
+ "prompts": {
+  "look": {"zh": "{interact} 把便當盒放上櫃台", "ja": "{interact} 弁当箱を台に置く", "en": "{interact} Set the lunch box on the counter"},
+  "knock": {"zh": "{ui_left}/{ui_right} 移動　{ui_accept} 敲", "ja": "{ui_left}/{ui_right} 動かす　{ui_accept} たたく", "en": "{ui_left}/{ui_right} Move   {ui_accept} Knock"},
+  "hint": {"zh": "沿著蓋子的邊敲", "ja": "ふたの縁をたたく", "en": "Knock along the edge of the lid"},
+  "put": {"zh": "{interact} 放下便當盒", "ja": "{interact} 弁当箱を置く", "en": "{interact} Put down the lunch box"},
+  "take_out": {"zh": "{move_down}＋{interact} 敲便當盒", "ja": "{move_down}＋{interact} 弁当箱をたたく", "en": "{move_down} + {interact} Knock on the lunch box"},
+  "book": {"zh": "{interact} 翻帳本", "ja": "{interact} 帳簿を見る", "en": "{interact} Look at the ledger"},
+  "browse": {"zh": "{ui_left}/{ui_right} 看旁邊　{ui_accept} 闔上帳本", "ja": "{ui_left}/{ui_right} 横を見る　{ui_accept} 帳簿を閉じる", "en": "{ui_left}/{ui_right} Look along the counter   {ui_accept} Close the book"}
+ }
+}

@@ -2925,7 +2925,18 @@ func _slide_far_shoulder(_target: Vector2, _offset: Vector2, _asked: float, _wei
 	pass
 
 
-func bow(chest: float, head: float) -> void:
+## sink 是膝蓋跟著彎、身體往下多少像素（骨架空間）；腳留在原地。
+func bow(chest: float, head: float, sink := 0.0) -> void:
+	if sink > 0.0:
+		var feet: Array[Vector2] = []
+		var turns: Array[float] = []
+		for chain: Array in LEG_CHAINS:
+			feet.append(_global_pos[chain[2]])
+			turns.append(foot_angle(chain[2]))
+		_rig.bone(&"hip").position.y += sink
+		_forward_kinematics()
+		for i in LEG_CHAINS.size():
+			_reach_leg(LEG_CHAINS[i][0], feet[i], turns[i])
 	_rig.bone(&"chest").rotation += chest
 	if _rig.has_bone(&"head"):
 		_rig.bone(&"head").rotation += head

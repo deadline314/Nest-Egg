@@ -214,6 +214,10 @@ def _configure():
                     "V": "res://data/shops/ch1_pawn.tres"})
     kit.NPCS["ch4_egret"].update(spawn_unless_flag="ch4_egret_departed")
     kit.NPCS["ch4_shift_nurse"].update(rig="nurse")   # 講者是 shift_nurse，外觀用護理員的骨架
+    kit.NPCS["ch4_shift_nurse"]["talks"] += [   # 第三章的便當盒（NE-614）：先說完她自己的事，再各提一次
+        (f"ch4_t_lunchbox_nurse_{end}", 0, 0, {"after_scene": "ch4_t_nurse_first", "once": True, **needs})
+        for end, needs in (("returned", {"requires_flag": "ch3_lunchbox_returned"}), ("pawned", {"requires_flag": "ch3_lunchbox_pawned"}),
+                           ("kept", {"requires_held_item": "ch3_iron_lunchbox"}))]
     kit.NPCS["ch4_loading_hand"].update(rig="night_worker")
     kit.NPCS["ch4_recount_list"].update(spawn_unless_flag="ch4_recount_list_taken")
     kit.RES.update({**SECRET_DOCS, **WARD_LIST})

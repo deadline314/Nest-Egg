@@ -82,7 +82,7 @@
   "props": [
     {"id": "clinic__fern_pot", "x": 9, "ground": true},
     {"id": "clinic__report_cabinet", "x": 13, "dx": 2, "ground": true},
-    {"id": "clinic__lunchbox", "x": 13, "dx": 2, "dy": -57, "support": "prop", "support_id": "clinic__report_cabinet", "support_x": 13, "ground": true},
+    {"id": "clinic__lunchbox", "x": 13, "dx": 2, "dy": -57, "support": "prop", "support_id": "clinic__report_cabinet", "support_x": 13, "react": "lunchbox_taken", "ground": true},
     {"id": "clinic__water_dispenser", "x": 15, "dx": 2, "ground": true},
     {"id": "clinic__waiting_chairs", "x": 18, "ground": true},
     {"id": "common__register_note", "x": 30, "y": 16, "support": "wall", "react": "gate_note_taken"},

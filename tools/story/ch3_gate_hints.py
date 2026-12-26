@@ -40,13 +40,11 @@ def install(source, dispatch) -> None:
         ("clinic_waiter", "我上次中午來，站在門口都沒有人理我。"),
         ("clinic_waiter_b", "老賈在吃便當啦。你坐一下，他吃完就會叫你了。")),
         when=negate(flag("ch3_janus_disabled")), mode="bubbles")
-    source.add("ch3_608_lunchbox", "C04", (("label", "鐵便當盒用橡皮筋綁得緊緊的，蓋子上貼了一張紙：「十二點」。"),), mode="animated")
     source.add("ch3_608_roster", "C10", (
         ("label", "作息表貼在員工門上，中午那一格被紅筆畫了一個很大的圈。"),
         ("rin", "圈畫這麼大，是有多餓啊。")), mode="animated")
     source.add("ch3_608_note_pickup", "C04", (("rin", "勾打這麼多次，他到底做了幾遍？"),),
                when=negate(flag(NOTE_TAKEN)), mode="animated", completion=(grant(NOTE), set_flag(NOTE_TAKEN)))
-    dispatch["jia_lunchbox"] = ["ch3_608_lunchbox"]
     dispatch["jia_roster"] = ["ch3_608_roster"]
     dispatch["jia_note"] = ["ch3_608_note_pickup"]
     for key, text in LINES.items():

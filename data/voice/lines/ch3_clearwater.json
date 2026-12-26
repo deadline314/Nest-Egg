@@ -313,6 +313,44 @@
   "ch3_608_noon_after": [
    ["ch3_608_noon_after_01","今天中午有人等我把飯吃完。……那個人是妳嗎？","今日の昼、食べ終わるまで待っててくれた人がいてね。……あれは、あんたかい。","Somebody waited for me to finish my lunch today. ...Was that you?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"question"}]
   ],
+  "ch3_t_lunchbox_shelf": [
+   ["ch3_t_lunchbox_shelf_01","拿起來好重，結果裡面是空的。","重いのに、中は空っぽだ。","It's so heavy, and there's nothing in it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_lunchbox_zhi": [
+   ["ch3_t_lunchbox_zhi_01","這個便當盒是誰的？","このお弁当箱、誰の？","Whose lunch box is this?",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch3_t_lunchbox_zhi_02","老賈的。他以前十二點一到就下樓吃飯，客人排到門口他也照走。","賈さんの。昔は十二時になると、お客さんが戸口まで並んでても、さっさと食べに行っちゃったの。","Jia's. The minute it hit twelve he'd go down to eat, even with visitors lined up out the door.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_lunchbox_zhi_03","蓋子裡面都是名字。","ふたの裏、名前だらけだよ。","The inside of the lid is all names.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_lunchbox_zhi_04","他一邊吃一邊背。我的名字，他背了一個禮拜才會。","食べながら覚えてたのよ。私の名前なんか、一週間もかかって。","He'd study them while he ate. Mine took him a whole week.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_lunchbox_return": [
+   ["ch3_t_lunchbox_return_01","我等一下會經過，幫他放在桌上。","あとで通るから、机に置いとく。","I'm going past there anyway. I'll put it on his desk.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_lunchbox_return_02","放右邊喔，他都用右手拿。","右側にね。あの人、右手で取るから。","On the right. That's the hand he uses.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_lunchbox_keep": [
+   ["ch3_t_lunchbox_keep_01","這個先借我，它敲起來很大聲。","これ、ちょっと貸して。叩くといい音がする。","Can I borrow this? It's really loud when you knock on it.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}],
+   ["ch3_t_lunchbox_keep_02","小心不要敲凹喔，以前誰碰這個，他都會生氣。","へこませないでね。昔は誰かが触ると、すごく怒ったんだから。","Careful not to dent it. He used to get mad at anybody who touched that thing.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_b_lunch_noon_box": [
+   ["ch3_b_lunch_noon_box_01","咦，今天已經有人幫我拿好了。","おや、今日はもう用意してくださって。","Oh. Somebody's already set it out for me.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_b_lunch_knock": [
+   ["ch3_b_lunch_knock_01","不好意思，請問現在幾點了？","恐れ入ります、今、何時でしょうか？","Excuse me, could you tell me what time it is?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
+  ],
+  "ch3_t_lunchbox_after": [
+   ["ch3_t_lunchbox_after_01","不好意思，這個是哪位客人忘了拿？","恐れ入ります、こちらはどなたのお忘れ物でしょうか？","Excuse me, which visitor left this behind?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch3_t_lunchbox_after_02","那是你的啦，我幫你洗好了。","賈さんのよ。洗っといたからね。","That's yours, Jia. I washed it for you.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_lunchbox_after_03","這樣啊。……那請幫我放在右邊。","さようでございますか。……では、右側にお願いします。","Is that so. ...Then on the right, please.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch3_t_lunchbox_offer": [
+   ["ch3_t_lunchbox_offer_01","妳手上拿的那個是什麼？","その手に持っとるのは何だ？","What's that you've got there?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
+  ],
+  "ch3_t_lunchbox_pawn": [
+   ["ch3_t_lunchbox_pawn_01","鐵的欸，這種現在都買不到了喔。","鉄か。こういうのは、もう売っとらんぞ。","Iron, huh? You can't buy these anymore.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_lunchbox_pawn_02","夾層那邊顧門的老先生的。可以當多少？","中層で門番してるおじいさんの。いくらになる？","It belongs to the old man on the door up at the clinic. How much?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch3_t_lunchbox_pawn_03","那他明天中午要用什麼裝飯？","じゃあ、その人は明日の昼、何に飯を入れるんだ？","Then what's he going to put his lunch in tomorrow?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch3_t_lunchbox_pawn_04","……他們那邊有碗。","……お椀ならあっちにある。","...They have bowls up there.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_lunchbox_pawn_05","我先幫他收著，錢妳拿去。他想到要找的話，叫他來拿喔。","預かっとくから、金は持ってけ。思い出して探しとったら、取りに来いと言ってやれ。","I'll hold on to it for him. You take the money. If he remembers and goes looking, tell him to come and get it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
   "ch3_t_m3_record": [
    ["ch3_t_m3_record_01","……我講價的時候會敲桌子？","……私、値切るとき机を叩いてるの？","...I tap the table when I haggle?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
   ],

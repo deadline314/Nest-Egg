@@ -72,7 +72,10 @@ NPCS = {
     'ch3_old_k': dict(name='老K', speaker='old_k', rig='old_k', loop='wipe_hands', facing=1, prompt='{interact} 和老K說話',
                       talks=[('ch3_dispatch_old_k', 0)], spawn_unless_flag='ch3_trade_overheard'),
     'ch3_old_k_kitchen': dict(name='老K', speaker='old_k', rig='old_k', loop='stir', facing=-1, prompt='{interact} 和老K吃飯',
-                              talks=[('ch3_dispatch_supper', 0)], spawn_requires_flag='ch3_trade_overheard'),
+                              talks=[('ch3_dispatch_supper', 0),
+                                     # 飯後把便當盒拿給他看（NE-614）
+                                     ('ch3_t_lunchbox_offer', 0, 0, {'requires_flag': 'ch3_home_supper_done', 'after_scene': 'ch3_t_lunchbox_keep', 'unless_flag': 'ch3_lunchbox_pawn_asked', 'requires_held_item': 'ch3_iron_lunchbox'})],
+                              spawn_requires_flag='ch3_trade_overheard'),
     'ch3_unsigned_record': dict(name='未署名的記錄', speaker='label', kind=O, prompt='{interact} 翻貨架上的未署名記錄',
                                 talks=[('ch3_dispatch_m3', 0)], spawn_requires_flag='m3_available'),
     'ch3_shop_radio': dict(name='店內的通訊器', speaker='label', kind=O, prompt='{interact} 接店內的通訊', talks=[('ch3_dispatch_call', 0)]),
@@ -93,7 +96,9 @@ NPCS = {
     'ch3_scanner_gate': dict(name='門禁閘', speaker='label', kind=O, prompt='{interact} 掃夾層證', talks=[('ch3_dispatch_gate', 0)]),
     'ch3_gatekeeper': dict(name='守門人', speaker='janus', rig='janus', pose='sit', loop='glance', facing=1, prompt='{interact} 看看守門人',
                            pose_before_flag='ch3_janus_aftercare_done', pose_before='idle',  # 停機後先站在櫃檯旁，凜扶他坐下才坐到凳子上
-                           talks=[('ch3_dispatch_gatekeeper', 0)], spawn_requires_flag='ch3_janus_disabled',
+                           talks=[('ch3_dispatch_gatekeeper', 0),
+                                  ('ch3_t_lunchbox_after', 0, 0, {'requires_flag': 'ch3_lunchbox_returned', 'after_scene': 'ch3_t_c12_meal', 'once': True})],
+                           spawn_requires_flag='ch3_janus_disabled',
                            # 凜把芷姐留的那碗粥放到他手上之後，他一直捧著（NE-588）。
                            hand_rests_flag='ch3_jia_fed', hand_rests=[
                                dict(hand='front', at=[8.2, -27.5], angle=-0.25, texture='res://art/minigames/meal_round/bowl_full.png', grip=[34, 36], texture_scale=0.074),
@@ -118,7 +123,8 @@ NPCS = {
                        bystander=True, spawn_unless_flag='ch3_janus_disabled'),
     'ch3_waiter_b': dict(name='旁邊的候診人', speaker='clinic_waiter_b', rig='resident', loop='yawn', facing=-1, prompt='', talks=[],
                          bystander=True, start_phase=1.7, spawn_unless_flag='ch3_janus_disabled'),
-    'ch3_jia_lunchbox': dict(name='綁著橡皮筋的便當盒', speaker='label', kind=O, prompt='{interact} 看綁著橡皮筋的便當盒', talks=[('ch3_dispatch_jia_lunchbox', 0)]),
+    'ch3_jia_lunchbox': dict(name='櫃子上的便當盒', speaker='label', kind=O, prompt='{interact} 拿櫃子上的便當盒', talks=[('ch3_dispatch_jia_lunchbox', 0)],
+                             spawn_unless_flag='ch3_lunchbox_taken'),
     'ch3_jia_note': dict(name='牆上的小抄', speaker='label', kind=O, prompt='{interact} 拿下牆上的紙條', talks=[('ch3_dispatch_jia_note', 0)], spawn_unless_flag='ch3_608_note_taken'),
     'ch3_jia_roster': dict(name='守門人的作息表', speaker='label', kind=O, prompt='{interact} 看牆上的作息表', talks=[('ch3_dispatch_jia_roster', 0)]),
     'ch3_office_vent': dict(name='空調維修口', speaker='label', kind=O, prompt='{interact} 看維修口的工作單', talks=[('ch3_dispatch_office_vent', 0)]),
@@ -365,7 +371,7 @@ def build_clinic():
     a.stand(6, 'P')
     a.prop('clinic__fern_pot', 9)
     a.prop('clinic__report_cabinet', 13, dx=2)   # 第 12 欄是柱子
-    a.prop('clinic__lunchbox', 13, dx=2, dy=-57, support='prop', support_id='clinic__report_cabinet', support_x=13)
+    a.prop('clinic__lunchbox', 13, dx=2, dy=-57, support='prop', support_id='clinic__report_cabinet', support_x=13, react='lunchbox_taken')
     a.stand(13, '⚒')   # 櫃子上的便當盒（NE-608）
     a.prop('clinic__water_dispenser', 15, dx=2)
     a.prop('clinic__waiting_chairs', 18)

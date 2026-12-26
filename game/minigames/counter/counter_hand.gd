@@ -23,6 +23,8 @@ const PEN_LONG := 78.0
 var goal := Vector2(320, 300)
 var pose := Pose.OPEN
 var lift := 0.0
+## 敲下去的那一下往下多少。
+var dip := 0.0
 var _art: Array[Sprite2D] = []
 var _pen: Sprite2D
 var _down := WAIT_BELOW
@@ -65,7 +67,7 @@ func _process(delta: float) -> void:
 
 
 func _show() -> void:
-	position = goal + Vector2(0.0, _down - lift * CounterWeight.RISE)
+	position = goal + Vector2(0.0, _down - lift * CounterWeight.RISE + dip)
 	rotation = position.direction_to(SHOULDER).angle() - PI * 0.5
 	for i in _art.size():
 		_art[i].visible = i == pose

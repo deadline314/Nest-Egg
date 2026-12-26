@@ -55,6 +55,8 @@ const GLASS_HITS := 6
 ## 午休：走到櫃檯旁停下，螺栓與通訊器都搆得到。
 const LUNCH_AT := -44.0
 const LUNCH_TIME := 10.0
+## 桌上有自己的便當盒（NE-614）就坐久一點。
+const LUNCH_WITH_BOX := 16.0
 const LUNCH_FLAG := &"ch3_janus_lunch_break"
 const LUNCH_SCENE := &"ch3_608_noon"
 const BACK_SCENE := &"ch3_608_back"
@@ -66,6 +68,9 @@ var closing: JanusClosing
 var hall: JanusHall
 ## 吃過飯了：整場只有一次。
 var lunched := false
+## 凜把便當盒放回他桌上了。
+var has_lunchbox := false
+var _asked_time := false
 var bolts_left := 2
 var straps_left := STRAPS
 var halted := false
@@ -526,7 +531,7 @@ func _physics_process(delta: float) -> void:
 	if not (fsm.is_in(&"windup") or fsm.is_in(&"act") or fsm.is_in(&"stuck") or fsm.is_in(&"lunch")) and not closing.active:
 		gantry.scan_height = REST_HEIGHT
 	gantry.hatch = move_toward(gantry.hatch, 1.0 if is_resting() else gantry.lift if _awake else 0.0, delta * 4.2)
-	gantry.lunchbox = is_resting()
+	gantry.lunchbox = is_resting() and has_lunchbox
 	gantry.tick(delta)
 	gantry.block(gantry.lift < 0.5 and not is_resting() and not gantry.bar_gone and phase != CLOSING and not halted, _target() as Player)
 	_roll_home(delta)
@@ -659,8 +664,9 @@ func _yanked_enter() -> void:
 			var step := _kind_of(_move_id)
 			_broken_count = _broken_count + 1 if step == _broken_step else 1
 			_broken_step = step
-		else:
+		elif not _asked_time:
 			_say_sorry()
+	_asked_time = false
 	super._yanked_enter()
 
 
@@ -842,7 +848,7 @@ func _lunch_tick(delta: float) -> void:
 		if phase == FORGET:
 			_steps.start(&"lunch")
 	_resting += delta
-	if _resting >= LUNCH_TIME and not _steps.is_occupied():
+	if _resting >= (LUNCH_WITH_BOX if has_lunchbox else LUNCH_TIME) and not _steps.is_occupied():
 		_restart = true
 		_play_if_written(BACK_SCENE)
 		fsm.transition(&"idle")
@@ -863,6 +869,17 @@ func _current_pose() -> StringName:
 	if fsm.is_in(&"windup") and _hesitate > 0.0:
 		return &"janus.stutter"
 	return &"janus.seated" if fsm.is_in(&"lunch") and _resting == 0.0 else super._current_pose()
+
+
+## 有人敲他的便當盒（NE-614）：停下手邊這一步，抬頭問現在幾點。沒在做事的時候敲就沒事。
+func hear_lunchbox() -> bool:
+	if _dying or halted or phase == CLOSING or not (fsm.is_in(&"windup") or fsm.is_in(&"act")):
+		return false
+	_asked_time = true
+	_interrupted = true
+	_telegraph_left = 0.0
+	fsm.transition(&"yanked")
+	return true
 
 
 ## 故事線的句子還沒寫就安靜。

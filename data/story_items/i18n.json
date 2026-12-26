@@ -831,5 +831,17 @@
    "description": "A slip of paper that was taped up beside the counter. Three steps are written on it.",
    "body": "It lists calling the number, scanning, and letting people through, in that order. Each step has several check marks after it, running almost to the edge of the paper. One more line at the bottom: \"Did I just do this?\""
   }
+ },
+ "ch3_iron_lunchbox": {
+  "ja": {
+   "display_name": "鉄の弁当箱",
+   "description": "ふたに「十二時」と貼ってある。中は空だ。",
+   "body": "ふたの裏の紙に、客の名前が鉛筆でびっしり書いてある。最後の行は「芷、早番、証明書は見なくていい」。"
+  },
+  "en": {
+   "display_name": "Iron Lunch Box",
+   "description": "The label on the lid says \"12 o'clock.\" It's empty.",
+   "body": "Taped inside the lid is a sheet covered in visitors' names. The last line reads: \"Zhi. Morning shift. No need to check her pass.\""
+  }
  }
 }

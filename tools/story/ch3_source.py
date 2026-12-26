@@ -18,6 +18,7 @@ from ch1_closure import (Option, ProductionSource, Quest, QuestStep, all_of, any
 import showroom_stamp_staging
 import showroom_late_window
 import ch3_gate_hints
+import ch3_lunchbox
 import ch3_kitchen
 import ch3_meal_round
 
@@ -519,6 +520,7 @@ def _gate_hall(source: ProductionSource):
     source.add("ch3_t_c12_revisit", "C12", (("janus", "您好，請問您有預約嗎？"), ("zhi", "有啦，她有預約。你先喝點水。")),
                when=aftercare, mode="animated")
     ch3_gate_hints.install(source, DISPATCH)
+    ch3_lunchbox.install(source, DISPATCH, _opt)
 
 
 # ---------------------------------------------------------------------------
@@ -1132,7 +1134,8 @@ def build_source() -> ProductionSource:
     source.flag_defaults = {"room_choice": "unset", "ch3_janus_disabled": False,
                             "ch3_janus_device_stability": 100, "ch3_janus_shield_misses": 0,
                             "ch3_janus_comm_broken": False, "ch3_janus_lost_once": False,
-                            **ch3_meal_round.DEFAULTS, **ch3_gate_hints.FLAG_DEFAULTS}
+                            **ch3_meal_round.DEFAULTS, **ch3_gate_hints.FLAG_DEFAULTS,
+                            **ch3_lunchbox.FLAG_DEFAULTS}
     _documents_and_transactions(source)
     _morning(source)
     _freight(source)

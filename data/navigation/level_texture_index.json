@@ -2086,7 +2086,7 @@
 		"res://data/levels/ch3_clinic.tres": {
 			"layout": "res://data/levels/ch3_clinic_map.json",
 			"level_sha256": "5a10942282306ff2397a07be09447342e95e2c6dcd08076e957d025f3eabffb2",
-			"layout_sha256": "c7256ef6f47f25d7ab4489fc09bb0720059f42411eeca5cb12ea855b458b6922",
+			"layout_sha256": "873cbf610520fc5bc3757409b7393381488e6038b3d1b597e61e1e6e63a89174",
 			"paths": {
 				"res://art/environment/scene_props/clinic/clinic__fern_pot.png": true,
 				"res://art/environment/scene_props/clinic/clinic__fern_pot_n.png": false,

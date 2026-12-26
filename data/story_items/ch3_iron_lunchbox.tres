@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="StoryItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/scripts/story_item_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"ch3_iron_lunchbox"
+display_name = "鐵便當盒"
+description = "蓋子貼著「十二點」，裡面是空的。"
+color = Color(0.78, 0.86, 0.92, 1.0)
+category = 0
+order = 313
+chapter = &"ch3_clearwater"
+body = "蓋子內側貼著一張紙，用鉛筆寫滿了客人的名字。最後一行是芷姐，後面寫著「不用看證件」。"
+trigger = 3
+icon = "doc_lunchbox"

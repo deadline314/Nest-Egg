@@ -25,7 +25,7 @@ TRANSLATIONS = {
     "看掛勾上的舊圍巾": ("Look at the old scarf on the hook", "掛けてある古いマフラーを見る"),
     "打開內廊的門": ("Open the inner hallway door", "奥の廊下の扉を開ける"),
     "停在光裡": ("Stand in the light", "光の中に立つ"),
-    "看綁著橡皮筋的便當盒": ("Look at the lunchbox with a rubber band", "輪ゴムで留めた弁当箱を見る"),
+    "拿櫃子上的便當盒": ("Take the lunch box off the cabinet", "棚の上の弁当箱を取る"),
     "拿下牆上的紙條": ("Take the note off the wall", "壁のメモを取る"),
     "看牆上的作息表": ("Look at the schedule on the wall", "壁の時間割を見る"),
     "看桌上那道溝": ("Look at the groove in the desk", "机の溝を見る"),

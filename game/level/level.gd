@@ -439,6 +439,7 @@ func _build_entry() -> void:
 	NamedWatch.attach(self)
 	RecorderLoop.attach(self)
 	SlipLoop.attach(self)
+	LunchboxLoop.attach(self)
 	OpeningErrand.attach(self)
 	HomeMeal.attach(self)
 	StreetAct.attach(self, _layout, _entities)
@@ -605,8 +606,8 @@ func _put_gun_away() -> void:
 	if not data.unarmed:
 		return
 	var away := (data.unarmed_after.is_empty() or GameState.has_flag(data.unarmed_after)) and (data.unarmed_to <= 0.0 or player.global_position.x < data.unarmed_to)
-	player.unarmed_here = away
-	if player.is_noncombat_room() != away:
+	if player.unarmed_here != away:   # 只在走進走出的那一刻換；其他時候空著手是手上有別的事，不能每一格把槍塞回去
+		player.unarmed_here = away
 		player.set_noncombat_room(away)
 
 

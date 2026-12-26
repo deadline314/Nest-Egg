@@ -120,6 +120,15 @@ def _living(source, dispatch):
     source.add("ch4_t_nurse_egret_gone", "02", (
         ("shift_nurse", "鷺今天怎麼還沒有簽退？妳等一下看到她，幫我跟她講一聲。"),
     ), when=all_of(flag(SIGNED), flag(EGRET_GONE)), mode="animated")
+    # 第三章的便當盒後來怎麼了（NE-614）：放回去、當掉、還帶在身上，各說一次；條件在關卡的人物資料裡。
+    source.add("ch4_t_lunchbox_nurse_returned", "02", (
+        ("shift_nurse", "老賈這禮拜十二點都自己坐下來吃飯欸，我們全部看傻了。"),), mode="animated")
+    source.add("ch4_t_lunchbox_nurse_pawned", "02", (
+        ("shift_nurse", "老賈中午一直去摸那個架子，問他找什麼，他說他也不知道。"),
+        ("rin", "……架子上本來放什麼？"),
+        ("shift_nurse", "一個便當盒吧？我剛來的時候就在那裡了。")), mode="animated")
+    source.add("ch4_t_lunchbox_nurse_kept", "02", (
+        ("shift_nurse", "那個便當盒還在妳那裡喔？老賈最近都用湯碗，灑得到處都是。"),), mode="animated")
     # 從輸送帶上拿到病房的單子（NE-613）；拿到以後怎麼處理由 NE-614 接。
     source.add("ch4_t_list_pickup", "08", (("rin", "這是病房的單子，怎麼會丟在這裡？"),), mode="animated")
     dispatch["lost_box"] = ["ch4_t_lost_box"]
