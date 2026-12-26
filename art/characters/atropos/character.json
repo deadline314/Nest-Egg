@@ -125,6 +125,18 @@
         40.89
       ],
       "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
+    },
+    "hand_grip": {
+      "file": "parts/hand_grip.png",
+      "size": [
+        118,
+        73
+      ],
+      "pivot": [
+        21.54,
+        40.89
+      ],
+      "note": "左手握著尺：同一隻手的輪廓，換成掌心這一面，手指與拇指繞在柄上"
     }
   },
   "parts": [
@@ -144,7 +156,7 @@
     },
     {
       "name": "hand_back",
-      "texture": "hand",
+      "texture": "hand_grip",
       "bone": "hand_back",
       "z": -6,
       "tint": 0.82

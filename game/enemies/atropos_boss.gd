@@ -17,7 +17,8 @@ const RETREAT_SPEED_SCALE := 1.9
 const SHUTTER_DEPTH := 16.0
 const CAUGHT_EVENT := &"caught"
 const RULER := &"ruler"
-const RULER_GRIP := Vector2(-70.0, 0.0)  # 握在哪裡，離圖中心多遠（圖的像素）；靠近刻度那端，黑握把才不會露一截在黑手套前面
+const RULER_GRIP := Vector2(-36.0, 0.0)
+const RULER_TILT := -0.4  # 握在哪裡，離圖中心多遠（圖的像素）；靠近刻度那端，黑握把才不會露一截在黑手套前面
 const VISOR := &"visor"
 const DARK := &"atropos_duel"
 const DARK_PROFILE := preload("res://data/lighting/atropos_dark.tres")
@@ -153,7 +154,7 @@ func _stock_goods() -> void:
 
 ## 左手的尺與臉上的面罩：掛在骨頭上，壞了換成斷的那一張。
 func _dress() -> void:
-	_ruler = _wear_piece(&"hand_back", &"ruler", _back_palm(), 1.25, RULER_GRIP, -7)
+	_ruler = _wear_piece(&"hand_back", &"ruler", _back_palm(), RULER_TILT, RULER_GRIP, -7)
 	_visor = _wear_piece(&"head", &"visor", Vector2(2.9, -5.2), 0.0)
 
 
@@ -924,3 +925,7 @@ func _draw_custom() -> void:
 	var near := frame.nails[0] if absf(frame.nails[0].global_position.x - global_position.x) < absf(frame.nails[1].global_position.x - global_position.x) else frame.nails[1]
 	AtroposFrame.paint_wire(self, to_local(hand_point(&"hand_front")), to_local(near.top()), 3.0 if not frame.is_committed() else 0.3, 0.1, 0.0, 0.9, _anim_time,
 			_hand_points, _hand_ghost, _hand_shine, _hand_dim)
+
+
+func _bare_faced() -> bool:
+	return is_part_broken(VISOR)

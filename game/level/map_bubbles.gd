@@ -217,6 +217,7 @@ func _process(delta: float) -> void:
 			var speech: LineSpeech = bubble.get("speech")
 			if speech != null and not bool(bubble["leaving"]):
 				speech.tick(delta)
+			_move_mouth(bubble, delta)
 	if granted:
 		_start_next()
 	_retire_finished(delta)
@@ -226,6 +227,19 @@ func _process(delta: float) -> void:
 	if not is_busy():
 		set_process(false)
 	queue_redraw()
+
+
+## 說話的頭目嘴跟著字動，和過場同一個快慢；話收掉時閉上。機器說的話不算他說的（講者不是他自己的 id）。
+func _move_mouth(bubble: Dictionary, delta: float, shut := false) -> void:
+	var who := (bubble["target"] as WeakRef).get_ref() as Enemy
+	if who == null or who.rig == null or bubble["speaker"] != String(who.data.id):
+		return
+	var speech: LineSpeech = bubble.get("speech")
+	var wanted := speech.mouth() if speech != null and not shut and not bool(bubble["leaving"]) and not Settings.get_reduce_ui_motion() else 0.0
+	var now := float(bubble.get("mouth", 0.0))
+	if wanted != now or shut:
+		bubble["mouth"] = 0.0 if shut else move_toward(now, wanted, delta / SpeakerPortraits.MOUTH_TIME)
+		who.rig.open_mouth(bubble["mouth"])
 
 
 ## 目前在講（或下一句要講）的優先順序。
@@ -301,6 +315,7 @@ func _free_speech() -> LineSpeech:
 
 
 func _release_bounds(bubble: Dictionary) -> void:
+	_move_mouth(bubble, 0.0, true)
 	var speech: LineSpeech = bubble.get("speech")
 	if speech != null:
 		speech.stop()
@@ -362,7 +377,7 @@ func _start_next() -> void:
 		_queue.push_front(entry)
 		return
 	var bubble := {
-		"id": entry["id"], "last": entry["last"], "batch": entry["batch"], "request": entry["request"], "presence": entry["presence"], "text": text, "name": str(line.get("name", "")), "color": line.get("color", Color.WHITE),
+		"id": entry["id"], "speaker": speaker_id, "last": entry["last"], "batch": entry["batch"], "request": entry["request"], "presence": entry["presence"], "text": text, "name": str(line.get("name", "")), "color": line.get("color", Color.WHITE),
 		"target": weakref(target), "pos": target.global_position, "age": 0.0, "hold": hold_time(text), "leaving": false, "leave_age": 0.0,
 		"voice": entry.get("voice", TextTraffic.Voice.AMBIENT), "deferred": false,
 	}

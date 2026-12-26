@@ -4478,21 +4478,21 @@
     },
     {
      "speaker": "janus",
-     "text": "不好意思，這個好像把我夾住了。",
-     "ja": "すみません、これに挟まれちゃったみたいで。",
-     "en": "I'm sorry, I think this thing has got hold of me."
+     "text": "還不能關門，後面的號碼我還沒叫完。",
+     "ja": "まだ閉められません、後ろの番号をまだお呼びしてないんです。",
+     "en": "We can't close yet. I haven't called the rest of the numbers."
     },
     {
      "speaker": "rin",
-     "text": "你手先不要動，我過去幫你。",
-     "ja": "手、動かさないで。今そっち行くから。",
-     "en": "Don't move your hands. I'm coming over."
+     "text": "你的椅子被它夾住了。你等我一下。",
+     "ja": "椅子、そいつに挟まれてる。ちょっと待ってて。",
+     "en": "It's got hold of your chair. Give me a second."
     },
     {
      "speaker": "janus",
-     "text": "沒關係，您先請。後面還有人在等。",
-     "ja": "大丈夫です、お先にどうぞ。後ろでお待ちの方がいますので。",
-     "en": "That's all right, you go ahead. There are people waiting behind you."
+     "text": "三十七號在嗎？不好意思，我停不下來。",
+     "ja": "三十七番の方、いらっしゃいますか？すみません、止まらなくて。",
+     "en": "Is number thirty-seven here? I'm sorry, I can't make it stop."
     }
    ]
   },

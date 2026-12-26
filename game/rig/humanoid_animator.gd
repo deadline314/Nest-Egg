@@ -90,7 +90,7 @@ const DEFAULT_MOTION := {
 	# run_bend：跑起來時手肘再多彎多少（弧度），走路不彎；0＝跑步也垂著手（原本的樣子）。
 	# free：單手拿槍（或空手）時另一隻手臂跑起來、在空中怎麼擺（空的＝一直垂著）：
 	#   {"run": [上臂, 前臂, 擺幅], "air": [上臂, 前臂, 往下掉時抬高多少]}。垂直的手臂在大腿往前抬的時候會露出一截手掌（NE-704）。
-	"arms": {"hang": [0.02, -0.18, -0.2, -0.28], "swing": 0.38, "run_bend": 0.0, "free": {}},
+	"arms": {"hang": [0.02, -0.18, -0.2, -0.28], "swing": 0.38, "run_bend": 0.0, "free": {}, "far_wrist": 0.0},
 	"air": {"rise": {"chest": 0.05, "legs": [-0.95, 1.4, 0.35, 0.7]}, "fall": {"chest": -0.05, "legs": [-0.35, 0.45, 0.45, 0.25]},
 			"apex": {"chest": 0.0, "legs": [-0.6, 0.9, 0.4, 0.5]}, "apex_speed": 0.0, "takeoff": {"time": 0.0, "chest": 0.0, "legs": [0.0, 0.0, 0.0, 0.0]}},
 	"dash": {"forward": {"chest": 0.38, "legs": [-1.0, 0.6, 0.85, 1.0]}, "back": {"chest": -0.22, "legs": [0.5, 0.9, -0.7, 0.4]}, "hip_drop": 0.0},
@@ -2623,7 +2623,7 @@ func _hang_far_arm(input: RigInput) -> void:
 		lower = lerpf(lower, _free_air.y, air)
 	_set_rotation(&"arm_back_upper", upper)
 	_set_rotation(&"arm_back_lower", lower)
-	_set_rotation(&"hand_back", HAND_FOLLOWS_FOREARM + _squat_hand_droop(5))
+	_set_rotation(&"hand_back", HAND_FOLLOWS_FOREARM + _squat_hand_droop(5) + float((_motion["arms"] as Dictionary)["far_wrist"]))  # 一直拿著東西的那隻手（裁的尺）
 
 
 ## 槍口往下時兩隻手肘都留在身邊：先沿著槍的方向往前伸（最多 room，彈道不變），還不夠才把槍移到身體前面，槍口角度不動。

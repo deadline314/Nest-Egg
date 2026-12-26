@@ -2280,12 +2280,17 @@ func _telegraph_glint() -> void:
 
 ## 沒戴面罩的人是槍在反光：槍收在胸前時不亮，不然像胸口著火。
 func _glint_hidden() -> bool:
-	return _rig_input.gun_tucked and _rig_input.ready_profile == BARE_FACED
+	return _rig_input.gun_tucked and _bare_faced()
+
+
+## 臉露在外面：要出手的光不能亮在眼睛上。
+func _bare_faced() -> bool:
+	return _rig_input.ready_profile == BARE_FACED
 
 
 ## 會反光的地方：面罩或鏡頭；沒戴面罩的人是手上的東西（臉不會反光）。零件式的外觀在資料裡寫 eye，都沒有時在身體上緣。
 func _eye_point() -> Vector2:
-	if rig != null and _rig_input.ready_profile == BARE_FACED and rig.has_bone(&"hand_front"):
+	if rig != null and _bare_faced() and rig.has_bone(&"hand_front"):
 		var hand := rig.bone(&"hand_front").global_position
 		return hand.lerp(rig.muzzle_global(), 0.6) if not rig.weapon_def().is_empty() else hand + Vector2(facing * 4.0, 2.0)
 	if rig != null and rig.has_bone(&"head"):

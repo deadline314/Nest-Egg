@@ -180,14 +180,15 @@
       "speed": 1.0,
       "armored": true,
       "shift_time": 1.6,
-   "beat": {"_doc": "頭頂的通訊器沒了，他慢慢把手放下，抬頭找聲音。機器自己報下班，兩邊的夾臂收進來把他夾在中間。他撐著胸口那塊墊子往外推，推不動，才跟凜說話。凜放下槍要過去幫忙，他抬一隻手請她先走，說後面還有人在等；鏡頭帶到後面，排隊的地方一個人都沒有。", "length": 13.0, "short": 12.1, "first": "call", "slow": 2.0,
-    "talk": ["ch3_b_janus_pinned", 0.9, 12.3], "gun_low": 4.7,
-    "poses": [[0.0, "janus.cower"], [0.45, "janus.look_up"], [2.6, "janus.pinned"], [10.0, "janus.after_you"]],
+   "beat": {"_doc": "頭頂的通訊器沒了，他抬頭找聲音。機器自己報下班，兩隻夾臂伸出來降到椅子的高度，把他的椅子夾住。他嚇一跳，伸手拉開關，拉不動。凜退後一步，槍沒放下。機器自己開起來，一衝一煞拖著他跑，他還拿著單子叫三十七號。最後夾臂鬆開抬高，在他前後合起來，地上亮出接下來會掃到的範圍，停半秒開打。", "length": 14.9, "short": 14.4, "first": "call", "slow": 2.0,
+    "talk": ["ch3_b_janus_pinned", 0.9, 13.0], "rin": [[6.7, "boss", 26.0]], "toward": ["gate", 0.0],
+    "path": [[0.0, 0.0, 0.0], [6.3, 0.0, 0.0], [6.9, 30.0, 0.0], [7.5, 30.0, 0.0], [8.3, 8.0, 0.0], [9.1, 8.0, 0.0], [9.9, 40.0, 0.0], [10.6, 40.0, 0.0], [11.2, 24.0, 0.0], [11.7, 24.0, 0.0], [12.6, 48.0, 0.0]],
+    "poses": [[0.0, "janus.cower"], [0.45, "janus.look_up"], [2.4, "janus.heave"], [6.3, "janus.jolted"], [9.1, "janus.read"], [10.2, "janus.invite"], [13.1, "janus.seated"], [14.05, "janus.cower"]],
     "face": [[0.0, "keep"]],
-    "cues": [[1.0, "arms_out"], [1.1, "grip"], [2.65, "bitten"], [3.3, "pushes"], [4.1, "pushes"], [11.5, "let_go"]],
-    "sounds": [[0.1, "gate_power_down", -10.0], [1.0, "steam_burst", -8.0], [2.65, "gate_clamp_hold", -1.0], [3.3, "gate_clamp_hold", -9.0], [4.1, "gate_clamp_hold", -9.0], [11.5, "steam_burst", -12.0]],
-    "shakes": [[2.65, 1.8, 0.25]],
-    "camera": [[0.0, "comm", 1.3], [0.4, "comm", 1.3], [0.95, "seat", 1.2], [1.9, "seat", 1.25], [2.6, "seat", 1.6], [6.4, "seat", 1.6], [7.1, "boss+rin", 1.15], [9.2, "boss+rin", 1.15], [9.9, "seat", 1.6], [10.8, "seat", 1.6], [11.5, "queue", 1.15], [12.4, "queue", 1.15], [12.8, "rin", 1.0]]}
+    "cues": [[1.0, "arms_out"], [1.1, "grip"], [2.4, "bitten"], [2.5, "jams"], [3.4, "pulls"], [4.2, "pulls"], [5.05, "pulls"], [6.3, "lurches"], [7.5, "lurches"], [9.1, "sheet"], [9.1, "lurches"], [11.7, "lurches"], [13.1, "unjams"], [13.1, "sheet_down"], [13.1, "let_go"], [14.1, "shuts"]],
+    "sounds": [[0.1, "gate_power_down", -10.0], [1.0, "steam_burst", -8.0], [2.4, "gate_clamp_hold", -1.0], [3.4, "gate_clamp_hold", -9.0], [4.2, "gate_clamp_hold", -9.0], [5.05, "gate_clamp_hold", -7.0], [6.3, "gate_restart", -4.0], [10.2, "gate_call", -6.0], [13.1, "steam_burst", -10.0], [14.3, "gate_clamp_shut", 0.0]],
+    "shakes": [[2.4, 1.8, 0.25], [6.35, 1.2, 0.2], [14.3, 3.0, 0.25]],
+    "camera": [[0.0, "comm", 1.3], [0.4, "comm", 1.3], [0.95, "seat", 1.2], [1.8, "seat", 1.25], [2.5, "seat", 1.8], [5.9, "seat", 1.8], [6.5, "boss+rin", 0.95], [9.5, "boss+rin", 0.95], [10.2, "seat", 1.5], [12.7, "seat", 1.5], [13.5, "boss+rin", 0.95], [14.65, "boss+rin", 0.95], [14.9, "rin", 1.0]]}
     }
   ],
   "habits": {

@@ -111,6 +111,8 @@ var weight_y := WEIGHT_HIGH
 ## 他的手掌在哪裡（這個節點自己的座標）；看不到手就是 INF。
 var hand := Vector2.INF
 var lever := LEVER_TILT[0]
+## 拉桿卡死了：手怎麼拉都不動。
+var lever_jammed := false
 ## 掃描臂的馬達正在出力多少：抖動與轉軸上的燈跟著它。
 var motor := 0.0
 
@@ -293,7 +295,7 @@ func _tilt_to(reach: Vector2) -> float:
 
 func _move_lever(delta: float) -> void:
 	var held := holds_lever()
-	var goal := _tilt_to(_hand_from_lever()) if held else lerpf(LEVER_TILT[0], LEVER_TILT[1], lift)
+	var goal := LEVER_TILT[0] if lever_jammed else _tilt_to(_hand_from_lever()) if held else lerpf(LEVER_TILT[0], LEVER_TILT[1], lift)
 	lever = lerpf(lever, goal, 1.0 - exp(-(40.0 if held else 12.0) * delta))
 
 

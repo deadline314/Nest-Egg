@@ -25,6 +25,9 @@ const CLOSING := 2
 const CLOSE_BACK := 48.0
 const WAY_OUT_TIME := 2.4
 const CLOSE_SPEED := 90.0
+## 換階段時離關門的地方不到這麼遠，機器就改往她那邊衝這麼遠。
+const BOLT_FROM := 30.0
+const BOLT_AHEAD := 60.0
 const STRAPS := 3
 const BAR_STEPS := 300
 ## 血條與旗標的進度：第一段到第三段各三分之一。
@@ -537,7 +540,7 @@ func _physics_process(delta: float) -> void:
 	elif was > 0.0 and gantry.lift <= 0.0:
 		Sfx.play(&"gate_bar_down")
 	if not (fsm.is_in(&"windup") or fsm.is_in(&"act") or fsm.is_in(&"stuck") or fsm.is_in(&"lunch")) and not closing.active:
-		gantry.scan_height = REST_HEIGHT
+		gantry.scan_height = JanusClosing.LOW_SCAN if closing.shutting else REST_HEIGHT
 	gantry.hatch = move_toward(gantry.hatch, 1.0 if is_resting() else gantry.lift if _awake else 0.0, delta * 4.2)
 	gantry.lunchbox = is_resting() and has_lunchbox
 	gantry.tick(delta)
@@ -783,8 +786,9 @@ func beat_point(what: StringName) -> Vector2:
 			return gantry.global_position + gantry.mirror(JanusGantry.CABIN_AT + Vector2(0.0, -4.0))  # 頭頂留出說話的位置
 		&"comm":
 			return gantry.comm_point() + Vector2(0.0, 14.0)
-		&"queue":  # 他說後面還有人在等的那條空的排隊線
-			return hall.global_position + JanusHall.QUEUE_AT
+		&"gate":  # 機器自己要開過去關門的地方；已經在那裡就先往她那邊衝一段
+			var spot := _anchor.x - CLOSE_BACK
+			return Vector2(spot if absf(spot - global_position.x) > BOLT_FROM else global_position.x + facing * BOLT_AHEAD, global_position.y)
 	return Vector2.INF
 
 
@@ -807,9 +811,15 @@ func _beat_cue(cue: StringName, settled: bool) -> void:
 			closing.unfold(settled)
 		&"grip", &"let_go":
 			closing.gripping = cue == &"grip" and not settled
-		&"bitten", &"pushes":
+		&"bitten", &"pulls", &"lurches":
 			if not settled:
-				gantry.shake = 1.4 if cue == &"bitten" else 0.6
+				gantry.shake = 0.6 if cue == &"pulls" else 1.4
+		&"jams", &"unjams":
+			gantry.lever_jammed = cue == &"jams" and not settled
+		&"shuts":
+			closing.shutting = true
+			if not settled:
+				gantry.shake = 2.0
 
 
 func _phase_shift_tick(delta: float) -> void:
@@ -940,6 +950,7 @@ func _set_free() -> void:
 	_show_way_out(true)
 	hall.stay_behind()
 	gantry.stay_behind(_anchor.x)
+	closing.reparent(gantry.get_parent())  # 夾臂是機器的，不跟著他走
 	if rig != null:
 		rig.rotation = 0.0
 	_strike.disarm()
@@ -1023,6 +1034,11 @@ func truce_states() -> Array:
 
 func _show_telegraph() -> void:
 	super._show_telegraph()
+	if closing != null and closing.warning > 0.0:
+		var span := closing.danger_span()
+		if not gantry.scanner_gone:
+			show_beam(JanusClosing.SCAN_REACH, closing.warning, true)
+		telegraph_fx().ground(global_position + Vector2(span.x, 0.0), global_position + Vector2(span.y, 0.0), closing.warning, Palette.DANGER)
 	if gantry == null or not (fsm.is_in(&"windup") or fsm.is_in(&"act")):
 		return
 	var windup := fsm.is_in(&"windup")
@@ -1048,3 +1064,10 @@ func show_beam(reach: float, amount: float, hint: bool) -> void:
 	telegraph_fx().charge(lens, 0.6, Palette.DANGER, 8.0)
 	var y := minf(lens.y, global_position.y - TelegraphFx.SWEEP_HALF)  # 低的那一道貼著地面，不切進地板
 	telegraph_fx().sweep(Vector2(lens.x + facing * maxf(0.0, reach - SCAN_TRAIL), y), Vector2(lens.x + facing * reach, y), 0.99)
+
+
+## 要動手的是機器：亮的是掃描的鏡頭，壞了就是前面那盞燈，不是他的臉。
+func _eye_point() -> Vector2:
+	if gantry == null:
+		return super._eye_point()
+	return gantry.global_position + gantry.mirror(JanusGantry.LAMPS[0]) if gantry.scanner_gone else gantry.scan_point()

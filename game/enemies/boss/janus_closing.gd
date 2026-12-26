@@ -11,10 +11,18 @@ const PROMPT := {"zh": "{interact} 把夾臂頂住", "ja": "{interact} アーム
 const STRAP_TIME := 4.5
 const CLOSE_TIME := 7.0
 const OPEN_SPEED := 0.6
-## 換階段的演出：背後那隻頂住他的背、前面那隻抵到胸口（各收了多少），收得比平常快。
-const GRIP_BACK := 0.8
-const GRIP_FRONT := 2.0
+## 換階段的演出：兩隻夾臂降到椅子的高度（多低），從前後夾住椅子（各收了多少）；收得比平常快。
+const GRIP_DROP := 17.0
+const GRIP_BACK := 0.7
+const GRIP_FRONT := 1.35
 const GRIP_SPEED := 1.6
+const DROP_SPEED := 40.0
+## 演出最後兩隻一起合上、彈開有多快（每秒收多少）。
+const SHUT_SPEED := 8.0
+## 合上之前先往外張開這麼多，看得出來它在使勁。
+const SHUT_WINDUP := -0.55
+const SPRING_SPEED := 4.0
+const SPRING_TIME := 0.4
 const PROP_REACH := 20.0
 const SIDE_AT := 50.0
 const CLAMP_SIZE := Vector2(44.0, 16.0)
@@ -30,12 +38,19 @@ const SCAN_EVERY := 3.6
 const SCAN_WARN := 1.0
 const SCAN_SWEEP := 0.4
 const SCAN_REACH := 150.0
+const LOW_SCAN := 8.0
 
 var active := false
 ## 夾臂已經伸出來了（換階段的演出先伸，之後門架再開到關門的位置）。
 var unfolded := false
-## 演出時夾住他了；放開以後兩邊退回去，之後才換她來頂。
-var gripping := false
+## 演出時夾住他的椅子了；放開以後兩邊退回去，之後才換她來頂。
+var gripping := false:
+	set(value):
+		_let_go = gripping and not value
+		gripping = value
+## 演出最後兩隻夾臂在他前後合起來，地上亮出接下來會被打到的範圍（0～1）。
+var shutting := false
+var warning := 0.0
 ## 左、右夾臂各收了多少：0＝全開，1＝收到底。
 var closed: Array[float] = [0.0, 0.0]
 ## 現在夾的是哪一邊（0 左、1 右）。
@@ -53,8 +68,13 @@ var _prompt: WorldPrompt
 var _strike: BossStrikeArea
 var _scan_time := 0.0
 var _scan_count := 0
+var _scan_head_start := 0.0
 var _rebound := 0.0
 var _creak := 0.0
+var _drop := 0.0
+var _let_go := false
+## 他出來以後夾臂往兩邊收回頂梁裡。
+var _folding := false
 
 
 func setup(boss: JanusBoss) -> void:
@@ -88,6 +108,7 @@ func setup(boss: JanusBoss) -> void:
 ## 樑往兩邊伸、夾臂垂下來，先往裡收一點。at_once＝直接變成伸好的樣子。
 func unfold(at_once := false) -> void:
 	unfolded = true
+	_folding = false
 	_time = RAIL_TIME if at_once else 0.0
 	closed = [0.0, 0.0]
 
@@ -95,25 +116,50 @@ func unfold(at_once := false) -> void:
 func _physics_process(delta: float) -> void:
 	if active or not unfolded:
 		return
+	if _folding:
+		_time -= delta
+		for i in 2:
+			closed[i] = move_toward(closed[i], 0.0, delta * SPRING_SPEED)
+		unfolded = _time > 0.0
+		queue_redraw()
+		return
 	_time += delta
+	var held := gripping and _time > RAIL_TIME
+	_drop = move_toward(_drop, GRIP_DROP if held else 0.0, delta * DROP_SPEED)
+	warning = move_toward(warning, 1.0 if shutting else 0.0, delta * 5.0)
 	for i in 2:
+		if shutting:
+			closed[i] = move_toward(closed[i], 1.0, delta * SHUT_SPEED)
+			continue
 		var grip := GRIP_FRONT if (i == 1) == (_boss.facing > 0) else GRIP_BACK
-		closed[i] = move_toward(closed[i], grip if gripping and _time > RAIL_TIME else 0.0, delta * GRIP_SPEED)
+		closed[i] = move_toward(closed[i], grip if held and _drop >= GRIP_DROP else 0.0 if held or not _let_go else SHUT_WINDUP, delta * GRIP_SPEED * (1.6 if _let_go else 1.0))
 	queue_redraw()
+
+
+## 地上亮起接下來會被打到的範圍：掃描臂掃得到的那一段；掃描臂壞了就是兩隻夾臂中間。
+func danger_span() -> Vector2:
+	if _boss.gantry.scanner_gone:
+		return Vector2(-SIDE_AT, SIDE_AT)
+	var lens := _boss.to_local(_boss.gantry.scan_point()).x
+	return Vector2(lens, lens + _boss.facing * SCAN_REACH)
 
 
 func start(p_straps: int) -> void:
 	active = true
 	gripping = false
+	_drop = 0.0
 	if not unfolded:
 		unfold()
 	straps = p_straps
-	closed = [0.0, 0.0]
 	strap = 0.0
 	_swapped = false
 	var target := _boss._target()
 	pushing = 1 if target != null and target.global_position.x > _boss.global_position.x else 0
 	_scan_time = 0.0
+	_scan_head_start = SCAN_EVERY - SCAN_WARN - SCAN_SWEEP if shutting else 0.0  # 剛剛才亮過範圍：直接從預兆接下去
+	_rebound = SPRING_TIME if shutting else 0.0
+	shutting = false
+	warning = 0.0
 	_prompt.enabled = true
 	for i in 2:
 		_hoses[i].set_deferred(&"monitorable", not _hose_cut[i])
@@ -121,8 +167,10 @@ func start(p_straps: int) -> void:
 
 func stop() -> void:
 	active = false
-	unfolded = false
+	_folding = unfolded
+	_time = minf(_time, RAIL_TIME)
 	gripping = false
+	shutting = false
 	_prompt.enabled = false
 	_strike.disarm()
 	for hose in _hoses:
@@ -164,6 +212,8 @@ func tick(delta: float) -> void:
 			Sfx.play(&"gate_clamp_hold")
 	elif _rebound <= 0.0:
 		closed[pushing] += delta / CLOSE_TIME
+	else:
+		closed[pushing] = maxf(0.0, closed[pushing] - delta * SPRING_SPEED)
 	closed[1 - pushing] = maxf(0.0, closed[1 - pushing] - delta * OPEN_SPEED)
 	if strap >= STRAP_TIME * 0.5 and not _swapped:
 		_swap_arm()
@@ -174,8 +224,7 @@ func tick(delta: float) -> void:
 		strap_opened.emit()
 		if not active:
 			return
-	if closed[pushing] >= 1.0:
-		closed[pushing] = 0.0
+	if closed[pushing] >= 1.0 and _rebound <= 0.0:
 		strap = 0.0
 		_swapped = false
 		_rebound = 1.2
@@ -202,7 +251,7 @@ func _clamp_at(index: int) -> Vector2:
 	var side := 1 if index == 1 else -1
 	var strain := sin(_time * 47.0) * 0.7 if index == pushing and _rebound <= 0.0 else 0.0
 	var tucked := 34.0 * (1.0 - minf(1.0, _time / RAIL_TIME))
-	return Vector2(side * (SIDE_AT + 6.0 - TRAVEL * closed[index] - tucked) + strain, CLAMP_Y)
+	return Vector2(side * (SIDE_AT + 6.0 - TRAVEL * closed[index] - tucked) + strain, CLAMP_Y + _drop)
 
 
 func _cut_hose(index: int) -> void:
@@ -219,15 +268,16 @@ func _scan(delta: float) -> void:
 	if gantry.scanner_gone:
 		return
 	var before := _scan_time
-	_scan_time += delta
+	_scan_time += delta + _scan_head_start
+	_scan_head_start = 0.0
 	if before == 0.0 or _scan_time >= SCAN_EVERY:
-		_scan_time = delta
+		_scan_time = fmod(_scan_time, SCAN_EVERY)
 		_scan_count += 1
 		_strike.disarm()
 		var target := _boss._target()
 		if target != null:
 			_boss.facing = 1 if target.global_position.x >= _boss.global_position.x else -1
-		gantry.scan_height = 8.0 if _scan_count % 2 == 1 else 37.0
+		gantry.scan_height = LOW_SCAN if _scan_count % 2 == 1 else 37.0
 	var t := _scan_time - (SCAN_EVERY - SCAN_WARN - SCAN_SWEEP)
 	if t < 0.0:
 		return

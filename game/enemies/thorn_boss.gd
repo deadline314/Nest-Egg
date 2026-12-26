@@ -1893,3 +1893,7 @@ func _put_away() -> void:
 		_light_the_roof()
 	if cut_box != null:
 		cut_box.close()
+
+
+func _bare_faced() -> bool:
+	return true

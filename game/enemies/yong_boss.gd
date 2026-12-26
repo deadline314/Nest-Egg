@@ -1562,3 +1562,7 @@ func _show_windup(t: float) -> void:
 	elif _load != null:
 		var half := _load.size().x * 0.4
 		telegraph_fx().ground(Vector2(_throw_x - half, global_position.y), Vector2(_throw_x + half, global_position.y), 0.2 + 0.8 * t, Palette.WARNING)
+
+
+func _bare_faced() -> bool:
+	return true

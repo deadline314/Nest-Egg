@@ -232,6 +232,7 @@ static func _beats(suite: EnemySuiteBase) -> void:
 	_stand(suite, boss, -170.0)
 	await _until(suite, func() -> bool: return boss.is_awake() and boss.fsm.is_in(&"idle"), 300)
 	EnemyEntrance.enabled = true
+	suite.check(boss._eye_point().distance_to(boss.rig.bone(&"head").global_position) > 15.0, "the light before an attack is on the machine, not on his eyes")
 	Story.auto_skip = false
 	for id in JanusBoss.BOLTS:
 		boss._lose_part(id)
@@ -243,12 +244,17 @@ static func _beats(suite: EnemySuiteBase) -> void:
 	suite.check(not boss.gantry.sheet and not boss.gantry.sheet_signed and boss.gantry.powered and boss._opening in [&"call", &"call_again"], "then he calls again as if nothing was written (%s, sheet %s %s, power %s)" % [boss._opening, boss.gantry.sheet, boss.gantry.sheet_signed, boss.gantry.powered])
 	boss._tear_comm()
 	var front := 1 if boss.facing > 0 else 0
-	suite.check(await _until(suite, func() -> bool: return boss.beat() != null and boss.closing.closed[front] >= JanusClosing.GRIP_FRONT, 400), "the arms close on him")
-	suite.check(not suite.level.player.gun_lowered, "her gun is up until he asks for help")
-	suite.check(await _until(suite, func() -> bool: return suite.level.player.gun_lowered, 900) and boss.closing.gripping, "she lowers it while he is held")
-	suite.check(await _until(suite, func() -> bool: return boss.beat() == null, 1500) and not Story.bubbles_showing(), "they finish talking first")
-	suite.check(not suite.level.player.gun_lowered and boss.closing.closed[front] < 0.1, "the arms are open again before she has to hold them (%.2f)" % boss.closing.closed[front])
-	suite.check(await _until(suite, func() -> bool: return boss.closing.active, 600), "then the gate starts to close")
+	suite.check(await _until(suite, func() -> bool: return boss.beat() != null and boss.closing.closed[front] >= JanusClosing.GRIP_FRONT, 400), "the arms close on his chair")
+	suite.check(boss.closing._clamp_at(front).y >= JanusClosing.CLAMP_Y + JanusClosing.GRIP_DROP - 0.1, "down at the seat, not on his chest")
+	suite.level.player.set_physics_process(true)
+	var stood: float = suite.level.player.global_position.x
+	var parked := boss.global_position.x
+	suite.check(await _until(suite, func() -> bool: return boss.gantry.sheet and absf(boss.global_position.x - parked) > 5.0, 900) and boss.closing.gripping, "the machine drags him along and he still reads out his slip")
+	suite.check(absf(suite.level.player.global_position.x - boss.global_position.x) > 0.0 and suite.level.player.global_position.x < stood - 10.0 and not suite.level.player.gun_lowered, "she steps back with her gun up (%.1f)" % (suite.level.player.global_position.x - stood))
+	suite.check(await _until(suite, func() -> bool: return boss.closing.warning >= 1.0, 1500) and not Story.bubbles_showing(), "they finish talking before the arms snap shut and the floor lights up")
+	suite.check(await _until(suite, func() -> bool: return boss.beat() == null, 200) and await _until(suite, func() -> bool: return boss.closing.active, 200), "then the gate starts to close")
+	await _until(suite, func() -> bool: return boss.closing._rebound <= 0.0, 60)
+	suite.check(boss.closing.closed[front] < 0.1 and boss.closing.warning <= 0.0, "the arms are open again before she has to hold them (%.2f)" % boss.closing.closed[front])
 	await close(suite)
 	boss = await open(suite)
 	EnemyEntrance.enabled = false
