@@ -76,7 +76,7 @@
     "ch1_handoff.handoff_lounge": "office",
     "ch1_lounge.lounge_handoff": "office",
     "ch1_vault.vault_street": "stairs_up",
-    "ch1_vault.wh_upper": "lane",
+    "ch1_vault.wh_upper": "yard_out",
     "ch2_harbor_street.street_home": "wood",
     "ch2_pawnshop.pawn_front": "wood",
     "ch2_market.market_roof": "window_in",
@@ -127,8 +127,8 @@
     "ch6_broadcast_overpass.overpass_relay": "yard_in",
     "ch6_broadcast_outside.relay_overpass": "yard_out",
     "ch6_broadcast_outside.relay_roof": "stairs_up",
-    "ch6_broadcast_outside.relay_rain": "lane",
-    "ch6_rain_chase_alley.rain_relay": "lane",
+    "ch6_broadcast_outside.relay_rain": "stairs_down",
+    "ch6_rain_chase_alley.rain_relay": "stairs_up",
     "ch6_rain_chase_alley.rain_market": "wood",
     "ch6_ali_homefront.porch_market": "wood",
     "ch6_rain_chase_alley.rain_public_porch": "wood",
@@ -298,10 +298,6 @@
         0.1146,
         0.7669,
         0.9646
-      ],
-      "lamp": [
-        0.4607,
-        0.053
       ],
       "motion": "part",
       "hinge": "left",

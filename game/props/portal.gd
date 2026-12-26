@@ -357,10 +357,12 @@ func _build_door() -> void:
 		_react(_frame, &"metal", null, [_art])
 		_place_leaf()
 		return
-	var shadow := _DoorShadow.new()
-	shadow.rect = Rect2(top_left, size)
-	shadow.show_behind_parent = true
-	add_child(shadow)
+	var boxy: bool = _look["size"] == Vector2.ZERO   # 窗、電梯、檢修口的外形不是整塊長方形：描邊和影子會變成浮著的方框
+	if boxy:
+		var shadow := _DoorShadow.new()
+		shadow.rect = Rect2(top_left, size)
+		shadow.show_behind_parent = true
+		add_child(shadow)
 	_art = _sprite(_look["frame"], Rect2(top_left, size), "DoorFrame")
 	var opening: Rect2 = _look["opening"]
 	_opening = Rect2(top_left + opening.position * size, opening.size * size)
@@ -380,17 +382,19 @@ func _build_door() -> void:
 	if _look["motion"] == "part":
 		_leaf_pair = _sprite(_look["leaf"], _opening, "DoorLeafPair")
 	_rest = _rest_target()
-	_swing = _SwingLeaf.new()
-	_swing.owner_portal = self
-	_swing.show_behind_parent = true
-	add_child(_swing)
+	if _look["motion"] in ["swing", "out"]:
+		_swing = _SwingLeaf.new()
+		_swing.owner_portal = self
+		_swing.show_behind_parent = true
+		add_child(_swing)
 	_decor = _DoorDecor.new()
 	_decor.owner_portal = self
 	add_child(_decor)
-	var rim := _DoorRim.new()
-	rim.rect = Rect2(top_left, size)
-	LightKit.mark_emissive(rim)
-	add_child(rim)
+	if boxy:
+		var rim := _DoorRim.new()
+		rim.rect = Rect2(top_left, size)
+		LightKit.mark_emissive(rim)
+		add_child(rim)
 	_place_leaf()
 	_react(_opening, DOOR_KIND.get(str(_look["id"]), &"metal"), _leaf, [_leaf])
 

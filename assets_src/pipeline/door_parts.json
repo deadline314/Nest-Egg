@@ -523,7 +523,12 @@
    },
    "native_alpha": false,
    "tol": 0.0,
-   "soft": 0.001
+   "soft": 0.001,
+   "grade": {
+    "gamma": 0.72,
+    "brightness": 1.15
+   },
+   "note": "右牆的小紅燈牌和左牆海報上的線條另外塗掉了；重跑之後要再塗一次"
   },
   {
    "id": "door_parts__lane_gate",
@@ -575,7 +580,11 @@
     0.24,
     0.755,
     0.79
-   ]
+   ],
+   "grade": {
+    "gamma": 0.72,
+    "brightness": 1.15
+   }
   },
   {
    "id": "door_parts__overpass_view",
@@ -605,7 +614,11 @@
     0.15,
     0.82,
     0.77
-   ]
+   ],
+   "grade": {
+    "gamma": 0.72,
+    "brightness": 1.15
+   }
   }
  ]
 }
