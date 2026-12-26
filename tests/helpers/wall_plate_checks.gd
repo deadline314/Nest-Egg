@@ -38,6 +38,15 @@ static func _check_level(s: TestSuite, id: String) -> void:
 	view.size = Vector2i(334, 188)
 	s.runner.add_child(view)
 	view.add_child(walls)
+	# 換區揭開以前樹是暫停的，牆要靠進場前那一輪更新先載好（NE-705）
+	walls.process_mode = Node.PROCESS_MODE_PAUSABLE
+	view.canvas_transform = Transform2D(0.0, Vector2(0.0, -walls._layout.pixel_size().y * 0.7))
+	var was_paused := s.runner.get_tree().paused
+	s.runner.get_tree().paused = true
+	EntryWarmup.settle(view)
+	s.runner.get_tree().paused = was_paused
+	var first := Rect2(Vector2(0.0, walls._layout.pixel_size().y * 0.7), view.size)
+	s.check(plate._cells.all(func(cell: WallPlate._Cell) -> bool: return cell.texture != null or not cell.rect.intersects(first)), "%s: the wall is there before the picture fades in" % id)
 	var most := 0
 	for x in range(0, int(walls._layout.pixel_size().x), 160):
 		view.canvas_transform = Transform2D(0.0, Vector2(-x, -walls._layout.pixel_size().y * 0.7))

@@ -575,6 +575,12 @@ func _process(delta: float) -> void:
 		set_process(false)
 
 
+## 新的區域畫面還沒淡入：手上在做的事先做到一半，不要揭開後手才抬起來。
+func arrive() -> void:
+	if _actor != null and _actor.rig != null and not _actor.rig.out_of_view(CutsceneActor.UNSEEN_MARGIN):
+		_actor.warm_up(1.0)
+
+
 ## 正在演路上的小戲（StreetAct）：面向和手都聽小戲的，不轉頭看主角、不自己回去做事。
 var acting := false
 

@@ -71,6 +71,7 @@ const WHIP_HOLD_FROM := 0.45  # 甩到底之後鞭身停一拍（吃掉慣性）
 const WHIP_HOLD_DRAG := 0.3
 ## 前手沿著桿子滑過去多快（世界像素／秒）。
 const SLIDE_SPEED := 260.0
+const GUARD_TURN := 42.0  ## 舉起來格擋時最多轉多快（弧度／秒）：從垂著的姿勢架起來也要看得到刀經過的路，不能跳過去。
 ## 雙手招式時後手離前手至少多遠（世界像素，一個拳頭）。
 const SECOND_MIN := 5.0
 ## 後手握在桿尾那一段時，離桿的末端至少留多少（世界像素）。
@@ -278,6 +279,8 @@ func update(delta: float, path: PackedFloat32Array, path_weight := 1.0, ready_an
 		_speed = 0.0
 	else:
 		_follow(target, delta)
+		if player.is_blocking:
+			_angle = rotate_toward(before, _angle, GUARD_TURN * delta)
 	turned = absf(angle_difference(before, _angle))
 	_reach = -1.0
 	if _swing_blend < 1.0:

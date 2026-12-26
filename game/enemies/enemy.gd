@@ -21,6 +21,8 @@ extends CharacterBody2D
 ## 敵人的槍口火焰比玩家的同一種槍小一些（畫面上同時有好幾個在開火），拋殼口在槍口後面幾像素。
 ## 頭目登場時，其他人離主角至少這麼遠（世界像素，約兩個肩寬）。
 const GIVE_WAY_GAP := 56.0
+## 離畫面邊緣這麼近的才需要在淡入前擺好姿勢（畫面寬高的比例）。
+const ARRIVE_MARGIN := 0.35
 const PALM := Vector2(0.7, 0.5)  ## 握點在前手圖的哪裡（手腕在左、指節在右）
 ## 被叫停時離平台邊緣至少這麼遠，兩隻腳都踩在上面。
 const EDGE_ROOM := 15.0
@@ -663,11 +665,24 @@ func hold_weapon(id: String) -> void:
 		rig.set_weapon(id)
 
 
+var _arriving := false
+
+
+## 新的區域畫面還沒淡入：先擺好站著的姿勢。還沒跑過物理，這時查不到腳下有地。
+func arrive() -> void:
+	if rig == null or _dying or rig.out_of_view(ARRIVE_MARGIN):
+		return
+	_arriving = true
+	_drive_rig(get_physics_process_delta_time())
+	_arriving = false
+	redraw_look()
+
+
 func _drive_rig(delta: float) -> void:
 	if rig == null:
 		return
 	_rig_input.velocity = velocity
-	_rig_input.grounded = is_on_floor() or not data.uses_gravity
+	_rig_input.grounded = is_on_floor() or not data.uses_gravity or _arriving
 	# 站著挨打被頂起兩三像素，腳還算踩著；剛挨打那一格反應還沒開始，看上一格是不是站著。
 	var hopping := rig.animator.reaction.hopping() or (_rig_input.hurt and _rig_input.on_floor and rig.animator.reaction.has_profile())
 	_rig_input.on_floor = _rig_input.grounded or (hopping and not _flight.active)

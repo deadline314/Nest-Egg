@@ -946,9 +946,9 @@ func corpse_support_x() -> float:
 	return (hips.global_position.x + chest.global_position.x) * 0.5 if hips != null and chest != null else INF
 
 
-## 進到新的區域、旁邊有自己人：畫面淡入時遊戲還沒開始動，先把槍垂著的姿勢擺好。
+## 進到新的區域：畫面淡入時遊戲還沒開始動，先把姿勢擺好（不然手垂著、槍躺在腳邊）；旁邊有自己人時槍是垂著的。
 func arrive() -> void:
-	if player == null or rig == null or not rig.is_valid() or player.is_dead() or not _beside_company():
+	if player == null or rig == null or not rig.is_valid() or player.is_dead():
 		return
 	var tick := get_physics_process_delta_time()
 	_arriving = player.velocity.y == 0.0  # 還沒跑過物理，站在地上也查不到

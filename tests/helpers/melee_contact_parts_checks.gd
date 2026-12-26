@@ -15,14 +15,14 @@ static func run(suite: Variant) -> void:
 			original.enabled = false
 		var remote := enemy.hurtbox.add_part(&"remote", Vector2(2, 2), Vector2(0, -4), 3)
 		remote.guard = Callable()
-		var real := enemy.hurtbox.add_part(&"real", Vector2(6, 6), Vector2(-2, -40), 3)
+		var real := enemy.hurtbox.add_part(&"real", Vector2(6, 6), Vector2(-2, -42), 3)
 		real.guard = Callable()
 		remote.enabled = configuration in ["phantom_weak", "later_real_weak"]
 		real.enabled = configuration in ["later_real_weak", "closed_guard", "shield_before_weak"]
 		if configuration in ["closed_guard", "shield_before_weak"]:
 			real.guard = func(_info: DamageInfo) -> Hurtbox.Guard: return Hurtbox.Guard.BLOCK
 		if configuration == "shield_before_weak":
-			var exposed := enemy.hurtbox.add_part(&"behind_shield", Vector2(2, 3), Vector2(-2, -40), 4)
+			var exposed := enemy.hurtbox.add_part(&"behind_shield", Vector2(2, 3), Vector2(-2, -42), 4)
 			exposed.guard = Callable()
 			# A high-priority exposed point must not bypass a really touched protective part.
 			enemy.hurtbox.parts.erase(exposed)

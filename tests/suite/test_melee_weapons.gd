@@ -1370,7 +1370,7 @@ func _test_guard_with_weapon() -> void:
 			await open_level(10.0)
 			var player := _arm(id)
 			_aim(player, Vector2(face, 0.0))
-			await physics_frames(12)
+			await physics_frames(12)  # 進場時已經放鬆站好（NE-705），刀尖朝下，是最遠的起點
 			var visual := player._visual
 			var label := "%s 朝%s" % [id, "右" if face > 0 else "左"]
 			PadInput.press(&"block")
