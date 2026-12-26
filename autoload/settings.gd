@@ -43,6 +43,8 @@ var _save_timer: Timer
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	if _started_from_tool(OS.get_cmdline_args()):
+		_path = ""
 	_save_timer = Timer.new()
 	_save_timer.one_shot = true
 	_save_timer.wait_time = SAVE_DELAY
@@ -93,9 +95,19 @@ func erase_section(section: String) -> void:
 
 func save_now() -> void:
 	_save_timer.stop()
+	if _path.is_empty():
+		return
 	var err := _config.save(_path)
 	if err != OK:
 		push_warning("[Settings] 設定寫入失敗（%s）：%s" % [_path, error_string(err)])
+
+
+## 截圖、量測工具（res://tools/ 的場景）只把設定放在記憶體：不讀也不寫玩家自己的設定檔。
+static func _started_from_tool(args: PackedStringArray) -> bool:
+	for arg in args:
+		if arg.trim_prefix("res://").begins_with("tools/") and arg.ends_with(".tscn"):
+			return true
+	return false
 
 
 ## 切換存檔位置（測試用，避免覆蓋玩家設定）。會重新讀取並套用。
@@ -114,7 +126,7 @@ func storage_path() -> String:
 
 func _load() -> void:
 	_config = ConfigFile.new()
-	var err := _config.load(_path)
+	var err := _config.load(_path) if not _path.is_empty() else ERR_FILE_NOT_FOUND
 	if err != OK and err != ERR_FILE_NOT_FOUND:
 		push_warning("[Settings] 設定檔損毀或無法讀取（%s），改用預設值。" % error_string(err))
 		_config = ConfigFile.new()

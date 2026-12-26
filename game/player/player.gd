@@ -623,6 +623,7 @@ func _check_corpse_support(delta: float) -> void:
 func _clear_input_buffers() -> void:
 	_jump_buffer_left = 0.0
 	_dash_buffer_left = 0.0
+	_rest_mouse = Vector2.INF   # 過場中動過滑鼠不算
 	_interrupt_melee(true)
 
 
@@ -845,6 +846,34 @@ func _update_weapon_light(delta: float) -> void:
 const WATCH_TURN := 9.0
 
 
+var _aim_resting := false
+var _rest_mouse := Vector2.INF
+
+
+## 剛出現時先面向 direction，滑鼠停在哪裡都不管；等玩家動了滑鼠或右搖桿才開始瞄準。
+func rest_aim(direction: Vector2) -> void:
+	aim_dir = direction
+	if absf(direction.x) > 0.05:
+		facing = 1 if direction.x > 0.0 else -1
+	AimInput.restore_direction(direction)
+	_rest_mouse = Vector2.INF
+	_aim_resting = true
+
+
+## 還沒瞄準之前，走哪邊就面向哪邊（滑鼠還停在選單按鈕上，不能讓她倒著走）。手把沒有這個問題：不推搖桿方向就不變。
+func _keep_aim_resting() -> bool:
+	var mouse := get_viewport().get_mouse_position()
+	if _rest_mouse == Vector2.INF or Transition.is_active():
+		_rest_mouse = mouse
+	if AimInput.uses_gamepad(self) or AimInput.right_stick() != Vector2.ZERO or mouse.distance_to(_rest_mouse) >= InputBindings.MOUSE_SWITCH_DISTANCE:
+		_aim_resting = false
+		return false
+	var walk := Input.get_axis(&"move_left", &"move_right")
+	if absf(walk) > 0.05:
+		aim_dir = Vector2(signf(walk), 0.0)
+	return true
+
+
 func _update_aim(delta: float) -> void:
 	if state == State.DEAD or _noncombat_room:
 		return
@@ -853,6 +882,8 @@ func _update_aim(delta: float) -> void:
 		aim_point = Vector2(_watched.global_position.x, _watched.global_position.y - BODY_SIZE.y * 0.5)
 		var turn := aim_dir.angle_to(origin.direction_to(aim_point))
 		aim_dir = aim_dir.rotated(clampf(turn, -WATCH_TURN * delta, WATCH_TURN * delta))
+	elif _aim_resting and _keep_aim_resting():
+		aim_point = origin + aim_dir * AimInput.CROSSHAIR_DISTANCE
 	else:
 		aim_dir = AimInput.direction_from(self, origin, aim_dir)
 		aim_point = AimInput.target_point(self, origin, aim_dir)

@@ -2,6 +2,7 @@ extends "res://tools/prologue_play_probe.gd"
 ## 從主選單真的按「開始」到能操作（ST-89）：開場動畫會播、播完或跳過都停在同一個位置，讀檔與死掉重來不再播。
 ## 用法：godot --headless --fixed-fps 60 --path . res://tools/new_game_film_probe.tscn -- --save-dir=<絕對路徑> [--skip=key|pad] [--film]
 ##   不給 --skip 就整支看完；--film 只錄到能操作後五秒，不測死亡與讀檔（搭配 --write-movie）。
+## 無頭模式的滑鼠固定在左上角，等於停在選單左邊的按鈕上。
 ## 最後印一行 STATE：三種走法的這一行要一樣。
 
 const FILM := &"ch1_o_film"
@@ -10,6 +11,8 @@ const SKIP_AT := 180          ## 動畫播了幾格才按跳過
 
 var _skip := ""
 var _film_only := false
+var _turned := 0              ## 能動之前就轉去背對路的格數
+var _moved := false
 var _bare := 0                ## 動畫開始之前，關卡沒被蓋住就畫出來的格數
 
 
@@ -75,7 +78,9 @@ func _run() -> void:
 	_check(_bare == 0, "the level never shows before the film (%d frames)" % _bare)
 	_check(_level().data.resource_path == ROOF and not GameplayLock.is_locked(), "she can move on the roof")
 	await _frames(60 if not _film_only else 300)
+	_check(_turned == 0 and _player().facing == 1, "she faces the way to go while the mouse rests on the left (%d frames turned)" % _turned)
 	print("STATE %s" % _state())
+	_moved = true
 	var from := _player().global_position.x
 	Input.action_press(&"move_right")
 	await _frames(40)
@@ -83,12 +88,20 @@ func _run() -> void:
 	var went := _player().global_position.x - from
 	_check(went > 8.0, "the first step works (%.0f px, speed %s, lock %s)" % [went, _player().velocity, GameplayLock.is_locked()])
 	if not _film_only:
+		_check(_player().facing == 1, "walking right she faces right")
+		Input.action_press(&"aim_left")
+		await _frames(3)
+		Input.action_release(&"aim_left")
+		await _frames(3)
+		_check(_player().facing == -1, "she aims at the mouse once the player has aimed")
 		await _comes_back()
 	print("NEW_GAME_FILM_PROBE failures=%d" % _failures)
 	_main.call("_quit", 1 if _failures > 0 else 0)
 
 
 func _look() -> void:
+	if _player() != null and not Transition.covers_loading() and _player().facing != 1 and not _moved:
+		_turned += 1
 	if _played.has(FILM) or _level() == null or Transition.is_active():
 		return
 	_bare += 1
@@ -129,6 +142,7 @@ func _back_on_roof(before: Variant, dead: bool) -> void:
 		if _level() != null and (not is_instance_valid(before) or _level() != before) and _player() != null and not Transition.is_active() and not Story.is_cinematic_active():
 			break
 	await _frames(30)
+	_check(_player().facing == 1 or not dead, "she comes back facing the way to go")
 	_check(_level() != null and _player() != null and not _player().is_dead(), "she is back in the level")
 
 

@@ -812,10 +812,10 @@ func _test_footsteps_in_play() -> void:
 	await physics_frames(10)
 	var base := Footsteps.played_count
 	PadInput.press(&"move_right")
-	await physics_frames(60)
+	await physics_frames(90)   # 約 22 格一步，第一步落在第 11～27 格
 	PadInput.release(&"move_right")
 	var walked := Footsteps.played_count - base
-	check(walked >= 3 and walked <= 12, "walking for a second makes a handful of footsteps (%d)" % walked)
+	check(walked >= 3 and walked <= 12, "walking for a second and a half makes a handful of footsteps (%d)" % walked)
 	await physics_frames(40)
 	base = Footsteps.played_count
 	await physics_frames(30)

@@ -616,6 +616,8 @@ func _test_chapter_card_under_pause() -> void:
 
 
 func _test_story_language_preference() -> void:
+	check(Settings._started_from_tool(["--path", ".", "res://tools/screenshot.tscn"]) and not Settings._started_from_tool(["res://tests/smoke_test.tscn"]) and not Settings._started_from_tool([]),
+			"tools keep their settings in memory, the game itself uses the player's file")
 	var original := Settings.storage_path()
 	Settings.use_storage("user://ui_story_language_preference.cfg")
 	Settings.reset_display()

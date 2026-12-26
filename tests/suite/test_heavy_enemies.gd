@@ -845,6 +845,7 @@ func _test_watchdog_head_in_warehouse() -> void:
 		# 站得很近（但在頭的接觸範圍外，NE-484 判定框貼合外觀）：讓牠抬頭吠叫，頭部感測器打開，真正的手槍瞄準畫面上的頭開一槍。
 		player.global_position = dog.global_position + Vector2(side * 60.0, 0.0)
 		player.velocity = Vector2.ZERO
+		player.rest_aim(Vector2(-side, 0.0))   # 先面向牠：開槍那一刻才轉身，槍口還沒到位
 		dog.facing = side
 		await _open_watchdog_head(dog as PatternBoss)
 		await physics_frames(20)  # 四足轉身要 0.12 秒，等頭轉到定位再瞄

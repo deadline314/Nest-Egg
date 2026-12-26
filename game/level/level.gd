@@ -485,6 +485,9 @@ func _build_entry() -> void:
 	_initialization_complete = true
 	player.arrive()
 	hud.quest_guidance.sample_exploration()
+	if _entry_portal == &"":   # 從選單、死亡重來或電話亭進來：滑鼠還停在按鈕上，先別跟著它轉
+		var way := hud.quest_guidance.way_from(player.global_position.x) if _resume.is_empty() else 0
+		player.rest_aim(player.aim_dir if way == 0 else Vector2(way, 0))
 	if data.complete_on_flag != &"":
 		GameState.flag_changed.connect(_on_completion_flag)
 		if GameState.has_flag(data.complete_on_flag):

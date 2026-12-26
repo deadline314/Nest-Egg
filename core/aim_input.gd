@@ -4,6 +4,9 @@ extends RefCounted
 ## 最後操作的裝置決定瞄準來源：動滑鼠就用滑鼠、推右搖桿就用搖桿。
 ## 玩家與載具共用，確保兩者瞄準手感一致。
 
+## 沒有滑鼠位置時，準星離角色多遠。
+const CROSSHAIR_DISTANCE := 72.0
+
 static var using_gamepad := false
 static var _last_stick_dir := Vector2.RIGHT
 static var _last_stick_msec := 0
@@ -41,11 +44,16 @@ static func observe(event: InputEvent) -> void:
 	InputBindings.observe_device(event)
 
 
-## 從 origin（世界座標）指向瞄準點的單位向量。沒有有效輸入時回傳 fallback。
-static func direction_from(node: Node2D, origin: Vector2, fallback: Vector2) -> Vector2:
+static func right_stick() -> Vector2:
 	var stick := Input.get_vector(&"aim_left", &"aim_right", &"aim_up", &"aim_down", InputBindings.get_aim_deadzone())
 	if InputBindings.get_invert_aim_y():
 		stick.y *= -1.0
+	return stick
+
+
+## 從 origin（世界座標）指向瞄準點的單位向量。沒有有效輸入時回傳 fallback。
+static func direction_from(node: Node2D, origin: Vector2, fallback: Vector2) -> Vector2:
+	var stick := right_stick()
 	# A held stick must not seize aim back after a deliberate mouse/key event.
 	if uses_gamepad(node) and stick != Vector2.ZERO:
 		var now := Time.get_ticks_msec()
@@ -87,7 +95,7 @@ static func _protected_explosive_distance(node: Node2D, origin: Vector2, directi
 
 
 ## 準星應顯示的世界座標（手把時放在角色前方固定距離）。
-static func target_point(node: Node2D, origin: Vector2, direction: Vector2, gamepad_distance := 72.0) -> Vector2:
+static func target_point(node: Node2D, origin: Vector2, direction: Vector2, gamepad_distance := CROSSHAIR_DISTANCE) -> Vector2:
 	if uses_gamepad(node) or not _can_read_mouse(node):
 		return origin + direction * gamepad_distance
 	return node.get_global_mouse_position()

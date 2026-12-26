@@ -310,6 +310,22 @@ func _update_arrow() -> void:
 	_arrow.visible = _place_arrow()
 
 
+## 接下來要去的地方在 x 的哪一邊：-1、1；不知道或就在這裡是 0。
+func way_from(x: float) -> int:
+	_refresh_target()
+	var location: Dictionary = QuestCatalog.current_step(_target, GameState.world_flags).get("location", {})
+	if location.is_empty():
+		return 0
+	var goal := x
+	if location["level"] == level.data.resource_path:
+		goal = (float(location["cell"][0]) + 0.5) * level.data.tile_size
+	else:
+		var exit := _first_exit(location["level"])
+		if not exit.is_empty():
+			goal = (exit["position"] as Vector2).x
+	return 0 if absf(goal - x) < level.data.tile_size else signi(int(goal - x))
+
+
 func _place_arrow() -> bool:
 	if not _enabled("quest_arrows") or Story.is_cinematic_active():
 		return false
