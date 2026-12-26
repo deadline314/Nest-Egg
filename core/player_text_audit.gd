@@ -15,6 +15,8 @@ const SCRIPT_SOURCES := ["core/navigation/quest_map_index.gd"]
 static func catalog(source_root := "res://") -> Array[Dictionary]:
 	var entries: Array[Dictionary] = []
 	for path in _files(source_root.path_join("data")):
+		if path.ends_with("story_lint/exemptions.json"):
+			continue   # 例外清單抄的是別處已經檢查過的句子，玩家看不到這份檔
 		if path.ends_with(".json"):
 			_json(JSON.parse_string(FileAccess.get_file_as_string(path)), path, "", entries)
 		elif path.ends_with(".tres"):

@@ -14,8 +14,8 @@ DEFAULTS = {SET_DOWN: False}   # 由搬運戰在關卡裡寫入；沒登記的�
 def install(source, dispatch, chapter):
     source.bindings[COAT] = Binding("object", chapter, f"res://data/npcs/ch5_{COAT}.tres")
     lines = (
-        ("rin", "外套裡面有縫名字，叫必安。……這個章，我在阿梨那邊看過。"),
-        ("rin", "單子上寫的日期不是今天。……那他今天來做什麼？"),
+        ("rin", "外套裡面有縫名字，叫必安。這個章我在阿梨那邊看過。"),
+        ("rin", "單子上寫的日期不是今天。那他今天來做什麼？"),
     )
     same_cloth = ("rin", "縫線跟我撿到的那塊灰布一模一樣。原來每次都是你載我。")
     carried = ("rin", "一路上要抓我，最後又把我放在門口，他到底想幹嘛啊。")

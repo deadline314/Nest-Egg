@@ -179,8 +179,8 @@ def bedside_steps():
         face("egret", 1), _egret_face("gentle"),
         cam(**SHOT_TALK, t=1.6),
         move("rin", RIN_TALK_X, FLOOR, t=2.2),
-        say("rin", "我是凜。……護士說妳的床頭櫃裡有一張取件聯，可以借我看嗎？"),
-        say("linden", "凜。……好像是放在下層吧，可是我忘記要怎麼開了。護士怕我忘記，在走廊跟窗邊都有放教學。"),
+        say("rin", "我是凜。護士說妳的床頭櫃裡有一張取件聯，可以借我看嗎？"),
+        say("linden", "凜啊，好像是放在下層吧，可是我忘記要怎麼開了。護士怕我忘記，在走廊跟窗邊都有放教學。"),
         wait(0.8),
         fade(1.0, 1.6),
     )

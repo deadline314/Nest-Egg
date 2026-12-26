@@ -29,8 +29,8 @@ def add_office_evidence(source, dispatch):
     ]
     can_read = all_of(flag(OFFICE_OPEN), item(WARD_SLIP))
     source.add("ch4_t_ledger_check", "12", (
-        ("rin", "第十七批。……就是這一本了。"),
-        ("lamp", "取件聯上面有寫頁碼。……沒關係，妳慢慢找。"),
+        ("rin", "第十七批……，就是這一本了。"),
+        ("lamp", "取件聯上面有寫頁碼。沒關係，妳慢慢找。"),
     ), when=all_of(can_read, negate(flag(LEDGER_READ))), options=(
         Option("compare", "對照取件聯，翻開原帳。", "ch4_t_ledger_page", "找同一批的紀錄。"),
         Option("leave", "我想先去看看旁邊的檔案。", None, "取件聯會留在背包。"),

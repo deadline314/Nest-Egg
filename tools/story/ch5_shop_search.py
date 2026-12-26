@@ -140,7 +140,7 @@ def search_steps():
         *(step for db in (-16, -19, -22, -25, -28, -31) for step in (sfx("step_concrete", db), wait(0.5))),
         wait(1.2),
         {"do": "branch", "when": {"flag": TOLD_EGRET, "equals": True},
-         "steps": [say("rin", "鷺姐本來說好，今天要陪我一起去問他的。")], "else_steps": [say("rin", "……他每次要下樓，都說是在漏水。")]},
+         "steps": [say("rin", "鷺姐本來說好，今天要陪我一起去問他的。")], "else_steps": [say("rin", "他每次要下樓都說是在漏水。")]},
         wait(0.6),
         # 抽屜一格一格拉開，越拉越快
         cam(**SHOT_WORK, t=0.0, feet=WORK_FEET),

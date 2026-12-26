@@ -35,7 +35,7 @@ def add_studio_trial(source, dispatch, request):
         say("label", "播出線關著。這裡可以重看字幕。"),
         dict(do="branch", when=heard_earlier, steps=[
             say("rin", "妳廣播說的那頂帽子，現在還在嗎？"),
-            say("su", "還在，還沒有人來領。……我們先看稿子吧。"),
+            say("su", "還在，還沒有人來領。我們先看稿子吧。"),
         ]),
         dict(do="branch", when=all_of(negate(heard_earlier), flag("ch4_voice_demo_read")), steps=[
             say("rin", "名字要問過本人才可以念，對不對？"),

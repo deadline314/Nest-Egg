@@ -26,11 +26,11 @@ CH4_SEQUENCES = [
 STATES = [
     # 鷺沒有醒來，她醒來了
     {"when": flag("ch4_egret_departed"), "counter": EGRET_COUNTER,
-     "sequences": _screens("歡迎回來。……還好，妳有回來。", "……回來了。")},
+     "sequences": _screens("歡迎回來。還好妳有回來。", "妳回來了。")},
     # 知道有人在付，不知道是誰
     {"when": flag("ch4_original_ledger_read"), "counter": LEDGER_COUNTER,
-     "sequences": _screens("……歡迎回來。", "回來就好。", "masked")},
+     "sequences": _screens("歡迎……，歡迎回來。", "回來就好。", "masked")},
     # 知道是老K
     {"when": flag("ch5_anchor_identity_confirmed"), "counter": ANCHOR_COUNTER,
-     "sequences": _screens("……凜。", "……我在。", "named")},
+     "sequences": _screens("凜……。", "我在這裡。", "named")},
 ]

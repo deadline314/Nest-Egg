@@ -157,7 +157,7 @@ def homecoming(say):
         # 兩隻手跟著起身才離開桌面，先放手的話會垂到桌子前面
         pose("rin", "idle"), wait(0.25), dict(do="prop_release", id=PAPERS), let_go("rin", hand="back", time=0.4, wait_for=False), let_go("rin", time=0.35, wait_for=False),
         wait(0.7),
-        say("rin", "……鷺姐她沒有醒過來。"),
+        say("rin", "鷺姐她……，她沒有醒過來。"),
         wait(1.6),
         # 他去拿外套：經過她身後，停在掛鉤前，手碰到空著的那支（原本該掛第二件濕外套），放下
         cam(**SHOT_HOOK, t=2.6, feet=FLOOR),
@@ -207,7 +207,7 @@ def add_pawnshop_return(source, dispatch):
     )
     source.add(
         "ch4_t_homecoming_reminder", "17",
-        (("rin", "帳在我這裡。……明天我要把店裡的帳本也拿出來對。"),),
+        (("rin", "帳在我這裡。明天我要把店裡的帳本也拿出來對。"),),
         when=all_of(may_return, flag(HEARD)),
     )
     source.quests.append(Quest(

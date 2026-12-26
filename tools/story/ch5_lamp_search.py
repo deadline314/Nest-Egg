@@ -22,7 +22,7 @@ DEFAULTS = {**{name: False for name in (*SPEC["writes"]["labels"], *SPEC["writes
             HOOK: "unset"}
 # 標籤 -> (第一章老K說過的話, 凜這次說的)
 PRESSED = {
-    "watch": ("他說明天來，那就留到明天喔。", "這張寫了又擦掉，重寫了好幾次。……他每次寫的，都比上次更短。"),
+    "watch": ("他說明天來，那就留到明天喔。", "這張寫了又擦掉，重寫了好幾次。他每次寫的都比上次更短。"),
     "raincoat": ("擋過一次就夠啦。", "這張也是，寫到最後就只剩兩個字了。"),
 }
 
@@ -38,7 +38,7 @@ def install(source):
             {"do": "branch", "when": {"flag": f"ch1_label_{name}_seen", "equals": True}, "steps": [say("old_k", then)]},
             say("rin", now),
         ), mode="animated")
-    source.add("ch5_t_lift_catch", "5.01", (("rin", "懷錶跟雨衣，連這兩件他都會忘。……他以前從來不會忘的。"),), mode="animated")
+    source.add("ch5_t_lift_catch", "5.01", (("rin", "懷錶跟雨衣，連這兩件他都會忘。他以前從來不會忘的。"),), mode="animated")
     source.quests.extend((
         Quest("ch5_blank_labels", "main", "用電池燈照貨架上的標籤",
               "老K到樓下看漏水，店裡跳電了，只剩工作檯上那盞電池燈。",

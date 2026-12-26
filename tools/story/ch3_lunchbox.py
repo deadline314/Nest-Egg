@@ -48,7 +48,7 @@ def install(source, dispatch, option) -> None:
     source.add("ch3_t_lunchbox_after", "C12", (
         ("janus", "不好意思，這個是哪位客人忘了拿？"),
         ("zhi", "那是你的啦，我幫你洗好了。"),
-        ("janus", "這樣啊。……那請幫我放在右邊。")),
+        ("janus", "這樣啊。那請幫我放在右邊。")),
         when=flag(RETURNED), mode="animated")
     # 還帶在身上的話，晚飯後可以拿給老K。
     source.add("ch3_t_lunchbox_offer", "C22", (("old_k", "妳手上拿的那個是什麼？"),),

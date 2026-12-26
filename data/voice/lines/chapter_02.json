@@ -31,7 +31,7 @@
    ["c2_radio_wall_02","管線吧。夾層區都是老管線。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "c2_radio_corridor": [
-   ["c2_radio_corridor_01","這條走廊我走過。……我是說圖紙上。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["c2_radio_corridor_01","這條走廊我走過……，我是說圖紙上。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["c2_radio_corridor_02","你先帶路吧。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["c2_radio_corridor_03","這條走廊我走過。剛才……你是不是在這裡停過？","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
    ["c2_radio_corridor_04","我沒有在這裡停過。","","",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]

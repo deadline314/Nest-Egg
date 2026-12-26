@@ -68,7 +68,7 @@ def add_factory_recording(source, dispatch):
     playback = (
         sfx("ch2_radio_static", -20),
         say("archive_tape", RECORDING_LINE),
-        say("lamp", "後面那句我從來都沒有聽過。……他們把它剪掉了。"),
+        say("lamp", "後面那句我從來都沒有聽過。原來他們把它剪掉了。"),
         say("rin", "汐是誰？"),
     )
     source.add("ch4_t_archive_play_office", "13", steps=playback,

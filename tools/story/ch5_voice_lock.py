@@ -33,7 +33,7 @@ def install(source, dispatch, chapter):
     )
     source.add(
         menu, "5.04",
-        (("rin", "這個鎖裡面有錄音。……這不是我們家門口嗎？"),), when=ready,
+        (("rin", "這個鎖裡面有錄音。這不是我們家門口嗎？"),), when=ready,
         options=(
             Option("answer", "回答門鎖。", "ch5_t_voice_lock_reply", "選一句話對話筒說。"),
             Option("replay", "重聽門廊錄音。", "ch5_t_voice_lock_recording", "再聽一次老K怎麼問、你怎麼答。"),
@@ -82,7 +82,7 @@ def install(source, dispatch, chapter):
     )
     source.add(
         "ch5_t_voice_lock_release", "5.04",
-        steps=(say("rin", REPLY), sfx("switch", -20), say("rin", "……他把我這句話拿來當鑰匙。")),
+        steps=(say("rin", REPLY), sfx("switch", -20), say("rin", "這句我每天都在講，他拿來當門鎖喔。")),
         when=ready, mode="animated", completion=(set_flag(OPEN),),
     )
     source.add(

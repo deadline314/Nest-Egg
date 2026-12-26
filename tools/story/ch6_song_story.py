@@ -46,7 +46,7 @@ def add_thorn_hints(source, dispatch) -> None:
     source.add("ch6_t_stair_boots", "6.05", (
         ("label", "兩個掛鉤，一個空著，另一個掛著一雙橡膠靴。鞋底剛補過，膠水還沒乾。"),
         ("label", "靴子和旁邊的厚手套上都印著 20kV。"),
-        ("rin", "……好大一雙。"),
+        ("rin", "好大一雙。"),
     ), mode="animated")
     dispatch[BOOTS] = ["ch6_t_stair_boots"]
 

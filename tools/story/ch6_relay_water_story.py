@@ -43,7 +43,7 @@ def add_relay_water(source, dispatch, gauge):
     source.add("ch6_t_relay_drain", "6.02", steps=(
         dict(do="world_action", id="ch6_press_drain"),
         sfx("switch", -15),
-        say("rin", "水開始退了。……再退一點就好。"),
+        say("rin", "水開始退了。再退一點就好。"),
     ), when=all_of(gauge_read, divided, negate(lowered)), mode="animated",
        completion=(set_flag(DRAINED),), cancel_on_skip=True)
 

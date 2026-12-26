@@ -42,10 +42,10 @@ def _decision_steps():
         _shot(ROOM, 0.15), wait(HOLDS[0]),
         _shot(ALERT_WALL), wait(HOLDS[1]),
         _shot(SOS_PANEL), wait(HOLDS[2]),
-        say("ali", "燈，你有在嗎？有人一直站在我家門口不走。……你可以幫我找凜嗎？"), wait(HOLDS[3]),
+        say("ali", "燈，你有在嗎？有人一直站在我家門口不走。你可以幫我找凜嗎？"), wait(HOLDS[3]),
         _shot(RELAY_MAP), wait(HOLDS[4]),
         _shot(CONSOLE), wait(HOLDS[5]),
-        say("lamp", "可是線只有一條。……我把電話轉給凜的話，蘇那邊就會斷掉。"), wait(HOLDS[6]),
+        say("lamp", "可是線只有一條。我把電話轉給凜的話，蘇那邊就會斷掉。"), wait(HOLDS[6]),
         _shot(ROOM), wait(HOLDS[7]),
     )
 
@@ -97,7 +97,7 @@ def add_control_station(source, dispatch, request):
     ), cancel_choice_on_back=True)
 
     source.add(FORWARD, "6.04", (
-        ("lamp", "凜，阿梨打來說有人站在她家門口。……妳快點過去，這邊我來顧。"),
+        ("lamp", "凜，阿梨打來說有人站在她家門口。妳快點過去，這邊我來顧。"),
         ("label", "電話轉過去了，蘇那邊的線先停。"),
     ), when=ready, mode="animated", completion=(set_flag(RELAYED), set_flag(DECIDED)), cancel_on_skip=True)
     source.add(KEEP, "6.04", (

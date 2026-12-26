@@ -44,7 +44,7 @@ def _old_k(source, dispatch):
         ("old_k", "要怎麼拿回來，桌上那張紙有寫。妳自己拿去看。"),
     ), when=all_of(flag(EXPLAINED), negate(flag(CLAUSE_READ))), mode="animated")
     source.add("ch5_t_backup_revisit", "5.08", (
-        ("rin", "上面說你忘掉的可以拿回來。……你想拿回來嗎？"), DECISION,
+        ("rin", "上面說你忘掉的可以拿回來。你想拿回來嗎？"), DECISION,
     ), when=flag(CLAUSE_READ), mode="animated")
 
 

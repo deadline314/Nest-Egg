@@ -1087,9 +1087,9 @@
   "ja": "うん、もう一回やろう。",
   "en": "Okay, let's try again."
  },
- "歡迎回來。……沒事，妳在亭子裡。": {
-  "ja": "おかえり。……大丈夫、電話ボックスの中だよ。",
-  "en": "Welcome back. ...It's okay, you're in the booth."
+ "歡迎回來。沒事，妳在亭子裡。": {
+  "ja": "おかえり。大丈夫、電話ボックスの中だよ。",
+  "en": "Welcome back. It's okay, you're in the booth."
  },
  "歡迎回來。路我幫妳記著。": {
   "ja": "おかえり。道は僕が覚えてるから。",
@@ -1131,9 +1131,9 @@
   "ja": "一割で保険なら安いもんだ。",
   "en": "Ten percent for a policy. That's cheap."
  },
- "……先吃早餐啦。": {
-  "ja": "……先に朝飯を食え。",
-  "en": "...Eat your breakfast."
+ "先吃早餐啦。": {
+  "ja": "先に朝飯を食え。",
+  "en": "Eat your breakfast."
  },
  "你那本帳本借我看一下。": {
   "ja": "その帳簿、ちょっと見せて。",
@@ -1223,9 +1223,9 @@
   "ja": "陳海生、周美蘭……あと一人、誰だっけ。",
   "en": "Chen Haisheng, Zhou Meilan... Who was the other one?"
  },
- "她還在念。……林兆安，對，就是這個名字。": {
-  "ja": "まだ読んでる。……林兆安、そうだ、林兆安。",
-  "en": "She's still reading them. ...Lin Zhao'an. Right, that was the name."
+ "她還在念。林兆安……，對，就是這個名字。": {
+  "ja": "まだ読んでる。林兆安……、そうだ、林兆安。",
+  "en": "She's still reading them. Lin Zhao'an... Right, that was the name."
  },
  "小鬼，妳坐裡面那張，只有那張椅子還沒弄濕。": {
   "ja": "お嬢、奥のに座りな。まだ濡れてない椅子はそれだけだよ。",
@@ -1343,9 +1343,9 @@
   "ja": "中層からもう一つ上がれば晴岸じゃないか。ほんとに表を調べに行くのかい？　それとも家を見に行くのかい？",
   "en": "Go up from the mezzanine and you're on the Far Shore. Are you really going to check a sheet, or do you want to look at houses?"
  },
- "去查表啦。……順便看一下房子。": {
-  "ja": "表を調べに行くんだよ。……ついでに家もちょっと見る。",
-  "en": "To check the sheet. ...And maybe look at a house while I'm there."
+ "去查表啦，順便看一下房子。": {
+  "ja": "表を調べに行くんだよ。ついでに家もちょっと見る。",
+  "en": "To check the sheet. And maybe look at a house while I'm there."
  },
  "明天不要找我，明天是禮拜天。": {
   "ja": "明日は呼ばないで。日曜だから。",
@@ -1355,9 +1355,9 @@
   "ja": "知ってる。うるさいって言われに行くんだろ。",
   "en": "I know. You're going to go be told you're too loud."
  },
- "……原來妳有在聽我講話嘛。": {
-  "ja": "……なんだ、ちゃんと聞いてたのかい。",
-  "en": "...So you do listen to me."
+ "原來妳有在聽我講話嘛。": {
+  "ja": "なんだ、ちゃんと聞いてたのかい。",
+  "en": "So you do listen to me."
  },
  "禮拜天妳到底都去哪？": {
   "ja": "日曜って、いったいどこ行ってんの？",
@@ -1435,9 +1435,9 @@
   "ja": "ほら、四十。受領証を書いて。",
   "en": "Here's forty. Write me a receipt."
  },
- "……我不是叫妳不要付嗎。那四十我會還妳。": {
-  "ja": "……払わないでって言ったのに。その四十、返すからね。",
-  "en": "...I told you not to pay. I'm giving you that forty back."
+ "我不是叫妳不要付嗎。那四十我會還妳。": {
+  "ja": "払わないでって言ったのに。その四十、返すからね。",
+  "en": "I told you not to pay. I'm giving you that forty back."
  },
  "那妳想要什麼？": {
   "ja": "じゃあ、あんたはどうしたいの？",
@@ -1451,9 +1451,9 @@
   "ja": "前に払ったときの受領証、貸して。なんで二回取るのか聞いてくる。",
   "en": "Give me the receipt from when you paid. I'll go ask him why he charged you twice."
  },
- "……存根您可以看，正本就真的不方便借您了。": {
-  "ja": "……控えでしたらご覧いただけます。原本は、あいにくお貸しできかねますので。",
-  "en": "...You may look at the stub. The original, I'm afraid, I really can't lend out."
+ "存根您可以看，正本就真的不方便借您了。": {
+  "ja": "控えでしたらご覧いただけます。原本は、あいにくお貸しできかねますので。",
+  "en": "You may look at the stub. The original, I'm afraid, I really can't lend out."
  },
  "我去問他為什麼收兩次。": {
   "ja": "なんで二回取るのか聞いてくる。",
@@ -1527,9 +1527,9 @@
   "ja": "あの時計は来月請け出しに行く。老Kに、売るなと言っといてくれ。",
   "en": "I'll come and get that watch back next month. Tell Old K not to sell it."
  },
- "不收我的錶就算了嘛。……茶還是可以來喝啊。": {
-  "ja": "時計を取らんのなら、それでいいさ。……茶くらいはまた飲みに来な。",
-  "en": "Don't want my watch? Fine, then. ...You can still come by for tea."
+ "不收我的錶就算了嘛。茶還是可以來喝啊。": {
+  "ja": "時計を取らんのなら、それでいいさ。茶くらいはまた飲みに来な。",
+  "en": "Don't want my watch? Fine, then. You can still come by for tea."
  },
  "妳們喝茶欠的錢我都有記下來，不要裝作沒聽到。": {
   "ja": "お前さんらの茶のつけは、全部書いてあるぞ。聞こえんふりをするな。",
@@ -1583,9 +1583,9 @@
   "ja": "あの子の父親、起きたの。最初の一言が、晩飯なに、だって。",
   "en": "My boy's dad woke up. First thing he asked was what's for dinner."
  },
- "呼。……我可以呼吸了嗎？": {
-  "ja": "ふう。……もう息していい？",
-  "en": "Phew. ...Can I breathe now?"
+ "呼……，我可以呼吸了嗎？": {
+  "ja": "ふう……、もう息していい？",
+  "en": "Phew... Can I breathe now?"
  },
  "我今天沒有要發傳單，我在排復原館的號碼。": {
   "ja": "今日はビラ配りじゃないの。復元館の番号札に並んでる。",
@@ -1691,9 +1691,9 @@
   "ja": "ほら、また。……多く取られた分を見つけてくれたら、屋台は自分で借りる。",
   "en": "See, there you go again. ...Just find the money they took from me. I'll rent the stall myself."
  },
- "……再給我一碗。": {
-  "ja": "……もう一杯。",
-  "en": "...Can I have another bowl?"
+ "再給我一碗。": {
+  "ja": "もう一杯。",
+  "en": "Can I have another bowl?"
  },
  "湯還是熱的，妳把碗放在左邊，就過來喝吧。": {
   "ja": "スープ、まだ熱いよ。お椀を左に置いて、飲んで。",
@@ -1711,9 +1711,9 @@
   "ja": "線が切られてる。",
   "en": "Somebody cut this wire."
  },
- "那橋上就沒有電了，妳可以走過去。……可是是誰剪的啊？": {
-  "ja": "じゃあ橋に電気は来てない、渡れるよ。……誰が切ったんだろ。",
-  "en": "Then there's no power on the bridge. You can walk across. ...But who cut it?"
+ "那橋上就沒有電了，妳可以走過去。可是是誰剪的啊？": {
+  "ja": "じゃあ橋に電気は来てない、渡れるよ。誰が切ったんだろ。",
+  "en": "Then there's no power on the bridge. You can walk across. But who cut it?"
  },
  "他還有在呼吸。有人比我先來過這裡了。": {
   "ja": "息はある。先に誰か来てるな。",
@@ -1799,9 +1799,9 @@
   "ja": "でも主箱を外したら、もう付けられない。そのあとで死んだら、二度と起きないよ。",
   "en": "But once the main box is out, it can't go back in. If he dies after that, he won't wake up again."
  },
- "小薇還坐在那張椅子上。……妳準備好了就進去吧。": {
-  "ja": "小薇ちゃん、まだあの椅子に座ってる。……準備ができたら入って。",
-  "en": "Wei's still sitting in that chair. ...Go in when you're ready."
+ "小薇還坐在那張椅子上。妳準備好了就進去吧。": {
+  "ja": "小薇ちゃん、まだあの椅子に座ってる。準備ができたら入って。",
+  "en": "Wei's still sitting in that chair. Go in when you're ready."
  },
  "爸爸說不要離開椅子。": {
   "ja": "パパが、椅子から離れちゃだめって。",
@@ -1851,9 +1851,9 @@
   "ja": "ほんとに百だ。最初から百しか取っちゃいけなかった。",
   "en": "It really is a hundred. It was only ever supposed to be a hundred."
  },
- "旁邊這行有寫，要收多少是照診所的月報。……診所在夾層。": {
-  "ja": "横に書いてある。いくら取るかは診療所の月報で決めるって。……診療所は中層だよ。",
-  "en": "It says here next to it, they go by the clinic's monthly report. ...The clinic's on the mezzanine."
+ "旁邊這行有寫，要收多少是照診所的月報。那間診所在夾層。": {
+  "ja": "横に書いてある。いくら取るかは診療所の月報で決めるって。診療所は中層だよ。",
+  "en": "It says here next to it, they go by the clinic's monthly report. The clinic's on the mezzanine."
  },
  "我拿到的也是人家抄好的，妳要罵就去罵上面的人。": {
   "ja": "俺がもらうのも写しだ。文句なら上に言え。",
@@ -1863,9 +1863,9 @@
   "ja": "鷺さんは市場の電話ボックスで起きるよ。凛、先に入口をどけて。迎えの人が入ってくるから。",
   "en": "She'll wake up at the phone booth in the market. Rin, clear the stuff away from the door. They're coming in to get her."
  },
- "傘也要一起幫她帶走。……怎麼又斷了一根。": {
-  "ja": "傘も持ってって。……また一本折れてる。",
-  "en": "Take her umbrella too. ...There goes another rib."
+ "傘也要一起幫她帶走。怎麼又斷了一根。": {
+  "ja": "傘も持ってって。また一本折れてる。",
+  "en": "Take her umbrella too. There goes another rib."
  },
  "恭喜鷺姐，這次是第兩百一十四次了。": {
   "ja": "鷺さん、二百十四回目。おめでとう。",
@@ -1891,9 +1891,9 @@
   "ja": "怖いさ。茶葉を一箱も買い込んだんだよ、誰が飲むんだい。",
   "en": "Of course I am. I just bought a whole case of tea. If I don't wake up, who's going to drink it?"
  },
- "……那個，現在可以去把帳傳上去了。終端機就在復原館外面。": {
-  "ja": "……あの、帳簿はもう送れるよ。端末は復元館の外。",
-  "en": "...Um, you can go upload the ledger now. The terminal's right outside the Restoration Hall."
+ "那個……，現在可以去把帳傳上去了。終端機就在復原館外面。": {
+  "ja": "あの……、帳簿はもう送れるよ。端末は復元館の外。",
+  "en": "Um... You can go upload the ledger now. The terminal's right outside the Restoration Hall."
  },
  "看什麼看，我又沒有哪裡少一塊。": {
   "ja": "何見てんだい、どこも欠けちゃいないよ。",
@@ -1927,13 +1927,13 @@
   "ja": "あんたの分も、余計に足されてた。六十。",
   "en": "They added too much on yours, too. Sixty."
  },
- "……那兩百是我借的沒錯，可是我沒有借過這六十。": {
-  "ja": "……二百は私が借りた。六十なんて借りてない。",
-  "en": "...I did borrow the two hundred. But I never borrowed this sixty."
+ "那兩百是我借的沒錯，可是我沒有借過這六十。": {
+  "ja": "二百は私が借りた。六十なんて借りてない。",
+  "en": "I did borrow the two hundred. But I never borrowed this sixty."
  },
- "妳沒有偷偷幫我付掉吧？……沒有就好。妳要陪我去跟他們講嗎？還是這張紙先放我這裡？": {
-  "ja": "こっそり払ってないよね？　……よし。一緒に言いに来る？　それとも紙だけ置いてく？",
-  "en": "You didn't go and pay it behind my back, did you? ...Okay, good. Do you want to come with me and tell them? Or should I just hang on to this page?"
+ "妳沒有偷偷幫我付掉吧？沒有就好。妳要陪我去跟他們講嗎？還是這張紙先放我這裡？": {
+  "ja": "こっそり払ってないよね？　よし。一緒に言いに来る？　それとも紙だけ置いてく？",
+  "en": "You didn't go and pay it behind my back, did you? Okay, good. Do you want to come with me and tell them? Or should I just hang on to this page?"
  },
  "走啊，我陪妳去。妳來講，我站在旁邊。": {
   "ja": "行こう、付き合うよ。話すのはあんた。私は横に立ってる。",
@@ -1983,29 +1983,29 @@
   "ja": "三人。鄭さん、陳さん、洪さん……は初めてね。",
   "en": "Three tonight. Mr. Zheng, Ms. Chen, and Mr. Hong... It's his first time."
  },
- "妳……問我今天吃了什麼就好，我女兒以前每天都會問我。……她二十六歲那一年，出門之後就沒有回來了。": {
-  "ja": "あの……今日何を食べたか、聞いてくれるだけでいいんだ。娘が毎日聞いてくれてね。……二十六の年に、出かけたきり帰ってこなかった。",
-  "en": "Could you... just ask me what I ate today? My daughter used to ask me every day. ...The year she was twenty-six, she went out one day and didn't come back."
+ "妳……問我今天吃了什麼就好，我女兒以前每天都會問我。她二十六歲那一年，出門之後就沒有回來了。": {
+  "ja": "あの……今日何を食べたか、聞いてくれるだけでいいんだ。娘が毎日聞いてくれてね。二十六の年に、出かけたきり帰ってこなかった。",
+  "en": "Could you... just ask me what I ate today? My daughter used to ask me every day. The year she was twenty-six, she went out one day and didn't come back."
  },
- "……先不要這樣叫。妳叫我鄭先生就好。": {
-  "ja": "……まだ、そう呼ばないでくれ。鄭さんでいい。",
-  "en": "...Don't call me that yet. Mr. Zheng is fine."
+ "妳先不要這樣叫……，叫我鄭先生就好。": {
+  "ja": "まだ、そう呼ばないで……、鄭さんでいい。",
+  "en": "Don't call me that yet... Mr. Zheng is fine."
  },
  "我今天吃魚，可是沒有吃完。以前她都會先幫我把魚刺挑出來，放在左邊的小盤子，排得很整齊。": {
   "ja": "今日は魚を食べた。残してしまったけど。あの子は骨を左の小皿に取ってくれて、きれいに並べるんだ。",
   "en": "I had fish today, but I didn't finish it. She always used to pick the bones out for me. She'd put them on the little plate on the left, all in a row."
  },
- "……我今天是吃魚。沒關係，我再講一次。": {
-  "ja": "……今日は魚を食べたんだ。いいよ、もう一度話そう。",
-  "en": "...I had fish today. It's all right. I'll tell you again."
+ "我今天是吃魚。沒關係，我再講一次。": {
+  "ja": "今日は魚を食べたんだ。いいよ、もう一度話そう。",
+  "en": "I had fish today. It's all right. I'll tell you again."
  },
  "鄭先生，今天的魚怎麼沒有吃完啊？來，魚刺放在左邊這個小盤子。": {
   "ja": "鄭さん、今日のお魚、どうして残したの？　骨はこの左の小皿にどうぞ。",
   "en": "Mr. Zheng, why didn't you finish your fish today? Here, the bones go on this little plate, on the left."
  },
- "……對，就放在那裡。她看到我這樣，一定會笑我。": {
-  "ja": "……そう、そこに。こんなところを見たら、あの子はきっと笑うな。",
-  "en": "...Yes, right there. She'd laugh if she saw me like this."
+ "對，就放在那裡。她看到我這樣一定會笑我。": {
+  "ja": "そう、そこに。こんなところを見たら、あの子はきっと笑うな。",
+  "en": "Yes, right there. She'd laugh if she saw me like this."
  },
  "我太太在別的港口，今天趕不回來。妳陪我坐一下就好，不用學她講話。": {
   "ja": "妻は別の港にいて、今日は帰ってこられないの。少し一緒に座っていてくれればいい。話し方まで真似なくていいから。",
@@ -2019,33 +2019,33 @@
   "ja": "今夜はその話、やめておきましょう？",
   "en": "Let's not talk about that tonight, all right?"
  },
- "每個人看到我，都問我是怎麼死的。我都記得，我只是不想講。……妳這裡有沒有熱的可以喝？": {
-  "ja": "みんな、どうやって死んだのか聞くの。はっきり覚えてる。ただ話したくないだけ。……温かいもの、ある？",
-  "en": "Everybody who sees me asks how I died. I remember all of it. I just don't want to talk about it. ...Do you have anything hot to drink?"
+ "每個人看到我，都問我是怎麼死的。我都記得，我只是不想講。妳這裡有沒有熱的可以喝？": {
+  "ja": "みんな、どうやって死んだのか聞くの。はっきり覚えてる。ただ話したくないだけ。温かいもの、ある？",
+  "en": "Everybody who sees me asks how I died. I remember all of it. I just don't want to talk about it. Do you have anything hot to drink?"
  },
- "她每次幫我掛外套，都會先把帽子翻出來，領子才不會濕掉。……妳可以也幫我翻一下嗎？": {
-  "ja": "妻は私の上着を掛けるとき、先にフードを出してくれるの。襟に水が入らないように。……同じようにしてもらえる？",
-  "en": "When she hangs up my coat, she always turns the hood out first, so the collar won't get wet. ...Could you do that for me too?"
+ "她每次幫我掛外套，都會先把帽子翻出來，領子才不會濕掉。妳可以也幫我翻一下嗎？": {
+  "ja": "妻は私の上着を掛けるとき、先にフードを出してくれるの。襟に水が入らないように。同じようにしてもらえる？",
+  "en": "When she hangs up my coat, she always turns the hood out first, so the collar won't get wet. Could you do that for me too?"
  },
- "啊，這碗裡面有蔥。……可以幫我換一碗嗎？": {
-  "ja": "あら、ネギが入ってる。……替えてもらってもいい？",
-  "en": "Oh, there are scallions in this one. ...Could I get a different bowl?"
+ "啊，這碗裡面有蔥。可以幫我換一碗嗎？": {
+  "ja": "あら、ネギが入ってる。替えてもらってもいい？",
+  "en": "Oh, there are scallions in this one. Could I get a different bowl?"
  },
- "好香喔。……妳陪我再坐一下就好。": {
-  "ja": "いい匂い。……もう少しだけ、一緒に座っていて。",
-  "en": "It smells so good. ...Just sit with me a little longer."
+ "好香喔。妳可以陪我再坐一下嗎？": {
+  "ja": "いい匂い。もう少しだけ、一緒に座っていてくれる？",
+  "en": "It smells so good. Could you sit with me a little longer?"
  },
  "我有一個朋友，以前別人問他什麼，都是我幫他回答。後來他就不跟我一起出海了。妳可以……聽我說一下嗎？": {
-  "ja": "友達がいてね。誰かに何か聞かれると、いつも俺が代わりに答えてた。そのうち、一緒に船に乗らなくなった。……少し、聞いてくれるかい？",
+  "ja": "友達がいてね。誰かに何か聞かれると、いつも俺が代わりに答えてた。そのうち、一緒に船に乗らなくなった。少し、聞いてくれるかい？",
   "en": "I had a friend. Whenever anybody asked him something, I'd answer for him. After a while he stopped going out to sea with me. Could you... listen to me for a bit?"
  },
  "我可以聽您說，可是我沒辦法代替他回答您。": {
   "ja": "お話は聞けます。でも、その人の代わりに答えることはできません。",
   "en": "I can listen. But I can't answer you for him."
  },
- "……對不起，這句話不應該是我來說的。您可以再跟我說一次嗎？": {
-  "ja": "……ごめんなさい、私が言っていいことじゃなかった。もう一度、話してもらえますか？",
-  "en": "...I'm sorry. That wasn't for me to say. Could you tell me again?"
+ "對不起，這句話不應該是我來說的。您可以再跟我說一次嗎？": {
+  "ja": "ごめんなさい、私が言っていいことじゃなかった。もう一度、話してもらえますか？",
+  "en": "I'm sorry. That wasn't for me to say. Could you tell me again?"
  },
  "嗯。他從來沒有跟我說過沒關係。": {
   "ja": "うん。あいつは一度も、いいよとは言わなかった。",
@@ -2063,9 +2063,9 @@
   "ja": "あとで、あいつの名前は線で消した。この手紙も書いたのに、ずっと出せずにいる。",
   "en": "I crossed his name out later. I wrote this letter, too. I just never sent it."
  },
- "……他沒有說過這種話，妳不要幫他說。": {
-  "ja": "……あいつはそんなこと言ってない。代わりに言わないでくれ。",
-  "en": "...He never said anything like that. Don't say it for him."
+ "他沒有說過這種話，妳不要幫他說。": {
+  "ja": "あいつはそんなこと言ってない。代わりに言わないでくれ。",
+  "en": "He never said anything like that. Don't say it for him."
  },
  "好，這封信我自己去寄。": {
   "ja": "自分で出すよ。",
@@ -2147,9 +2147,9 @@
   "ja": "見せるもんか。だからあんたに行かせるんだ。天穹が知りたいのは誰が余計に取ったかだけでね、払わされたのが誰かなんて聞きもしなかったよ。",
   "en": "Of course not. That's why I'm sending you. All Skydome wants to know is who took too much. They never even asked who paid it."
  },
- "叫鄭先生就好。……妳要是叫我爸爸，我會以為是她回來了。": {
-  "ja": "鄭さんでいい。……お父さんなんて呼ばれたら、あの子が帰ってきたのかと思ってしまう。",
-  "en": "Mr. Zheng is fine. ...If you call me Dad, I'll think she's come home."
+ "叫鄭先生就好。妳要是叫我爸爸，我會以為是她回來了。": {
+  "ja": "鄭さんでいい。お父さんなんて呼ばれたら、あの子が帰ってきたのかと思ってしまう。",
+  "en": "Mr. Zheng is fine. If you call me Dad, I'll think she's come home."
  },
  "梨嬸，今天來了三個人，湯都有喝完喔。": {
   "ja": "梨おばさん、今日の三人、みんなお椀が空っぽだったよ。",
@@ -2259,9 +2259,9 @@
   "ja": "こちらは間違いございません。ただ、帳簿ではまだ二十いただいておりません。",
   "en": "There's nothing wrong with this one. But my book says you still owe me twenty."
  },
- "每次都這樣。……拿去啦，我還要做生意。": {
-  "ja": "毎回これだ。……持ってけ。こっちは商売があるんだ。",
-  "en": "It's like this every time. ...Fine, take it. I've got a stall to run."
+ "每次都這樣。拿去啦，我還要做生意。": {
+  "ja": "毎回これだ。持ってけ。こっちは商売があるんだ。",
+  "en": "It's like this every time. Fine, take it. I've got a stall to run."
  },
  "這二十我昨天付過了，收據還在我手上。": {
   "ja": "この二十は昨日払った。受領証もここにある。",
@@ -2407,9 +2407,9 @@
   "ja": "折り目が切れかけとる。ポケットに突っ込むなよ。",
   "en": "That fold's about to give. Don't go stuffing it in your pocket."
  },
- "……這張是我寫的。": {
-  "ja": "……これ、俺が書いたやつだ。",
-  "en": "...This is my writing."
+ "這張……，是我寫的。": {
+  "ja": "これ……、俺が書いたやつだ。",
+  "en": "This... This is my writing."
  },
  "榕伯一直壓在手錶下面。": {
   "ja": "榕じいが、ずっと時計の下に敷いてた。",
@@ -2451,9 +2451,9 @@
   "ja": "机に深い溝があって、折れた鉄の棒が半分刺さっている。",
   "en": "There's a deep gouge in the desk, with half a broken iron bar stuck in it."
  },
- "拔不出來。……這是用多大的力氣打的啊。": {
-  "ja": "抜けない。……どんな力で叩いたんだ、これ。",
-  "en": "It won't come out. ...How hard did he hit this thing?"
+ "拔不出來。這是用多大的力氣打的啊。": {
+  "ja": "抜けない。どんな力で叩いたんだ、これ。",
+  "en": "It won't come out. How hard did he hit this thing?"
  },
  "阿勇那個人喔，誰欠他、他欠誰，每一筆都記得清清楚楚。": {
   "ja": "勇って男はな、誰に貸した、誰に借りた、一つ残らず覚えとる。",
@@ -2575,10 +2575,10 @@
   "ja": "いま、どこまで数えたっけ？",
   "en": "Where was I just now?"
  },
- "……沒關係，我們從一開始。": {
-  "ja": "……いいよ、また一から始めよう。",
-  "en": "...That's all right. We'll start again from one."
-  },
+ "沒關係，我們從頭開始數。": {
+  "ja": "いいよ、最初から数え直そう。",
+  "en": "That's all right. We'll count from the start again."
+ },
  "我拿去市集還他。": {
   "ja": "市場に行くから、返してくる。",
   "en": "I'm going to the market. I'll give it back to him."
@@ -2599,9 +2599,9 @@
   "ja": "少なくない？",
   "en": "That's not very much."
  },
- "妳跟老頭子學壞了。……好啦，再加二十。": {
-  "ja": "爺さんの悪い癖がうつったね。……わかった、あと二十。",
-  "en": "The old man's rubbing off on you. ...Fine, twenty more."
+ "妳跟老頭子學壞了。好啦，再加二十。": {
+  "ja": "爺さんの悪い癖がうつったね。わかった、あと二十。",
+  "en": "The old man's rubbing off on you. Fine, twenty more."
  },
  "我就說少了一張紙。這張我壓在錶下面，壓了三年欸。": {
   "ja": "紙が一枚足りんと思っとったんだ。三年も時計の下に敷いとったんだぞ。",
@@ -2619,9 +2619,9 @@
   "ja": "この裏のだ。引いてみな、指一本で動く。",
   "en": "It's this one in back. Give it a pull. You can move it with one finger."
  },
- "……真的欸。": {
-  "ja": "……ほんとだ。",
-  "en": "...Huh. It does."
+ "真的推得動欸。": {
+  "ja": "ほんとだ。",
+  "en": "Huh. It does."
  },
  "後面通到裝卸間，妳要走就走，門記得幫我帶上。": {
   "ja": "裏は荷捌き場に抜けられる。通るなら、戸は閉めていけよ。",
@@ -2663,9 +2663,9 @@
   "ja": "でしたら明日、それを持って帳場にお並びいただけますか。",
   "en": "Then please have him bring it to the ledger room tomorrow. There's a line."
  },
- "這是勇哥的字欸。……好啦，妳上去。": {
-  "ja": "これ、勇さんの字だ。……いいよ、上がんな。",
-  "en": "That's Yong's writing. ...All right, go on up."
+ "這是勇哥的字欸。好啦，妳可以上去。": {
+  "ja": "これ、勇さんの字だ。いいよ、上がんな。",
+  "en": "That's Yong's writing. All right, go on up."
  },
  "阿勇，這個字是不是你寫的？": {
   "ja": "勇、この字、あんたが書いたんだろ？",

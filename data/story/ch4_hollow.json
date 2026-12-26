@@ -633,16 +633,16 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "……妳沒有跟我講過妳結婚了。",
-     "ja": "……結婚してるなんて、一度も聞いてないよ。",
-     "en": "...You never told me you were married."
+     "text": "妳沒有跟我講過妳結婚了。",
+     "ja": "結婚してるなんて、一度も聞いてないよ。",
+     "en": "You never told me you were married."
     },
     {
      "do": "say",
      "speaker": "egret",
-     "text": "妳又沒有問我。……她等一下會問妳是誰，妳就告訴她。她很快就會忘記，再問妳的話，妳就再說一次。",
-     "ja": "聞かれなかったからね。……棠に誰か聞かれたら、教えてやって。すぐ忘れるから、また聞かれたら、もう一回言えばいいよ。",
-     "en": "You never asked. ...She'll ask who you are, so tell her. She'll forget soon enough. If she asks again, just tell her again."
+     "text": "妳又沒有問我。她等一下會問妳是誰，妳就告訴她。她很快就會忘記，再問妳的話，妳就再說一次。",
+     "ja": "聞かれなかったからね。棠に誰か聞かれたら、教えてやって。すぐ忘れるから、また聞かれたら、もう一回言えばいいよ。",
+     "en": "You never asked. She'll ask who you are, so tell her. She'll forget soon enough. If she asks again, just tell her again."
     }
    ],
    "overlay": true,
@@ -738,9 +738,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "我簽好了。……我寫字就是這樣，沒辦法再漂亮了。",
-     "ja": "書いたよ。……字はいつもこんなだから、これ以上きれいには書けない。",
-     "en": "I signed it. ...That's just how I write. I can't make it any neater."
+     "text": "我簽好了。我寫字就是這樣，沒辦法再漂亮了。",
+     "ja": "書いたよ。字はいつもこんなだから、これ以上きれいには書けない。",
+     "en": "I signed it. That's just how I write. I can't make it any neater."
     },
     {
      "do": "say",
@@ -2086,9 +2086,9 @@
     {
      "do": "say",
      "speaker": "egret",
-     "text": "妳起床了嗎？我已經在病房外面的櫃檯了。……沒關係，妳慢慢過來就好。",
-     "ja": "起きてるかい？　あたしはもう病室の外の受付だよ。……いいさ、ゆっくりおいで。",
-     "en": "Are you up yet? I'm already at the desk outside the ward. ...It's all right, take your time."
+     "text": "妳起床了嗎？我已經在病房外面的櫃檯了。沒關係，妳慢慢過來就好。",
+     "ja": "起きてるかい？　あたしはもう病室の外の受付だよ。いいさ、ゆっくりおいで。",
+     "en": "Are you up yet? I'm already at the desk outside the ward. It's all right, take your time."
     },
     {
      "do": "reach",
@@ -2251,9 +2251,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "……架子上本來放什麼？",
-     "ja": "……その棚、前は何が置いてあったの？",
-     "en": "...What used to be on it?"
+     "text": "架子上本來放什麼？",
+     "ja": "その棚、前は何が置いてあったの？",
+     "en": "What used to be on it?"
     },
     {
      "do": "say",
@@ -2769,16 +2769,16 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "我是凜。……護士說妳的床頭櫃裡有一張取件聯，可以借我看嗎？",
-     "ja": "凛です。……床頭台に引取票があるって、看護師さんに聞いたんだけど。貸してもらえる？",
-     "en": "I'm Rin. ...The nurse said there's a pickup slip in your bedside cabinet. Could I borrow it?"
+     "text": "我是凜。護士說妳的床頭櫃裡有一張取件聯，可以借我看嗎？",
+     "ja": "凛です。床頭台に引取票があるって、看護師さんに聞いたんだけど。貸してもらえる？",
+     "en": "I'm Rin. The nurse said there's a pickup slip in your bedside cabinet. Could I borrow it?"
     },
     {
      "do": "say",
      "speaker": "linden",
-     "text": "凜。……好像是放在下層吧，可是我忘記要怎麼開了。護士怕我忘記，在走廊跟窗邊都有放教學。",
-     "ja": "凛さんね。……下の段だと思うけど、開け方を忘れちゃったの。私が忘れてもいいように、廊下と窓際にお手本があるわ。",
-     "en": "Rin. ...I think it's in the bottom, but I've forgotten how to open it. The nurses put instructions in the hallway and by the window for me."
+     "text": "凜啊，好像是放在下層吧，可是我忘記要怎麼開了。護士怕我忘記，在走廊跟窗邊都有放教學。",
+     "ja": "凛さんね。下の段だと思うけど、開け方を忘れちゃったの。私が忘れてもいいように、廊下と窓際にお手本があるわ。",
+     "en": "Rin. I think it's in the bottom, but I've forgotten how to open it. The nurses put instructions in the hallway and by the window for me."
     },
     {
      "do": "wait",
@@ -3203,16 +3203,16 @@
     {
      "do": "say",
      "speaker": "linden",
-     "text": "打開了！可是妳唱得好難聽喔。……那張妳就拿去吧。",
-     "ja": "開いた！　でも、あなたの鼻歌、ひどいわね。……その紙は持っていっていいわ。",
-     "en": "It opened! Your humming is terrible, though. ...Go ahead, you can take that slip."
+     "text": "打開了！可是妳唱得好難聽喔。那張妳就拿去吧。",
+     "ja": "開いた！　でも、あなたの鼻歌、ひどいわね。その紙は持っていっていいわ。",
+     "en": "It opened! Your humming is terrible, though. Go ahead, you can take that slip."
     },
     {
      "do": "say",
      "speaker": "rin",
-     "text": "是舊廠代收的。……上面連是誰收的都沒有寫。",
-     "ja": "旧工場で代わりに受け取ってる。……誰が受け取ったのかも書いてない。",
-     "en": "The old factory signed for it. ...It doesn't even say who picked it up."
+     "text": "是舊廠代收的。上面連是誰收的都沒有寫。",
+     "ja": "旧工場で代わりに受け取ってる。誰が受け取ったのかも書いてない。",
+     "en": "The old factory signed for it. It doesn't even say who picked it up."
     }
    ],
    "overlay": true,
@@ -3362,9 +3362,9 @@
     },
     {
      "speaker": "ali",
-     "text": "側門的牆上有貼班表，妳去對一下號碼就知道了。……鷺姐呢？妳們兩個有沒有吃飯？",
-     "ja": "横の扉の壁に当番表が貼ってあるから、番号を見比べればわかるよ。……鷺さんは？　二人とも、ごはん食べた？",
-     "en": "There's a roster on the wall by the side door. Check the number and you'll know. ...Where's Egret? Have you two eaten?"
+     "text": "側門的牆上有貼班表，妳去對一下號碼就知道了。鷺姐呢？妳們兩個有沒有吃飯？",
+     "ja": "横の扉の壁に当番表が貼ってあるから、番号を見比べればわかるよ。鷺さんは？　二人とも、ごはん食べた？",
+     "en": "There's a roster on the wall by the side door. Check the number and you'll know. Where's Egret? Have you two eaten?"
     }
    ],
    "when": {
@@ -3413,9 +3413,9 @@
     {
      "do": "say",
      "speaker": "ali",
-     "text": "妳怎麼一個人回來？……妳先坐，我去幫妳盛湯。",
-     "ja": "ひとりで帰ってきたの？　……座ってて。スープ、よそってくるね。",
-     "en": "You came back alone? ...Sit down. I'll get you some soup."
+     "text": "妳怎麼一個人回來？妳……，妳先坐，我去幫妳盛湯。",
+     "ja": "ひとりで帰ってきたの？　あの……、座ってて。スープ、よそってくるね。",
+     "en": "You came back alone? Um... Sit down. I'll get you some soup."
     }
    ],
    "overlay": true,
@@ -3742,9 +3742,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "箱子不見了。……地板還在。",
-     "ja": "箱が消えた。……床は残ってる。",
-     "en": "The crates are gone. ...The floor's still there."
+     "text": "箱子不見了，可是地板還在。",
+     "ja": "箱は消えたけど、床は残ってる。",
+     "en": "The crates are gone, but the floor's still there."
     }
    ],
    "overlay": true,
@@ -3784,9 +3784,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "……就算知道是哪一天，又能怎麼樣？",
-     "ja": "……何日かわかって、どうするの？",
-     "en": "...What good will it do to know the day?"
+     "text": "就算知道是哪一天又能怎麼樣？",
+     "ja": "何日かわかって、どうするの？",
+     "en": "What good will it do to know the day?"
     },
     {
      "do": "wait",
@@ -3809,9 +3809,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "可是上面沒有地方可以躲。……我們等那個隊長走開再上去吧。",
-     "ja": "でも上には隠れる所がないよ。……あの隊長がいなくなってから行こうよ。",
-     "en": "But there's nowhere to hide up there. ...Let's wait until that captain leaves."
+     "text": "可是上面沒有地方可以躲。我們等那個隊長走開再上去吧。",
+     "ja": "でも上には隠れる所がないよ。あの隊長がいなくなってから行こうよ。",
+     "en": "But there's nowhere to hide up there. Let's wait until that captain leaves."
     }
    ],
    "overlay": true,
@@ -3931,9 +3931,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "我過來了。……還好腳沒有被它掃掉。",
-     "ja": "渡れた。……足まで消されなくてよかった。",
-     "en": "I made it. ...I'm glad it didn't get my feet."
+     "text": "我過來了。還好腳沒有被它掃掉。",
+     "ja": "渡れた。足まで消されなくてよかった。",
+     "en": "I made it. I'm glad it didn't get my feet."
     }
    ],
    "overlay": true,
@@ -4637,16 +4637,16 @@
     {
      "do": "say",
      "speaker": "lamp",
-     "text": "……他們都走了。門是開著的。",
-     "ja": "……みんな行っちゃったよ。扉、開いてる。",
-     "en": "...They're all gone. The door's open."
+     "text": "他們都走了。門是開著的。",
+     "ja": "みんな行っちゃったよ。扉、開いてる。",
+     "en": "They're all gone. The door's open."
     },
     {
      "do": "say",
      "speaker": "rin",
-     "text": "……她說在樓上。我要去樓上。",
-     "ja": "……上だって言ってた。上に行かなきゃ。",
-     "en": "...She said it's upstairs. I have to go upstairs."
+     "text": "她說……，她說在樓上。我要去樓上。",
+     "ja": "上……、上だって言ってた。上に行かなきゃ。",
+     "en": "She said... She said it's upstairs. I have to go upstairs."
     }
    ],
    "overlay": true,
@@ -4683,20 +4683,20 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "第十七批。……就是這一本了。",
-     "ja": "17番の組。……この帳簿だ。",
-     "en": "Batch 17. ...This is the ledger."
+     "text": "第十七批……，就是這一本了。",
+     "ja": "17番の組……、この帳簿だ。",
+     "en": "Batch 17... This is the ledger."
     },
     {
      "do": "say",
      "speaker": "lamp",
-     "text": "取件聯上面有寫頁碼。……沒關係，妳慢慢找。",
-     "ja": "引取票にページの番号があるよ。……大丈夫、ゆっくり探して。",
-     "en": "The page number's on the pickup slip. ...It's okay. Take your time."
+     "text": "取件聯上面有寫頁碼。沒關係，妳慢慢找。",
+     "ja": "引取票にページの番号があるよ。大丈夫、ゆっくり探して。",
+     "en": "The page number's on the pickup slip. It's okay. Take your time."
     },
     {
      "do": "choice",
-     "text": "取件聯上面有寫頁碼。……沒關係，妳慢慢找。",
+     "text": "取件聯上面有寫頁碼。沒關係，妳慢慢找。",
      "default": "leave",
      "options": [
       {
@@ -4720,8 +4720,8 @@
       }
      ],
      "cancel_choice_on_back": true,
-     "ja": "引取票にページの番号があるよ。……大丈夫、ゆっくり探して。",
-     "en": "The page number's on the pickup slip. ...It's okay. Take your time."
+     "ja": "引取票にページの番号があるよ。大丈夫、ゆっくり探して。",
+     "en": "The page number's on the pickup slip. It's okay. Take your time."
     }
    ],
    "overlay": true,
@@ -4865,9 +4865,9 @@
     {
      "do": "say",
      "speaker": "lamp",
-     "text": "凜，那個人付的不是錢。妳每醒來一次，他就會忘掉一些事情。",
-     "ja": "凛、その人が払ってるのは、お金じゃないんだ。凛が一回目を覚ますたびに、何かを忘れていくんだよ。",
-     "en": "Rin, that person isn't paying with money. Every time you wake up, they forget something."
+     "text": "凜，妳每次醒來，都有一個人會忘掉一些事情。",
+     "ja": "凛が目を覚ますたびに、誰か一人が何かを忘れていくんだよ。",
+     "en": "Rin, every time you wake up, somebody forgets something."
     },
     {
      "do": "wait",
@@ -4876,9 +4876,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "……所以棠才會不記得鷺姐。",
-     "ja": "……だから棠さんは、鷺さんのことを覚えてないんだ。",
-     "en": "...So that's why Linden doesn't remember Egret."
+     "text": "所以棠才會不記得鷺姐。",
+     "ja": "だから棠さんは、鷺さんのことを覚えてないんだ。",
+     "en": "So that's why Linden doesn't remember Egret."
     },
     {
      "do": "wait",
@@ -4887,9 +4887,9 @@
     {
      "do": "say",
      "speaker": "lamp",
-     "text": "嗯。……棠那邊能忘的，都已經忘光了。",
-     "ja": "うん。……棠さんにはもう、忘れられるものが残ってないんだ。",
-     "en": "Yeah. ...Linden has already forgotten everything she could forget."
+     "text": "嗯。棠那邊能忘的都已經忘光了。",
+     "ja": "うん。棠さんにはもう、忘れられるものが残ってないんだ。",
+     "en": "Yeah. Linden has already forgotten everything she could forget."
     },
     {
      "do": "wait",
@@ -5298,9 +5298,9 @@
     {
      "do": "say",
      "speaker": "lamp",
-     "text": "後面那句我從來都沒有聽過。……他們把它剪掉了。",
-     "ja": "後ろのほう、初めて聞いた。……そこだけ切ったんだ。",
-     "en": "I've never heard that last part before. ...They cut it out."
+     "text": "後面那句我從來都沒有聽過。原來他們把它剪掉了。",
+     "ja": "後ろのほう、初めて聞いた。そこだけ切ったんだ。",
+     "en": "I've never heard that last part before. They cut it out."
     },
     {
      "do": "say",
@@ -5362,9 +5362,9 @@
     {
      "do": "say",
      "speaker": "lamp",
-     "text": "後面那句我從來都沒有聽過。……他們把它剪掉了。",
-     "ja": "後ろのほう、初めて聞いた。……そこだけ切ったんだ。",
-     "en": "I've never heard that last part before. ...They cut it out."
+     "text": "後面那句我從來都沒有聽過。原來他們把它剪掉了。",
+     "ja": "後ろのほう、初めて聞いた。そこだけ切ったんだ。",
+     "en": "I've never heard that last part before. They cut it out."
     },
     {
      "do": "say",
@@ -5429,9 +5429,9 @@
     {
      "do": "say",
      "speaker": "lamp",
-     "text": "後面那句我從來都沒有聽過。……他們把它剪掉了。",
-     "ja": "後ろのほう、初めて聞いた。……そこだけ切ったんだ。",
-     "en": "I've never heard that last part before. ...They cut it out."
+     "text": "後面那句我從來都沒有聽過。原來他們把它剪掉了。",
+     "ja": "後ろのほう、初めて聞いた。そこだけ切ったんだ。",
+     "en": "I've never heard that last part before. They cut it out."
     },
     {
      "do": "say",
@@ -5528,13 +5528,13 @@
     {
      "do": "say",
      "speaker": "ward_letter",
-     "text": "他們講的一定都不一樣，妳喜歡哪一個就信哪一個。",
-     "ja": "みんな言うことは違うはずだ。一番気に入ったのを信じればいいよ。",
-     "en": "They'll all tell you something different. Believe whichever one you like."
+     "text": "他們一定都會講我壞話，妳聽一半就好。",
+     "ja": "どうせみんな悪口を言うから、話半分に聞いておけばいいよ。",
+     "en": "They'll all say terrible things about me. Only believe half of it."
     },
     {
      "do": "choice",
-     "text": "他們講的一定都不一樣，妳喜歡哪一個就信哪一個。",
+     "text": "他們一定都會講我壞話，妳聽一半就好。",
      "default": "leave",
      "options": [
       {
@@ -5564,8 +5564,8 @@
       }
      ],
      "cancel_choice_on_back": true,
-     "ja": "みんな言うことは違うはずだ。一番気に入ったのを信じればいいよ。",
-     "en": "They'll all tell you something different. Believe whichever one you like."
+     "ja": "どうせみんな悪口を言うから、話半分に聞いておけばいいよ。",
+     "en": "They'll all say terrible things about me. Only believe half of it."
     }
    ],
    "overlay": true,
@@ -5639,9 +5639,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "……摸起來還溫溫的，剛剛應該有人拿過。",
-     "ja": "……まだ温かい。さっきまで誰かが持ってたんだ。",
-     "en": "...It's still warm. Someone was just holding this."
+     "text": "摸起來還溫溫的，剛剛應該有人拿過。",
+     "ja": "まだ温かい。さっきまで誰かが持ってたんだ。",
+     "en": "It's still warm. Someone was just holding this."
     }
    ],
    "overlay": true,
@@ -5667,16 +5667,16 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "……所以每次跟我說歡迎回來的，都是你啊。",
-     "ja": "……じゃあ、いつも「おかえり」って言ってくれてたのは、お前だったのか。",
-     "en": "...So you're the one who's been welcoming me back every time."
+     "text": "所以每次跟我說歡迎回來的都是你啊。",
+     "ja": "じゃあ、いつも「おかえり」って言ってくれてたのは、お前だったのか。",
+     "en": "So you're the one who's been welcoming me back every time."
     },
     {
      "do": "say",
      "speaker": "lamp",
-     "text": "他們每次都說明天就會換新的，講了好幾年都沒有換。……今天鷺姐那台，連那句都沒有播出來。",
-     "ja": "明日新しいのに替えるって、もう何年も言ってるのに、まだそのままだよ。……今日の鷺さんのときは、あれも流れなかった。",
-     "en": "They've been saying they'll put in a new one tomorrow for years, and they never do. ...Today, with Egret, it didn't even play."
+     "text": "他們每次都說明天就會換新的，講了好幾年都沒有換。可是今天鷺姐那台連那句都沒有播出來。",
+     "ja": "明日新しいのに替えるって、もう何年も言ってるのに、まだそのままだよ。でも今日の鷺さんのときは、あれも流れなかった。",
+     "en": "They've been saying they'll put in a new one tomorrow for years, and they never do. But today, with Egret, it didn't even play."
     }
    ],
    "overlay": true,
@@ -5942,9 +5942,9 @@
     {
      "do": "say",
      "speaker": "lamp",
-     "text": "我剛剛好像看到她的手動了一下。……應該是我看錯了吧。",
-     "ja": "今、母さんの手が少し動いた気がする。……見間違いかな。",
-     "en": "I think I just saw her hand move. ...I'm probably wrong."
+     "text": "我剛剛好像看到她的手動了一下。應該是我看錯了吧。",
+     "ja": "今、母さんの手が少し動いた気がする。見間違いかな。",
+     "en": "I think I just saw her hand move. I'm probably wrong."
     }
    ],
    "when": {
@@ -6108,9 +6108,9 @@
     },
     {
      "speaker": "atropos",
-     "text": "名單上只有編號。……還剩一份。",
-     "ja": "名簿にあるのは番号だけです。……あと一つ、残っています。",
-     "en": "The list only has numbers. ...There's one left."
+     "text": "名單上只有編號。還剩一份。",
+     "ja": "名簿にあるのは番号だけです。あと一つ、残っています。",
+     "en": "The list only has numbers. There's one left."
     }
    ]
   },
@@ -6142,9 +6142,9 @@
     },
     {
      "speaker": "lamp",
-     "text": "鷺姐早上傳了一句話給我，只打到一半。……我本來想等她回來再問的。",
-     "ja": "鷺さんが今朝くれたメッセージ、途中で切れてるんだ。……帰ってきたら聞こうと思ってた。",
-     "en": "Egret sent me a message this morning. It stops halfway. ...I was going to ask her when she got back."
+     "text": "鷺姐早上傳了一句話給我，只打到一半。我本來想等她回來再問的。",
+     "ja": "鷺さんが今朝くれたメッセージ、途中で切れてるんだ。帰ってきたら聞こうと思ってた。",
+     "en": "Egret sent me a message this morning. It stops halfway. I was going to ask her when she got back."
     }
    ]
   },
@@ -6821,9 +6821,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "……鷺姐她沒有醒過來。",
-     "ja": "……鷺さん、目を覚まさなかった。",
-     "en": "...Egret didn't wake up."
+     "text": "鷺姐她……，她沒有醒過來。",
+     "ja": "鷺さんが……、目を覚まさなかった。",
+     "en": "Egret... She didn't wake up."
     },
     {
      "do": "wait",
@@ -7168,9 +7168,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "帳在我這裡。……明天我要把店裡的帳本也拿出來對。",
-     "ja": "帳簿は私が持ってる。……明日、店の帳簿も出して、見比べる。",
-     "en": "I have the ledger. ...Tomorrow I'm going to get out the shop's books, too, and compare them."
+     "text": "帳在我這裡。明天我要把店裡的帳本也拿出來對。",
+     "ja": "帳簿は私が持ってる。明日、店の帳簿も出して、見比べる。",
+     "en": "I have the ledger. Tomorrow I'm going to get out the shop's books, too, and compare them."
     }
    ],
    "when": {
@@ -8436,9 +8436,9 @@
       {
        "kind": "line",
        "speaker": "lamp",
-       "text": "歡迎回來。……還好，妳有回來。",
-       "ja": "おかえり。……よかった、ちゃんと帰ってきた。",
-       "en": "Welcome back. ...I'm glad you made it back."
+       "text": "歡迎回來。還好妳有回來。",
+       "ja": "おかえり。よかった、ちゃんと帰ってきた。",
+       "en": "Welcome back. I'm glad you made it back."
       }
      ]
     },
@@ -8449,9 +8449,9 @@
       {
        "kind": "line",
        "speaker": "lamp",
-       "text": "……回來了。",
-       "ja": "……帰ってきた。",
-       "en": "...You're back."
+       "text": "妳回來了。",
+       "ja": "帰ってきた。",
+       "en": "You're back."
       }
      ]
     },
@@ -8477,9 +8477,9 @@
       {
        "kind": "line",
        "speaker": "lamp",
-       "text": "……歡迎回來。",
-       "ja": "……おかえり。",
-       "en": "...Welcome back."
+       "text": "歡迎……，歡迎回來。",
+       "ja": "お……、おかえり。",
+       "en": "Welcome... Welcome back."
       }
      ]
     },
@@ -8520,9 +8520,9 @@
       {
        "kind": "line",
        "speaker": "lamp",
-       "text": "……凜。",
-       "ja": "……凛。",
-       "en": "...Rin."
+       "text": "凜……。",
+       "ja": "凛……。",
+       "en": "Rin..."
       }
      ]
     },
@@ -8534,9 +8534,9 @@
       {
        "kind": "line",
        "speaker": "lamp",
-       "text": "……我在。",
-       "ja": "……ここにいるよ。",
-       "en": "...I'm here."
+       "text": "我在這裡。",
+       "ja": "ここにいるよ。",
+       "en": "I'm here."
       }
      ]
     },

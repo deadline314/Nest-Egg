@@ -368,7 +368,7 @@ def _opening(source):
     # 倉庫深處的儲物間（NE-613）。
     source.add("ch1_t_dock_hook_pickup", "F02", (
         ("label", "鉤子上綁著倉庫的單子：摔壞一箱貨，工具先扣著，賠完再領回去。"),
-        ("rin", "鉤子都被扣走了，他要拿什麼去賠？"),
+        ("rin", "沒有鉤子，他明天要怎麼上班？"),
     ), binding="dock_hook", mode="animated")
     source.add("ch1_g10_disk_unclaimed", "F02", (("lamp", "欸，盤還在保險箱裡。"),),
         binding="disk_pickup", mode="radio", when=all_of(flag("ch1_flood_gate_open"), negate(flag("ledger_disk_obtained"))))
@@ -427,12 +427,12 @@ def _ali_meeting(source):
             ("ali", "妳是從電話亭那邊過來的吧？桌上有乾的布，先把頭髮擦一擦。"),
             ("rin", "妳怎麼知道？"),
             ("ali", "剛醒來的人都會一直摸自己的手，妳進來到現在已經摸三次了。"),
-            ("rin", "……有什麼熱的可以喝？"))),
+            ("rin", "有什麼熱的可以喝？"))),
         "clinic": (all_of(flag("ch1_first_death_done"), flag("ch1_true_death_record_known"), negate(flag("ch1_booth_restoration_done"))), (
             ("ali", "妳手上還綁著診間的紙帶，是剛登記完嗎？"),
             ("rin", "我醒來就在那裡了。他們說有個穿灰衣服的人載我去的。"),
             ("ali", "那妳運氣還不錯，有的人是在水溝旁邊醒來的。"),
-            ("rin", "……有什麼熱的可以喝？"))),
+            ("rin", "有什麼熱的可以喝？"))),
         "no_death": (all_of(flag("ch1_true_death_record_known"), flag("ch1_zero_true_deaths")), (
             ("ali", "妳是在等人醒過來，還是剛好路過？"),
             ("rin", "我來交東西而已，今天還沒有死過。"),
@@ -536,10 +536,10 @@ def _leave(source):
         staging="確認與段尾交易成功才扣200及supper_done；失敗轉不足額，不演已收到錢。")
     source.add("ch1_t_supper_paid_goodbye", "F07", (
         ("ali", "剛剛好。對了，妳口袋裡那張紙濕了也不要拿去爐子上烤，字會不見。"), ("rin", "妳有試過？"),
-        ("ali", "有啊，我烤過一次，整個月的薪水都不見了。"), ("rin", "……湯還可以。")),
+        ("ali", "有啊，我烤過一次，整個月的薪水都不見了。"), ("rin", "湯還可以。")),
         binding="ali_stall", when=all_of(flag("ch1_supper_done"), account("paid200")))
     source.add("ch1_t_supper_insufficient", "F07", (
-        ("rin", "……我錢不夠，明天才會拿到錢。"),
+        ("rin", "我錢不夠，明天才會拿到錢。"),
         ("ali", "那就先欠著啊。還是妳要坐下來吃麵？這樣今天就都算我請的。")), binding="ali_stall", when=unpaid_leave,
         options=(Option("defer", "先欠200，回家。", "ch1_t_supper_tab_confirm", "現在不扣錢，也不算利息。"),
                  Option("stay", "那我留下來吃麵。", "ch1_t_supper_return", "回去重新選。"),
@@ -592,7 +592,7 @@ def _stay(source):
     source.add("ch1_t_supper_stay_meal", "F08", (
         ("rin", "怎麼連麵裡面都有梨子？妳到底是有多喜歡梨子啊。"),
         ("ali", "我以後想自己擺攤賣這個，不好吃的話妳要老實跟我講。"),
-        ("rin", "有點太甜了。……還有湯嗎？")), binding="ali_stall",
+        ("rin", "有點太甜了。那還有湯嗎？")), binding="ali_stall",
         when=all_of(stay, flag("ch1_supper_host_accepted"), negate(flag("ch1_supper_meal_done"))),
         completion=(set_flag("ch1_supper_meal_done"),), next_scene="ch1_t_supper_stay_address",
         staging="凜自行選坐有支撐椅並吃真麵，固定演出≤8秒。無租攤成功或永久增益。")
@@ -602,12 +602,12 @@ def _stay(source):
         ("ali", "我有借就一定會還。可是我明明付過的錢，他們又跟我算了一次。"),
         ("rin", "單子給我看一下。"),
         ("ali", "不要，妳看了一定會想幫我付。妳臉上就寫著妳會這樣做。"),
-        ("rin", "……妳住哪？"),
+        ("rin", "妳住在哪裡？"),
         ("ali", "我住市集後面那棟的三樓，從代收處旁邊的外梯走上來就到了。"), ("ali", "妳先敲兩下，停一下，再敲一下，我就知道是妳。"),
         ("rin", "兩下，再一下。"),
         ("ali", "沒事也可以來。"),
         ("rin", "我哪有沒事的時候。"),
-        ("ali", "那就有事的時候順便來。")), binding="ali_stall", mode="animated",
+        ("ali", "那妳肚子餓了就過來。")), binding="ali_stall", mode="animated",
         when=all_of(stay, flag("ch1_supper_meal_done")),
         completion=(set_flag("knows_ali_address"), set_flag("sq1_first_supper_done"), set_flag("ch1_supper_done")),
         staging="地圖疊加短夜話，傘移到實掛鉤、凜放筆再記地址。資訊略後地址全文可讀；只在本段尾保存。")
@@ -668,7 +668,7 @@ def _clinic_and_home(source):
     home_steps.extend(kitchen.fill_kettle())
     # ST-68（CUTSCENE_PLAN.md CH1-3）：問完「你什麼時候回來的」之後不收回到對帳，留一段沉默；
     # 老K下樓看漏水，凜接過燒水的事。地下室的門與門縫的光、凜翻本子是過場線的舞台需求（CH01_STAGING_REQUESTS.md）。
-    home_steps.extend(beats(("old_k", "妳什麼時候回來的？"), ("rin", "……剛剛啊。火是我關的。")))
+    home_steps.extend(beats(("old_k", "妳什麼時候回來的？"), ("rin", "剛剛啊。火是我關的。")))
     home_steps.extend([shop_staging.drip(shop_staging.DRIP_KITCHEN), {"do": "wait", "time": 1.6}])   # 沒人說話的時候，先聽到樓下在滴水（NE-685）
     home_steps.extend(beats(("old_k", "我知道啊，我是在考妳。"), ("old_k", "地下室又在滴水，我下去看看。妳先睡喔。"),
         ("rin", "以後你要燒水就叫我，我來燒。")))
@@ -710,11 +710,11 @@ def _optional(source):
         "watch": ("有個送貨員拿來當的懷錶。他說送貨遲到二十分鐘就會被罵，結果三年了都還沒來拿。", (
             ("rin", "都三年了，他不會來了啦。"), ("old_k", "他說明天來，那就留到明天喔。")), "還在還在，我沒有賣掉喔。"),
         "guitar": ("這把吉他拿來的時候就沒有弦了。主人說，以前彈它的人已經不在了。", (
-            ("rin", "連弦都沒有，你收這個幹嘛？"), ("old_k", "那個人每次都彈得很大聲，吵死了。……留著啦，又不佔位子。")), "不要靠著牆放，木頭會受潮喔。"),
+            ("rin", "連弦都沒有，你收這個幹嘛？"), ("old_k", "那個人每次都彈得很大聲，吵死了。留著啦，又不佔位子。")), "不要靠著牆放，木頭會受潮喔。"),
         "raincoat": ("碼頭工人穿過的舊雨衣。主人說，這件衣服幫別人擋過一次水。", (
             ("rin", "袖子都破成這樣了，穿了還是會濕吧。"), ("old_k", "擋過一次就夠啦。")), "袖子我都已經補兩次了，又破掉了喔。"),
         "fare": ("船錢，留給回不來的人渡河用的。", (
-            ("rin", "這一罐你也要賣？"), ("old_k", "這個不賣的。……妳也不要往裡面丟錢喔，那不是存錢筒。")), "那一罐不要動喔。"),
+            ("rin", "這一罐你也要賣？"), ("old_k", "這個不賣的。妳也不要往裡面丟錢喔，那不是存錢筒。")), "那一罐不要動喔。"),
     }
     for name, (label, dialogue, revisit) in labels.items():
         seen = f"ch1_label_{name}_seen"
@@ -754,7 +754,7 @@ def _optional(source):
         when=all_of(flag("ch1_lamp_voice_asked"), negate(flag("sq5_lamp_voice_noticed"))),
         completion=(set_flag("sq5_lamp_voice_noticed"),), staging="鍵聲停一拍；安全亭／診間真互動，不需要再死一次。")
     source.add("ch1_t_lamp_voice_later", "O03", (("rin", "沒事，我們晚點再說。"),
-        ("lamp", "喔。……好。")), binding="voice", when=flag("ch1_lamp_voice_asked"))
+        ("lamp", "喔……，好。")), binding="voice", when=flag("ch1_lamp_voice_asked"))
     source.add("ch1_t_lamp_voice_revisit", "O03", (("lamp", "妳不要再問喇叭的事了啦。"),),
         binding="voice", when=flag("sq5_lamp_voice_noticed"))
     real_clinic = all_of(flag("ch1_first_clinic_active"), flag("ch1_first_death_done"), negate(item("ch1_grey_cloth")))
@@ -771,7 +771,7 @@ def _optional(source):
         options=(Option("take", "把布角拿走", "ch1_t_clinic_cloth_take", "拿走布角，茶留著。"),
                  Option("leave", "放回托盤", "ch1_t_clinic_cloth_leave", "布角跟茶都留著。")))
     source.add("ch1_t_clinic_cloth_take", "O04", (("rin", "沒有人的話，那我就拿走了。"),
-        ("lamp", "欸，那是人家的。……算了，當我沒看到。")), binding="first_clinic",
+        ("lamp", "欸，那是人家的。算了，當我沒看到。")), binding="first_clinic",
         when=all_of(real_clinic, flag("ch1_grey_cloth_examined")),
         completion=(grant("ch1_grey_cloth", "first_clinic"), set_flag("has_grey_cloth")),
         staging="凜挪杯到托盤另側、真取灰布；托盤world空側和held同一整輪事務保存，非回憶收藏發獎。")

@@ -46,6 +46,6 @@ def install(source, dispatch):
         sfx("foley_paper", -18), wait(0.3),
         say("label", PAGE),
         wait(0.5),
-        say("rin", "五萬二。……上面寫的全都是我的名字。"),
-        say("rin", "那些根本不是保費。……那每次載我回來的錢，是誰付的？我去問阿梨。"),
+        say("rin", "五萬二……，上面寫的全都是我的名字。"),
+        say("rin", "那些根本不是保費。那每次載我回來的錢是誰付的？我去問阿梨。"),
     ), mode="animated")

@@ -19,6 +19,8 @@ const GRAND_WORD_BUDGET := 2
 const ABSTRACT_WORD_LIMIT := 4
 const MAX_DASHES := 1
 const MAX_ELLIPSES := 2
+## 一章最多幾句用「……」開頭（只留給被問了、答不出來的時候）。
+const MAX_LEADING_ELLIPSES := 5
 const MAX_EXCLAMATIONS := 1
 const SENTENCE_WARN_LENGTH := 40
 const SENTENCE_ERROR_LENGTH := 56
@@ -37,6 +39,7 @@ const SPOKEN_FRAGMENTS := 3
 
 static var _contrast_patterns: Array[RegEx] = []
 static var _ellipsis: RegEx
+static var _late_pause: RegEx
 static var _dash: RegEx
 
 
@@ -106,6 +109,7 @@ static func check_chapter(chapter_id: String, units: Array, speakers: Dictionary
 	var abstract_total := 0
 	var length_sum: Dictionary = {}
 	var length_count: Dictionary = {}
+	var leading: Dictionary = {}   # 用「……」開頭的句子（同一句出現在幾個分支只算一次）
 	for unit: Variant in units:
 		var unit_id := str((unit as Dictionary).get("id", "?"))
 		var lines: Array = (unit as Dictionary).get("lines", [])
@@ -116,6 +120,8 @@ static func check_chapter(chapter_id: String, units: Array, speakers: Dictionary
 			if typeof(entry) != TYPE_DICTIONARY:
 				continue
 			var text := str(entry.get("text", ""))
+			if text.begins_with("……"):
+				leading[text] = true
 			for word in GRAND_WORDS:
 				var hits := text.count(word)
 				if hits > 0:
@@ -126,6 +132,8 @@ static func check_chapter(chapter_id: String, units: Array, speakers: Dictionary
 			var speaker_id := str(entry.get("speaker", ""))
 			length_sum[speaker_id] = int(length_sum.get(speaker_id, 0)) + text.length()
 			length_count[speaker_id] = int(length_count.get(speaker_id, 0)) + 1
+	if leading.size() > MAX_LEADING_ELLIPSES:
+		issues.append(_issue(Level.ERROR, "省略號開頭", chapter_id, "本章 %d 句用「……」開頭，最多 %d 句：%s" % [leading.size(), MAX_LEADING_ELLIPSES, "、".join(PackedStringArray(leading.keys()))]))
 	if grand > GRAND_WORD_BUDGET:
 		issues.append(_issue(Level.ERROR, "空泛大詞", chapter_id, "本章空泛大詞 %d 次，容許 %d 次（只用在關鍵的一句）：%s" % [grand, GRAND_WORD_BUDGET, "、".join(grand_places)]))
 	if abstract_total > ABSTRACT_WORD_LIMIT:
@@ -237,7 +245,17 @@ static func bubble_limit(bark: bool, language: String) -> int:
 ## language：zh 用完整的中文規則；ja／en 見 TRANSLATION_BUBBLE_FACTOR。
 ## spoken：角色開口說的話（ST-74）。短答、打斷、不回答都可以，只擋電報式的片段與句尾的自我表態。
 static func readability(text: String, where: String, mode := "text", bark := false, language := StoryLocale.SOURCE_LANGUAGE, spoken := false) -> Array[Dictionary]:
-	return _without_exempt(text, _readability(text, where, mode, bark, language, spoken))
+	var issues := _readability(text, where, mode, bark, language, spoken)
+	if not TRANSLATION_BUBBLE_FACTOR.has(language) and pauses_after_sentence(text):
+		issues.append(_issue(Level.ERROR, "省略號位置", where, "句子講完後面不接「……」，停頓放在說不出口的那個字後面：「%s」" % text))
+	return _without_exempt(text, issues)
+
+
+## 句號、問號、驚嘆號後面又接「……」。
+static func pauses_after_sentence(text: String) -> bool:
+	if _late_pause == null:
+		_late_pause = RegEx.create_from_string("[。！？!?][」』]?\\s*…")
+	return _late_pause.search(text) != null
 
 
 ## 這個講者是不是真的有人在說話（標籤、紙條、終端機是畫面上的字）。

@@ -74,14 +74,14 @@ def add_slip_after(source, dispatch) -> None:
         ("rin", "這張妳要不要？上面有阿勇簽的名字。"),
         ("egret", "妳去哪裡翻出來的？借我用，我拿錢跟妳換。榕伯那邊我去講。"),
         ("rin", "這樣太少了吧。"),
-        ("egret", "妳跟老頭子學壞了。……好啦，再加二十。")),
+        ("egret", "妳跟老頭子學壞了。好啦，再加二十。")),
         when=all_of(selling, negate(lent)), mode="animated")
     source.add("ch2_t_slip_banyan_return", "S08", (
         ("banyan", "我就說少了一張紙。這張我壓在錶下面，壓了三年欸。"),
         ("rin", "阿勇以前還會自己寫喔？"),
         ("banyan", "會啊。那天他寫完，還順便幫我修那扇拉門，修到天都黑了。"),
         ("banyan", "就後面這扇，妳拉拉看，一根手指就推得動。"),
-        ("rin", "……真的欸。"),
+        ("rin", "真的推得動欸。"),
         ("banyan", "後面通到裝卸間，妳要走就走，門記得幫我帶上。")),
         when=all_of(returning, negate(given)), mode="animated")
     source.add("ch2_t_slip_banyan_sold", "S08", (
@@ -100,7 +100,7 @@ def add_slip_after(source, dispatch) -> None:
         ("vig", "那您請他明天帶著，來帳房排隊問問看。")),
         when=all_of(kept, flag("ch2_market_contact_done"), negate(flag(shown))), mode="animated")
     source.add("ch2_b_slip_doorman", "S11", (
-        ("ledger_guard", "這是勇哥的字欸。……好啦，妳上去。"),),
+        ("ledger_guard", "這是勇哥的字欸。好啦，妳可以上去。"),),
         when=all_of(kept, negate(flag("ch2_yong_subdued"))), mode="bubbles")
     source.add("ch2_b_slip_yong_egret", "S12", (
         ("egret", "阿勇，這個字是不是你寫的？"),
@@ -149,12 +149,12 @@ def add_yong_hints(source, dispatch) -> None:
         when=negate(flag("ch2_yong_subdued")), mode="bubbles")
     source.add("ch2_t_yong_notched_desk", "S11", (
         ("label", "桌面上有一道很深的溝，裡面卡著半截斷掉的鐵棍。"),
-        ("rin", "拔不出來。……這是用多大的力氣打的啊。")), mode="animated")
+        ("rin", "拔不出來。這是用多大的力氣打的啊。")), mode="animated")
     dispatch["notched_desk"] = ["ch2_t_yong_notched_desk"]
     source.add(THIRD_LOSS, "S12", (
         ("old_k", "阿勇那個人喔，誰欠他、他欠誰，每一筆都記得清清楚楚。"),
         ("old_k", "我幫他付過一碗麵，他隔天就拿錢來還，連加蛋的錢都沒少喔。")), mode="radio")
     source.add("ch2_b_slip_yong_kept", "S12", (
-        ("yong", "……這張是我寫的。"),
+        ("yong", "這張……，是我寫的。"),
         ("rin", "榕伯一直壓在手錶下面。"),
         ("yong", "他那扇門還會卡嗎？")), mode="bubbles")

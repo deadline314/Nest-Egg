@@ -37,7 +37,7 @@ def install(source, dispatch, chapter):
                (("rin", "這個等一下再看，我先把老K的事弄清楚。"),), when=negate(eligible))
     source.add(notice, "5.10", (
         ("label", f"這一期工錢是 {AMOUNT} 信用點。付清以後，可以從小桌旁邊走到電話亭巷。"),
-        ("rin", "八百。……每次人家把我載回來，這個錢都是老K在付嗎？"),
+        ("rin", "八百……，每次人家把我載回來，這個錢都是老K在付嗎？"),
     ), when=unpaid, options=(
         Option("pay", f"支付 {AMOUNT} 信用點。", PAY, "付清這一期，灰道的第一段會打開。"),
         Option("street", "先走上面的街。", None, "從港區街道走到電話亭巷。"),
@@ -47,7 +47,7 @@ def install(source, dispatch, chapter):
     ), when=unpaid, mode="animated", cancel_on_skip=True,
         completion=(transaction(TRANSACTION), grant(RECEIPT), set_flag(PAID)))
     source.add(INSUFFICIENT, "5.10", (
-        ("rin", "我錢不夠。……那我走上面那條路好了。"),
+        ("rin", "我錢不夠。那我走上面那條路好了。"),
     ), when=unpaid, mode="animated")
     source.add("ch5_t_gray_wage_paid", "5.10", (
         ("label", "這一期付清了。裡面的回口要從小桌那邊拉開。"),

@@ -616,7 +616,7 @@ def build():
     ])
     lines_scene('ch1_g10_pit', 'radio', [
         ('rin', "踏板在坑的最底下。我站上去的話，水會淹過我的頭。"),
-        ('lamp', "嗯。水漲滿之後門才會打開。……就是，妳要先死一次。"),
+        ('lamp', "嗯。水漲滿之後門才會打開。就是……，妳要先死一次。"),
     ])
     lines_scene('ch1_g10_pit2', 'radio', [
         ('rin', "那我死了之後，門會關回去嗎？"),
@@ -667,7 +667,7 @@ def build():
         fade(1.0, 1.2),
     ], flags=['ch1_first_death_done'], budget=45.0)
     # 死亡之後的短演出：在電話亭醒來時的一句通訊（前幾次完整，之後縮短）
-    lines_scene('ch1_d_back_a', 'radio', [('lamp', "歡迎回來。……錢扣了。")])
+    lines_scene('ch1_d_back_a', 'radio', [('lamp', "歡迎回來。錢扣掉了。")])
     lines_scene('ch1_d_back_b', 'radio', [('lamp', "再來一次，沒關係。")])
     lines_scene('ch1_d_back_c', 'radio', [('lamp', "…歡迎回來。")])
     DEATH_SCENES.append({"scene": "ch1_c09_wake", "unless_flag": "ch1_first_death_done", "free": True, "register_checkpoint": True})

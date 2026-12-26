@@ -298,7 +298,7 @@ def dinner(lines, say, wait, fade):
         *k_eats(),
         say("old_k", "我在這裡住得很好啊，衣服多晾幾天就乾了。"),
         *put_away_book(), *_k_tip(hover, K_DIP, time=.5),
-        say("rin", "你有多久沒曬到太陽了？……那一成我會照樣給你，你不要把我的保單停掉。"),
+        say("rin", "你有多久沒曬到太陽了？那一成我會照樣給你，你不要把我的保單停掉。"),
         wait(1.1),   # 他的手停住：全作第一個伏筆，不加特寫與音效
         *k_takes("little", .4),
         say("old_k", "保單不會停啦。"),

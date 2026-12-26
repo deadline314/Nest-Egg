@@ -923,7 +923,7 @@
      "speaker": "old_k",
      "text": "上面那邊……有什麼好去的。妳要查什麼，叫鷺幫妳去查就好了嘛。",
      "ja": "上なんか……行ったってしょうがないだろう。調べ物なら鷺に頼めばいい。",
-     "en": "Up there? ...What do you want to go up there for? If you need something looked up, ask Egret."
+     "en": "Up there? What do you want to go up there for? If you need something looked up, ask Egret."
     },
     {
      "do": "say",
@@ -1209,9 +1209,9 @@
     {
      "do": "say",
      "speaker": "old_k",
-     "text": "我做生意的，什麼地方都去過啊。……妳先把蛋吃掉，不要又藏在碗底。",
-     "ja": "商売人だからな、どこへだって行ったさ。……先に卵を食え。また茶碗の底に隠すんじゃないぞ。",
-     "en": "I run a business. I've been all over. ...Now eat your egg. Don't hide it at the bottom of the bowl again."
+     "text": "我做生意的，什麼地方都去過啊。妳先把蛋吃掉，不要又藏在碗底。",
+     "ja": "商売人だからな、どこへだって行ったさ。先に卵を食え。また茶碗の底に隠すんじゃないぞ。",
+     "en": "I run a business. I've been all over. Now eat your egg. Don't hide it at the bottom of the bowl again."
     }
    ],
    "pose_policy": "supported",
@@ -1974,9 +1974,9 @@
     {
      "do": "say",
      "speaker": "lamp",
-     "text": "妳剛剛是不是笑了一下？",
-     "ja": "ねえ、今ちょっと笑った？",
-     "en": "Hey, did you just smile?"
+     "text": "妳今天心情很好喔？",
+     "ja": "今日、機嫌いいね？",
+     "en": "You're in a good mood today, huh?"
     }
    ],
    "overlay": true,
@@ -2390,9 +2390,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "……阿勇跟小薇也有來過這裡。",
-     "ja": "……勇と小薇も、ここに来たんだ。",
-     "en": "...Yong and Wei came here too."
+     "text": "阿勇跟小薇也有來過這裡。",
+     "ja": "勇と小薇も、ここに来たんだ。",
+     "en": "Yong and Wei came here too."
     }
    ],
    "overlay": true,
@@ -2414,9 +2414,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "……阿勇跟小薇也有來過這裡。",
-     "ja": "……勇と小薇も、ここに来たんだ。",
-     "en": "...Yong and Wei came here too."
+     "text": "阿勇跟小薇也有來過這裡。",
+     "ja": "勇と小薇も、ここに来たんだ。",
+     "en": "Yong and Wei came here too."
     }
    ],
    "overlay": true,
@@ -2852,9 +2852,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "……總表在哪裡？",
-     "ja": "……全部まとめた表はどこ？",
-     "en": "...Where's the full report?"
+     "text": "那總表在哪裡？",
+     "ja": "じゃあ、全部まとめた表はどこ？",
+     "en": "Then where's the full report?"
     }
    ],
    "pose_policy": "supported"
@@ -3661,9 +3661,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "……所以她真的忘記了？",
-     "ja": "……じゃあ、本当に忘れちゃったの？",
-     "en": "...So she really forgot him?"
+     "text": "所以她真的忘記了？",
+     "ja": "じゃあ、本当に忘れちゃったの？",
+     "en": "So she really forgot him?"
     },
     {
      "do": "wait",
@@ -3672,9 +3672,9 @@
     {
      "do": "say",
      "speaker": "zhi",
-     "text": "應該是吧，所以才一直沒有人來拿。……妳常常在外面跑，如果有遇到她，幫我拿給她好不好？",
-     "ja": "たぶんね。だから誰も取りに来ないのよ。……あなた、よく外を回ってるでしょ。その人に会ったら、渡してあげてくれない？",
-     "en": "I think so. That's why no one's come for it. ...You're always out and about. If you ever meet her, would you give it to her?"
+     "text": "應該是吧，所以才一直沒有人來拿。妳常常在外面跑，如果有遇到她，幫我拿給她好不好？",
+     "ja": "たぶんね。だから誰も取りに来ないのよ。あなた、よく外を回ってるでしょ。その人に会ったら、渡してあげてくれない？",
+     "en": "I think so. That's why no one's come for it. You're always out and about. If you ever meet her, would you give it to her?"
     }
    ],
    "overlay": true,
@@ -3901,9 +3901,9 @@
     {
      "do": "say",
      "speaker": "zhi",
-     "text": "他不記得今天已經有人來過了。是身上那個架子一直叫他擋人的。……妳不要打他，把架子關掉就好。",
-     "ja": "今日もう人が来たことを、覚えていられないの。体につけた機械が、人を止めろって言い続けてるのよ。……あの人は叩かないで、機械だけ止めて。",
-     "en": "He doesn't remember that anyone's been here today. That frame on him keeps telling him to stop people. ...Please don't hit him. Just shut off the frame."
+     "text": "他不記得今天已經有人來過了。是身上那個架子一直叫他擋人的。妳不要打他，把架子關掉就好。",
+     "ja": "今日もう人が来たことを、覚えていられないの。体につけた機械が、人を止めろって言い続けてるのよ。あの人は叩かないで、機械だけ止めて。",
+     "en": "He doesn't remember that anyone's been here today. That frame on him keeps telling him to stop people. Please don't hit him. Just shut off the frame."
     },
     {
      "do": "wait",
@@ -3919,9 +3919,9 @@
     {
      "do": "say",
      "speaker": "lamp",
-     "text": "他整個人都被綁在裡面欸。……妳輕一點，他年紀很大了。",
-     "ja": "あの人、体ごと中に縛られてるよ。……そっとやってあげて。けっこうな年だよ。",
-     "en": "He's strapped inside that thing. ...Go easy. He's an old man."
+     "text": "他整個人都被綁在裡面欸。妳輕一點，他年紀很大了。",
+     "ja": "あの人、体ごと中に縛られてるよ。そっとやってあげて。けっこうな年だよ。",
+     "en": "He's strapped inside that thing. Go easy. He's an old man."
     },
     {
      "do": "say",
@@ -4097,9 +4097,9 @@
     {
      "do": "say",
      "speaker": "zhi",
-     "text": "妳先去吧，電梯在那邊。……他以前很厲害，每一個客人的名字都記得。",
-     "ja": "もう行って。エレベーターはあっちよ。……昔はすごかったのよ。お客さんの名前を全員覚えてたの。",
-     "en": "Go on ahead, the elevator's over there. ...He used to be so good at this. He knew every visitor by name."
+     "text": "妳先去吧，電梯在那邊。他以前很厲害，每一個客人的名字都記得。",
+     "ja": "もう行って。エレベーターはあっちよ。昔はすごかったのよ。お客さんの名前を全員覚えてたの。",
+     "en": "Go on ahead, the elevator's over there. He used to be so good at this. He knew every visitor by name."
     }
    ],
    "overlay": true,
@@ -4174,9 +4174,9 @@
     {
      "do": "say",
      "speaker": "janus",
-     "text": "……謝謝妳們。湯匙放在我右邊就好。",
-     "ja": "……ありがとうございます。スプーンは右側に置いてください。",
-     "en": "...Thank you both. You can put the spoon on my right."
+     "text": "謝謝妳們。湯匙放在我右邊就好。",
+     "ja": "ありがとうございます。スプーンは右側に置いてください。",
+     "en": "Thank you both. You can put the spoon on my right."
     }
    ],
    "overlay": true,
@@ -4344,9 +4344,9 @@
    "lines": [
     {
      "speaker": "janus",
-     "text": "下一位請到門口。……下一位請到門口。",
-     "ja": "次の方、入口へどうぞ。……次の方、入口へどうぞ。",
-     "en": "Next, please come to the door. ...Next, please come to the door."
+     "text": "下一位請到……，下一位請到門口。",
+     "ja": "次の方、入口へ……、次の方、入口へどうぞ。",
+     "en": "Next, please come to... Next, please come to the door."
     }
    ]
   },
@@ -4355,9 +4355,9 @@
    "lines": [
     {
      "speaker": "janus",
-     "text": "我再幫您查一次。……我再幫您查一次。",
-     "ja": "もう一度お調べします。……もう一度お調べします。",
-     "en": "Let me check that again. ...Let me check that again."
+     "text": "我再幫您……，我再幫您查一次。",
+     "ja": "もう一度お調べ……、もう一度お調べします。",
+     "en": "Let me check... Let me check that again."
     }
    ]
   },
@@ -4366,9 +4366,9 @@
    "lines": [
     {
      "speaker": "janus",
-     "text": "可以了，您請進。……可以了，您請進。",
-     "ja": "はい、どうぞお入りください。……はい、どうぞお入りください。",
-     "en": "All set, go right in. ...All set, go right in."
+     "text": "可以了，您……，您請進。",
+     "ja": "はい、どうぞ……、どうぞお入りください。",
+     "en": "All set, go... Go right in."
     }
    ]
   },
@@ -4461,9 +4461,9 @@
     },
     {
      "speaker": "janus",
-     "text": "……三十七號，請您到這邊來。",
-     "ja": "……三十七番の方、こちらへどうぞ。",
-     "en": "...Number thirty-seven, over here, please."
+     "text": "三十七號……，請您到這邊來。",
+     "ja": "三十七番の方……、こちらへどうぞ。",
+     "en": "Number thirty-seven... Over here, please."
     }
    ]
   },
@@ -4502,9 +4502,9 @@
     {
      "do": "say",
      "speaker": "janus",
-     "text": "今天中午有人等我把飯吃完。……那個人是妳嗎？",
-     "ja": "今日の昼、食べ終わるまで待っててくれた人がいてね。……あれは、あんたかい。",
-     "en": "Somebody waited for me to finish my lunch today. ...Was that you?"
+     "text": "今天中午有人等我把飯吃完。那個人是妳嗎？",
+     "ja": "今日の昼、食べ終わるまで待っててくれた人がいてね。あれは、あんたかい。",
+     "en": "Somebody waited for me to finish my lunch today. Was that you?"
     }
    ],
    "overlay": true,
@@ -4746,9 +4746,9 @@
     {
      "do": "say",
      "speaker": "janus",
-     "text": "這樣啊。……那請幫我放在右邊。",
-     "ja": "さようでございますか。……では、右側にお願いします。",
-     "en": "Is that so. ...Then on the right, please."
+     "text": "這樣啊。那請幫我放在右邊。",
+     "ja": "さようでございますか。では、右側にお願いします。",
+     "en": "Is that so. Then on the right, please."
     }
    ],
    "overlay": true,
@@ -4880,9 +4880,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "……我講價的時候會敲桌子？",
-     "ja": "……私、値切るとき机を叩いてるの？",
-     "en": "...I tap the table when I haggle?"
+     "text": "我講價的時候會敲桌子？",
+     "ja": "私、値切るとき机を叩いてるの？",
+     "en": "I tap the table when I haggle?"
     }
    ],
    "overlay": true,
@@ -5019,9 +5019,9 @@
     {
      "do": "say",
      "speaker": "lamp",
-     "text": "應該是怕曬黑吧？上面的人好奇怪。……接待桌就在門裡面。",
-     "ja": "日焼けしたくないんじゃない？　上の人って変わってるね。……受付は扉を入ってすぐだよ。",
-     "en": "Maybe she doesn't want to get a tan? People up here are strange. ...The desk is just inside the door."
+     "text": "應該是怕曬黑吧？上面的人好奇怪。對了，接待桌就在門裡面。",
+     "ja": "日焼けしたくないんじゃない？　上の人って変わってるね。そうだ、受付は扉を入ってすぐだよ。",
+     "en": "Maybe she doesn't want to get a tan? People up here are strange. Oh, and the desk is just inside the door."
     }
    ],
    "overlay": true
@@ -5305,9 +5305,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "是要給我爸住的。……我們店裡很暗，他看個單子都要拿到燈泡下面看。",
-     "ja": "うちの親父が住むんだ。……店の中が暗くてさ、伝票読むのにも電球の下まで持っていくから。",
-     "en": "It's for my dad. ...Our shop's so dark, he has to hold every ticket under the light bulb to read it."
+     "text": "是要給我爸住的。我們店裡很暗，他看個單子都要拿到燈泡下面看。",
+     "ja": "うちの親父が住むんだ。店の中が暗くてさ、伝票読むのにも電球の下まで持っていくから。",
+     "en": "It's for my dad. Our shop's so dark, he has to hold every ticket under the light bulb to read it."
     }
    ],
    "pose_policy": "supported",
@@ -6201,9 +6201,9 @@
     {
      "do": "say",
      "speaker": "lin",
-     "text": "我？沒有、沒有，我也住港區，每天搭第一班貨梯來上班。……這些椅子，我一次都沒有坐過。",
-     "ja": "私ですか？　いえいえ、私も港区です。毎朝、一番の貨物エレベーターで上がってきます。……ここの椅子には、一度も座ったことがないんです。",
-     "en": "Me? Oh, no, no. I live in the harbor district too. I take the first freight elevator up every morning. ...I've never once sat in these chairs."
+     "text": "我？沒有、沒有，我也住港區，每天搭第一班貨梯來上班。這些椅子我一次都沒有坐過。",
+     "ja": "私ですか？　いえいえ、私も港区です。毎朝、一番の貨物エレベーターで上がってきます。ここの椅子には、一度も座ったことがないんです。",
+     "en": "Me? Oh, no, no. I live in the harbor district too. I take the first freight elevator up every morning. I've never once sat in these chairs."
     },
     {
      "do": "say",
@@ -6219,9 +6219,9 @@
     {
      "do": "say",
      "speaker": "lin",
-     "text": "不好意思，我真的不可以坐。……窗邊那張，坐起來很軟嗎？",
-     "ja": "申し訳ございません、本当にいけないんです。……窓際の椅子、座り心地は柔らかかったですか？",
-     "en": "I'm sorry, I'm really not allowed to. ...The one by the window. Is it soft?"
+     "text": "不好意思，我真的不可以坐。窗邊那張坐起來很軟嗎？",
+     "ja": "申し訳ございません、本当にいけないんです。窓際の椅子、座り心地は柔らかかったですか？",
+     "en": "I'm sorry, I'm really not allowed to. The one by the window. Is it soft?"
     }
    ],
    "overlay": true,
@@ -6246,9 +6246,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "好，謝謝。……那張椅子很軟。",
-     "ja": "うん、ありがとう。……あの椅子、柔らかかったよ。",
-     "en": "Okay, thanks. ...That chair's really soft."
+     "text": "好，謝謝。那張椅子很軟。",
+     "ja": "うん、ありがとう。あの椅子、柔らかかったよ。",
+     "en": "Okay, thanks. That chair's really soft."
     }
    ],
    "overlay": true,
@@ -6423,9 +6423,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "……老K？他怎麼會在這裡？",
-     "ja": "……老K？　なんでここにいるの？",
-     "en": "...Old K? What's he doing here?"
+     "text": "老K？他怎麼會在這裡？",
+     "ja": "老K？　なんでここにいるの？",
+     "en": "Old K? What's he doing here?"
     },
     {
      "do": "pose",
@@ -6878,9 +6878,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "「他叫阿翰。」……這種事要寫在手上才記得住嗎？",
-     "ja": "「彼の名前は翰」。……こんなことまで、手に書かないと覚えていられないの？",
-     "en": "\"His name is Ahan.\" ...Does she have to write that on her hand to remember it?"
+     "text": "「他叫阿翰。」這種事要寫在手上才記得住嗎？",
+     "ja": "「彼の名前は翰」。こんなことまで、手に書かないと覚えていられないの？",
+     "en": "\"His name is Ahan.\" Does she have to write that on her hand to remember it?"
     },
     {
      "do": "say",
@@ -6994,9 +6994,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "「他叫阿翰。」……這種事要寫在手上才記得住嗎？",
-     "ja": "「彼の名前は翰」。……こんなことまで、手に書かないと覚えていられないの？",
-     "en": "\"His name is Ahan.\" ...Does she have to write that on her hand to remember it?"
+     "text": "「他叫阿翰。」這種事要寫在手上才記得住嗎？",
+     "ja": "「彼の名前は翰」。こんなことまで、手に書かないと覚えていられないの？",
+     "en": "\"His name is Ahan.\" Does she have to write that on her hand to remember it?"
     },
     {
      "do": "say",
@@ -7229,10 +7229,10 @@
     {
      "do": "say",
      "speaker": "ye",
-     "text": "……樣本要活著，我們的研究才有意義。清理區的工作，我可以不要再派給她。她在街上會遇到什麼事，我沒有辦法保證。",
+     "text": "樣本要活著，我們的研究才有意義。清理區的工作，我可以不要再派給她。她在街上會遇到什麼事，我沒有辦法保證。",
      "style": "whisper",
-     "ja": "……サンプルが生きていなければ、研究の意味がありません。清掃区域の仕事は、もうあの方に回さないようにできます。街で何が起きるかまでは、保証できません。",
-     "en": "...Our research means nothing if the sample isn't alive. I can stop giving her jobs in the clearance zone. I can't guarantee what happens to her on the streets."
+     "ja": "サンプルが生きていなければ、研究の意味がありません。清掃区域の仕事は、もうあの方に回さないようにできます。街で何が起きるかまでは、保証できません。",
+     "en": "Our research means nothing if the sample isn't alive. I can stop giving her jobs in the clearance zone. I can't guarantee what happens to her on the streets."
     },
     {
      "do": "camera",
@@ -7394,13 +7394,13 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "……我的備份，是老K給他們的。",
-     "ja": "……私のバックアップ、老Kが渡したんだ。",
-     "en": "...Old K gave them my backup."
+     "text": "我的備份……，是老K給他們的。",
+     "ja": "私のバックアップ……、老Kが渡したんだ。",
+     "en": "My backup... Old K gave it to them."
     },
     {
      "do": "choice",
-     "text": "……我的備份，是老K給他們的。",
+     "text": "我的備份……，是老K給他們的。",
      "default": "leave",
      "options": [
       {
@@ -7433,8 +7433,8 @@
        "explanation_en": "Come back to the waiting area to pick up from here."
       }
      ],
-     "ja": "……私のバックアップ、老Kが渡したんだ。",
-     "en": "...Old K gave them my backup."
+     "ja": "私のバックアップ……、老Kが渡したんだ。",
+     "en": "My backup... Old K gave it to them."
     }
    ],
    "pose_policy": "supported",
@@ -7682,9 +7682,9 @@
       {
        "do": "say",
        "speaker": "rin",
-       "text": "她怕忘記一個人，還寫在自己手上。講到我，就只是樣本。",
-       "ja": "一人のことを忘れたくなくて、手に書いてるくせに。私のことは、ただのサンプルなんだ。",
-       "en": "She's so scared of forgetting one person that she writes his name on her hand. But when it's me, I'm just a sample."
+       "text": "她剛剛說的樣本是在說我嗎？",
+       "ja": "さっき言ってたサンプルって、私のこと？",
+       "en": "The sample she was talking about... Is that me?"
       }
      ],
      "else_steps": []
@@ -7753,10 +7753,10 @@
     {
      "do": "say",
      "speaker": "old_k",
-     "text": "妳們不要再叫她去那種會死人的地方了。……算我求妳。",
+     "text": "妳們不要再叫她去那種會死人的地方了。算我……，算我求妳。",
      "style": "whisper",
-     "ja": "もうあの子を、人が死ぬような所に行かせんでくれ。……このとおりだ、頼む。",
-     "en": "Don't send her to places where people get killed anymore. ...I'm begging you."
+     "ja": "もうあの子を、人が死ぬような所に行かせんでくれ。このとおり……、このとおりだ、頼む。",
+     "en": "Don't send her to places where people get killed anymore. I'm... I'm begging you."
     },
     {
      "do": "camera",
@@ -7839,10 +7839,10 @@
     {
      "do": "say",
      "speaker": "old_k",
-     "text": "對，她寫字都是這樣，一筆一筆慢慢寫。……她有來過這裡？",
+     "text": "對，她寫字都是這樣，一筆一筆慢慢寫。她有來過這裡？",
      "style": "whisper",
-     "ja": "ああ、あの子の字だ。いつも一画ずつ、ゆっくり書く。……ここに来たのか？",
-     "en": "Yes, that's how she writes. Slowly, one stroke at a time. ...She was here?"
+     "ja": "ああ、あの子の字だ。いつも一画ずつ、ゆっくり書く。ここに来たのか？",
+     "en": "Yes, that's how she writes. Slowly, one stroke at a time. She was here?"
     },
     {
      "do": "move",
@@ -7977,20 +7977,20 @@
     {
      "do": "say",
      "speaker": "lamp",
-     "text": "……凜，他沒有說他為什麼要這樣做。",
-     "ja": "……凛。なんでそんなことをしたのかは、言ってなかったよ。",
-     "en": "...Rin, he didn't say why he did it."
+     "text": "凜，他沒有說他為什麼要這樣做。",
+     "ja": "凛。なんでそんなことをしたのかは、言ってなかったよ。",
+     "en": "Rin, he didn't say why he did it."
     },
     {
      "do": "say",
      "speaker": "rin",
-     "text": "嗯。……你有筆嗎？啊，我自己有帶。",
-     "ja": "うん。……ペン持ってる？　あ、自分のがあった。",
-     "en": "Yeah. ...Do you have a pen? Oh, I've got one."
+     "text": "嗯。你有筆嗎？啊，我自己有帶。",
+     "ja": "うん。ペン持ってる？　あ、自分のがあった。",
+     "en": "Yeah. Do you have a pen? Oh, I've got one."
     },
     {
      "do": "choice",
-     "text": "嗯。……你有筆嗎？啊，我自己有帶。",
+     "text": "嗯。你有筆嗎？啊，我自己有帶。",
      "default": "later",
      "options": [
       {
@@ -8013,8 +8013,8 @@
        "explanation_en": "Come back to the waiting area later to write it down."
       }
      ],
-     "ja": "うん。……ペン持ってる？　あ、自分のがあった。",
-     "en": "Yeah. ...Do you have a pen? Oh, I've got one."
+     "ja": "うん。ペン持ってる？　あ、自分のがあった。",
+     "en": "Yeah. Do you have a pen? Oh, I've got one."
     }
    ],
    "pose_policy": "supported",
@@ -8211,9 +8211,9 @@
     {
      "do": "say",
      "speaker": "lamp",
-     "text": "從這邊搭邊緣電梯，下去就是廣場了。……妳還好嗎？",
-     "ja": "ここから端のエレベーターで下りれば広場だよ。……大丈夫？",
-     "en": "Take the edge elevator down from here and you'll be at the plaza. ...Are you okay?"
+     "text": "從這邊搭邊緣電梯，下去就是廣場了。妳還好嗎？",
+     "ja": "ここから端のエレベーターで下りれば広場だよ。大丈夫？",
+     "en": "Take the edge elevator down from here and you'll be at the plaza. Are you okay?"
     },
     {
      "do": "say",
@@ -8225,9 +8225,9 @@
     {
      "do": "say",
      "speaker": "lamp",
-     "text": "有，妳有帶。……我們先回去吃飯吧，他應該煮好了。",
-     "ja": "うん、持ってるよ。……先に帰ってごはんにしよう。もうできてるはずだよ。",
-     "en": "Yeah, you've got it. ...Let's go home and eat first. He should have dinner ready by now."
+     "text": "有，妳有帶。我們先回去吃飯吧，他應該煮好了。",
+     "ja": "うん、持ってるよ。先に帰ってごはんにしよう。もうできてるはずだよ。",
+     "en": "Yeah, you've got it. Let's go home and eat first. He should have dinner ready by now."
     }
    ],
    "overlay": true,
@@ -8422,9 +8422,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "……你今天寫的字怎麼抖成這樣。",
-     "ja": "……今日の字、すごく震えてるね。",
-     "en": "...Your handwriting's so shaky today."
+     "text": "你今天寫的字怎麼抖成這樣。",
+     "ja": "今日の字、すごく震えてるね。",
+     "en": "Your handwriting's so shaky today."
     },
     {
      "do": "say",
@@ -8985,9 +8985,9 @@
     {
      "do": "say",
      "speaker": "old_k",
-     "text": "好好好，我有在吃啦。……妳等一下頭髮要擦乾喔。",
-     "ja": "わかった、わかった、食ってるよ。……後でちゃんと髪を乾かせよ。",
-     "en": "All right, all right, I'm eating. ...Dry your hair properly after this, okay?"
+     "text": "好好好，我有在吃啦。妳等一下頭髮要擦乾喔。",
+     "ja": "わかった、わかった、食ってるよ。後でちゃんと髪を乾かせよ。",
+     "en": "All right, all right, I'm eating. Dry your hair properly after this, okay?"
     },
     {
      "do": "reach",
@@ -9144,9 +9144,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "……他以前不會寫這種牌子。",
-     "ja": "……前は、こんな札書かなかったのに。",
-     "en": "...He never used to write cards like this."
+     "text": "他以前不會寫這種牌子。",
+     "ja": "前は、こんな札書かなかったのに。",
+     "en": "He never used to write cards like this."
     }
    ],
    "overlay": true
@@ -9157,9 +9157,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "……今天的飯很好吃。",
-     "ja": "……今日のごはん、おいしい。",
-     "en": "...Dinner's really good today."
+     "text": "今天的飯很好吃。",
+     "ja": "今日のごはん、おいしい。",
+     "en": "Dinner's really good today."
     }
    ],
    "overlay": true,
@@ -9238,9 +9238,9 @@
     {
      "do": "say",
      "speaker": "egret",
-     "text": "……講什麼轉存，又不是在存錢。他們一定把那八個人記在另外一本帳上，我們去把那本找出來。",
-     "ja": "……何が移管だい、荷物じゃあるまいし。その八人は、きっと別の帳簿に載ってるんだ。そいつを探しに行くよ。",
-     "en": "...\"Transferred\"? They're people, not money. I'll bet those eight are in a different ledger. Let's go find it."
+     "text": "講什麼轉存，又不是在存錢。他們一定把那八個人記在另外一本帳上，我們去把那本找出來。",
+     "ja": "何が移管だい、荷物じゃあるまいし。その八人は、きっと別の帳簿に載ってるんだ。そいつを探しに行くよ。",
+     "en": "\"Transferred\"? They're people, not money. I'll bet those eight are in a different ledger. Let's go find it."
     },
     {
      "do": "say",
@@ -9350,9 +9350,9 @@
     {
      "do": "say",
      "speaker": "egret",
-     "text": "妳聲音聽起來怪怪的。……沒關係，等妳想講的時候再跟我講。",
-     "ja": "声がなんだか変だよ。……いいさ、話したくなったら話しな。",
-     "en": "You sound a little off. ...It's all right. Tell me when you feel like it."
+     "text": "妳聲音聽起來怪怪的。沒關係，等妳想講的時候再跟我講。",
+     "ja": "声がなんだか変だよ。いいさ、話したくなったら話しな。",
+     "en": "You sound a little off. It's all right. Tell me when you feel like it."
     }
    ],
    "overlay": true,
@@ -9385,13 +9385,13 @@
     {
      "do": "say",
      "speaker": "egret",
-     "text": "我要看的人就在那裡。……我也想帶妳去給她看看。",
-     "ja": "会いに行く相手が、そこにいるんだ。……あんたのことも、会わせたくてね。",
-     "en": "The person I go to see is there. ...I'd like her to meet you, too."
+     "text": "我要看的人就在那裡。我也想帶妳去給她看看。",
+     "ja": "会いに行く相手が、そこにいるんだ。あんたのことも、会わせたくてね。",
+     "en": "The person I go to see is there. I'd like her to meet you, too."
     },
     {
      "do": "choice",
-     "text": "我要看的人就在那裡。……我也想帶妳去給她看看。",
+     "text": "我要看的人就在那裡。我也想帶妳去給她看看。",
      "default": "later",
      "options": [
       {
@@ -9414,8 +9414,8 @@
        "explanation_en": "Call her again when you're ready to say yes."
       }
      ],
-     "ja": "会いに行く相手が、そこにいるんだ。……あんたのことも、会わせたくてね。",
-     "en": "The person I go to see is there. ...I'd like her to meet you, too."
+     "ja": "会いに行く相手が、そこにいるんだ。あんたのことも、会わせたくてね。",
+     "en": "The person I go to see is there. I'd like her to meet you, too."
     }
    ],
    "overlay": true,
@@ -11412,10 +11412,10 @@
     {
      "kind": "line",
      "speaker": "lamp",
-     "text": "歡迎回來。……沒事，妳在亭子裡。",
+     "text": "歡迎回來。沒事，妳在亭子裡。",
      "time": 1.8,
-     "ja": "おかえり。……大丈夫、電話ボックスの中だよ。",
-     "en": "Welcome back. ...It's okay, you're in the booth."
+     "ja": "おかえり。大丈夫、電話ボックスの中だよ。",
+     "en": "Welcome back. It's okay, you're in the booth."
     },
     {
      "kind": "status",

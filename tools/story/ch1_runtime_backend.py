@@ -102,7 +102,7 @@ CHAPTER_EXTRA = {
 DEATH_SEQUENCES = [
     {"min_deaths": 1, "skippable": False, "steps": [
         {"kind": "line", "speaker": "voice", "text": "再來一次，沒關係。", "time": 2.2},
-        {"kind": "line", "speaker": "lamp", "text": "歡迎回來。……沒事，妳在亭子裡。", "time": 1.8},
+        {"kind": "line", "speaker": "lamp", "text": "歡迎回來。沒事，妳在亭子裡。", "time": 1.8},
         {"kind": "status", "text": "復原完成，復原費已從身上的信用點扣除。", "time": 1.6},
         {"kind": "card", "time": 2.4}]},
     {"min_deaths": 2, "skippable": False, "steps": [

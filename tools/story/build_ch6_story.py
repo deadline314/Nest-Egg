@@ -65,11 +65,11 @@ def build_spec():
     source.add(OFFER, "6.01", steps=ch6_plaza_speaker.offer_steps(
         say,
         names=(("su", "這幾位的家人還在找他們，我今天再念一次名字。"), ("su", "陳海生、周美蘭、林兆安，你們的家人有來找過你們。")),
-        recognise=("rin", "……這個聲音，我好像在哪裡聽過。"),
+        recognise=("rin", "這個聲音我好像在哪裡聽過。"),
         lamp=(("lamp", "之前在打聽帳本的人就是她。妳說要給大家看，我就去聯絡她了。"),
               ("lamp", "店裡那邊我也有幫妳聽著。老K已經睡著了，還在打呼，妳放心。")),
         offer=(("su", "我是蘇。橋頭現在積水四公分，風從東邊來。妳到橋頭等白燈亮，我會把高架放下來。"),
-               ("rin", "帳本我有帶在身上。……我們是要搭貨梯上去嗎？")),
+               ("rin", "帳本我有帶在身上。我們是要搭貨梯上去嗎？")),
     ), when=ready, options=(
         Option("follow", "從貨梯上高架。", AGREEMENT, "打開廣場的維修貨梯。"),
         Option("leave", "先留在廣場。", None, "之後可以再回喇叭這邊。"),
@@ -85,7 +85,7 @@ def build_spec():
         ("label", "前庭還沒有電。街邊那條線有電，備用中繼是另外一條。"),
     ), mode="animated")
     source.add(GAUGE_READ, "6.01", (
-        ("rin", "水都淹到第一格上面了。……泵房根本沒有在抽水。"),
+        ("rin", "水都淹到第一格上面了。泵房根本沒有在抽水。"),
     ), when=all_of(flag(WITNESS), negate(flag(GAUGE))), mode="animated",
         completion=(set_flag(GAUGE),))
     source.add("ch6_t_yard_gauge_revisit", "6.01", (

@@ -192,10 +192,10 @@
     {
      "kind": "line",
      "speaker": "lamp",
-     "text": "歡迎回來。……沒事，妳在亭子裡。",
+     "text": "歡迎回來。沒事，妳在亭子裡。",
      "time": 1.8,
-     "ja": "おかえり。……大丈夫、電話ボックスの中だよ。",
-     "en": "Welcome back. ...It's okay, you're in the booth."
+     "ja": "おかえり。大丈夫、電話ボックスの中だよ。",
+     "en": "Welcome back. It's okay, you're in the booth."
     },
     {
      "kind": "status",
@@ -2234,9 +2234,9 @@
     },
     {
      "speaker": "lamp",
-     "text": "嗯。水漲滿之後門才會打開。……就是，妳要先死一次。",
-     "ja": "うん。水がいっぱいになったら扉が開くよ。……つまり、先に一回死なないとだめ。",
-     "en": "Yeah. Once the pit's full, the gate opens. So... you have to die first."
+     "text": "嗯。水漲滿之後門才會打開。就是……，妳要先死一次。",
+     "ja": "うん。水がいっぱいになったら扉が開くよ。つまり……、先に一回死なないとだめ。",
+     "en": "Yeah. Once the pit's full, the gate opens. So, um... you have to die first."
     }
    ],
    "freeze": true
@@ -2282,9 +2282,9 @@
    "lines": [
     {
      "speaker": "lamp",
-     "text": "歡迎回來。……錢扣了。",
-     "ja": "おかえり。……お金、引かれたよ。",
-     "en": "Welcome back. ...They took the fee."
+     "text": "歡迎回來。錢扣掉了。",
+     "ja": "おかえり。お金、引かれたよ。",
+     "en": "Welcome back. They took the fee."
     }
    ]
   },
@@ -3849,9 +3849,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "你有多久沒曬到太陽了？……那一成我會照樣給你，你不要把我的保單停掉。",
-     "ja": "最後に日に当たったの、いつだよ？　……一割はちゃんと渡すから、保険は切るなよ。",
-     "en": "When's the last time you saw the sun? ...You'll get your ten percent. Just don't let my policy lapse.",
+     "text": "你有多久沒曬到太陽了？那一成我會照樣給你，你不要把我的保單停掉。",
+     "ja": "最後に日に当たったの、いつだよ？　一割はちゃんと渡すから、保険は切るなよ。",
+     "en": "When's the last time you saw the sun? You'll get your ten percent. Just don't let my policy lapse.",
      "mood": "relaxed"
     },
     {
@@ -4729,9 +4729,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "鉤子都被扣走了，他要拿什麼去賠？",
-     "ja": "これ取られたら、どうやって稼いで返すの。",
-     "en": "How's he supposed to pay them back without this?"
+     "text": "沒有鉤子，他明天要怎麼上班？",
+     "ja": "鉤がないと、明日どうやって仕事するんだろう。",
+     "en": "How's he supposed to work tomorrow without his hook?"
     }
    ],
    "overlay": true
@@ -5266,9 +5266,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "……有什麼熱的可以喝？",
-     "ja": "……何か温かいもの、ある？",
-     "en": "...Got anything hot to drink?"
+     "text": "有什麼熱的可以喝？",
+     "ja": "何か温かいもの、ある？",
+     "en": "Got anything hot to drink?"
     }
    ],
    "pose_policy": "supported"
@@ -5384,9 +5384,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "……有什麼熱的可以喝？",
-     "ja": "……何か温かいもの、ある？",
-     "en": "...Got anything hot to drink?"
+     "text": "有什麼熱的可以喝？",
+     "ja": "何か温かいもの、ある？",
+     "en": "Got anything hot to drink?"
     }
    ],
    "pose_policy": "supported"
@@ -7591,9 +7591,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "……湯還可以。",
-     "ja": "……スープは悪くなかった。",
-     "en": "...The soup was all right.",
+     "text": "湯還可以。",
+     "ja": "スープは悪くなかった。",
+     "en": "The soup was all right.",
      "mood": "relaxed"
     },
     {
@@ -7650,9 +7650,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "……我錢不夠，明天才會拿到錢。",
-     "ja": "……足りない。金が入るのは明日だ。",
-     "en": "...I'm short. I don't get my money till tomorrow.",
+     "text": "我錢不夠，明天才會拿到錢。",
+     "ja": "足りない。金が入るのは明日だ。",
+     "en": "I'm short. I don't get my money till tomorrow.",
      "mood": "troubled"
     },
     {
@@ -9041,9 +9041,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "有點太甜了。……還有湯嗎？",
-     "ja": "甘すぎ。……スープ、まだある？",
-     "en": "It's kind of too sweet. ...Is there any soup left?",
+     "text": "有點太甜了。那還有湯嗎？",
+     "ja": "甘すぎ。スープ、まだある？",
+     "en": "It's kind of too sweet. Is there any soup left?",
      "mood": "relaxed"
     }
    ],
@@ -9143,9 +9143,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "……妳住哪？",
-     "ja": "……家、どこ？",
-     "en": "...Where do you live?"
+     "text": "妳住在哪裡？",
+     "ja": "家、どこ？",
+     "en": "Where do you live?"
     },
     {
      "do": "wait",
@@ -9194,9 +9194,9 @@
     {
      "do": "say",
      "speaker": "ali",
-     "text": "那就有事的時候順便來。",
-     "ja": "じゃあ、用のついでに来て。",
-     "en": "Then come by on your way there.",
+     "text": "那妳肚子餓了就過來。",
+     "ja": "じゃあ、おなかがすいたらおいで。",
+     "en": "Then come over when you're hungry.",
      "mood": "relaxed"
     },
     {
@@ -10157,9 +10157,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "……剛剛啊。火是我關的。",
-     "ja": "……さっきだよ。火を止めたの、私だろ。",
-     "en": "...Just now. I'm the one who turned the stove off.",
+     "text": "剛剛啊。火是我關的。",
+     "ja": "さっきだよ。火を止めたの、私だろ。",
+     "en": "Just now. I'm the one who turned the stove off.",
      "mood": "troubled"
     },
     {
@@ -11231,9 +11231,9 @@
     },
     {
      "speaker": "old_k",
-     "text": "那個人每次都彈得很大聲，吵死了。……留著啦，又不佔位子。",
-     "ja": "弾いてたやつがな、うるさくてかなわんかった。……置いとけ、場所も取らん。",
-     "en": "The fellow who played it was loud. Drove me up the wall. ...Leave it. It doesn't take up any room."
+     "text": "那個人每次都彈得很大聲，吵死了。留著啦，又不佔位子。",
+     "ja": "弾いてたやつがな、うるさくてかなわんかった。置いとけ、場所も取らん。",
+     "en": "The fellow who played it was loud. Drove me up the wall. Leave it. It doesn't take up any room."
     }
    ],
    "when": {
@@ -11353,9 +11353,9 @@
     },
     {
      "speaker": "old_k",
-     "text": "這個不賣的。……妳也不要往裡面丟錢喔，那不是存錢筒。",
-     "ja": "これは売らん。……金を入れるなよ、貯金箱じゃないんだ。",
-     "en": "Not for sale. ...And don't go dropping money in it. It's not a piggy bank.",
+     "text": "這個不賣的。妳也不要往裡面丟錢喔，那不是存錢筒。",
+     "ja": "これは売らん。金を入れるなよ、貯金箱じゃないんだ。",
+     "en": "Not for sale. And don't go dropping money in it. It's not a piggy bank.",
      "mood": "troubled"
     }
    ],
@@ -11677,9 +11677,9 @@
     {
      "do": "say",
      "speaker": "lamp",
-     "text": "喔。……好。",
-     "ja": "あ。……うん。",
-     "en": "Oh. ...Okay."
+     "text": "喔……，好。",
+     "ja": "あ……、うん。",
+     "en": "Oh... Okay."
     }
    ],
    "when": {
@@ -12008,9 +12008,9 @@
     {
      "do": "say",
      "speaker": "lamp",
-     "text": "欸，那是人家的。……算了，當我沒看到。",
-     "ja": "ちょっと、人のだよそれ。……いいや、見なかったことにする。",
-     "en": "Hey, that's somebody's. ...Never mind. I didn't see that."
+     "text": "欸，那是人家的。算了，當我沒看到。",
+     "ja": "ちょっと、人のだよそれ。いいや、見なかったことにする。",
+     "en": "Hey, that's somebody's. Never mind. I didn't see that."
     },
     {
      "do": "reach",
@@ -12935,9 +12935,9 @@
     },
     {
      "speaker": "old_k",
-     "text": "燈拿過來一點。……天線斷掉了，裡面沒有壞喔。",
-     "ja": "明かりをもう少しこっちへ。……アンテナは折れてるが、中は無事だぞ。",
-     "en": "Bring the lamp closer. ...The antenna's snapped, but the inside's fine."
+     "text": "燈拿過來一點。天線斷掉了，可是裡面沒有壞喔。",
+     "ja": "明かりをもう少しこっちへ。アンテナは折れてるが、中は無事だぞ。",
+     "en": "Bring the lamp closer. The antenna's snapped, but the inside's fine."
     }
    ]
   },
@@ -13061,9 +13061,9 @@
     },
     {
      "speaker": "rin",
-     "text": "……我等一下遇到再講。",
-     "ja": "……会ったら言う。",
-     "en": "...I'll tell her when I see her.",
+     "text": "我等一下遇到再講。",
+     "ja": "会ったら言う。",
+     "en": "I'll tell her when I see her.",
      "mood": "troubled"
     }
    ]
@@ -13186,7 +13186,7 @@
     {
      "speaker": "flyer",
      "text": "紅的啊。算了，我再去上面找一次。",
-     "ja": "赤いの。……いいや、もう一回上を見てくる。",
+     "ja": "赤いの。いいや、もう一回上を見てくる。",
      "en": "Red. Never mind, I'll go look up there again."
     }
    ]

@@ -100,7 +100,7 @@ def install_gatekeeper(source, dispatch, item):
         ("rin", "這是你的午飯，芷姐叫我拿來的。還熱熱的，你快吃。"),
         ("janus", "不好意思，我現在在值班，不能吃東西。"),
         ("zhi", "老賈，你今天不用上班，先吃飯。"),
-        ("janus", "……謝謝妳們。湯匙放在我右邊就好。"),
+        ("janus", "謝謝妳們。湯匙放在我右邊就好。"),
         ), when=all_of(flag("ch3_janus_aftercare_done"), item(JIA_BOWL), negate(flag(JIA_FED))), mode="animated",
         completion=(transfer(JIA_BOWL, "gatekeeper"), set_flag(JIA_FED)))
 

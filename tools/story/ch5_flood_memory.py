@@ -107,7 +107,7 @@ FIRST_HALF = {"do": "part", "done": HALF, "steps": [
     *_walk_stage(START, True),
     {"do": "play", "game": "flood_carry", "id": "old_k", "to": HALFWAY, "depth": [9, 20], "clock": 240,
      "surges": [_at(x) for x in SURGES[0]], "text": "揹凜回當舖。", "title": "復原時限", "prompt": "抓住繩子", "sub": "把她往上托",
-     "steps": [_line("凜。……妳有聽到嗎？", START - 20),
+     "steps": [_line("凜，妳有聽到嗎？", START - 20),
                _line("復原館沒有人了，還好我店裡有一台。", _at(705)),
                _line("水退了我再回去找妳爸媽。妳先跟我回店裡。", _at(585))]},
 ]}
@@ -195,7 +195,7 @@ def _chair_scene() -> tuple:
         wait(0.4),
         say("rin", "後來我也沒再問。"),
         wait(0.9), sfx("step_wood", -14), wait(0.5), sfx("step_wood", -12), wait(0.5), sfx("step_wood", -10), wait(0.6),
-        say("rin", "……他下來了。"),
+        say("rin", "他下來了。"),
         wait(0.5), fade(1.0, 1.0),
     )
 
@@ -203,7 +203,7 @@ def _chair_scene() -> tuple:
 def install(source, dispatch, chapter):
     source.bindings[CHIP] = Binding("object", chapter, f"res://data/npcs/ch5_{CHIP}.tres")
     dispatch[CHIP] = ["ch5_t_flood_chair_first", "ch5_t_flood_revisit", SCENE]
-    source.add("ch5_t_flood_chair_first", "5.07", (("rin", "讀片機。……先看那張椅子。"),),
+    source.add("ch5_t_flood_chair_first", "5.07", (("rin", "是讀片機。我先看那張椅子好了。"),),
                when=negate(flag(CONFIRMED)), mode="animated")
     source.add("ch5_t_flood_revisit", "5.07", (("rin", "看一次就夠了。"),), when=flag(SEEN), mode="animated")
     source.add(SCENE, "5.07", steps=(FIRST_HALF, SECOND_HALF, *_chair_scene()), when=flag(CONFIRMED), mode="animated",
