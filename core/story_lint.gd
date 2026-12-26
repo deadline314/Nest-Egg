@@ -254,7 +254,7 @@ static func readability(text: String, where: String, mode := "text", bark := fal
 ## 句號、問號、驚嘆號後面又接「……」。
 static func pauses_after_sentence(text: String) -> bool:
 	if _late_pause == null:
-		_late_pause = RegEx.create_from_string("[。！？!?][」』]?\\s*…")
+		_late_pause = RegEx.create_from_string("[^。！？!?][。！？!?]{1,2}[」』]?\\s*…")
 	return _late_pause.search(text) != null
 
 
