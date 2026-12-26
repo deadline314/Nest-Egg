@@ -70,10 +70,12 @@ var _window_sound_done := false
 var _swing_sound_pending := false
 ## Reused until the first damaging contact is dispatched. LIGHT reactions also share that first pause.
 var _first_contact_targets: Array[Node] = []
-## 按住招式（MeleeSet.hold）：這一招是不是按住招式、模式（charge 蓄力／sustain 持續／repeat 重複）、
+## 按住招式（MeleeSet.hold）：這一招是不是按住招式、模式（charge 蓄力／sustain 持續／repeat 重複／grab 捲住）、
 ## 蓄滿了沒有、持續模式下一次判定的時間。
 var hold_mode := ""
 var charged := false
+## 這次按住已經捲過一次（grab）：放開再按才會再捲。
+var _hold_spent := false
 var _sustain_tick := 0.0
 var dash_link_left := 0.0
 ## 這次離地已經托過一次（lift）；落地才恢復，不能靠連揮停在空中。
@@ -168,11 +170,8 @@ func pose_progress() -> float:
 		Phase.ACTIVE:
 			var active := maxf(0.001, float(attack["active"]))
 			if hold_mode == "sustain" and time > active:
-				# 持續中：鞭子在出招段來回甩（loop），戰戟停在出招段的 hold_at（把戟頭頂在前面）。
-				var spec := set_in_use.hold()
-				if bool(spec.get("loop", false)):
-					return POSE_ACTIVE_FROM + pingpong(time / active, 1.0) * (POSE_RECOVERY_FROM - POSE_ACTIVE_FROM)
-				return clampf(float(spec.get("hold_at", POSE_RECOVERY_FROM)), POSE_ACTIVE_FROM, POSE_RECOVERY_FROM)
+				# 持續中：停在出招段的 hold_at（戰戟把戟頭頂在前面）。
+				return clampf(float(set_in_use.hold().get("hold_at", POSE_RECOVERY_FROM)), POSE_ACTIVE_FROM, POSE_RECOVERY_FROM)
 			return POSE_ACTIVE_FROM + clampf(time / active, 0.0, 1.0) * (POSE_RECOVERY_FROM - POSE_ACTIVE_FROM)
 		Phase.RECOVERY:
 			return lerpf(_recovery_pose_from, 1.0, clampf(time / maxf(0.001, float(attack["recovery"])), 0.0, 1.0))
@@ -322,7 +321,7 @@ func _is_airborne() -> bool:
 ## 拿著近戰武器按住：第一招打完還按著，就接這把武器的按住招式（蓄力、持續或重複）；
 ## 沒有按住招式的組照舊重複第一招。按住招式自己一條連段，不會跳到第二段以後。
 func handle_held() -> void:
-	if phase != Phase.NONE or not is_held():
+	if phase != Phase.NONE or _hold_spent or not is_held():
 		return
 	if _is_airborne() and not _entry_move().is_empty():
 		return  # 空中招要自己按，按著不放不會在空中蓄力或連揮
@@ -345,13 +344,14 @@ func start_hold() -> bool:
 	if spec.is_empty():
 		return false
 	var id := str(spec["attack"])
-	chain = [id]
+	chain = [id, str(spec["release"])] if spec.has("release") else [id]
 	index = -1
 	paid_tail = ""
 	set_in_use = next_set
 	if not start_attack(true):
 		return false
 	hold_mode = str(spec["mode"])
+	_hold_spent = hold_mode == "grab"
 	return true
 
 ## 近戰鍵：附近有破防敵人時發動終結技，否則進入連段斬擊（前搖、出招、收招；預設連段輕、輕、重，近戰武器用自己的連段）。
@@ -399,7 +399,7 @@ func start_attack(continue_combo: bool, entry := "") -> bool:
 	if not is_finite(cost) or cost < 0.0 or cost > host.guard or (cost > 0.0 and host._guard_lockout_left > 0.0):
 		end(false)
 		return false
-	if weapon != null and weapon.is_melee() and not _spend_charge(weapon):
+	if weapon != null and weapon.is_melee() and not def.get("yank", false) and not _spend_charge(weapon):  # 拉的電在捲住時付過了
 		end(false)
 		return false
 	if host.loadout.active_weapon() != weapon:
@@ -473,6 +473,8 @@ func _spend_charge(weapon: WeaponData) -> bool:
 func tick(delta: float) -> void:
 	cooldown_left = maxf(0.0, cooldown_left - delta)
 	dash_link_left = maxf(0.0, dash_link_left - delta)
+	if _hold_spent and not is_held():
+		_hold_spent = false
 	if host.is_on_floor():
 		_air_lift_used = false
 	_tick_phase(delta)
@@ -501,7 +503,7 @@ func _tick_phase(delta: float) -> void:
 			_advance_hit_windows(time - delta)
 			if phase != Phase.ACTIVE:
 				return  # 打中後開始對話或被中斷，這一招已經清掉
-			if _keep_sustaining(delta):
+			if _keep_sustaining(delta) or _keep_gripping():
 				return
 			if time >= float(attack["active"]):
 				if _uses_visible_contact():
@@ -585,12 +587,22 @@ func _strike() -> void:
 		return
 	if def.get("coil", false) and not foe_ahead(float(def["range"])):
 		landed = host.whip_catch.wrap_thing(_chest(), direction(def), float(def["range"]))
-	if not def.get("coil", false) and not def.get("yank", false):  # 捲住和拉不是抽，鞭梢不爆響
-		MeleeFx.swing(_chest(), direction(def), float(def["range"]), color_of(def), str((def["trail"] as Dictionary).get("style", "arc")) == "lash")
+	_show_swing(def)
 	_advance_hit_windows(-1.0)
 	_swing_sound_pending = true
 	if not _uses_visible_contact():
 		_finish_swing_sound()
+
+
+func _show_swing(def: Dictionary) -> void:
+	if def.get("coil", false) or def.get("yank", false):
+		return  # 捲住和拉不是抽，鞭梢不爆響
+	if not _is_lash(def) or not foe_ahead(float(def["range"])):  # 前面有人就在他身上炸（命中的特效），不在他背後的空中
+		MeleeFx.swing(_chest(), direction(def), float(def["range"]), color_of(def), _is_lash(def))
+
+
+static func _is_lash(def: Dictionary) -> bool:
+	return str((def["trail"] as Dictionary).get("style", "arc")) == "lash"
 
 
 ## Visible contact can arrive later in the original active window. Choose the
@@ -645,6 +657,17 @@ func _keep_sustaining(delta: float) -> bool:
 		else:
 			_sustain_contact()
 	visual_left = maxf(visual_left, 0.05)
+	return true
+
+
+## 捲著不放（grab）：捲到東西而且還按著，就一直拉緊；放開、按滿 hold.max 秒或離得太遠就接著拉。沒捲到就照常收回來。
+func _keep_gripping() -> bool:
+	if hold_mode != "grab" or time < float(attack["active"]) or not host.whip_catch.is_wrapped():
+		return false
+	if is_held() and time < float(attack["active"]) + float(set_in_use.hold()["max"]) and host.whip_catch.stays_tight(float(attack["range"])):
+		visual_left = maxf(visual_left, 0.05)
+		return true
+	start_attack(true)
 	return true
 
 
@@ -725,7 +748,7 @@ func _strike_wall() -> void:
 	InputBindings.vibrate(0.2, 0.25, 0.07)
 
 
-## A sustained loop can be released at any point in its stroke. Continue from
+## A sustained move can be released at any point in its stroke. Continue from
 ## the pose just published, while keeping the original recovery duration.
 func _enter_recovery() -> void:
 	_recovery_pose_from = pose_progress()
@@ -766,6 +789,10 @@ func _resolve_hit_windows(previous_time: float, current_time: float) -> void:
 		opened = true
 		if hit_window > 0:
 			hit_ids.clear()
+			if _is_lash(attack):  # 又抽一下：鞭梢再爆一次
+				_show_swing(attack)
+				_finish_swing_sound()
+				_swing_sound_pending = true
 		_window_sound_done = false
 		if hit_window == 0:
 			_sweep_scenery()  # 要在命中之前：打中可能開始對話、把這一招清掉
@@ -876,6 +903,8 @@ func hit_pass() -> void:
 			# 刺擊停在身上，火花從傷口往回噴，不會像尖端又從背後穿出來
 			var share := float(grip.get("sparks", 1.0)) if struck == null or HitFeedback.throws_sparks(surface) else 0.0
 			MeleeFx.hit(shown, direction(def) * (1.0 if entered == contact else -1.0), color_of(def), StringName(str(def["impact_fx"])), heavy, share, marks)
+			if heavy and _is_lash(def):
+				MeleeFx.crack(shown, direction(def), color_of(def))
 			var cloth := struck.skin_color(info) if struck != null and surface == HitFeedback.CLOTH else HitFeedback.PLAIN_CLOTH
 			if marks:
 				MeleeMark.leave(set_in_use.mark(), struck, entered, held_direction(def), direction(def), surface, color_of(def), cloth)

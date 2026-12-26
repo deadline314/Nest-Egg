@@ -176,7 +176,7 @@ func _trace(weapon: WeaponData, set: MeleeSet, id: String) -> Dictionary:
 	summary["weapon"] = weapon.id
 	summary["move"] = id
 	summary["problems"] = MeleeMotionChecks.problems(summary, MeleeMove.hits(attack).size(), MeleeMove.hands(attack) == 2, 0.0 if attack.get("yank", false) else float(attack["range"]),
-			bool(set.hold().get("loop", false)) and str(set.hold().get("attack", "")) == id)
+			str((attack["trail"] as Dictionary).get("style")) == "lash")
 	return {"summary": summary, "frames": frames}
 
 

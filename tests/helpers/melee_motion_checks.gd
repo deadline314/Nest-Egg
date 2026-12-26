@@ -274,8 +274,8 @@ static func path_stops(attack: Dictionary) -> int:
 
 ## 不合格的項目（空的＝通過）。hits 是這一招的判定段數（多段攻擊每段之間收手再刺是設計，不算停住再走）。
 ## hit_range 0：這一招不是揮過去打到的（鞭子的「拉」：鞭梢早就纏在對方身上），不量打多遠、鞭梢哪一段最快。
-## loop：按住時在出招段來回播的招式（鞭的 orbit），來回折返一次是設計。
-static func problems(summary: Dictionary, hits: int, two_handed: bool, hit_range := 0.0, loop := false) -> PackedStringArray:
+## whips：鞭子一招抽好幾下時，鞭梢每多抽一下就要折返一次，是設計。
+static func problems(summary: Dictionary, hits: int, two_handed: bool, hit_range := 0.0, whips := false) -> PackedStringArray:
 	var out := PackedStringArray()
 	var reach := float(summary.get("reach", 0.0))
 	if int(summary.get("zigzags", 0)) > LIMITS["zigzags"]:
@@ -287,9 +287,9 @@ static func problems(summary: Dictionary, hits: int, two_handed: bool, hit_range
 	var rom: Dictionary = summary["rom"]
 	if hit_range > 0.0 and str(summary["tip_peak"]) != "active":
 		out.append("tip is fastest in %s, not while striking" % summary["tip_peak"])
-	if int(summary["tip_stalls"]) > maxi(0, hits - 1) + (1 if loop else 0):
+	if int(summary["tip_stalls"]) > maxi(0, hits - 1) * (2 if whips else 1):
 		out.append("tip stops and restarts %d times while striking" % summary["tip_stalls"])
-	if int(summary.get("path_stops", 0)) > maxi(0, hits - 1) + (1 if loop else 0):
+	if int(summary.get("path_stops", 0)) > maxi(0, hits - 1):
 		out.append("hand path stops and restarts %d times between the windup apex and contact" % summary["path_stops"])
 	if float(rom.get("hip", 0.0)) < LIMITS["hip_rom"]:
 		out.append("pelvis turns only %.1f°" % float(rom.get("hip", 0.0)))

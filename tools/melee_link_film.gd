@@ -1,7 +1,7 @@
 extends ScenarioBase
 ## 近戰連段的連續畫面（NE-237），要 Forward+ 原生視窗：
 ##   godot --path . res://tools/melee_link_film.tscn --fixed-fps 60 -- --out=<絕對資料夾> --weapon=blade [--combo]（只拍一套連段就結束）
-##   --catch：只拍鞭子連招的捲住與拉（NE-653）：瞄腳、手、頭各一套，再對太重的人與地上的鐵管各一套。
+##   --catch：只拍鞭子按住捲住、放開拉（NE-653）：瞄頭、手、腳各一次，再對太重的人與地上的鐵管各一次。
 ##   --guard：只拍格擋（NE-654）：架著挨押運手一棍 → 放開 → 下一棍完美格擋。他自己走近、自己揮，工具只按格擋。
 ## 一段實際操作（真的按鍵事件，不直接改招式）：連段打完 → 閃避 → 閃避接攻擊再接連段 → 起跳空中招 → 命中後換槍開火。
 ## 每個物理步存一張 <武器>/f0000.jpg；每一格在做什麼（招式、階段、人在不在地上）寫進 <武器>/steps.json。
@@ -96,7 +96,7 @@ func _run() -> void:
 	enemy.health.setup(999, 0.0)
 	await settle(60)
 	if _combo_only:
-		_hold_camera()
+		_hold_camera(30.0 if _weapon_id == "whip" else 0.0)
 	await _film(20)
 	for step in MeleeData.set_of(weapon).combo().size():
 		_tap(&"melee")
@@ -156,8 +156,9 @@ func _hold_camera(ahead := 0.0) -> void:
 
 
 ## 每一種結果各拍一套：[敵人（空的＝地上的鐵管）, 瞄準往下幾弧度]。
-const CATCHES := [["grunt", 0.55], ["grunt", 0.0], ["grunt", -0.2], ["ch2_escort", 0.15], ["collector_heavy", 0.15], ["", 0.0]]
+const CATCHES := [["grunt", -0.2], ["grunt", 0.0], ["grunt", 0.55], ["ch2_escort", 0.15], ["collector_heavy", 0.15], ["", 0.0]]
 const CATCH_STAND := 72.0
+const CATCH_HOLD := 24  # 捲住後拉緊幾格才放開
 
 
 func _run_catches() -> void:
@@ -184,10 +185,11 @@ func _run_catches() -> void:
 			foe = enemy
 		await settle(30)
 		await _film(6)
-		for step in 4:
-			_tap(&"melee")
-			await _film_until_open()
-		await _film(50)
+		Input.action_press(&"melee")
+		await _film_until(func() -> bool: return player.whip_catch.is_wrapped(), 90)
+		await _film(CATCH_HOLD)
+		Input.action_release(&"melee")
+		await _film(70)
 		foe.queue_free()
 		for node in level._entities.get_children():
 			if node is DroppedWeapon:

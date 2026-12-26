@@ -50,6 +50,7 @@ const WHIP_PULL_THROW := 0.24
 ## 目標點在前搖的這個比例就到達最遠點、之後停在那裡等鞭梢追上（鞭梢要花幾格才到，出招那一刻剛好到位；
 ## NE-533 從 0.75 延後到 0.9：鞭梢最快的一格落在伸直到位的出招段，不是越過頭頂的前搖）。
 const WHIP_ARRIVE := 0.9
+const WHIP_SIDE_LIFT := 0.13  # whip_arc "side" 經過身旁時稍微抬高，鞭身才不會在原地對折
 ## 招式進度裡「往後帶」結束、開始甩出去的時間點（前搖佔 0～0.4，出招 0.4～0.7）。
 const WHIP_THROW_AT := 0.16
 const WHIP_ACTIVE_FROM := 0.4
@@ -65,6 +66,7 @@ const WHIP_THROW_REACH := 74.0
 const WHIP_TAUT := 1.01
 const WHIP_TAUT_CHORD := 0.99
 const WHIP_GRIP_PULL := 0.9
+const WHIP_STRAIN := 0.998  # 長按捲住人：兩個人扯著，鞭身幾乎是直的
 const WHIP_COILS := 3
 const WHIP_COIL_NEAR := 5.0  # 鞭梢真的到了才畫圈
 ## 反擊的前幾成繞完半圈、到第幾成甩到最遠；圓心在胸口前面多遠。
@@ -438,7 +440,7 @@ func _step_whip(delta: float, player: Player, facing: int) -> void:
 	var rope := idle_length
 	var guard := player.melee.guard
 	_coil = Vector2.INF
-	_whip.max_taut = WHIP_TAUT_CHORD if is_instance_valid(player.whip_catch.snagged) else SoftWhip.MAX_TAUT
+	_whip.max_taut = WHIP_STRAIN if player.whip_catch.is_wrapped() else WHIP_TAUT_CHORD if is_instance_valid(player.whip_catch.snagged) else SoftWhip.MAX_TAUT
 	_whip.smear(guard.part == MeleeGuard.Part.COUNTER)
 	if guard.is_shown() and guard.part != MeleeGuard.Part.LOWER:
 		var at := _lash_point(guard, nozzle, player, facing)
@@ -449,10 +451,9 @@ func _step_whip(delta: float, player: Player, facing: int) -> void:
 		_whip.step(delta, nozzle, _direction, maxf(idle_length, nozzle.distance_to(at) * WHIP_SLACK), at, WHIP_LASH_PULL, WHIP_HOLD_DRAG if still or guard.part == MeleeGuard.Part.COUNTER else 0.0)
 		return
 	var progress := player.melee_pose_progress() if not player.melee_pose().is_empty() else -1.0
+	var swinging_back := false
 	if player.whip_catch.is_wrapped():  # 捲住了：繃在兩個人中間
-		_coil = player.whip_catch.snag_point()
-		_coil_axis = player.whip_catch.snag_axis()
-		_whip.step(delta, nozzle, _direction, nozzle.distance_to(_coil) * WHIP_TAUT, _coil, WHIP_GRIP_PULL, WHIP_HOLD_DRAG)
+		_strain(delta, player.whip_catch)
 		return
 	if progress >= 0.0 and progress < WHIP_ACTIVE_TO and not player._melee_attack.get("yank", false):
 		var attack: Dictionary = player._melee_attack
@@ -461,28 +462,67 @@ func _step_whip(delta: float, player: Player, facing: int) -> void:
 		var reach_point := chest + aim * float(attack["range"])
 		reach_point.y = minf(reach_point.y, _whip.floor_y)  # 往下瞄時鞭梢落在地上，不往地裡拉
 		var full := nozzle.distance_to(reach_point)
-		if progress >= WHIP_ACTIVE_FROM:
+		var aim_angle := Vector2(aim.x * facing, aim.y).angle()
+		var again := _again(attack, progress)
+		if again >= 0.0:
+			# 第二下：從最遠點往下繞回身後，再從下方抽出去，和第一下在身前交叉。
+			swinging_back = true
+			var back := smoothstep(0.0, WHIP_BACK_AT, again)
+			var out := smoothstep(WHIP_BACK_AT, 1.0, again)
+			var turn := lerpf(lerpf(aim_angle, WHIP_SWEEP_UNDER, back), aim_angle, out)
+			target = nozzle + Vector2(cos(turn) * facing, sin(turn)) * full * lerpf(lerpf(1.0, WHIP_BACK_SHARE, back), 1.0, out * out)
+			pull = WHIP_PULL_THROW
+		elif progress >= WHIP_ACTIVE_FROM:
 			target = reach_point
 			pull = WHIP_PULL_THROW
 		else:
 			# 目標點：先往後帶（垂著 → 身後略高，半徑短，鞭身拖在身後），再甩出去（過頭頂到前方，半徑最後才放長到要打的距離）。
 			# 以前半徑和角度一起放長，經過頭頂時鞭身整條豎直衝上天（NE-533）。
 			var u := progress / WHIP_ACTIVE_FROM
-			var aim_angle := Vector2(aim.x * facing, aim.y).angle()
 			var back := smoothstep(0.0, WHIP_BACK_AT, u)
 			# 招式資料 whip_arc "under"（反手）：往後帶到身後低處，再從下方甩到前方；預設 "over" 從頭頂甩。
 			# 從下方甩的路比較短，目標點到前搖結束才到位，鞭梢才不會在出招前就甩直。
-			var under := str(attack.get("whip_arc", "over")) == "under"
-			var throw := smoothstep(WHIP_BACK_AT, 1.0 if under else WHIP_ARRIVE, u)
+			var way := str(attack.get("whip_arc", "over"))
+			var under := way == "under"
+			var throw := smoothstep(WHIP_BACK_AT, WHIP_ARRIVE if way == "over" else 1.0, u)
 			var sweep := lerpf(lerpf(WHIP_SWEEP_FROM, WHIP_SWEEP_UNDER if under else WHIP_SWEEP_BACK, back),
 					aim_angle if under else WHIP_SWEEP_TO + aim_angle, throw)
+			if way == "side":  # 平著從身後直直抽到前面，不繞圈
+				sweep = lerpf(WHIP_SWEEP_FROM, WHIP_SWEEP_BACK, back)
 			var radius := lerpf(lerpf(idle_length, full * WHIP_BACK_SHARE, back), full, throw * throw * throw)
 			target = nozzle + Vector2(cos(sweep) * facing, sin(sweep)) * radius
+			if way == "side":
+				target = (nozzle + Vector2(cos(sweep) * facing, sin(sweep)) * full * WHIP_BACK_SHARE * back).lerp(reach_point, throw * throw)
+				target.y -= sin(throw * PI) * full * WHIP_SIDE_LIFT
 			pull = WHIP_PULL_BACK if u < WHIP_THROW_AT / WHIP_ACTIVE_FROM else lerpf(WHIP_PULL_BACK, WHIP_PULL_THROW,
 					smoothstep(WHIP_THROW_AT / WHIP_ACTIVE_FROM, 1.0, u))
 		rope = maxf(idle_length, nozzle.distance_to(target) * WHIP_SLACK)
-	var held := progress >= WHIP_HOLD_FROM and progress < WHIP_ACTIVE_TO
+	var held := progress >= WHIP_HOLD_FROM and progress < WHIP_ACTIVE_TO and not swinging_back
 	_whip.step(delta, nozzle, _direction, rope, target, pull, WHIP_HOLD_DRAG if held else 0.0)
+
+
+## 鞭身繃在握把和捲住的地方之間。
+func _strain(delta: float, holding: WhipCatch) -> void:
+	var nozzle := _origin + _direction * _tip
+	_coil = holding.snag_point()
+	_coil_axis = holding.snag_axis()
+	_whip.step(delta, nozzle, _direction, nozzle.distance_to(_coil) / WHIP_STRAIN, _coil, WHIP_GRIP_PULL, WHIP_HOLD_DRAG)
+
+
+## 命中停頓中（Fx 每個畫面影格）：被捲住的人已經開始變姿勢，鞭子跟著他，圈不會留在半空。
+func present_frozen(delta: float, holding: WhipCatch) -> void:
+	if _shown and _draws_whip() and holding.is_wrapped():
+		_strain(delta, holding)
+		queue_redraw()
+
+
+## 有兩段判定的招式：第一段結束到第二段開始之間走到哪裡（0～1）；不在這一段是 -1。
+func _again(attack: Dictionary, progress: float) -> float:
+	var hits := MeleeMove.hits(attack)
+	if hits.size() < 2 or progress < WHIP_ACTIVE_FROM:
+		return -1.0
+	var u := inverse_lerp(float(hits[0]["at"]) + float(hits[0]["length"]), float(hits[1]["at"]), (progress - WHIP_ACTIVE_FROM) / (WHIP_ACTIVE_TO - WHIP_ACTIVE_FROM) * float(attack["active"]))
+	return u if u >= 0.0 and u < 1.0 else -1.0
 
 
 ## 格擋的那一鞭鞭梢該在哪（NE-654）：甩直 → 捲住後繞半圈（人的話黏在他身上往回拉）→ 順勢丟出去。

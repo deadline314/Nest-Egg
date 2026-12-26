@@ -18,6 +18,9 @@ const YANK_FALL := 0.4
 enum Grip { NONE, HAND, FOOT, HEAD, BODY, THING }
 ## 捲住的人停多久（等著被拉）；拉到第幾成放開；腳、頭、身體被拉之後多久站得起來。
 const WRAP_STUN := 0.7
+const STUN_AGAIN := 24  # 按著不放時每幾個物理格再定住他一次
+## 走開到招式距離的幾倍就繃不住，直接拉。
+const STRETCH := 1.35
 const LET_GO := 0.64
 const DOWN := {Grip.FOOT: 1.5, Grip.HEAD: 1.3, Grip.BODY: 0.35}
 const DRAG_SPEED := Vector2(60.0, 148.0)  # 到 150 就會撞傷旁邊的人（LaunchedBody.HIT_SPEED）
@@ -131,6 +134,7 @@ func wrap(enemy: Enemy, way: Vector2) -> void:
 			_bone = &"hand_front"
 	if not enemy.data.is_boss:
 		enemy.stun(WRAP_STUN)
+		enemy.bound = true
 
 
 ## 前面沒有人時捲場景裡的東西：撿得起來的，或開關。中間隔著牆的不算。
@@ -162,6 +166,13 @@ func take_thing() -> bool:
 		(_thing as MechanismSwitch).toggle()
 	_release()
 	return true
+
+
+## 按著不放時每格問一次：還在鞭子的長度內就繼續定住他。
+func stays_tight(reach: float) -> bool:
+	if grip != Grip.THING and not snagged.data.is_boss and Engine.get_physics_frames() % STUN_AGAIN == 0:
+		snagged.stun(WRAP_STUN)
+	return snag_point().distance_to(_host.global_position) < reach * STRETCH
 
 
 func wrapped_box() -> Array[Hurtbox]:
@@ -201,6 +212,8 @@ func _tug() -> void:
 
 
 func _release() -> void:
+	if is_instance_valid(snagged):
+		snagged.bound = false
 	grip = Grip.NONE
 	_tug_tick = -1
 	_bone = &"hand_front"

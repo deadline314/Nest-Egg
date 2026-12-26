@@ -16,7 +16,7 @@ extends RefCounted
 ##   spin      整個人轉一圈（選用，NE-653）：[{t, hip, chest, head 骨盆／胸口／頭轉多少弧度（0＝側面，往負的轉先背對鏡頭，-2π＝轉完一圈）,
 ##             weapon 武器比胸口多轉多少}]，3～10 個關鍵點，從 0 開始、停在 0 或 ±2π。path 照「沒有轉身」來寫，畫的時候才一起轉過去。
 ##             只有招式組的 flow 是 true 時有效。
-##   whip_arc  鞭類（選用）：over 從頭頂甩（預設）、under 反手從下方甩。
+##   whip_arc  鞭類（選用）：over 從頭頂甩（預設）、under 反手從下方甩、side 從身後平平地抽過去。多段判定的第二下換另一邊甩。
 ##   coil／yank  鞭類（選用）：這一下捲住打中的部位、下一下把捲住的東西拉過來（WhipCatch）。
 ##   behind    [從, 到]（選用）：這段進度武器從身體後面經過，畫在身體後面。
 ##   butt      true＝打人的是桿尾（選用）：刀光畫在桿尾那一頭，打中也不把刃尖停在他身上。
@@ -317,8 +317,8 @@ static func problems(raw: Dictionary, source: String) -> PackedStringArray:
 		errors.append_array(_feet_problems(raw.feet, source + "/feet"))
 	if raw.has("spin"):
 		errors.append_array(_spin_problems(raw.spin, source + "/spin"))
-	if raw.has("whip_arc") and raw.whip_arc not in ["over", "under"]:
-		errors.append(source + "/whip_arc must be over or under")
+	if raw.has("whip_arc") and raw.whip_arc not in ["over", "under", "side"]:
+		errors.append(source + "/whip_arc must be over, under or side")
 	if raw.has("behind") and not _is_stretch(raw.behind):
 		errors.append(source + "/behind must be [from, to] inside 0-1")
 	if raw.has("grip"):

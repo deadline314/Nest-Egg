@@ -7031,7 +7031,7 @@ digests = Dictionary[String, String]({
 "res://data/weapons/melee/melee_dagger.tres": "f9aca963b5a5d1d4e684a40a437a1ed5716cb2e5f42bec51351fac0acc9fed1f",
 "res://data/weapons/melee/melee_glaive.tres": "5f1fc4d121ebf38de6659715ceebb3a15313f16ab11057dcbd2347436633b245",
 "res://data/weapons/melee/melee_maul.tres": "cd80f48e9f64c7f422e0510d64d49b906c6f454f2f259800760115fa1104b3d0",
-"res://data/weapons/melee/melee_whip.tres": "aa5c594466dfecc098ee203a748409e054dcb488cbf8e968c0db63b9fbfe92b1",
+"res://data/weapons/melee/melee_whip.tres": "303d5a4461d99197e1424167bbfdaf3b6b41667a4c701374ad01df1e2e160f21",
 "res://data/weapons/railgun.tres": "cd3a804ca9a5b1588f2b779cfcfcfd9df0ba5ec7d767c9c669a810fd345a53c6",
 "res://data/weapons/rifle.tres": "ee06c37cb83547866e29117ca46370ba5bfa6ee78fbfdda0af74c6e79f3da8bc",
 "res://data/weapons/smg.tres": "bd2d2b9fcf131b0f3a3488c803a77153569d40bf18b70909da3af92b3f9b1767",

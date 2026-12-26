@@ -202,6 +202,9 @@ var _flash_left := 0.0
 var _stun_left := 0.0
 ## 被叫停（hush_for）：站直等著，不是暈眩；離玩家太近的往自己那一側退開。
 var _hushed := false
+## 被鞭子捲住（WhipCatch）：槍口垂下來，不再指著人。
+var bound := false
+var _bound_w := 0.0
 var _give_way := 0
 ## 畏縮剩餘秒數、累積的衝擊力（韌性條），以及剛反應完不再被打斷的保護時間。
 var _flinch_left := 0.0
@@ -691,6 +694,9 @@ func _drive_rig(delta: float) -> void:
 	_rig_input.facing = facing
 	_rig_input.foot_room = _standing_room(delta)
 	_rig_input.aim_dir = _rig_aim()
+	_bound_w = move_toward(_bound_w, 1.0 if bound else 0.0, delta * BOUND_SPEED)
+	if _bound_w > 0.0:
+		_rig_input.aim_dir = _rig_input.aim_dir.slerp(Vector2(facing * 0.6, 0.8), _bound_w)
 	if reaction != null and reaction.aim().is_finite():
 		_rig_input.aim_dir = reaction.aim()
 	_rig_input.staggered = _stun_left > 0.0 and not _hushed
@@ -897,6 +903,7 @@ func _act_out(_pose: StringName, _t: float, _delta: float) -> void:
 	pass
 
 
+const BOUND_SPEED := 6.0  ## 被捲住之後槍口多快垂下來（每秒走完幾次）
 const BLADE_TUCK := 1.1  ## 手臂垂下時，刀往身後斜多少（弧度，0＝垂直向下）
 
 

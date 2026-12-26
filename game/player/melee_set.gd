@@ -302,10 +302,11 @@ static func definition_problems(raw: Variant, source: String) -> PackedStringArr
 
 ## 按住招式（NE-277）：attack 指到招式表裡、不在連段也不是付費尾招的一招；mode 是 charge（蓄力，前搖到了還按著就繼續蓄，
 ## 最多 max 秒，蓄滿用 full_damage）、sustain（持續，出招到了還按著就維持最多 max 秒，每 interval 秒判定一次；
-## loop＝出招段來回播、否則停在 hold_at 的動作進度）或 repeat（重複，按著就一直出這一招）；hint 是一句說明。
+## 停在 hold_at 的動作進度）、repeat（重複，按著就一直出這一招）或 grab（捲住，按著繃緊、放開或滿 max 秒就接
+## release 那一招，沒捲到就收回來）；hint 是一句說明。
 ## 格擋數字的上限（下限都是 0）：移動與震退的倍率、跟著準星轉幾成、頂飛的速度、錘頭被推出去幾像素。
 const GUARD_LIMITS := {"move": 1.5, "push": 3.0, "aim": 1.5, "launch": 600.0, "ram": 14.0, "tap": 1.0, "counter": 3.0, "pull": 400.0, "wheel": 5.0, "screen": 24.0}
-const HOLD_MODES: PackedStringArray = ["charge", "sustain", "repeat"]
+const HOLD_MODES: PackedStringArray = ["charge", "sustain", "repeat", "grab"]
 const HOLD_MAX_SECONDS := 3.0
 
 
@@ -314,7 +315,7 @@ static func _hold_problems(raw: Variant, data: Dictionary, source: String) -> Pa
 	if not raw is Dictionary:
 		return PackedStringArray([source + " must be an object"])
 	for key: Variant in raw:
-		if key not in ["attack", "mode", "max", "interval", "full_damage", "loop", "hold_at", "hint"]:
+		if key not in ["attack", "mode", "max", "interval", "full_damage", "release", "hold_at", "hint"]:
 			errors.append("%s/%s unknown field" % [source, key])
 	var id: Variant = raw.get("attack")
 	var attacks: Variant = data.get("attacks")
@@ -326,15 +327,18 @@ static func _hold_problems(raw: Variant, data: Dictionary, source: String) -> Pa
 		errors.append(source + "/attack must be its own move, not a combo step or the paid tail")
 	var mode: Variant = raw.get("mode")
 	if not mode is String or not HOLD_MODES.has(mode):
-		errors.append(source + "/mode must be charge, sustain or repeat")
+		errors.append(source + "/mode must be charge, sustain, repeat or grab")
 	elif mode != "repeat" and (not _number(raw.get("max")) or float(raw.max) <= 0.0 or float(raw.max) > HOLD_MAX_SECONDS):
 		errors.append(source + "/max must be in (0,%s] seconds" % HOLD_MAX_SECONDS)
 	if mode == "sustain" and (not _number(raw.get("interval")) or float(raw.interval) < 0.05 or float(raw.interval) > 1.0):
 		errors.append(source + "/interval must be within 0.05–1 seconds")
 	if mode == "charge" and (not _number(raw.get("full_damage")) or float(raw.full_damage) <= 0.0 or float(raw.full_damage) != floorf(float(raw.full_damage)) or float(raw.full_damage) > 10000.0):
 		errors.append(source + "/full_damage must be a positive integer")
-	if raw.has("loop") and not raw.loop is bool:
-		errors.append(source + "/loop must be boolean")
+	var release: Variant = raw.get("release")
+	if (mode == "grab") != raw.has("release"):
+		errors.append(source + "/release goes with mode grab")
+	elif mode == "grab" and not (release is String and attacks is Dictionary and (attacks as Dictionary).get(release) is Dictionary and bool(attacks[release].get("yank", false)) and attacks.get(id) is Dictionary and bool(attacks[id].get("coil", false))):
+		errors.append(source + "/attack must be a coil move and /release a yank move")
 	if raw.has("hold_at") and (not _number(raw.hold_at) or float(raw.hold_at) < 0.4 or float(raw.hold_at) > 0.7):
 		errors.append(source + "/hold_at must be within the active part 0.4–0.7")
 	if not raw.get("hint") is String or str(raw.get("hint")).strip_edges().is_empty() or str(raw.hint).length() > 24:

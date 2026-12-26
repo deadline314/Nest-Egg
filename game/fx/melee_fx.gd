@@ -30,9 +30,13 @@ static func hit(at: Vector2, direction: Vector2, color: Color, kind: StringName,
 static func swing(origin: Vector2, direction: Vector2, reach: float, color: Color, lash: bool) -> void:
 	var dir := direction.normalized() if direction.length_squared() > 0.0001 else Vector2.RIGHT
 	if lash:
-		var tip := origin + dir * reach
-		Fx.flare(tip, color, 20.0, 0.09)
-		Fx.sparks(tip, color, 4, 200.0, 0.2, dir, 1.0, 0.0)
+		crack(origin + dir * reach, dir, color)
+
+
+## 鞭梢炸一聲：揮空時在最遠的地方，重抽打中時在他身上。
+static func crack(at: Vector2, dir: Vector2, color: Color) -> void:
+	Fx.flare(at, color, 20.0, 0.09)
+	Fx.sparks(at, color, 4, 200.0, 0.2, dir, 1.0, 0.0)
 
 
 ## 終結技：沿著交叉的兩刀噴出去的火花與星芒。

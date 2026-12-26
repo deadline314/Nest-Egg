@@ -1205,6 +1205,13 @@ func visual_id_of_active_weapon() -> String:
 	return _visual_id_of(loadout.active_weapon())
 
 
+## 停頓中（Fx 每個畫面影格呼叫）：只有捲著人的鞭子跟著動，自己照樣由 Fx 微抖。
+func present_frozen(delta: float) -> bool:
+	if _visual != null and _visual.melee_held() != null:
+		_visual.melee_held().present_frozen(delta, whip_catch)
+	return false
+
+
 ## 手上是不是近戰武器（近戰武器用射擊鍵與近戰鍵揮擊，不發射子彈）。
 func holds_melee_weapon() -> bool:
 	var weapon := loadout.active_weapon()

@@ -120,15 +120,15 @@ func _weapon(id: String) -> WeaponData:
 	return weapon
 
 
-## Public releases at different loop positions must start recovery at the pose
+## Public releases at different moments must start recovery at the pose
 ## actually drawn, rather than teleporting to the end of the active path.
 func _test_sustain_release_pose() -> void:
 	await open_level(10.0)
 	var player := level.player
 	for side in [-1, 1]:
-		for release_tick in [11, 19, 26]:
+		for release_tick in [30, 45, 60]:
 			player._interrupt_melee()
-			player.loadout.reset(_weapon("melee_whip"))
+			player.loadout.reset(_weapon("melee_glaive"))
 			player._melee_cooldown_left = 0.0
 			place_player(10.0)
 			player.facing = side
@@ -158,7 +158,7 @@ func _test_sustain_release_pose() -> void:
 					var step := 1.0 / 60.0 * (MeleeModule.POSE_RECOVERY_FROM-MeleeModule.POSE_ACTIVE_FROM) / active_duration
 					continuous = continuous and absf(float(b.progress)-float(b.visible)) < 0.00001 and absf(float(b.progress)-float(a.progress)) <= step+0.0001
 			check(observer.active_ticks >= release_tick and transitions == 1 and continuous,
-					"releasing the real held whip at loop tick %d preserves the last published pose (side %d)" % [release_tick, side])
+					"releasing the real held glaive at tick %d preserves the last published pose (side %d)" % [release_tick, side])
 			observer.queue_free()
 			await physics_frames(2)
 	AimInput.using_gamepad = false
@@ -288,7 +288,7 @@ func _test_reflective_held_materials() -> void:
 	await end_level(level)
 
 
-## 輕型接得最快、重型較慢（NE-236、NE-653）：起手最快的武器，連段裡平均一下最短；單擊最重的段數不比它多。段數含付費尾招，鞭子的「捲住」和「拉」是同一下的前後半、只算一段。
+## 輕型接得最快、重型較慢（NE-236、NE-653）：起手最快的武器，連段裡平均一下最短；單擊最重的段數不比它多。段數含付費尾招。
 func _test_step_counts() -> void:
 	var steps: Dictionary = {}
 	var pace: Dictionary = {}
@@ -296,7 +296,7 @@ func _test_step_counts() -> void:
 	var impact: Dictionary = {}
 	for id in WEAPONS:
 		var set := MeleeData.set_of(_weapon(id))
-		steps[id] = set.combo(true).filter(func(move: Variant) -> bool: return not set.live_attack(str(move)).get("yank", false)).size()
+		steps[id] = set.combo(true).size()
 		windup[id] = float(set.attack(str(set.combo()[0]))["windup"])
 		var heaviest := 0.0
 		for attack_id: Variant in set.combo(true):
@@ -779,7 +779,7 @@ func _test_held_input() -> void:
 			for tick in 180:
 				enemy.global_position.x = player.global_position.x + offset
 				await physics_frames(1)
-				advanced = advanced or player._melee_index > 0
+				advanced = advanced or player._melee_index > 0 and not player.melee.attack.get("yank", false)  # 鞭子按太久會自己拉，那是長按的後半
 				if player._melee_phase == Player.MeleePhase.WINDUP and previous_phase != Player.MeleePhase.WINDUP:
 					starts += 1
 				previous_phase = player._melee_phase
@@ -894,11 +894,6 @@ func _test_growth_contract() -> void:
 	Progression.restore(saved)
 
 
-## 連招裡有「拉」的武器（鞭子）要捲得到人才走得到最後一下；其他武器回傳 null。
-func _something_to_catch(set: MeleeSet) -> Enemy:
-	return _dummy(72.0) if set.combo().any(func(move: Variant) -> bool: return set.live_attack(str(move)).get("yank", false)) else null
-
-
 ## 按一下，走到連招的第 step 下（收招中按的要等下一格才接）。
 func _tap_step(player: Player, step: int) -> bool:
 	if not player._try_melee():
@@ -907,10 +902,9 @@ func _tap_step(player: Player, step: int) -> bool:
 	return player._melee_index == step
 
 
-## 捲著人的時候等到能接「拉」就停（收招走完就鬆開了）。
 func _finish_swing(player: Player) -> void:
 	var ticks := 240
-	while player._melee_phase != Player.MeleePhase.NONE and not (player.whip_catch.is_wrapped() and player.is_melee_cancellable()) and ticks > 0:
+	while player._melee_phase != Player.MeleePhase.NONE and ticks > 0:
 		await physics_frames(1)
 		ticks -= 1
 	check(ticks > 0, "the actual melee action finishes within four seconds")
@@ -1036,7 +1030,6 @@ func _test_optional_tails() -> void:
 		Progression.add_credits(1000)
 		check(Progression.buy_upgrade(weapon, Progression.find_upgrade(set.extension_upgrade())), "%s tail bought through public progression" % id)
 		var chain := set.combo(true)
-		var caught := _something_to_catch(set)
 		for index in chain.size():
 			var before_guard := player.guard
 			check(await _tap_step(player, index), "%s explicit tap selects step %d" % [id, index])
@@ -1046,8 +1039,6 @@ func _test_optional_tails() -> void:
 				check(float(attack.cancel_after) == float(attack.recovery) and float(attack.guard_cost) > 0.0, "%s optional tail must pay full recovery and energy" % id)
 				player._try_melee() # 不能借尾招循環 buffer 取消。
 			await _finish_swing(player)
-		if caught != null:
-			caught.queue_free()
 		check(player._melee_index == -1 and player._melee_buffer_left == 0.0, "%s terminal action clears continuation and cannot loop" % id)
 		await end_level(level)
 	# 有電量的錘：缺護盾的尾招拒絕不先消耗電量。
@@ -1787,14 +1778,24 @@ func _test_whip_catch() -> void:
 		await physics_frames(12)
 		_aim(player, Vector2.from_angle(case[3]))
 		var gap := foe.global_position.x - player.global_position.x
-		check(await _whip_to(player, "coil"), "鞭子%s 前兩下之後接「捲住」" % case[0])
-		await _until(func() -> bool: return player.melee.phase == MeleeModule.Phase.RECOVERY, 60)
+		PadInput.press(&"melee")
+		await _until(func() -> bool: return player.whip_catch.is_wrapped(), 120)
 		check(player.whip_catch.is_wrapped() and player.whip_catch.grip == case[2], "鞭子瞄準%s 就纏在那裡（%d，%s）" % [case[0], player.whip_catch.grip, player.whip_catch._bone])
-		player._try_melee()
-		await _until(func() -> bool: return player.melee.attack.get("yank", false), 60)
-		check(player.whip_catch.is_wrapped(), "鞭子%s 接「拉」時還纏著" % case[0])
-		await _until(func() -> bool: return not player.whip_catch.is_wrapped(), 60)
+		var charge := player.loadout.mag_in(player.loadout.active_slot)
+		await physics_frames(50)
+		check(player.whip_catch.is_wrapped() and player.melee.attack.get("coil", false) and (foe.data.is_boss or foe.is_stunned()), "鞭子%s 按著就一直捲住他" % case[0])
+		PadInput.release(&"melee")
+		await _until(func() -> bool: return player.melee.attack.get("yank", false), 5)
+		check(player.melee.attack.get("yank", false) and player.whip_catch.is_wrapped() and player.loadout.mag_in(player.loadout.active_slot) == charge, "鞭子%s 放開就拉，不多花電" % case[0])
+		var adrift := 0.0  # 圈離被捲的地方最遠多少（含命中停頓那幾格）
+		for i in 400:
+			await level.get_tree().process_frame
+			if not player.whip_catch.is_wrapped():
+				break
+			if Fx.is_frozen(player):
+				adrift = maxf(adrift, player._visual.melee_held()._coil.distance_to(player.whip_catch.snag_point()))
 		check(not player.whip_catch.is_wrapped(), "鞭子%s 拉完就鬆開" % case[0])
+		check(adrift < 3.0, "鞭子%s 停頓時圈留在他身上（最遠 %.1f px）" % [case[0], adrift])
 		await physics_frames(24)
 		var after := foe.global_position.x - player.global_position.x
 		if foe.data.is_boss:
@@ -1820,10 +1821,10 @@ func _test_whip_catch() -> void:
 	can.position = player.global_position + Vector2(70.0, -2.0)
 	level._entities.add_child(can)
 	await physics_frames(12)
-	check(await _whip_to(player, "coil"), "鞭子揮空也走到「捲住」")
-	await _until(func() -> bool: return player.melee.phase == MeleeModule.Phase.RECOVERY, 60)
+	PadInput.press(&"melee")
+	await _until(func() -> bool: return player.whip_catch.is_wrapped(), 120)
 	check(player.whip_catch.grip == WhipCatch.Grip.THING, "前面沒有人時捲地上的東西")
-	player._try_melee()
+	PadInput.release(&"melee")
 	await _until(func() -> bool: return player.carry.held == can, 90)
 	check(player.carry.held == can, "拉一下，東西到她手上")
 	can.queue_free()
@@ -1833,24 +1834,28 @@ func _test_whip_catch() -> void:
 	await open_level(10.0)
 	player = _arm("melee_whip")
 	_aim(player, Vector2.RIGHT)
-	await _whip_to(player, "coil")
-	await _until(func() -> bool: return player.melee.phase == MeleeModule.Phase.RECOVERY, 60)
+	PadInput.press(&"melee")
+	await _until(func() -> bool: return player.melee.hold_mode == "grab", 120)
 	await _until(func() -> bool: return not player.melee.is_active(), 90)
+	check(not player.melee.is_active(), "什麼都沒捲到就收回來")
+	await physics_frames(20)
+	check(not player.melee.is_active(), "還按著也不會一直重甩")
+	PadInput.release(&"melee")
+	await physics_frames(3)
 	player._try_melee()
-	check(player.melee_pose() == "mono_whip_lash", "什麼都沒捲到，下一下從頭開始（%s）" % player.melee_pose())
+	check(player.melee_pose() == "mono_whip_lash", "放開再按，從連招第一下開始（%s）" % player.melee_pose())
 	await end_level(level)
 
-
-## 一路按到某一招為止。
-func _whip_to(player: Player, id: String) -> bool:
-	var wanted := MeleeData.set_of(player.loadout.active_weapon()).attack(id)
-	for i in 240:
-		if player.melee.attack.get("pose") == wanted["pose"]:
-			return true
-		if not player.melee.is_active() or player.melee.phase == MeleeModule.Phase.RECOVERY and player.melee.commands.remaining() <= 0.05:
-			player._try_melee()
-		await physics_frames(1)
-	return false
+	await open_level(10.0)
+	player = _arm("melee_whip")
+	var held := _dummy(72.0)
+	await physics_frames(3)
+	PadInput.press(&"melee")
+	await _until(func() -> bool: return player.whip_catch.is_wrapped(), 120)
+	await _until(func() -> bool: return player.melee.attack.get("yank", false), 120)
+	check(player.melee.attack.get("yank", false) and is_instance_valid(held), "一直按著，時間到了自己拉")
+	PadInput.release(&"melee")
+	await end_level(level)
 
 
 func _test_paid_cancels_and_facing() -> void:
@@ -1911,14 +1916,9 @@ func _test_tail_contacts() -> void:
 		var set := MeleeData.set_of(weapon)
 		Progression.add_credits(1000)
 		Progression.buy_upgrade(weapon, Progression.find_upgrade(set.extension_upgrade()))
-		var caught := _something_to_catch(set)
-		var stood := player.global_position
 		for step in set.combo().size():
 			await _tap_step(player, step)
 			await _finish_swing(player)
-		if caught != null:
-			caught.free()
-			player.global_position = stood
 		var target := _dummy(offsets[WEAPONS.find(id)])
 		var far := _dummy(220.0)
 		var close: Enemy
@@ -2331,4 +2331,4 @@ func _motion_trace(id: String, set: MeleeSet, move: String, facing: int, negativ
 	if attack.has("lift"):
 		summary["sink"] = 0.0  # 輕武器的空中招在這裡是站著量的，砍到腳下是本來的動作；落地才砸的招照樣檢查
 	return MeleeMotionChecks.problems(summary, MeleeMove.hits(attack).size(), MeleeMove.hands(attack) == 2, 0.0 if attack.get("yank", false) else float(attack["range"]),
-			bool(set.hold().get("loop", false)) and str(set.hold().get("attack", "")) == move)
+			str((attack["trail"] as Dictionary).get("style")) == "lash")

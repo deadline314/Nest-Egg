@@ -325,7 +325,7 @@ func _test_module_format() -> void:
 		var invalid := move.duplicate(true)
 		invalid["grip"] = grip
 		check(not MeleeMove.problems(invalid, "test/shaft").is_empty(), "invalid or single-handed shaft-side declarations are refused: %s" % str(grip))
-	# 搬到新格式之前的每一招都是「出招開始時一段、持續整個出招」：搬完的時間、距離、傷害不變。
+	# 連招裡只抽一下的招式：判定從出招開始、持續整個出招，傷害就是招式的傷害。
 	var sets: Array[MeleeSet] = [MeleeData.default_set()]
 	for id: String in HOLD_WEAPONS:
 		sets.append(MeleeData.set_of(load("res://data/weapons/melee/%s.tres" % id) as WeaponData))
@@ -336,7 +336,7 @@ func _test_module_format() -> void:
 		for id: Variant in ids:
 			var def := set.attack(str(id), str(id) == set.extension_attack())
 			var hits := MeleeMove.hits(def)
-			check(hits.size() == 1 and is_zero_approx(float(hits[0]["at"])) and is_equal_approx(float(hits[0]["length"]), float(def["active"])) and MeleeMove.hit_damage(def, 0) == int(def["damage"]),
+			check(hits.size() > 1 or is_zero_approx(float(hits[0]["at"])) and is_equal_approx(float(hits[0]["length"]), float(def["active"])) and MeleeMove.hit_damage(def, 0) == int(def["damage"]),
 					"%s/%s keeps one hit over the whole active part with its old damage" % [set.path, id])
 			check(MeleeMove.reaction(def) == ("heavy" if int(def["stagger"]) >= 3 else "light"), "%s/%s declares the enemy reaction that matches its stagger" % [set.path, id])
 		check(set.path == MeleeData.PATH or not set.hold_hint().is_empty(), "%s has a hold move with a one-line hint" % set.path)
@@ -445,12 +445,14 @@ func _test_weapon_holds() -> void:
 			if started and player._melee_phase == Player.MeleePhase.RECOVERY and str(spec["mode"]) != "repeat":
 				break
 		PadInput.release(&"melee")
-		check(started and player._melee_index <= 0, "%s: keeping the key held after the first move starts its hold move without advancing the combo" % id)
+		check(started and (player._melee_index <= 0 or player.melee.attack.get("yank", false)), "%s: keeping the key held after the first move starts its hold move without advancing the combo" % id)
 		match str(spec.get("mode", "")):
 			"charge":
 				check(windup_frames >= int((float(hold_def["windup"]) + float(spec["max"])) * 60.0) - 3, "%s: the charge holds the raised pose while the key is held (%d frames)" % [id, windup_frames])
 			"sustain":
 				check(active_frames > int(float(hold_def["active"]) * 60.0) + 20 and hits_during_hold >= 2, "%s: the sustained move stays out and keeps hitting (%d frames, %d hits)" % [id, active_frames, hits_during_hold])
+			"grab":
+				check(active_frames >= int((float(hold_def["active"]) + float(spec["max"])) * 60.0) - 6 and player.melee.attack.get("yank", false), "%s: the whip stays wrapped while the key is held, then pulls (%d frames)" % [id, active_frames])
 			"repeat":
 				check(hits_during_hold >= MeleeMove.hits(hold_def).size(), "%s: the repeated move lands every stab window (%d hits)" % [id, hits_during_hold])
 		for frame in 120:
@@ -571,8 +573,6 @@ func _test_visual_reach() -> void:
 		moves.append(set.extension_attack())
 		moves.append(str(set.hold()["attack"]))
 		for move: Variant in moves:
-			if set.attack(str(move)).get("yank", false):
-				continue  # 拉的時候鞭梢早就纏在對方身上，不是揮出去的（MeleeWeaponsSuite 驗）
 			player._interrupt_melee()
 			player.loadout.reset(weapon)  # 每一招都從滿電開始（錘與鞭每揮耗電）
 			player._melee_cooldown_left = 0.0
