@@ -80,6 +80,9 @@ static func _queue(suite: EnemySuiteBase) -> void:
 	_stand(suite, boss, -100.0)
 	suite.check(await _until(suite, func() -> bool: return _doing(boss, &"shove"), 600), "standing inside the line gets her pushed back (%s %s)" % [boss.fsm.current, boss.current_move()])
 	suite.check(boss.gantry.lift < 0.1 and not boss.is_part_open(&"bolt_low"), "the bolts stay covered meanwhile")
+	for along: float in [0.1, 0.5, 0.9]:
+		var on_bar := JanusGantry.BAR_PIVOT + Vector2.from_angle(boss.gantry.bar_angle()) * JanusGantry.BAR_LENGTH * 0.94 * along
+		suite.check((boss._parts_by_id[JanusBoss.BAR] as Hurtbox).contains_point(boss.gantry.to_global(boss.gantry.mirror(on_bar)), 3.0), "a shot stops on the bar %.0f%% of the way out" % (along * 100.0))
 	_stand(suite, boss, -170.0)
 	var health := suite.level.player.health.current
 	for i in 2:

@@ -140,9 +140,10 @@ func shape_offset() -> Vector2:
 	return _shape_node.position if _shape_node != null else Vector2.ZERO
 
 
-func move_part(part: Hurtbox, offset: Vector2) -> void:
+func move_part(part: Hurtbox, offset: Vector2, turn := 0.0) -> void:
 	if part._shape_node != null:
 		part._shape_node.position = offset
+		part._shape_node.rotation = turn
 
 
 ## 攻擊命中的位置落在哪個部位：依 parts 順序找第一個包含該點的部位；都沒有才四周放寬 margin 再找一次（補償子彈有大小），還是沒有就是整體。

@@ -75,6 +75,8 @@ var lunched := false
 var has_lunchbox := false
 var _asked_time := false
 var bolts_left := 2
+## 這一趟已經打掉一根了：橫桿放下來以前，下一根不會露出來。
+var _bolt_taken := false
 var straps_left := STRAPS
 var halted := false
 var pin_pulled := false
@@ -567,7 +569,8 @@ func _roll_home(delta: float) -> void:
 ## 蓋板掀開了才打得到，一次只露一根。
 func _open_bolts() -> void:
 	var resting := is_resting()
-	var open := _awake and phase == QUEUE and (gantry.lift > 0.6 or resting) and bolts_left > 0
+	_bolt_taken = _bolt_taken and gantry.lift > 0.1
+	var open := _awake and phase == QUEUE and (gantry.lift > 0.6 or resting) and bolts_left > 0 and not _bolt_taken
 	for i in 2:
 		var tag := "%s_out" % BOLTS[i]
 		var on := open and bolts_left == 2 - i
@@ -582,7 +585,7 @@ func _open_bolts() -> void:
 # 部位
 # ---------------------------------------------------------------------------
 
-## 部位沒有掛骨頭，位置照面向左右翻；橫桿的部位跟著橫桿走。
+## 部位沒有掛骨頭，位置照面向左右翻；橫桿和掃描臂整支都打得到，跟著一起轉。
 func _update_hurt_parts() -> void:
 	super._update_hurt_parts()
 	for entry in _parts:
@@ -590,11 +593,14 @@ func _update_hurt_parts() -> void:
 			continue
 		var box := entry["box"] as Hurtbox
 		var offset: Vector2 = entry["offset"]
+		var turn := 0.0
 		if gantry != null and box.part_id == BAR:
+			turn = gantry.bar_angle()
 			offset = JanusGantry.BAR_PIVOT + Vector2.from_angle(gantry.bar_angle()) * JanusGantry.BAR_LENGTH * 0.45
 		elif gantry != null and box.part_id == SCANNER:
-			offset = gantry.arm_point(0.8)
-		hurtbox.move_part(box, Vector2(offset.x * facing, offset.y))
+			turn = gantry.arm
+			offset = gantry.arm_point(0.43)
+		hurtbox.move_part(box, Vector2(offset.x * facing, offset.y), turn * facing)
 
 
 ## 打柱子沒有好處：打多了他害怕，機器趕起來。
@@ -627,6 +633,7 @@ func _burst_at(at: Vector2) -> void:
 
 func _lose_bolt() -> void:
 	bolts_left -= 1
+	_bolt_taken = true
 	gantry.shed("bolt", JanusGantry.bolt_at(1 - bolts_left), Vector2(0.5, 0.5), Vector2(-120.0, -150.0))
 	gantry.bolts = bolts_left
 	_open_left = 0.0
