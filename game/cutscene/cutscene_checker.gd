@@ -722,7 +722,7 @@ static func _check_step(where: String, kind: String, step: Dictionary, defined: 
 				problems.append("%s 的 jacket_off_flag 必須是一個旗標名稱" % where)
 			if step.has("soles_lit") and not step["soles_lit"] is bool:
 				problems.append("%s 的 soles_lit 必須是 true 或 false" % where)
-			for key: String in ["fidget", "hands_still"]:
+			for key: String in ["fidget", "hands_still", "arms_down"]:
 				if step.has(key) and typeof(step[key]) != TYPE_BOOL:
 					problems.append("%s 的 %s 必須是 true 或 false" % [where, key])
 			if step.has("seat_sag"):

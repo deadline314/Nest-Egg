@@ -353,6 +353,9 @@
   "harbor_street__umbrella_stand": {
    "kind": "umbrella_stand"
   },
+  "shop_umbrella__stand": {
+   "kind": "umbrella_stand"
+  },
   "ch2_medic_transport__loader_body": {
    "kind": "s13_cargo_loader"
   },

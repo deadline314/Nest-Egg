@@ -32,14 +32,21 @@ def _front_door() -> list[dict]:
     ]
 
 
-# 傘桶裡有一把收起的黑傘歪著，老K伸手扶正。
+# 傘桶裡歪著一把彎柄黑傘，老K把它抽出來拿在手上。傘和「少了這把傘的桶子」是分開的兩張圖（tools/assets/build_shop_umbrella.py）：
+# 傘畫在桶子後面，木條和別的傘擋在它前面，抽的時候才是從桶子裡出來。位置照傘桶圖的像素算。
+STAND_POS, STAND_PX = (634.0, 232.0), 0.2483
+UMBRELLA_PX = round(215 * STAND_PX / 470, 5)
+UMBRELLA_TIP = [48.0, 470.0]
+SHOP_UMBRELLA_LEAN = -0.155
 SHOP_LEANING_UMBRELLA = {
-    "kind": "sprite", "id": "shop_leaning_umbrella", "path": SP + "ch2_medic_transport/ch2_medic_transport__closed_umbrella.png",
-    "pivot": [51.0, 322.0], "pos": [646, 282.6], "scale": round(27.58 * SHOP_SCALE / 331.0, 5), "source_width": 109,
-    "filter": "linear", "support": "傘尖插在傘桶裡",
+    "kind": "sprite", "id": "shop_leaning_umbrella", "path": SP + "shop_umbrella/shop_umbrella__black.png",
+    "pivot": UMBRELLA_TIP, "pos": [round(STAND_POS[0] + 43 * STAND_PX, 2), round(STAND_POS[1] + 215 * STAND_PX, 2)], "scale": UMBRELLA_PX, "source_width": 96,
+    "angle": SHOP_UMBRELLA_LEAN, "filter": "linear", "support": "傘尖插在傘桶裡",
 }
-SHOP_UMBRELLA_LEAN = -0.26
-SHOP_UMBRELLA_HANDLE = [54.0, 50.0]
+SHOP_UMBRELLA_HANDLE = [47.5, 66.0]   # 彎柄下面直的那一段：拳頭上面看得到彎柄
+OLD_K_PALM = [92.0, 46.0]             # 老K手的圖上，手指彎起來握住東西的地方（他只有這一張手，手指本來就彎著）
+OLD_K_FINGERS = [112.0, 50.0]         # 指尖：夾一張紙
+UMBRELLA_PULL = 34.0                  # 順著傘的方向往上抽多遠，傘尖才離開桶口
 # 凜的本子：黑色硬皮、角被水泡過。拿在手上（closed）、翻開寫字（open）。
 RIN_NOTEBOOK = {
     "kind": "sprite", "id": "rin_notebook", "path": SP + "rin_notebook/rin_notebook__closed.png",
@@ -53,7 +60,8 @@ RIN_NOTEBOOK_GRIP = [60.0, 64.0]   # 拇指壓在書溝下緣：手只擋住底�
 RIN_RECEIPT_GRIP, K_RECEIPT_GRIP = [80.0, 60.0], [16.0, 60.0]
 RIN_TICKET_GRIP, K_TICKET_GRIP = [330.0, 250.0], [50.0, 250.0]
 BOOT_GRIP = [20.0, 60.0]
-RIN_POCKET = (-11.0, -72.0)
+INNER_POCKET = (-8.0, -69.0)           # 外套內袋：用遠側的手掏，紙從身體後面出來，不會憑空出現在半空
+PAPER_UP = (-20.0, -86.0)              # 凜把紙拿在胸前：上臂貼著身體、手肘彎著；要給人才往前遞
 
 
 def _in_hand(ident, path, scale, width, **extra):
@@ -82,7 +90,7 @@ SHOT_PUDDLE = (-168.0, 281.0, 3.4)  # 門縫和門邊的水窪：水停了，看
 K_COUNTER_X = 200  # 櫃台後面
 RIN_COUNTER_X = 318               # 櫃台右端前面
 K_SEES_OFF_X = 398                # 櫃台和工作桌之間
-K_STAND_X = 622                   # 傘桶左邊
+K_STAND_X = 608                   # 傘桶左邊：再靠近，直起身時手肘會翹到背後
 RIN_ENTERS_X = 330                # 從廚房走進店裡
 RIN_WATCH_X = 62                  # 櫃台左端，看得到地下室的門
 RIN_LEAVES_X = 94                 # 收好本子轉身要走，走到這裡水聲停了
@@ -94,6 +102,7 @@ def _shop(plate: str, ident: str, shot: tuple[float, float, float]):
     for layer in base:
         if STAND in str(layer.get("path", "")):
             layers.append(SHOP_LEANING_UMBRELLA)   # 插在桶子裡：畫在桶子後面
+            layer = {**layer, "path": SP + "shop_umbrella/shop_umbrella__stand.png", "level_prop": "harbor_street__umbrella_stand"}
         layers.append(layer)
     if plate == "ch1_pawnshop_shop":
         layers += _front_door()
@@ -169,6 +178,11 @@ def _reach(ident, to, *, hand="front", prop=None, time=0.4, angle=0.0):
     return step
 
 
+def _k_holds(step, at):
+    """老K的手沒有握拳圖：指定圖上哪一點碰到東西，不然東西會掛在手腕上。"""
+    return {**step, "contact": at}
+
+
 def _release(ident, hand="front", time=0.35):
     return {"do": "reach", "id": ident, "hand": hand, "release": True, "time": time, "wait": True}
 
@@ -190,7 +204,7 @@ def take_out_notebook(x):
     pos = [round(pocket[0] - RIN_NOTEBOOK_GRIP[0] * s, 2), round(pocket[1] - RIN_NOTEBOOK_GRIP[1] * s, 2)]
     return [
         {"do": "prop_move", "id": "rin_notebook", "to": pos, "time": 0},
-        _reach("rin", RIN_NOTEBOOK_GRIP, hand="back", prop="rin_notebook", time=0.35),  # 手伸進外套內袋，握住本子才拿出來
+        _reach("rin", RIN_NOTEBOOK_GRIP, hand="back", prop="rin_notebook", time=0.35) | {"grip": True},  # 手伸進外套內袋，握住本子才拿出來
         {"do": "prop_hold", "id": "rin_notebook", "actor": "rin", "hand": "back", "point": RIN_NOTEBOOK_GRIP, "follow_rotation": False},
         {"do": "prop_visible", "id": "rin_notebook", "visible": True},
         _reach("rin", at, hand="back", time=0.35),
@@ -222,7 +236,7 @@ def _holding_notebook(at):
     s = RIN_NOTEBOOK["scale"]
     return [
         {"do": "prop_move", "id": "rin_notebook", "to": [round(at[0] - RIN_NOTEBOOK_GRIP[0] * s, 2), round(at[1] - RIN_NOTEBOOK_GRIP[1] * s, 2)], "time": 0},
-        _reach("rin", RIN_NOTEBOOK_GRIP, hand="back", prop="rin_notebook", time=0),
+        _reach("rin", RIN_NOTEBOOK_GRIP, hand="back", prop="rin_notebook", time=0) | {"grip": True},
         {"do": "prop_hold", "id": "rin_notebook", "actor": "rin", "hand": "back", "point": RIN_NOTEBOOK_GRIP, "follow_rotation": False},
         {"do": "prop", "id": "rin_notebook", "state": "open"},
         {"do": "prop_visible", "id": "rin_notebook", "visible": True},
@@ -256,9 +270,9 @@ def put_away_notebook(x):
 
 
 K_NEAR_X, RIN_NEAR_X = 256, 311        # 隔著櫃台右端，伸手遞得到東西
-HANDOVER = (287.0, 212.0)              # 兩個人的手在櫃台右端上方碰到的地方
-EYE_LEVEL = (24.0, -92.0)              # 老K把紙拿到燈下看的位置（相對他站的地方）
-K_POCKET = (10.0, -70.0)
+HANDOVER = (289.0, 208.0)              # 兩個人的手在櫃台右端上方碰到的地方
+K_READS = (17.0, -76.0)                # 老K把紙收回自己胸前、桌燈上面，手肘彎著（相對他站的地方）
+K_POCKET = (5.0, -54.0)                 # 大衣側邊的口袋：手往下放，手肘不會翹到背後
 # 換電池：凜坐在櫃台後面的凳子上，老K站在旁邊修她的鞋子。櫃台擋住她沒穿鞋的腳。
 SHOT_BENCH = standing_shot(SHOP_FLOOR, 232, 1.5)
 RIN_SEAT_X, K_FIX_X, SEAT_SAG = 252.0, 190.0, 0.316
@@ -276,25 +290,29 @@ def _by(x, point):
 def _bring_out(who, prop, grip, at, time=0.35, hand="front"):
     """東西從 at 這個位置拿到手上（口袋裡掏出來，或一開場就已經拿著：time=0）。"""
     s = OPENING_PROPS[prop]["scale"]
+    fist = {"grip": True} if who == "rin" else {}   # 凜的手張開和握住是兩張圖；老K只有一張，手指本來就彎著
     return [
         {"do": "prop_move", "id": prop, "to": [round(at[0] - grip[0] * s, 2), round(at[1] - grip[1] * s, 2)], "time": 0},
-        _reach(who, at, hand=hand, time=time),
-        _show(prop),
-        _reach(who, grip, hand=hand, prop=prop, time=time / 2),
+        _reach(who, at, hand=hand, time=time) | fist,
+        _reach(who, grip, hand=hand, prop=prop, time=time / 2) | fist,
         {"do": "prop_hold", "id": prop, "actor": who, "hand": hand, "point": grip, "follow_rotation": False},
+        _show(prop),
     ]
 
 
-def _put_away(who, prop, at):
-    return [_reach(who, at, time=0.45), _show(prop, False), {"do": "prop_release", "id": prop}, _release(who, time=0.3)]
+def _put_away(who, prop, at, hand="front"):
+    into = [_reach(who, at, hand=hand, time=0.45)]
+    if who == "k":   # 紙跟著手指轉向下，塞進口袋
+        into = [{"do": "prop_move", "id": prop, "angle": 1.3, "time": 0.4, "wait": False}, _k_holds(into[0] | {"angle": 1.2}, OLD_K_FINGERS)]
+    return [*into, _show(prop, False), {"do": "prop_release", "id": prop}, _release(who, hand=hand, time=0.3)]
 
 
 def _take_from_rin(prop, grip):
     return [
-        _reach("k", grip, prop=prop, time=0.45),
+        _k_holds(_reach("k", grip, prop=prop, time=0.45), OLD_K_FINGERS),
         {"do": "prop_release", "id": prop},
         {"do": "prop_hold", "id": prop, "actor": "k", "hand": "front", "point": grip, "follow_rotation": False},
-        dict(_release("rin", time=0.3), wait=False),
+        dict(_release("rin", hand="back", time=0.3), wait=False),
     ]
 
 
@@ -313,24 +331,27 @@ def opening_counter(say, wait):
         {"do": "face", "id": "rin", "dir": -1},
         _cam(SHOT_COUNTER, 3.4),
         _move("rin", RIN_NEAR_X, 3.4),
-        *_bring_out("rin", "opening_receipt", RIN_RECEIPT_GRIP, _by_rin(RIN_NEAR_X, RIN_POCKET)),
-        _reach("rin", HANDOVER, time=0.45),
+        *_bring_out("rin", "opening_receipt", RIN_RECEIPT_GRIP, _by_rin(RIN_NEAR_X, INNER_POCKET), hand="back"),
+        _reach("rin", _by_rin(RIN_NEAR_X, PAPER_UP), hand="back", time=0.4),
         {"do": "pose", "id": "k", "pose": "idle", "loop": ""},
         _move("k", K_NEAR_X, 0.8),
         {"do": "face", "id": "k", "dir": 1},
+        _reach("rin", HANDOVER, hand="back", time=0.4),   # 他走到面前才遞過去
         *_take_from_rin("opening_receipt", K_RECEIPT_GRIP),
-        _reach("k", _by(K_NEAR_X, EYE_LEVEL), time=0.5),   # 拿到燈下看：他怕是她的
+        {"do": "pose", "id": "k", "pose": "read", "pose_reason": "低頭看收據，上身靠近桌燈。", "pose_support": "雙腳踩著店裡的地板。"},
+        _k_holds(_reach("k", _by(K_NEAR_X, K_READS), time=0.55), OLD_K_FINGERS),   # 收回胸前、湊到燈邊看：他怕是她的
         wait(0.9),
         say("old_k", "這張收據是誰的？"),
         say("rin", "麵攤那邊撿的。有個送件的摔死了，剛剛才回來，已經在吃麵了。"),
-        _reach("k", _by(K_NEAR_X, (EYE_LEVEL[0], EYE_LEVEL[1] + 14.0)), time=0.5),
+        {"do": "pose", "id": "k", "pose": "idle"},   # 看完了，抬頭
+        _k_holds(_reach("k", _by(K_NEAR_X, (K_READS[0] - 2.0, K_READS[1] + 8.0)), time=0.5), OLD_K_FINGERS),
         wait(0.4),
         say("old_k", "喔。我看到收據，還以為是妳的。"),
         say("rin", "付款人那格是空的，機器沒墨水了吧。你要的話拿去，背面還可以寫字。"),
         say("old_k", "好啊，那我拿來記帳。"),
         *_put_away("k", "opening_receipt", _by(K_NEAR_X, K_POCKET)),   # 收進自己口袋，不讓她再看
-        *_bring_out("rin", "opening_ticket", RIN_TICKET_GRIP, _by_rin(RIN_NEAR_X, RIN_POCKET)),
-        _reach("rin", HANDOVER, time=0.45),
+        *_bring_out("rin", "opening_ticket", RIN_TICKET_GRIP, _by_rin(RIN_NEAR_X, INNER_POCKET), hand="back"),
+        _reach("rin", _by_rin(RIN_NEAR_X, PAPER_UP), hand="back", time=0.4),
         say("rin", "這個也是他掉的。整箱傳單都泡爛了，只有這張湯票還能用。"),
         say("old_k", "那是發傳單那個太太的啊。傳單要發完，才能拿票去換湯喔。"),
         say("rin", "傳單都沒有了，她要發什麼？"),
@@ -339,13 +360,13 @@ def opening_counter(say, wait):
 
 def opening_answer(choice, spoken, wait):
     """選完：要還或要留的，凜把湯票收回口袋；當掉的，老K拿走。spoken 最後一句是老K記的帳。"""
-    taken = [*_take_from_rin("opening_ticket", K_TICKET_GRIP), *_put_away("k", "opening_ticket", _by(K_NEAR_X, K_POCKET))]
-    kept = _put_away("rin", "opening_ticket", _by_rin(RIN_NEAR_X, RIN_POCKET))
+    taken = [_reach("rin", HANDOVER, hand="back", time=0.4), *_take_from_rin("opening_ticket", K_TICKET_GRIP), *_put_away("k", "opening_ticket", _by(K_NEAR_X, K_POCKET))]
+    kept = _put_away("rin", "opening_ticket", _by_rin(RIN_NEAR_X, INNER_POCKET), hand="back")
     return [
         _stage(0.25, {}, SHOT_COUNTER),
-        _actor("k", "old_k", K_NEAR_X, 1, 0, speaker="old_k"),
+        _actor("k", "old_k", K_NEAR_X, 1, 0, speaker="old_k", hands_still=True, arms_down=True),   # 他比手勢、抬手臂會碰到她手上的票
         _actor("rin", "rin", RIN_NEAR_X, -1, 2, speaker="rin", pose="idle", soles_lit=False),
-        *_bring_out("rin", "opening_ticket", RIN_TICKET_GRIP, HANDOVER, time=0),
+        *_bring_out("rin", "opening_ticket", RIN_TICKET_GRIP, _by_rin(RIN_NEAR_X, PAPER_UP), time=0, hand="back"),
         *spoken[:-1],
         *(taken if choice == "pawn" else kept),
         wait(0.2),
@@ -382,19 +403,18 @@ def opening_battery(say, wait, fade):
     ]
 
 
-def _handle_at(angle):
-    """收起的黑傘轉 angle 時，傘柄在舞台上的位置（支點是插在傘桶裡的傘尖）。"""
+def _umbrella_grip(pulled):
+    """傘順著自己的方向被抽出 pulled 這麼遠時，手握的那一點在舞台上哪裡。"""
     from math import cos, sin
-    s = SHOP_LEANING_UMBRELLA["scale"]
-    dx, dy = (SHOP_UMBRELLA_HANDLE[0] - 51.0) * s, (SHOP_UMBRELLA_HANDLE[1] - 322.0) * s
-    px, py = SHOP_LEANING_UMBRELLA["pos"]
-    return [round(px + dx * cos(angle) - dy * sin(angle), 2), round(py + dx * sin(angle) + dy * cos(angle), 2)]
+    along = (UMBRELLA_TIP[1] - SHOP_UMBRELLA_HANDLE[1]) * UMBRELLA_PX + pulled
+    x, y = SHOP_LEANING_UMBRELLA["pos"]
+    return [round(x + along * sin(SHOP_UMBRELLA_LEAN), 2), round(y - along * cos(SHOP_UMBRELLA_LEAN), 2)]
 
 
 def umbrella_at_the_door(say, wait, fade):
-    """CH1-1 帶傘了嗎：凜往門口走、經過傘桶不看；老K站在櫃台旁問；凜在門口回頭；出門後老K伸手把歪掉的傘扶正。"""
+    """CH1-1 帶傘了嗎：凜往門口走、經過傘桶不看；老K站在櫃台旁問；凜在門口回頭；出門後老K抽出一把傘，拿在手上看著門。"""
     return [
-        _stage(1.0, {"shop_leaning_umbrella": {"angle": SHOP_UMBRELLA_LEAN}}, SHOT_LEAVING),
+        _stage(1.0, {}, SHOT_LEAVING),
         _actor("k", "old_k", K_SEES_OFF_X, 1, 0, speaker="old_k", loop="wipe_hands"),
         _actor("rin", "rin", 470, 1, 2, speaker="rin", pose="idle"),
         _move("rin", 764, 2.7, wait=False),  # 邊走邊回，經過傘桶不轉頭；停在門板左邊，門板畫在人前面
@@ -415,22 +435,28 @@ def umbrella_at_the_door(say, wait, fade):
         {"do": "prop_visible", "id": "front_door", "visible": True},
         {"do": "remove", "id": "rin"},
         {"do": "sfx", "id": "door_wood_close", "volume": -12},
-        # 最後只剩老K：他走到傘桶旁，把歪掉的那把扶正。
+        # 最後只剩老K：他走到傘桶旁，抽出歪掉的那把，她沒帶走。
         {"do": "pose", "id": "k", "pose": "idle", "loop": ""},
         _cam(SHOT_STAND, 2.0),
         _move("k", K_STAND_X, 2.0),
         {"do": "face", "id": "k", "dir": 1},
-        {"do": "pose", "id": "k", "pose": "stoop", "pose_reason": "傘柄在大腿高，彎腰伸手扶正傘桶裡歪掉的傘。", "pose_support": "雙腳踩著店裡的地板。"},
-        wait(0.4),
-        _reach("k", SHOP_UMBRELLA_HANDLE, prop="shop_leaning_umbrella", time=0.45, angle=1.3),
+        {"do": "pose", "id": "k", "pose": "stoop", "pose_reason": "傘柄在大腿高，彎腰握住傘桶裡歪掉的傘。", "pose_support": "雙腳踩著店裡的地板。"},
+        wait(0.2),
+        _k_holds(_reach("k", SHOP_UMBRELLA_HANDLE, prop="shop_leaning_umbrella", time=0.45, angle=0.45), OLD_K_PALM),
         {"do": "prop_hold", "id": "shop_leaning_umbrella", "actor": "k", "hand": "front", "point": SHOP_UMBRELLA_HANDLE, "in_place": True, "follow_rotation": False},
-        {"do": "prop_move", "id": "shop_leaning_umbrella", "angle": 0.0, "time": 0.6, "wait": False},
-        _reach("k", _handle_at(0.0), time=0.6, angle=1.3),
+        wait(0.15),
+        # 直起身、順著傘的方向往上抽，傘尖離開桶口才往回帶
+        {"do": "pose", "id": "k", "pose": "idle", "loop": "look_down"},
+        _move("k", K_STAND_X - 6, 0.9, wait=False) | {"facing": 1},
+        _k_holds(_reach("k", _umbrella_grip(UMBRELLA_PULL), time=0.95, angle=0.1), OLD_K_PALM),
         {"do": "prop_release", "id": "shop_leaning_umbrella"},
-        _release("k", time=0.4),
-        {"do": "pose", "id": "k", "pose": "idle"},
-        wait(0.8),
-        fade(1.0, 0.9),
+        {"do": "prop_hold", "id": "shop_leaning_umbrella", "actor": "k", "hand": "front", "point": SHOP_UMBRELLA_HANDLE, "follow_rotation": False},
+        # 退一小步，傘直直垂在身前，低頭看著它
+        _move("k", K_STAND_X - 18, 0.7, wait=False) | {"facing": 1},
+        {"do": "prop_move", "id": "shop_leaning_umbrella", "angle": 0.0, "time": 0.8, "wait": False},
+        _k_holds(_reach("k", (K_STAND_X + 5, SHOP_FLOOR - 74), time=0.8, angle=0.15), OLD_K_PALM),
+        wait(0.9),
+        fade(1.0, 0.6),
     ]
 
 
@@ -457,7 +483,11 @@ def basement_light(wait):
         {"do": "play", "game": "walk_to", "id": "rin", "to": RIN_WATCH_X, "range": [-128, RIN_ENTERS_X], "text": "在櫃台收好回執。", "prompt": "收好回執", "hear": HEAR_IN_SHOP},
         _move("rin", RIN_WATCH_X, 0.2) | {"facing": -1},   # 最多差一小步，不轉過去再轉回來（NE-704）
         {"do": "face", "id": "rin", "dir": -1},
-        *_bring_out("rin", "opening_receipt", RIN_RECEIPT_GRIP, _by_rin(RIN_WATCH_X, RIN_POCKET)),
+        *_bring_out("rin", "opening_receipt", RIN_RECEIPT_GRIP, _by_rin(RIN_WATCH_X, INNER_POCKET), hand="back"),
+        _reach("rin", _by_rin(RIN_WATCH_X, PAPER_UP), hand="back", time=0.4),
+        _reach("rin", RIN_RECEIPT_GRIP, prop="opening_receipt", time=0.35) | {"grip": True},   # 換到近側的手，另一隻手才能去掏本子
+        {"do": "prop_release", "id": "opening_receipt"},
+        {"do": "prop_hold", "id": "opening_receipt", "actor": "rin", "hand": "front", "point": RIN_RECEIPT_GRIP, "follow_rotation": False},
         *take_out_notebook(RIN_WATCH_X),
         *_put_away("rin", "opening_receipt", _by_rin(RIN_WATCH_X, PEN_STROKES[0])),   # 夾進本子裡
     ]

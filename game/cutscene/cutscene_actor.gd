@@ -195,9 +195,11 @@ func pose_revision() -> int:
 
 ## 沒事時做不做角色自己的小動作（actor 步驟的 fidget: true 才做；過場裡的動作由劇本安排，預設不做）。
 ## hands_still：說話時也不比手勢，只點頭（手上有事或很重的戲）。
-func set_idle_actions(fidget: bool, hands_still: bool) -> void:
+## arms_down：說話時手臂也不往前抬。
+func set_idle_actions(fidget: bool, hands_still: bool, arms_down := false) -> void:
 	_input.npc_fidget = fidget
 	_input.npc_still = hands_still
+	_input.npc_arms_down = arms_down
 
 
 ## 專屬工作循環（art/rigs/npc_animations.json 的 loops，空字串＝沒有）；scale 放大縮小幅度。

@@ -148,6 +148,8 @@ var waving := false
 var npc_fidget := true
 ## 手不動：不做小動作，說話時也只點頭、不比手勢（手上有事或很重的戲）。
 var npc_still := false
+## 說話時手臂照樣垂著，不往前抬（手上拿著紙、人又站得近）。
+var npc_arms_down := false
 ## 面前就站著人（一臂之內）：說話不挑手會伸到對方身上的手勢。
 var npc_close := false
 

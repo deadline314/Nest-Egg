@@ -445,7 +445,13 @@ func _step_loop_and_overlays(data: Dictionary, mine: Dictionary, input: RigInput
 			continue
 		var overlay := _entry(data, "overlays", entry[0], "")
 		var talking: bool = entry[0] == "talk"
-		_add_bones(pose, overlay.get("bones", {}), weight)
+		var bones: Dictionary = overlay.get("bones", {})
+		if talking and input.npc_arms_down:
+			bones = bones.duplicate()
+			for bone: String in bones.keys():
+				if bone.begins_with("arm_"):
+					bones.erase(bone)
+		_add_bones(pose, bones, weight)
 		_add_tracks(pose, overlay.get("tracks", []), weight * (float(mine["talk_amp"]) if talking else 1.0), 1.0, float(mine["talk_speed"]) if talking else 1.0)
 	# 餘勢與過衝：頭、軀幹、前臂追目標角度時帶一點彈性。
 	_life.follow_pose(pose, delta)

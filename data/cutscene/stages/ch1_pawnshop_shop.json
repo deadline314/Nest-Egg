@@ -130,23 +130,24 @@
   {
    "kind": "sprite",
    "id": "shop_leaning_umbrella",
-   "path": "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__closed_umbrella.png",
+   "path": "res://art/environment/scene_props/shop_umbrella/shop_umbrella__black.png",
    "pivot": [
-    51.0,
-    322.0
+    48.0,
+    470.0
    ],
    "pos": [
-    646,
-    282.6
+    644.68,
+    285.38
    ],
-   "scale": 0.16665,
-   "source_width": 109,
+   "scale": 0.11358,
+   "source_width": 96,
+   "angle": -0.155,
    "filter": "linear",
    "support": "傘尖插在傘桶裡"
   },
   {
    "kind": "sprite",
-   "path": "res://art/environment/scene_props/harbor_street/harbor_street__umbrella_stand.png",
+   "path": "res://art/environment/scene_props/shop_umbrella/shop_umbrella__stand.png",
    "pos": [
     634.0,
     232.0
@@ -154,7 +155,8 @@
    "scale": 0.2483,
    "filter": "linear",
    "source_width": 120,
-   "support": "放在地面上，和關卡同一個位置"
+   "support": "放在地面上，和關卡同一個位置",
+   "level_prop": "harbor_street__umbrella_stand"
   },
   {
    "kind": "sprite",

@@ -2059,6 +2059,8 @@
   "art/environment/scene_props/school_terminal/school_terminal__school_water_fountain.png": {"sha": "70d8b974cc34505c", "verdict": "none", "read": "whole"},
   "art/environment/scene_props/school_terminal/school_terminal__shoe_cubbies.png": {"sha": "6c7f73927d757983", "verdict": "unused", "read": "marks", "text": "格子號碼 A 3 3 7 3 1／7 6 3 1 C 6，有反寫、重複"},
   "art/environment/scene_props/school_terminal/school_terminal__sill_plants.png": {"sha": "2d31dfdca3556fd3", "verdict": "unused", "read": "marks", "text": "杯子標籤假英文"},
+  "art/environment/scene_props/shop_umbrella/shop_umbrella__black.png": {"sha": "70aec52af0189022", "verdict": "none", "read": "whole"},
+  "art/environment/scene_props/shop_umbrella/shop_umbrella__stand.png": {"sha": "d44159f246cf3dcb", "verdict": "none", "read": "whole"},
   "art/environment/scene_props/sluice_hall/sluice_hall__branch_panel_closed.png": {"sha": "44b57f54da58c819", "verdict": "none", "read": "whole"},
   "art/environment/scene_props/sluice_hall/sluice_hall__branch_panel_open.png": {"sha": "2f92840a9d755498", "verdict": "lines", "read": "marks"},
   "art/environment/scene_props/sluice_hall/sluice_hall__catwalk_section.png": {"sha": "563bfb2fb172bba4", "verdict": "none", "read": "whole"},

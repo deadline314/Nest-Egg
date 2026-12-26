@@ -994,7 +994,7 @@ func _do_actor(step: Dictionary) -> void:
 		var shade := clampf(float(step["shade"]), 0.1, 1.0) if typeof(step["shade"]) in [TYPE_INT, TYPE_FLOAT] and is_finite(float(step["shade"])) else 1.0
 		actor.modulate = Color(shade, shade, shade)
 	actor.set_loop(StringName(str(step.get("loop", ""))), float(step.get("loop_scale", 1.0)))
-	actor.set_idle_actions(bool(step.get("fidget", false)), bool(step.get("hands_still", false)))
+	actor.set_idle_actions(bool(step.get("fidget", false)), bool(step.get("hands_still", false)), bool(step.get("arms_down", false)))
 	if step.has("jacket_off_flag"):
 		actor.wear_jacket(not GameState.has_flag(StringName(str(step["jacket_off_flag"]))))
 	if step.get("kind") == PlayerVisual.SKIN_ID:

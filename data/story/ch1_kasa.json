@@ -1392,11 +1392,7 @@
      ],
      "zoom": 1.36,
      "fade": 1.0,
-     "props": {
-      "shop_leaning_umbrella": {
-       "angle": -0.26
-      }
-     }
+     "props": {}
     },
     {
      "do": "actor",
@@ -1560,7 +1556,7 @@
      "do": "move",
      "id": "k",
      "to": [
-      622,
+      608,
       292
      ],
      "time": 2.0,
@@ -1577,26 +1573,30 @@
      "do": "pose",
      "id": "k",
      "pose": "stoop",
-     "pose_reason": "傘柄在大腿高，彎腰伸手扶正傘桶裡歪掉的傘。",
+     "pose_reason": "傘柄在大腿高，彎腰握住傘桶裡歪掉的傘。",
      "pose_support": "雙腳踩著店裡的地板。"
     },
     {
      "do": "wait",
-     "time": 0.4
+     "time": 0.2
     },
     {
      "do": "reach",
      "id": "k",
      "hand": "front",
      "to": [
-      54.0,
-      50.0
+      47.5,
+      66.0
      ],
      "time": 0.45,
      "wait": true,
-     "angle": 1.3,
+     "angle": 0.45,
      "space": "prop",
-     "prop": "shop_leaning_umbrella"
+     "prop": "shop_leaning_umbrella",
+     "contact": [
+      92.0,
+      46.0
+     ]
     },
     {
      "do": "prop_hold",
@@ -1604,17 +1604,84 @@
      "actor": "k",
      "hand": "front",
      "point": [
-      54.0,
-      50.0
+      47.5,
+      66.0
      ],
      "in_place": true,
      "follow_rotation": false
     },
     {
+     "do": "wait",
+     "time": 0.15
+    },
+    {
+     "do": "pose",
+     "id": "k",
+     "pose": "idle",
+     "loop": "look_down"
+    },
+    {
+     "do": "move",
+     "id": "k",
+     "to": [
+      602,
+      292
+     ],
+     "time": 0.9,
+     "wait": false,
+     "pose": "walk",
+     "then": "idle",
+     "facing": 1
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "to": [
+      632.35,
+      206.45
+     ],
+     "time": 0.95,
+     "wait": true,
+     "angle": 0.1,
+     "contact": [
+      92.0,
+      46.0
+     ]
+    },
+    {
+     "do": "prop_release",
+     "id": "shop_leaning_umbrella"
+    },
+    {
+     "do": "prop_hold",
+     "id": "shop_leaning_umbrella",
+     "actor": "k",
+     "hand": "front",
+     "point": [
+      47.5,
+      66.0
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "move",
+     "id": "k",
+     "to": [
+      590,
+      292
+     ],
+     "time": 0.7,
+     "wait": false,
+     "pose": "walk",
+     "then": "idle",
+     "facing": 1
+    },
+    {
      "do": "prop_move",
      "id": "shop_leaning_umbrella",
      "angle": 0.0,
-     "time": 0.6,
+     "time": 0.8,
      "wait": false
     },
     {
@@ -1622,38 +1689,25 @@
      "id": "k",
      "hand": "front",
      "to": [
-      646.5,
-      237.27
+      613,
+      218
      ],
-     "time": 0.6,
+     "time": 0.8,
      "wait": true,
-     "angle": 1.3
-    },
-    {
-     "do": "prop_release",
-     "id": "shop_leaning_umbrella"
-    },
-    {
-     "do": "reach",
-     "id": "k",
-     "hand": "front",
-     "release": true,
-     "time": 0.4,
-     "wait": true
-    },
-    {
-     "do": "pose",
-     "id": "k",
-     "pose": "idle"
+     "angle": 0.15,
+     "contact": [
+      92.0,
+      46.0
+     ]
     },
     {
      "do": "wait",
-     "time": 0.8
+     "time": 0.9
     },
     {
      "do": "fade",
      "to": 1.0,
-     "time": 0.9
+     "time": 0.6
     }
    ],
    "title": "第一章　帶傘了嗎",
@@ -10355,32 +10409,28 @@
      "do": "prop_move",
      "id": "opening_receipt",
      "to": [
-      40.6,
-      212.2
+      43.6,
+      215.2
      ],
      "time": 0
     },
     {
      "do": "reach",
      "id": "rin",
-     "hand": "front",
+     "hand": "back",
      "to": [
-      51.0,
-      220.0
+      54.0,
+      223.0
      ],
      "time": 0.35,
      "wait": true,
-     "angle": 0.0
-    },
-    {
-     "do": "prop_visible",
-     "id": "opening_receipt",
-     "visible": true
+     "angle": 0.0,
+     "grip": true
     },
     {
      "do": "reach",
      "id": "rin",
-     "hand": "front",
+     "hand": "back",
      "to": [
       80.0,
       60.0
@@ -10391,6 +10441,53 @@
      "space": "prop",
      "prop": "opening_receipt",
      "grip": true
+    },
+    {
+     "do": "prop_hold",
+     "id": "opening_receipt",
+     "actor": "rin",
+     "hand": "back",
+     "point": [
+      80.0,
+      60.0
+     ],
+     "follow_rotation": false
+    },
+    {
+     "do": "prop_visible",
+     "id": "opening_receipt",
+     "visible": true
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
+      42.0,
+      206.0
+     ],
+     "time": 0.4,
+     "wait": true,
+     "angle": 0.0
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      80.0,
+      60.0
+     ],
+     "time": 0.35,
+     "wait": true,
+     "angle": 0.0,
+     "space": "prop",
+     "prop": "opening_receipt",
+     "grip": true
+    },
+    {
+     "do": "prop_release",
+     "id": "opening_receipt"
     },
     {
      "do": "prop_hold",
@@ -10453,8 +10550,7 @@
      ],
      "time": 0.35,
      "wait": true,
-     "angle": 0.0,
-     "grip": true
+     "angle": 0.0
     },
     {
      "do": "prop",
@@ -10471,8 +10567,7 @@
      ],
      "time": 0.45,
      "wait": true,
-     "angle": 0.0,
-     "grip": true
+     "angle": 0.0
     },
     {
      "do": "prop_visible",
@@ -10619,8 +10714,7 @@
      ],
      "time": 0.4,
      "wait": true,
-     "angle": 0.0,
-     "grip": true
+     "angle": 0.0
     },
     {
      "do": "prop_visible",
@@ -13613,32 +13707,28 @@
      "do": "prop_move",
      "id": "opening_receipt",
      "to": [
-      289.6,
-      212.2
+      292.6,
+      215.2
      ],
      "time": 0
     },
     {
      "do": "reach",
      "id": "rin",
-     "hand": "front",
+     "hand": "back",
      "to": [
-      300.0,
-      220.0
+      303.0,
+      223.0
      ],
      "time": 0.35,
      "wait": true,
-     "angle": 0.0
-    },
-    {
-     "do": "prop_visible",
-     "id": "opening_receipt",
-     "visible": true
+     "angle": 0.0,
+     "grip": true
     },
     {
      "do": "reach",
      "id": "rin",
-     "hand": "front",
+     "hand": "back",
      "to": [
       80.0,
       60.0
@@ -13654,7 +13744,7 @@
      "do": "prop_hold",
      "id": "opening_receipt",
      "actor": "rin",
-     "hand": "front",
+     "hand": "back",
      "point": [
       80.0,
       60.0
@@ -13662,17 +13752,21 @@
      "follow_rotation": false
     },
     {
+     "do": "prop_visible",
+     "id": "opening_receipt",
+     "visible": true
+    },
+    {
      "do": "reach",
      "id": "rin",
-     "hand": "front",
+     "hand": "back",
      "to": [
-      287.0,
-      212.0
+      291.0,
+      206.0
      ],
-     "time": 0.45,
+     "time": 0.4,
      "wait": true,
-     "angle": 0.0,
-     "grip": true
+     "angle": 0.0
     },
     {
      "do": "pose",
@@ -13699,6 +13793,18 @@
     },
     {
      "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
+      289.0,
+      208.0
+     ],
+     "time": 0.4,
+     "wait": true,
+     "angle": 0.0
+    },
+    {
+     "do": "reach",
      "id": "k",
      "hand": "front",
      "to": [
@@ -13709,7 +13815,11 @@
      "wait": true,
      "angle": 0.0,
      "space": "prop",
-     "prop": "opening_receipt"
+     "prop": "opening_receipt",
+     "contact": [
+      112.0,
+      50.0
+     ]
     },
     {
      "do": "prop_release",
@@ -13729,22 +13839,33 @@
     {
      "do": "reach",
      "id": "rin",
-     "hand": "front",
+     "hand": "back",
      "release": true,
      "time": 0.3,
      "wait": false
+    },
+    {
+     "do": "pose",
+     "id": "k",
+     "pose": "read",
+     "pose_reason": "低頭看收據，上身靠近桌燈。",
+     "pose_support": "雙腳踩著店裡的地板。"
     },
     {
      "do": "reach",
      "id": "k",
      "hand": "front",
      "to": [
-      280.0,
-      200.0
+      273.0,
+      216.0
      ],
-     "time": 0.5,
+     "time": 0.55,
      "wait": true,
-     "angle": 0.0
+     "angle": 0.0,
+     "contact": [
+      112.0,
+      50.0
+     ]
     },
     {
      "do": "wait",
@@ -13766,16 +13887,25 @@
      "en": "I found it by the noodle stall. A courier fell and died. He just got back, and he's already eating noodles."
     },
     {
+     "do": "pose",
+     "id": "k",
+     "pose": "idle"
+    },
+    {
      "do": "reach",
      "id": "k",
      "hand": "front",
      "to": [
-      280.0,
-      214.0
+      271.0,
+      224.0
      ],
      "time": 0.5,
      "wait": true,
-     "angle": 0.0
+     "angle": 0.0,
+     "contact": [
+      112.0,
+      50.0
+     ]
     },
     {
      "do": "wait",
@@ -13804,16 +13934,27 @@
      "en": "All right, I'll use it for my accounts."
     },
     {
+     "do": "prop_move",
+     "id": "opening_receipt",
+     "angle": 1.3,
+     "time": 0.4,
+     "wait": false
+    },
+    {
      "do": "reach",
      "id": "k",
      "hand": "front",
      "to": [
-      266.0,
-      222.0
+      261.0,
+      238.0
      ],
      "time": 0.45,
      "wait": true,
-     "angle": 0.0
+     "angle": 1.2,
+     "contact": [
+      112.0,
+      50.0
+     ]
     },
     {
      "do": "prop_visible",
@@ -13836,32 +13977,28 @@
      "do": "prop_move",
      "id": "opening_ticket",
      "to": [
-      290.1,
-      212.5
+      293.1,
+      215.5
      ],
      "time": 0
     },
     {
      "do": "reach",
      "id": "rin",
-     "hand": "front",
+     "hand": "back",
      "to": [
-      300.0,
-      220.0
+      303.0,
+      223.0
      ],
      "time": 0.35,
      "wait": true,
-     "angle": 0.0
-    },
-    {
-     "do": "prop_visible",
-     "id": "opening_ticket",
-     "visible": true
+     "angle": 0.0,
+     "grip": true
     },
     {
      "do": "reach",
      "id": "rin",
-     "hand": "front",
+     "hand": "back",
      "to": [
       330.0,
       250.0
@@ -13877,7 +14014,7 @@
      "do": "prop_hold",
      "id": "opening_ticket",
      "actor": "rin",
-     "hand": "front",
+     "hand": "back",
      "point": [
       330.0,
       250.0
@@ -13885,17 +14022,21 @@
      "follow_rotation": false
     },
     {
+     "do": "prop_visible",
+     "id": "opening_ticket",
+     "visible": true
+    },
+    {
      "do": "reach",
      "id": "rin",
-     "hand": "front",
+     "hand": "back",
      "to": [
-      287.0,
-      212.0
+      291.0,
+      206.0
      ],
-     "time": 0.45,
+     "time": 0.4,
      "wait": true,
-     "angle": 0.0,
-     "grip": true
+     "angle": 0.0
     },
     {
      "do": "say",
@@ -13978,7 +14119,9 @@
      "scale": 2.0,
      "weapon": "",
      "layer": 0,
-     "speaker": "old_k"
+     "speaker": "old_k",
+     "hands_still": true,
+     "arms_down": true
     },
     {
      "do": "actor",
@@ -14000,32 +14143,28 @@
      "do": "prop_move",
      "id": "opening_ticket",
      "to": [
-      277.1,
-      204.5
+      281.1,
+      198.5
      ],
      "time": 0
     },
     {
      "do": "reach",
      "id": "rin",
-     "hand": "front",
+     "hand": "back",
      "to": [
-      287.0,
-      212.0
+      291.0,
+      206.0
      ],
      "time": 0,
      "wait": true,
-     "angle": 0.0
-    },
-    {
-     "do": "prop_visible",
-     "id": "opening_ticket",
-     "visible": true
+     "angle": 0.0,
+     "grip": true
     },
     {
      "do": "reach",
      "id": "rin",
-     "hand": "front",
+     "hand": "back",
      "to": [
       330.0,
       250.0
@@ -14041,12 +14180,17 @@
      "do": "prop_hold",
      "id": "opening_ticket",
      "actor": "rin",
-     "hand": "front",
+     "hand": "back",
      "point": [
       330.0,
       250.0
      ],
      "follow_rotation": false
+    },
+    {
+     "do": "prop_visible",
+     "id": "opening_ticket",
+     "visible": true
     },
     {
      "do": "say",
@@ -14065,15 +14209,14 @@
     {
      "do": "reach",
      "id": "rin",
-     "hand": "front",
+     "hand": "back",
      "to": [
-      300.0,
-      220.0
+      303.0,
+      223.0
      ],
      "time": 0.45,
      "wait": true,
-     "angle": 0.0,
-     "grip": true
+     "angle": 0.0
     },
     {
      "do": "prop_visible",
@@ -14087,7 +14230,7 @@
     {
      "do": "reach",
      "id": "rin",
-     "hand": "front",
+     "hand": "back",
      "release": true,
      "time": 0.3,
      "wait": true
@@ -14135,7 +14278,9 @@
      "scale": 2.0,
      "weapon": "",
      "layer": 0,
-     "speaker": "old_k"
+     "speaker": "old_k",
+     "hands_still": true,
+     "arms_down": true
     },
     {
      "do": "actor",
@@ -14157,32 +14302,28 @@
      "do": "prop_move",
      "id": "opening_ticket",
      "to": [
-      277.1,
-      204.5
+      281.1,
+      198.5
      ],
      "time": 0
     },
     {
      "do": "reach",
      "id": "rin",
-     "hand": "front",
+     "hand": "back",
      "to": [
-      287.0,
-      212.0
+      291.0,
+      206.0
      ],
      "time": 0,
      "wait": true,
-     "angle": 0.0
-    },
-    {
-     "do": "prop_visible",
-     "id": "opening_ticket",
-     "visible": true
+     "angle": 0.0,
+     "grip": true
     },
     {
      "do": "reach",
      "id": "rin",
-     "hand": "front",
+     "hand": "back",
      "to": [
       330.0,
       250.0
@@ -14198,12 +14339,17 @@
      "do": "prop_hold",
      "id": "opening_ticket",
      "actor": "rin",
-     "hand": "front",
+     "hand": "back",
      "point": [
       330.0,
       250.0
      ],
      "follow_rotation": false
+    },
+    {
+     "do": "prop_visible",
+     "id": "opening_ticket",
+     "visible": true
     },
     {
      "do": "say",
@@ -14221,6 +14367,18 @@
     },
     {
      "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
+      289.0,
+      208.0
+     ],
+     "time": 0.4,
+     "wait": true,
+     "angle": 0.0
+    },
+    {
+     "do": "reach",
      "id": "k",
      "hand": "front",
      "to": [
@@ -14231,7 +14389,11 @@
      "wait": true,
      "angle": 0.0,
      "space": "prop",
-     "prop": "opening_ticket"
+     "prop": "opening_ticket",
+     "contact": [
+      112.0,
+      50.0
+     ]
     },
     {
      "do": "prop_release",
@@ -14251,9 +14413,16 @@
     {
      "do": "reach",
      "id": "rin",
-     "hand": "front",
+     "hand": "back",
      "release": true,
      "time": 0.3,
+     "wait": false
+    },
+    {
+     "do": "prop_move",
+     "id": "opening_ticket",
+     "angle": 1.3,
+     "time": 0.4,
      "wait": false
     },
     {
@@ -14261,12 +14430,16 @@
      "id": "k",
      "hand": "front",
      "to": [
-      266.0,
-      222.0
+      261.0,
+      238.0
      ],
      "time": 0.45,
      "wait": true,
-     "angle": 0.0
+     "angle": 1.2,
+     "contact": [
+      112.0,
+      50.0
+     ]
     },
     {
      "do": "prop_visible",
@@ -14328,7 +14501,9 @@
      "scale": 2.0,
      "weapon": "",
      "layer": 0,
-     "speaker": "old_k"
+     "speaker": "old_k",
+     "hands_still": true,
+     "arms_down": true
     },
     {
      "do": "actor",
@@ -14350,32 +14525,28 @@
      "do": "prop_move",
      "id": "opening_ticket",
      "to": [
-      277.1,
-      204.5
+      281.1,
+      198.5
      ],
      "time": 0
     },
     {
      "do": "reach",
      "id": "rin",
-     "hand": "front",
+     "hand": "back",
      "to": [
-      287.0,
-      212.0
+      291.0,
+      206.0
      ],
      "time": 0,
      "wait": true,
-     "angle": 0.0
-    },
-    {
-     "do": "prop_visible",
-     "id": "opening_ticket",
-     "visible": true
+     "angle": 0.0,
+     "grip": true
     },
     {
      "do": "reach",
      "id": "rin",
-     "hand": "front",
+     "hand": "back",
      "to": [
       330.0,
       250.0
@@ -14391,12 +14562,17 @@
      "do": "prop_hold",
      "id": "opening_ticket",
      "actor": "rin",
-     "hand": "front",
+     "hand": "back",
      "point": [
       330.0,
       250.0
      ],
      "follow_rotation": false
+    },
+    {
+     "do": "prop_visible",
+     "id": "opening_ticket",
+     "visible": true
     },
     {
      "do": "say",
@@ -14423,15 +14599,14 @@
     {
      "do": "reach",
      "id": "rin",
-     "hand": "front",
+     "hand": "back",
      "to": [
-      300.0,
-      220.0
+      303.0,
+      223.0
      ],
      "time": 0.45,
      "wait": true,
-     "angle": 0.0,
-     "grip": true
+     "angle": 0.0
     },
     {
      "do": "prop_visible",
@@ -14445,7 +14620,7 @@
     {
      "do": "reach",
      "id": "rin",
-     "hand": "front",
+     "hand": "back",
      "release": true,
      "time": 0.3,
      "wait": true
@@ -14614,11 +14789,6 @@
      "angle": 0.0
     },
     {
-     "do": "prop_visible",
-     "id": "opening_boot",
-     "visible": true
-    },
-    {
      "do": "reach",
      "id": "k",
      "hand": "front",
@@ -14642,6 +14812,11 @@
       60.0
      ],
      "follow_rotation": false
+    },
+    {
+     "do": "prop_visible",
+     "id": "opening_boot",
+     "visible": true
     },
     {
      "do": "fade",
