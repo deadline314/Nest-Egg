@@ -90,6 +90,11 @@ func show_line(speaker: Dictionary, text: String, style := "normal", voice := {}
 	_speech.say(line, &"dialogue")
 
 
+## 現在說話的聲音：舞台上的人嘴巴跟著它動。
+func speech() -> LineSpeech:
+	return _speech
+
+
 func hide_box() -> void:
 	_speech.stop()
 	visible = false

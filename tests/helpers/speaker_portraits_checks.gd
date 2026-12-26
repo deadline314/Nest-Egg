@@ -1,6 +1,9 @@
 extends RefCounted
 ## 對話的頭像（ST-95）：凜在左、別人在右而且翻過來；講話的人亮；右邊最多兩個人；同一個人換臉不移動；文字不壓到臉。
 
+## 戴面罩、不是人的：看不到嘴。
+const NO_MOUTH: PackedStringArray = ["reclaimer", "warden", "system"]
+
 
 static func run(suite: TestSuite) -> void:
 	var motion := Settings.get_reduce_ui_motion()
@@ -59,8 +62,22 @@ static func run(suite: TestSuite) -> void:
 
 ## 說話時只有開口的人下巴會動，說完就閉上；減少動態時不動（NE-696）。
 static func _check_mouths(suite: TestSuite, box: CutsceneDialogue) -> void:
+	for file in DirAccess.get_files_at("res://art/portraits"):
+		if file.ends_with(".png") and not NO_MOUTH.has(file.get_basename()):
+			suite.check(SpeakerPortraits.mouths().has(file.get_basename()), "%s moves its mouth (add it to %s)" % [file, SpeakerPortraits.MOUTHS_PATH])
 	for id: String in SpeakerPortraits.mouths():
 		suite.check(id == "_" or RigLibrary.optional_texture("res://art/portraits/%s.png" % id) != null, "the mouth data belongs to a portrait (%s)" % id)
+	var heads := RigLibrary.load_json(CharacterRig.HEAD_MOUTHS)
+	for skin: String in heads.keys() + ["old_k_robe", "old_k/wet", "egret/transport"]:
+		if skin == "_":
+			continue
+		var rig := CharacterRig.new()
+		suite.runner.add_child(rig)
+		rig.setup(skin)
+		rig.open_mouth(1.0)
+		var shape: Variant = rig._jaw_part.get_instance_shader_parameter(&"jaw_shape") if rig._jaw_part != null else null
+		suite.check(shape is Vector4 and (shape as Vector4).z > 1.0, "%s can open the mouth on the stage" % skin)
+		rig.queue_free()
 	for moving: bool in [true, false]:
 		Settings.set_reduce_ui_motion(not moving)
 		box.show_line(Story.speaker("rin"), "剛剛在屋頂上跳到一半就沒電了，我差點掉下去。", "normal", {"speaker": "rin"})

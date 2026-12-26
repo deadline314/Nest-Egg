@@ -1098,7 +1098,7 @@ func _set_talkers(speaker_id: StringName) -> void:
 		var actor := _actors[id] as CutsceneActor
 		if is_instance_valid(actor):
 			var talks := _speaks_as(id, speaker_id)
-			actor.set_talking(talks, talks and _someone_in_reach(actor))
+			actor.set_talking(talks, talks and _someone_in_reach(actor), _dialogue.speech())
 			actor.set_listening(speaker_id != &"" and not talks)
 
 

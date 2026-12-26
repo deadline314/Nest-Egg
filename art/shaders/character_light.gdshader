@@ -4,6 +4,7 @@ shader_type canvas_item;
 // 光也被同一個倍率放大，白色頭髮在燈下就變成 HDR 的數倍亮度，被泛光暈成一大團白。
 // 這裡把光的貢獻除回補光倍率（補光只用在環境光），再把單盞光的亮度用 tanh 壓在 light_cap 以內（亮度小的時候幾乎不變）。
 #include "res://art/shaders/character_light_response.gdshaderinc"
+#include "res://art/shaders/jaw_drop.gdshaderinc"
 
 // 區域擺動（NE-257）：頭髮、衣襬烤在整張零件圖裡的角色，不重切零件，讓圖上的一個區域繞著根部跟彈簧彎。
 // sway_x = 根部與末端（貼圖像素），sway_x_shape = (區域半寬, 目前角度)。半寬為 0 時完全不動，走引擎原本的取樣。
@@ -22,6 +23,12 @@ instance uniform float turned_width = 1.0;
 // y 正＝布料：破口半徑，z 是現在凹多少（0～1）；y 負＝護甲：順著方向一道這麼寬的刮痕。
 instance uniform vec4 dent = vec4(0.0);
 instance uniform vec3 dent_shape = vec3(0.0);
+// 說話時的嘴（NE-696，open_mouth 設定，只有頭那張圖）：jaw＝嘴角與唇緣（貼圖像素）；jaw_shape＝嘴縫的弧度、下巴、現在張多開、
+// 和頭像的比例（負的＝鬍子垂在嘴前面）。張多開是 0 就完全不動。
+instance uniform vec4 jaw = vec4(0.0);
+instance uniform vec4 jaw_shape = vec4(0.0);
+const float JAW_NECK = 12.8;
+const float JAW_STRETCH = 14.0;
 // 受傷無敵的提亮（NE-596）：越暗的地方放大越多倍，最亮的地方維持原樣（分母就是上限），才不會過曝；用乘的才留得住對比，不會灰成一片。0＝不提亮。
 uniform float safe_lift = 0.0;
 // 命中的那一下（NE-595）：只提亮朝著命中那一側的邊緣，不是整個人塗白。xy＝命中從哪一側來（世界方向），z＝多強；0＝沒有。
@@ -51,7 +58,7 @@ vec2 sway_source(vec2 p, vec4 seg, vec2 shape, float bounded) {
 
 void vertex() {
 	sway_tint = COLOR;
-	if (sway_a_shape.x > 0.0 || sway_b_shape.x > 0.0) {
+	if (sway_a_shape.x > 0.0 || sway_b_shape.x > 0.0 || jaw_shape.z > 0.0) {
 		vec2 corner = step(0.5, UV) * 2.0 - 1.0;
 		VERTEX += corner * sway_padding;
 		UV += corner * sway_padding * TEXTURE_PIXEL_SIZE;
@@ -65,8 +72,21 @@ void fragment() {
 	vec2 sampled_normal_uv = UV;
 	// NORMAL_MAP is a compile-time shader output: initialize every fragment, including regions with no sway.
 	NORMAL_MAP = texture(NORMAL_TEXTURE, UV).rgb;
+	vec2 at = UV;
+	float hole = 0.0;
+	float cut = 0.0;
+	if (jaw_shape.z > 0.0) {
+		vec2 p = UV / TEXTURE_PIXEL_SIZE;
+		float size = abs(jaw_shape.w);
+		jaw_drop(p, jaw.xy, jaw.zw, jaw_shape.x, jaw_shape.y, JAW_NECK * size, JAW_STRETCH * size, step(jaw_shape.w, 0.0), jaw_shape.z, fwidth(p.y), at, hole, cut);
+		at *= TEXTURE_PIXEL_SIZE;
+		float inside = step(0.0, at.x) * step(at.x, 1.0) * step(0.0, at.y) * step(at.y, 1.0);
+		COLOR = textureGrad(TEXTURE, at, dFdx(UV), dFdy(UV)) * sway_tint * vec4(1.0, 1.0, 1.0, inside);
+		NORMAL_MAP = texture(NORMAL_TEXTURE, at).rgb;
+		sampled_normal_uv = at;
+	}
 	if (sway_a_shape.x > 0.0 || sway_b_shape.x > 0.0) {
-		vec2 uv = sway_source(sway_source(UV / TEXTURE_PIXEL_SIZE, sway_a, sway_a_shape, sway_bounds.x), sway_b, sway_b_shape, sway_bounds.y) * TEXTURE_PIXEL_SIZE;
+		vec2 uv = sway_source(sway_source(at / TEXTURE_PIXEL_SIZE, sway_a, sway_a_shape, sway_bounds.x), sway_b, sway_b_shape, sway_bounds.y) * TEXTURE_PIXEL_SIZE;
 		float inside = step(0.0, uv.x) * step(uv.x, 1.0) * step(0.0, uv.y) * step(uv.y, 1.0);
 		COLOR = texture(TEXTURE, uv) * sway_tint * vec4(1.0, 1.0, 1.0, inside);
 		NORMAL_MAP = texture(NORMAL_TEXTURE, uv).rgb;
@@ -95,6 +115,8 @@ void fragment() {
 			COLOR.rgb *= (1.0 - 0.5 * max(near, 0.0)) * (out_by < 1.0 ? 0.1 : mix(1.35, 1.0, smoothstep(1.0, 1.5, out_by)));
 		}
 	}
+	COLOR.rgb = mix(COLOR.rgb, mouth_inside.rgb * sway_tint.rgb, hole);
+	COLOR.a *= 1.0 - cut;
 	float lift = safe_lift;
 	if (hit_rim.z > 0.0) {
 		vec2 facing = NORMAL_MAP.xy * vec2(2.0, -2.0) - vec2(1.0, -1.0);

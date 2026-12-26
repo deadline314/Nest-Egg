@@ -272,9 +272,22 @@ func set_hand_target(step: Dictionary, binding: StagePropBinding = null) -> bool
 
 
 ## 說話中（點頭與手勢）。
-func set_talking(value: bool, close := false) -> void:
+func set_talking(value: bool, close := false, voice: LineSpeech = null) -> void:
 	_input.talking = value
 	_input.npc_close = close
+	_voice = voice if value else null
+
+
+## 正在說的那句話；嘴跟著它動（NE-696），和頭像同一個快慢。
+var _voice: LineSpeech
+var _mouth := 0.0
+
+
+func _move_mouth(delta: float) -> void:
+	var wanted := _voice.mouth() if _voice != null and not Settings.get_reduce_ui_motion() else 0.0
+	if wanted != _mouth and rig != null:
+		_mouth = move_toward(_mouth, wanted, delta / SpeakerPortraits.MOUTH_TIME)
+		rig.open_mouth(_mouth)
 
 
 ## 對方是不是就在面前、手一伸直就會碰到。
@@ -520,6 +533,7 @@ func holding_stage() -> bool:
 
 
 func _process(delta: float) -> void:
+	_move_mouth(delta)
 	if _stage_move_active:
 		_stage_move_render_credit = 0.0
 		return

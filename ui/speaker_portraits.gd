@@ -197,6 +197,7 @@ func _fit_mouth(face_rect: TextureRect) -> void:
 	talk.set_shader_parameter(&"front", Vector2(mouth["front"][0], mouth["front"][1]) / MOUTH_ART_SIZE)
 	talk.set_shader_parameter(&"bow", float(mouth.get("bow", 0.0)) / MOUTH_ART_SIZE)
 	talk.set_shader_parameter(&"chin", float(mouth["chin"]) / MOUTH_ART_SIZE)
+	talk.set_shader_parameter(&"drape", float(mouth.get("drape", 0.0)))
 	face_rect.set_meta(&"mouth_open", float(mouth["open"]) / MOUTH_ART_SIZE)
 	face_rect.material = talk
 

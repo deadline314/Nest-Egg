@@ -2429,6 +2429,41 @@ func _eye_warning(field: String, reason: String) -> void:
 	push_warning("[CharacterRig] %s.%s invalid; %s" % [skin_id, field, reason])
 
 
+## 身體的頭上嘴在哪裡（NE-696）；沒登記的（面罩、機械）嘴不動。
+const HEAD_MOUTHS := "res://data/ui/head_mouths.json"
+static var _head_mouths: Dictionary = {}
+var _jaw_part: Sprite2D
+var _jaw_shape := Vector4.ZERO
+var _jaw_known := false
+
+
+## 說話時嘴張多開（0～1）。
+func open_mouth(amount: float) -> void:
+	if not _jaw_known:
+		_jaw_known = true
+		_find_mouth()
+	if is_instance_valid(_jaw_part):
+		_jaw_part.set_instance_shader_parameter(&"jaw_shape", _jaw_shape * Vector4(1.0, 1.0, clampf(amount, 0.0, 1.0), 1.0))
+
+
+func _find_mouth() -> void:
+	if _head_mouths.is_empty():
+		_head_mouths = RigLibrary.load_json(HEAD_MOUTHS)
+	var mouth: Dictionary = {}
+	for part in _parts:
+		if part is Sprite2D and part.name == &"head" and part.material == _light_material:
+			var art: Texture2D = (part as Sprite2D).texture
+			if art is CanvasTexture:
+				art = (art as CanvasTexture).diffuse_texture
+			# 換了衣服的人借用本人的頭：照圖放在誰的資料夾找
+			mouth = _head_mouths.get(art.resource_path.simplify_path().trim_prefix("res://art/characters/").get_slice("/", 0), {}) if art != null else {}
+			_jaw_part = part if not mouth.is_empty() else null
+	if _jaw_part == null:
+		return
+	_jaw_part.set_instance_shader_parameter(&"jaw", Vector4(mouth["corner"][0], mouth["corner"][1], mouth["front"][0], mouth["front"][1]))
+	_jaw_shape = Vector4(mouth.get("bow", 0.0), mouth["chin"], mouth["open"], float(mouth["scale"]) * (-1.0 if mouth.has("drape") else 1.0))
+
+
 func _update_eye_states(delta: float, input: RigInput) -> void:
 	if _eye_blink == null or _eye_part == null or _expression != &"":
 		return

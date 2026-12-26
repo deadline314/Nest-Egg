@@ -1,6 +1,6 @@
 extends ScenarioBase
 ## 頭像說話時下巴會動（NE-696）。先把每張登記過的臉放大，拍閉嘴、半開、全開；再照遊戲的對話框把幾句話說完（配 --write-movie 錄）。
-## 用法：screenshot.tscn -- --out=<資料夾> --scenario=portrait_talk [--faces=rin,old_k] [--sheet] [--talk]（--sheet 只拍放大圖、--talk 只說話）
+## 用法：screenshot.tscn -- --out=<資料夾> --scenario=portrait_talk [--faces=rin,old_k] [--sheet] [--talk] [--rigs] [--stage=<過場 id>]（--sheet 只拍放大圖、--talk 只說話、--rigs 只拍過場裡站著的人的嘴、--stage 照劇本播一場過場，每句說完停半秒就往下）
 
 ## 放大圖：整張頭像畫多大、只留嘴附近多大一塊。
 const FACE := 1500.0
@@ -31,6 +31,14 @@ func run() -> void:
 			sheet_only = true
 		elif arg == "--talk":
 			talk_only = true
+		elif arg.begins_with("--stage="):
+			await _stage(StringName(arg.trim_prefix("--stage=")))
+			await finish()
+			return
+		elif arg == "--rigs":
+			await _rigs()
+			await finish()
+			return
 	var ids: Array = SpeakerPortraits.mouths().keys().filter(func(id: String) -> bool: return id != "_" and (only.is_empty() or only.has(id)))
 	get_window().content_scale_size = Vector2i(1280, 1060)
 	var back := ColorRect.new()
@@ -82,3 +90,55 @@ func run() -> void:
 			await get_tree().process_frame
 		await wait(0.9)
 	await finish()
+
+
+## 過場裡站著的人：每個人左邊閉嘴、右邊張到最開，貼圖一像素放大成三像素。
+func _rigs() -> void:
+	const CELL := Vector2(206, 346)
+	const EACH := 9
+	get_window().content_scale_size = Vector2i(1280, 1060)
+	var back := ColorRect.new()
+	back.color = Color(0.28, 0.3, 0.34)
+	back.size = Vector2(1280, 1060)
+	add_child(back)
+	var skins: Array = RigLibrary.load_json(CharacterRig.HEAD_MOUTHS).keys().filter(func(id: String) -> bool: return id != "_")
+	for from in range(0, skins.size(), EACH):
+		var made: Array[Control] = []
+		for i in mini(EACH, skins.size() - from):
+			for open in 2:
+				var close := Control.new()
+				close.clip_contents = true
+				close.position = Vector2((i % 3 * 2 + open) * (CELL.x + 4) + i % 3 * 6 + 4, i / 3 * (CELL.y + 6) + 4)
+				close.size = CELL
+				back.add_child(close)
+				made.append(close)
+				var rig := CharacterRig.new()
+				close.add_child(rig)
+				rig.setup(skins[from + i])
+				rig.open_mouth(open)
+				var head := rig._jaw_part
+				if head == null:
+					continue
+				rig.scale *= 3.0 / head.global_scale.abs().y
+				var jaw: Vector4 = head.get_instance_shader_parameter(&"jaw")
+				rig.global_position += close.global_position + CELL * Vector2(0.6, 0.45) - head.to_global(head.get_rect().position + Vector2(jaw.z, jaw.w))
+		await wait(0.4)
+		capture("rig_mouths_%d" % (from / EACH))
+		for close in made:
+			close.queue_free()
+
+
+func _stage(id: StringName) -> void:
+	if not Story.has_scene(id):
+		push_error("[portrait_talk] 沒有這場過場：%s" % id)
+		return
+	var player := CutscenePlayer.new()
+	add_child(player)
+	player.play(id, Story._scenes[id])
+	while is_instance_valid(player) and player.is_running():
+		await get_tree().process_frame
+		if is_instance_valid(player) and player.line_done() and player._dialogue.visible:
+			await wait(0.5)
+			if is_instance_valid(player):
+				player._advance_requested = true
+				await get_tree().process_frame
