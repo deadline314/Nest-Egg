@@ -118,6 +118,7 @@ var ride := Vector2.ZERO  ## 走路時上身隨步伐離開平均位置多少（
 var _ride_mean := Vector2.INF
 var _turn_t := 1.0
 var _arms_npc := true
+var _bow := Vector2.ZERO  ## 彎背低頭現在做到多少（RigInput.npc_bow）
 var _arms_mix := 0.0
 var _arms_from: Array[float] = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
 var _arms_shown: Array[float] = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]  ## 上一格畫面上的手臂角度
@@ -225,6 +226,9 @@ const STAND_MIDDLE := -0.03  ## 站著時兩腳中點在骨盆前後的位置（
 ## 換姿勢時腳要挪超過這個距離（大腿長的比例）就抬起來踏過去，不在地上滑。
 const STEP_FROM := 0.12
 const STEP_LIFT := 0.12
+## 彎背低頭每秒追上多少；彎的那一份有多少在背的上半段。
+const BOW_SPEED := 3.0
+const BOW_HIGH := 0.65
 const FIST_TIME := 0.12  ## 握起來時手腕轉直要多久
 
 
@@ -290,6 +294,7 @@ func _body_pose(delta: float, input: RigInput, v: Vector2, aim_angle: float) -> 
 		_load = input.carry
 		_body.set_load(_load)
 		_body.step_shoulders(delta, _walking)
+	_bow = _bow.lerp(input.npc_bow, 1.0 - exp(-BOW_SPEED * delta))
 	if not _use_npc:
 		_show_pose_parts(&"")
 		return super._body_pose(delta, input, v, aim_angle) if _body == null else _moving_pose(delta, input, v, aim_angle)
@@ -300,11 +305,22 @@ func _body_pose(delta: float, input: RigInput, v: Vector2, aim_angle: float) -> 
 		_body.split_spine(pose, _pose_before, _pose_now, posture_progress())
 		if _lie_w <= 0.0:
 			_body.share_bow(pose)
+		_bow_down(pose)
 		_body.limit_spine(pose, _lie_w > 0.0)
 		# 腳用 IK 踩滿的時候，落腳那一步會照新的骨盆高度整副重套，這之前沒有人讀位置：先不套
 		_skip_apply = _lie_w <= 0.0 and _feet_weight >= 1.0 and not _feet_to.is_empty()
 		_skip_chain = _skip_apply
 	return pose
+
+
+## 彎的是背的上半段，脖子與頭再往前低：下半身照樣站著、走著。
+func _bow_down(pose: Dictionary) -> void:
+	if _bow.is_zero_approx():
+		return
+	pose[&"chest"] = float(pose.get(&"chest", 0.0)) + _bow.x * (1.0 - BOW_HIGH)
+	pose[SoftBody.UPPER_CHEST] = float(pose.get(SoftBody.UPPER_CHEST, 0.0)) + _bow.x * BOW_HIGH
+	for bone_name: StringName in [&"neck", &"head"]:
+		pose[bone_name] = float(pose.get(bone_name, 0.0)) + _bow.y * 0.5
 
 
 ## 走、跑、持武器等由人形動畫器處理的狀態：步伐換成人走路的樣子，並接上同一套呼吸與脊椎。
@@ -331,6 +347,9 @@ func _moving_pose(delta: float, input: RigInput, v: Vector2, aim_angle: float) -
 		var least := 2.0 * absf(v.x) / MAX_WALK_STEPS * lerpf(float(_walk.tune["open"]), 1.0, _step_open)
 		_walk_stride = maxf(_walk.stride(v.x, _leg_length, maxf(_load.x, _load.y), _step_open), least)
 		_phase = phase + v.x * TAU / _walk_stride * delta
+		if input.in_step_with != null and input.in_step_with._walking:
+			_walk_stride = input.in_step_with._walk_stride
+			_phase = input.in_step_with._phase + PI
 		var swing := cos(_phase)
 		pose[&"chest"] = float(pose[&"chest"]) + float(_walk.tune["lean"])
 		# 腳一著地上身往前點一下、經過支撐腳上方時挺回來；頭補回大半，眼睛才穩。步子小就點得少
@@ -351,6 +370,7 @@ func _moving_pose(delta: float, input: RigInput, v: Vector2, aim_angle: float) -
 		return pose
 	_body.breathe(delta, _body.style_for(input.npc_breath, &"", _rig.expression()), 1.0, 0.0, 0.0, v.x)
 	_body.split_spine(pose, &"walk", &"walk", 1.0)
+	_bow_down(pose)
 	return pose
 
 
@@ -1328,8 +1348,13 @@ func _step_ride() -> void:
 	ride = (chest - _ride_mean) * smoothstep(0.0, 1.0, _gait_w)
 
 
-func shoulder_of(which: StringName) -> Vector2:
-	return _global_pos.get(ARM_CHAINS[0 if which == &"front" else 1][0], Vector2.INF)
+## before_slide：遠側的肩膀還沒往前送的位置；手臂伸到底時肩膀不送，最遠伸到哪裡要從這裡量。
+func shoulder_of(which: StringName, before_slide := false) -> Vector2:
+	var bone_name: StringName = ARM_CHAINS[0 if which == &"front" else 1][0]
+	var parent := _rig.parent_of(bone_name)
+	if before_slide and _global_pos.has(parent):
+		return (_global_pos[parent] as Vector2) + _rig.rest(bone_name).rotated(float(_global_angle.get(parent, 0.0)))
+	return _global_pos.get(bone_name, Vector2.INF)
 
 
 ## 手垂在身側提東西：手肘微彎、手在大腿旁略前面，走路時只擺一點點。grip 是接觸點在手骨上的位置，手掌朝下。

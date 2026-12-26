@@ -141,9 +141,9 @@ func configure_seat(sag: Variant) -> void:
 	(rig.animator as NpcAnimator).seated_sag = float(sag)
 
 
-## 把指定零件（含同名的姿勢專屬替身）排到 target 這個演員所有零件的前面；target 為 null 時放回原本的圖層。
-## 回傳找不到的零件名稱。零件的 z 是相對於演員的，演員各佔一組（WorldLayers.stage_actor_z）。
-func set_parts_over(names: PackedStringArray, target: CutsceneActor) -> PackedStringArray:
+## 把指定零件（含同名的姿勢專屬替身）排到 target 這個人所有零件的前面（under：後面）；target 為 null 時放回原本的圖層。
+## 例如從背後環過來的手，只有前臂與手在對方前面。過場演員與關卡裡的人都能用：比的是實際畫出來的層。回傳找不到的零件名稱。
+func set_parts_over(names: PackedStringArray, target: CutsceneActor, under := false) -> PackedStringArray:
 	var missing := PackedStringArray()
 	if rig == null:
 		return names
@@ -158,17 +158,22 @@ func set_parts_over(names: PackedStringArray, target: CutsceneActor) -> PackedSt
 		if not found:
 			missing.append(part_name)
 	var lowest := 1 << 20
+	var highest := -lowest
 	for part in chosen:
 		if not part.has_meta(&"layer_z"):
 			part.set_meta(&"layer_z", part.z_index)
 		lowest = mini(lowest, int(part.get_meta(&"layer_z")))
+		highest = maxi(highest, int(part.get_meta(&"layer_z")))
+	var between := WorldLayers.drawn_z(target) - WorldLayers.drawn_z(self) if target != null else 0
 	for part in chosen:
 		var own := int(part.get_meta(&"layer_z"))
 		if target == null:
 			part.z_index = own
+		elif under:
+			part.z_index = between + WorldLayers.CHARACTER_MIN_Z - 1 + (own - highest)
 		else:
 			# 最低的那一片落在對方最上面的零件之上一格，其餘照原本的相對順序往上排
-			part.z_index = target.z_index + WorldLayers.CHARACTER_MAX_Z + 1 - z_index + (own - lowest)
+			part.z_index = between + WorldLayers.CHARACTER_MAX_Z + 1 + (own - lowest)
 	return missing
 
 
@@ -203,6 +208,16 @@ func set_idle_actions(fidget: bool, hands_still: bool, arms_down := false) -> vo
 
 
 ## 專屬工作循環（art/rigs/npc_animations.json 的 loops，空字串＝沒有）；scale 放大縮小幅度。
+## 身體彎著、頭低著，站著與走路都一樣（x 背、y 頭，弧度，正＝往前往下）；慢慢彎過去。
+func set_bow(bow: Vector2) -> void:
+	_input.npc_bow = bow
+
+
+## 走路時和 other 用一樣大的步子、左右腳錯開（扶著人走）；null＝照自己的步子。
+func set_in_step(other: CutsceneActor) -> void:
+	_input.in_step_with = other.rig.animator as NpcAnimator if other != null and other.rig != null else null
+
+
 func set_loop(loop_name: StringName, scale := 1.0) -> void:
 	_input.npc_loop = loop_name
 	_input.npc_loop_scale = scale
@@ -353,7 +368,10 @@ func within_reach(hand: StringName, point: Vector2, palm := 0.0) -> Vector2:
 		return point
 	var chain: Array = HumanoidAnimator.ARM_CHAINS[0 if hand == &"front" else 1]
 	var arm := (rig.rest(chain[1]).length() + rig.rest(chain[2]).length()) * absf(rig.scale.y * scale.y) * REACH_BENT + palm
-	var shoulder := shoulder_point(hand) - body_ride(hand)  # 走路的起伏之後才加到手上，先扣掉
+	var animator := rig.animator as NpcAnimator
+	if animator == null:
+		return point
+	var shoulder := _from_rig(animator.shoulder_of(hand, true)) - body_ride(hand)  # 走路的起伏之後才加到手上，先扣掉
 	var away := point - shoulder
 	away.y = clampf(away.y, -arm, arm)
 	var across := sqrt(arm * arm - away.y * away.y)

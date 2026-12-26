@@ -5,6 +5,9 @@
   "spec": "tools/comfyui/specs/thorn_mother_side.json",
   "rig": "art/rigs/thorn_mother.json",
   "work": "art_src/characters/thorn_mother",
+  "source_rebuilds": [
+    "art_src/characters/thorn_mother/overrides/build.py"
+  ],
   "design": {
     "size": [
       832,

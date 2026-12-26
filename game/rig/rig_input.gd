@@ -154,6 +154,10 @@ var npc_arms_down := false
 ## 面前就站著人（一臂之內）：說話不挑手會伸到對方身上的手勢。
 var npc_close := false
 
+## 彎著背、低著頭（弧度，正＝往前往下），站著與走路都加上去；走路時跟誰的步子（扶著人走，左右腳錯開）。
+var npc_bow := Vector2.ZERO
+var in_step_with: NpcAnimator = null
+
 ## 後手離開槍的前握把多遠（沿著槍的方向，像素）：換上重彈時伸去槍機再回來（NE-593）。
 var support_hand := Vector2.ZERO
 ## 兩隻手正在弄槍（換彈、檢查彈膛、換零件）：站著垂下的槍要拿回胸前，後手才搆得到。

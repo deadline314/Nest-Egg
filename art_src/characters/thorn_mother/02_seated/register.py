@@ -22,6 +22,8 @@ WORK = HERE.parent
 ROOT = WORK.parents[2]
 sys.path.insert(0, str(ROOT / "tools/comfyui"))
 from cut_layers import frame  # noqa: E402
+sys.path.insert(0, str(WORK / "overrides"))
+from build import dim_patch  # noqa: E402
 
 SCALE = 0.84                    # 坐姿圖一像素是站姿圖幾像素：軀幹厚度與頭都對得上
 NECK = (292, 249)               # 站姿的頸關節落在坐姿圖的哪裡（用耳環量）
@@ -50,6 +52,8 @@ FOOT = [(545, 1018), (616, 1018), (617, 1032), (619, 1037), (621, 1045), (618, 1
         (637, 1116), (644, 1121), (656, 1123), (681, 1138), (690, 1144), (760, 1150), (760, 1210), (505, 1210), (505, 1160), (519, 1162), (527, 1157),
         (527, 1148), (531, 1142), (532, 1135), (536, 1125), (538, 1112), (540, 1100), (543, 1090), (543, 1068), (540, 1056), (538.5, 1045), (540, 1037),
         (543, 1032)]
+
+PATCH_ROW = 1085                # 襪跟的補丁從這一列開始
 
 
 def region(outline: list, size: tuple[int, int]) -> np.ndarray:
@@ -111,8 +115,15 @@ def pieces() -> dict[str, np.ndarray]:
         "leg_upper": part(legs, thigh | disc(size, KNEE, 82)),
         "leg_upper_far": part(legs, (thigh | disc(size, KNEE, 82)) & (np.mgrid[0:size[1], 0:size[0]][1] > 280)),     # 遠側大腿從髖關節開始，臀不疊第二層
         "leg_lower": part(legs, ~thigh | disc(size, KNEE, 82)),
-        "foot": np.roll(layer(drawn, foot), -FOOT_UP, axis=0),
+        "foot": np.roll(dim_socks(layer(drawn, foot)), -FOOT_UP, axis=0),
     }
+
+
+def dim_socks(foot: np.ndarray) -> np.ndarray:
+    """襪跟的補丁和站姿一樣暗；褲腳與腳踝的膚色不動。"""
+    out = foot.copy()
+    out[PATCH_ROW:] = dim_patch(np.clip(foot, 0, 255).astype(np.uint8))[PATCH_ROW:]
+    return out
 
 
 def far_forearm() -> Image.Image:

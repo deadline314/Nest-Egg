@@ -14,6 +14,7 @@
   "textures": {
     "hand_open": {"file": "parts/hand_open.png", "size": [158, 94], "pivot": [18.5, 47.5], "note": "art_src/characters/station_carer/open_hand/build.py"},
     "hand_flat": {"file": "parts/hand_flat.png", "size": [158, 94], "pivot": [18.5, 45.5], "note": "art_src/characters/station_carer/open_hand/build.py"},
+    "hand_wrap": {"file": "parts/hand_wrap.png", "size": [140, 168], "pivot": [20.0, 88.0], "note": "art_src/characters/station_carer/open_hand/build.py"},
     "pelvis": {
       "file": "parts/pelvis.png",
       "size": [
@@ -176,7 +177,7 @@
       "bone": "hand_back",
       "z": -6,
       "grip_texture": "hand_open", "grip_offset": [3.3, -1.1],
-      "grip_shapes": { "flat": { "texture": "hand_flat", "offset": [4.2, 1.2], "bend": 75 } },
+      "grip_shapes": { "flat": { "texture": "hand_flat", "offset": [4.2, 1.2], "bend": 75 }, "wrap": { "texture": "hand_wrap", "offset": [2.8, 0.4], "bend": 75 } },
       "tint": 0.8
     },
     {
@@ -247,7 +248,7 @@
       "bone": "hand_front",
       "z": 10,
       "grip_texture": "hand_open", "grip_offset": [3.3, -1.1],
-      "grip_shapes": { "flat": { "texture": "hand_flat", "offset": [4.2, 1.2], "bend": 75 } }
+      "grip_shapes": { "flat": { "texture": "hand_flat", "offset": [4.2, 1.2], "bend": 75 }, "wrap": { "texture": "hand_wrap", "offset": [2.8, 0.4], "bend": 75 } }
     }
   ]
 }

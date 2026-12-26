@@ -12,7 +12,7 @@ from pathlib import Path
 
 import cv2
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -35,6 +35,9 @@ CHAIR_RIGHT = 5         # 椅子往靠背那邊移幾個貼圖像素：她的鞋
 RIM = (134, 361, 132, 10.5)     # 底環上面那一片的橢圓（中心、半徑）：下半圈以外是前緣，畫在她的鞋前面
 LABELS = [(362, 850, 388, 888), (398, 850, 424, 888)]   # 控制箱開關旁像字的刻痕
 SWITCHES = [(368, 857, 382, 876), (404, 857, 418, 872)]
+PANEL = (240, 549, 260, 598)    # 控制箱上三顆燈的小面板（成品像素）：母親每被讀一次滅一顆（NE-567），亮的部分由遊戲畫
+OLD_SWITCHES = (234, 556, 264, 574)
+LAMPS = [(250, 558), (250, 573.5), (250, 589)]
 
 
 def resize(rgba: np.ndarray, size: tuple[int, int]) -> np.ndarray:
@@ -97,6 +100,27 @@ def side_chair() -> np.ndarray:
     return chair[y0:y1, x0:x1][:, ::-1]      # 朝屋頂那一邊（左）
 
 
+def lamp_panel(page: np.ndarray) -> None:
+    """面板凹在箱子裡：深色的底、上緣有影子、下緣有一條亮邊；三顆沒亮的燈各一圈金屬框。"""
+    x0, y0, x1, y1 = OLD_SWITCHES
+    page[y0:y1, x0:x1, :3] = np.median(page[y1 + 2:y1 + 6, x0:x1, :3].reshape(-1, 3), axis=0)
+    ss = 8
+    x0, y0, x1, y1 = PANEL
+    art = Image.new("RGBA", ((x1 - x0 + 4) * ss, (y1 - y0 + 4) * ss), (0, 0, 0, 0))
+    d = ImageDraw.Draw(art)
+    spot = lambda x, y: ((x - x0 + 2) * ss, (y - y0 + 2) * ss)
+    d.rounded_rectangle([*spot(x0, y0), *spot(x1, y1)], 3 * ss, fill=(66, 71, 73, 255), outline=(28, 30, 32, 255), width=round(1.5 * ss))
+    d.rounded_rectangle([*spot(x0 + 3, y0 + 3), *spot(x1 - 3, y1 - 3)], 2 * ss, fill=(40, 45, 49, 255))
+    d.line([*spot(x0 + 3, y1 + 0.2), *spot(x1 - 3, y1 + 0.2)], fill=(168, 173, 173, 255), width=ss)
+    for x, y in LAMPS:
+        for r, colour in ((6.2, (22, 25, 27)), (5.2, (112, 118, 119)), (4.2, (24, 35, 38)), (3.6, (44, 66, 70))):
+            d.ellipse([*spot(x - r, y - r), *spot(x + r, y + r)], fill=(*colour, 255))
+        d.ellipse([*spot(x - 2.2, y - 2.4), *spot(x - 0.6, y - 1.0)], fill=(120, 148, 150, 255))
+    art = np.array(art.resize((art.width // ss, art.height // ss), Image.LANCZOS)).astype(np.float32)
+    box = page[y0 - 2:y1 + 2, x0 - 2:x1 + 2]
+    box[:] = over(art, box)
+
+
 def main() -> None:
     source = np.array(Image.open(HERE / "dome_source.png").convert("RGBA"))
     scale = DENSITY * GROW / SOURCE_DENSITY
@@ -110,6 +134,7 @@ def main() -> None:
     page = np.zeros((size[1], size[0], 4), np.float32)
     x, y = round((size[0] - chair.shape[1]) / 2) + CHAIR_RIGHT, round(CHAIR_FOOT * scale) - chair.shape[0]
     page[y:y + chair.shape[0], x:x + chair.shape[1]] = chair
+    lamp_panel(page)
     body = np.clip(over(page, ring), 0, 255) / 255
     name = OUT / "broadcast_roof__glass_dome_chair"
     qm.to_image(body.astype(np.float32)).save(f"{name}.png", optimize=True)

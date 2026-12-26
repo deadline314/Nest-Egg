@@ -362,6 +362,12 @@ func palm(hand: StringName) -> Vector2:
 	return _actor.hand_contact_global(hand) if _actor != null else Vector2.INF
 
 
+## 一個關節現在在哪裡（世界座標）；沒有這根骨頭時是腳下的位置。
+func joint(bone_name: StringName) -> Vector2:
+	var bone := _actor.rig.bone(bone_name) if _actor != null and _actor.rig != null else null
+	return bone.global_position if bone != null else global_position
+
+
 ## 現在面向哪一邊。
 func facing_now() -> int:
 	return _actor.facing if _actor != null else data.facing
@@ -409,6 +415,28 @@ func stand_easy() -> void:
 func show_part(part_name: StringName, on: bool) -> void:
 	if _actor != null and _actor.rig != null:
 		_actor.rig.show_part(part_name, on)
+
+
+## 把這個人的幾片零件單獨排到 other 前面（under：後面）；other 給 null 就放回去（CutsceneActor.set_parts_over）。
+func set_parts_over(names: PackedStringArray, other: NpcActor, under := false) -> void:
+	if _actor != null:
+		_actor.set_parts_over(names, other._actor if other != null else null, under)
+
+
+## 站著、走著都彎著背、低著頭（x 背、y 頭，弧度）。
+func bow(amount: Vector2) -> void:
+	if _actor != null:
+		_actor.set_bow(amount)
+
+
+## 扶著 other 走：步子一樣大，左右腳錯開。
+func walk_in_step(other: NpcActor) -> void:
+	if _actor != null:
+		_actor.set_in_step(other._actor)
+
+
+func is_turning() -> bool:
+	return _actor != null and _actor.turning()
 
 
 func is_strolling() -> bool:

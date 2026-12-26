@@ -1,6 +1,6 @@
 class_name ThornCareScenario
 extends ThornFightScenario
-## 看護來接棘的母親（NE-566、NE-567）：斷線之後從下來到進屋。--seat 只拍她坐在椅子裡（遊戲倍率、過場倍率）；
+## 看護來接棘的母親（NE-566、NE-567）：斷線之後從下來到進屋。--seat 只拍她坐在椅子裡（遊戲倍率、過場倍率）；--read 近拍她被讀走一次、椅子滅一盞燈；
 ## 其餘照正式流程走完，每 --step= 秒拍一張；--close 換成過場倍率、跟著他們走；--refused 是棘自己拒絕復原的那一種。連續影片用引擎的 --write-movie 錄。
 
 const CLOSE := 3.4
@@ -18,6 +18,17 @@ func _play() -> void:
 		await _look(care, "seat")
 		care.forget()
 		await _look(care, "seat_faded")
+		return
+	if "--read" in OS.get_cmdline_user_args():
+		var chair := (_boss as ThornBoss).chair
+		var view := Camera2D.new()
+		view.zoom = Vector2.ONE * CLOSE
+		level.add_child(view)
+		view.global_position = care.mother.global_position + Vector2(-4.0, -26.0)
+		view.make_current()
+		await wait(1.0)
+		chair.read_once()
+		await wait(2.5)
 		return
 	var step := 0.0
 	for arg in OS.get_cmdline_user_args():

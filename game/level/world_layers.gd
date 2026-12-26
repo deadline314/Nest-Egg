@@ -88,6 +88,15 @@ static func drawn_z_range(root: CanvasItem) -> Vector2i:
 	return Vector2i(low, high) if low <= high else Vector2i(0, -1)
 
 
+## 這個節點實際畫在哪一層（相對的 z 沿祖先加總）。
+static func drawn_z(item: CanvasItem) -> int:
+	var z := item.z_index
+	while item.z_as_relative and item.get_parent() is CanvasItem:
+		item = item.get_parent()
+		z += item.z_index
+	return z
+
+
 ## item 跟著 root 的圖層時回傳它實際的 z，否則回傳 null（隱藏、絕對 z、top_level、中間隔著非 CanvasItem）。
 static func _z_within(item: CanvasItem, root: CanvasItem) -> Variant:
 	var z := root.z_index

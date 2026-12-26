@@ -5,6 +5,10 @@
   "spec": "tools/comfyui/specs/station_carer_side.json",
   "rig": "art/rigs/station_carer.json",
   "work": "art_src/characters/station_carer",
+  "source_rebuilds": [
+    "art_src/characters/station_carer/plain_shirt/build.py",
+    "art_src/characters/station_carer/open_hand/build.py"
+  ],
   "design": {
     "size": [
       832,

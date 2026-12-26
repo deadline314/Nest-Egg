@@ -31,6 +31,9 @@ func _start() -> ThornCare:
 func _test_cut() -> void:
 	var care := await _start()
 	check(care != null and is_instance_valid(care.mother) and care.mother._actor.pose == &"sit" and care.carer != null and not care.carer.visible, "she sits in the chair and nobody else is there during the fight")
+	var box := _boss.chair._chair
+	var lamp := (_boss.chair.global_position - box.global_position) / box.data.size
+	check(_boss.chair.lamps_on() == ThornChair.LAMPS and lamp.x > 0.4 and lamp.x < 0.65 and lamp.y > 0.75 and lamp.y < 0.9, "three lamps are lit on the box under the seat (%.2f, %.2f)" % [lamp.x, lamp.y])
 	check(care._lip != null and care._lip.z_index > care.mother._actor.z_index and care._lip.modulate.a == 1.0, "the front edge of the ring is drawn in front of her shoes")
 	check(care._open_door == null, "the door behind her is shut and dark before he comes")
 	_boss.cut_box.opened.emit()
@@ -40,10 +43,13 @@ func _test_cut() -> void:
 	GameState.set_flag(ThornCare.RESOLVED)
 	var stairs: Array = care._spec["stairs"]
 	var took := INF  # 她離開椅子那一刻，她的手離他的掌心多遠
-	var side := Vector2(INF, -INF)  # 並肩走時兩人隔多遠
-	var arm := 0.0  # 並肩走時他托著的手離她的前臂多遠
-	var down := Vector2(INF, 0.0)  # 她踩下第一階時他在前面多遠、朝哪邊
-	var led := 0.0  # 牽著下樓時兩隻手分開多遠
+	var behind := Vector2(INF, -INF)  # 扶著走時他在她後面多遠
+	var arm := 0.0  # 扶著走時他近側的手離她近側的上臂多遠
+	var far_hands := 0.0  # 他遠側的手離她遠側的前臂多遠
+	var layered := true  # 他整個人在她後面，只有近側的前臂和手在她前面
+	var steps := 0  # 下台階時她先走、他才起步的次數
+	var moving := true
+	var together := false  # 兩個人一起進門
 	var sat_again := false
 	var clear := false  # 她走進去時門板已經完全收到旁邊
 	for i in LIMIT:
@@ -61,25 +67,31 @@ func _test_cut() -> void:
 		if error > 1.0:
 			check(false, "her feet are on the floor on the way (%.1f off at %.0f)" % [error, her.global_position.x])
 			break
-		if care._holds.has("%s:back" % him.name):
-			var gap := her.global_position.x - him.global_position.x
-			side = Vector2(minf(side.x, gap), maxf(side.y, gap))
-			arm = maxf(arm, him.palm(&"front").distance_to(her.global_position + ThornCare.UNDER_ARM))
-		elif her.global_position.x > float(stairs[0]) and care._holds.has("%s:front" % her.name):
-			if down.x == INF:
-				down = Vector2(him.global_position.x - her.global_position.x, him.facing_now())
-			led = maxf(led, her.palm(&"front").distance_to(him.palm(&"front")))
-		if care._walled == her:
+		var gap := her.global_position.x - him.global_position.x
+		behind = Vector2(minf(behind.x, gap), maxf(behind.y, gap))
+		if him.is_strolling() and not moving and gap > ThornCare.BEHIND + 0.8:
+			steps += 1
+		moving = him.is_strolling()
+		arm = maxf(arm, him.palm(&"front").distance_to(Geometry2D.get_closest_point_to_segment(him.palm(&"front"), her.joint(&"arm_front_upper"), her.joint(&"arm_front_lower"))))
+		far_hands = maxf(far_hands, him.palm(&"back").distance_to(Geometry2D.get_closest_point_to_segment(him.palm(&"back"), her.joint(&"arm_back_lower"), her.palm(&"back"))))
+		var sleeve := _layer(her, &"arm_front_upper")
+		layered = layered and _layer(him, &"arm_front_lower") > sleeve and _layer(him, &"head") < _layer(her, &"arm_back_upper")
+		if her in care._walled:
 			clear = is_instance_valid(care._open_door) and care._leaf_open >= 1.0
+			together = him in care._walled
 	check(GameState.has_flag(ThornCare.SEEN), "she is taken inside within a minute")
 	check(_said.filter(func(id: StringName) -> bool: return String(id).contains("_care_")) == [ThornCare.ASK, ThornCare.WORRY, ThornCare.ANSWER], "the three lines come in order (%s)" % [_said])
 	check(took < 3.0, "she gets up only after her hand is in his (%.1f apart)" % took)
 	check(not sat_again, "she never drops back into a sitting pose on the way")
-	check(side.x > 14.0 and side.y < 20.0 and arm < 4.0, "he walks half a step behind with a gap between them and his hand under her arm (%s, %.1f off)" % [side, arm])
-	check(down.x > 20.0 and down.y < 0.0 and led < 4.0, "he goes down first, turns round and holds her hand on the steps (%s, %.1f apart)" % [down, led])
+	check(behind.x > 1.5 and behind.y < ThornCare.BEHIND + 4.0, "he stays half a step behind her all the way (%s)" % behind)
+	check(arm < 4.0 and far_hands < 4.0, "one hand never leaves her arm, the other carries her far forearm (%.1f, %.1f off)" % [arm, far_hands])
+	check(layered, "all of him is behind her but the forearm and hand around her arm")
+	check(steps == ThornCare.TREADS + 1, "she steps down first and he follows, tread by tread (%d)" % steps)
+	check(together, "they go in side by side")
 	check(clear, "the door stands wide open when she walks in")
 	await physics_frames(2)
 	check(not is_instance_valid(care.mother) and not is_instance_valid(care.carer) and care._sunk >= 1.0, "both are inside and the glass is down")
+	check(_boss.chair.lamps_on() == 0, "the chair's three lamps went dark with the glass")
 	check(care._open_door == null or care._open_door.is_queued_for_deletion(), "he shuts the door behind them")
 	var player := _level.player
 	_place(float(stairs[1]) / TILE + 2.0)
@@ -105,6 +117,14 @@ func _test_cut() -> void:
 	_level.add_child(later)
 	check(later.setup(_boss.chair._chair, _level, _boss.pattern.hooks, &"cut_before") and later.mother == null and later.carer == null, "she is not back in the chair when the roof is loaded again")
 	await end_level(_level)
+
+
+## 這一片零件實際畫在哪一層。
+func _layer(npc: NpcActor, part_name: StringName) -> int:
+	for part: CanvasItem in npc._actor.rig._parts:
+		if part.name == part_name:
+			return WorldLayers.drawn_z(part)
+	return 0
 
 
 func _test_refused() -> void:
