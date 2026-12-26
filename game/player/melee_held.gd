@@ -20,6 +20,13 @@ const DEFAULT := {"carry": 0.5, "couple": 0.3, "freq": 8.0, "damp": 0.6, "lag": 
 const FLOOR_MARGIN := 1.5
 ## 出招時武器最低的角最多陷進地面幾像素。
 const SWING_SINK := 2.0
+## 躍起再扎下來的招式：看得到的刃尖要插進地裡這麼多（打得到的長度比圖長一成多，另外補回來）。
+const PLANT_SINK := 8.0
+## 轉成一面圓時擋子彈的那條線：離握把多前面、上下各多高（刃尖半徑的倍數）。
+const WHEEL_FACE := Vector2(0.6, 0.7)
+## 殘影的每一圈：[半徑（刃尖半徑的倍數，負的＝桿尾那一頭）, 拖多長（弧度）, 線寬, 濃淡]。
+const WHEEL_RINGS := [[1.0, 2.6, 2.0, 0.8], [0.82, 2.0, 1.2, 0.4], [0.58, 1.4, 1.0, 0.25], [-1.0, 1.8, 1.3, 0.4], [-0.66, 1.2, 1.0, 0.2]]
+const WHEEL_POINTS := 18
 ## 彈簧每一小步最多走多少相位（弧度）。
 const SPRING_STEP := 0.25
 ## 進出招式時「拿法」與「跟著前臂」之間的過渡速度（每秒）。
@@ -97,6 +104,10 @@ var slide := 0.0
 var ram := 0.0
 var _contact_sweep = preload("res://core/melee_contact_sweep.gd").new()
 
+## 轉成一面圓的殘影多明顯（0～1）；大於 0 時擋子彈的是整面圓的前緣，不是桿子這一格的位置。
+var wheel := 0.0
+## 武器正從身體後面經過（招式的 behind）。
+var behind := false
 var _visual: PlayerVisual
 ## 轉身到正面時武器在畫面上至少還有這麼長（比例）。
 const TURN_MIN_LENGTH := 0.3
@@ -138,6 +149,8 @@ var _ram_rod: Sprite2D
 var _ram_head: Sprite2D
 ## 刺中之後插在誰身上（NE-677）；伸進身體的那一截另外用一張圖畫，排在那個人後面。
 var _bite := MeleeBite.new()
+var _ring := PackedVector2Array()
+var _ring_tint := PackedColorArray()
 var _buried: ReflectiveBase
 var _buried_glow: Emission
 var _split := false
@@ -187,6 +200,8 @@ class Emission extends Node2D:
 
 
 func setup(visual: PlayerVisual) -> void:
+	_ring.resize(WHEEL_POINTS)
+	_ring_tint.resize(WHEEL_POINTS)
 	_visual = visual
 	LightKit.mark_emissive(self)
 	_base_sprite = _add_base("ReflectiveBase")
@@ -286,10 +301,11 @@ func update(delta: float, path: PackedFloat32Array, path_weight := 1.0, ready_an
 	if _swing_blend < 1.0:
 		_keep_above_floor(player.global_position.y - FLOOR_MARGIN)
 	elif not _is_whip() and not player.melee.attack.get("aim_follow", false):  # 跟著準星的招式可以從平台往下打
-		_stop_at_floor(player.global_position.y + SWING_SINK)
+		_stop_at_floor(player.global_position.y + (PLANT_SINK if player.melee.attack.has("hop") else SWING_SINK))
 	_point(cos(turn))
+	var mirrored := _base_sprite.transform.determinant() < 0.0
 	_update_base()
-	if fresh:
+	if fresh or mirrored != (_base_sprite.transform.determinant() < 0.0):  # 圖上下翻面的那一格也不內插，不然會先壓扁、離開手
 		_base_sprite.reset_physics_interpolation()  # 不從原圖大小內插過來，不然會閃一格巨大的武器
 		_emission.reset_physics_interpolation()
 		_buried.reset_physics_interpolation()
@@ -381,7 +397,7 @@ func follow_turn(delta: float) -> void:
 		_direction = _direction.rotated(rig.turn.upper_tilt() * rig.facing)
 		_update_base()
 		queue_redraw()
-	z_index = layer + _turned_layer(rig.turn)
+	z_index = layer + (-RigTurn.BEHIND_BODY if behind else _turned_layer(rig.turn))
 	if _whip_waits:
 		_whip_waits = false
 		_step_whip(delta, _visual.player, _facing)
@@ -564,6 +580,16 @@ func tip_point() -> Vector2:
 	return draw_transform() * Vector2(_tip + _slide, 0.0)
 
 
+## 桿尾（世界座標）。
+func butt_point() -> Vector2:
+	return _origin - _direction * _butt * _shortened
+
+
+## 這一招打人的那一頭：刃尖，或寫了 butt 的桿尾。
+func striking_end(def: Dictionary) -> Vector2:
+	return butt_point() if def.get("butt", false) else tip_point()
+
+
 ## 畫面上看到的刃尖（世界座標）。tip_point 是算打得到多遠用的，比圖長一成多；火花、擋子彈要貼著看得到的刀身。
 func drawn_tip() -> Vector2:
 	return _origin + _direction * minf(_tip * _shortened, _shown_tip)
@@ -572,12 +598,16 @@ func drawn_tip() -> Vector2:
 ## 架著的時候擋得到子彈的那一段（世界座標）：整支武器從柄尾到刃尖；鞭子是身前鞭梢掃過的那一條線；
 ## 錘頭立在身前當盾的，是錘頭的那一面。
 func guard_from() -> Vector2:
+	if wheel > 0.0:
+		return _origin + Vector2(_facing * _tip * WHEEL_FACE.x, -_tip * WHEEL_FACE.y)
 	if _shields_with_head():
 		return drawn_tip() + _direction.orthogonal() * _half_width
-	return drawn_tip() + _catch_line(-1.0) if _is_whip() else _origin - _direction * _butt * _shortened
+	return drawn_tip() + _catch_line(-1.0) if _is_whip() else butt_point()
 
 
 func guard_to() -> Vector2:
+	if wheel > 0.0:
+		return _origin + Vector2(_facing * _tip * WHEEL_FACE.x, _tip * WHEEL_FACE.y)
 	if _shields_with_head():
 		return drawn_tip() - _direction.orthogonal() * _half_width
 	return drawn_tip() + _catch_line(1.0) if _is_whip() else drawn_tip()
@@ -611,10 +641,12 @@ func stop_in(body: Hurtbox, blocked := false) -> Vector2:
 	return _origin + _direction * at if is_finite(at) else Vector2.INF
 
 
-## 這一格的判定都算完之後呼叫：插在身上的武器退到身體表面，伸進去的那一截排到後面。只改畫面，下一格從骨架重新算起。
-func settle(delta: float) -> void:
+## 這一格的判定都算完之後呼叫：插在身上的武器退到身體表面，伸進去的那一截排到後面。只改畫面，下一格從骨架重新算起。swinging_on＝已經在演不是刺的招式。
+func settle(delta: float, swinging_on := false) -> void:
 	if not _shown or _is_whip():
 		return
+	if swinging_on:
+		_bite.let_go()
 	_bite.tick(delta, _origin, _direction, _tip * _shortened, _visual.player.melee.is_active())
 	var moved := _draw_back(_bite.back) if _bite.back > 0.0 else 0.0
 	if moved == 0.0 and not _bite.is_in_body() and not _split:
@@ -807,8 +839,27 @@ func _notification(what: int) -> void:
 		queue_redraw()
 
 
-## 這裡只畫軟鞭（握把是圖，鞭身自己畫）；其他武器的光在 Emission，刀身在 ReflectiveBase。
+## 轉圓的殘影：刃尖與桿尾各拖一段弧，裡面幾圈越來越淡，看得到後面的人。
+func _draw_wheel(inverse: Transform2D) -> void:
+	draw_set_transform_matrix(inverse)
+	var ahead := _direction.angle()
+	for ring: Array in WHEEL_RINGS:
+		var tail: bool = ring[0] < 0.0
+		var radius: float = absf(ring[0]) * (_butt if tail else _tip)
+		for i in WHEEL_POINTS:
+			var back := float(i) / (WHEEL_POINTS - 1)
+			_ring[i] = _origin + Vector2.from_angle(ahead + (PI if tail else 0.0) - _facing * back * float(ring[1])) * radius
+			_ring_tint[i] = Color(_weapon.color, float(ring[3]) * wheel * (1.0 - back) * (1.0 - back))
+		draw_polyline_colors(_ring, _ring_tint, ring[2])
+	draw_set_transform_matrix(Transform2D.IDENTITY)
+
+
+## 這裡只畫軟鞭（握把是圖，鞭身自己畫）與轉圓的殘影；其他武器的光在 Emission，刀身在 ReflectiveBase。
 func _draw() -> void:
+	if _shown and _weapon != null and wheel > 0.0:
+		var to_here := global_transform.affine_inverse()
+		to_here.origin += to_here.basis_xform(_visual.drawn_offset())
+		_draw_wheel(to_here)
 	if not _shown or _weapon == null or not _draws_whip():
 		return
 	var inverse := global_transform.affine_inverse()

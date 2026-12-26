@@ -43,6 +43,12 @@ func take(body: Hurtbox, blocked := false) -> void:
 	_left = LET_GO
 
 
+## 武器已經往別的方向揮（連段的下一招）：不再算插著，退開的那一段照 RETURN_SPEED 收回來。
+func let_go() -> void:
+	_bodies.clear()
+	_depths.clear()
+
+
 func clear() -> void:
 	_bodies.clear()
 	_depths.clear()

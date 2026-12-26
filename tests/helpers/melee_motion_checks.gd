@@ -48,13 +48,15 @@ static func sample(player: Player, phase: String, progress: float, origin: Vecto
 			frame["bones"][str(bone)] = snappedf(rad_to_deg(Vector2(axis.x * facing, axis.y).angle()), 0.01)
 			var local := node.global_position - player.global_position
 			frame["pos"][str(bone)] = [snappedf(local.x * facing, 0.01), snappedf(local.y, 0.01)]
-	var tip := held.tip_point() - player.global_position
+	var tip := held.striking_end(player.melee.attack) - player.global_position
+	frame["butt"] = bool(player.melee.attack.get("butt", false))
 	frame["tip"] = [snappedf(tip.x * facing, 0.01), snappedf(tip.y, 0.01)]
+	frame["low"] = snappedf(held.drawn_tip().y - player.global_position.y, 0.01)
 	frame["zigzags"] = held.whip().zigzags() if held.whip() != null and held.whip().is_laid() else 0
 	frame["weapon"] = snappedf(rad_to_deg(held.angle()), 0.01)
 	if player.melee.phase == MeleeModule.Phase.ACTIVE:
 		var chest := player.global_position + Vector2(0.0, -Player.BODY_SIZE.y * 0.55)
-		frame["reach"] = snappedf((held.tip_point() - chest).dot(player.melee.swing_direction), 0.1)
+		frame["reach"] = snappedf((held.striking_end(player.melee.attack) - chest).dot(player.melee.swing_direction), 0.1)
 	var palm := rig.bone(&"hand_front").global_transform * rig.hand_grip_offset(&"hand_front")
 	frame["grip_gap"] = snappedf(palm.distance_to(held.hold().origin), 0.01)
 	frame["second_gap"] = -1.0
@@ -132,12 +134,12 @@ static func summarize(frames: Array) -> Dictionary:
 			grip_gap = maxf(grip_gap, float(f["grip_gap"]))
 			reach = maxf(reach, float(f.get("reach", 0.0)))
 			zigzags = maxi(zigzags, int(f.get("zigzags", 0)))
-			sink = maxf(sink, float(f["tip"][1]))
+			sink = maxf(sink, float(f["low"]))
 			second_gap = maxf(second_gap, float(f["second_gap"]))
 		if i > 0:
 			var g: Dictionary = frames[i - 1]
 			var tip := Vector2(f["tip"][0] + f["x"], f["tip"][1])
-			var last := Vector2(g["tip"][0] + g["x"], g["tip"][1])
+			var last := Vector2(g["tip"][0] + g["x"], g["tip"][1]) if f["butt"] == g["butt"] else tip  # 從刃尖換成量桿尾的那一格不算移動
 			speeds.append(tip.distance_to(last))
 			phases.append(f["phase"])
 			if f["phase"] == "windup" and tip.x < last.x - 0.2:

@@ -18,8 +18,10 @@ extends RefCounted
 ##             只有招式組的 flow 是 true 時有效。
 ##   whip_arc  鞭類（選用）：over 從頭頂甩（預設）、under 反手從下方甩。
 ##   coil／yank  鞭類（選用）：這一下捲住打中的部位、下一下把捲住的東西拉過來（WhipCatch）。
+##   behind    [從, 到]（選用）：這段進度武器從身體後面經過，畫在身體後面。
+##   butt      true＝打人的是桿尾（選用）：刀光畫在桿尾那一頭，打中也不把刃尖停在他身上。
 ##   grip      hands 1＝單手、2＝雙手；選用 shaft_side -1＝桿尾、1＝前手前方，避免不相連握區換邊；
-##             選用 free [從, 到]＝這段進度後手放開桿子、單手帶著武器走（兩頭各留一小段放開與抓回）。
+##             選用 free [從, 到]＝這段進度後手放開桿子、單手帶著武器走（兩頭各留一小段放開與抓回）；再寫 catch -1 或 1＝抓回來握到那一側（換手）。
 ##   feedback  命中回饋：reaction 敵人的反應輕重（light／heavy，要和 stagger 一致）、low 低頻的悶擊聲、high 高頻的切割或撞擊聲。
 ##
 ## 動作進度（角色姿勢與 path 的 t）：前搖 0～0.4、出招 0.4～0.7、收招 0.7～1（跟隨段在收招的最前面）。
@@ -32,7 +34,7 @@ const SPIN_KEYS := Vector2i(3, 10)
 const SPIN_FIELDS: PackedStringArray = ["hip", "chest", "head", "weapon"]
 const BODY_LIMITS := {"step": Vector2(-16.0, 24.0), "drop": Vector2(-4.0, 14.0), "twist": Vector2(-0.8, 0.8)}
 const REACH_LIMITS := Vector2(2.0, 14.0)
-const TILT_LIMIT := PI
+const TILT_LIMIT := TAU * 1.5  # 桿子可以一路往同一個方向轉過一整圈再收回來
 const SLIDE_LIMIT := 20.0
 ## 姿勢的關鍵點數量（art/rigs/action_poses.json 的 rin.melee_<pose>）：每一招 4～10 個（骨盆、胸口、手的時間各自錯開）。
 const POSE_KEYS := Vector2i(4, 10)
@@ -235,6 +237,17 @@ static func step_arc(u: float) -> float:
 	return sqrt(maxf(0.0, s)) if u < 0.5 else s
 
 
+## 武器這時候在身體後面（behind）。
+static func is_behind(def: Dictionary, progress: float) -> bool:
+	var span: Variant = def.get("behind")
+	return span is Array and progress >= float(span[0]) and progress < float(span[1])
+
+
+static func _is_stretch(value: Variant) -> bool:
+	return value is Array and (value as Array).size() == 2 and _number(value[0]) and _number(value[1]) \
+			and float(value[0]) >= 0.0 and float(value[0]) < float(value[1]) and float(value[1]) <= 1.0
+
+
 static func hands(def: Dictionary) -> int:
 	var grip: Variant = def.get("grip")
 	return int((grip as Dictionary).get("hands", 1)) if grip is Dictionary else 1
@@ -249,11 +262,15 @@ static func second_hold(def: Dictionary, progress: float) -> float:
 	return 1.0 - smoothstep(0.0, FREE_BLEND, minf(progress - float(free[0]), float(free[1]) - progress))
 
 
-static func shaft_side(def: Dictionary) -> int:
+## 後手握在前手的哪一側；寫了 catch 的招式，放開之後（free 的一半起）抓回來握的是 catch 那一側。
+static func shaft_side(def: Dictionary, progress := 0.0) -> int:
 	var grip: Variant = def.get("grip")
 	if not grip is Dictionary or hands(def) != 2:
 		return 0
 	var value: Variant = (grip as Dictionary).get("shaft_side", 0)
+	var free: Variant = (grip as Dictionary).get("free")
+	if free is Array and progress >= (float(free[0]) + float(free[1])) * 0.5:
+		value = (grip as Dictionary).get("catch", value)
 	return int(value) if _number(value) and float(value) in [-1.0, 1.0] else 0
 
 
@@ -302,16 +319,20 @@ static func problems(raw: Dictionary, source: String) -> PackedStringArray:
 		errors.append_array(_spin_problems(raw.spin, source + "/spin"))
 	if raw.has("whip_arc") and raw.whip_arc not in ["over", "under"]:
 		errors.append(source + "/whip_arc must be over or under")
+	if raw.has("behind") and not _is_stretch(raw.behind):
+		errors.append(source + "/behind must be [from, to] inside 0-1")
 	if raw.has("grip"):
 		var grip: Variant = raw.grip
 		if not grip is Dictionary or not _number((grip as Dictionary).get("hands")) or int(grip.hands) not in [1, 2] or float(grip.hands) != floorf(float(grip.hands)):
 			errors.append(source + "/grip/hands must be 1 or 2")
 		else:
 			for key: Variant in grip:
-				if key not in ["hands", "shaft_side", "free"]:
+				if key not in ["hands", "shaft_side", "free", "catch"]:
 					errors.append(source + "/grip has unknown fields")
 			if grip.has("shaft_side") and (int(grip.hands) != 2 or not _number(grip.shaft_side) or float(grip.shaft_side) not in [-1.0, 1.0]):
 				errors.append(source + "/grip/shaft_side must be -1 (tail) or 1 (front) on a two-handed move")
+			if grip.has("catch") and (not grip.has("free") or not _number(grip.catch) or float(grip.catch) not in [-1.0, 1.0]):
+				errors.append(source + "/grip/catch must be -1 (tail) or 1 (front) on a move with free")
 			if grip.has("free"):
 				var free: Variant = grip.free
 				if int(grip.hands) != 2 or not free is Array or (free as Array).size() != 2 or not _number(free[0]) or not _number(free[1]) \
@@ -404,7 +425,7 @@ static func _path_problems(value: Variant, source: String) -> PackedStringArray:
 		if float(key.reach) < REACH_LIMITS.x or float(key.reach) > REACH_LIMITS.y:
 			errors.append(where + "/reach must be within %s (the arm is about 14 rig units long)" % REACH_LIMITS)
 		if key.has("tilt") and (not _number(key.tilt) or absf(float(key.tilt)) > TILT_LIMIT):
-			errors.append(where + "/tilt must be a number within ±π")
+			errors.append(where + "/tilt must be a number within ±3π")
 		if key.has("slide") and (not _number(key.slide) or float(key.slide) < 0.0 or float(key.slide) > SLIDE_LIMIT):
 			errors.append(where + "/slide must be within 0–%d" % int(SLIDE_LIMIT))
 		if key.has("stop") and not key.stop is bool:

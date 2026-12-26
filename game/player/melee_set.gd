@@ -6,8 +6,8 @@ extends RefCounted
 
 const FIELDS: PackedStringArray = ["windup", "active", "recovery", "cancel_after", "damage", "range", "advance", "move_scale", "stagger", "impact", "knockback", "event", "trail", "sounds",
 		"shape", "height", "arc_degrees", "min_range", "aim_follow", "sweep", "hitstop", "pose", "impact_fx", "guard_cost",
-		"follow", "hits", "body", "path", "grip", "feedback", "feet", "spin", "whip_arc", "contact_span",
-		"evade_after", "evade_windup", "lift", "plunge", "coil", "yank"]  # 最後一行是 NE-277 的完整招式欄位（feet 是 NE-488 的踏步，選用），說明見 MeleeMove；其後是取消與空中（見 _link_field_problems）
+		"follow", "hits", "body", "path", "grip", "feedback", "feet", "spin", "whip_arc", "behind", "butt", "contact_span",
+		"evade_after", "evade_windup", "lift", "hop", "plunge", "coil", "yank"]  # 最後一行是 NE-277 的完整招式欄位（feet 是 NE-488 的踏步，選用），說明見 MeleeMove；其後是取消與空中（見 _link_field_problems）
 ## Broad authoring bounds, preserving every existing attack's balance values.
 const COMBO_WINDOW_MAX := 2.0
 const NUMERIC_LIMITS := {
@@ -302,7 +302,7 @@ static func definition_problems(raw: Variant, source: String) -> PackedStringArr
 ## 最多 max 秒，蓄滿用 full_damage）、sustain（持續，出招到了還按著就維持最多 max 秒，每 interval 秒判定一次；
 ## loop＝出招段來回播、否則停在 hold_at 的動作進度）或 repeat（重複，按著就一直出這一招）；hint 是一句說明。
 ## 格擋數字的上限（下限都是 0）：移動與震退的倍率、跟著準星轉幾成、頂飛的速度、錘頭被推出去幾像素。
-const GUARD_LIMITS := {"move": 1.5, "push": 3.0, "aim": 1.5, "launch": 600.0, "ram": 14.0, "tap": 1.0, "counter": 3.0, "pull": 400.0}
+const GUARD_LIMITS := {"move": 1.5, "push": 3.0, "aim": 1.5, "launch": 600.0, "ram": 14.0, "tap": 1.0, "counter": 3.0, "pull": 400.0, "wheel": 5.0}
 const HOLD_MODES: PackedStringArray = ["charge", "sustain", "repeat"]
 const HOLD_MAX_SECONDS := 3.0
 
@@ -386,16 +386,16 @@ func link_moves() -> Array:
 
 ## 選用欄位：evade_after 收招幾秒後可以閃避或起跳離開（揮空也算；不寫＝只有命中後的 cancel_after）、
 ## evade_windup 前搖中可以閃避離開（已付的電量不退）、lift 在空中出手時往上托的速度（一次離地只托一次）、
-## plunge 在空中時舉著武器以這個速度下墜，落地才出手、
+## hop 站在地上時一開始就往上跳的速度（配 plunge 用：躍起再扎下來）、plunge 在空中時舉著武器以這個速度下墜，落地才出手、
 ## coil 打中就捲住（鞭）、yank 拉捲住的東西；沒捲到就輪不到它，連段從第一下重來（WhipCatch）。
 static func _link_field_problems(raw: Dictionary, recovery: float, source: String) -> PackedStringArray:
 	var errors := PackedStringArray()
 	if raw.has("evade_after") and (not _number(raw.evade_after) or float(raw.evade_after) < 0.0 or float(raw.evade_after) > recovery):
 		errors.append(source + "/evade_after must be within recovery")
-	for field: String in ["evade_windup", "coil", "yank"]:
+	for field: String in ["evade_windup", "coil", "yank", "butt"]:
 		if raw.has(field) and not raw[field] is bool:
 			errors.append("%s/%s must be boolean" % [source, field])
-	for field: String in ["lift", "plunge"]:
+	for field: String in ["lift", "hop", "plunge"]:
 		if raw.has(field) and (not _number(raw[field]) or float(raw[field]) <= 0.0 or float(raw[field]) > 1000.0):
 			errors.append("%s/%s must be in (0,1000]" % [source, field])
 	return errors
@@ -554,13 +554,14 @@ func validate() -> PackedStringArray:
 ## 格擋動作：path、grip 與招式同格式；move 移動倍率、push 被震退的倍率、aim 跟著準星上下轉幾成、times 每一段幾秒、
 ## stance 站定時兩隻腳往前後多踩幾像素、launch 完美格擋把面前的人頂飛的速度、ram 那時錘頭被活塞推出去幾像素、
 ## tap 只能按一下（甩空後幾秒不能再擋）、counter 丟回去的傷害是一般反彈的幾倍、pull 把近戰的人扯倒的速度、
+## wheel 架著的時候武器繞著握把每秒轉幾圈，完美格擋時停住、桿尾踩地、
 ## snag 捲到人時反擊改用的 pose 與 path（分段的時間與三個交接的姿勢都和原本一樣）。
 static func _guard_problems(raw: Variant, source: String) -> PackedStringArray:
 	if not raw is Dictionary or not (raw as Dictionary).get("path") is Array or not (raw as Dictionary).get("pose") is String:
 		return PackedStringArray([source + " needs a path and a pose"])
 	var def: Dictionary = raw
 	for key: Variant in def:
-		if key not in ["pose", "path", "grip", "move", "push", "aim", "times", "stance", "launch", "ram", "tap", "counter", "pull", "snag"]:
+		if key not in ["pose", "path", "grip", "move", "push", "aim", "times", "stance", "launch", "ram", "tap", "counter", "pull", "snag", "wheel"]:
 			return PackedStringArray(["%s/%s unknown field" % [source, key]])
 	var errors := MeleeMove.problems(def, source)
 	if def.has("snag"):

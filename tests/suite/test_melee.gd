@@ -594,7 +594,7 @@ func _test_visual_reach() -> void:
 					break
 				if player.melee.phase == MeleeModule.Phase.ACTIVE:
 					var chest := player.global_position + Vector2(0.0, -Player.BODY_SIZE.y * 0.55)
-					reach = maxf(reach, (player._visual.melee_held().tip_point() - chest).dot(player.melee.swing_direction))
+					reach = maxf(reach, (player._visual.melee_held().striking_end(def) - chest).dot(player.melee.swing_direction))
 			var hit_range := float(def["range"])
 			check(reach >= hit_range * REACH_SHORT and reach <= maxf(hit_range * REACH_LONG, hit_range + REACH_SLACK),
 					"%s/%s: the weapon on screen reaches %.1f px for a %.0f px hit range" % [id, move, reach, hit_range])

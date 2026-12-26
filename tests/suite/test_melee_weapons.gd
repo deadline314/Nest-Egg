@@ -65,6 +65,7 @@ func run() -> void:
 	await _test_weapon_guard_transition()
 	await _test_guard_with_weapon()
 	await _test_maul_guard()
+	await _test_glaive_guard()
 	await _test_whip_guard()
 	await _test_whip_catch()
 	await _test_tail_contacts()
@@ -284,9 +285,10 @@ func _test_reflective_held_materials() -> void:
 	await end_level(level)
 
 
-## 輕型的接續較多、重型較少（NE-236）：連段段數含付費尾招，鞭子的「捲住」和「拉」是同一下的前後半、只算一段；起手最快的武器段數最多，單擊最重的段數比它少。
+## 輕型接得最快、重型較慢（NE-236、NE-653）：起手最快的武器，連段裡平均一下最短；單擊最重的段數不比它多。段數含付費尾招，鞭子的「捲住」和「拉」是同一下的前後半、只算一段。
 func _test_step_counts() -> void:
 	var steps: Dictionary = {}
+	var pace: Dictionary = {}
 	var windup: Dictionary = {}
 	var impact: Dictionary = {}
 	for id in WEAPONS:
@@ -297,13 +299,18 @@ func _test_step_counts() -> void:
 		for attack_id: Variant in set.combo(true):
 			heaviest = maxf(heaviest, float(set.attack(str(attack_id), str(attack_id) == set.extension_attack()).get("impact", 0.0)))
 		impact[id] = heaviest
+		var seconds := 0.0
+		for attack_id: Variant in set.combo():
+			var move := set.attack(str(attack_id))
+			seconds += float(move["windup"]) + float(move["active"]) + float(move["cancel_after"])
+		pace[id] = seconds / set.combo().size()
 	var fastest: String = WEAPONS[0]
 	var hardest: String = WEAPONS[0]
 	for id in WEAPONS:
 		fastest = id if float(windup[id]) < float(windup[fastest]) else fastest
 		hardest = id if float(impact[id]) > float(impact[hardest]) else hardest
 	for id in WEAPONS:
-		check(int(steps[fastest]) >= int(steps[id]), "the fastest weapon (%s) has at least as many follow-ups as %s (%d vs %d)" % [fastest, id, steps[fastest], steps[id]])
+		check(float(pace[fastest]) <= float(pace[id]), "the fastest weapon (%s) strikes at least as often as %s (every %.2f s vs %.2f s)" % [fastest, id, pace[fastest], pace[id]])
 	# 大錘是拖行上撩、整圈橫掃、翻身砸地三招再加尾招（NE-653），靠每一招的時間拉開節奏，不靠招數。
 	check(int(steps[hardest]) <= int(steps[fastest]), "the hardest-hitting weapon (%s) has no more steps than the fastest (%d vs %d)" % [hardest, steps[hardest], steps[fastest]])
 	check(float(windup[hardest]) >= float(windup[fastest]) * 3.0, "the hardest-hitting weapon (%s) winds up at least three times as long as the fastest (%.2f vs %.2f)" % [hardest, windup[hardest], windup[fastest]])
@@ -1354,7 +1361,7 @@ func _arm_strain(visual: PlayerVisual, hands: int) -> Vector3:
 		var wrist := visual.rig.bone(StringName("hand_" + side)).global_position
 		strain.x = maxf(strain.x, rad_to_deg(absf((elbow - shoulder).angle_to(wrist - elbow))))
 		strain.y = maxf(strain.y, ArmLimits.elbow_over(elbow, visual.rig.bone(&"head").global_position, Vector2.UP))
-		strain.z = maxf(strain.z, rad_to_deg(absf((wrist - elbow).angle_to(visual.melee_held().hold().x))))
+		strain.z = maxf(strain.z, rad_to_deg(absf((wrist - elbow).angle_to(visual.rig.bone(StringName("hand_" + side)).global_transform.x))))  # 轉圓的時候桿子在手裡轉，手腕不跟著轉整圈
 	return strain
 
 
@@ -1518,6 +1525,60 @@ func _test_maul_guard() -> void:
 			flew = flew or foe._flight.active
 		check(ram > 8.0, "大錘朝%s 完美格擋時活塞把錘頭推出去 %.1f 像素" % [side, ram])
 		check(flew and (foe.global_position.x - player.global_position.x) * face > 40.0, "大錘朝%s 完美格擋把面前的人頂飛" % side)
+		PadInput.release(&"block")
+		await end_level(level)
+
+
+## 戰戟的格擋（NE-654）：桿子一直在身前轉，擋的是整面圓；完美格擋時停住、桿尾踩地、戟頭往前指；放開就停。
+func _test_glaive_guard() -> void:
+	for face in [1, -1]:
+		await open_level(10.0)
+		var player := _arm("melee_glaive")
+		_aim(player, Vector2(face, 0.0))
+		await physics_frames(12)
+		var visual := player._visual
+		var held := visual.melee_held()
+		var side := "右" if face > 0 else "左"
+		PadInput.press(&"block")
+		await physics_frames(4)
+		check(player.melee.guard.part == MeleeGuard.Part.HOLD, "戰戟朝%s 三格內架好" % side)
+		var turned := 0.0
+		var fastest := 0.0
+		var apart := 0.0
+		var last := held.angle()
+		for i in 60:
+			await physics_frames(1)
+			var step: float = angle_difference(last, held.angle())
+			turned += step
+			fastest = maxf(fastest, absf(step))
+			last = held.angle()
+			var rear := visual.rig.bone(&"hand_back").global_transform * visual.rig.shaft_grip_offset(&"hand_back")
+			apart = maxf(apart, absf((rear - held.hold().origin).dot(held.blade_direction().orthogonal())))
+		check(turned > TAU * 2.0 and turned < TAU * 3.5 and fastest < 0.6, "戰戟朝%s 一秒往前轉 %.1f 圈，不跳格" % [side, turned / TAU])
+		check(apart < 1.0, "戰戟朝%s 轉的時候後手在桿子上（離 %.2f 像素）" % [side, apart])
+		check((held.guard_from().x - player.global_position.x) * face > 15.0 and absf(held.guard_from().y - held.guard_to().y) > 40.0, "戰戟朝%s 擋的是整面圓，不是桿子那一條" % side)
+		PadInput.release(&"block")
+		await physics_frames(50)
+		check(held.wheel == 0.0 and visual._wheel == 0.0, "戰戟朝%s 放開就停" % side)
+		PadInput.press(&"block")
+		await physics_frames(5)
+		var hit := DamageInfo.create(1, Combat.Team.ENEMY, &"glaive_guard", Vector2(-face * 100.0, 0.0))
+		hit.origin = player.global_position + Vector2(face * 40.0, -24.0)
+		player.hurtbox.receive(hit)
+		var stamped := INF
+		var dusted := false
+		var pointed := 0
+		for i in 240:
+			await physics_frames(1)
+			if player.melee.guard.part != MeleeGuard.Part.COUNTER:
+				if stamped < INF:
+					break
+				continue
+			dusted = dusted or visual._stamped
+			stamped = minf(stamped, absf(held.butt_point().y - player.global_position.y))
+			pointed += 1 if absf(held.blade_direction().y) < 0.2 and held.blade_direction().x * face > 0.9 and (held.drawn_tip().x - player.global_position.x) * face > 50.0 else 0
+		check(dusted and stamped < 3.0, "戰戟朝%s 完美格擋時桿尾踩到地、揚起塵土（離地 %.1f 像素）" % [side, stamped])
+		check(pointed >= 3, "戰戟朝%s 完美格擋時戟頭往前指（%d 格）" % [side, pointed])
 		PadInput.release(&"block")
 		await end_level(level)
 

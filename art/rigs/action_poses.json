@@ -2179,78 +2179,77 @@
           }
         },
         {
-          "t": 0.213,
+          "t": 0.16,
           "stop": true,
-          "hip_x": -3.06,
-          "hip_y": 2.88,
-          "yaw_hip": -0.378,
-          "yaw_chest": -0.468,
+          "hip_x": -5,
+          "hip_y": 3,
+          "yaw_hip": -0.3,
+          "yaw_chest": -0.45,
           "bones": {
-            "hip": -0.045,
-            "chest": -0.072,
-            "head": 0.063
+            "hip": -0.05,
+            "chest": -0.12,
+            "head": 0.12
           }
         },
         {
-          "t": 0.284,
-          "stop": true,
-          "hip_x": -3.57,
-          "hip_y": 3.36,
-          "yaw_hip": -0.441,
+          "t": 0.3,
+          "hip_x": -4,
+          "hip_y": 3.5,
+          "yaw_hip": -0.3,
+          "yaw_chest": -0.45,
           "bones": {
-            "hip": -0.053
+            "hip": 0,
+            "chest": -0.1,
+            "head": 0.1
           }
         },
         {
-          "t": 0.32,
-          "stop": true,
-          "yaw_chest": -0.541,
+          "t": 0.41,
+          "hip_x": 8,
+          "hip_y": 4.5,
+          "yaw_hip": 0.35,
+          "yaw_chest": 0.3,
           "bones": {
-            "chest": -0.083,
-            "head": 0.073
+            "hip": 0.12,
+            "chest": 0.25,
+            "head": -0.25
           }
         },
         {
-          "t": 0.364,
-          "hip_x": 5.44,
-          "hip_y": 4.59,
-          "yaw_hip": 0.34,
-          "bones": {
-            "hip": 0.128
-          }
-        },
-        {
-          "t": 0.427,
-          "yaw_chest": 0.043,
-          "bones": {
-            "chest": 0.204,
-            "head": -0.204
-          }
-        },
-        {
-          "t": 0.77,
-          "stop": true,
-          "hip_x": 6.4,
-          "hip_y": 5.4,
+          "t": 0.5,
+          "hip_x": 9,
+          "hip_y": 5.5,
           "yaw_hip": 0.4,
-          "yaw_chest": 0.05,
+          "yaw_chest": 0.5,
+          "bones": {
+            "hip": 0.16,
+            "chest": 0.38,
+            "head": -0.35
+          }
+        },
+        {
+          "t": 0.74,
+          "stop": true,
+          "hip_x": 9,
+          "hip_y": 5,
+          "yaw_hip": 0.35,
+          "yaw_chest": 0.4,
           "bones": {
             "hip": 0.15,
-            "chest": 0.24,
-            "head": -0.24
+            "chest": 0.35,
+            "head": -0.33
           }
         },
         {
-          "t": 0.91,
-          "stop": true,
-          "hip_x": -0.64,
-          "hip_y": -0.54,
-          "yaw_hip": -0.04,
-          "yaw_chest": -0.005,
+          "t": 0.9,
+          "hip_x": 1,
+          "hip_y": 1,
+          "yaw_hip": 0,
+          "yaw_chest": 0,
           "bones": {
-            "hip": -0.015,
-            "chest": -0.024,
-            "head": 0.024
+            "hip": 0.02,
+            "chest": 0.04,
+            "head": -0.04
           }
         },
         {
@@ -2270,8 +2269,8 @@
         }
       ]
     },
-    "rin.melee_ion_glaive_sweep": {
-      "duration": 0.68,
+    "rin.melee_ion_glaive_plunge": {
+      "duration": 1.0,
       "skip_ik": true,
       "blend": 60,
       "interp": "cubic",
@@ -2293,78 +2292,441 @@
           }
         },
         {
-          "t": 0.24,
+          "t": 0.1,
           "stop": true,
-          "hip_x": -1.98,
-          "hip_y": 0.18,
-          "yaw_hip": -0.414,
-          "yaw_chest": -0.45,
+          "hip_x": -1,
+          "hip_y": 4,
+          "yaw_hip": -0.2,
+          "yaw_chest": -0.3,
           "bones": {
-            "hip": -0.054,
-            "chest": -0.162,
-            "head": 0.126
+            "hip": 0.12,
+            "chest": 0.3,
+            "head": -0.25
+          }
+        },
+        {
+          "t": 0.2,
+          "hip_x": 2,
+          "hip_y": -2,
+          "yaw_hip": -0.2,
+          "yaw_chest": -0.3,
+          "bones": {
+            "hip": -0.1,
+            "chest": -0.2,
+            "head": 0.2
+          }
+        },
+        {
+          "t": 0.34,
+          "hip_x": 2,
+          "hip_y": -2,
+          "yaw_hip": -0.3,
+          "yaw_chest": -0.4,
+          "bones": {
+            "hip": -0.12,
+            "chest": -0.28,
+            "head": 0.3
+          }
+        },
+        {
+          "t": 0.43,
+          "hip_x": 5,
+          "hip_y": 4,
+          "yaw_hip": 0.2,
+          "yaw_chest": 0.2,
+          "bones": {
+            "hip": 0.15,
+            "chest": 0.35,
+            "head": -0.3
+          }
+        },
+        {
+          "t": 0.5,
+          "stop": true,
+          "hip_x": 6,
+          "hip_y": 8,
+          "yaw_hip": 0.3,
+          "yaw_chest": 0.3,
+          "bones": {
+            "hip": 0.22,
+            "chest": 0.5,
+            "head": -0.45
+          }
+        },
+        {
+          "t": 0.78,
+          "stop": true,
+          "hip_x": 6,
+          "hip_y": 7.5,
+          "yaw_hip": 0.3,
+          "yaw_chest": 0.3,
+          "bones": {
+            "hip": 0.2,
+            "chest": 0.47,
+            "head": -0.42
+          }
+        },
+        {
+          "t": 0.92,
+          "hip_x": 1,
+          "hip_y": 1.5,
+          "yaw_hip": 0,
+          "yaw_chest": 0,
+          "bones": {
+            "hip": 0.02,
+            "chest": 0.05,
+            "head": -0.05
+          }
+        },
+        {
+          "t": 1.0,
+          "stop": true,
+          "hip_x": 0,
+          "hip_y": 0,
+          "yaw_hip": 0,
+          "yaw_chest": 0,
+          "bones": {
+            "hip": 0.0,
+            "chest": 0.0,
+            "head": 0.0,
+            "arm_front_upper": -1.0,
+            "arm_front_lower": -0.3
+          }
+        }
+      ]
+    },
+    "rin.melee_ion_glaive_whirl": {
+      "duration": 0.78,
+      "skip_ik": true,
+      "blend": 60,
+      "interp": "cubic",
+      "sharpness": 60,
+      "keys": [
+        {
+          "t": 0.0,
+          "stop": true,
+          "hip_x": 0,
+          "hip_y": 0,
+          "yaw_hip": 0,
+          "yaw_chest": 0,
+          "bones": {
+            "hip": 0.0,
+            "chest": 0.0,
+            "head": 0.0,
+            "arm_front_upper": -1.0,
+            "arm_front_lower": -0.3
+          }
+        },
+        {
+          "t": 0.08,
+          "stop": true,
+          "hip_x": 7,
+          "hip_y": 1,
+          "yaw_hip": 0.2,
+          "yaw_chest": 0.2,
+          "bones": {
+            "hip": -0.04,
+            "chest": -0.12,
+            "head": 0.08
+          }
+        },
+        {
+          "t": 0.2,
+          "hip_x": 2,
+          "hip_y": 1,
+          "yaw_hip": 0,
+          "yaw_chest": 0,
+          "bones": {
+            "hip": -0.05,
+            "chest": -0.1,
+            "head": 0.05
+          }
+        },
+        {
+          "t": 0.36,
+          "hip_x": 0,
+          "hip_y": 2,
+          "yaw_hip": 0,
+          "yaw_chest": 0,
+          "bones": {
+            "hip": -0.12,
+            "chest": -0.2,
+            "head": 0.2
+          }
+        },
+        {
+          "t": 0.48,
+          "hip_x": 2,
+          "hip_y": 2.5,
+          "yaw_hip": 0,
+          "yaw_chest": 0,
+          "bones": {
+            "hip": -0.05,
+            "chest": -0.05,
+            "head": 0
+          }
+        },
+        {
+          "t": 0.6,
+          "hip_x": 6,
+          "hip_y": 3,
+          "yaw_hip": 0.4,
+          "yaw_chest": 0.5,
+          "bones": {
+            "hip": 0.08,
+            "chest": 0.18,
+            "head": -0.15
+          }
+        },
+        {
+          "t": 0.76,
+          "stop": true,
+          "hip_x": 6,
+          "hip_y": 3,
+          "yaw_hip": 0.3,
+          "yaw_chest": 0.4,
+          "bones": {
+            "hip": 0.08,
+            "chest": 0.16,
+            "head": -0.14
+          }
+        },
+        {
+          "t": 0.9,
+          "hip_x": 1,
+          "hip_y": 1,
+          "yaw_hip": 0,
+          "yaw_chest": 0,
+          "bones": {
+            "hip": 0.02,
+            "chest": 0.04,
+            "head": -0.04
+          }
+        },
+        {
+          "t": 1.0,
+          "stop": true,
+          "hip_x": 0,
+          "hip_y": 0,
+          "yaw_hip": 0,
+          "yaw_chest": 0,
+          "bones": {
+            "hip": 0.0,
+            "chest": 0.0,
+            "head": 0.0,
+            "arm_front_upper": -1.0,
+            "arm_front_lower": -0.3
+          }
+        }
+      ]
+    },
+    "rin.melee_ion_glaive_rise": {
+      "duration": 0.66,
+      "skip_ik": true,
+      "blend": 60,
+      "interp": "cubic",
+      "sharpness": 60,
+      "keys": [
+        {
+          "t": 0.0,
+          "stop": true,
+          "hip_x": 0,
+          "hip_y": 0,
+          "yaw_hip": 0,
+          "yaw_chest": 0,
+          "bones": {
+            "hip": 0.0,
+            "chest": 0.0,
+            "head": 0.0,
+            "arm_front_upper": -1.0,
+            "arm_front_lower": -0.3
+          }
+        },
+        {
+          "t": 0.18,
+          "hip_x": -2,
+          "hip_y": 0,
+          "yaw_hip": -0.4,
+          "yaw_chest": -0.5,
+          "bones": {
+            "hip": -0.05,
+            "chest": -0.15,
+            "head": 0.1
           }
         },
         {
           "t": 0.32,
           "stop": true,
-          "hip_x": -2.31,
-          "hip_y": 0.21,
-          "yaw_hip": -0.483,
+          "hip_x": -1,
+          "hip_y": -1,
+          "yaw_hip": -0.5,
+          "yaw_chest": -0.6,
           "bones": {
-            "hip": -0.063
+            "hip": 0,
+            "chest": -0.05,
+            "head": 0
           }
         },
         {
-          "t": 0.36,
-          "stop": true,
-          "yaw_chest": -0.52,
+          "t": 0.43,
+          "hip_x": 6,
+          "hip_y": 1,
+          "yaw_hip": 0.3,
+          "yaw_chest": 0.2,
           "bones": {
-            "chest": -0.187,
-            "head": 0.146
+            "hip": 0.08,
+            "chest": 0.12,
+            "head": -0.12
+          }
+        },
+        {
+          "t": 0.54,
+          "hip_x": 11,
+          "hip_y": 1,
+          "yaw_hip": 0.45,
+          "yaw_chest": 0.2,
+          "bones": {
+            "hip": 0.02,
+            "chest": -0.1,
+            "head": 0.05
+          }
+        },
+        {
+          "t": 0.76,
+          "stop": true,
+          "hip_x": 10,
+          "hip_y": 1,
+          "yaw_hip": 0.4,
+          "yaw_chest": 0.2,
+          "bones": {
+            "hip": 0.02,
+            "chest": -0.1,
+            "head": 0.05
+          }
+        },
+        {
+          "t": 0.9,
+          "hip_x": 1,
+          "hip_y": 1,
+          "yaw_hip": 0,
+          "yaw_chest": 0,
+          "bones": {
+            "hip": 0,
+            "chest": 0,
+            "head": 0
+          }
+        },
+        {
+          "t": 1.0,
+          "stop": true,
+          "hip_x": 0,
+          "hip_y": 0,
+          "yaw_hip": 0,
+          "yaw_chest": 0,
+          "bones": {
+            "hip": 0.0,
+            "chest": 0.0,
+            "head": 0.0,
+            "arm_front_upper": -1.0,
+            "arm_front_lower": -0.3
+          }
+        }
+      ]
+    },
+    "rin.melee_ion_glaive_hook": {
+      "duration": 0.6,
+      "skip_ik": true,
+      "blend": 60,
+      "interp": "cubic",
+      "sharpness": 60,
+      "keys": [
+        {
+          "t": 0.0,
+          "stop": true,
+          "hip_x": 0,
+          "hip_y": 0,
+          "yaw_hip": 0,
+          "yaw_chest": 0,
+          "bones": {
+            "hip": 0.0,
+            "chest": 0.0,
+            "head": 0.0,
+            "arm_front_upper": -1.0,
+            "arm_front_lower": -0.3
+          }
+        },
+        {
+          "t": 0.12,
+          "stop": true,
+          "hip_x": 3,
+          "hip_y": 2,
+          "yaw_hip": -0.25,
+          "yaw_chest": -0.35,
+          "bones": {
+            "hip": -0.05,
+            "chest": -0.1,
+            "head": 0.1
+          }
+        },
+        {
+          "t": 0.3,
+          "hip_x": 3,
+          "hip_y": 4,
+          "yaw_hip": -0.2,
+          "yaw_chest": -0.25,
+          "bones": {
+            "hip": 0.08,
+            "chest": 0.2,
+            "head": -0.2
           }
         },
         {
           "t": 0.42,
-          "hip_x": 3.74,
-          "hip_y": 3.74,
-          "yaw_hip": 0.34,
+          "hip_x": 7,
+          "hip_y": 5,
+          "yaw_hip": 0.3,
+          "yaw_chest": 0.35,
           "bones": {
-            "hip": 0.128
+            "hip": 0.12,
+            "chest": 0.28,
+            "head": -0.28
           }
         },
         {
-          "t": 0.49,
-          "yaw_chest": 0.085,
+          "t": 0.54,
+          "hip_x": 9,
+          "hip_y": 1.5,
+          "yaw_hip": 0.45,
+          "yaw_chest": 0.5,
           "bones": {
-            "chest": 0.289,
-            "head": -0.255
+            "hip": -0.04,
+            "chest": -0.1,
+            "head": 0.05
           }
         },
         {
-          "t": 0.77,
+          "t": 0.76,
           "stop": true,
-          "hip_x": 4.4,
-          "hip_y": 4.4,
+          "hip_x": 8,
+          "hip_y": 1.5,
           "yaw_hip": 0.4,
-          "yaw_chest": 0.1,
+          "yaw_chest": 0.45,
           "bones": {
-            "hip": 0.15,
-            "chest": 0.34,
-            "head": -0.3
+            "hip": -0.04,
+            "chest": -0.1,
+            "head": 0.05
           }
         },
         {
-          "t": 0.91,
-          "stop": true,
-          "hip_x": -0.44,
-          "hip_y": -0.44,
-          "yaw_hip": -0.04,
-          "yaw_chest": -0.01,
+          "t": 0.9,
+          "hip_x": 1,
+          "hip_y": 1,
+          "yaw_hip": 0,
+          "yaw_chest": 0,
           "bones": {
-            "hip": -0.015,
-            "chest": -0.034,
-            "head": 0.03
+            "hip": 0,
+            "chest": 0,
+            "head": 0
           }
         },
         {
@@ -11124,14 +11486,14 @@
         {
           "t": 0.2,
           "stop": true,
-          "hip_x": -1.2,
-          "hip_y": 3.6,
-          "yaw_hip": -0.2,
-          "yaw_chest": -0.3,
+          "hip_x": 4,
+          "hip_y": 4,
+          "yaw_hip": 0.05,
+          "yaw_chest": 0.2,
           "bones": {
-            "hip": 0.02,
-            "chest": 0.06,
-            "head": -0.06,
+            "hip": 0.04,
+            "chest": 0.12,
+            "head": -0.12,
             "arm_back_upper": -1.0,
             "arm_back_lower": -0.6
           }
@@ -11139,73 +11501,104 @@
         {
           "t": 0.26,
           "stop": true,
-          "hip_x": -4.6,
-          "hip_y": 5.4,
-          "yaw_hip": -0.3,
-          "yaw_chest": -0.2,
+          "hip_x": -3,
+          "hip_y": 6,
+          "yaw_hip": -0.1,
+          "yaw_chest": 0,
           "bones": {
             "hip": -0.06,
             "chest": -0.12,
-            "head": 0.12,
-            "arm_back_upper": -1.0,
-            "arm_back_lower": -0.8
-          }
-        },
-        {
-          "t": 0.4,
-          "stop": true,
-          "hip_x": -1.2,
-          "hip_y": 3.6,
-          "yaw_hip": -0.2,
-          "yaw_chest": -0.3,
-          "bones": {
-            "hip": 0.02,
-            "chest": 0.06,
-            "head": -0.06,
+            "head": 0.1,
             "arm_back_upper": -1.0,
             "arm_back_lower": -0.6
           }
         },
         {
-          "t": 0.52,
-          "hip_x": 5.0,
-          "hip_y": 4.2,
-          "yaw_hip": 0.36,
-          "yaw_chest": 0.05,
+          "t": 0.4,
+          "stop": true,
+          "hip_x": 4,
+          "hip_y": 4,
+          "yaw_hip": 0.05,
+          "yaw_chest": 0.2,
           "bones": {
-            "hip": 0.12,
-            "chest": 0.28,
-            "head": -0.26,
+            "hip": 0.04,
+            "chest": 0.12,
+            "head": -0.12,
             "arm_back_upper": -1.0,
-            "arm_back_lower": -0.5
+            "arm_back_lower": -0.6
           }
         },
         {
-          "t": 0.6,
+          "t": 0.47,
           "stop": true,
-          "hip_x": 5.0,
-          "hip_y": 4.2,
-          "yaw_hip": 0.36,
-          "yaw_chest": 0.05,
+          "hip_x": -1,
+          "hip_y": 1,
+          "yaw_hip": -0.1,
+          "yaw_chest": 0,
           "bones": {
-            "hip": 0.12,
+            "hip": -0.04,
+            "chest": -0.16,
+            "head": 0.12,
+            "arm_back_upper": -1.0,
+            "arm_back_lower": -0.6
+          }
+        },
+        {
+          "t": 0.53,
+          "stop": true,
+          "hip_x": -1,
+          "hip_y": 1.5,
+          "yaw_hip": -0.1,
+          "yaw_chest": 0,
+          "bones": {
+            "hip": -0.04,
+            "chest": -0.16,
+            "head": 0.12,
+            "arm_back_upper": -1.0,
+            "arm_back_lower": -0.6
+          }
+        },
+        {
+          "t": 0.59,
+          "stop": true,
+          "hip_x": 9,
+          "hip_y": 6,
+          "yaw_hip": 0.35,
+          "yaw_chest": 0.35,
+          "bones": {
+            "hip": 0.14,
+            "chest": 0.3,
+            "head": -0.28,
+            "arm_back_upper": -1.0,
+            "arm_back_lower": -0.6
+          }
+        },
+        {
+          "t": 0.645,
+          "stop": true,
+          "hip_x": 9,
+          "hip_y": 6,
+          "yaw_hip": 0.35,
+          "yaw_chest": 0.35,
+          "bones": {
+            "hip": 0.14,
             "chest": 0.28,
             "head": -0.26,
             "arm_back_upper": -1.0,
-            "arm_back_lower": -0.5
+            "arm_back_lower": -0.6
           }
         },
         {
           "t": 0.7,
           "stop": true,
-          "hip_x": -1.2,
-          "hip_y": 3.6,
-          "yaw_hip": -0.2,
-          "yaw_chest": -0.3,
+          "hip_x": 4,
+          "hip_y": 4,
+          "yaw_hip": 0.05,
+          "yaw_chest": 0.2,
           "bones": {
-            "hip": 0.02,
-            "chest": 0.06,
-            "head": -0.06,
+            "hip": 0.04,
+            "chest": 0.12,
+            "head": -0.12,
             "arm_back_upper": -1.0,
             "arm_back_lower": -0.6
           }

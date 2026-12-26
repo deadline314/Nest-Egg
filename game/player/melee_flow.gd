@@ -96,6 +96,12 @@ func watch(path_now: PackedFloat32Array, delta: float) -> void:
 	_shown = now
 
 
+## 武器原本自己多轉了 angle（轉成一面圓的格擋）：算進刀現在的位置，下一招從這裡走最短的路接過去。
+func take_turn(angle: float, rate: float) -> void:
+	_shown.z += angle
+	_rate.z += rate
+
+
 ## 刀現在的 (握把方向, 握把離肩膀的距離, 武器相對這個方向的傾角)。
 func path(melee: MeleeModule, delta: float) -> PackedFloat32Array:
 	var sample := melee.path_of(move, progress)
