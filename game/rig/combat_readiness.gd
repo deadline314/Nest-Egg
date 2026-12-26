@@ -34,7 +34,7 @@ const BRACE_RELEASE := 3.0
 ## 鎖定的姿勢多快到位（每秒）：約 0.07 秒，一頓就看得出來。
 const LOCK_SPEED := 14.0
 const SPEED_SPREAD := 0.18
-## 平靜又站定這麼久，才把槍垂到腿邊；一走動就提回來。
+## 平靜又站定這麼久，才把槍垂到腿邊；一走動就提回來（旁邊有自己人時走動也垂著）。
 const STAND_AFTER := 0.4
 const STAND_SPEED := 1.8
 ## 武器放低到這個程度才算真的放下：放下經過這裡時出聲，也要低過這裡再舉起來才出聲。交戰不到 SEARCH_AFTER 就結束的不出聲。
@@ -111,7 +111,7 @@ func has_profile() -> bool:
 ## planted：腳正踩在原地出招，等招式做完才換站位。
 func update(delta: float, relaxed: bool, legacy_speed: float, yields := false, rushed := false, planted := false, still := false) -> void:
 	_time += delta
-	_stood = _stood + delta if still and relaxed and calm >= 1.0 and not yields and not rushed and _calm_pose.has("stand") else 0.0
+	_stood = _stood + delta if still and relaxed and calm >= 1.0 and not yields and _calm_pose.has("stand") else 0.0
 	stand = move_toward(stand, 1.0 if _stood > STAND_AFTER else 0.0, (STAND_SPEED if _stood > 0.0 else RAISE_SPEED) * delta)
 	if _profile.is_empty():
 		calm = move_toward(calm, 1.0 if relaxed else 0.0, legacy_speed * delta)
@@ -173,9 +173,10 @@ func snap_ready() -> void:
 	_values[1] = 0.0
 
 
-func reset(relaxed: bool) -> void:
+func reset(relaxed: bool, hanging := false) -> void:
 	calm = 1.0 if relaxed else 0.0
-	stand = 0.0
+	stand = 1.0 if relaxed and hanging else 0.0
+	_stood = STAND_AFTER + 0.01 if stand > 0.0 else 0.0
 	_set = 0.0
 	_brace = 0.0
 	_sight = 0.0

@@ -1710,6 +1710,11 @@ func _on_died(info: DamageInfo) -> void:
 	EventBus.player_died.emit(cause)
 
 
+## 新的區域建好了、畫面還沒淡入：先把姿勢擺好。
+func arrive() -> void:
+	_visual.arrive()
+
+
 ## 外套穿著還是掛起來了（LevelData.jacket_off_flag）；只換外觀，不影響生命或防護。
 func wear_jacket(worn: bool) -> void:
 	_visual.wear_jacket(worn)

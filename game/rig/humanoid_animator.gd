@@ -194,6 +194,10 @@ const HEEL_UP := 0.6
 const CARRY_SWAY := Vector2(0.05, 0.9)
 ## 單手垂著槍時，槍口離地至少多少。
 const STAND_CLEARANCE := 3.0
+## 垂著槍走路：拿著重物的手擺得比空手小；跑起來手肘彎一點、擺得更小（握把往前、往上多少，角度差多少）。
+const LOADED_SWING := 0.4
+const RUN_SWING := 0.15
+const RUN_CARRY := Vector3(1.0, -2.5, 0.0)
 ## 拿槍的手肘最多往背後頂多少（上臂長度的比例）；槍口往下時手肘不從背後冒出來。
 const ELBOW_BEHIND := 0.2
 
@@ -621,10 +625,13 @@ func update(delta: float, input: RigInput) -> void:
 	var aim_angle := _local_aim_angle(input)
 	var relax: Dictionary = _motion["relax"]
 	readiness.use_profile(input.ready_profile, input.ready_seed)
+	var knocked := input.staggered or input.hurt or input.dead
+	var rushed := knocked or input.dashing or not input.on_floor
 	readiness.update(delta, input.relaxed and not input.dead, float(relax["speed"]),
 			input.ready_yields or input.blocking or input.shield_forward or input.recoil > 0.0 or input.action != &"",
-			input.dashing or input.staggered or input.hurt or input.dead or not input.on_floor, input.melee_stance,
-			absf(local_velocity.x) < 4.0 and not input.crouching and not input.works_gun and input.support_hand == Vector2.ZERO)
+			rushed, input.melee_stance,
+			(not knocked if input.gun_down else not rushed and absf(local_velocity.x) < 4.0)
+			and not input.crouching and not input.works_gun and input.support_hand == Vector2.ZERO)
 	readiness.brace(delta, input.ready_brace, input.ready_locked)
 	var lowered := readiness.lowered()
 	var look_angle := aim_angle * (1.0 - lowered)  # 頭與上身看前方，不跟著垂下的槍口低頭
@@ -2503,10 +2510,13 @@ func _solve_arms(input: RigInput, aim_angle: float) -> void:
 			gun_angle = lerp_angle(gun_angle, float(_action_pose[&"_gun_angle"]) + _hurt_gun(), smoothstep(0.0, 1.0, _action_w))
 			gun_grip = _held_at(gun_grip, float(_action_pose[&"_gun_x"]), float(_action_pose[&"_gun_y"]), _action_w, gun_angle)
 		if readiness.stand > 0.0:
-			var hold := readiness.stand_hold()
+			var running := smoothstep(0.5, 0.9, absf(input.velocity.x) / maxf(1.0, input.run_speed))
+			var hold := readiness.stand_hold() + RUN_CARRY * running
+			var swing := sin(_arm_phase()) * _arm_swing(input) * lerpf(LOADED_SWING, RUN_SWING, running)
+			var hang := Vector2(hold.x, hold.y).rotated(swing)
 			var weight := smoothstep(0.0, 1.0, readiness.stand)
-			gun_grip = _held_at(gun_grip, hold.x, hold.y, readiness.stand, lerp_angle(gun_angle, hold.z, weight))
-			gun_angle = lerp_angle(gun_angle, minf(hold.z, asin(clampf((-gun_grip.y - STAND_CLEARANCE) / maxf(_to_muzzle.length(), 1.0), 0.0, 1.0))), weight)   # 槍管長的斜一點，不戳到地
+			gun_grip = _held_at(gun_grip, hang.x, hang.y, readiness.stand, lerp_angle(gun_angle, hold.z + swing, weight))
+			gun_angle = lerp_angle(gun_angle, minf(hold.z + swing, asin(clampf((-gun_grip.y - STAND_CLEARANCE) / maxf(_to_muzzle.length(), 1.0), 0.0, 1.0))), weight)   # 槍管長的斜一點，不戳到地
 		weapon_root.visible = true
 		weapon_root.position = gun_grip
 		weapon_root.rotation = gun_angle

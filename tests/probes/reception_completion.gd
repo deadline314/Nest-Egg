@@ -6,6 +6,7 @@ const ORDER := &"ch1.revival_meal.order"
 var publications: Array = []
 var target_starts := 0
 var finishing := false
+var lounge_ali: NpcData = load("res://data/npcs/ch1_ali_lounge.tres")
 
 func _ready() -> void:
 	GameState.flag_changed.connect(_flag)
@@ -21,6 +22,7 @@ func _ready() -> void:
 	super._ready()
 
 func _run() -> void:
+	lounge_ali.keep_talking_flag = &""   # these modes settle the name alone; ali_completion checks that she goes on talking
 	if _mode.ends_with("read"):
 		ordered = "ordered" in _mode
 		await _cold()

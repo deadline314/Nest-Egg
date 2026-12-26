@@ -18,6 +18,7 @@ func run() -> void:
 	_test_cues()
 	await _test_rin_transitions()
 	await _test_rin_walks_naturally()
+	await _test_gun_down_beside_company()
 	await _test_elbow_stays_beside_when_aiming_down()
 	await _test_legacy_unchanged()
 
@@ -158,6 +159,56 @@ func _test_rin_transitions() -> void:
 			check(grip < 0.6, "%s facing %d: the gun stays in the hand through the whole motion (%.2f)" % [id, facing, grip])
 			check(low.distance_to(rig.bone(&"hand_front").global_position) > 1.0, "%s facing %d: calm and ready are different poses" % [id, facing])
 			holder.queue_free()
+	await runner.get_tree().process_frame
+
+
+## 旁邊有自己人（NE-687）：走、跑、跳、衝刺、轉身，準星在哪裡槍口都朝著地上；要用槍時 0.15 秒內舉到準星的方向。
+func _test_gun_down_beside_company() -> void:
+	for id: String in GUNS:
+		var holder := Node2D.new()
+		runner.get_tree().root.add_child(holder)
+		var rig := CharacterRig.new()
+		holder.add_child(rig)
+		rig.setup("rin")
+		rig.set_weapon(id)
+		var input := RigInput.new()
+		input.ready_profile = StringName("rin." + id)
+		input.relaxed = true
+		input.gun_down = true
+		input.run_speed = 150.0
+		for i in 120:
+			rig.animate(DT, input)
+		var highest := INF
+		var grip := 0.0
+		var floor_gap := INF
+		for how: Array in [[56.0, 1, true, false], [150.0, 1, true, false], [150.0, -1, true, false], [-56.0, 1, true, false], [150.0, 1, false, false], [360.0, 1, true, true]]:
+			input.velocity.x = how[0]
+			input.facing = how[1]
+			input.on_floor = how[2]
+			input.dashing = how[3]
+			for i in 90:
+				input.aim_dir = Vector2(input.facing, 0.0).rotated(sin(i * 0.2) * 1.4)
+				rig.animate(DT, input)
+				var barrel := rig.muzzle_global() - rig.bone(&"hand_front").global_position
+				highest = minf(highest, barrel.y / barrel.length())
+				grip = maxf(grip, rig.weapon_root().global_position.distance_to(rig.bone(&"hand_front").global_transform * rig.hand_grip_offset(&"hand_front")))
+				if input.on_floor:
+					floor_gap = minf(floor_gap, holder.global_position.y - rig.muzzle_global().y)
+		check(highest > 0.7, "%s: beside a friend the muzzle always points at the ground, wherever the crosshair goes (%.2f)" % [id, highest])
+		check(grip < 0.6, "%s: the hand never lets go of the gun while it hangs (%.2f)" % [id, grip])
+		check(floor_gap > 0.0, "%s: the hanging muzzle does not dig into the floor (%.2f)" % [id, floor_gap])
+		input.velocity.x = 56.0
+		input.on_floor = true
+		input.dashing = false
+		input.aim_dir = Vector2.RIGHT
+		for i in 90:
+			rig.animate(DT, input)
+		input.relaxed = false
+		input.gun_down = false
+		for i in 9:
+			rig.animate(DT, input)
+		check(rig.animator.readiness.lowered() < 0.01 and is_zero_approx(rig.animator.readiness.stand), "%s: the gun is up again within 0.15 s" % id)
+		holder.queue_free()
 	await runner.get_tree().process_frame
 
 

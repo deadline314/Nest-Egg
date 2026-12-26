@@ -12,6 +12,8 @@ const THREAT_HEIGHT := 72.0
 const TURN_BRAKE_SPEED := 0.35
 const COMBAT_HOLD := 3.0
 const THREAT_INTERVAL := 0.15
+## 旁邊有自己人時，出手後多久把槍放回去（秒）。
+const COMPANY_HOLD := 0.8
 ## 舉起、放低武器的聲音：和自己的腳步差不多大。
 const READY_VOLUME := -18.0
 const SKIN_ID := "rin"
@@ -114,6 +116,7 @@ const SECOND_HAND_NEAREST := 0.5
 const FirearmMechanism := preload("res://game/rig/firearm_mechanism.gd")
 
 var _combat_hold := 0.0
+var _arriving := false
 var _ready_weapon := "-"
 var _threat_check := 0.0
 var _threatened := false
@@ -939,9 +942,23 @@ func corpse_support_x() -> float:
 	return (hips.global_position.x + chest.global_position.x) * 0.5 if hips != null and chest != null else INF
 
 
+## 進到新的區域、旁邊有自己人：畫面淡入時遊戲還沒開始動，先把槍垂著的姿勢擺好。
+func arrive() -> void:
+	if player == null or rig == null or not rig.is_valid() or player.is_dead() or not _beside_company():
+		return
+	var tick := get_physics_process_delta_time()
+	_arriving = player.velocity.y == 0.0  # 還沒跑過物理，站在地上也查不到
+	_physics_process(tick)
+	rig.animator.readiness.reset(_input.relaxed, _input.gun_down)
+	_physics_process(tick)
+	_arriving = false
+	reset_physics_interpolation()
+
+
 func _sync_aim_pose(aim: Vector2) -> void:
-	_input.on_floor = player.is_on_floor() and player.shouldered == 0
-	_input.read_floor(player.global_position, _input.on_floor)
+	var on_floor := (player.is_on_floor() or _arriving) and player.shouldered == 0
+	_input.on_floor = on_floor
+	_input.read_floor(player.global_position, on_floor)
 	_input.aim_dir = aim
 	_input.facing = player.facing
 	_input.crouching = player.is_crouching
@@ -1153,17 +1170,19 @@ func _update_readiness(delta: float) -> void:
 	if held != _ready_weapon:
 		_ready_weapon = held
 		_input.ready_profile = StringName("rin." + held) if not held.is_empty() else &""
-	var busy := player.melee.is_active() or player.is_blocking or Input.is_action_pressed(&"shoot") or _input.hurt or player.state != Player.State.NORMAL
+	var busy := player.melee.is_active() or player.is_blocking or Input.is_action_pressed(&"shoot") or _input.hurt \
+			or player.state != Player.State.NORMAL and not (_input.gun_down and player.state == Player.State.DASH)
 	_threat_check -= delta
-	if _threat_check <= 0.0:
+	if _threat_check <= 0.0 or _input.gun_down:  # 槍垂著時每一格都看，敵人一出現就舉起來
 		_threat_check = THREAT_INTERVAL
 		_threatened = _sees_threat()
+		_input.gun_down = not _threatened and _beside_company()
 	if busy or _threatened:
-		_combat_hold = COMBAT_HOLD
+		_combat_hold = COMPANY_HOLD if _input.gun_down else COMBAT_HOLD
 	if player.melee.is_active():
 		rig.animator.readiness.snap_ready()
 	_combat_hold = maxf(0.0, _combat_hold - delta)
-	_input.relaxed = _combat_hold <= 0.0 and not player.is_crouching
+	_input.relaxed = _combat_hold <= 0.0 and (_input.gun_down or not player.is_crouching)
 	_input.ready_yields = busy or player.is_reloading()
 	_input.works_gun = player.is_reloading() or _check_left > 0.0 or (_weapon_mechanism != null and _weapon_mechanism.is_refitting())
 
@@ -1178,6 +1197,18 @@ func _sees_threat() -> bool:
 		if enemy.is_engaged() and absf(away.x) < ENGAGED_RANGE and absf(away.y) < THREAT_HEIGHT * 2.0:
 			return true
 		if absf(away.x) < THREAT_RANGE and absf(away.y) < THREAT_HEIGHT and not (enemy is Stalker):
+			return true
+	return false
+
+
+## 看得到的自己人就在附近（走出門、正在淡掉的也算）：槍一直朝下，準星移到哪裡都不會指著人（NE-687）。
+func _beside_company() -> bool:
+	for node in get_tree().get_nodes_in_group(NpcActor.GROUP):
+		var npc := node as NpcActor
+		if npc == null or npc.data == null or npc.data.kind != NpcData.Kind.PERSON or not npc.is_visible_in_tree():
+			continue
+		var away := npc.global_position - player.global_position
+		if absf(away.x) < THREAT_RANGE and absf(away.y) < THREAT_HEIGHT:
 			return true
 	return false
 

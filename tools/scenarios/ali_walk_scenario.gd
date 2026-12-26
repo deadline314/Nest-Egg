@@ -22,6 +22,7 @@ func run() -> void:
 	if "--log" in OS.get_cmdline_user_args():
 		_log()
 	player.global_position.x = 32.0 * 16.0
+	player.arrive()
 	snap_camera()
 	await wait(1.0)
 	GameState.set_flag(&"ch1_lounge_evening_done")
@@ -30,7 +31,7 @@ func run() -> void:
 	await wait(1.6)
 	await _go(36.0 * 16.0)
 	await wait(1.6)
-	_aim(0.92)
+	_point(0.92)
 	await _go(52.0 * 16.0)
 	await _room(STALL)
 	_aim_ahead()
@@ -47,12 +48,14 @@ func run() -> void:
 func _from_the_bar() -> void:
 	await open(LOUNGE, BEFORE + HANDED_IN)
 	player.global_position.x = 28.5 * 16.0
+	player.arrive()
 	snap_camera()
 	_aim_ahead()
 	await _quiet()
 	await press(&"interact")
 	await _talk_through(["sit" if _sits() else "order", "evening"])
 	print("OUT %.1f" % (Engine.get_process_frames() / 60.0))
+	_point(0.97)  # 走到門口鏡頭就不動了，準心要一直在她前面
 	await _go(52.0 * 16.0)
 	await _room(STALL)
 	_aim_ahead()
@@ -126,11 +129,12 @@ func _talk_through(picks: Array) -> void:
 				scene._advance_requested = true
 
 
-func _aim(across: float) -> void:
+func _point(across: float) -> void:
 	var motion := InputEventMouseMotion.new()
 	motion.position = Vector2(get_window().size) * Vector2(across, 0.55)
 	motion.global_position = motion.position
 	Input.parse_input_event(motion)
+	Input.warp_mouse(motion.position)  # 準心讀的是真正的滑鼠位置
 
 
 func _log() -> void:

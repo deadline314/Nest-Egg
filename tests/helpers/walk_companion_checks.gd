@@ -24,6 +24,13 @@ static func run(s: TestSuite) -> void:
 	var sunk := player.global_position + Vector2(0.0, 0.27)
 	s.check(WorldPropAction.route_clear(player, sunk + Vector2(24.0, 0.0), sunk), "standing a hair into the floor does not count as a wall for the next hand action")
 	await s.end_level(level)
+	GameState.set_flag(&"ch1_ali_walked_out")
+	WalkCompanion._led = true
+	level = await s.spawn_level(load(STALL))
+	var rig := level.player._visual.rig
+	s.check(is_equal_approx(rig.animator.readiness.stand, 1.0), "arriving with her, the gun already hangs by the leg while the picture fades in")
+	s.check(rig.weapon_root().global_position.distance_to(rig.bone(&"hand_front").global_position) < 12.0, "and it is in her hand, not on the ground")
+	await s.end_level(level)
 	Story.auto_skip = skipped
 
 
@@ -42,6 +49,14 @@ static func _walk(s: TestSuite, level: Level, companion: WalkCompanion) -> void:
 	s.check(companion._said and Story.was_seen(&"ch1_b_walk_answer_none"), "beside her, she says the line that fits what was ordered")
 	lead = npc.global_position.x - player.global_position.x
 	s.check(npc.is_strolling() and lead > 0.0 and lead < WalkCompanion.LEAD + WalkCompanion.SLACK, "she takes the lead by half a step while they walk (%.0f)" % lead)
+	var ready := player._visual.rig.animator.readiness
+	s.check(is_equal_approx(ready.stand, 1.0), "walking beside her, the gun hangs by the leg (%.2f)" % ready.stand)
+	var threat := level._create_enemy(load("res://data/enemies/grunt.tres") as EnemyData)
+	threat.position = player.global_position + Vector2(150.0, 0.0)
+	level._entities.add_child(threat)
+	await s.physics_frames(10)
+	s.check(ready.lowered() < 0.01 and is_zero_approx(ready.stand), "an enemy shows up: the gun is up within 0.15 s")
+	threat.queue_free()
 	Input.action_release(&"move_right")
 	await s.physics_frames(50)
 	var from := npc.global_position.x

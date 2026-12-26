@@ -12,6 +12,7 @@ extends Node2D
 ## （start 起步、stop 煞車、idle 待機八秒、jump 起跳到落地、land 原地落下、dash 衝刺、die_front 正面中彈倒下、die_back 背後中彈倒下）；速度依玩家的數值模擬（加速 1600／2100 px/s²、跳躍 420、重力 1000、衝刺 360 持續 0.17 秒），
 ## 每格都是從頭模擬到該時間點，所以不受取樣影響。
 ## --relaxed（搭配 --chars）：模擬還沒發現玩家的放鬆姿勢（槍垂下），舉槍與格擋除外。
+## --gun-down（搭配 --gait --relaxed）：旁邊有自己人，走動時槍也垂在腿邊（NE-687）。
 ## --bare（搭配 --damage）：不拿武器、手臂垂向前下方，看得到上半身的衣物。
 ## --sway-extremes（搭配 --chars，第一個角色）：靜態診斷並排區域擺動的資料最小值／0／最大值，輸出 shader 綁定紀錄；不是自然動態或遊玩驗收。
 ## --cloth（搭配 --chars）：第一個角色放大排成一列（站、跑、上升、下落、蹲、仰射），檢查衣襬、頭髮、槍套等次級動態。
@@ -64,6 +65,7 @@ var _cloth := false
 var _sway_extremes := false
 var _bare := false
 var _relaxed := false
+var _gun_down := false
 var _weapon_override := ""
 var _weapon_set := false
 var _gait := false
@@ -148,6 +150,8 @@ func _ready() -> void:
 			_cloth = true
 		elif arg == "--bare":
 			_bare = true
+		elif arg == "--gun-down":
+			_gun_down = true
 		elif arg == "--relaxed":
 			_relaxed = true
 		elif arg.begins_with("--weapon="):
@@ -425,10 +429,12 @@ func _preroll_gait() -> void:
 		input.run_speed = _gait_run_speed if _gait_run_speed > 0.0 else _gait_speed * 2.0
 		input.aim_dir = Vector2.RIGHT
 		input.relaxed = _relaxed
+		input.gun_down = _gun_down
+		input.ready_profile = CombatReadiness.profile_for(_chars[0]) if _chars[0] != "rin" else StringName("rin." + (_weapon_override if _weapon_set else "rifle"))
 		input.two_handed = true
 		var stride := float(_rigs[i].animator._motion["move"]["stride"])
 		var cycle_frames := stride / _gait_speed / dt
-		for k in 90 + int(cycle_frames * float(i) / 8.0):
+		for k in 150 + int(cycle_frames * float(i) / 8.0):
 			_rigs[i].animate(dt, _faced(input))
 
 

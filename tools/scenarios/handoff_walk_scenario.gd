@@ -95,7 +95,7 @@ func _read_through() -> void:
 
 
 ## 換區的黑幕完全打開前按的鍵會被清掉，等開鎖才走。
-func _go(x: float) -> void:
+func _go(x: float, _leap := false) -> void:
 	await _unlocked()
 	await super._go(x)
 
@@ -124,3 +124,4 @@ func _aim_ahead() -> void:
 	motion.position = Vector2(get_window().size) * Vector2(0.6, 0.55)
 	motion.global_position = motion.position
 	Input.parse_input_event(motion)
+	Input.warp_mouse(motion.position)  # 準心讀的是真正的滑鼠位置
