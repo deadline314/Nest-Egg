@@ -6,6 +6,7 @@ extends EnemySuiteBase
 const WAREHOUSE := "res://data/levels/ch1_warehouse.tres"
 const STALL := "res://data/levels/ch1_stall.tres"
 const LOADING := "res://data/levels/ch2_loading.tres"
+const EDGE := "res://data/levels/ch3_glass_edge.tres"
 const HEAD_TOP := 12.0  ## 頭頂比頭的骨頭高多少
 const BOX := &"dock_warehouse__closed_container"
 
@@ -19,6 +20,7 @@ func run() -> void:
 	await _test_story_takes_over()
 	await _test_reduced()
 	await _test_flood()
+	await _test_lift()
 	await _test_glance()
 	AreaFilm.enabled = false
 
@@ -177,11 +179,14 @@ func _test_reduced() -> void:
 	Settings.set_reduce_ui_motion(true)
 	var film := await _enter(WAREHOUSE, &"wh_street")
 	var spots := {}
+	var clearest := 1.0
 	for i in 900:
 		await physics_frames(1)
 		if not is_instance_valid(film) or film._over:
 			break
 		spots[level.camera.global_position.snappedf(0.5)] = true
+		clearest = minf(clearest, film._cover.color.a)
+	check(clearest == 0.0, "the black cover opens fully and never brightens the picture (%.2f)" % clearest)
 	check(spots.size() == 1, "with reduced motion the camera stays on one spot (%d)" % spots.size())
 	check(_box_is_home(), "and the container still lands")
 	await end_level(level)
@@ -236,6 +241,38 @@ func _test_flood() -> void:
 	flood = level.get_node_or_null(^"FilmFlood") as FilmFlood
 	check(film._over and flood.resting_places() == left and flood._water == null, "skipping in the middle of the wave leaves the same")
 	await end_level(level)
+
+
+## 電梯穿過雲上來：只有搭電梯進來才演；演完、跳過，關卡的燈、鏡頭邊界與她身上的顏色都回到平常。
+func _test_lift() -> void:
+	check(await _enter(EDGE, &"edge_show") == null, "coming in by another door there is no lift ride")
+	await end_level(level)
+	var film := await _enter(EDGE, &"edge_lift")
+	check(film != null and film._lift != null, "the first lift ride up to the glass edge is shown")
+	if film == null or film._lift == null:
+		return
+	var lift := film._lift
+	check(lift.cover() == 1.0 and not level.camera.limit_enabled, "the ride hides the level behind it")
+	var highest := 0.0
+	for i in 1300:
+		await physics_frames(1)
+		if not is_instance_valid(film) or film._over:
+			break
+		highest = maxf(highest, lift._through())
+	check(highest >= 1.0, "it comes out above the clouds")
+	_check_after_ride("after the ride")
+	await end_level(level)
+	film = await _enter(EDGE, &"edge_lift")
+	await physics_frames(200)
+	film.finish()
+	_check_after_ride("skipped in the rain")
+	await end_level(level)
+
+
+func _check_after_ride(when: String) -> void:
+	var key := level._lighting.key_light
+	check(level.camera.limit_enabled and level.player.modulate == Color.WHITE and not level.player.gun_lowered, "%s, camera, colours and gun are back to normal" % when)
+	check(not is_instance_valid(key) or key.modulate.a == 1.0, "%s, the sun of the level shines" % when)
 
 
 func _first_portal(path: String) -> StringName:

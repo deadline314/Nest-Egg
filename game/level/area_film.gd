@@ -16,6 +16,8 @@ extends Node2D
 ##            寫 under（props 第幾個）的話不是一個人：那件東西經過誰頭上，誰就演這一段（停下來抬頭看）
 ##   shops    [[格, 秒, 開多高, 熄燈的秒], …] 牆面上的店把鐵門拉起來、開燈，見 film_shops.gd
 ##   flood    {door, at, close, ground} 牆上的大滑門被水衝開，紙箱跟著沖出來，見 film_flood.gd；演完紙箱留在地上
+##   lift     {ride, cloud, fade} 搭玻璃電梯穿過雲上來，停在她平常進來的地方，見 film_lift.gd
+##   portal   只有從這個出入口進來才演
 ##   people   [{npc, from, at, speed, turn}, …] 這一區本來就在的人：先站在第 from 格，第 at 秒走回他平常站的地方；
 ##            只寫 turn: [秒, 方向] 的人留在原地轉過去看
 ##   sounds   [[秒, 音效, 音量], …]　shakes [[秒, 像素, 秒數], …]　dust [[秒, x, y, 顆數, 散開幾像素], …]　sparks [[秒, x, y, 顆數], …]
@@ -89,6 +91,7 @@ var _view := Rect2()
 var _slings := Node2D.new()
 var _shops: FilmShops
 var _flood: FilmFlood
+var _lift: FilmLift
 var _people: Array[Dictionary] = []
 var _shade := Node2D.new()
 var _sling_art: Texture2D
@@ -102,7 +105,7 @@ static func attach(level: Level, again := false) -> AreaFilm:
 	if not enabled or not FileAccess.file_exists(file) or (not again and seen(id)):
 		return null
 	var loaded := read(file)
-	if loaded.is_empty():
+	if loaded.is_empty() or not again and StringName(str(loaded.get("portal", level._entry_portal))) != level._entry_portal:
 		return null
 	GameState.set_flag(StringName(SEEN % id))
 	if loaded["kind"] == "glance" and (Settings.get_reduce_ui_motion() or level.camera == null):
@@ -210,6 +213,10 @@ static func problem_in(raw: Variant) -> String:
 		var wrong := FilmFlood.problem_in(raw["flood"])
 		if wrong != "":
 			return wrong
+	if raw.has("lift"):
+		var wrong := FilmLift.problem_in(raw["lift"])
+		if wrong != "":
+			return wrong
 	var slings: Variant = raw.get("slings")
 	if slings != null and (not slings is Dictionary or not _index(slings.get("from"), props) or not _index(slings.get("to"), props) or not slings.get("until") is float):
 		return "slings 要有 from、to（props 第幾個）與 until"
@@ -310,6 +317,8 @@ func _ready() -> void:
 		_flood = FilmFlood.create(spec["flood"])
 		_level.add_child(_flood)
 		_flood.open(_level._back_wall)
+	if spec.has("lift"):
+		_lift = FilmLift.attach(_level, spec["lift"])
 	for track: String in TRACKS:
 		_done[track] = 0
 		while _done[track] < (spec.get(track, []) as Array).size() and float(spec[track][_done[track]][0]) < time:
@@ -349,7 +358,8 @@ func _physics_process(delta: float) -> void:
 		_glance(delta)
 	elif _still:
 		_step(delta)
-		_cover.color.a = maxf(1.0 - (time - float(spec["still"]["from"])) / FADE, 1.0 - (_until - time) / FADE)
+		# 夾在 0 以上：負的透明度會反過來把畫面加亮。
+		_cover.color.a = clampf(maxf(1.0 - (time - float(spec["still"]["from"])) / FADE, 1.0 - (_until - time) / FADE), 0.0, 1.0)
 		if time >= _until:
 			finish()
 	elif Transition.is_active():
@@ -380,6 +390,8 @@ func _step(delta: float) -> void:
 		_shops.show_at(time)
 	if _flood != null:
 		_flood.show_at(time, delta)
+	if _lift != null:
+		_lift.show_at(time)
 	_quiet(delta)
 	var at := _camera_at(time)
 	if _still:
@@ -567,6 +579,8 @@ func _put_back() -> void:
 		_shops.queue_free()
 	if is_instance_valid(_flood):
 		_flood.rest()
+	if is_instance_valid(_lift):
+		_lift.done()
 	for mover in _movers:
 		var node: PropNode = mover["node"]
 		if is_instance_valid(node):
