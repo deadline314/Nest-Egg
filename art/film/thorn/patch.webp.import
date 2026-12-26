@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bvmwjvq0xg00w"
-path="res://.godot/imported/sleeve.webp-00248e5c47b4abb5b2f54c11540d981b.ctex"
+uid="uid://bu1pboex2fven"
+path="res://.godot/imported/patch.webp-b1c899734a504f1b91549589b26e8c5b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/film/thorn/sleeve.webp"
-dest_files=["res://.godot/imported/sleeve.webp-00248e5c47b4abb5b2f54c11540d981b.ctex"]
+source_file="res://art/film/thorn/patch.webp"
+dest_files=["res://.godot/imported/patch.webp-b1c899734a504f1b91549589b26e8c5b.ctex"]
 
 [params]
 

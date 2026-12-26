@@ -20,14 +20,14 @@
     "thorn/mum",
     "thorn/mum_talk",
     "thorn/mum_shut",
-    "thorn/son_ghost"
+    "thorn/son_near"
    ]
   },
   {
    "id": "thorn_patch",
    "seconds": 9.0,
    "art": [
-    "thorn/sleeve",
+    "thorn/patch",
     "thorn/hand"
    ]
   },

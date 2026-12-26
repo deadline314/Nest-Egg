@@ -14,9 +14,9 @@ def events() -> list:
     out += [["thorn_roof", at, "switch", -9, -0.7, 2200] for at in MAST_OUT]
     # 她補襪子：線拉過毛線；抬頭以後停，說完再繼續。
     out += [["thorn_mother", at, "brush_cloth", -4, -0.1, 3000] for at in (0.25, 6.35)]
-    # 手指在玻璃上：碰到，慢慢劃過去，停住點兩下。
-    out += [["thorn_patch", 1.4, "yong_glass_wipe", -3, -0.2, 2200, 0.3]]
-    out += [["thorn_patch", 1.7 + 1.0 * k, "yong_glass_wipe", 4 - k, -0.15 + 0.05 * k, 3400] for k in range(4)]
+    # 手指在玻璃上：碰到，再慢慢摸一小段。
+    out += [["thorn_patch", 3.05, "yong_glass_wipe", -1, -0.2, 2200, 0.3]]
+    out += [["thorn_patch", 4.7 + 0.9 * k, "yong_glass_wipe", 2 - 2 * k, -0.15 + 0.05 * k, 3400] for k in range(2)]
     out += [["thorn_patch", 0.2, "brush_cloth", -12, -0.5, 2400]]
     # 按拉桿。
     out += [["thorn_switch", 1.35, "haul_set_down", -10, 0.1, 1600], ["thorn_switch", PRESS + 0.05, "walkway_creak", -6, 0.1, 0]]

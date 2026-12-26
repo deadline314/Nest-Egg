@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://yeircfq15yd1"
-path="res://.godot/imported/son_ghost.webp-98932df9e5bf5df7b72a85e75819d551.ctex"
+uid="uid://c0qmqlj58lsiq"
+path="res://.godot/imported/son_near.webp-22ca32f9ea5cdfea3e9900b2cf619c96.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/film/thorn/son_ghost.webp"
-dest_files=["res://.godot/imported/son_ghost.webp-98932df9e5bf5df7b72a85e75819d551.ctex"]
+source_file="res://art/film/thorn/son_near.webp"
+dest_files=["res://.godot/imported/son_near.webp-22ca32f9ea5cdfea3e9900b2cf619c96.ctex"]
 
 [params]
 
