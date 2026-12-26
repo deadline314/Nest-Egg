@@ -8,9 +8,10 @@ extends Node2D
 ##   length   整段幾秒
 ##   camera   [[秒, x, y, 倍率], …] 1＝平常的遠近；寫 [秒, "rin"] 就是平常玩的時候鏡頭會停的地方，頭尾一定是它
 ##   props    [{id, cell, pivot, shadow, rim, path: [[秒, 右, 下, 度], …]}, …] 借用關卡裡這一格的擺設來演。位移是像素，最後一筆一定回到 0：
-##            演完它就在關卡擺它的地方，跳過、讀檔、再訪都一樣。pivot 是吊點在第幾列，角度繞著那一點轉；shadow＝底下拖一片影子，
+##            演完它就在關卡擺它的地方，跳過、讀檔、再訪都一樣。整段都畫在所有人、箱子、補給與燈的前面，一直到短片結束。
+##            pivot 是吊點在第幾列，角度繞著那一點轉；after＝第幾秒才出現；shadow＝往下散開一片影子，兩邊都比貨先掃過去，
 ##            rim＝邊和稜線留一道冷光、吊著它的天車帶一盞工作燈，盪到暗處也認得出來
-##   slings   {from, to, until}：吊鉤（props 第幾個）和貨（props 第幾個）之間的兩條吊鏈，到第幾秒斷
+##   slings   {from, to, until}：捲揚機（props 第幾個）和貨（props 第幾個）之間的鋼索與吊具，到第幾秒斷；斷了吊具落在貨頂上
 ##   actors   [{enemy, at, part}, …] 敵人露一下臉：第幾秒開始，part 照 enemy_entrance.gd 的 cameo
 ##   sounds   [[秒, 音效, 音量], …]　shakes [[秒, 像素, 秒數], …]　dust [[秒, x, y, 顆數, 散開幾像素], …]　sparks [[秒, x, y, 顆數], …]
 ##   still    {from, until, at: [x, y, 倍率]}：「減少動態」時不走鏡頭，只在這一點淡入看這幾秒
@@ -27,17 +28,36 @@ const GLANCE := [0.9, 1.5, 1.2]
 ## 演完之後，路上的人再停手這麼久。
 const SAFE_TAIL := 0.8
 const TILE := 16.0
-const SHADOW := Color(0.5, 0.52, 0.6)
-## 燈在右上方：影子落到地上時往左偏多少（每往下一像素偏幾像素），貨還沒到頭頂影子就先蓋過去。
-const SHADOW_LEAN := 0.62
-## 正在演的擺設畫在牆上掛的東西與貨架前面、所有會動的東西後面；演完回到自己的圖層。
+const SHADOW := Color(0.62, 0.64, 0.72)
+## 工作燈就在貨的正上方：貨離地每一像素，影子的兩邊各往外散幾像素；最外面這麼寬是軟的。貨還沒到影子就先蓋過去。
+const SHADOW_SPREAD := 1.1
+const SHADOW_SOFT := 22.0
 const RIM := preload("res://game/level/environment/cold_rim.gdshader")
 const WORK_LIGHT := Color(0.56, 0.74, 0.92)
 const WORK_LIGHT_RADIUS := 170.0
 const WORK_LIGHT_ENERGY := 0.45
 ## 冷光在它落定之後幾秒內退掉。
 const RIM_FADE := 1.2
-const MOVING_Z := WorldLayers.ENTITY_BEHIND - 1
+## 貨比走道更靠近鏡頭：完整蓋住底下的人、木箱、補給與燈，不會有誰貼在貨上面。
+const MOVING_Z := WorldLayers.FRONT_PROPS
+## 捲揚機的圖上（44×20）：鋼索從哪裡出來、兩顆輪子的中心與半徑。
+const DRUM := Vector2(21.3, 19.0)
+const WHEELS: Array[Vector2] = [Vector2(9.0, 3.1), Vector2(36.9, 3.1)]
+const WHEEL_RADIUS := 3.0
+## 吊具的圖（四倍解析度，art_src/environment/dock_crane/build.py）：環的中心、兩個鉤子勾住吊孔的點、環與左右兩條腿各在哪一塊。
+const SLING := "res://art/environment/scene_props/dock_warehouse/dock_warehouse__container_sling.png"
+const SLING_SCALE := 0.25
+const SLING_RING := Vector2(358.0, 25.0)
+const SLING_HOOKS: Array[Vector2] = [Vector2(31.0, 212.0), Vector2(685.0, 212.0)]
+const SLING_RING_RECT := Rect2(327, 0, 62, 54)
+const SLING_LEGS: Array[Rect2] = [Rect2(0, 0, 331, 241), Rect2(386, 0, 331, 241)]
+## 貨的吊孔離左右邊與頂邊多遠；吊緊時環在頂邊上面多高，斷了以後落到多高、花幾秒。
+const SLING_HOLE := Vector2(3.5, 3.0)
+const RING_HEIGHT := 27.2
+const RING_LANDED := 3.0
+const SLING_FALL := 0.3
+const PICKUPS_BACK := 0.6
+const ROPE := Color(0.27, 0.27, 0.29)
 
 ## 測其他東西的測試不演（tests/smoke_test.gd 關掉）。
 static var enabled := true
@@ -57,6 +77,8 @@ var _over := false
 var _view := Rect2()
 var _slings := Node2D.new()
 var _shade := Node2D.new()
+var _sling_art: Texture2D
+var _put_away: Array[Pickup] = []
 
 
 ## 這一區有東西要演、這份存檔還沒演過，就掛上去開始。
@@ -143,6 +165,8 @@ static func problem_in(raw: Variant) -> String:
 		var wrong := _rows_problem(row.get("path"), 4, length)
 		if wrong != "":
 			return "props 第 %d 個的 path %s" % [i + 1, wrong]
+		if not row.get("after", 0.0) is float:
+			return "props 第 %d 個的 after 要是秒數" % (i + 1)
 		if (row["path"] as Array).is_empty() or row["path"][-1].slice(1) != [0.0, 0.0, 0.0]:
 			return "props 第 %d 個的 path 最後一筆要回到 0, 0, 0" % (i + 1)
 	var slings: Variant = raw.get("slings")
@@ -230,11 +254,18 @@ func _ready() -> void:
 	_until = float(spec["still"]["until"]) if _still else float(spec["length"])
 	Lamp.flicker_hold = 1.0  # 壞燈剛好暗掉時會看不到貨櫃經過的路
 	_claim_props()
+	for node: Node in _level.find_children("*", "Pickup", true, false):
+		if (node as Pickup).visible:
+			_put_away.append(node)
+			(node as Pickup).visible = false
+	if spec.has("slings"):
+		_sling_art = LitTextures.load_texture(SLING)
 	for track: String in TRACKS:
 		_done[track] = 0
 		while _done[track] < (spec.get(track, []) as Array).size() and float(spec[track][_done[track]][0]) < time:
 			_done[track] += 1
 	_slings.z_index = MOVING_Z
+	_slings.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	_slings.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON
 	_slings.draw.connect(_draw_slings)
 	var multiply := CanvasItemMaterial.new()
@@ -354,7 +385,8 @@ func _place(mover: Dictionary) -> void:
 	if not is_instance_valid(node):
 		return
 	var path: Array = mover["row"]["path"]
-	node.z_index = MOVING_Z if time < float(path[-1][0]) else int(mover["z"])
+	node.z_index = MOVING_Z
+	node.visible = time >= float(mover["row"].get("after", 0.0))
 	if not mover["lit"].is_empty():
 		var left := clampf(1.0 - (time - float(path[-1][0])) / RIM_FADE, 0.0, 1.0)
 		mover["lit"][0].material.set_shader_parameter(&"strength", left)
@@ -432,9 +464,15 @@ func _put_back() -> void:
 			node.rotation = 0.0
 			node.global_position = node.home
 			node.z_index = mover["z"]
+			node.visible = true
 			node.physics_interpolation_mode = mover["interpolation"]
 			for extra: Node in mover["lit"]:
 				extra.queue_free()
+	for pickup in _put_away:
+		if is_instance_valid(pickup):
+			pickup.visible = true
+			pickup.modulate.a = 0.0  # 補給慢慢浮出來，不會在交還操作的那一格突然冒出來
+			pickup.create_tween().tween_property(pickup, ^"modulate:a", 1.0, PICKUPS_BACK)
 	_shade.queue_redraw()
 	_slings.queue_redraw()
 	if _hint != null:
@@ -461,7 +499,7 @@ func _show_hint() -> void:
 	add_child(_hint)
 
 
-## 貨底下拖著的影子：從貨的底邊一路蓋到地上，邊緣是軟的；人從底下過也暗下來。
+## 貨往下散開的影子：從貨的頂邊一路蓋到地上，越低越寬、邊緣是軟的；人先暗下來，貨才到。貨落地時縮回貨的後面。
 func _draw_shade() -> void:
 	if _over:
 		return
@@ -470,34 +508,51 @@ func _draw_shade() -> void:
 			continue
 		var node: PropNode = mover["node"]
 		var size := node.data.size
-		var left := node.to_global(Vector2(0.0, size.y))
-		var right := node.to_global(size)
+		var top_left := node.to_global(Vector2.ZERO)
+		var top_right := node.to_global(Vector2(size.x, 0.0))
 		var ground := node.home.y + size.y
-		if ground - left.y < 2.0:
+		var clear := ground - (node.to_global(size * Vector2(0.5, 1.0))).y
+		if clear < 1.0:
 			continue
-		var lean := Vector2(-SHADOW_LEAN, 1.0)
-		var last := left
-		for step: Array in [[0.0, 1.0], [0.16, 0.0], [0.84, 0.0], [1.0, 1.0]]:
-			var top := left.lerp(right, step[0])
-			if step[0] > 0.0:
-				var before := Color.WHITE if step[0] == 0.16 else SHADOW
-				var after := Color.WHITE.lerp(SHADOW, 1.0 - step[1])
-				_shade.draw_polygon([last, top, top + lean * (ground - top.y), last + lean * (ground - last.y)], [before, after, after, before])
-			last = top
+		var amount := minf(1.0, clear / 12.0)
+		var spread := SHADOW_SPREAD * clear
+		var dark := Color.WHITE.lerp(SHADOW, amount)
+		var tops := [top_left + Vector2(-1.0, 0.0), top_left, top_right, top_right + Vector2(1.0, 0.0)]
+		var feet := [top_left.x - spread - SHADOW_SOFT, top_left.x - spread, top_right.x + spread, top_right.x + spread + SHADOW_SOFT]
+		var tones := [Color.WHITE, dark, dark, Color.WHITE]
+		for i in 3:
+			_shade.draw_polygon([tops[i], tops[i + 1], Vector2(feet[i + 1], ground), Vector2(feet[i], ground)], [tones[i], tones[i + 1], tones[i + 1], tones[i]])
 
 
-## 吊鏈：從鉤子到貨的兩個上角；斷了之後垂在貨上，一秒內滑掉。
+## 捲揚機的輪子、鋼索與吊具。吊緊時環在貨頂上方；斷了以後環掉下來，兩條腿攤平，鋼索的斷頭在捲筒下面晃。
 func _draw_slings() -> void:
 	var spec_slings: Variant = spec.get("slings")
 	if _over or spec_slings == null:
 		return
-	var hook: PropNode = _movers[int(spec_slings["from"])]["node"]
+	var crane: PropNode = _movers[int(spec_slings["from"])]["node"]
 	var load_node: PropNode = _movers[int(spec_slings["to"])]["node"]
 	var loose := time - float(spec_slings["until"])
-	if loose > 0.5:
+	for wheel in WHEELS:
+		var spoke := Vector2.from_angle(crane.global_position.x / WHEEL_RADIUS) * (WHEEL_RADIUS - 0.6)
+		_slings.draw_line(crane.to_global(wheel) - spoke, crane.to_global(wheel) + spoke, Color(0.09, 0.09, 0.1, 0.8), 0.6)
+	var middle := load_node.data.size.x * 0.5
+	var fallen := clampf(loose / SLING_FALL, 0.0, 1.0)
+	fallen *= fallen
+	var ring := load_node.to_global(Vector2(middle, -lerpf(RING_HEIGHT, RING_LANDED, fallen)))
+	var drum := crane.to_global(DRUM)
+	if loose <= 0.0:
+		var bow := Vector2(sin(time * 9.0) * 0.8, 0.0)
+		_slings.draw_polyline([drum, drum.lerp(ring, 0.5) + bow, ring + Vector2(0.0, -SLING_RING.y * SLING_SCALE + 1.0)], ROPE, 1.2)
+	else:
+		var swing := sin(loose * 11.0) * exp(-loose * 1.3) * 0.9
+		_slings.draw_polyline([drum, drum + Vector2(0.0, 5.0).rotated(swing * 0.6), drum + Vector2(0.0, 11.0).rotated(swing)], ROPE, 1.2)
+	if _sling_art == null or loose > SLING_FALL and _movers.any(func(mover: Dictionary) -> bool: return mover["row"].has("after") and (mover["node"] as PropNode).visible):
 		return
-	var top := hook.to_global(Vector2(hook.data.size.x * 0.5, hook.data.size.y - 6.0))
-	for side: float in [0.06, 0.94]:
-		var corner := load_node.to_global(Vector2(load_node.data.size.x * side, 2.0))
-		var end := top if loose <= 0.0 else corner.lerp(top, maxf(0.0, 1.0 - loose * 3.0)) + Vector2(0.0, 200.0 * loose * loose)
-		GearArt.draw_chain(_slings, end, corner, 0.0 if loose <= 0.0 else 8.0)
+	for i in 2:
+		var hole := load_node.to_global(Vector2(SLING_HOLE.x if i == 0 else load_node.data.size.x - SLING_HOLE.x, SLING_HOLE.y))
+		var drawn := SLING_RING - SLING_HOOKS[i]
+		_slings.draw_set_transform(hole, (ring - hole).angle() - drawn.angle(), Vector2.ONE * hole.distance_to(ring) / drawn.length())  # 攤平時離環近一點，跟著短一點，不會穿過環
+		_slings.draw_texture_rect_region(_sling_art, Rect2(SLING_LEGS[i].position - SLING_HOOKS[i], SLING_LEGS[i].size), SLING_LEGS[i])
+	_slings.draw_set_transform(ring, load_node.rotation, Vector2(1.0, lerpf(1.0, 0.45, fallen)) * SLING_SCALE)
+	_slings.draw_texture_rect_region(_sling_art, Rect2(SLING_RING_RECT.position - SLING_RING, SLING_RING_RECT.size), SLING_RING_RECT)
+	_slings.draw_set_transform(Vector2.ZERO)

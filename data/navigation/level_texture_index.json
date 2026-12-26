@@ -1100,7 +1100,7 @@
 		"res://data/levels/ch1_warehouse.tres": {
 			"layout": "res://data/levels/ch1_warehouse_map.json",
 			"level_sha256": "5a6ecd66fa156175bef55037b024b5faaaae179ccbc25cd2bbb01ae4ee67a825",
-			"layout_sha256": "9e67fb64aa5b6db104ec5d73a0fb83001c64fbc184a5a0105063ae5ec7003a09",
+			"layout_sha256": "90037471af94fa1db6cae411c4e9e4e9988b5a5b07638f572572b327a08eecf4",
 			"paths": {
 				"res://art/environment/scene_props/dock_warehouse/dock_warehouse__watchdog_dock.png": true,
 				"res://art/environment/scene_props/dock_warehouse/dock_warehouse__watchdog_dock_n.png": false,
@@ -1132,6 +1132,12 @@
 				"res://art/environment/scene_props/dock_warehouse/dock_warehouse__closed_container.png": true,
 				"res://art/environment/scene_props/dock_warehouse/dock_warehouse__closed_container_n.png": false,
 				"res://art/environment/scene_props/dock_warehouse/dock_warehouse__closed_container_glow.png": false,
+				"res://art/environment/scene_props/dock_warehouse/dock_warehouse__crane_trolley.png": true,
+				"res://art/environment/scene_props/dock_warehouse/dock_warehouse__crane_trolley_n.png": false,
+				"res://art/environment/scene_props/dock_warehouse/dock_warehouse__crane_trolley_glow.png": false,
+				"res://art/environment/scene_props/dock_warehouse/dock_warehouse__sling_lying.png": true,
+				"res://art/environment/scene_props/dock_warehouse/dock_warehouse__sling_lying_n.png": false,
+				"res://art/environment/scene_props/dock_warehouse/dock_warehouse__sling_lying_glow.png": false,
 				"res://art/environment/props/window_rain.png": true,
 				"res://art/environment/props/window_rain_n.png": false,
 				"res://art/environment/props/window_rain_glow.png": false,

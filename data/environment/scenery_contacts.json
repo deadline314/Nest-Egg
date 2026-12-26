@@ -5129,6 +5129,25 @@
       1.0
     ]
   },
+  "dock_warehouse__crane_trolley": {
+    "spans": [
+      [
+        0.13636,
+        0.23295
+      ],
+      [
+        0.3125,
+        0.60795
+      ]
+    ],
+    "bottom_margin": 0.0,
+    "bounds": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
   "dock_warehouse__dog_power_box": {
     "spans": [
       [
@@ -5339,6 +5358,25 @@
       0.0,
       1.0,
       1.0
+    ]
+  },
+  "dock_warehouse__sling_lying": {
+    "spans": [
+      [
+        0.01913,
+        0.06378
+      ],
+      [
+        0.93878,
+        0.98214
+      ]
+    ],
+    "bottom_margin": 0.025,
+    "bounds": [
+      0.00382653,
+      0.2125,
+      0.99872449,
+      0.975
     ]
   },
   "dock_warehouse__sluice_gate": {

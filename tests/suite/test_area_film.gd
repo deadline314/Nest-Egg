@@ -84,6 +84,12 @@ func _test_film() -> void:
 			dog = node
 	var dog_home := dog.global_position.x
 	check(not _box_is_home(), "the container starts up on the crane")
+	var box := PropNode.find(level.get_tree(), BOX)
+	var sling := PropNode.find(level.get_tree(), &"dock_warehouse__sling_lying")
+	var pickups := level.find_children("*", "Pickup", true, false)
+	check(not sling.visible, "the sling is still holding the container, not lying on its roof")
+	check(not pickups.is_empty() and not pickups.any(func(item: Pickup) -> bool: return item.visible), "nothing to pick up lies about while it plays")
+	var in_front := true
 	var marker := level.get_tree().get_first_node_in_group(LocationMarker.GROUP) as LocationMarker
 	check(marker == null or not marker.left_side, "the place name is on the other side from her")
 	var hint: CanvasItem = film._hint.get_child(1)
@@ -97,6 +103,7 @@ func _test_film() -> void:
 		last = level.camera.get_screen_center_position()
 		dog_out = maxf(dog_out, dog_home - dog.global_position.x)
 		tight = tight or dog.chain.taut
+		in_front = in_front and box.z_index >= WorldLayers.FRONT_PROPS
 		if i == 240:
 			check(hint.modulate.a == 0.0, "the skip hint fades out after two seconds")
 			var press := InputEventKey.new()
@@ -111,6 +118,8 @@ func _test_film() -> void:
 	check(jump < 24.0, "the camera never leaps (%.1f px in one frame)" % jump)
 	check(level.camera.get_screen_center_position().distance_to(last) < 6.0, "and hands over without a jump")
 	check(_box_is_home(), "the container stays where the level has it")
+	check(in_front and box.z_index < WorldLayers.FRONT_PROPS, "it passes in front of everyone, and only then goes back behind them")
+	check(sling.visible and pickups.all(func(item: Variant) -> bool: return not is_instance_valid(item) or (item as Pickup).visible), "the sling lies on its roof and the pickups are back")
 	check(Lamp.flicker_hold < 0.0, "the bad lamps flicker again")
 	check(level.hud.visible and not player.is_watching(), "control comes back at once")
 	check(tight and dog_out > 100.0 and absf(dog.global_position.x - dog_home) < 1.0, "the dog ran to the end of its chain and went back (%.0f)" % dog_out)

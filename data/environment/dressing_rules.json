@@ -751,6 +751,8 @@
   "door_parts__shutter": "wall_decor",
   "puddle": "small_item",
   "dock_warehouse__crane_beam": "structure",
+  "dock_warehouse__crane_trolley": "hanging",
+  "dock_warehouse__sling_lying": "small_item",
   "dock_warehouse__crane_rail": "hanging",
   "dock_warehouse__duty_roster": "wall_decor",
   "gate_hall__work_schedule": "wall_decor",

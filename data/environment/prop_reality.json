@@ -3231,6 +3231,22 @@
   "use": "看門狗的充電座從這裡接電",
   "made_of": ["power", "metal"]
  },
+ "dock_warehouse__crane_trolley": {
+  "m": 0.58,
+  "kind": "still",
+  "why": "天車的捲揚機，吊著貨沿軌道走",
+  "who": "倉庫的吊車工人",
+  "use": "鋼索從捲筒放下來吊貨櫃，現在鋼索斷了，停在貨櫃上面",
+  "made_of": ["metal"]
+ },
+ "dock_warehouse__sling_lying": {
+  "m": 0.58,
+  "kind": "still",
+  "why": "吊貨櫃的吊具，鋼索斷了以後落在貨櫃頂上",
+  "who": "倉庫的吊車工人",
+  "use": "兩個鉤子還勾在貨櫃的吊孔裡",
+  "made_of": ["metal"]
+ },
  "dock_warehouse__crane_rail": {
   "m": 0.47,
   "kind": "still",
