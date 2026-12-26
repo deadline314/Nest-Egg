@@ -1,0 +1,339 @@
+{
+ "_說明": "港區街道的三階門口（ST-90 的 3-1）：兩個人抬一台舊冰箱上門階，卡在第二階，誰都不敢放手，講到以前阿勇一個人就揹得上去。下午再經過，冰箱已經搬走，石階缺了一角。",
+ "flag": "ch2_act_fridge",
+ "zone": [
+  30,
+  52
+ ],
+ "row": 35,
+ "leave": 24,
+ "until": "ch2_market_contact_done",
+ "cast": {
+  "front": {
+   "npc": "res://data/npcs/ch2_mover_front.tres",
+   "col": 41.1,
+   "lift": 12
+  },
+  "back": {
+   "npc": "res://data/npcs/ch2_mover_back.tres",
+   "col": 45.3
+  }
+ },
+ "props": {
+  "fridge": {
+   "texture": "res://art/props/moving_fridge/fridge.png",
+   "scale": 0.125,
+   "grip": [
+    88,
+    192
+   ],
+   "at": [
+    43.2,
+    43
+   ],
+   "color": "#8c9894"
+  }
+ },
+ "before": [
+  {
+   "do": "reach",
+   "who": "front",
+   "hand": "front",
+   "at": [
+    10,
+    28
+   ],
+   "time": 0
+  },
+  {
+   "do": "reach",
+   "who": "front",
+   "hand": "back",
+   "at": [
+    8,
+    26
+   ],
+   "time": 0
+  },
+  {
+   "do": "reach",
+   "who": "back",
+   "hand": "front",
+   "at": [
+    11,
+    28
+   ],
+   "time": 0
+  },
+  {
+   "do": "reach",
+   "who": "back",
+   "hand": "back",
+   "at": [
+    9,
+    26
+   ],
+   "time": 0
+  },
+  {
+   "do": "drop",
+   "prop": "fridge",
+   "angle": -80,
+   "time": 0
+  }
+ ],
+ "steps": [
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "reach",
+   "who": "back",
+   "hand": "front",
+   "at": [
+    11,
+    31
+   ],
+   "time": 0.35,
+   "with": true
+  },
+  {
+   "do": "reach",
+   "who": "back",
+   "hand": "back",
+   "at": [
+    9,
+    29
+   ],
+   "time": 0.35,
+   "with": true
+  },
+  {
+   "do": "slide",
+   "prop": "fridge",
+   "at": [
+    43.2,
+    44
+   ],
+   "time": 0.35,
+   "with": true
+  },
+  {
+   "do": "drop",
+   "prop": "fridge",
+   "angle": -83,
+   "time": 0.35
+  },
+  {
+   "do": "reach",
+   "who": "back",
+   "hand": "front",
+   "at": [
+    11,
+    28
+   ],
+   "time": 0.5,
+   "with": true
+  },
+  {
+   "do": "reach",
+   "who": "back",
+   "hand": "back",
+   "at": [
+    9,
+    26
+   ],
+   "time": 0.5,
+   "with": true
+  },
+  {
+   "do": "slide",
+   "prop": "fridge",
+   "at": [
+    43.2,
+    43
+   ],
+   "time": 0.5,
+   "with": true
+  },
+  {
+   "do": "drop",
+   "prop": "fridge",
+   "angle": -80,
+   "time": 0.5
+  },
+  {
+   "do": "say",
+   "scene": "ch2_b_fridge_lift"
+  },
+  {
+   "do": "reach",
+   "who": "back",
+   "hand": "front",
+   "at": [
+    11,
+    37
+   ],
+   "time": 0.7,
+   "with": true
+  },
+  {
+   "do": "reach",
+   "who": "back",
+   "hand": "back",
+   "at": [
+    9,
+    35
+   ],
+   "time": 0.7,
+   "with": true
+  },
+  {
+   "do": "slide",
+   "prop": "fridge",
+   "at": [
+    43.2,
+    46
+   ],
+   "time": 0.7,
+   "with": true
+  },
+  {
+   "do": "drop",
+   "prop": "fridge",
+   "angle": -90,
+   "time": 0.7
+  },
+  {
+   "do": "wait",
+   "seconds": 0.5
+  },
+  {
+   "do": "reach",
+   "who": "back",
+   "hand": "front",
+   "at": [
+    11,
+    34
+   ],
+   "time": 0.5,
+   "with": true
+  },
+  {
+   "do": "reach",
+   "who": "back",
+   "hand": "back",
+   "at": [
+    9,
+    32
+   ],
+   "time": 0.5,
+   "with": true
+  },
+  {
+   "do": "slide",
+   "prop": "fridge",
+   "at": [
+    43.2,
+    45
+   ],
+   "time": 0.5,
+   "with": true
+  },
+  {
+   "do": "drop",
+   "prop": "fridge",
+   "angle": -87,
+   "time": 0.5
+  },
+  {
+   "do": "say",
+   "scene": "ch2_b_fridge_yong"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "reach",
+   "who": "back",
+   "hand": "front",
+   "at": [
+    11,
+    37
+   ],
+   "time": 0.5,
+   "with": true
+  },
+  {
+   "do": "reach",
+   "who": "back",
+   "hand": "back",
+   "at": [
+    9,
+    35
+   ],
+   "time": 0.5,
+   "with": true
+  },
+  {
+   "do": "slide",
+   "prop": "fridge",
+   "at": [
+    43.2,
+    46
+   ],
+   "time": 0.5,
+   "with": true
+  },
+  {
+   "do": "drop",
+   "prop": "fridge",
+   "angle": -90,
+   "time": 0.5
+  },
+  {
+   "do": "wait",
+   "seconds": 0.8
+  },
+  {
+   "do": "reach",
+   "who": "back",
+   "hand": "front",
+   "at": [
+    11,
+    30
+   ],
+   "time": 0.9,
+   "with": true
+  },
+  {
+   "do": "reach",
+   "who": "back",
+   "hand": "back",
+   "at": [
+    9,
+    28
+   ],
+   "time": 0.9,
+   "with": true
+  },
+  {
+   "do": "slide",
+   "prop": "fridge",
+   "at": [
+    43.2,
+    43.5
+   ],
+   "time": 0.9,
+   "with": true
+  },
+  {
+   "do": "drop",
+   "prop": "fridge",
+   "angle": -82,
+   "time": 0.9
+  }
+ ]
+}

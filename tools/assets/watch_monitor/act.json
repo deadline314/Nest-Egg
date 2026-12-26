@@ -1,0 +1,288 @@
+{
+ "_說明": "廠裡的監視畫面（ST-90 的 5-2）：有人從前面丟一枝筆過來，她側身讓開，腳步沒停；走了兩步停下來，回頭撿起筆，放回對方胸前的口袋，擺正才走。只拿來拍成螢幕裡的影片，不在任何地圖上。",
+ "flag": "tool_watch_monitor",
+ "zone": [
+  0,
+  60
+ ],
+ "row": 19,
+ "leave": 400,
+ "cast": {
+  "her": {
+   "npc": "res://tools/assets/watch_monitor/her.tres",
+   "col": 37.625
+  },
+  "him": {
+   "npc": "res://tools/assets/watch_monitor/him.tres",
+   "col": 45.125
+  }
+ },
+ "props": {
+  "pen": {
+   "box": [
+    6.5,
+    1.4
+   ],
+   "color": "#f4f4f4",
+   "layer": 40
+  }
+ },
+ "before": [
+  {
+   "do": "reach",
+   "who": "him",
+   "hand": "front",
+   "at": [
+    9,
+    33
+   ],
+   "time": 0
+  },
+  {
+   "do": "take",
+   "prop": "pen",
+   "who": "him",
+   "hand": "front",
+   "offset": [
+    1,
+    -1
+   ],
+   "angle": -0.5
+  }
+ ],
+ "steps": [
+  {
+   "do": "walk",
+   "who": "her",
+   "col": 39.875,
+   "speed": 30
+  },
+  {
+   "do": "reach",
+   "who": "him",
+   "hand": "front",
+   "at": [
+    -3,
+    46
+   ],
+   "time": 0.35
+  },
+  {
+   "do": "walk",
+   "who": "her",
+   "col": 41.375,
+   "speed": 30,
+   "with": true
+  },
+  {
+   "do": "wait",
+   "seconds": 0.25
+  },
+  {
+   "do": "reach",
+   "who": "him",
+   "hand": "front",
+   "at": [
+    13,
+    42
+   ],
+   "time": 0.14
+  },
+  {
+   "do": "put",
+   "prop": "pen",
+   "at": [
+    39.5,
+    1
+   ],
+   "time": 0.75,
+   "layer": 40,
+   "with": true
+  },
+  {
+   "do": "wait",
+   "seconds": 0.3
+  },
+  {
+   "do": "pose",
+   "who": "her",
+   "pose": "lean"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.5
+  },
+  {
+   "do": "pose",
+   "who": "her",
+   "pose": "stand"
+  },
+  {
+   "do": "release",
+   "who": "him",
+   "hand": "front",
+   "time": 0.4,
+   "with": true
+  },
+  {
+   "do": "walk",
+   "who": "her",
+   "col": 42.375,
+   "speed": 30
+  },
+  {
+   "do": "wait",
+   "seconds": 0.7
+  },
+  {
+   "do": "walk",
+   "who": "her",
+   "col": 40.375,
+   "speed": 34
+  },
+  {
+   "do": "wait",
+   "seconds": 0.15
+  },
+  {
+   "do": "pose",
+   "who": "her",
+   "pose": "low_kneel"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "reach",
+   "who": "her",
+   "hand": "front",
+   "at": [
+    14,
+    8
+   ],
+   "time": 0.35
+  },
+  {
+   "do": "wait",
+   "seconds": 0.4
+  },
+  {
+   "do": "take",
+   "prop": "pen",
+   "who": "her",
+   "hand": "front",
+   "offset": [
+    2,
+    0
+   ],
+   "angle": -0.4
+  },
+  {
+   "do": "wait",
+   "seconds": 0.15
+  },
+  {
+   "do": "release",
+   "who": "her",
+   "hand": "front",
+   "time": 0.4,
+   "with": true
+  },
+  {
+   "do": "pose",
+   "who": "her",
+   "pose": "stand"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "walk",
+   "who": "her",
+   "col": 43.938,
+   "speed": 34
+  },
+  {
+   "do": "wait",
+   "seconds": 0.2
+  },
+  {
+   "do": "reach",
+   "who": "her",
+   "hand": "front",
+   "at": [
+    11,
+    41
+   ],
+   "time": 0.45
+  },
+  {
+   "do": "wait",
+   "seconds": 0.55
+  },
+  {
+   "do": "put",
+   "prop": "pen",
+   "at": [
+    44.812,
+    39
+   ],
+   "time": 0.15,
+   "layer": 40
+  },
+  {
+   "do": "wait",
+   "seconds": 0.15
+  },
+  {
+   "do": "reach",
+   "who": "her",
+   "hand": "front",
+   "at": [
+    12,
+    38.5
+   ],
+   "time": 0.2
+  },
+  {
+   "do": "wait",
+   "seconds": 0.25
+  },
+  {
+   "do": "reach",
+   "who": "her",
+   "hand": "front",
+   "at": [
+    12,
+    41
+   ],
+   "time": 0.2
+  },
+  {
+   "do": "wait",
+   "seconds": 0.5
+  },
+  {
+   "do": "release",
+   "who": "her",
+   "hand": "front",
+   "time": 0.4
+  },
+  {
+   "do": "wait",
+   "seconds": 0.3
+  },
+  {
+   "do": "walk",
+   "who": "her",
+   "col": 47.875,
+   "speed": 34
+  },
+  {
+   "do": "wait",
+   "seconds": 0.8
+  }
+ ]
+}

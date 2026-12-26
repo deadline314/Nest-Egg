@@ -334,6 +334,13 @@
       ]
     }
   },
+  "fridge_step": {
+    "swap": {
+      "flag": "ch2_market_contact_done",
+      "prop": "common__house_entry_broken",
+      "pack": "res://data/environment/scene_props/common"
+    }
+  },
   "xiaowei_umbrella": {
     "swap": {
       "flag": "ch2_yong_subdued",

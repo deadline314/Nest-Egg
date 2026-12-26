@@ -39,6 +39,7 @@ const SCENARIOS := {
 	"rain_look": "res://tools/scenarios/rain_look_scenario.gd",
 	"npc_look": "res://tools/scenarios/npc_look_scenario.gd",
 	"street_walk": "res://tools/scenarios/street_walk_scenario.gd",
+	"watch_monitor": "res://tools/scenarios/watch_monitor_scenario.gd",
 	"handoff_walk": "res://tools/scenarios/handoff_walk_scenario.gd",
 	"ali_walk": "res://tools/scenarios/ali_walk_scenario.gd",
 	"plaza_queue": "res://tools/scenarios/plaza_queue_scenario.gd",

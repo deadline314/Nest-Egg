@@ -91,7 +91,7 @@
     {"id": "harbor_street__parked_scooter", "x": 46, "ground": false, "y": 35, "dy": 0.0},
     {"id": "harbor_street__steam_manhole", "x": 52, "ground": false, "y": 35, "dy": 0.0},
     {"id": "harbor_street__restore_queue_sign", "x": 57, "ground": false, "y": 35, "dy": 0.0},
-    {"id": "common__house_entry", "x": 41, "y": 35},
+    {"id": "common__house_entry", "x": 41, "y": 35, "react": "fridge_step"},
     {"id": "harbor_street__fish_cart_street", "x": 15, "ground": false, "y": 35, "dy": 0.0},
     {"id": "pawnshop_front__pawn_sign_street", "x": 3, "y": 30, "dx": 10, "support": "wall"},
     {"id": "harbor_street__umbrella_stand", "x": 5, "dx": 2, "ground": false, "y": 35, "dy": 0.0},
@@ -101,6 +101,7 @@
   "legacy_layout": {"revision": 1, "cell_offset": [0, 16], "cells": {}},
   "capability_targets": {"27,15": {"ability": "air_jump", "flag": "ledger_disk_obtained"}},
   "ground_section": {"style": "mains", "start": 14, "min_level": 0.18, "fade_depth": 260, "fade": 0.6, "lip_shadow": 0.7},
+  "street_acts": ["res://data/street_acts/ch2_fridge.json"],
   "lamp_fixtures": {"20,30": {"fixture": "gooseneck_sign", "glow": 1.0, "energy": 1.0, "by_day": true}},
   "near_foreground": [{"anchor": "bottom", "base": ["railing"], "rise": 13, "from": 0, "to": 39}, {"anchor": "bottom", "base": ["railing"], "rise": 13, "from": 47, "to": 64}]
 }

@@ -6,9 +6,10 @@ extends Node2D
 ##   cast  {名字: {"npc": 人物資料路徑, "col": 起點的欄, "feet": 一開始換上的腳的貼圖, "window": [起欄, 訖欄, 窗台離地, 窗頂離地]（站在窗子裡）}}
 ##   props {名字: {"texture", "scale", "grip": 握在貼圖的哪一點, "at": [欄, 離地高度]（一開始就擺著）}}；
 ##         沒有貼圖的寫 "box": [寬, 高] 與 "color"（門縫的光、影子），或 "glow": [寬, 高]（往外淡掉的一灘光，at 是中心），"lit": true 是自己會亮的
+##         "sheet": [欄數, 列數] 是一格一格的影片（螢幕裡的畫面），用 film 步驟放
 ##         cast 寫 "here": true 的是地圖上本來就站在那裡的人，借來演，位置不動
 ##   since 有這個旗標以後才出現；until 有這個旗標以後就不再出現；not_while [從哪個旗標, 到哪個旗標]：這兩個之間先不出現（別人正在用這個地方）
-##         scale 可以寫 [寬, 高] 兩個倍率
+##         scale 可以寫 [寬, 高] 兩個倍率；cast 的 lift 是站在多高的東西上（階梯，像素）
 ##   sparks {名字: {"at": [欄, 離地高度], "every": 隔幾秒噴一次}}：漏電的地方，開演前就一直噴，用 sparks 步驟開關
 ##   hum {"id", "at": [欄, 離地高度], "reach": 幾格外就聽不到, "volume"}：一直在響的東西（怠速的引擎）
 ##   dogs  {名字: {"col": 柱子在哪一欄, "full": 繞滿幾圈, "turns": 開演時已經繞了幾圈, "window"}}：拴在柱子上的看門狗（TetheredDog）
@@ -22,6 +23,7 @@ extends Node2D
 ##     hang {prop, who, bone, offset}（掛在身上，跟著那根骨頭）　leave {who, time}（走出去，看不見了；time＝慢慢走進暗處）
 ##     tilt {prop, who, hand}（扶著，底端不動，跟著手傾斜）　drop {prop, angle, time}（放手，倒到那個角度；0＝平躺，-90＝直立）
 ##     swing {prop, to, time}（門片繞著握點那一邊轉開；1＝關著，越小開越大）　sparks {sparks, on}
+##     film {prop, frames, fps}（把 sheet 的每一格放一遍，停在最後一格）
 ##     flash {}（遠處一道閃電，雷聲隨後到）
 ##     song {id, at, volume}（那個位置開始放歌，放到離開這張地圖）
 ##     seen {}（看過了：後面只剩走掉，主角離開也不用重來）
@@ -33,7 +35,7 @@ const NEEDS := {"walk": ["who", "col"], "face": ["who", "dir"], "pose": ["who", 
 	"carry": ["who", "hand"], "release": ["who", "hand"], "take": ["prop", "who", "hand"], "put": ["prop", "at"], "hide": ["prop"], "feet": ["who", "texture"], "say": ["scene"],
 	"sound": ["id"], "wait": ["seconds"], "glow": ["prop", "to"], "slide": ["prop", "at"],
 	"circle": ["dog", "turns", "time"], "dog": ["dog", "state"], "lead": ["who", "hand", "dog"], "dog_walk": ["dog", "col", "time"],
-	"hang": ["prop", "who", "bone"], "leave": ["who"], "seen": [], "tilt": ["prop", "who", "hand"], "drop": ["prop", "angle"], "wear": ["who", "parts"], "swing": ["prop", "to"], "sparks": ["sparks", "on"], "flash": [], "song": ["id", "at"]}
+	"hang": ["prop", "who", "bone"], "leave": ["who"], "seen": [], "tilt": ["prop", "who", "hand"], "drop": ["prop", "angle"], "wear": ["who", "parts"], "swing": ["prop", "to"], "sparks": ["sparks", "on"], "film": ["prop", "frames", "fps"], "flash": [], "song": ["id", "at"]}
 const FEET: Array[StringName] = [&"foot_front", &"foot_back"]
 const LEAVE := 30.0
 ## 還沒開演、離起演範圍超過這麼多格就先不畫（一個畫面寬 40 格，走進畫面以前就出現）。
@@ -169,7 +171,7 @@ func _ready() -> void:
 		var home: Node = _home_of(member)
 		if home != _entities:
 			npc.z_index = TetheredDog.PERSON_LAYER
-		npc.position = _at(float(member["col"])) - ((home as Control).position if home is Control else Vector2.ZERO)
+		npc.position = _at(float(member["col"])) - Vector2(0.0, float(member.get("lift", 0.0))) - ((home as Control).position if home is Control else Vector2.ZERO)
 		home.add_child(npc)
 		_cast[id] = npc
 	for id: String in _spec.get("dogs", {}):
@@ -338,6 +340,7 @@ func _set_up() -> void:
 		var at: Variant = _spec["props"][id].get("at")
 		_props[id].visible = at is Array
 		_props[id].rotation = 0.0
+		_props[id].frame = 0
 		_props[id].scale = _prop_scale(_spec["props"][id])
 		_props[id].modulate = Color(str(_spec["props"][id].get("color", "#ffffff")))
 		if at is Array:
@@ -411,7 +414,7 @@ func _do(step: Dictionary, instant: bool) -> void:
 			var to: Array = [side * float(step["at"][0]), -float(step["at"][1])]
 			if not npc.reach({"hand": step["hand"], "space": "actor", "to": to, "angle": side * float(step.get("angle", 0.0)), "time": time}):
 				push_warning("[StreetAct] %s：%s 的 %s 手伸不到 %s" % [path, step["who"], step["hand"], step["at"]])
-			elif not instant:
+			else:
 				_check_reach(step, npc, time)
 		"carry":
 			npc.reach({"hand": step["hand"], "space": "carry", "load": float(step.get("load", 0.4)), "time": time})
@@ -468,6 +471,16 @@ func _do(step: Dictionary, instant: bool) -> void:
 		"drop":
 			_tilts.erase(step["prop"])
 			create_tween().tween_property(_props[step["prop"]], ^"rotation", deg_to_rad(float(step["angle"])), maxf(time, 0.01)).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		"film":
+			var film := _props[step["prop"]]
+			var last := mini(int(step["frames"]), film.hframes * film.vframes) - 1
+			var run := _run
+			for i in 0 if instant else last:
+				film.frame = i
+				await _pause(1.0 / float(step["fps"]))
+				if run != _run or not is_inside_tree():
+					return
+			film.frame = last
 		"flash":
 			if not instant:
 				_level.strike_lightning(LightningBolt.Kind.FAR, 0.0)
@@ -628,6 +641,9 @@ func _make_prop(entry: Dictionary) -> Sprite2D:
 		prop.texture = load(str(entry["texture"])) as Texture2D
 		var grip: Array = entry.get("grip", [0.0, 0.0])
 		prop.offset = -Vector2(grip[0], grip[1])
+		var sheet: Array = entry.get("sheet", [1, 1])
+		prop.hframes = int(sheet[0])
+		prop.vframes = int(sheet[1])
 	if entry.get("lit", false):
 		LightKit.mark_emissive(prop)
 	prop.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR

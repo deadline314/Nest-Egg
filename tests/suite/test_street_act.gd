@@ -3,7 +3,7 @@ extends TestSuite
 ## 路上的小戲（ST-90）：每一齣的資料讀得到、台詞存在；主角走進來就演、演完寫旗標、走掉收回原樣、讀檔後停在最後的樣子。
 
 const DIR := "res://data/street_acts/"
-const MAPS: Array[String] = ["ch1_street", "ch2_market", "ch4_revival_lounge", "ch4_nursing_ward", "ch6_broadcast_overpass", "ch6_broadcast_outside"]
+const MAPS: Array[String] = ["ch1_street", "ch2_harbor_street", "ch2_market", "ch2_ledger_front", "ch4_revival_lounge", "ch4_factory_safety", "ch4_nursing_ward", "ch6_broadcast_overpass", "ch6_broadcast_outside"]
 
 
 func run() -> void:
