@@ -30,6 +30,8 @@ const DASH_LINK_LEAD := 0.08
 const DASH_LINK_WINDOW := 0.12
 ## 下墜招式（plunge）最多舉著武器落多久；掉進深處時到了就直接出手。
 const PLUNGE_MAX_SECONDS := 1.2
+## 多近的人可以滑到他背後，也是滑過去之後算不算還在他旁邊（像素）。
+const SLIP_REACH := 44.0
 ## 錘頭離地多近算砸到地面（像素），以及裂開的範圍（半寬）。
 const GROUND_CONTACT := 7.0
 const GROUND_RADIUS := 26.0
@@ -200,7 +202,7 @@ func coming_attack() -> Dictionary:
 	var wait := maxf(0.0, float(attack["cancel_after" if landed else "recovery"]) - time) if phase == Phase.RECOVERY else INF
 	if commands.remaining() <= wait or index >= chain.size() - 1 or time < MeleeMove.follow(attack) or _is_airborne():
 		return {}
-	return set_in_use.live_attack(str(chain[0 if _nothing_to_yank() else index + 1]))
+	return set_in_use.live_attack(_step(set_in_use, str(chain[0 if _nothing_to_yank() else index + 1])))
 
 
 ## 離 def 出手還有幾秒；waiting＝這一招的收招還沒走完，def 是下一招。只給畫面用。
@@ -384,7 +386,7 @@ func start_attack(continue_combo: bool, entry := "") -> bool:
 		return false
 	var next_index := index + 1 if continue_combo and index >= 0 else 0
 	var tail_id := paid_tail if continue_combo else next_set.extension_attack()
-	var def := next_set.attack(str(combo[next_index]), not tail_id.is_empty() and str(combo[next_index]) == tail_id)
+	var def := next_set.attack(_step(next_set, str(combo[next_index])), not tail_id.is_empty() and str(combo[next_index]) == tail_id)
 	if def.is_empty():
 		end(false)
 		return false
@@ -410,6 +412,9 @@ func start_attack(continue_combo: bool, entry := "") -> bool:
 	attack = def
 	commands.consume()
 	weapon_id = weapon.id if weapon != null else &""
+	var behind := host.slip.side(SLIP_REACH)  # 剛滑到他背後、準星還指著原本那邊：接著打的還是他
+	if behind != 0 and behind != host.facing and not foe_ahead(SLIP_REACH):
+		host.rest_aim(Vector2(behind, 0.0))
 	swing_facing = host.facing
 	swing_direction = aim_direction(attack)
 	phase = Phase.WINDUP
@@ -433,9 +438,17 @@ func start_attack(continue_combo: bool, entry := "") -> bool:
 	var windup_sound := StringName(str(sounds_of(attack).get("windup", "")))
 	if def.has("hop") and host.is_on_floor():
 		host.velocity.y = -float(def["hop"])
+	if def.has("slip"):
+		host.slip.start(host.slip.find(SLIP_REACH), float(def["windup"]))
 	if not windup_sound.is_empty():   # 拖著、舉起來也有聲音；揮空與命中另外各有自己的
 		Sfx.play_named(windup_sound, -6.0)
 	return true
+
+
+## 連段這一步真的要出的招：要滑到人背後的那一招，面前沒有滑得過去的人就換成它寫的另一招。
+func _step(from: MeleeSet, id: String) -> String:
+	var plain := str(from.live_attack(id).get("slip", ""))
+	return id if plain.is_empty() or host.slip.find(SLIP_REACH) != null else plain
 
 
 ## 接下來是「拉」，但鞭子沒捲住東西（甩空、對方倒了）：連段從第一下重來。
@@ -508,6 +521,7 @@ func end(keep_combo := true) -> void:
 	if was_active:
 		combo_left = set_in_use.combo_window() if landed or buffer_left > 0.0 else set_in_use.combo_window() * 0.5
 		cooldown_left = 0.0
+	host.slip.stop()
 	hold_mode = ""
 	charged = false
 	if not keep_combo or index >= chain.size() - 1:
@@ -549,6 +563,10 @@ func interrupt(preserve_risk := false) -> void:
 ## 出招的瞬間：往前衝、排入當格可見姿勢後的判定；同一揮對同一目標只命中一次。有 sweep 的招式在出招區間內每個影格再判定。
 func _strike() -> void:
 	var def := attack
+	if def.has("slip") and host.slip.side(SLIP_REACH) == -swing_facing:  # 已經在他背後，轉過身來了
+		swing_facing = -swing_facing
+		host.rest_aim(Vector2(swing_facing, 0.0))
+		swing_direction = aim_direction(def)
 	host.velocity.x += float(swing_facing) * float(def["advance"])
 	if def.has("lift") and not host.is_on_floor() and not _air_lift_used:
 		_air_lift_used = true

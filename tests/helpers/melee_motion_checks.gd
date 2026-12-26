@@ -36,6 +36,16 @@ static func from_same_stance(player: Player) -> void:
 	player._visual._combat_hold = 60.0
 
 
+## 滑到人背後的那一招（slip）單獨量時面前沒有人：拿掉滑步與轉身，只量刺出去的那一下；滑過去的樣子由 _test_dagger_slip 量。
+static func in_place(attack: Dictionary) -> Dictionary:
+	if not attack.has("slip"):
+		return attack
+	var out := attack.duplicate(true)
+	out.erase("slip")
+	out.erase("spin")
+	return out
+
+
 static func sample(player: Player, phase: String, progress: float, origin: Vector2, facing: int) -> Dictionary:
 	var rig := player._visual.rig
 	var held := player._visual.melee_held()

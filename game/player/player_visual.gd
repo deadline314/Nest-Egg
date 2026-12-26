@@ -107,6 +107,8 @@ const GUARD_STEAM := 4
 const WHEEL_STOP := 7.0
 const WHEEL_WRIST := Vector2(-0.45, 0.55)
 const WHEEL_HANDS := 2.6
+## 另一隻手扣住握刀的手腕：從手腕往手肘幾成的地方。
+const BRACE_AT := 0.12
 ## 兩隻手移到握把旁邊、離開握把各要多快（每秒）：手腕的角度跟著慢慢轉，一格就換過去的話手會離開桿子。
 const WHEEL_HUB := Vector2(25.0, 9.0)
 ## 桿尾離地多近算踩到。
@@ -214,6 +216,7 @@ var _guard_link: Dictionary = {}
 var _second_held_now := false
 var _feet_lift := Vector2.ZERO
 var _feet_attack: Dictionary = {}
+var _feet_facing := 1
 var _feet_start_x := 0.0
 var _feet_home := -1.0  # 收腳走了幾秒；負的＝沒有在收
 var _feet_home_from := Vector2.ZERO
@@ -560,10 +563,11 @@ func _soft_squash(full: Vector2) -> Vector2:
 
 func notify_parry(at := Vector2.INF, incoming := Vector2.ZERO) -> void:
 	_parry_flash = PARRY_FLASH_TIME
-	player.melee.guard.counter(player.melee.guard_move().get("snag", {}) if is_instance_valid(player.whip_catch.snagged) else {})
+	player.melee.guard.counter(player.melee.guard_move().get("snag", {}) if is_instance_valid(player.whip_catch.snagged) else player.melee.guard_move().get("slip", {}) if player.slip.is_active() else {})
 	_parry_pose_left = PARRY_FLASH_TIME
 	_absorption_pose_left = 0.0
-	_notify_guard_impact(at, incoming)
+	if not player.slip.is_active():  # 光掛在她身上，人滑走了會跟著飄
+		_notify_guard_impact(at, incoming)
 
 
 func notify_guard_break() -> void:
@@ -838,10 +842,19 @@ func _hands_at_hub() -> bool:
 
 ## 後手這一格握在哪裡：轉圓的時候兩隻手在握把旁邊交替，其他時候握在桿上原本那一點。
 func _second_grip_now(usual: Vector2) -> Vector2:
+	if player.melee.guard.move.get("brace", false):
+		return rig.bone(&"hand_front").global_position.lerp(rig.bone(&"arm_front_lower").global_position, BRACE_AT)
 	if _hub <= 0.0:
 		return usual
 	var shaft := _melee_held.hold()
 	return usual.lerp(shaft.origin - shaft.x * WHEEL_HANDS, smoothstep(0.0, 1.0, _hub))
+
+
+## 後手的拳頭朝哪裡（骨架座標）：握著桿子就照桿子，扣著手腕就照前臂。
+func _second_angle() -> float:
+	if player.melee.guard.move.get("brace", false):
+		return rig.to_local(rig.bone(&"arm_front_lower").global_position).angle_to_point(rig.to_local(rig.bone(&"hand_front").global_position))
+	return _input.melee_path_weapon if _hub > 0.0 else _melee_held.angle()
 
 
 ## 完美格擋時錘頭被活塞推出去幾像素：兩格打到底，停一下，慢慢收回來；開始收的那一刻排氣。
@@ -910,6 +923,14 @@ func _update_melee_feet(delta: float) -> void:
 		_feet_attack = attack
 		_feet_start_x = player.global_position.x
 		_feet_carry = _feet_now
+	if attack.has("slip") and player.facing != _feet_facing:
+		# 滑到背後轉過身：腳還踩在原地，前腳變後腳；轉身前踏出去的那一段已經算在裡面。
+		var stepped := MeleeMove.feet_at(attack, MeleeModule.POSE_ACTIVE_FROM - 0.001)
+		_feet_carry = -Vector2(_feet_now.y, _feet_now.x) - Vector2(stepped.x, stepped.z)
+		_feet_start_x = player.global_position.x
+	_feet_facing = player.facing
+	if player.slip.is_active():
+		_feet_start_x = player.global_position.x  # 滑過去的時候兩隻腳貼著地跟著人走
 	var progress := player.melee_pose_progress()
 	var plan := MeleeMove.feet_at(attack, progress)
 	var settle := MeleeMove.feet_settle(attack, progress)
@@ -1112,7 +1133,7 @@ func _physics_process(delta: float) -> void:
 	_input.melee_second = _input.melee_grip and second_hold >= 1.0 and _melee_held.has_second_grip()
 	if _input.melee_second:
 		_input.melee_second_target = rig.to_local(_second_grip_now(_melee_held.second_grip()))
-		_input.melee_second_angle = _input.melee_path_weapon if _hub > 0.0 else _melee_held.angle()
+		_input.melee_second_angle = _second_angle()
 		if player.melee.two_handed_now():
 			rig.second_hand_on_weapon = true  # 雙手招式的第一格就握拳，不先閃一格張開的手；真的搆不搆得到，姿勢算完會重寫。
 	rig.animate(delta, _input)
@@ -1136,7 +1157,7 @@ func _physics_process(delta: float) -> void:
 		# 長柄武器的後手可以沿著桿子滑：握在桿上離後肩最近、搆得到的那一點（手臂短，伸直刺擊時固定的握點會搆不到）。
 		var shoulder := rig.bone(&"arm_back_upper").global_position if rig.has_bone(&"arm_back_upper") else _melee_held.second_grip()
 		var grip := _second_grip_now(second_grip(shoulder) if player.melee.two_handed_now() else _melee_held.second_grip())
-		if rig.place_second_hand(grip, _input.melee_path_weapon if _hub > 0.0 else _melee_held.angle()):
+		if rig.place_second_hand(grip, _second_angle()):
 			if _hub <= 0.0:
 				_melee_held.remember_second_grip(grip)
 			_hold_second_pose()

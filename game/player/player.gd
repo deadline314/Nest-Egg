@@ -17,6 +17,8 @@ const TAP_GUARD_TEXT: Dictionary[String, String] = {
 	"en": "Tap {block} just before a hit lands. This weapon can't hold a guard.",
 	"ja": "攻撃が当たる直前に {block} を押す。この武器は構え続けられない。",
 }
+## 完美格擋之後滑到對方背後花幾秒。
+const GUARD_SLIP := 0.24
 const GUARD_TIMING_TEXT: Dictionary[String, String] = {
 	"ja": "当たる直前に {block}。",
 	"en": "Press {block} right before it hits.",
@@ -249,6 +251,7 @@ static var _block_hint_shown := false
 static var _tap_hint_shown := false
 ## 只能按一下的格擋（招式組 guard 的 tap，鞭子）：這一下抓到東西沒有、甩空之後還要多久才能再按。
 var whip_catch: WhipCatch
+var slip: SlipPast
 var _tap_caught := false
 var _tap_rest_left := 0.0
 const PARRY_WINDOW_MIN := 0.14
@@ -322,6 +325,7 @@ func _ready() -> void:
 	hurtbox.hit_material = &"player"  # 材質層不發聲：玩家被打的聲音由下面的受傷聲負責，一聽就知道是自己
 	hurtbox.guard = _guard
 	whip_catch = WhipCatch.new(self)
+	slip = SlipPast.new(self)
 	hurtbox.catcher = whip_catch.take
 	hurtbox.cover = _cover
 	hurtbox.presents_own_guard_feedback = true  # 盾的普通格擋、反彈、破防由玩家自己播回饋
@@ -706,6 +710,9 @@ func _process_normal(delta: float) -> void:
 	var pulled_x := _pull_velocity_x()
 	if not is_nan(pulled_x):
 		velocity.x = pulled_x
+	var slid_x := slip.velocity_x(delta)
+	if not is_nan(slid_x):
+		velocity.x = slid_x
 
 	if on_floor:
 		_coyote_left = InputFeel.window("coyote", tuning.coyote_time)
@@ -1107,6 +1114,7 @@ func _try_dash(input_x: float) -> void:
 		return
 	InputFeel.resolve(&"dash")
 	end_pull()  # 衝刺能掙脫鎖鏈
+	slip.stop()
 	if melee.is_active():
 		melee.end(false)
 	if WeaponTuning.trait_of(loadout.active_weapon(), &"dash_reload") <= 0.0:
@@ -1679,6 +1687,9 @@ func _on_parry(info: DamageInfo, at: Vector2, approach := Vector2.ZERO) -> void:
 			if pull > 0.0:
 				enemy.velocity.x = 0.0
 				whip_catch.snag(enemy, pull)
+			if melee.guard_move().has("slip") and _visual.guards_with_weapon() and slip.can_pass(enemy):
+				enemy.velocity.x = 0.0
+				slip.start(enemy, GUARD_SLIP)
 			var thrust := float(melee.guard_move().get("launch", 0.0)) if _visual.guards_with_weapon() else 0.0
 			if thrust > 0.0:
 				var launch := LaunchData.new()

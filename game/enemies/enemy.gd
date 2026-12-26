@@ -1319,6 +1319,11 @@ func is_stunned() -> bool:
 	return _stun_left > 0.0
 
 
+## 還沒站穩：暈著，或剛被打得畏縮、踉蹌（到能再次被打斷之前都算）。
+func is_reeling() -> bool:
+	return is_stunned() or _reaction_grace_left > 0.0
+
+
 ## 由玩家終結技呼叫：直接擊殺並計為終結。
 func execute_finisher() -> void:
 	if not can_be_finished():

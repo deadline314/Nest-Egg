@@ -66,6 +66,8 @@ func run() -> void:
 	await _test_guard_with_weapon()
 	await _test_maul_guard()
 	await _test_glaive_guard()
+	await _test_dagger_slip()
+	await _test_dagger_guard()
 	await _test_whip_guard()
 	await _test_whip_catch()
 	await _test_tail_contacts()
@@ -1583,6 +1585,86 @@ func _test_glaive_guard() -> void:
 		await end_level(level)
 
 
+## 匕首第四下（NE-653）：站不穩的人滑得到他背後、轉過身再刺；站穩的人、頭目、背後是牆的都滑不過去，改成往前刺。
+func _test_dagger_slip() -> void:
+	for face in [1, -1]:
+		for blocked in ["", "steady", "wall", "boss"]:
+			await open_level(10.0)
+			var player := _arm("melee_dagger")
+			_aim(player, Vector2(face, 0.0))
+			var enemy := _dummy(24.0 * face)
+			enemy.data.is_boss = blocked == "boss"
+			if blocked != "steady":
+				enemy.stun(9.0)
+			if blocked == "wall":
+				var wall := StaticBody2D.new()
+				wall.collision_layer = Layers.WORLD
+				var box := CollisionShape2D.new()
+				box.shape = RectangleShape2D.new()
+				(box.shape as RectangleShape2D).size = Vector2(8.0, 120.0)
+				wall.add_child(box)
+				level.add_child(wall)
+				wall.global_position = enemy.global_position + Vector2(20.0 * face, -60.0)
+			await physics_frames(12)
+			var side := "%s %s" % ["右" if face > 0 else "左", blocked]
+			var step := player.melee._step(MeleeData.set_of(player.loadout.active_weapon()), "slip")
+			check(step == ("slip" if blocked.is_empty() else "drive"), "匕首朝%s 第四下出的是 %s" % [side, step])
+			if not blocked.is_empty():
+				await end_level(level)
+				continue
+			player.melee.commands.consume()
+			check(player._start_melee_attack(false), "匕首朝%s 出得了招" % side)
+			player.melee.attack = player.melee.set_in_use.live_attack("slip")
+			player.slip.start(enemy, float(player.melee.attack["windup"]))
+			var health := enemy.health.current
+			var sunk := 0.0
+			var last := player.global_position.x
+			var fastest := 0.0
+			for i in 90:
+				await physics_frames(1)
+				fastest = maxf(fastest, absf(player.global_position.x - last))
+				last = player.global_position.x
+				for bone: StringName in [&"foot_front", &"foot_back"]:
+					sunk = maxf(sunk, player._visual.rig.bone(bone).global_position.y - player.global_position.y)
+			check((player.global_position.x - enemy.global_position.x) * face > 15.0 and player.facing == -face, "匕首朝%s 滑到對方背後並轉過身" % side)
+			check(health - enemy.health.current == 4, "匕首朝%s 背後那刀 4 點（實際 %d）" % [side, health - enemy.health.current])
+			check(fastest < 8.0 and sunk < 1.0, "匕首朝%s 是滑過去的，不是閃過去（一格最多 %.1f 像素），腳不陷進地裡（%.1f）" % [side, fastest, sunk])
+			await end_level(level)
+
+
+## 匕首的格擋（NE-654）：反手、低身、另一隻手扣住手腕；抓準近身攻擊就滑到對方背後，背對背。
+func _test_dagger_guard() -> void:
+	for face in [1, -1]:
+		await open_level(10.0)
+		var player := _arm("melee_dagger")
+		_aim(player, Vector2(face, 0.0))
+		var enemy := _dummy(26.0 * face)
+		await physics_frames(12)
+		var visual := player._visual
+		var held := visual.melee_held()
+		var side := "右" if face > 0 else "左"
+		var stood := visual.rig.bone(&"hip").global_position.y
+		PadInput.press(&"block")
+		await physics_frames(4)
+		check(player.melee.guard.part == MeleeGuard.Part.HOLD, "匕首朝%s 三格內架好" % side)
+		await physics_frames(12)
+		check(held.blade_direction().y > 0.6 and visual.rig.bone(&"hip").global_position.y - stood > 3.0, "匕首朝%s 反手握、重心壓低" % side)
+		var apart := visual.rig.bone(&"hand_back").global_position.distance_to(visual.rig.bone(&"hand_front").global_position)
+		check(apart < 6.0, "匕首朝%s 另一隻手扣在握刀的手腕（離 %.1f 像素）" % [side, apart])
+		PadInput.release(&"block")
+		await physics_frames(50)
+		PadInput.press(&"block")
+		await physics_frames(5)
+		var hit := DamageInfo.create(1, Combat.Team.ENEMY, &"dagger_guard", Vector2(-face * 100.0, 0.0))
+		hit.attacker = weakref(enemy)
+		hit.origin = enemy.global_position + Vector2(0.0, -24.0)
+		player.hurtbox.receive(hit)
+		await physics_frames(60)
+		check((player.global_position.x - enemy.global_position.x) * face > 15.0 and player.facing == face, "匕首朝%s 完美格擋後在對方背後，背對背" % side)
+		PadInput.release(&"block")
+		await end_level(level)
+
+
 ## 鞭子的格擋（NE-654）：按一下只有一次機會，按住沒有用；抓準就捲走丟回最近那個開槍的人。
 func _test_whip_guard() -> void:
 	var spec := load("res://data/projectiles/grunt_shot.tres") as ProjectileSpec
@@ -2194,7 +2276,7 @@ func _motion_trace(id: String, set: MeleeSet, move: String, facing: int, negativ
 	var frames: Array = [MeleeMotionChecks.sample(player, "idle", -1.0, origin, facing)]
 	if not player._start_melee_attack(false):
 		return PackedStringArray(["did not start"])
-	player._melee_attack = set.attack(move, move == set.extension_attack())
+	player._melee_attack = MeleeMotionChecks.in_place(set.attack(move, move == set.extension_attack()))
 	var attack: Dictionary = player._melee_attack
 	if negative == "linear":
 		MeleeMotionChecks.stop_every_key(attack)

@@ -7,7 +7,7 @@ extends RefCounted
 const FIELDS: PackedStringArray = ["windup", "active", "recovery", "cancel_after", "damage", "range", "advance", "move_scale", "stagger", "impact", "knockback", "event", "trail", "sounds",
 		"shape", "height", "arc_degrees", "min_range", "aim_follow", "sweep", "hitstop", "pose", "impact_fx", "guard_cost",
 		"follow", "hits", "body", "path", "grip", "feedback", "feet", "spin", "whip_arc", "behind", "butt", "contact_span",
-		"evade_after", "evade_windup", "lift", "hop", "plunge", "coil", "yank"]  # 最後一行是 NE-277 的完整招式欄位（feet 是 NE-488 的踏步，選用），說明見 MeleeMove；其後是取消與空中（見 _link_field_problems）
+		"evade_after", "evade_windup", "lift", "hop", "plunge", "coil", "yank", "slip"]  # 最後一行是 NE-277 的完整招式欄位（feet 是 NE-488 的踏步，選用），說明見 MeleeMove；其後是取消與空中（見 _link_field_problems）
 ## Broad authoring bounds, preserving every existing attack's balance values.
 const COMBO_WINDOW_MAX := 2.0
 const NUMERIC_LIMITS := {
@@ -273,6 +273,8 @@ static func definition_problems(raw: Variant, source: String) -> PackedStringArr
 			errors.append("%s/attacks invalid id: %s" % [source, id])
 			continue
 		errors.append_array(_attack_problems(attacks[id], "%s/attacks/%s" % [source, id]))
+		if attacks[id] is Dictionary and attacks[id].has("slip") and (not attacks[id].slip is String or not attacks.get(attacks[id].slip) is Dictionary or attacks[attacks[id].slip].has("slip")):
+			errors.append("%s/attacks/%s/slip must name the plain move used when there is nobody to slip past" % [source, id])
 	if raw.has("guard"):
 		errors.append_array(_guard_problems(raw.guard, source + "/guard"))
 	if raw.has("hold"):
@@ -302,7 +304,7 @@ static func definition_problems(raw: Variant, source: String) -> PackedStringArr
 ## 最多 max 秒，蓄滿用 full_damage）、sustain（持續，出招到了還按著就維持最多 max 秒，每 interval 秒判定一次；
 ## loop＝出招段來回播、否則停在 hold_at 的動作進度）或 repeat（重複，按著就一直出這一招）；hint 是一句說明。
 ## 格擋數字的上限（下限都是 0）：移動與震退的倍率、跟著準星轉幾成、頂飛的速度、錘頭被推出去幾像素。
-const GUARD_LIMITS := {"move": 1.5, "push": 3.0, "aim": 1.5, "launch": 600.0, "ram": 14.0, "tap": 1.0, "counter": 3.0, "pull": 400.0, "wheel": 5.0}
+const GUARD_LIMITS := {"move": 1.5, "push": 3.0, "aim": 1.5, "launch": 600.0, "ram": 14.0, "tap": 1.0, "counter": 3.0, "pull": 400.0, "wheel": 5.0, "screen": 24.0}
 const HOLD_MODES: PackedStringArray = ["charge", "sustain", "repeat"]
 const HOLD_MAX_SECONDS := 3.0
 
@@ -387,6 +389,7 @@ func link_moves() -> Array:
 ## 選用欄位：evade_after 收招幾秒後可以閃避或起跳離開（揮空也算；不寫＝只有命中後的 cancel_after）、
 ## evade_windup 前搖中可以閃避離開（已付的電量不退）、lift 在空中出手時往上托的速度（一次離地只托一次）、
 ## hop 站在地上時一開始就往上跳的速度（配 plunge 用：躍起再扎下來）、plunge 在空中時舉著武器以這個速度下墜，落地才出手、
+## slip 滑到踉蹌的人背後才出手（SlipPast），面前沒有這種人就改出這裡寫的那一招、
 ## coil 打中就捲住（鞭）、yank 拉捲住的東西；沒捲到就輪不到它，連段從第一下重來（WhipCatch）。
 static func _link_field_problems(raw: Dictionary, recovery: float, source: String) -> PackedStringArray:
 	var errors := PackedStringArray()
@@ -561,15 +564,17 @@ static func _guard_problems(raw: Variant, source: String) -> PackedStringArray:
 		return PackedStringArray([source + " needs a path and a pose"])
 	var def: Dictionary = raw
 	for key: Variant in def:
-		if key not in ["pose", "path", "grip", "move", "push", "aim", "times", "stance", "launch", "ram", "tap", "counter", "pull", "snag", "wheel"]:
+		if key not in ["pose", "path", "grip", "move", "push", "aim", "times", "stance", "launch", "ram", "tap", "counter", "pull", "snag", "wheel", "slip", "brace", "screen"]:
 			return PackedStringArray(["%s/%s unknown field" % [source, key]])
 	var errors := MeleeMove.problems(def, source)
-	if def.has("snag"):
-		var snag: Variant = def["snag"]
-		if not snag is Dictionary or not (snag as Dictionary).get("pose") is String or not (snag as Dictionary).get("path") is Array:
-			errors.append(source + "/snag needs a path and a pose")
-		else:
-			errors.append_array(MeleeMove.problems(snag, source + "/snag"))
+	if def.has("brace") and not def["brace"] is bool:
+		errors.append(source + "/brace must be boolean")
+	for field: String in ["snag", "slip"]:
+		var other: Variant = def.get(field, {"pose": "", "path": []})
+		if not other is Dictionary or not (other as Dictionary).get("pose") is String or not (other as Dictionary).get("path") is Array:
+			errors.append("%s/%s needs a path and a pose" % [source, field])
+		elif def.has(field):
+			errors.append_array(MeleeMove.problems(other, "%s/%s" % [source, field]))
 	for field: String in GUARD_LIMITS:
 		if def.has(field) and (not _number(def[field]) or float(def[field]) < 0.0 or float(def[field]) > float(GUARD_LIMITS[field])):
 			errors.append("%s/%s must be between 0 and %s" % [source, field, GUARD_LIMITS[field]])

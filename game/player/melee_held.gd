@@ -598,6 +598,9 @@ func drawn_tip() -> Vector2:
 ## 架著的時候擋得到子彈的那一段（世界座標）：整支武器從柄尾到刃尖；鞭子是身前鞭梢掃過的那一條線；
 ## 錘頭立在身前當盾的，是錘頭的那一面。
 func guard_from() -> Vector2:
+	var screen := float(_visual.player.melee.guard.move.get("screen", 0.0))
+	if screen > 0.0:
+		return _origin + Vector2(0.0, -screen)
 	if wheel > 0.0:
 		return _origin + Vector2(_facing * _tip * WHEEL_FACE.x, -_tip * WHEEL_FACE.y)
 	if _shields_with_head():
@@ -606,6 +609,9 @@ func guard_from() -> Vector2:
 
 
 func guard_to() -> Vector2:
+	var screen := float(_visual.player.melee.guard.move.get("screen", 0.0))
+	if screen > 0.0:
+		return _origin + Vector2(0.0, screen)
 	if wheel > 0.0:
 		return _origin + Vector2(_facing * _tip * WHEEL_FACE.x, _tip * WHEEL_FACE.y)
 	if _shields_with_head():

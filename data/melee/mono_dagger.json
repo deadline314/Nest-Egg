@@ -14,7 +14,8 @@
  "combo": [
   "stab_1",
   "stab_2",
-  "flurry"
+  "flurry",
+  "slip"
  ],
  "combo_window": 0.4,
  "idle_sound": "melee_dagger_idle",
@@ -24,15 +25,24 @@
  },
  "guard": {
   "pose": "mono_dagger_guard",
-  "move": 1.0,
+  "move": 0.95,
   "push": 1.0,
-  "aim": 0.5,
+  "aim": 0.3,
   "times": [
-   0.07,
+   0.05,
    0.16,
-   0.26,
-   0.12
+   0.34,
+   0.14
   ],
+  "stance": [
+   12,
+   -6
+  ],
+  "brace": true,
+  "screen": 13.0,
+  "grip": {
+   "hands": 2
+  },
   "path": [
    {
     "t": 0,
@@ -43,50 +53,51 @@
    },
    {
     "t": 0.2,
-    "angle": 0.8,
-    "reach": 11.2,
-    "tilt": -1.8,
+    "angle": -0.45,
+    "reach": 10.3,
+    "tilt": 1.2,
     "stop": true
    },
    {
     "t": 0.26,
-    "angle": 0.42,
-    "reach": 11.6,
-    "tilt": -2.17,
+    "angle": -0.55,
+    "reach": 9,
+    "tilt": 1.45,
     "stop": true
    },
    {
     "t": 0.4,
-    "angle": 0.8,
-    "reach": 11.2,
-    "tilt": -1.8,
+    "angle": -0.45,
+    "reach": 10.3,
+    "tilt": 1.2,
     "stop": true
    },
    {
-    "t": 0.45,
-    "angle": 1.05,
-    "reach": 8.6,
-    "tilt": -1.65,
+    "t": 0.46,
+    "angle": -0.65,
+    "reach": 9.2,
+    "tilt": 1.5,
     "stop": true
    },
    {
-    "t": 0.52,
-    "angle": 0.2,
-    "reach": 12.6,
-    "tilt": -0.35
+    "t": 0.53,
+    "angle": -0.1,
+    "reach": 13,
+    "tilt": 0.0,
+    "stop": true
    },
    {
     "t": 0.6,
-    "angle": 0.05,
-    "reach": 12.9,
+    "angle": -0.2,
+    "reach": 12.8,
     "tilt": -0.25,
     "stop": true
    },
    {
     "t": 0.7,
-    "angle": 0.8,
-    "reach": 11.2,
-    "tilt": -1.8,
+    "angle": -0.45,
+    "reach": 10.3,
+    "tilt": 1.2,
     "stop": true
    },
    {
@@ -97,8 +108,121 @@
     "stop": true
    }
   ],
-  "grip": {
-   "hands": 1
+  "slip": {
+   "pose": "mono_dagger_guard_slip",
+   "path": [
+    {
+     "t": 0,
+     "angle": 1.06,
+     "reach": 11.7,
+     "tilt": -1.4,
+     "stop": true
+    },
+    {
+     "t": 0.2,
+     "angle": -0.45,
+     "reach": 10.3,
+     "tilt": 1.2,
+     "stop": true
+    },
+    {
+     "t": 0.26,
+     "angle": -0.55,
+     "reach": 9,
+     "tilt": 1.45,
+     "stop": true
+    },
+    {
+     "t": 0.4,
+     "angle": -0.45,
+     "reach": 10.3,
+     "tilt": 1.2,
+     "stop": true
+    },
+    {
+     "t": 0.47,
+     "angle": -0.15,
+     "reach": 12.2,
+     "tilt": 0.35,
+     "stop": true
+    },
+    {
+     "t": 0.56,
+     "angle": 0.6,
+     "reach": 9.5,
+     "tilt": 0.8,
+     "stop": true
+    },
+    {
+     "t": 0.66,
+     "angle": -0.4,
+     "reach": 10,
+     "tilt": 1.2,
+     "stop": true
+    },
+    {
+     "t": 0.7,
+     "angle": -0.45,
+     "reach": 10.3,
+     "tilt": 1.2,
+     "stop": true
+    },
+    {
+     "t": 1,
+     "angle": 1.06,
+     "reach": 11.7,
+     "tilt": -1.4,
+     "stop": true
+    }
+   ],
+   "spin": [
+    {
+     "t": 0,
+     "hip": 0,
+     "chest": 0,
+     "head": 0,
+     "weapon": 0,
+     "stop": true
+    },
+    {
+     "t": 0.41,
+     "hip": 0,
+     "chest": 0,
+     "head": 0,
+     "weapon": 0,
+     "stop": true
+    },
+    {
+     "t": 0.49,
+     "hip": -1.5,
+     "chest": -1.9,
+     "head": -2.3,
+     "weapon": 0
+    },
+    {
+     "t": 0.57,
+     "hip": -4.0,
+     "chest": -4.4,
+     "head": -4.8,
+     "weapon": 0
+    },
+    {
+     "t": 0.66,
+     "hip": -6.283,
+     "chest": -6.283,
+     "head": -6.283,
+     "weapon": 0,
+     "stop": true
+    },
+    {
+     "t": 1,
+     "hip": -6.283,
+     "chest": -6.283,
+     "head": -6.283,
+     "weapon": 0,
+     "stop": true
+    }
+   ]
   }
  },
  "attacks": {
@@ -108,14 +232,14 @@
    "recovery": 0.11,
    "cancel_after": 0.03,
    "damage": 1,
-   "range": 21,
-   "advance": 45,
+   "range": 32,
+   "advance": 60,
    "move_scale": 0.4,
    "stagger": 2,
    "impact": 3.0,
    "knockback": [
-    120,
-    -30
+    90,
+    -20
    ],
    "event": "player_melee_hit",
    "shape": "box",
@@ -141,7 +265,7 @@
     "hit": "melee_dagger_hit"
    },
    "impact_fx": "pierce",
-   "follow": 0.05,
+   "follow": 0.044,
    "hits": [
     {
      "at": 0.0,
@@ -155,47 +279,52 @@
    },
    "path": [
     {
-     "t": 0.0,
+     "t": 0,
      "angle": 1.06,
      "reach": 11.7,
      "tilt": -1.4,
      "stop": true
     },
     {
-     "t": 0.098,
-     "angle": 1.3,
-     "reach": 7.2,
-     "tilt": -1.42,
+     "t": 0.12,
+     "angle": 1.9,
+     "reach": 7,
+     "tilt": -1.96,
      "stop": true
     },
     {
-     "t": 0.133,
-     "angle": 1.42,
+     "t": 0.24,
+     "angle": 1.92,
      "reach": 6.6,
-     "tilt": -1.52,
+     "tilt": -1.95
+    },
+    {
+     "t": 0.42,
+     "angle": 0.35,
+     "reach": 11.2,
+     "tilt": -0.37
+    },
+    {
+     "t": 0.5,
+     "angle": 0.1,
+     "reach": 12,
+     "tilt": -0.1
+    },
+    {
+     "t": 0.72,
+     "angle": 0.14,
+     "reach": 11.8,
+     "tilt": -0.14,
      "stop": true
     },
     {
-     "t": 0.431,
-     "angle": 0.16,
-     "reach": 6.0,
-     "tilt": -0.16
+     "t": 0.9,
+     "angle": 0.95,
+     "reach": 11.7,
+     "tilt": -1.23
     },
     {
-     "t": 0.609,
-     "angle": 0.12,
-     "reach": 6.1,
-     "tilt": -0.12
-    },
-    {
-     "t": 0.76,
-     "angle": 0.2,
-     "reach": 6.1,
-     "tilt": -0.2,
-     "stop": true
-    },
-    {
-     "t": 1.0,
+     "t": 1,
      "angle": 1.06,
      "reach": 11.7,
      "tilt": -1.4,
@@ -212,11 +341,11 @@
    },
    "feet": {
     "front": [
-     0.067,
-     0.627,
-     3.0
+     0.1,
+     0.62,
+     9.0
     ],
-    "settle": 0.7
+    "settle": 0.86
    },
    "evade_after": 0.04,
    "evade_windup": true
@@ -227,18 +356,18 @@
    "recovery": 0.11,
    "cancel_after": 0.03,
    "damage": 1,
-   "range": 21,
-   "advance": 45,
+   "range": 32,
+   "advance": 60,
    "move_scale": 0.4,
    "stagger": 2,
    "impact": 3.0,
    "knockback": [
-    130,
-    -30
+    90,
+    -20
    ],
    "event": "player_melee_hit",
    "shape": "box",
-   "height": 22,
+   "height": 0,
    "arc_degrees": 120,
    "min_range": 0,
    "aim_follow": false,
@@ -260,7 +389,7 @@
     "hit": "melee_dagger_hit"
    },
    "impact_fx": "pierce",
-   "follow": 0.05,
+   "follow": 0.044,
    "hits": [
     {
      "at": 0.0,
@@ -274,47 +403,52 @@
    },
    "path": [
     {
-     "t": 0.0,
+     "t": 0,
      "angle": 1.06,
      "reach": 11.7,
      "tilt": -1.4,
      "stop": true
     },
     {
-     "t": 0.098,
-     "angle": 1.15,
-     "reach": 6.8,
-     "tilt": -1.3,
+     "t": 0.12,
+     "angle": 1.0,
+     "reach": 6.4,
+     "tilt": -1.5,
      "stop": true
     },
     {
-     "t": 0.133,
-     "angle": 1.28,
+     "t": 0.24,
+     "angle": 0.95,
      "reach": 6.2,
-     "tilt": -1.38,
+     "tilt": -1.43
+    },
+    {
+     "t": 0.42,
+     "angle": 0,
+     "reach": 11.6,
+     "tilt": -0.34
+    },
+    {
+     "t": 0.5,
+     "angle": -0.3,
+     "reach": 13.4,
+     "tilt": -0.06
+    },
+    {
+     "t": 0.72,
+     "angle": -0.28,
+     "reach": 13.2,
+     "tilt": -0.08,
      "stop": true
     },
     {
-     "t": 0.432,
-     "angle": -0.12,
-     "reach": 7.9,
-     "tilt": 0.0
+     "t": 0.9,
+     "angle": 0.8,
+     "reach": 11.6,
+     "tilt": -1.12
     },
     {
-     "t": 0.609,
-     "angle": -0.16,
-     "reach": 8.0,
-     "tilt": 0.02
-    },
-    {
-     "t": 0.76,
-     "angle": -0.08,
-     "reach": 8.0,
-     "tilt": -0.04,
-     "stop": true
-    },
-    {
-     "t": 1.0,
+     "t": 1,
      "angle": 1.06,
      "reach": 11.7,
      "tilt": -1.4,
@@ -331,29 +465,29 @@
    },
    "feet": {
     "back": [
-     0.096,
-     0.627,
-     4.0
+     0.1,
+     0.62,
+     9.0
     ],
-    "settle": 0.78
+    "settle": 0.86
    },
    "evade_after": 0.04,
    "evade_windup": true
   },
   "flurry": {
-   "windup": 0.05,
+   "windup": 0.07,
    "active": 0.06,
-   "recovery": 0.16,
-   "cancel_after": 0.16,
+   "recovery": 0.2,
+   "cancel_after": 0.1,
    "damage": 2,
-   "range": 24,
-   "advance": 60,
+   "range": 30,
+   "advance": 70,
    "move_scale": 0.4,
    "stagger": 2,
-   "impact": 5.0,
+   "impact": 7.5,
    "knockback": [
-    200,
-    -60
+    50,
+    -30
    ],
    "event": "player_melee_hit",
    "shape": "box",
@@ -362,7 +496,7 @@
    "min_range": 0,
    "aim_follow": false,
    "sweep": true,
-   "hitstop": 0.1,
+   "hitstop": 0.06,
    "pose": "mono_dagger_flurry",
    "trail": {
     "radius": 20,
@@ -379,7 +513,7 @@
     "hit": "melee_dagger_hit_heavy"
    },
    "impact_fx": "slash",
-   "follow": 0.064,
+   "follow": 0.08,
    "hits": [
     {
      "at": 0.0,
@@ -393,7 +527,7 @@
    },
    "path": [
     {
-     "t": 0.0,
+     "t": 0,
      "angle": 1.06,
      "reach": 11.7,
      "tilt": -1.4,
@@ -401,35 +535,53 @@
     },
     {
      "t": 0.2,
-     "angle": 0.24,
-     "reach": 4.7,
-     "tilt": -3.09,
+     "angle": 2.3,
+     "reach": 8.6,
+     "tilt": -4.35,
      "stop": true
     },
     {
-     "t": 0.442,
-     "angle": 0.12,
-     "reach": 6.2,
-     "tilt": -0.3
+     "t": 0.36,
+     "angle": 2.36,
+     "reach": 8.4,
+     "tilt": -4.56
     },
     {
-     "t": 0.611,
-     "angle": 0.5,
-     "reach": 6.3,
-     "tilt": 0.08
+     "t": 0.45,
+     "angle": 1.5,
+     "reach": 11.4,
+     "tilt": -5.2
     },
     {
-     "t": 0.77,
-     "angle": 0.85,
-     "reach": 10.4,
-     "tilt": 0.1,
+     "t": 0.52,
+     "angle": 0.3,
+     "reach": 13,
+     "tilt": -5.7
+    },
+    {
+     "t": 0.6,
+     "angle": -0.5,
+     "reach": 12.8,
+     "tilt": -5.8
+    },
+    {
+     "t": 0.78,
+     "angle": -0.75,
+     "reach": 12,
+     "tilt": -5.85,
      "stop": true
     },
     {
-     "t": 1.0,
+     "t": 0.9,
+     "angle": 0.4,
+     "reach": 11.4,
+     "tilt": -7.0
+    },
+    {
+     "t": 1,
      "angle": 1.06,
      "reach": 11.7,
-     "tilt": -1.4,
+     "tilt": -7.683,
      "stop": true
     }
    ],
@@ -443,14 +595,349 @@
    },
    "feet": {
     "front": [
-     0.144,
-     0.57,
-     8.0
+     0.2,
+     0.46,
+     9.0
     ],
-    "settle": 0.8
+    "settle": 0.86
    },
-   "evade_after": 0.07,
+   "evade_after": 0.08,
    "evade_windup": true
+  },
+  "drive": {
+   "windup": 0.12,
+   "active": 0.07,
+   "recovery": 0.36,
+   "cancel_after": 0.22,
+   "damage": 3,
+   "range": 28,
+   "advance": 80,
+   "move_scale": 0.4,
+   "stagger": 2,
+   "impact": 6.0,
+   "knockback": [
+    200,
+    -60
+   ],
+   "event": "player_melee_hit",
+   "shape": "box",
+   "height": 0,
+   "arc_degrees": 120,
+   "min_range": 0,
+   "aim_follow": false,
+   "sweep": true,
+   "hitstop": 0.1,
+   "pose": "mono_dagger_drive",
+   "trail": {
+    "radius": 20,
+    "arc": 140,
+    "life": 0.09,
+    "width": 3.0,
+    "brightness": 1.8,
+    "afterimage": true,
+    "color": "#9fe8ff",
+    "style": "arc"
+   },
+   "sounds": {
+    "swing": "melee_dagger_swing_heavy",
+    "hit": "melee_dagger_hit_heavy"
+   },
+   "impact_fx": "pierce",
+   "follow": 0.144,
+   "hits": [
+    {
+     "at": 0.0,
+     "length": 0.07
+    }
+   ],
+   "body": {
+    "step": 0,
+    "drop": 0,
+    "twist": 0
+   },
+   "path": [
+    {
+     "t": 0,
+     "angle": 1.06,
+     "reach": 11.7,
+     "tilt": -1.4,
+     "stop": true
+    },
+    {
+     "t": 0.22,
+     "angle": -1.7,
+     "reach": 9.6,
+     "tilt": 1.4,
+     "stop": true
+    },
+    {
+     "t": 0.36,
+     "angle": -1.8,
+     "reach": 9.4,
+     "tilt": 1.35
+    },
+    {
+     "t": 0.43,
+     "angle": -0.95,
+     "reach": 12,
+     "tilt": 1.2
+    },
+    {
+     "t": 0.5,
+     "angle": -0.15,
+     "reach": 12.8,
+     "tilt": 1.25
+    },
+    {
+     "t": 0.56,
+     "angle": 0.08,
+     "reach": 12.4,
+     "tilt": 1.27
+    },
+    {
+     "t": 0.72,
+     "angle": 0.1,
+     "reach": 12.2,
+     "tilt": 1.28,
+     "stop": true
+    },
+    {
+     "t": 0.84,
+     "angle": 0.5,
+     "reach": 10.2,
+     "tilt": 2.8
+    },
+    {
+     "t": 0.93,
+     "angle": 0.95,
+     "reach": 11.4,
+     "tilt": 4.55
+    },
+    {
+     "t": 1,
+     "angle": 1.06,
+     "reach": 11.7,
+     "tilt": 4.883,
+     "stop": true
+    }
+   ],
+   "grip": {
+    "hands": 1
+   },
+   "feedback": {
+    "reaction": "light",
+    "low": "melee_low_light",
+    "high": "melee_dagger_hit_heavy"
+   },
+   "feet": {
+    "front": [
+     0.2,
+     0.46,
+     9.0
+    ],
+    "settle": 0.88
+   },
+   "evade_after": 0.16,
+   "evade_windup": true
+  },
+  "slip": {
+   "windup": 0.18,
+   "active": 0.07,
+   "recovery": 0.36,
+   "cancel_after": 0.22,
+   "damage": 4,
+   "range": 28,
+   "advance": 0,
+   "move_scale": 0.4,
+   "stagger": 2,
+   "impact": 6.0,
+   "knockback": [
+    200,
+    -60
+   ],
+   "event": "player_melee_hit",
+   "shape": "box",
+   "height": 0,
+   "arc_degrees": 120,
+   "min_range": 0,
+   "aim_follow": false,
+   "sweep": true,
+   "hitstop": 0.1,
+   "pose": "mono_dagger_slip",
+   "trail": {
+    "radius": 20,
+    "arc": 140,
+    "life": 0.09,
+    "width": 3.0,
+    "brightness": 1.8,
+    "afterimage": true,
+    "color": "#9fe8ff",
+    "style": "arc"
+   },
+   "sounds": {
+    "swing": "melee_dagger_swing_heavy",
+    "hit": "melee_dagger_hit_heavy"
+   },
+   "impact_fx": "pierce",
+   "follow": 0.144,
+   "hits": [
+    {
+     "at": 0.0,
+     "length": 0.07
+    }
+   ],
+   "body": {
+    "step": 0,
+    "drop": 0,
+    "twist": 0
+   },
+   "path": [
+    {
+     "t": 0,
+     "angle": 1.06,
+     "reach": 11.7,
+     "tilt": -1.4,
+     "stop": true
+    },
+    {
+     "t": 0.14,
+     "angle": 1.0,
+     "reach": 7,
+     "tilt": 1.3,
+     "stop": true
+    },
+    {
+     "t": 0.27,
+     "angle": -0.4,
+     "reach": 8,
+     "tilt": 1.2
+    },
+    {
+     "t": 0.385,
+     "angle": -1.75,
+     "reach": 9.5,
+     "tilt": 1.37,
+     "stop": true
+    },
+    {
+     "t": 0.43,
+     "angle": -0.95,
+     "reach": 12,
+     "tilt": 1.2
+    },
+    {
+     "t": 0.5,
+     "angle": -0.15,
+     "reach": 12.8,
+     "tilt": 1.25
+    },
+    {
+     "t": 0.56,
+     "angle": 0.08,
+     "reach": 12.4,
+     "tilt": 1.27
+    },
+    {
+     "t": 0.72,
+     "angle": 0.1,
+     "reach": 12.2,
+     "tilt": 1.28,
+     "stop": true
+    },
+    {
+     "t": 0.93,
+     "angle": 0.95,
+     "reach": 11.4,
+     "tilt": 4.55
+    },
+    {
+     "t": 1,
+     "angle": 1.06,
+     "reach": 11.7,
+     "tilt": 4.883,
+     "stop": true
+    }
+   ],
+   "grip": {
+    "hands": 1
+   },
+   "feedback": {
+    "reaction": "light",
+    "low": "melee_low_light",
+    "high": "melee_dagger_hit_heavy"
+   },
+   "feet": {
+    "front": [
+     0.4,
+     0.5,
+     5.0
+    ],
+    "back": [
+     0.24,
+     0.395,
+     -11.0
+    ],
+    "settle": 0.88
+   },
+   "evade_after": 0.16,
+   "evade_windup": true,
+   "slip": "drive",
+   "spin": [
+    {
+     "t": 0,
+     "hip": 0,
+     "chest": 0,
+     "head": 0,
+     "weapon": 0,
+     "stop": true
+    },
+    {
+     "t": 0.1,
+     "hip": 0,
+     "chest": 0,
+     "head": 0,
+     "weapon": 0,
+     "stop": true
+    },
+    {
+     "t": 0.2,
+     "hip": -0.9,
+     "chest": -1.1,
+     "head": -1.5,
+     "weapon": 0
+    },
+    {
+     "t": 0.3,
+     "hip": -2.3,
+     "chest": -2.6,
+     "head": -2.8,
+     "weapon": 0
+    },
+    {
+     "t": 0.3995,
+     "hip": -3.142,
+     "chest": -3.142,
+     "head": -3.142,
+     "weapon": 0,
+     "stop": true
+    },
+    {
+     "t": 0.4,
+     "hip": 0,
+     "chest": 0,
+     "head": 0,
+     "weapon": 0,
+     "stop": true
+    },
+    {
+     "t": 1,
+     "hip": 0,
+     "chest": 0,
+     "head": 0,
+     "weapon": 0,
+     "stop": true
+    }
+   ]
   },
   "return_cut": {
    "windup": 0.04,

@@ -128,6 +128,8 @@ var _root_x := 0.0
 var _begin_root_x := 0.0
 var _facing := 0
 var _spinning := false
+## 上一格畫的是招式自己的轉身。
+var _spun := false
 
 ## 腿的圖層對調：前半圈，轉身後的前腿還在遠的那一側。[零件, 平常的 z, 對調的 z]
 var _leg_layers: Array[Array] = []
@@ -268,6 +270,7 @@ func present_spin(input: RigInput, angles: Vector3) -> void:
 	_brakes = false
 	_hip_side = 1.0
 	_spinning = true
+	_spun = true
 	if is_active():
 		_project(input)
 	# 零件左右翻面時座標變號，不能和上一格補間
@@ -328,7 +331,10 @@ func restore() -> void:
 ## 動畫器要開始算這一格之前：記下翻面前畫面上兩隻腳的位置，再把骨頭還回去。
 func before_pose(facing: int) -> void:
 	if _facing != 0 and facing != _facing:
-		_begin()
+		if _spun:
+			finish()  # 招式已經把她轉過去了，不用再轉一次
+		else:
+			_begin()
 	restore()
 	_facing = facing
 
@@ -336,6 +342,7 @@ func before_pose(facing: int) -> void:
 ## 骨架與武器都動完之後：畫出轉到一半的身體。kind 決定用哪一組時間（stand、run、flick）。
 ## lag＝身體在畫面上比這一格的位置落後多少（世界 x）：支撐腳照畫面上的身體來定，才不會滑。
 func present(delta: float, input: RigInput, kind: StringName, lag := 0.0) -> void:
+	_spun = false
 	unblended = _starting or _was_applied
 	_root_x = _rig.global_position.x - lag
 	if _starting:

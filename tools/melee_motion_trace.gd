@@ -141,7 +141,7 @@ func _trace(weapon: WeaponData, set: MeleeSet, id: String) -> Dictionary:
 	var poses: Array = [_snapshot(frames[0])]
 	if not player._start_melee_attack(false):
 		return {"summary": {"weapon": weapon.id, "move": id, "problems": PackedStringArray(["no start"])}, "frames": []}
-	player._melee_attack = set.attack(id, id == set.extension_attack())
+	player._melee_attack = MeleeMotionChecks.in_place(set.attack(id, id == set.extension_attack()))
 	var attack: Dictionary = player._melee_attack
 	if _negative == "linear":
 		MeleeMotionChecks.stop_every_key(attack)
