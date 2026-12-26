@@ -16,6 +16,7 @@ func run() -> void:
 	await _test_controller_flow()
 	await _test_paused_controller_notice()
 	await _test_controller_ui_flow()
+	await _test_start_facing_ignores_a_resting_mouse()
 	await _test_shot_uses_current_aim()
 	await _test_shot_releases_guard_pose()
 	await _test_last_round_flash()
@@ -146,6 +147,29 @@ func _test_air_jump() -> void:
 func _test_controller_ui_flow() -> void:
 	var probe := ControllerFlowProbe.new()
 	await probe.run(runner, check)
+
+
+## 開場先面向要走的方向（ST-89）：滑鼠停著不轉，走哪邊面哪邊，動了滑鼠才瞄準。
+func _test_start_facing_ignores_a_resting_mouse() -> void:
+	var level := await start_level(PropsSuite.level_data())
+	var player := level.player
+	var used_gamepad := AimInput.using_gamepad
+	var previous_direction := AimInput._last_stick_dir
+	AimInput.using_gamepad = false
+	for side: float in [-1.0, 1.0]:
+		player.rest_aim(Vector2(side, 0.0))
+		await physics_frames(4)
+		check(player._aim_resting and player.facing == int(side), "she keeps facing %d at the start while the mouse rests" % int(side))
+	Input.action_press(&"move_left")
+	await physics_frames(3)
+	Input.action_release(&"move_left")
+	check(player._aim_resting and player.facing == -1, "walking the other way turns her before she has aimed")
+	player._rest_mouse += Vector2(InputBindings.MOUSE_SWITCH_DISTANCE, 0.0)
+	player._update_aim(0.0)
+	check(not player._aim_resting, "moving the mouse as far as the device switch distance starts the aiming")
+	AimInput.using_gamepad = used_gamepad
+	AimInput.restore_direction(previous_direction)
+	await end_level(level)
 
 
 func _test_shot_uses_current_aim() -> void:

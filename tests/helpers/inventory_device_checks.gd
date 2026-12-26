@@ -42,7 +42,8 @@ static func run(suite: TestSuite) -> void:
 	var pressure_selection := page._selected
 	suite.check(pressure_selection == before_pressure, "changing held-stick pressure does not add a navigation press")
 	await suite.runner.get_tree().create_timer(InputBindings.NAVIGATION_REPEAT_DELAY + InputBindings.NAVIGATION_REPEAT_INTERVAL * 2.5).timeout
-	suite.check(page._selected > pressure_selection, "holding the stick repeats navigation after the existing shared delay")
+	# 選到最後會繞回第一個，慢一格就多移一次，不能比大小。
+	suite.check(page._selected != pressure_selection, "holding the stick repeats navigation after the existing shared delay")
 	await _axis(suite, 0)
 	var released_selection := page._selected
 	await suite.runner.get_tree().create_timer(InputBindings.NAVIGATION_REPEAT_DELAY + InputBindings.NAVIGATION_REPEAT_INTERVAL).timeout
