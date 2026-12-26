@@ -35,6 +35,7 @@ func run() -> void:
 	await _test_even_steps()
 	await _test_protagonist_jog_control()
 	await _test_crouch_walk()
+	await _test_free_hand()
 
 
 ## Idle and gait must share a planted transition, including actual lunge-sized body offsets.
@@ -304,6 +305,44 @@ func _test_protagonist_jog_control() -> void:
 	move["reach"] = 0.9
 	check(not _protagonist_problems(rig).is_empty(), "a sagging jog is rejected")
 	_free(rig)
+	await frames(1)
+
+
+## 單手拿東西時另一隻手（NE-704）：跑步與空中手腕不能垂到大腿根下面，手肘有彎，離地、落地那幾格不跳。拿掉資料要失敗。
+func _test_free_hand() -> void:
+	check((HumanoidAnimator.DEFAULT_MOTION["arms"] as Dictionary)["free"] == {}, "the free arm just hangs by default")
+	for with_data: bool in [true, false]:
+		var rig := _make()
+		var animator := rig.animator as HumanoidAnimator
+		if not with_data:
+			animator._free_run = Vector3.INF
+			animator._free_air = Vector3.INF
+		var input := RigInput.new()
+		input.on_floor = true
+		input.two_handed = false
+		input.run_speed = RUN_SPEED
+		input.velocity = Vector2(RUN_SPEED, 0.0)
+		var lowest := -INF
+		var straightest := INF
+		var jump := 0.0
+		var last := NAN
+		for i in 180:
+			input.on_floor = i < 120 or i >= 160
+			input.velocity.y = 0.0 if input.on_floor else -240.0 + (i - 120) * 12.0
+			rig.animate(1.0 / 60.0, input)
+			var angle := rig.bone(&"arm_back_lower").rotation
+			if i > 60:
+				jump = maxf(jump, absf(angle_difference(last, angle)))
+			last = angle
+			if (i > 60 and i < 120) or (i > 130 and i < 160):
+				lowest = maxf(lowest, rig.to_local(rig.bone(&"hand_back").global_position).y - rig.to_local(rig.bone(&"leg_front_upper").global_position).y)
+				straightest = minf(straightest, absf(angle))
+		if with_data:
+			check(lowest < 4.0 and straightest > 0.8, "跑步與空中，空著的手收在腰邊（手腕最低在髖下 %.1f、手肘最少彎 %.2f）" % [lowest, straightest])
+			check(jump < 0.25, "空著的手換動作時不跳（一格最多轉 %.2f）" % jump)
+		else:
+			check(straightest < 0.8, "沒有這份資料時手是直直垂著的（檢查抓得到）")
+		_free(rig)
 	await frames(1)
 
 

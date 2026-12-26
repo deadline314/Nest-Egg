@@ -320,8 +320,8 @@ func _moving_pose(delta: float, input: RigInput, v: Vector2, aim_angle: float) -
 		_phase = phase + v.x * TAU / _walk_stride * delta
 		var swing := cos(_phase)
 		pose[&"chest"] = float(pose[&"chest"]) + float(_walk.tune["lean"])
-		# 腳一著地上身往前點一下、經過支撐腳上方時挺回來；頭補回大半，眼睛才穩
-		var nod := float(_walk.tune["nod"]) * cos(_phase * 2.0 - 0.5)
+		# 腳一著地上身往前點一下、經過支撐腳上方時挺回來；頭補回大半，眼睛才穩。步子小就點得少
+		var nod := float(_walk.tune["nod"]) * _walk.roll(_walk_stride, _leg_length) * cos(_phase * 2.0 - 0.5)
 		pose[&"chest"] = float(pose[&"chest"]) + nod * 0.5
 		pose[SoftBody.UPPER_CHEST] = float(_walk.tune["shoulder"]) * 0.5 * cos(_phase * 2.0) + nod * 0.5
 		pose[&"head"] = float(pose.get(&"head", 0.0)) - nod * float(_walk.tune["head_keep"])
@@ -1545,6 +1545,18 @@ func _on_turned() -> void:
 	_turn_from_walk = false
 	_turn_carry = NAN
 	_angles[&"chest"] = float(_angles.get(&"chest", 0.0)) - TURN_LEAN
+	if _walking:
+		_mirror_step()
+
+
+## 走到一半轉身：原本踩在前面的腳翻面後在後面，步伐也換到對應的那一刻，兩隻腳才留在原地；不換的話腳會被拉到搆不到的地方，整個人往下沉一格。
+func _mirror_step() -> void:
+	_phase = TAU * fposmod(_walk.duty - _phase / TAU, 1.0)
+	for i in 2:
+		_planted[i] = -_planted[i]
+		_step_keep[i].x = -_step_keep[i].x
+		_leaves[i] = -_leaves[i]
+		_step_from[i] = 1.0 - _step_from[i]
 
 
 ## 走到停下：從這一步的腳開始，一腳一腳踏回站姿，不是兩腳同時貼地收回來。

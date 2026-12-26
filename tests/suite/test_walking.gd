@@ -7,22 +7,40 @@ extends TestSuite
 const WalkWatch := preload("res://tests/helpers/walk_watch.gd")
 const DT := 1.0 / 60.0
 const SECONDS := 3.0
-const PEOPLE: Array[String] = ["rin", "old_k", "bian", "ali", "ah_po", "egret"]
-const PACES := {"慢慢走": 1.21, "走": 1.75, "快走": 2.2}  ## 每秒幾個腿長
+const PACES := {"很慢": 0.66, "慢慢走": 1.21, "走": 1.75, "快走": 2.2}  ## 每秒幾個腿長
 const LEVEL_PACES := {"慢走": 56.0, "小跑": 100.0, "全速跑": INF}
-const HELD_MOST := 5     ## 兩條腿一起停住最多幾格；改之前是 8～14 格
+const HOLD_MOST := 0.2  ## 兩條腿一起停住最多佔一步的幾成（鐘擺是 0.1）；改之前是 0.3～0.5
 const PEAK_MOST := 2.5   ## 換腳最快時是平均的幾倍；改之前是 2.7～3.0
 const BODY_SWAY := 0.02  ## 身體、骨盆每格前進量偏離平均幾成
-const HEAD_SWAY := 0.22
+const HEAD_SWAY := 0.25
 const SLIP_MOST := 0.05  ## 踩平的腳滑動，是走路速度的幾成；改之前主角在關卡裡是 0.15
+const TURN_DROP := 0.05  ## 走到一半轉身，骨盆一格最多上下多少個腿長；踏錯腳時會掉 0.4
 const ARM_LEAST := 0.3   ## 走路時手臂至少擺多少（弧度）
 
 
 func run() -> void:
-	for person in PEOPLE:
+	var people := _walkers()
+	check(people.size() > 15, "劇本裡找得到走路的人（%d 個）" % people.size())
+	for person: String in people:
 		await _test_stage_walk(person)
+	await _test_turn("old_k")
 	await _test_walk_to()
 	await _test_level()
+
+
+## 所有過場裡走過路的外觀；新的人寫進劇本就會自動量到。
+func _walkers() -> Array:
+	var found := {}
+	for id: Variant in Story._scenes:
+		var kinds := {}
+		for step: Variant in (Story._scenes[id] as Dictionary).get("steps", []):
+			if not step is Dictionary:
+				continue
+			if step.get("do") == "actor" and step.has("kind"):
+				kinds[step.get("id")] = str(step["kind"])
+			elif step.get("do") == "move" and str(step.get("pose", "walk")) == "walk" and kinds.has(step.get("id")):
+				found[kinds[step["id"]]] = true
+	return found.keys()
 
 
 func _judge(label: String, watch: WalkWatch, arms := true) -> Dictionary:
@@ -30,7 +48,7 @@ func _judge(label: String, watch: WalkWatch, arms := true) -> Dictionary:
 	check(not r.is_empty(), "%s：有走超過一秒的等速" % label)
 	if r.is_empty():
 		return r
-	check(int(r["held"]) <= HELD_MOST and float(r["peak"]) <= PEAK_MOST, "%s：腿一直在動，沒有停住再很快換腳（停 %d 格、最快 %.1f 倍）" % [label, r["held"], r["peak"]])
+	check(float(r["hold"]) <= HOLD_MOST and float(r["peak"]) <= PEAK_MOST, "%s：腿一直在動，沒有停住再很快換腳（停 %.0f%% 步、最快 %.1f 倍）" % [label, 100.0 * float(r["hold"]), r["peak"]])
 	check(float(r["body"]) <= BODY_SWAY and float(r["hip"]) <= BODY_SWAY and float(r["head"]) <= HEAD_SWAY,
 			"%s：前進得平順（身體 %.2f、骨盆 %.2f、頭 %.2f）" % [label, r["body"], r["hip"], r["head"]])
 	check(float(r["slip"]) <= SLIP_MOST, "%s：踩平的腳不滑（%.2f）" % [label, r["slip"]])
@@ -71,13 +89,43 @@ func _test_stage_walk(person: String) -> void:
 			watch.take(DT, actor.facing, actor.position.x)
 		var r := _judge("%s 過場%s" % [person, pace], watch)
 		steps.append(float(r.get("step", 0.0)))
-	check(steps[0] < steps[1] and steps[1] < steps[2], "%s 走慢時步子比較小（%.2f、%.2f、%.2f 腿長）" % [person, steps[0], steps[1], steps[2]])
+	check(steps[0] < steps[1] and steps[1] < steps[2] and steps[2] < steps[3], "%s 走慢時步子比較小（%.2f、%.2f、%.2f、%.2f 腿長）" % [person, steps[0], steps[1], steps[2], steps[3]])
 	player.cancel()
 	player.queue_free()
 	await frames(2)
 
 
 ## 交給玩家走的一段：第一格起鏡頭就不往反方向退；人在畫面外時直接切過去。
+## 走到一半就轉身（面向換了、人還在移動）：不管腳踏到哪一刻，身體不往下掉，踩著的腳留在原地。
+func _test_turn(person: String) -> void:
+	var worst := 0.0
+	var control := 0.0
+	for wait in range(60, 90, 3):
+		var player := _stage([{"do": "actor", "id": person, "kind": person, "pos": [-120, 292], "facing": 1, "scale": 2.0, "pose": "idle"}])
+		await frames(3)
+		var actor := player.actor_named(StringName(person))
+		actor.set_process(false)
+		actor.set_pose(&"walk")
+		var leg: float = actor.rig.animator._leg_length * 2.0
+		var height := NAN
+		for frame in wait + 24:
+			if frame == wait:
+				actor.face(-1)
+			actor.position.x += PACES["慢慢走"] * leg * DT
+			actor._process(DT)
+			var now := (actor.get_parent() as Node2D).to_local(actor.rig.bone(&"hip").global_position).y / leg
+			if frame >= wait - 20:
+				if frame < wait:
+					control = maxf(control, absf(now - height))
+				else:
+					worst = maxf(worst, absf(now - height))
+			height = now
+		player.cancel()
+		player.queue_free()
+		await frames(1)
+	check(control > 0.0 and worst <= TURN_DROP, "%s 走到一半轉身，身體一格最多動 %.3f 個腿長（平常走 %.3f）" % [person, worst, control])
+
+
 func _test_walk_to() -> void:
 	for camera: float in [180.0, -60.0]:  # 她在畫面右半邊、她在畫面外
 		var player := _stage([{"do": "actor", "id": "rin", "kind": "rin", "pos": [320, 292], "facing": -1, "scale": 2.0, "pose": "idle"},

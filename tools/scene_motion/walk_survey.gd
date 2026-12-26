@@ -6,7 +6,7 @@ extends Node
 const WalkWatch := preload("res://tests/helpers/walk_watch.gd")
 const LEVEL := "res://data/levels/ch2_loading.tres"
 const PACES := {"slow": 56.0, "jog": 100.0, "run": INF}
-const MOVE_SPEEDS := {"stroll": 1.1, "walk": 1.6, "brisk": 2.2}  ## 每秒幾個腿長
+const MOVE_SPEEDS := {"creep": 0.6, "stroll": 1.1, "walk": 1.6, "brisk": 2.2}  ## 每秒幾個腿長
 
 var _out := ""
 var _only: PackedStringArray = ["walk_to", "move", "level"]
@@ -121,9 +121,9 @@ func _level() -> void:
 
 
 func _save(label: String, watch: WalkWatch) -> void:
-	var file := FileAccess.open(_out.path_join(label + ".csv"), FileAccess.WRITE)
+	var file := FileAccess.open(_out.path_join(label.replace("/", "-") + ".csv"), FileAccess.WRITE)
 	if file == null:
-		push_error("[walk_survey] 寫不了 %s" % _out.path_join(label + ".csv"))
+		push_error("[walk_survey] 寫不了 %s" % _out.path_join(label.replace("/", "-") + ".csv"))
 		return
 	file.store_string(watch.csv())
 	print("WALK_SURVEY %s %s" % [label, JSON.stringify(watch.report())])

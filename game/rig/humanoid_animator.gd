@@ -88,7 +88,9 @@ const DEFAULT_MOTION := {
 	# 空手時手臂怎麼垂、怎麼擺：hang＝[前上臂, 前前臂, 後上臂, 後前臂]（弧度；負的往前）。前手垂在身側、後手略往前，
 	# 兩隻手臂的角度不能一樣，否則站著時會並排在同一側，看起來像一邊長了兩隻手。swing＝滿速時上臂前後擺的幅度，停下來就不擺。
 	# run_bend：跑起來時手肘再多彎多少（弧度），走路不彎；0＝跑步也垂著手（原本的樣子）。
-	"arms": {"hang": [0.02, -0.18, -0.2, -0.28], "swing": 0.38, "run_bend": 0.0},
+	# free：單手拿槍（或空手）時另一隻手臂跑起來、在空中怎麼擺（空的＝一直垂著）：
+	#   {"run": [上臂, 前臂, 擺幅], "air": [上臂, 前臂, 往下掉時抬高多少]}。垂直的手臂在大腿往前抬的時候會露出一截手掌（NE-704）。
+	"arms": {"hang": [0.02, -0.18, -0.2, -0.28], "swing": 0.38, "run_bend": 0.0, "free": {}},
 	"air": {"rise": {"chest": 0.05, "legs": [-0.95, 1.4, 0.35, 0.7]}, "fall": {"chest": -0.05, "legs": [-0.35, 0.45, 0.45, 0.25]},
 			"apex": {"chest": 0.0, "legs": [-0.6, 0.9, 0.4, 0.5]}, "apex_speed": 0.0, "takeoff": {"time": 0.0, "chest": 0.0, "legs": [0.0, 0.0, 0.0, 0.0]}},
 	"dash": {"forward": {"chest": 0.38, "legs": [-1.0, 0.6, 0.85, 1.0]}, "back": {"chest": -0.22, "legs": [0.5, 0.9, -0.7, 0.4]}, "hip_drop": 0.0},
@@ -167,7 +169,7 @@ const FLIGHT_FROM := 0.7
 const FLIGHT_FULL := 1.0
 const WALK_DUTY := 0.55
 ## 遊戲裡走得快、步子大：腳跟著地的角度大一點、後腳早一點踮起來，腳踝墊高了骨盆就不用沉下去，支撐腿接近打直（NE-615）。角色可以用 move.walk_feet 改自己的（NE-656）。
-const SLOW_TUNE := {"duty": 0.56, "heel": -0.45, "toe_off": 0.8, "reach": 0.995, "bob": 0.6}
+const SLOW_TUNE := {"duty": 0.56, "front": 0.457, "heel": -0.45, "toe_off": 0.8, "reach": 0.995, "bob": 0.6}
 const SLOW_FEET: Array[String] = ["front", "heel", "toe_off", "toe_long", "toe_until"]
 const SLOW_STRIDE := 1.0  # 遊戲裡走路的步子是過場的幾倍；再大就像在跨步（NE-704）
 const SLOW_BLEND_SPEED := 8.0  # 走路與小跑每秒換過幾成
@@ -433,6 +435,7 @@ func _init(rig: CharacterRig) -> void:
 		_spring_velocity[bone_name] = 0.0
 	_cache_late_links()
 	_far_arm_tuck = _measure_far_arm_tuck()
+	_read_free_arm()
 	_record_idle_feet()
 
 
@@ -571,6 +574,7 @@ static func _merge_into(base: Dictionary, over: Dictionary) -> void:
 
 func update(delta: float, input: RigInput) -> void:
 	_time += delta
+	_free_air_w = move_toward(_free_air_w, 0.0 if input.on_floor or input.dead else 1.0, FREE_AIR_RATE * delta)
 	if input.recoil > 0.0:
 		_gun_knocked = false  # 開火就是已經把槍拉回來了
 	if input.recoil > _recoil:
@@ -2551,6 +2555,25 @@ func _solve_arms(input: RigInput, aim_angle: float) -> void:
 
 
 ## 空著的後手自然下垂、隨步伐輕擺。
+const FREE_AIR_RATE := 7.0  ## 離地、落地時手臂換過去的速度（每秒）
+const FREE_AIR_FALL := 260.0  ## 上升、下落到這個速度時手臂抬到底（像素／秒）
+var _free_run := Vector3.INF
+var _free_air := Vector3.INF
+var _free_air_w := 0.0
+
+
+func _read_free_arm() -> void:
+	var free: Dictionary = (_motion["arms"] as Dictionary)["free"]
+	for key: String in free:
+		var values: Variant = free[key]
+		if not (key in ["run", "air"] and values is Array and values.size() == 3 and values.all(func(v: Variant) -> bool: return v is float or v is int)):
+			RigLibrary.report_once("free_arm:%s:%s" % [_rig.skin_id, key], "[HumanoidAnimator] %s 的 arms.free.%s 要是三個數字，這隻手照舊垂著。" % [_rig.skin_id, key])
+		elif key == "run":
+			_free_run = Vector3(values[0], values[1], values[2])
+		else:
+			_free_air = Vector3(values[0], values[1], values[2])
+
+
 func _hang_far_arm(input: RigInput) -> void:
 	var far_hang := _far_arm_hang()
 	var far_swing := sin(_arm_phase() + PI) * _arm_swing(input)
@@ -2560,8 +2583,18 @@ func _hang_far_arm(input: RigInput) -> void:
 		var far_reach := _rig.rest(&"arm_back_lower").length() + _rig.rest(&"hand_back").length()
 		var far_forward := float(_global_pos[&"leg_front_upper"].x) - float(_global_pos[&"arm_back_upper"].x)
 		far_hang.x = -asin(clampf(far_forward / far_reach, -0.6, 0.6)) - FAR_ARM_ELBOW * 0.5 - float(_global_angle.get(_rig.parent_of(&"arm_back_upper"), 0.0))
-	_set_rotation(&"arm_back_upper", far_hang.x + far_swing)
-	_set_rotation(&"arm_back_lower", far_hang.y - _arm_run_bend(input))
+	var upper := far_hang.x + far_swing
+	var lower := far_hang.y - _arm_run_bend(input)
+	if _free_run.is_finite():
+		var run := smoothstep(0.45, 0.85, absf(input.velocity.x) / maxf(1.0, input.run_speed)) * (1.0 - _squat_arm_weight())
+		upper = lerpf(upper, _free_run.x + sin(_arm_phase() + PI) * _free_run.z, run)
+		lower = lerpf(lower, _free_run.y, run)
+	if _free_air.is_finite():
+		var air := smoothstep(0.0, 1.0, _free_air_w)
+		upper = lerpf(upper, _free_air.x - _free_air.z * clampf(input.velocity.y / FREE_AIR_FALL, -1.0, 1.0), air)
+		lower = lerpf(lower, _free_air.y, air)
+	_set_rotation(&"arm_back_upper", upper)
+	_set_rotation(&"arm_back_lower", lower)
 	_set_rotation(&"hand_back", HAND_FOLLOWS_FOREARM + _squat_hand_droop(5))
 
 

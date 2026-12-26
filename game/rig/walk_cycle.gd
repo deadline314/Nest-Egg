@@ -8,7 +8,7 @@ extends RefCounted
 ## 相位 p 是一隻腳自己的週期（0＝腳跟著地，duty＝腳尖離地，之後前擺）。長度單位由呼叫端的 leg（髖到踝）決定。
 
 const DEFAULTS := {"stride": 1.6, "speed_at": 1.55, "stride_exp": 0.5, "stride_range": [0.7, 2.1], "max_speed": 2.9,
-	"duty": 0.62, "front": 0.457, "reach": 0.985, "lift": 0.035, "heel": -0.35, "toe_off": 0.5,
+	"duty": 0.6, "front": 0.42, "reach": 0.985, "lift": 0.035, "heel": -0.35, "toe_off": 0.5,
 	"flat_from": 0.1, "toe_until": 0.4, "toe_long": 0.0, "ball": 0.22, "pelvis": 0.035, "shoulder": 0.05, "lean": 0.03, "arm": 0.34, "elbow": 0.22,
 	"nod": 0.024, "head_keep": 0.6, "twist": 1.4, "open": 0.6, "carry_stride": 0.2, "carry_swing": 0.07, "carry_elbow": 0.27, "carry_forward": 0.1, "bob": 0.6,
 	"brisk": [1.5, 2.6], "brisk_duty": 0.55, "fastest": 2.2}
@@ -61,10 +61,14 @@ func stride(speed: float, leg: float, load := 0.0, opened := 1.0) -> float:
 	return leg * maxf(full * lerpf(float(tune["open"]), 1.0, opened), minf(full, float(span[0]))) * (1.0 - float(tune["carry_stride"]) * load)
 
 
+## 小步慢走時腳掌滾得少、抬得低，不會像在踏樓梯；上身點頭的幅度也照這個比例（0.4～1）。
+func roll(stride_length: float, leg: float) -> float:
+	return clampf(stride_length / (float(tune["stride"]) * leg), 0.4, 1.0)
+
+
 ## 腳踝相對髖關節的位置與腳掌角度：x 前後、y 離地多高（鞋底滾動抬高的也算）、z 腳掌絕對角度（正＝腳尖下壓）。
 func foot(p: float, stride_length: float, leg: float, ankle: float) -> Vector3:
-	# 小步慢走時腳掌滾得少、抬得低，不會像在踏樓梯
-	var size := clampf(stride_length / (float(tune["stride"]) * leg), 0.4, 1.0)
+	var size := roll(stride_length, leg)
 	var heel := float(tune["heel"]) * size
 	var long: float = tune["toe_long"]
 	var push: float = tune["toe_off"]

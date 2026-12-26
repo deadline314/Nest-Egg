@@ -1,6 +1,7 @@
 extends RinGaitsScenario
 ## 凜拿著每一種槍走路的近拍（NE-656）：慢走 → 小跑 → 跑 → 停，鏡頭跟著她。用引擎的 --write-movie 錄，再放慢看：
-##   godot --path . --fixed-fps 60 --write-movie <檔案>.avi res://tools/screenshot.tscn -- --out=<資料夾> --scenario=rin_walk [--weapons=pistol,rifle] [--view=3.6]
+##   godot --path . --fixed-fps 60 --write-movie <檔案>.avi res://tools/screenshot.tscn -- --out=<資料夾> --scenario=rin_walk [--weapons=pistol,rifle] [--view=3.6] [--bare] [--jump]
+## --bare 脫掉外套；--jump 停下之後站著跳一次、跑著跳一次。
 ## 每一段開頭印「WALK 槍 段落 frame=」。
 
 const WALK_PACE := 56.0
@@ -9,6 +10,8 @@ const WEAPON_FOLDER := "res://data/weapons/%s.tres"
 
 var _weapons: PackedStringArray = ["pistol", "rifle", "spread", "smg", "launcher"]
 var _view := 3.6
+var _bare := false
+var _jump := false
 var _camera: Camera2D
 
 
@@ -18,6 +21,10 @@ func run() -> void:
 			_weapons = argument.trim_prefix("--weapons=").split(",", false)
 		elif argument.begins_with("--view="):
 			_view = float(argument.trim_prefix("--view="))
+		elif argument == "--bare":
+			_bare = true
+		elif argument == "--jump":
+			_jump = true
 	GameState.start_new_run(GameState.difficulties[1])
 	Story.auto_skip = true
 	level = Level.new()
@@ -56,6 +63,8 @@ func _show(id: String, weapon: WeaponData, floor_y: float) -> void:
 	player.global_position = Vector2(START_TILE * 16.0, floor_y)
 	player.velocity = Vector2.ZERO
 	AimInput.restore_direction(Vector2.RIGHT)
+	if _bare:
+		(player._visual as PlayerVisual).wear_jacket(false)
 	await wait(1.6)  # 等槍放低
 	Input.action_press(&"move_right")
 	for part: Array in [["walk", WALK_PACE, 2.4], ["jog", JOG_PACE, 1.0], ["run", INF, 0.8]]:
@@ -69,3 +78,15 @@ func _show(id: String, weapon: WeaponData, floor_y: float) -> void:
 	Input.action_release(&"move_right")
 	print("WALK %s stop frame=%d" % [id, Engine.get_frames_drawn()])
 	await wait(1.0)
+	if _jump:
+		for running: bool in [false, true]:
+			print("WALK %s %s frame=%d" % [id, "run_jump" if running else "jump", Engine.get_frames_drawn()])
+			if running:
+				Input.action_press(&"move_right")
+				await wait(0.5)
+			Input.action_press(&"jump")
+			await wait(0.3)
+			Input.action_release(&"jump")
+			await wait(0.6)
+			Input.action_release(&"move_right")
+			await wait(0.4)
