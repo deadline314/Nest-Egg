@@ -18758,27 +18758,6 @@
     },
     {
      "when": {
-      "all": [
-       {
-        "flag": "ch2_slip_choice",
-        "equals": "keep"
-       },
-       {
-        "flag": "ch2_market_contact_done",
-        "equals": true
-       },
-       {
-        "not": {
-         "flag": "ch2_slip_vig_seen",
-         "equals": true
-        }
-       }
-      ]
-     },
-     "target": "ch2_t_slip_vig"
-    },
-    {
-     "when": {
       "flag": "ch2_market_contact_done",
       "equals": true
      },

@@ -111,7 +111,6 @@ def add_slip_after(source, dispatch) -> None:
         ("yong", "廢話，那個輪子是我自己車的。")),
         when=all_of(given, flag("ch2_original_ledger_taken")), mode="animated")
     dispatch["banyan"][:0] = ["ch2_t_slip_banyan_return", "ch2_t_slip_banyan_sold", "ch2_t_slip_banyan_kept"]
-    dispatch["vig"].insert(1, "ch2_t_slip_vig")
 
 
 def add_street_acts(source) -> None:

@@ -47,6 +47,14 @@ func _test_data() -> void:
 	check(SlipLoop.check(broken).begins_with("weights"), "too few things to weigh it down is named")
 	for id in SlipLoop.scene_ids() + PackedStringArray(SlipLoop.TOLD.keys() + SlipLoop.RECEIVERS.keys() + [SlipLoop.DOORMAN]):
 		check(Story.has_scene(id), "the slip scene exists: %s" % id)
+	# 帶著單子去問利息：付錢那一段照舊從他原本的分流進去，看過單子以後也回到分流。
+	var vig := load("res://data/npcs/ch2_vig.tres") as NpcData
+	var kept := func(scene: StringName) -> bool: return scene == &"ch2_t_slip_keep"
+	var talk := func(flags: Array) -> StringName:
+		return vig.talks[vig.pick_talk(0, kept, 0, func(flag: StringName) -> bool: return flag in flags)].scene
+	check(talk.call([]) == &"ch2_dispatch_vig", "paying Interest still starts from his own conversation while the slip is in her pocket")
+	check(talk.call([&"ch2_market_contact_done"]) == &"ch2_t_slip_vig", "once that is settled she shows him the slip")
+	check(talk.call([&"ch2_market_contact_done", &"ch2_slip_vig_seen"]) == &"ch2_dispatch_vig", "and only once")
 
 
 ## 沒壓住的角會捲回來；四個角都壓住才是平的，壓在字上面就讀不到。

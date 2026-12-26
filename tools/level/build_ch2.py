@@ -52,7 +52,9 @@ NPCS = {
     'ch2_patroller': dict(name='巡帳員', speaker='patroller', rig='ch2_patroller', loop='glance', facing=-1, prompt='{interact} 拿查核證給巡帳員看',
                           talks=[('ch2_dispatch_patroller', 0)]),
     'ch2_vig': dict(name='利息', speaker='vig', rig='vig', loop='tablet', facing=-1, prompt='{interact} 和利息說話',
-                    talks=[('ch2_dispatch_vig', 0), PAID_NOT_CLOSED]),
+                    talks=[('ch2_dispatch_vig', 0), PAID_NOT_CLOSED,
+                           # 帶著那張單子去問他（NE-614）；接在後面，不動他原本的分流
+                           ('ch2_t_slip_vig', 0, 0, {'requires_flag': 'ch2_market_contact_done', 'unless_flag': 'ch2_slip_vig_seen', 'after_scene': 'ch2_t_slip_keep'})]),
     'ch2_ali_market': dict(name='阿梨', speaker='ali', rig='ali', loop='read_note', facing=1, prompt='{interact} 和阿梨說話',
                            talks=[('ch2_dispatch_ali_market', 0), PAID_NOT_CLOSED], spawn_unless_flag='ch2_audit_submitted'),
     'ch2_rent_window': dict(name='租攤窗口', speaker='window_clerk', kind=O, rig='ch2_window_clerk', pose='sit', loop='look_down', facing=-1,

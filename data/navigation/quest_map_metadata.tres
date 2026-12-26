@@ -1790,8 +1790,16 @@ id = &"loading_banyan"
 target_level = "res://data/levels/ch2_market.tres"
 target_portal = &"market_banyan"
 prompt = "{interact} 回榕伯的攤子"
+localized_prompts = Dictionary[String, String]({
+"en": "{interact} Go back to Old Banyan's stall",
+"ja": "{interact} 榕じいの屋台に戻る"
+})
 requires_flag = &"ch2_slip_returned"
 locked_text = "拉門從另一邊關著。"
+localized_locked_text = Dictionary[String, String]({
+"en": "The sliding door is shut from the other side.",
+"ja": "引き戸は向こう側から閉まっている。"
+})
 width = 32
 height = 68
 
@@ -2051,8 +2059,16 @@ id = &"market_banyan"
 target_level = "res://data/levels/ch2_loading.tres"
 target_portal = &"loading_banyan"
 prompt = "{interact} 從榕伯攤子後面去裝卸間"
+localized_prompts = Dictionary[String, String]({
+"en": "{interact} Go through the back of Old Banyan's stall to the loading bay",
+"ja": "{interact} 榕じいの屋台の裏から荷さばき場へ行く"
+})
 requires_flag = &"ch2_slip_returned"
 locked_text = "榕伯攤子後面的拉門關著。"
+localized_locked_text = Dictionary[String, String]({
+"en": "The sliding door behind Old Banyan's stall is shut.",
+"ja": "榕じいの屋台の裏の引き戸は閉まっている。"
+})
 width = 32
 height = 68
 
@@ -6675,9 +6691,9 @@ digests = Dictionary[String, String]({
 "res://data/levels/ch2_harbor_street.tres": "e5d9ea93bfd663414d667de535ac2177482e6c2c3f6444cea0586f2a0972366e",
 "res://data/levels/ch2_ledger_front.tres": "14ec4dd714afd70a1312744fed11fd1f1774c4f053bf5517fb85aa18cdede917",
 "res://data/levels/ch2_ledger_office.tres": "3f81cf9eec2b4f3fe906ef2776a88150d26538c59be4eeb4b1f153bdce00f097",
-"res://data/levels/ch2_loading.tres": "f1f84ba3ceac51c1c48ff33d7f4d3c7e8da763dc288c83fca0ff4c91d383a0b5",
+"res://data/levels/ch2_loading.tres": "4fb2c386f0668f0c2eb49d6373ee8a94b06a318e88738678e3d7aa1c14003900",
 "res://data/levels/ch2_lounge_front.tres": "c8cad2f5cf90796b1d67a8675b9a3a523a1d3b8699f52ad83f6fdff54e7c8cf3",
-"res://data/levels/ch2_market.tres": "1bd5c465a9c3ac3fc6741b22fc78e53d113f9f2bf3efc7e749071a296e67c688",
+"res://data/levels/ch2_market.tres": "5c0246551d4cedd6e5b25aab30cba903e58a2f05ac5dd6c1a0da79aa045e7271",
 "res://data/levels/ch2_market_gate.tres": "691fa63748244d3c6a20d7d525a722b41956d8ca19d8da09e7d75bb843994955",
 "res://data/levels/ch2_pawnshop.tres": "6e3374b0d5f67dac0b547c9f624a4022d200d61f90bb7c1fc4af8916421e7dc5",
 "res://data/levels/ch2_rooftop.tres": "66f28c29ec887c61181f2fe261d2f93004eaa089075a1e51ff970f42263501cc",
@@ -6778,7 +6794,7 @@ digests = Dictionary[String, String]({
 "res://data/npcs/ch2_street_worker.tres": "2da3af4119a5c859d8964beb5348517430b0725e135a7bcbb6340a404482b5cd",
 "res://data/npcs/ch2_terminal.tres": "57f2a19552b5ffe2864fa504251f9797402ccdc773ed6042bee0afd9dd55bd1a",
 "res://data/npcs/ch2_unsent_notices.tres": "86a1fad8baebcd5f3a1000f9c3e369646b165904031ad66b7d9373cba9150b0a",
-"res://data/npcs/ch2_vig.tres": "590336e479d12061560cf339d75f88e00df23f774eda16a7888c8d0d398c57bc",
+"res://data/npcs/ch2_vig.tres": "7589bcea1587190eb666c3d68a36287a5164ffae0e1191bc0b225f054568cd46",
 "res://data/npcs/ch2_xiaowei.tres": "2a354863cf3ccc99eb080f8565346dffd3647867cc52e284728f197be1595480",
 "res://data/npcs/ch3_branch_panel.tres": "22c10d8eb928f89a6721d04c345149dabea4236f4528fb98f470d753eb698c89",
 "res://data/npcs/ch3_clinic_cups.tres": "01e25946d923241303b1e82dc75ebc9c8031889daeeeab9fba0ad66abc2b8870",

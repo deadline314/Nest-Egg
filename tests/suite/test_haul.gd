@@ -89,6 +89,7 @@ func _test_kitchen() -> void:
 	check(_level._layout.cell(78, 21) == "#" and not dark[0] and dark[1], "the hood stops people but not light, and the floor above it still stops both")
 	var fires := _level.find_children("*", "VisibleOnScreenNotifier2D", true, false).filter(func(node: Node) -> bool: return node is PropFlame)
 	check(fires.size() == 1, "one stove is burning in the kitchen (%d)" % fires.size())
+	await end_level(_level)
 
 
 ## row 是地面那一列；不寫就用那一欄最低的地面。
