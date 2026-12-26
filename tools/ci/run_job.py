@@ -139,7 +139,7 @@ def main():
     if args.job != planning.STATIC_JOB and not Path(args.godot).is_file():
         parser.error("provide an existing engine with --godot or GODOT")
     # 套件的程序數等於核心數：多開只會互相搶，最長的那個套件反而更慢。
-    values = {"godot": args.godot, "out": str(out), "icon_python": os.environ.get("ICON_PYTHON", sys.executable),
+    values = {"godot": args.godot, "out": out.as_posix(), "icon_python": os.environ.get("ICON_PYTHON", sys.executable),
               "suites": ",".join(job["suites"]), "cores": str(cores)}
     checks.sort(key=lambda check: -times.get(check["name"], planning.DEFAULT_CHECK_SECONDS))
     started = time.monotonic()
