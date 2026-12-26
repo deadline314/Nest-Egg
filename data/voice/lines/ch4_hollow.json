@@ -290,6 +290,12 @@
   "ch4_atropos_unfinished": [
    ["ch4_atropos_unfinished_01","那邊還有一半沒清完。","あちらは、まだ半分片付いていません。","There's still half left to clear over there.",{"emotion":"angry","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
+  "ch4_b_atropos_dark": [
+   ["ch4_b_atropos_dark_01","她就死在妳面前，妳連看都不看一眼。","目の前で死んだんだよ。なのに、見もしないの？","She died right in front of you. You didn't even look.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch4_b_atropos_dark_02","那一份已經做完了。","あの分は、もう終わりました。","That one's done.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch4_b_atropos_dark_03","她叫鷺。","鷺っていうの。","Her name was Egret.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch4_b_atropos_dark_04","名單上只有編號。……還剩一份。","名簿にあるのは番号だけです。……あと一つ、残っています。","The list only has numbers. ...There's one left.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
   "ch4_t_arena_third_loss": [
    ["ch4_t_arena_third_loss_01","小鬼，妳先坐一下，喘口氣再上去。","お嬢、ちょっと座りな。ひと息ついてから上がればいい。","Sit down a minute, kid. Catch your breath before you go up.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch4_t_arena_third_loss_02","棠以前切蘿蔔，剩一小塊沒切完，她半夜還會爬起來切。","棠は昔、大根をひとかけ切り残すと、夜中に起きてまで切ってたよ。","When Linden cut radishes, if there was one little piece left, she'd get up in the middle of the night to finish it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]

@@ -6032,6 +6032,35 @@
     }
    ]
   },
+  "ch4_b_atropos_dark": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "rin",
+     "text": "她就死在妳面前，妳連看都不看一眼。",
+     "ja": "目の前で死んだんだよ。なのに、見もしないの？",
+     "en": "She died right in front of you. You didn't even look."
+    },
+    {
+     "speaker": "atropos",
+     "text": "那一份已經做完了。",
+     "ja": "あの分は、もう終わりました。",
+     "en": "That one's done."
+    },
+    {
+     "speaker": "rin",
+     "text": "她叫鷺。",
+     "ja": "鷺っていうの。",
+     "en": "Her name was Egret."
+    },
+    {
+     "speaker": "atropos",
+     "text": "名單上只有編號。……還剩一份。",
+     "ja": "名簿にあるのは番号だけです。……あと一つ、残っています。",
+     "en": "The list only has numbers. ...There's one left."
+    }
+   ]
+  },
   "ch4_t_arena_third_loss": {
    "mode": "radio",
    "lines": [

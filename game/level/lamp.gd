@@ -426,13 +426,19 @@ static func nearest(point: Vector2, reach: float) -> Lamp:
 	return best
 
 
-## 從 low 到 high 之間還亮著、離 x 最遠的那一盞切掉；沒有就回傳 null。
-static func cut_farthest(x: float, low: float, high: float) -> Lamp:
+## 從 low 到 high 之間還亮著、離 x 最遠的那一盞；沒有就回傳 null。
+static func farthest_lit(x: float, low: float, high: float) -> Lamp:
 	var far: Lamp = null
 	for lamp in _all:
 		if is_instance_valid(lamp) and not lamp.dead and not lamp.shot_out and not lamp.cut and lamp._gate > 0.0 and lamp.global_position.x >= low and lamp.global_position.x <= high \
 				and (far == null or absf(lamp.global_position.x - x) > absf(far.global_position.x - x)):
 			far = lamp
+	return far
+
+
+## 把那一盞切掉。
+static func cut_farthest(x: float, low: float, high: float) -> Lamp:
+	var far := farthest_lit(x, low, high)
 	if far != null:
 		far.cut = true
 	return far

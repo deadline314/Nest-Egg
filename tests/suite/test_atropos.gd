@@ -308,8 +308,19 @@ func _test_handoff_and_dark() -> void:
 	check(_boss.fsm.is_in(&"yanked"), "the last one is shown before anything else happens")
 	check(await _until(func() -> bool: return GameState.has_flag(AtroposBoss.MIDPOINT), 240), "then she stops and the talk at the railing may begin")
 	check(await _until(func() -> bool: return GameState.has_flag(AtroposBoss.DEPARTED) and _boss.phase == 1, 1200), "after Egret has gone the second half starts")
+	Story.auto_skip = false  # 這一段要說話（ST-98）
 	check(await _until(func() -> bool: return _boss.beat() != null, 300) and not _boss._dark, "she cuts the lamps before it goes dark")
-	check(await _until(func() -> bool: return _boss.beat() == null, 400) and _boss._opening == &"duel" and not _boss.line.active, "then she strings the wire, and the duel is her first move")
+	check(await _until(func() -> bool: return Story.bubbles_showing(), 120) and _boss._cut_lamps.is_empty(), "they talk before she touches a lamp (ST-98)")
+	check(await _until(func() -> bool: return not _boss._cut_lamps.is_empty(), 700) and not _boss._dark, "the lamps go out one by one")
+	check(await _until(func() -> bool: return _boss.line.active, 300), "then the wire is strung in the dark")
+	await physics_frames(2)
+	check(_boss.line._start.distance_to(_boss.hand_point(&"hand_front")) < 6.0 and _boss.line._foot.distance_to(_boss.hand_point(&"foot_front")) < 6.0,
+			"she holds the high wire and stands on the low one")
+	check(WorldLayers.MAP_BUBBLES > WorldLayers.IN_THE_DARK and WorldLayers.BLACKOUT > WorldLayers.WORLD_PROMPTS, "her words can be read in the dark")
+	var over: bool = await _until(func() -> bool: return _boss.beat() == null, 900)
+	check(not Story.bubbles_showing(), "nobody is still talking when the fight goes on")
+	Story.auto_skip = true
+	check(over and _boss._opening == &"duel" and not _boss.line.active, "then she strings the wire, and the duel is her first move")
 	EnemyEntrance.enabled = false
 	_boss._opening = &""
 	_boss._opening_slow = 1.0

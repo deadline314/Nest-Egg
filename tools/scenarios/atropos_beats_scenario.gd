@@ -31,6 +31,7 @@ func run() -> void:
 		GameState.set_flag(StringName(BossBeat.SAW % ["atropos", BossPattern.DEFAULT_SET, 1]))
 	boss.global_position.x = 1130.0
 	player.teleport_to(Vector2(960.0, 320.0))
+	AimInput.set_virtual_gamepad(player, true)
 	Input.action_press(&"aim_right")   # 她面對頭目，不然會照著滑鼠停的地方背對過去
 	boss.call(&"_wake")
 	await _record("idle", boss, 2.4)
@@ -39,6 +40,7 @@ func run() -> void:
 	await _record("hold", boss, 0.5)
 	GameState.set_flag(AtroposBoss.MIDPOINT, true)
 	GameState.set_flag(AtroposBoss.DEPARTED, true)
+	Story.auto_skip = false  # 停電前後要說話（ST-98）
 	await _record("dark", boss, 0.0)
 	Input.action_release(&"aim_right")
 	Story.auto_skip = false

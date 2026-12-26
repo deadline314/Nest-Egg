@@ -1062,5 +1062,25 @@
   "ja": "この方、毎週この曲なんですよね。",
   "en": "He asks for this one every week.",
   "note": "ST-90"
+ },
+ "她就死在妳面前，妳連看都不看一眼。": {
+  "ja": "目の前で死んだんだよ。なのに、見もしないの？",
+  "en": "She died right in front of you. You didn't even look.",
+  "note": "ST-98"
+ },
+ "那一份已經做完了。": {
+  "ja": "あの分は、もう終わりました。",
+  "en": "That one's done.",
+  "note": "ST-98"
+ },
+ "她叫鷺。": {
+  "ja": "鷺っていうの。",
+  "en": "Her name was Egret.",
+  "note": "ST-98"
+ },
+ "名單上只有編號。……還剩一份。": {
+  "ja": "名簿にあるのは番号だけです。……あと一つ、残っています。",
+  "en": "The list only has numbers. ...There's one left.",
+  "note": "ST-98"
  }
 }

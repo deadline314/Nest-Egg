@@ -40,6 +40,10 @@ const DUEL_NEAR := 150.0
 const DUEL_FAR := 260.0
 ## 工作廊兩端外面多遠的燈也算。
 const LAMP_MARGIN := 60.0
+## 她和凜中間往兩邊多遠以內的燈在畫面裡。
+const LAMP_REACH := 300.0
+## 切斷之後手上那一截線幾秒淡掉。
+const LAMP_WIRE_FADE := 0.25
 
 var frame: AtroposFrame
 var line: AtroposLine
@@ -72,6 +76,9 @@ var _dark := false
 var _cut_due := false
 ## 演出裡一盞一盞切掉的燈；打完亮回來。
 var _cut_lamps: Array[Lamp] = []
+## 她手上的線現在繃到哪一盞燈，切掉之後剩幾成還沒淡掉。
+var _wired_lamp: Lamp
+var _wire_left := 0.0
 var _bullets_pass := false
 var _ruler: Sprite2D
 var _visor: Sprite2D
@@ -271,16 +278,19 @@ func beat_point(point_name: StringName) -> Vector2:
 
 func _beat_cue(cue: StringName, settled: bool) -> void:
 	match cue:
+		&"lamp_wire":
+			if not settled:
+				_wire_lamp()
 		&"lamp_out":
 			if not settled:
-				_cut_farthest_lamp()
+				_cut_wired_lamp()
 		&"all_dark":
 			_lights_out()
 		&"line_high":
 			if settled:
 				return
 			line.cast(AtroposLine.Shape.HIGH, hand_point(&"hand_front"), Vector2(_line_end(), _floor))
-			line.follow(hand_point(&"hand_front"), 0.0)
+			_hold_line()
 			line.show_sweep()
 			Sfx.play(&"atropos_line_dark", 0.0, 0.0, 1)
 		&"line_low":
@@ -291,24 +301,36 @@ func _beat_cue(cue: StringName, settled: bool) -> void:
 			Sfx.play(&"atropos_line_release", -6.0, 0.04, 1, 0.8)
 
 
+func _hold_line() -> void:
+	line.hold(hand_point(&"hand_front"), hand_point(&"foot_front"))
+
+
 ## 拉到凜的另一邊，和決鬥時一樣。
 func _line_end() -> float:
 	var target := _target()
 	return clampf((target.global_position.x if target != null else global_position.x + facing * 160.0) + facing * 70.0, _low, _high)
 
 
-## 工作廊上還亮著、離凜最遠的那一盞。
-func _cut_farthest_lamp() -> void:
+## 畫面裡還亮著、離凜最遠的那一盞：她手上的線先繃到那裡，看得出是她要切的（ST-98）。
+func _wire_lamp() -> void:
 	var target := _target()
-	var lamp := Lamp.cut_farthest(target.global_position.x if target != null else global_position.x, _low - LAMP_MARGIN, _high + LAMP_MARGIN)
-	if lamp == null:
+	var rin_x := target.global_position.x if target != null else global_position.x
+	var middle := (rin_x + global_position.x) * 0.5
+	_wired_lamp = Lamp.farthest_lit(rin_x, maxf(_low - LAMP_MARGIN, middle - LAMP_REACH), minf(_high + LAMP_MARGIN, middle + LAMP_REACH))
+	_wire_left = 1.0
+
+
+func _cut_wired_lamp() -> void:
+	if not is_instance_valid(_wired_lamp):
 		return
-	_cut_lamps.append(lamp)
+	_wired_lamp.cut = true
+	_cut_lamps.append(_wired_lamp)
 	Sfx.play(&"atropos_lamp_cut", 0.0, 0.05, 1)
 
 
 func _on_beat_ended(told: Dictionary) -> void:
 	line.stow()
+	_wired_lamp = null
 	super._on_beat_ended(told)
 
 
@@ -860,6 +882,8 @@ func _current_pose() -> StringName:
 func _update_rig_action() -> void:
 	super._update_rig_action()
 	if entrance != null and entrance.playing:
+		if line.active:
+			_hold_line()
 		return
 	if _sway_left > 0.0:
 		_rig_input.action_t = 1.0 - _sway_left / SWAY_TIME
@@ -889,6 +913,12 @@ func _show_open_parts() -> void:
 
 ## 她手上拉著的那一段線。
 func _draw_custom() -> void:
+	if is_instance_valid(_wired_lamp):
+		if _wired_lamp.cut:
+			_wire_left = move_toward(_wire_left, 0.0, get_process_delta_time() / LAMP_WIRE_FADE)
+		if _wire_left > 0.0:
+			AtroposFrame.paint_wire(self, to_local(hand_point(&"hand_front")), to_local(_wired_lamp.global_position), 0.3, 1.0 if _wired_lamp.cut else 0.3, 0.8, _wire_left,
+					_anim_time, _hand_points, _hand_ghost, _hand_shine, _hand_dim)
 	if frame == null or not frame.is_taut() or fsm.is_in(&"work_hold"):
 		return
 	var near := frame.nails[0] if absf(frame.nails[0].global_position.x - global_position.x) < absf(frame.nails[1].global_position.x - global_position.x) else frame.nails[1]

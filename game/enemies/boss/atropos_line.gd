@@ -18,6 +18,7 @@ var nail: AtroposNail
 var active := false
 
 var _start := Vector2.ZERO
+var _foot := Vector2.ZERO
 var _charge := 0.0
 var _anim := 0.0
 var _pluck := 0.0
@@ -64,6 +65,12 @@ func follow(from: Vector2, charge: float) -> void:
 	_charge = charge
 
 
+## 演出時線要真的在她身上：高的那條拉在手裡，低的那條踩在腳下。
+func hold(hand: Vector2, foot: Vector2) -> void:
+	_start = hand
+	_foot = foot
+
+
 ## 一片黑裡只有一道光順著線滑過去，看得出線有多高。
 func show_sweep() -> void:
 	_sweep = 0.0
@@ -102,7 +109,7 @@ func _draw() -> void:
 		var to := nail.global_position + Vector2(0.0, -height)
 		if _sweep >= 0.0:
 			var latest: bool = height == (HEIGHTS[shape] as Array)[-1]
-			var from := Vector2(_start.x, nail.global_position.y - height)
+			var from := _start if height == (HEIGHTS[Shape.HIGH] as Array)[0] else _foot
 			AtroposFrame.paint_wire(self, from, to, 1.0, _pluck if latest else 0.25, 0.25, 0.6, _anim + height, _points, _ghost, _shine, _dim)
 			if latest and _sweep <= 1.0:
 				# 沿著垂下來的線走，前端最亮、往後淡掉。

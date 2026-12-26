@@ -6287,6 +6287,85 @@
         }
       ]
     },
+    "atropos.tug": {
+      "duration": 0.5,
+      "skip_ik": true,
+      "blend": 14,
+      "keys": [
+        {
+          "t": 0,
+          "bones": {
+            "arm_front_upper": -0.95,
+            "arm_front_lower": -0.85,
+            "hand_front": 1.4,
+            "arm_back_upper": -0.27,
+            "arm_back_lower": -0.32,
+            "hand_back": 1.4,
+            "chest": 0.03,
+            "head": 0.0
+          },
+          "hip_y": 0,
+          "hip_x": 0
+        },
+        {
+          "t": 0.45,
+          "bones": {
+            "arm_front_upper": -1.0,
+            "arm_front_lower": -0.95,
+            "hand_front": 1.4,
+            "arm_back_upper": -0.27,
+            "arm_back_lower": -0.32,
+            "hand_back": 1.4,
+            "chest": 0.04,
+            "head": 0.0
+          },
+          "hip_y": 0,
+          "hip_x": 0.3
+        },
+        {
+          "t": 0.7,
+          "bones": {
+            "arm_front_upper": -0.12,
+            "arm_front_lower": -1.25,
+            "hand_front": 1.4,
+            "arm_back_upper": -0.27,
+            "arm_back_lower": -0.32,
+            "hand_back": 1.4,
+            "chest": -0.1,
+            "head": 0.04,
+            "leg_front_upper": -0.34,
+            "leg_front_lower": 0.42,
+            "foot_front": -0.08,
+            "leg_back_upper": 0.2,
+            "leg_back_lower": 0.36,
+            "foot_back": -0.45
+          },
+          "hip_y": 1.4,
+          "hip_x": -1.4
+        },
+        {
+          "t": 1,
+          "bones": {
+            "arm_front_upper": -0.05,
+            "arm_front_lower": -1.05,
+            "hand_front": 1.4,
+            "arm_back_upper": -0.27,
+            "arm_back_lower": -0.32,
+            "hand_back": 1.4,
+            "chest": -0.07,
+            "head": 0.03,
+            "leg_front_upper": -0.34,
+            "leg_front_lower": 0.42,
+            "foot_front": -0.08,
+            "leg_back_upper": 0.2,
+            "leg_back_lower": 0.36,
+            "foot_back": -0.45
+          },
+          "hip_y": 1.2,
+          "hip_x": -1.1
+        }
+      ]
+    },
     "atropos.check": {
       "duration": 0.55,
       "skip_ik": true,

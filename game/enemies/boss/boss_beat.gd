@@ -279,7 +279,8 @@ func _subject(camera: LevelCamera, names: String) -> Vector2:
 	var parts := names.split("+")
 	var sum := Vector2.ZERO
 	for part in parts:
-		var at := camera.dialogue_point(_player_x(), _post.y) if part == RIN else enemy._center() if part == BOSS else _boss().beat_point(StringName(part))
+		# 只看她：停在演完交還的那一點，鏡頭才不會在最後一刻甩過去（ST-98）。
+		var at := (camera.rest_point() if parts.size() == 1 else camera.dialogue_point(_player_x(), _post.y)) if part == RIN else enemy._center() if part == BOSS else _boss().beat_point(StringName(part))
 		if not at.is_finite():
 			RigLibrary.report_once("boss_beat:%s:%s" % [enemy.data.id, part], "[BossBeat] %s 沒有叫「%s」的東西可以看，鏡頭留在牠身上" % [enemy.data.id, part])
 			at = enemy._center()

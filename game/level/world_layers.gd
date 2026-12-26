@@ -65,8 +65,8 @@ const WORLD_PROMPTS := CHARACTERS_TOP + 20
 const MAP_BUBBLES := CHARACTERS_TOP + 30
 ## 世界裡最上面的圖層；光源的 z 範圍要涵蓋到這裡（LightKit）。
 const WORLD_TOP := MAP_BUBBLES
-## 換階段演到一片黑（BossBeat）：黑幕蓋住整個場景，黑裡看得到的東西（眼睛、線）在它前面。
-const BLACKOUT := WORLD_TOP + 1
+## 換階段演到一片黑（BossBeat）：黑幕蓋住整個場景，黑裡看得到的東西（眼睛、線）在它前面；說話的字還要再前面（ST-98）。
+const BLACKOUT := WORLD_PROMPTS + 5
 const IN_THE_DARK := BLACKOUT + 1
 
 

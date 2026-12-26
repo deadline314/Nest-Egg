@@ -16,6 +16,7 @@ LOSSES = "ch4_atropos_losses"           # 輸給裁幾次（章節的 cause_coun
 CAUSE = "atropos_"                      # 她每一種傷害的來源名稱都這樣開頭
 THIRD = 3
 UNFINISHED = "ch4_atropos_unfinished"   # data/bosses/atropos.json 的 hooks.unfinished_scene
+DARK_TALK = "ch4_b_atropos_dark"   # data/bosses/atropos.json 第二階段 beat 的 talk
 FLAG_DEFAULTS = {LOSSES: 0}
 WITH_EGRET, ALONE = "ch4_t_arena_third_loss", "ch4_t_arena_third_loss_alone"
 
@@ -67,6 +68,12 @@ def install(source, dispatch) -> None:
     source.speakers["atropos"] = {"name": "裁", "name_en": "Atropos", "name_ja": "裁", "color": "#e4bd91",
                                   "portrait": "res://art/portraits/atropos.png"}
     source.add(UNFINISHED, "10", (("atropos", "那邊還有一半沒清完。"),), mode="bubbles")
+    # 停電那一段說的話（ST-98）。
+    source.add(DARK_TALK, "10", (
+        ("rin", "她就死在妳面前，妳連看都不看一眼。"),
+        ("atropos", "那一份已經做完了。"),
+        ("rin", "她叫鷺。"),
+        ("atropos", "名單上只有編號。……還剩一份。")), mode="bubbles")
 
     source.add(WITH_EGRET, "10", (
         ("egret", "小鬼，妳先坐一下，喘口氣再上去。"),
