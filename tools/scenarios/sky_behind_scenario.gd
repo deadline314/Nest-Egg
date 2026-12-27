@@ -25,6 +25,7 @@ func run() -> void:
 	await settle(30)
 	player = level.player
 	player.health.setup(999, 0.0)
+	player.set_physics_process(false)   # 掃到缺口時不會掉下去摔死
 	level.hud.visible = false
 	level._next_story_trigger = level._layout.story_triggers.size()
 	await clear_enemies()

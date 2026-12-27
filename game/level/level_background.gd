@@ -46,6 +46,8 @@ static var _white_texture: ImageTexture
 
 ## 白天的室外（主題的 daytime）：遠方的巨塔換白天的配色。要在加入場景樹之前指定。
 var daytime := false
+## 天空自己就畫完整了（主題的 open_sky）：不加天穹巨塔、探照燈和車流。要在加入場景樹之前指定。
+var open_sky := false
 ## 地圖上被牆與地面蓋住的範圍（關卡在牆蓋好之後交進來）；null＝不裁，整張都畫。
 var cover: OpaqueCover:
 	set(value):
@@ -66,17 +68,19 @@ func _ready() -> void:
 	_add_photo_sky()
 	if _sky_flash == null:
 		_add_sky_flash_glow(sky_layer)
-	var arcology := _Arcology.new()
-	arcology.daytime = daytime
-	_add_layer(0.03, arcology, false)
-	_add_layer(0.05, _Searchlights.new(), false)
+	if not open_sky:
+		var arcology := _Arcology.new()
+		arcology.daytime = daytime
+		_add_layer(0.03, arcology, false)
+		_add_layer(0.05, _Searchlights.new(), false)
 	if backdrop.is_empty():
 		_add_layer(TRAFFIC_SCROLL, _Traffic.new(), true)
 		_add_layer(0.1, _Skyline.new(11, Palette.CITY_FAR, 150.0, 260.0, 26.0, 0.55, 0.0), true)
 		_add_layer(0.24, _Skyline.new(23, Palette.CITY_MID, 80.0, 200.0, 40.0, 0.35, 0.5), true)
 		_add_layer(0.38, _Skyline.new(37, Palette.CITY_NEAR, 40.0, 120.0, 60.0, 0.15, 0.25), true)
 		return
-	_add_layer(TRAFFIC_SCROLL, _Traffic.new(), true)
+	if not open_sky:
+		_add_layer(TRAFFIC_SCROLL, _Traffic.new(), true)
 	for layer in backdrop:
 		_add_textured_layer(layer)
 	Settings.display_changed.connect(_refresh_haze)

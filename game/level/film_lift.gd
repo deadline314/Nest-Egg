@@ -17,18 +17,20 @@ const LIFT := Vector2(84.0, 112.0)
 const LIFT_FLOOR := 102.0                  ## 廂底在圖上多低
 const WALL_SIZE := Vector2(64.0, 72.0)
 const WALL_ORDER: Array[int] = [0, 2, 3, 1, 4, 3, 0, 4, 2]
-const SEA := Vector2(512.0, 160.0)
+const CLOUD := "glass_edge_bank_near"     ## 和關卡腳下的雲海同一張
+const SEA := Vector2(964.0, 160.0)
+const CLOUD_BODY := Color(0.27, 0.33, 0.43)  ## 那張雲最底下的顏色
 ## 雲從底到頂疊幾層；同一層左右錯開，看不出是同一張圖。
-const DECKS := 12
+const DECKS := 26
 const DECK_SPEED := 1.25
-## 雲頂的三片雲海：[離地多高, 跟著電梯往下退多快, 左右錯開, 縮放]
-const SEAS: Array = [[62.0, 0.42, 90.0, 0.62], [66.0, 0.5, 300.0, 0.85], [70.0, 0.62, 0.0, 1.2]]
-const DARK_CLOUD := Color(0.26, 0.285, 0.32)
-const PALE_CLOUD := Color(0.62, 0.6, 0.58)
-const SUNNY := Color(0.98, 0.7, 0.5)
+## 雲頂的幾片雲海：[離地多高, 跟著電梯往下退多快, 左右錯開, 縮放]
+const SEAS: Array = [[62.0, 0.42, 90.0, 0.62], [66.0, 0.5, 300.0, 0.85], [70.0, 0.62, 0.0, 1.2], [150.0, 0.76, 420.0, 1.1], [235.0, 0.9, 760.0, 1.2], [320.0, 1.05, 180.0, 1.3]]
+const DARK_CLOUD := Color(0.3, 0.33, 0.37)
+const PALE_CLOUD := Color(0.8, 0.78, 0.76)
+const SUNNY := Color(1.04, 0.95, 0.88)
 const RAIN_SKY := Color(0.17, 0.2, 0.225)
 const HER_IN_RAIN := Color(0.62, 0.7, 0.86)
-const SUN_IN_SKY := Vector2(0.479, 0.273)  ## 太陽在天空那張圖的哪裡
+const SUN_IN_SKY := Vector2(0.258, 0.337)  ## 太陽在天空那張圖的哪裡
 const SLAB_UNDER := 384.0                  ## 平台的底面（關卡最下緣）
 const PIER := Rect2(436.0, 398.0, 128.0, 1000.0)
 ## 全部排在關卡的牆後面：電梯上到平台時，自然被地板和牆擋住。
@@ -83,9 +85,9 @@ static func attach(level: Level, spec: Dictionary, portal: Portal) -> FilmLift:
 
 func _ready() -> void:
 	_left = _level.player.global_position.x - LIFT.x * 0.5
-	for picture: String in ["cloud_sea", "lift_back", "lift_front"]:
+	for picture: String in ["lift_back", "lift_front"]:
 		_art[picture] = LitTextures.load_texture(ART + picture + ".png")
-	for picture: String in ["sky_haze", "far_skyline_steel", "mid_buildings_steel"]:
+	for picture: String in ["sky_haze", "far_skyline_steel", "mid_buildings_steel", CLOUD]:
 		_art[picture] = LitTextures.load_texture(BACKDROP + picture + ".webp")
 	for i in 5:
 		_art[i] = LitTextures.load_texture(WALL % i)
@@ -218,7 +220,7 @@ func _city(on: Node2D, picture: String, bottom: float, tint: Color, from: float)
 		on.draw_texture_rect(city, Rect2(Vector2(-from, bottom - size.y), size), false, tint)
 
 
-## 一層層雲往下過去：每一層都是實心的，蓋住它下面的東西，直到雲底為止。雲頂那三片退得慢，最後變成腳下的雲海。
+## 一層層雲往下過去：每一層都是實心的，蓋住它下面的東西，直到雲底為止。雲頂那幾片退得慢，最後變成腳下的雲海。
 func _draw_clouds(on: Node2D) -> void:
 	var low: float = _spec["cloud"][0]
 	var high: float = _spec["cloud"][1]
@@ -242,12 +244,12 @@ func _deck(on: Node2D, top: float, under: float, tint: Color, shift: float, size
 	if solid > VIEW.position.y:
 		var x := VIEW.position.x - fposmod(shift + _time * 5.0, tile.x)
 		while x < VIEW.end.x:
-			on.draw_texture_rect(_art["cloud_sea"], Rect2(x, top, tile.x + 0.5, tile.y), false, tint)
+			on.draw_texture_rect(_art[CLOUD], Rect2(x, top, tile.x + 0.5, tile.y), false, tint)
 			x += tile.x
 	var fill := Rect2(VIEW.position.x, maxf(solid, VIEW.position.y), VIEW.size.x, 0.0)
 	fill.end.y = minf(VIEW.end.y, under)
 	if fill.size.y > 0.0:
-		on.draw_rect(fill, Color(0.651, 0.698, 0.78) * tint)
+		on.draw_rect(fill, CLOUD_BODY * tint)
 
 
 ## 雲底：同一條雲倒過來。
@@ -257,7 +259,7 @@ func _bottom(on: Node2D, under: float) -> void:
 	var x := VIEW.position.x - 200.0
 	while x < VIEW.end.x:
 		on.draw_set_transform(Vector2(x, under + 60.0), 0.0, Vector2(1.0, -1.0))
-		on.draw_texture_rect(_art["cloud_sea"], Rect2(0.0, 0.0, SEA.x + 0.5, SEA.y), false, tint)
+		on.draw_texture_rect(_art[CLOUD], Rect2(0.0, 0.0, SEA.x + 0.5, SEA.y), false, tint)
 		x += SEA.x
 	on.draw_set_transform(Vector2.ZERO)
 
@@ -309,11 +311,6 @@ func _draw_front() -> void:
 	_front.draw_texture_rect(_art["lift_front"], Rect2(Vector2(_left, FLOOR - LIFT_FLOOR), LIFT), false)
 	if _through() <= 0.0:
 		_rain_on(_front, 500, 26, 1.5, Color(0.72, 0.82, 0.94, 0.34))
-	elif _through() < 1.0:   # 雲絲貼著玻璃刷過去
-		for i in 7:
-			var y := fposmod(_height * 1.7 + i * 97.0, VIEW.size.y + 80.0) + VIEW.position.y - 40.0
-			var wide := 180.0 + 70.0 * float(i % 3)
-			_front.draw_texture_rect(LightKit.soft_texture(), Rect2(-40.0 + float((i * 173) % 560), y, wide, 34.0), false, Color(DARK_CLOUD.lerp(PALE_CLOUD, _through()) * 1.15, 0.34))
 
 
 ## 雨絲：電梯往上走，看起來落得更快、更直。

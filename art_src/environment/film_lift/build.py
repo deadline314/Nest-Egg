@@ -1,52 +1,18 @@
-"""玻璃邊緣進場短片（NE-638）：雲海（左右接得起來的一條）與玻璃電梯廂（人後面一片、人前面一片）。都沒有字。
-python art_src/environment/film_lift/build.py  → art/environment/scene_props/film/cloud_sea.png、lift_back.png、lift_front.png
+"""玻璃邊緣進場短片（NE-638）：玻璃電梯廂（人後面一片、人前面一片）。都沒有字。
+python art_src/environment/film_lift/build.py  → art/environment/scene_props/film/lift_back.png、lift_front.png
 """
-import math
 import random
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw
 
 OUT = Path(__file__).resolve().parents[3] / "art/environment/scene_props/film"
 OVER = 3
-SEA = (1024, 320)
 LIFT = (336, 448)   # 遊戲裡 84×112
 LINE = (15, 16, 21)
 STEEL = (44, 51, 62)
 EDGE = (112, 126, 142)
 RUST = (150, 72, 36)
-
-
-def sea():
-    """雲頂一團一團疊起來：每團上面受光、下面是影，左右邊緣接得起來。底下整片實心，遊戲裡往下接同一個顏色。"""
-    rng = random.Random(638)
-    w, h = SEA[0] * OVER, SEA[1] * OVER
-    image = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    draw = ImageDraw.Draw(image)
-    rows = [(0.34, 0.20, (255, 255, 255), (205, 213, 226)), (0.50, 0.17, (236, 240, 247), (184, 194, 212)), (0.70, 0.15, (214, 221, 233), (166, 178, 199))]
-    for level, size, lit, dark in rows:
-        base = h * level
-        puffs = []
-        x = 0.0
-        while x < w:
-            swell = 0.55 + 0.45 * math.sin(x / w * math.tau * 2 + level * 9) * math.sin(x / w * math.tau * 3 + 1.3)
-            r = h * size * rng.uniform(0.55, 1.0) * (0.6 + 0.7 * swell)
-            puffs.append((x, base - r * rng.uniform(0.1, 0.5) * swell, r))
-            x += r * rng.uniform(0.55, 0.95)
-        draw.rectangle([0, base, w, h], fill=dark)
-        for shift in (-w, 0, w):
-            for px, py, r in puffs:
-                draw.ellipse([px + shift - r, py - r * 0.92, px + shift + r, py + r * 0.92], fill=lit)
-        # 影子：同一團往右下移，留下左上的亮面
-        for shift in (-w, 0, w):
-            for px, py, r in puffs:
-                k = r * 0.9
-                draw.ellipse([px + shift - k + r * 0.16, py - k * 0.8 + r * 0.5, px + shift + k + r * 0.16, py + k + r * 0.5], fill=dark)
-        for shift in (-w, 0, w):
-            for px, py, r in puffs:
-                a = 200 + (px * 7 % 50)
-                draw.arc([px + shift - r * 0.72, py - r * 0.66, px + shift + r * 0.72, py + r * 0.66], a, a + 38 + (px * 3 % 30), fill=dark, width=max(3, int(r * 0.05)))
-    return image.resize(SEA, Image.LANCZOS)
 
 
 def bar(draw, box, fill=STEEL, light=EDGE, side="left"):
@@ -122,7 +88,6 @@ def lift():
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    sea().save(OUT / "cloud_sea.png")
     for name, picture in zip(("lift_back", "lift_front"), lift()):
         picture.save(OUT / f"{name}.png")
 

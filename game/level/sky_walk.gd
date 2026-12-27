@@ -5,8 +5,9 @@ extends Node2D
 ## 陣風一段一段的：先是風向袋飄起來、雲變快（omen 秒），接著才真的吹（blow 秒），每 every 秒一次。蹲低就吹不動。
 
 const TILE := 16.0
-const CLOUD := "res://art/environment/scene_props/film/cloud_sea.png"
-const SEA := Vector2(512.0, 160.0)
+const CLOUD := "res://art/environment/backdrop/glass_edge_bank_near.webp"
+const UNDER := "res://art/environment/backdrop/glass_edge_bank_under.webp"
+const SEA := Vector2(512.0, 85.0)
 const DECK := "glass_walk"
 const STEEL := Color("#4d545c")
 const LIT := Color("#d9b48a")
@@ -17,10 +18,12 @@ const PALE := Color("#c9b79f")
 ## 風向袋分幾節。
 const SOCK := 9
 ## 雲海由遠到近：[比 clouds 高多少, 顏色, 縮放, 每秒飄多少]
-const DECKS: Array = [[-26.0, Color(0.7, 0.58, 0.53), 0.6, 5.0], [-10.0, Color(0.87, 0.69, 0.56), 0.85, 9.0]]
+const DECKS: Array = [[-34.0, Color(1.3, 1.5, 1.86), 0.9, 5.0]]
 ## 最前面那一層在人的前面，整張地圖底下都有：人掉進雲裡就看不見了。
-const FRONT: Array = [14.0, Color(1.0, 0.8, 0.62), 1.1, 15.0]
-const CLOUD_BODY := Color(0.651, 0.698, 0.78)
+const FRONT: Array = [2.0, Color(1.38, 1.62, 2.04), 1.25, 15.0]
+const DEEP_ROWS := 5
+const DEEP_STEP := 52.0
+const UNDER_DROP := 56.0
 ## 平常的微風；有預兆時風向袋飄到幾成。
 const BREEZE := 0.16
 const OMEN := 0.62
@@ -39,6 +42,7 @@ var _level: Level
 var _span := Vector2.ZERO
 var _decks: Array[Rect2] = []
 var _cloud: Texture2D
+var _under: Texture2D
 var _sea: Node2D
 var _front: Node2D
 var _air: Node2D
@@ -100,6 +104,7 @@ func _ready() -> void:
 	if _decks.is_empty():
 		push_error("[SkyWalk] %s 沒有 %s，步道只剩桅杆" % [_level.data.id, DECK])
 	_cloud = LitTextures.load_texture(CLOUD)
+	_under = LitTextures.load_texture(UNDER)
 	_sea = _layer(WorldLayers.BACK_WALL, _draw_sea)
 	_front = _layer(WorldLayers.ABOVE_CHARACTERS, _draw_front)
 	_air = _layer(WorldLayers.ABOVE_CHARACTERS, _draw_air)
@@ -209,22 +214,30 @@ func _draw_sea(on: Node2D) -> void:
 
 
 func _draw_front(on: Node2D) -> void:
+	_clouds(on, FRONT, _span.x, _span.y)
+	# 進場短片搭電梯從底下上來，才看得到雲有多寬多厚：左右補滿，往下疊幾層，最底下一層是雲底。
+	var here := _level.camera.get_screen_center_position().y if _level.camera != null else 0.0
+	var tint := Color(FRONT[1], smoothstep(350.0, 400.0, here))
+	if tint.a <= 0.0:
+		return
 	var right := float(_level._layout.width) * TILE
-	_clouds(on, FRONT, 0.0, right)
-	var body := float(_spec["clouds"]) * TILE + float(FRONT[0]) + SEA.y * float(FRONT[2]) - 2.0
-	on.draw_rect(Rect2(0.0, body, right, 200.0), CLOUD_BODY * (FRONT[1] as Color))
+	_clouds(on, [FRONT[0], tint, FRONT[2], FRONT[3]], 0.0, _span.x)
+	_clouds(on, [FRONT[0], tint, FRONT[2], FRONT[3]], _span.y, right)
+	for i in range(1, DEEP_ROWS):
+		_clouds(on, [float(FRONT[0]) + i * DEEP_STEP, tint, FRONT[2], float(FRONT[3]) + i * 3.0], 0.0, right)
+	_clouds(on, [float(FRONT[0]) + (DEEP_ROWS - 1) * DEEP_STEP + UNDER_DROP, tint, FRONT[2], FRONT[3]], 0.0, right, _under)
 
 
-func _clouds(on: Node2D, deck: Array, left: float, right: float) -> void:
+func _clouds(on: Node2D, deck: Array, left: float, right: float, art := _cloud) -> void:
 	var size := SEA * float(deck[2])
 	var y := float(_spec["clouds"]) * TILE + float(deck[0])
-	var pixels := _cloud.get_size()
-	var x := left - fposmod(-_drift * float(deck[3]), size.x)
+	var pixels := art.get_size()
+	var x := left - fposmod(-_drift * float(deck[3]) + float(deck[0]) * 3.7, size.x)   # 每一層錯開，同一朵雲不會排成一直線
 	while x < right:
 		var from := maxf(x, left)
 		var to := minf(x + size.x, right)
 		if to > from:
-			on.draw_texture_rect_region(_cloud, Rect2(from, y, to - from, size.y), Rect2((from - x) / size.x * pixels.x, 0.0, (to - from) / size.x * pixels.x, pixels.y), deck[1])
+			on.draw_texture_rect_region(art, Rect2(from, y, to - from, size.y), Rect2((from - x) / size.x * pixels.x, 0.0, (to - from) / size.x * pixels.x, pixels.y), deck[1])
 		x += size.x
 
 

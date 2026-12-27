@@ -500,7 +500,20 @@ def build_glass_edge():
         a.lamp(x, 7)
     a.zone(0, 'sunlit_edge')
     # 主光（BG-67）：立面上方偏左的午後太陽，光柱往右下斜照到地上的光斑一帶。其他區段照這份當樣板。
-    a.sky_at = (-730.0, 453.0)   # 太陽露在高塔左邊，進場短片一路看著同一顆（NE-638）
+    # 天空、五座塔和兩排雲是照這裡畫的（NE-708）；太陽在步道左邊，進場短片一路看著同一顆（NE-638）。
+    tower = lambda name, x, bottom, scroll, shrink, width, tint: ('glass_edge_tower_' + name, {
+        'landmark': 'true', 'landmark_x': x, 'bottom_y': bottom, 'scroll_scale': scroll, 'texture_scale': shrink, 'source_width': width, 'tint': f'Color({tint}, 1)'})
+    bank = lambda name, bottom, scroll, drift, tint: ('glass_edge_bank_' + name, {
+        'bottom_y': bottom, 'scroll_scale': scroll, 'texture_scale': 4, 'source_width': 2560, 'drift': drift, 'tint': f'Color({tint}, 1)'})
+    a.open_sky = [
+        ('glass_edge_sky', {'landmark_x': 51.0, 'bottom_y': 290.7, 'scroll_scale': 0.03, 'texture_scale': 3, 'source_width': 2048, 'tint': 'Color(1.02, 1.12, 1.3, 1)'}),
+        tower('mast', 250.0, 232.0, 0.05, 8, 180, '1.2, 1.16, 1.2'),
+        tower('lean', 150.0, 238.0, 0.09, 6, 276, '1.1, 1.14, 1.26'),
+        tower('twin', 372.0, 240.0, 0.12, 5, 240, '1.05, 1.14, 1.34'),
+        bank('mid', 280.0, 0.15, 0.8, '1.06, 1.14, 1.3'),
+        tower('cooling', 540.0, 252.0, 0.2, 4, 224, '1.02, 1.12, 1.34'),
+        tower('slender', 262.0, 262.0, 0.24, 4, 284, '1.0, 1.12, 1.34'),
+        bank('near', 306.0, 0.3, 1.6, '1.02, 1.14, 1.36')]
     a.map_extra = {'fixture_tint': [1.0, 0.76, 0.55], 'key_light': {
         'x': 17, 'y': 12, 'color': [1.0, 0.68, 0.4], 'energy': 0.8, 'light_radius': 700,
         'halo_radius': 320, 'halo_alpha': 0.16, 'front_wash': 0.08,

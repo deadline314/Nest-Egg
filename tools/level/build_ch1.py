@@ -1879,7 +1879,12 @@ def write_theme(area, theme_key):
                                     f'ground = {row(ground)}', f'floors = Array[PackedInt32Array]([{", ".join(row(f) for f in floors)}])', f'cap = {row(cap)}'] + [f'below = {index}' for index in below]))   # below：樓梯底下看得到的牆用哪一張
     layers = []
     # 一區可以有自己的背景層（area.backdrop，NE-462 室外背景試點：公眾攤道拿掉遠處的電線桿剪影），沒寫就用共用的三層。
-    for tex, scroll, bottom, source_width in (getattr(area, 'backdrop', None) or BACKDROP):
+    # 自己畫完整的天空與遠景（area.open_sky，NE-708）：[(貼圖, {欄位: 值}), ...]，第一張是天空，其餘由遠到近；不用共用的樓和程式畫的巨塔。
+    open_sky = getattr(area, 'open_sky', None) or []
+    painted = [w.sub([f'script = ExtResource("{layer_script}")', f'texture = "res://art/environment/backdrop/{tex}.webp"', 'haze = 0.0']
+                     + [f'{key} = {value}' for key, value in fields.items()]) for tex, fields in open_sky]
+    layers += painted[1:]
+    for tex, scroll, bottom, source_width in () if open_sky else (getattr(area, 'backdrop', None) or BACKDROP):
         ext = 'png' if tex == 'near_foreground' else 'webp'
         extra = ['tint = Color(1.3, 1.3, 1.4, 1)', 'texture_scale = 4'] if ext == 'webp' else []
         # 這一層前面的冷霧（area.backdrop_haze，{貼圖: 濃度 0～1}，BG-140）：前一排的輪廓從亮起來的霧前面浮出來。沒寫就依遠近自動。
@@ -1892,11 +1897,9 @@ def write_theme(area, theme_key):
         layers.insert(1 if behind else 2, w.sub([f'script = ExtResource("{layer_script}")', f'texture = "{tex}"', 'landmark = true', f'landmark_x = {x}', 'haze = 0.0',
                                 f'scroll_scale = {scroll}', f'bottom_y = {bottom}', f'texture_scale = {shrink}', f'source_width = {source_width}',
                                 'tint = Color(1.5, 1.5, 1.8, 1)', 'glow_intensity = 1.4']))
-    sky_sub = w.sub([f'script = ExtResource("{layer_script}")', f'texture = "res://art/environment/backdrop/{sky}.webp"', 'scroll_scale = 0.03',
+    sky_sub = painted[0] if open_sky else w.sub([f'script = ExtResource("{layer_script}")', f'texture = "res://art/environment/backdrop/{sky}.webp"', 'scroll_scale = 0.03',
                      'bottom_y = 300.0', 'texture_scale = 2', 'tint = Color(1.38, 1.4, 1.44, 1)', f'source_width = {SKY_SOURCE_WIDTH}',
-                     'drift = -3.0'] if not hasattr(area, 'sky_at') else   # 天空緩慢往左飄（每秒像素）；area.sky_at（左邊, 底邊）把天空固定在這裡，看得到太陽
-                    [f'script = ExtResource("{layer_script}")', f'texture = "res://art/environment/backdrop/{sky}.webp"', 'scroll_scale = 0.03',
-                     f'landmark_x = {area.sky_at[0]}', f'bottom_y = {area.sky_at[1]}', 'texture_scale = 2', 'tint = Color(1.38, 1.4, 1.44, 1)', f'source_width = {SKY_SOURCE_WIDTH}'])
+                     'drift = -3.0'])   # 天空緩慢往左飄（每秒像素）
     dirs = ', '.join(json.dumps(SCENE_PROPS % s) for s in prop_scenes)
     res = [f'script = ExtResource("{w.script_id}")',
            'zones = Array[ExtResource("%s")]([%s])' % (zone_script, ', '.join(f'SubResource("{zone}")' for zone in zones)),
@@ -1909,6 +1912,8 @@ def write_theme(area, theme_key):
         res.append('clear_fronts = Array[Vector2i]([%s])' % ', '.join('Vector2i(%d, %d)' % span for span in area.clear_fronts))
     if getattr(area, 'downpipes', None):   # 店面交界的落水管（格）
         res.append(f'downpipes = PackedInt32Array({", ".join(map(str, area.downpipes))})')
+    if open_sky:
+        res.append('open_sky = true')
     if getattr(area, 'daytime', False):
         res.append('daytime = true')   # 白天的室外：遠方巨塔用白天的樣子（NE-462）
     if getattr(area, 'facade_ambient', None):
