@@ -77,6 +77,7 @@ func run() -> void:
 	_test_link_data()
 	await _test_dash_and_air_links()
 	await _test_evade_windows()
+	await _test_elbow_after_spin()
 	await _test_motion_quality()
 	AimInput.using_gamepad = false
 
@@ -249,6 +250,37 @@ func _test_loadout() -> void:
 
 
 ## 瞄準方向固定（模擬手把右搖桿），不受測試環境的滑鼠位置影響。
+## 會轉圈的招式收完、站著不動：畫出來的手肘就在姿勢算出來的地方，不留著轉圈的擺法折到背後；槍套不換腿（NE-653）。
+func _test_elbow_after_spin() -> void:
+	for id in WEAPONS:
+		var moves := MeleeData.set_of(_weapon(id))
+		for move: String in moves.combo().filter(func(key: String) -> bool: return moves.live_attack(key).has("spin")):
+			for face in [1, -1]:
+				await open_level(10.0)
+				var player := _arm(id)
+				_aim(player, Vector2(face, 0.0))
+				await physics_frames(12)
+				check(player._start_melee_attack(false), "%s 出得了招" % id)
+				player.melee.attack = moves.live_attack(move)
+				var turn := player._visual.rig.turn
+				var strayed := 0
+				for i in 240:
+					await physics_frames(1)
+					if turn.is_spinning() and cos(turn._angle[RigTurn.Group.HIP]) > 0.0:
+						strayed += int(not turn._holster.is_empty() and turn._holster[0].transform != turn._holster_rest[0])
+					if not player.melee.is_active():
+						break
+				check(strayed == 0, "%s %s 轉回來之後槍套還在原本那條腿上（%d 格掛錯）" % [id, move, strayed])
+				await physics_frames(30)
+				var rig := player._visual.rig
+				for side: StringName in [&"front", &"back"]:
+					var elbow := StringName("arm_%s_lower" % side)
+					var off := rig.to_local(rig.bone(elbow).global_position).distance_to((rig.animator as HumanoidAnimator).bone_pos(elbow))
+					var out := ElbowChecks.excess(rig, side)
+					check(off < 1.0 and out <= 0.0, "%s %s 朝%s 收招後站著，%s手肘離姿勢 %.1f 像素、露出背後 %.2f" % [id, move, "右" if face > 0 else "左", "前" if side == &"front" else "後", off, out])
+				await end_level(level)
+
+
 func _aim(player: Player, dir: Vector2) -> void:
 	AimInput.using_gamepad = true
 	AimInput._last_stick_dir = dir.normalized()

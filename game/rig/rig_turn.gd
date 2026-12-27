@@ -258,6 +258,8 @@ func snap_upper() -> void:
 ## 兩隻腳照動作給的位置踩，不另外跨步。angles＝(骨盆, 胸口, 頭)；頭髮跟著胸口。骨架與武器都動完之後呼叫。
 func present_spin(input: RigInput, angles: Vector3) -> void:
 	restore()
+	if angles.abs().distance_squared_to(Vector3.ONE * TAU) < 0.0001:  # 整圈轉完就是原本的樣子，不再照轉身的畫法畫
+		angles = Vector3.ZERO
 	_angle[Group.HIP] = angles.x
 	_angle[Group.CHEST] = angles.y
 	_angle[Group.HEAD] = angles.z
@@ -289,7 +291,8 @@ func hold_far_hand(point: Vector2) -> void:
 	var length := _spans[arm[1]] + _spans[arm[2]]
 	hand = shoulder + (hand - shoulder).limit_length(length)
 	var bend := sqrt(maxf(0.0, length * length - hand.distance_squared_to(shoulder))) * 0.5
-	_shown[arm[1]].origin = (shoulder + hand) * 0.5 + Vector2(0.0, bend * 0.6)  # 手肘朝下垂，另一部分彎曲朝著鏡頭
+	var hanging := (shoulder + hand) * 0.5 + Vector2(0.0, bend * 0.6)  # 手肘朝下垂，另一部分彎曲朝著鏡頭
+	_shown[arm[1]].origin = hanging.lerp(_shown[arm[1]].origin, smoothstep(0.0, 1.0, _cos[Group.CHEST]))  # 越接近側面越接回平常的手肘
 	_shown[arm[2]].origin = hand
 	_aim_bone(arm[0], _shown[arm[1]].origin, _spans[arm[1]])
 	_aim_bone(arm[1], hand, _spans[arm[2]])
@@ -342,6 +345,8 @@ func before_pose(facing: int) -> void:
 ## 骨架與武器都動完之後：畫出轉到一半的身體。kind 決定用哪一組時間（stand、run、flick）。
 ## lag＝身體在畫面上比這一格的位置落後多少（世界 x）：支撐腳照畫面上的身體來定，才不會滑。
 func present(delta: float, input: RigInput, kind: StringName, lag := 0.0) -> void:
+	if _spinning:
+		finish()  # 招式裡的轉圈演完了：不留著轉完的角度，不然下一招的後手會照轉圈的擺法放
 	_spun = false
 	unblended = _starting or _was_applied
 	_root_x = _rig.global_position.x - lag
@@ -486,7 +491,7 @@ func _project(input: RigInput) -> void:
 	for i in _bones.size():
 		_bones[i].transform = _shown[i] if _parents[i] < 0 else _shown[_parents[i]].affine_inverse() * _shown[i]
 	_project_weapon(origin)
-	var turned_past := absf(_angle[Group.HIP]) > PI * 0.5 and _legs.size() == 2 and not _brakes
+	var turned_past := cos(_angle[Group.HIP]) < 0.0 and _legs.size() == 2 and not _brakes
 	# 髖換到腳那一側站開時，斜著看，後面那條腿離鏡頭比較近。
 	var swapped := turned_past != (_hip_side < 0.0 and not _brakes and sin(_angle[Group.HIP]) > LAYER_SWAP_FROM)
 	_move_layers(LEGS, swapped and _legs.size() == 2)
