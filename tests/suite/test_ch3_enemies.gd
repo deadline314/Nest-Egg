@@ -16,6 +16,7 @@ const RAIL_ABOVE := 80.0
 
 func run() -> void:
 	_test_data()
+	_test_pump_turns_as_one()
 	await _test_pump_telegraph_and_path()
 	await _test_pump_ignores_player_above()
 	await _test_pump_patrol_stays_home()
@@ -44,6 +45,22 @@ func _test_data() -> void:
 		check(ResourceLoader.exists(EnemyVfx.PATH % String(data.id)), "%s has its own effects file" % data.id)
 		check(not data.is_boss and not data.persists_damage, "%s is an ordinary enemy" % data.id)
 		check(data.creature_skin == String(data.id), "%s uses its own creature part source" % data.id)
+
+
+## 抽水巡檢器轉身：車身、底盤、輪子每一格都朝同一邊、一樣寬。
+func _test_pump_turns_as_one() -> void:
+	var pump := PartCreature.new()
+	(Engine.get_main_loop() as SceneTree).root.add_child(pump)
+	pump.setup("pump_inspector")
+	pump.animate(1.0 / 60.0, &"patrol", Vector2.ZERO, 1)
+	var apart := 0
+	for i in 40:
+		pump.animate(1.0 / 60.0, &"patrol", Vector2.ZERO, -1)
+		var body := pump.joint_of("body").global_transform.x.x
+		if absf(body - pump.joint_of("track").global_transform.x.x) > 0.02:
+			apart += 1
+	check(apart == 0, "the pump inspector's body and chassis turn around together (%d frames apart)" % apart)
+	pump.free()
 
 
 ## 抽水巡檢器：同一層、在攻擊距離內就預兆（地上亮線），路線停在牆前；衝撞不超過亮線的終點。
