@@ -236,7 +236,7 @@ func _test_flamer_tank() -> void:
 	await end_level(level)
 
 
-## 子彈打到哪裡：從前面打中身體、從背後打中燃料罐。
+## 子彈打到哪裡：從前面打中身體，再多發、再高再低都不會碰到罐子；從背後打中罐子；穿過身體的重彈從前面也會打爆它。
 func _test_flamer_tank_shots() -> void:
 	await open_level(10.0)
 	var flamer := spawn(FLAMER_PATH, 50.0) as Flamer
@@ -257,6 +257,16 @@ func _test_flamer_tank_shots() -> void:
 	shoot_from(Vector2(56.0 * 16.0, y), Vector2.LEFT)
 	await physics_frames(40)
 	check(flamer.tank.health.current < tank_before and flamer.health.current == body_before, "a shot from behind hits the fuel tank first")
+	tank_before = flamer.tank.health.current
+	flamer.health.setup(400, 0.0)
+	for height in range(4, 60, 2):
+		shoot_from(Vector2(46.0 * 16.0, FLOOR_Y - height), Vector2.RIGHT)
+		await physics_frames(2)
+	await physics_frames(30)
+	check(flamer.has_tank() and flamer.tank.health.current == tank_before, "rifle fire from the front never reaches the tank, at any height")
+	shoot_from(Vector2(44.0 * 16.0, y), Vector2.RIGHT, "res://data/projectiles/rail_slug.tres")
+	await physics_frames(20)
+	check(not flamer.has_tank(), "a slug that goes through the body blows the tank up from the front")
 	flamer.set_physics_process(true)
 	flamer.hurtbox.receive(lethal())
 	await physics_frames(90)

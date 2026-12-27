@@ -333,7 +333,9 @@ func _test_part_breaker() -> void:
 	enemy.queue_free()
 	var flamer := _spawn("flamer", 260.0, TOUGH) as Flamer
 	await physics_frames(2)
-	flamer.tank.hurtbox.receive(_part_hit(&"", 3))
+	var from_behind := _part_hit(&"", 3)
+	from_behind.knockback.x *= flamer.facing
+	flamer.tank.hurtbox.receive(from_behind)
 	check(not flamer.tank.is_exploded and flamer.reaction != null, "長彈打中燃料罐是破掉噴氣，不是馬上炸")
 	flamer.queue_free()
 	flamer = _spawn("flamer", 260.0, TOUGH) as Flamer

@@ -4,8 +4,8 @@ extends Area2D
 ## 可設定 guard（格擋判定）實作盾牌、玩家格擋與完美反彈等防禦機制。
 
 enum Result { IGNORED, BLOCKED, REFLECTED, DAMAGED }
-## guard 回呼的回傳值：不格擋／格擋（攻擊無效）／反彈（子彈改由我方擁有並飛回）。
-enum Guard { NONE, BLOCK, REFLECT }
+## guard 回呼的回傳值：不格擋／格擋（攻擊無效）／反彈（子彈改由我方擁有並飛回）／打不到（當作沒碰到，子彈照樣往前飛）。
+enum Guard { NONE, BLOCK, REFLECT, MISS }
 
 signal hit_received(info: DamageInfo)
 signal hit_blocked(info: DamageInfo)
@@ -343,6 +343,8 @@ func receive(info: DamageInfo) -> Result:
 			Guard.REFLECT:
 				hit_reflected.emit(info)
 				return Result.REFLECTED
+			Guard.MISS:
+				return Result.IGNORED
 	var scale := damage_scale * (main.damage_scale if main != null else 1.0)
 	info.part = part_id
 	info.weak_hit = main != null and damage_scale > 1.0

@@ -487,6 +487,7 @@ func _make_damage() -> DamageInfo:
 	info.stagger = spec.stagger
 	info.origin = global_position
 	info.is_projectile = true
+	info.went_through = _hit_ids.size() > 1  # 正在打的這一個已經算在裡面
 	info.guard_pierce = spec.guard_pierce
 	info.launch = spec.launch
 	info.wear = spec.wear

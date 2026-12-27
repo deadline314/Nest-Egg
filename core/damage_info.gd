@@ -21,6 +21,8 @@ var guard_pierce: int = 0
 var environmental: bool = false
 ## 攻擊是否來自子彈（只有子彈能被反彈；接觸攻擊被完美格擋時改為讓攻擊者暈眩）。
 var is_projectile: bool = false
+## 這發子彈已經先穿過別的東西了（背在背後的燃料罐要這樣才會從正面被打到）。
+var went_through := false
 ## 發動攻擊的節點（弱參照，可能已被移除）。
 var attacker: WeakRef = null
 ## 一次近戰的後續目標只凍結受擊方，仍保留 attacker 身分與傷害來源。

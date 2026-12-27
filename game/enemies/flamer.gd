@@ -101,8 +101,7 @@ func _on_defeated(_info: DamageInfo) -> void:
 func _on_hit(info: DamageInfo) -> void:
 	if not info.breaks_parts or not has_tank() or not info.contact_point.is_finite():
 		return
-	var end := info.contact_point + info.knockback.normalized() * THROUGH_BODY
-	if Geometry2D.segment_intersects_circle(info.contact_point, end, tank.world_center(), FuelTank.SIZE.y * 0.5) >= 0.0:
+	if tank.is_crossed(info.contact_point, info.knockback.normalized() * THROUGH_BODY):
 		var pierced := DamageInfo.create(1, info.team, info.source_id, info.knockback)
 		pierced.breaks_parts = true
 		pierced.contact_point = tank.world_center()
