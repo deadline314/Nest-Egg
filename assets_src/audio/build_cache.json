@@ -481,6 +481,110 @@
    "fp": "f9d872681faa7f6999980b7276e36d17522d493e",
    "sha1": "6d08774888a1d08b783224a49599e2a4ecf8655f"
   },
+  "audio/sfx/book_heavy_lift_01.ogg": {
+   "fp": "2637ebddf36810de16c352eba8f9b8768dfbe9f3",
+   "sha1": "f0b24cacc82d8b9ed3b356d95a35bd86824c7c5c"
+  },
+  "audio/sfx/book_heavy_lift_02.ogg": {
+   "fp": "1c5f3145c288fb075ad2f71cfabdbb481025a039",
+   "sha1": "4498c3cbf61bf2997d41207f18fba70f53437af0"
+  },
+  "audio/sfx/book_heavy_open_01.ogg": {
+   "fp": "e66eef8f619c3e4ae8c93bbcb6dfe456eb6ea81d",
+   "sha1": "73f70f3f87eaf66204c8cb73d8c4250f2f9c6826"
+  },
+  "audio/sfx/book_heavy_open_02.ogg": {
+   "fp": "a290cf694f91d3927b3280d12ace56447876d412",
+   "sha1": "5c8d469708780f7c8580dfcc9e8f5403d2599609"
+  },
+  "audio/sfx/book_heavy_set_01.ogg": {
+   "fp": "a7a93d0aaa4b0b88cbbdd9ee445969be7f2a06b6",
+   "sha1": "bd3c0d87fca02fb59423b695a898bf4a08f7010c"
+  },
+  "audio/sfx/book_heavy_set_02.ogg": {
+   "fp": "983f5cdf492048c05ca9a7f9cc47d1869747a3d1",
+   "sha1": "1978ef2901e2d24e24a3395cf9240158d3803dfb"
+  },
+  "audio/sfx/book_page_flick_01.ogg": {
+   "fp": "a49d65dd7296fe656000b059bd6a41436e27e84b",
+   "sha1": "e03196f56243cae85063ded3728be6c2d658af82"
+  },
+  "audio/sfx/book_page_flick_02.ogg": {
+   "fp": "44d8c86b64e8f7ffd5882c42fb68d89efdc1ff49",
+   "sha1": "f2dbc5d9df1ae62f1179be81f3898846f8c1af22"
+  },
+  "audio/sfx/book_page_flick_03.ogg": {
+   "fp": "590d1e4e60c33eba41bb73f83abe28b589132f9c",
+   "sha1": "61c0ae13fcbfc6b1f12a8f324b257e856b880c9a"
+  },
+  "audio/sfx/book_page_flick_04.ogg": {
+   "fp": "26e515da2a5d870a490ff540d60ff52c1c6fe09b",
+   "sha1": "ae8fda98b9ecd3675d0c1431c17b9d7ba3097f29"
+  },
+  "audio/sfx/book_page_flick_05.ogg": {
+   "fp": "049bc72c96ba82bf66420083df1ff19be200e2be",
+   "sha1": "88912e7cc8adeabd56fe609f39d54e68a39dcbe9"
+  },
+  "audio/sfx/book_page_flick_06.ogg": {
+   "fp": "e4b0babbe3710e9057aa072375d02cb6ef4c969e",
+   "sha1": "125b3ff402fea3d78cb7187e14cd89452b5ec07f"
+  },
+  "audio/sfx/book_page_flick_07.ogg": {
+   "fp": "9cb3d2c53264a7631c9e43126e0844b781666d27",
+   "sha1": "f8d31870423b78b6d6c92a0f8b8d0f6fb704dc1e"
+  },
+  "audio/sfx/book_page_land_01.ogg": {
+   "fp": "9b0c673d3eacc6d2aff606fef82314c45e71fe95",
+   "sha1": "ac0a6fd085f3c7510161b63455b0cb6830b1c32a"
+  },
+  "audio/sfx/book_page_land_02.ogg": {
+   "fp": "aacb05f12dedfa3813a669fe04c47244274c2e6d",
+   "sha1": "e68930d0cf8cd4ac38df62a6181f8ed5550e0e61"
+  },
+  "audio/sfx/book_page_land_03.ogg": {
+   "fp": "4e93df1d75d9af24d12d83a2db50720a55143689",
+   "sha1": "f3e68e3fca8432c660857a6e0a492bfd5716f703"
+  },
+  "audio/sfx/book_page_land_04.ogg": {
+   "fp": "19ce746aea7f9be8de987014dc04d25fe2315668",
+   "sha1": "e8fef793973922b78dff2451dbe6ae8dd4859d23"
+  },
+  "audio/sfx/book_page_lift_01.ogg": {
+   "fp": "468fe0ad88411062b8d380c845d4b6160d613abd",
+   "sha1": "9a02f3b8128ae62c07b2e73444d566e1d6fa39ef"
+  },
+  "audio/sfx/book_page_lift_02.ogg": {
+   "fp": "1c586426255eda6b20bd94dd023a91259ba21e7c",
+   "sha1": "79eaf2b18535312474afc628f2f1e499443bffb8"
+  },
+  "audio/sfx/book_page_lift_03.ogg": {
+   "fp": "c69f0e5bd9de7df533d571dacebbe7ec90d71704",
+   "sha1": "b2bed6ccd00f5591efd0ef9a5c2952c31611e867"
+  },
+  "audio/sfx/book_page_lift_04.ogg": {
+   "fp": "c4812e30f7ea01ede77c254b9d4e5aaf6cbed01f",
+   "sha1": "0b7528196c739c7619c4d2c7001e004f9a2004fb"
+  },
+  "audio/sfx/book_page_turn_01.ogg": {
+   "fp": "f7bc608172359ec8a4b8c1ec3e8b99f2130227ea",
+   "sha1": "4f1e6e8d7d2a3d076253488e0bf0384aeb8fe29d"
+  },
+  "audio/sfx/book_page_turn_02.ogg": {
+   "fp": "fce62304faee17601ed260630a75dbe5ce7b8d0d",
+   "sha1": "5e1203ef30c50e26c63511192fc83ba12eeaf1a2"
+  },
+  "audio/sfx/book_page_turn_03.ogg": {
+   "fp": "51cd59d3e51ef7c1048d4ad7914171e2bfb66115",
+   "sha1": "71bfd3f6c68709b90fa7e85c8f4998296f863dce"
+  },
+  "audio/sfx/book_page_turn_04.ogg": {
+   "fp": "726402a5d5c15c433cfc6d30afc827dc2dfda532",
+   "sha1": "9238696617512c08605addec027b0f60d62220ba"
+  },
+  "audio/sfx/book_page_turn_05.ogg": {
+   "fp": "f3ba06c7112e91c5e3a9fa053539e47b9f9fbc45",
+   "sha1": "a2079e95f23e867c43c99580488b71ef9768610c"
+  },
   "audio/sfx/brush_chain_01.ogg": {
    "fp": "310a4e593ff0648d061a478b183a1452342ad845",
    "sha1": "0ce498bc13f3df49c5d19d65831006103ad9de65"
@@ -896,6 +1000,10 @@
   "audio/sfx/dock_drag_02.ogg": {
    "fp": "2e7322562eacc2188fae0464c09b7c686950b1ed",
    "sha1": "65cd4e600062a6e9f697f09c63d96c4d64fb6d6f"
+  },
+  "audio/sfx/dome_lamp_hum_01.ogg": {
+   "fp": "0ed07016b381ba6781e7902ae0e0ef0bd7077a52",
+   "sha1": "206096edc667d9c62194d6cceaca03cc41ca7c70"
   },
   "audio/sfx/dome_meet_01.ogg": {
    "fp": "8513dfd7d118ae2c7952f511574c15e4bd88ee6b",
@@ -4208,6 +4316,22 @@
   "audio/sfx/shutter_slip_03.ogg": {
    "fp": "ad2302c9c1dc3e7f1c4d524f09cb51aaf19e5edd",
    "sha1": "5ceac1b5cd69400f4564fd895b2e6560d9f20c55"
+  },
+  "audio/sfx/slip_take_01.ogg": {
+   "fp": "3c17c2d3b1bc4c0d51b11982bac09026806927eb",
+   "sha1": "2b7e6c51c44f04cfe6e6449ba4ffb8921e9fbdbb"
+  },
+  "audio/sfx/slip_take_02.ogg": {
+   "fp": "6486600a4e5503c09af6da151dac191dd0054e7e",
+   "sha1": "362d25a7f4529b57e0581aade1d43f6e79e3e95c"
+  },
+  "audio/sfx/slip_tuck_01.ogg": {
+   "fp": "3cb4e7fb6ffa9c20597d25f3466a294d7c51d221",
+   "sha1": "da8df1aec86b93e701f9ba7b910eb49342f4ad7d"
+  },
+  "audio/sfx/slip_tuck_02.ogg": {
+   "fp": "877394090d4b6fcd833c2d7de80e11b196a6b72b",
+   "sha1": "035d8f228b7b0c68b0c812c760f286e90a28017a"
   },
   "audio/sfx/smoke_tin_01.ogg": {
    "fp": "5b0c241f8a581f19bb0bdda1e656f5dec0a745de",

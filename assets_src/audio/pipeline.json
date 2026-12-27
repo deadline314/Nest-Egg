@@ -48353,6 +48353,1313 @@
      "drive_db": 2
     }
    ]
+  },
+  "book_heavy_lift": {
+   "category": "foley",
+   "volume_db": -11.0,
+   "note": "NE-576：抱起一本很重的簿子：書皮離開鐵架，紙沉下來，外套跟著繃一下",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - scrape1.wav",
+       "mode": "raw",
+       "start": 0.95,
+       "fade_in_ms": 12,
+       "max_len": 0.0682,
+       "fade_out_ms": 80,
+       "gain_db": -13,
+       "lowpass": 2600,
+       "highpass": 200,
+       "rate": 0.62
+      },
+      {
+       "pack": "oga_80-cc0-rpg-sfx",
+       "file": "book_03.ogg",
+       "mode": "raw",
+       "start": 0.02,
+       "fade_in_ms": 20,
+       "max_len": 0.3024,
+       "fade_out_ms": 260,
+       "gain_db": -1,
+       "lowpass": 3600,
+       "highpass": 120,
+       "rate": 0.72,
+       "delay_ms": 35
+      },
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/quiver-leather-squeeze-01.wav",
+       "mode": "raw",
+       "start": 0.041,
+       "fade_in_ms": 15,
+       "max_len": 0.208,
+       "fade_out_ms": 170,
+       "gain_db": -9,
+       "lowpass": 3500,
+       "highpass": 150,
+       "rate": 0.8,
+       "delay_ms": 130
+      },
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-14-Heavy Clothing Movement in Room.mp3",
+       "mode": "raw",
+       "start": 5.4331,
+       "fade_in_ms": 60,
+       "max_len": 0.52,
+       "fade_out_ms": 320,
+       "gain_db": -5,
+       "lowpass": 3800,
+       "highpass": 180,
+       "delay_ms": 170
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - scrape3.wav",
+       "mode": "raw",
+       "start": 0.35,
+       "fade_in_ms": 12,
+       "max_len": 0.0682,
+       "fade_out_ms": 80,
+       "gain_db": -13,
+       "lowpass": 2600,
+       "highpass": 200,
+       "rate": 0.62
+      },
+      {
+       "pack": "oga_80-cc0-rpg-sfx",
+       "file": "book_03.ogg",
+       "mode": "raw",
+       "start": 0.12,
+       "fade_in_ms": 20,
+       "max_len": 0.3024,
+       "fade_out_ms": 260,
+       "gain_db": -1,
+       "lowpass": 3600,
+       "highpass": 120,
+       "rate": 0.72,
+       "delay_ms": 35
+      },
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/quiver-leather-squeeze-02.wav",
+       "mode": "raw",
+       "start": 0.022,
+       "fade_in_ms": 15,
+       "max_len": 0.208,
+       "fade_out_ms": 170,
+       "gain_db": -9,
+       "lowpass": 3500,
+       "highpass": 150,
+       "rate": 0.8,
+       "delay_ms": 130
+      },
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-14-Heavy Clothing Movement in Room.mp3",
+       "mode": "raw",
+       "start": 10.9424,
+       "fade_in_ms": 60,
+       "max_len": 0.52,
+       "fade_out_ms": 320,
+       "gain_db": -5,
+       "lowpass": 3800,
+       "highpass": 180,
+       "delay_ms": 170
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "book_heavy_set": {
+   "category": "foley",
+   "volume_db": -1.8,
+   "note": "NE-576：很重的簿子放到木桌上：底邊先碰到，整本壓下去，紙頁跟著沉",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "oga_35-wooden-crackshitsdestructions",
+       "file": "wood_impact/impactwood07.mp3.flac",
+       "mode": "raw",
+       "start": 0.1265,
+       "fade_in_ms": 1.5,
+       "max_len": 0.064,
+       "fade_out_ms": 60,
+       "gain_db": -7,
+       "lowpass": 2800,
+       "highpass": 120,
+       "rate": 0.8
+      },
+      {
+       "pack": "ia_red-library-impacts",
+       "file": "R28-55-Thumps on Large Hollow Wooden Surface.mp3",
+       "mode": "raw",
+       "start": 0.5231,
+       "fade_in_ms": 1.5,
+       "max_len": 0.2214,
+       "fade_out_ms": 200,
+       "gain_db": 0,
+       "lowpass": 1500,
+       "rate": 0.82,
+       "delay_ms": 55
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R24-08-Single Thumps or Whacks.mp3",
+       "mode": "raw",
+       "start": 5.9585,
+       "fade_in_ms": 1.5,
+       "max_len": 0.09,
+       "fade_out_ms": 72.0,
+       "gain_db": -2,
+       "lowpass": 700,
+       "rate": 0.75,
+       "delay_ms": 55
+      },
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/paper-sketchbook-page-flips-2.wav",
+       "mode": "raw",
+       "start": 3.852,
+       "fade_in_ms": 1.5,
+       "max_len": 0.1638,
+       "fade_out_ms": 150,
+       "gain_db": -4,
+       "lowpass": 4200,
+       "rate": 0.78,
+       "delay_ms": 58
+      },
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/paper-sketchbook-page-flips-1.wav",
+       "mode": "raw",
+       "start": 1.98,
+       "fade_in_ms": 1.5,
+       "max_len": 0.256,
+       "fade_out_ms": 240,
+       "gain_db": -12,
+       "lowpass": 4500,
+       "highpass": 250,
+       "rate": 0.8,
+       "delay_ms": 120
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_35-wooden-crackshitsdestructions",
+       "file": "wood_impact/impactwood13.mp3.flac",
+       "mode": "raw",
+       "start": 0.138,
+       "fade_in_ms": 1.5,
+       "max_len": 0.064,
+       "fade_out_ms": 60,
+       "gain_db": -7,
+       "lowpass": 2800,
+       "highpass": 120,
+       "rate": 0.8
+      },
+      {
+       "pack": "ia_red-library-impacts",
+       "file": "R28-55-Thumps on Large Hollow Wooden Surface.mp3",
+       "mode": "raw",
+       "start": 2.6911,
+       "fade_in_ms": 1.5,
+       "max_len": 0.2214,
+       "fade_out_ms": 200,
+       "gain_db": 0,
+       "lowpass": 1500,
+       "rate": 0.82,
+       "delay_ms": 55
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R24-08-Single Thumps or Whacks.mp3",
+       "mode": "raw",
+       "start": 7.1098,
+       "fade_in_ms": 1.5,
+       "max_len": 0.09,
+       "fade_out_ms": 72.0,
+       "gain_db": -2,
+       "lowpass": 700,
+       "rate": 0.75,
+       "delay_ms": 55
+      },
+      {
+       "pack": "oga_80-cc0-rpg-sfx",
+       "file": "book_01.ogg",
+       "mode": "raw",
+       "start": 0.0037,
+       "fade_in_ms": 1.5,
+       "max_len": 0.1638,
+       "fade_out_ms": 150,
+       "gain_db": -4,
+       "lowpass": 4200,
+       "rate": 0.78,
+       "delay_ms": 58
+      },
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/paper-sketchbook-page-flips-1.wav",
+       "mode": "raw",
+       "start": 5.04,
+       "fade_in_ms": 1.5,
+       "max_len": 0.256,
+       "fade_out_ms": 240,
+       "gain_db": -12,
+       "lowpass": 4500,
+       "highpass": 250,
+       "rate": 0.8,
+       "delay_ms": 120
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "book_heavy_open": {
+   "category": "foley",
+   "volume_db": -8.0,
+   "note": "NE-576：翻開厚書皮：書背撐開，書皮平放到桌上",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/quiver-leather-squeeze-02.wav",
+       "mode": "raw",
+       "start": 0.022,
+       "fade_in_ms": 10,
+       "max_len": 0.15,
+       "fade_out_ms": 130,
+       "gain_db": -8,
+       "lowpass": 3200,
+       "highpass": 150,
+       "rate": 0.75
+      },
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/paper-sketchbook-page-flips-1.wav",
+       "mode": "raw",
+       "start": 5.04,
+       "fade_in_ms": 15,
+       "max_len": 0.2475,
+       "fade_out_ms": 200,
+       "gain_db": -4,
+       "lowpass": 4800,
+       "highpass": 150,
+       "rate": 0.75,
+       "delay_ms": 60
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R24-08-Single Thumps or Whacks.mp3",
+       "mode": "raw",
+       "start": 5.9585,
+       "fade_in_ms": 1.5,
+       "max_len": 0.0855,
+       "fade_out_ms": 54.0,
+       "gain_db": -4,
+       "lowpass": 900,
+       "rate": 0.95,
+       "delay_ms": 330
+      },
+      {
+       "pack": "oga_80-cc0-rpg-sfx",
+       "file": "book_01.ogg",
+       "mode": "raw",
+       "start": 0.0037,
+       "fade_in_ms": 1.5,
+       "max_len": 0.117,
+       "fade_out_ms": 90,
+       "gain_db": -6,
+       "lowpass": 3500,
+       "rate": 0.9,
+       "delay_ms": 330
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/quiver-leather-squeeze-03.wav",
+       "mode": "raw",
+       "start": 0.0441,
+       "fade_in_ms": 10,
+       "max_len": 0.15,
+       "fade_out_ms": 130,
+       "gain_db": -8,
+       "lowpass": 3200,
+       "highpass": 150,
+       "rate": 0.75
+      },
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/paper-sketchbook-page-flips-1.wav",
+       "mode": "raw",
+       "start": 6.0,
+       "fade_in_ms": 15,
+       "max_len": 0.2475,
+       "fade_out_ms": 200,
+       "gain_db": -4,
+       "lowpass": 4800,
+       "highpass": 150,
+       "rate": 0.75,
+       "delay_ms": 60
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R24-08-Single Thumps or Whacks.mp3",
+       "mode": "raw",
+       "start": 7.1098,
+       "fade_in_ms": 1.5,
+       "max_len": 0.0855,
+       "fade_out_ms": 54.0,
+       "gain_db": -4,
+       "lowpass": 900,
+       "rate": 0.95,
+       "delay_ms": 330
+      },
+      {
+       "pack": "oga_80-cc0-rpg-sfx",
+       "file": "book_02.ogg",
+       "mode": "raw",
+       "start": 0.187,
+       "fade_in_ms": 1.5,
+       "max_len": 0.117,
+       "fade_out_ms": 90,
+       "gain_db": -6,
+       "lowpass": 3500,
+       "rate": 0.9,
+       "delay_ms": 330
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "book_page_lift": {
+   "category": "foley",
+   "volume_db": -14.9,
+   "note": "NE-576：手指從紙角底下捏起一頁：很小聲的沙一下",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/pageturn1.wav",
+       "mode": "raw",
+       "start": 0.03,
+       "fade_in_ms": 25,
+       "max_len": 0.228,
+       "fade_out_ms": 150,
+       "gain_db": 0,
+       "lowpass": 6000,
+       "highpass": 300,
+       "rate": 0.95
+      },
+      {
+       "pack": "oga_scorchers-foley-sounds",
+       "file": "paper_rustling.wav",
+       "mode": "raw",
+       "start": 0.62,
+       "fade_in_ms": 20,
+       "max_len": 0.0935,
+       "fade_out_ms": 80,
+       "gain_db": -12,
+       "lowpass": 5000,
+       "highpass": 500,
+       "rate": 0.85,
+       "delay_ms": 10
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/pageturn1.wav",
+       "mode": "raw",
+       "start": 0.08,
+       "fade_in_ms": 25,
+       "max_len": 0.252,
+       "fade_out_ms": 150,
+       "gain_db": 0,
+       "lowpass": 6000,
+       "highpass": 300,
+       "rate": 1.05
+      },
+      {
+       "pack": "oga_scorchers-foley-sounds",
+       "file": "paper_rustling.wav",
+       "mode": "raw",
+       "start": 1.66,
+       "fade_in_ms": 20,
+       "max_len": 0.0935,
+       "fade_out_ms": 80,
+       "gain_db": -12,
+       "lowpass": 5000,
+       "highpass": 500,
+       "rate": 0.85,
+       "delay_ms": 10
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/pageturn1.wav",
+       "mode": "raw",
+       "start": 0.13,
+       "fade_in_ms": 25,
+       "max_len": 0.24,
+       "fade_out_ms": 150,
+       "gain_db": 0,
+       "lowpass": 6000,
+       "highpass": 300,
+       "rate": 1.0
+      },
+      {
+       "pack": "oga_scorchers-foley-sounds",
+       "file": "paper_rustling.wav",
+       "mode": "raw",
+       "start": 0.95,
+       "fade_in_ms": 20,
+       "max_len": 0.0935,
+       "fade_out_ms": 80,
+       "gain_db": -12,
+       "lowpass": 5000,
+       "highpass": 500,
+       "rate": 0.85,
+       "delay_ms": 10
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/pageturn1.wav",
+       "mode": "raw",
+       "start": 0.03,
+       "fade_in_ms": 25,
+       "max_len": 0.216,
+       "fade_out_ms": 150,
+       "gain_db": 0,
+       "lowpass": 6000,
+       "highpass": 300,
+       "rate": 0.9
+      },
+      {
+       "pack": "oga_scorchers-foley-sounds",
+       "file": "paper_rustling.wav",
+       "mode": "raw",
+       "start": 1.3,
+       "fade_in_ms": 20,
+       "max_len": 0.0935,
+       "fade_out_ms": 80,
+       "gain_db": -12,
+       "lowpass": 5000,
+       "highpass": 500,
+       "rate": 0.85,
+       "delay_ms": 10
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "book_page_turn": {
+   "category": "foley",
+   "volume_db": -8.9,
+   "note": "NE-576：慢慢翻過一頁大張的紙：紙抖一下帶過去",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/paper-sketchbook-page-flips-1.wav",
+       "mode": "raw",
+       "start": 1.98,
+       "fade_in_ms": 6,
+       "max_len": 0.378,
+       "fade_out_ms": 190,
+       "gain_db": 0,
+       "lowpass": 6500,
+       "highpass": 140,
+       "rate": 0.9
+      },
+      {
+       "pack": "oga_fantasy-sound-effects-tinysized-sfx",
+       "file": "sfx-cc0/book-page-02.wav",
+       "mode": "raw",
+       "start": 0.16,
+       "fade_in_ms": 40,
+       "max_len": 0.1656,
+       "fade_out_ms": 160,
+       "gain_db": -13,
+       "lowpass": 4200,
+       "highpass": 250,
+       "rate": 0.72,
+       "delay_ms": 30
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/paper-sketchbook-page-flips-1.wav",
+       "mode": "raw",
+       "start": 5.04,
+       "fade_in_ms": 6,
+       "max_len": 0.27,
+       "fade_out_ms": 190,
+       "gain_db": 0,
+       "lowpass": 6500,
+       "highpass": 140,
+       "rate": 0.9
+      },
+      {
+       "pack": "oga_fantasy-sound-effects-tinysized-sfx",
+       "file": "sfx-cc0/book-page-02.wav",
+       "mode": "raw",
+       "start": 0.16,
+       "fade_in_ms": 40,
+       "max_len": 0.1656,
+       "fade_out_ms": 160,
+       "gain_db": -13,
+       "lowpass": 4200,
+       "highpass": 250,
+       "rate": 0.72,
+       "delay_ms": 30
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/paper-sketchbook-page-flips-1.wav",
+       "mode": "raw",
+       "start": 6.0,
+       "fade_in_ms": 6,
+       "max_len": 0.324,
+       "fade_out_ms": 190,
+       "gain_db": 0,
+       "lowpass": 6500,
+       "highpass": 140,
+       "rate": 0.9
+      },
+      {
+       "pack": "oga_fantasy-sound-effects-tinysized-sfx",
+       "file": "sfx-cc0/book-page-02.wav",
+       "mode": "raw",
+       "start": 0.16,
+       "fade_in_ms": 40,
+       "max_len": 0.1656,
+       "fade_out_ms": 160,
+       "gain_db": -13,
+       "lowpass": 4200,
+       "highpass": 250,
+       "rate": 0.72,
+       "delay_ms": 30
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/paper-sketchbook-page-flips-1.wav",
+       "mode": "raw",
+       "start": 8.06,
+       "fade_in_ms": 6,
+       "max_len": 0.288,
+       "fade_out_ms": 190,
+       "gain_db": 0,
+       "lowpass": 6500,
+       "highpass": 140,
+       "rate": 0.9
+      },
+      {
+       "pack": "oga_fantasy-sound-effects-tinysized-sfx",
+       "file": "sfx-cc0/book-page-02.wav",
+       "mode": "raw",
+       "start": 0.16,
+       "fade_in_ms": 40,
+       "max_len": 0.1656,
+       "fade_out_ms": 160,
+       "gain_db": -13,
+       "lowpass": 4200,
+       "highpass": 250,
+       "rate": 0.72,
+       "delay_ms": 30
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/paper-sketchbook-page-flips-2.wav",
+       "mode": "raw",
+       "start": 0.76,
+       "fade_in_ms": 6,
+       "max_len": 0.324,
+       "fade_out_ms": 190,
+       "gain_db": 0,
+       "lowpass": 6500,
+       "highpass": 140,
+       "rate": 0.9
+      },
+      {
+       "pack": "oga_fantasy-sound-effects-tinysized-sfx",
+       "file": "sfx-cc0/book-page-02.wav",
+       "mode": "raw",
+       "start": 0.16,
+       "fade_in_ms": 40,
+       "max_len": 0.1656,
+       "fade_out_ms": 160,
+       "gain_db": -13,
+       "lowpass": 4200,
+       "highpass": 250,
+       "rate": 0.72,
+       "delay_ms": 30
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "book_page_flick": {
+   "category": "foley",
+   "volume_db": -9.0,
+   "note": "NE-576：快翻時拇指撥過一頁：短短啪一下",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/paper-sketchbook-page-flips-1.wav",
+       "mode": "raw",
+       "start": 2.24,
+       "fade_in_ms": 1,
+       "max_len": 0.0935,
+       "fade_out_ms": 55,
+       "gain_db": 0,
+       "lowpass": 9000,
+       "highpass": 650,
+       "rate": 1.1
+      },
+      {
+       "pack": "oga_scorchers-foley-sounds",
+       "file": "paper_rustling.wav",
+       "mode": "raw",
+       "start": 0.6,
+       "fade_in_ms": 2,
+       "max_len": 0.066,
+       "fade_out_ms": 45,
+       "gain_db": -9,
+       "lowpass": 8000,
+       "highpass": 900,
+       "rate": 1.1
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/paper-sketchbook-page-flips-1.wav",
+       "mode": "raw",
+       "start": 1.18,
+       "fade_in_ms": 1,
+       "max_len": 0.1003,
+       "fade_out_ms": 55,
+       "gain_db": 0,
+       "lowpass": 9000,
+       "highpass": 650,
+       "rate": 1.18
+      },
+      {
+       "pack": "oga_scorchers-foley-sounds",
+       "file": "paper_rustling.wav",
+       "mode": "raw",
+       "start": 0.7,
+       "fade_in_ms": 2,
+       "max_len": 0.066,
+       "fade_out_ms": 45,
+       "gain_db": -9,
+       "lowpass": 8000,
+       "highpass": 900,
+       "rate": 1.1
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/paper-sketchbook-page-flips-1.wav",
+       "mode": "raw",
+       "start": 7.26,
+       "fade_in_ms": 1,
+       "max_len": 0.0893,
+       "fade_out_ms": 55,
+       "gain_db": 0,
+       "lowpass": 9000,
+       "highpass": 650,
+       "rate": 1.05
+      },
+      {
+       "pack": "oga_scorchers-foley-sounds",
+       "file": "paper_rustling.wav",
+       "mode": "raw",
+       "start": 0.95,
+       "fade_in_ms": 2,
+       "max_len": 0.066,
+       "fade_out_ms": 45,
+       "gain_db": -9,
+       "lowpass": 8000,
+       "highpass": 900,
+       "rate": 1.1
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/paper-sketchbook-page-flips-1.wav",
+       "mode": "raw",
+       "start": 5.14,
+       "fade_in_ms": 1,
+       "max_len": 0.0969,
+       "fade_out_ms": 55,
+       "gain_db": 0,
+       "lowpass": 9000,
+       "highpass": 650,
+       "rate": 1.14
+      },
+      {
+       "pack": "oga_scorchers-foley-sounds",
+       "file": "paper_rustling.wav",
+       "mode": "raw",
+       "start": 1.31,
+       "fade_in_ms": 2,
+       "max_len": 0.066,
+       "fade_out_ms": 45,
+       "gain_db": -9,
+       "lowpass": 8000,
+       "highpass": 900,
+       "rate": 1.1
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/paper-sketchbook-page-flips-2.wav",
+       "mode": "raw",
+       "start": 0.92,
+       "fade_in_ms": 1,
+       "max_len": 0.0918,
+       "fade_out_ms": 55,
+       "gain_db": 0,
+       "lowpass": 9000,
+       "highpass": 650,
+       "rate": 1.08
+      },
+      {
+       "pack": "oga_scorchers-foley-sounds",
+       "file": "paper_rustling.wav",
+       "mode": "raw",
+       "start": 1.63,
+       "fade_in_ms": 2,
+       "max_len": 0.066,
+       "fade_out_ms": 45,
+       "gain_db": -9,
+       "lowpass": 8000,
+       "highpass": 900,
+       "rate": 1.1
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/paper-sketchbook-page-flips-1.wav",
+       "mode": "raw",
+       "start": 6.18,
+       "fade_in_ms": 1,
+       "max_len": 0.102,
+       "fade_out_ms": 55,
+       "gain_db": 0,
+       "lowpass": 9000,
+       "highpass": 650,
+       "rate": 1.2
+      },
+      {
+       "pack": "oga_scorchers-foley-sounds",
+       "file": "paper_rustling.wav",
+       "mode": "raw",
+       "start": 1.7,
+       "fade_in_ms": 2,
+       "max_len": 0.066,
+       "fade_out_ms": 45,
+       "gain_db": -9,
+       "lowpass": 8000,
+       "highpass": 900,
+       "rate": 1.1
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/paper-sketchbook-page-flips-1.wav",
+       "mode": "raw",
+       "start": 8.18,
+       "fade_in_ms": 1,
+       "max_len": 0.0952,
+       "fade_out_ms": 55,
+       "gain_db": 0,
+       "lowpass": 9000,
+       "highpass": 650,
+       "rate": 1.12
+      },
+      {
+       "pack": "oga_scorchers-foley-sounds",
+       "file": "paper_rustling.wav",
+       "mode": "raw",
+       "start": 2.0,
+       "fade_in_ms": 2,
+       "max_len": 0.066,
+       "fade_out_ms": 45,
+       "gain_db": -9,
+       "lowpass": 8000,
+       "highpass": 900,
+       "rate": 1.1
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "book_page_land": {
+   "category": "foley",
+   "volume_db": -10.7,
+   "note": "NE-576：翻過去的紙落在左邊那疊上：輕輕貼下去",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/paper-sketchbook-page-flips-1.wav",
+       "mode": "raw",
+       "start": 2.24,
+       "fade_in_ms": 3,
+       "max_len": 0.104,
+       "fade_out_ms": 90,
+       "gain_db": 0,
+       "lowpass": 3600,
+       "highpass": 260,
+       "rate": 0.8
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R15-20-Padded Hits.mp3",
+       "mode": "raw",
+       "start": 4.9468,
+       "fade_in_ms": 1.5,
+       "max_len": 0.088,
+       "fade_out_ms": 48.0,
+       "gain_db": -9,
+       "lowpass": 900,
+       "rate": 1.1
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/paper-sketchbook-page-flips-1.wav",
+       "mode": "raw",
+       "start": 1.18,
+       "fade_in_ms": 3,
+       "max_len": 0.104,
+       "fade_out_ms": 90,
+       "gain_db": 0,
+       "lowpass": 3600,
+       "highpass": 260,
+       "rate": 0.8
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R15-20-Padded Hits.mp3",
+       "mode": "raw",
+       "start": 3.1399,
+       "fade_in_ms": 1.5,
+       "max_len": 0.088,
+       "fade_out_ms": 48.0,
+       "gain_db": -9,
+       "lowpass": 900,
+       "rate": 1.1
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/paper-sketchbook-page-flips-1.wav",
+       "mode": "raw",
+       "start": 7.26,
+       "fade_in_ms": 3,
+       "max_len": 0.104,
+       "fade_out_ms": 90,
+       "gain_db": 0,
+       "lowpass": 3600,
+       "highpass": 260,
+       "rate": 0.8
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R15-23-Short, Quick Hits.mp3",
+       "mode": "raw",
+       "start": 7.5658,
+       "fade_in_ms": 1.5,
+       "max_len": 0.088,
+       "fade_out_ms": 48.0,
+       "gain_db": -9,
+       "lowpass": 900,
+       "rate": 1.1
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/paper-sketchbook-page-flips-1.wav",
+       "mode": "raw",
+       "start": 5.14,
+       "fade_in_ms": 3,
+       "max_len": 0.104,
+       "fade_out_ms": 90,
+       "gain_db": 0,
+       "lowpass": 3600,
+       "highpass": 260,
+       "rate": 0.8
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R17-50-Slaps or Smacks.mp3",
+       "mode": "raw",
+       "start": 14.947,
+       "fade_in_ms": 1.5,
+       "max_len": 0.088,
+       "fade_out_ms": 48.0,
+       "gain_db": -9,
+       "lowpass": 900,
+       "rate": 1.1
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "slip_take": {
+   "category": "foley",
+   "volume_db": -11.6,
+   "note": "NE-576：從書頁中間拿起一張單子：一張薄紙離開，手上抖一下",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "oga_scorchers-foley-sounds",
+       "file": "paper_rustling.wav",
+       "mode": "raw",
+       "start": 0.58,
+       "fade_in_ms": 25,
+       "max_len": 0.1575,
+       "fade_out_ms": 80,
+       "gain_db": -7,
+       "lowpass": 7000,
+       "highpass": 500,
+       "rate": 1.05
+      },
+      {
+       "pack": "oga_80-cc0-rpg-sfx",
+       "file": "book_01.ogg",
+       "mode": "raw",
+       "start": 0.35,
+       "fade_in_ms": 6,
+       "max_len": 0.2625,
+       "fade_out_ms": 130,
+       "gain_db": -1,
+       "lowpass": 7000,
+       "highpass": 400,
+       "rate": 1.25,
+       "delay_ms": 95
+      },
+      {
+       "pack": "oga_scorchers-foley-sounds",
+       "file": "paper_rustling.wav",
+       "mode": "raw",
+       "start": 1.3,
+       "fade_in_ms": 50,
+       "max_len": 0.209,
+       "fade_out_ms": 120,
+       "gain_db": -11,
+       "lowpass": 6500,
+       "highpass": 600,
+       "rate": 1.1,
+       "delay_ms": 260
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_scorchers-foley-sounds",
+       "file": "paper_rustling.wav",
+       "mode": "raw",
+       "start": 1.62,
+       "fade_in_ms": 25,
+       "max_len": 0.1575,
+       "fade_out_ms": 80,
+       "gain_db": -7,
+       "lowpass": 7000,
+       "highpass": 500,
+       "rate": 1.05
+      },
+      {
+       "pack": "oga_80-cc0-rpg-sfx",
+       "file": "book_01.ogg",
+       "mode": "raw",
+       "start": 0.35,
+       "fade_in_ms": 6,
+       "max_len": 0.2625,
+       "fade_out_ms": 130,
+       "gain_db": -1,
+       "lowpass": 7000,
+       "highpass": 400,
+       "rate": 1.25,
+       "delay_ms": 95
+      },
+      {
+       "pack": "oga_scorchers-foley-sounds",
+       "file": "paper_rustling.wav",
+       "mode": "raw",
+       "start": 0.95,
+       "fade_in_ms": 50,
+       "max_len": 0.209,
+       "fade_out_ms": 120,
+       "gain_db": -11,
+       "lowpass": 6500,
+       "highpass": 600,
+       "rate": 1.1,
+       "delay_ms": 260
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "slip_tuck": {
+   "category": "foley",
+   "volume_db": -12.4,
+   "note": "NE-576：單子夾回書頁中間：沿著紙滑進去，手把它按平",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/pageturn1.wav",
+       "mode": "raw",
+       "start": 0.08,
+       "fade_in_ms": 40,
+       "max_len": 0.286,
+       "fade_out_ms": 110,
+       "gain_db": -1,
+       "lowpass": 6500,
+       "highpass": 350,
+       "rate": 1.1
+      },
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/paper-sketchbook-page-flips-1.wav",
+       "mode": "raw",
+       "start": 7.26,
+       "fade_in_ms": 1.5,
+       "max_len": 0.0825,
+       "fade_out_ms": 80,
+       "gain_db": -5,
+       "lowpass": 2800,
+       "highpass": 150,
+       "rate": 0.75,
+       "delay_ms": 250
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R15-20-Padded Hits.mp3",
+       "mode": "raw",
+       "start": 4.9468,
+       "fade_in_ms": 1.5,
+       "max_len": 0.08,
+       "fade_out_ms": 48.0,
+       "gain_db": -8,
+       "lowpass": 900,
+       "delay_ms": 255
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/pageturn1.wav",
+       "mode": "raw",
+       "start": 0.12,
+       "fade_in_ms": 40,
+       "max_len": 0.286,
+       "fade_out_ms": 110,
+       "gain_db": -1,
+       "lowpass": 6500,
+       "highpass": 350,
+       "rate": 1.1
+      },
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Paper/paper-sketchbook-page-flips-1.wav",
+       "mode": "raw",
+       "start": 5.14,
+       "fade_in_ms": 1.5,
+       "max_len": 0.0825,
+       "fade_out_ms": 80,
+       "gain_db": -5,
+       "lowpass": 2800,
+       "highpass": 150,
+       "rate": 0.75,
+       "delay_ms": 250
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R15-20-Padded Hits.mp3",
+       "mode": "raw",
+       "start": 3.1399,
+       "fade_in_ms": 1.5,
+       "max_len": 0.08,
+       "fade_out_ms": 48.0,
+       "gain_db": -8,
+       "lowpass": 900,
+       "delay_ms": 255
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "dome_lamp_hum": {
+   "category": "ambience",
+   "volume_db": -8.9,
+   "note": "NE-576：罩子裡的日光燈：安定器低低地嗡，一直沒停（迴圈）",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "oga_unleeched-sound-effects-pack",
+       "file": "flourescent-lights.wav",
+       "mode": "raw",
+       "start": 4.0,
+       "fade_in_ms": 500.0,
+       "max_len": 5.52,
+       "fade_out_ms": 2,
+       "gain_db": 0,
+       "lowpass": 700,
+       "highpass": 70,
+       "rate": 0.92
+      },
+      {
+       "pack": "oga_unleeched-sound-effects-pack",
+       "file": "flourescent-lights.wav",
+       "mode": "raw",
+       "start": 4.0,
+       "fade_in_ms": 500.0,
+       "max_len": 5.52,
+       "fade_out_ms": 2,
+       "gain_db": 9,
+       "lowpass": 6000,
+       "highpass": 650,
+       "rate": 0.92
+      },
+      {
+       "pack": "oga_unleeched-sound-effects-pack",
+       "file": "flourescent-lights.wav",
+       "mode": "raw",
+       "start": 9.52,
+       "fade_in_ms": 2,
+       "max_len": 0.46,
+       "fade_out_ms": 500.0,
+       "gain_db": 0,
+       "lowpass": 700,
+       "highpass": 70,
+       "rate": 0.92
+      },
+      {
+       "pack": "oga_unleeched-sound-effects-pack",
+       "file": "flourescent-lights.wav",
+       "mode": "raw",
+       "start": 9.52,
+       "fade_in_ms": 2,
+       "max_len": 0.46,
+       "fade_out_ms": 500.0,
+       "gain_db": 9,
+       "lowpass": 6000,
+       "highpass": 650,
+       "rate": 0.92
+      }
+     ]
+    }
+   ]
   }
  },
  "music": {

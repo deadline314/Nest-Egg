@@ -385,6 +385,17 @@ SFX = [
     ("block_power", "ENV", "一整區的燈跳掉或回來", "上屋頂的短片、舊廠和泵室的進場短片", "MEC", ["ELC"], {"kw": ["clank", "electric"], "dur": [0.05, 6.0]}),
     ("dome_meet", "ENV", "玻璃罩合上", "上屋頂的短片，棘把罩子關起來", "IMP", ["MEC"], {"kw": ["metal", "glass"], "dur": [0.05, 6.0]}),
     ("dome_tug", "ENV", "拉一下扣好的玻璃罩", "上屋頂的短片，棘試罩子關好沒有", "IMP", ["MEC"], {"kw": ["clank", "metal"], "dur": [0.05, 6.0]}),
+    # 第六章的點歌簿（NE-614）、罩子裡的燈
+    ("book_heavy_lift", "ENV", "點歌簿：抱起來", "從檔案櫃抱起很重的點歌簿", "MOV", ["ITM"], {"kw": ["book", "paper"], "dur": [0.05, 6.0]}),
+    ("book_heavy_set", "ENV", "點歌簿：放到桌上", "把點歌簿放到控制台上", "IMP", ["ITM"], {"kw": ["book", "wood"], "dur": [0.05, 6.0]}),
+    ("book_heavy_open", "ENV", "點歌簿：翻開封面", "彎下身，在燈下翻開點歌簿", "ITM", ["MOV"], {"kw": ["book", "page"], "dur": [0.05, 6.0]}),
+    ("book_page_lift", "ENV", "點歌簿：捏起一頁", "慢慢翻的時候，手指捏起紙角", "ITM", ["MOV"], {"kw": ["paper", "page"], "dur": [0.05, 6.0]}),
+    ("book_page_turn", "ENV", "點歌簿：翻過一頁", "慢慢翻的時候，把一頁帶過去", "ITM", ["MOV"], {"kw": ["page", "flip"], "dur": [0.05, 6.0]}),
+    ("book_page_flick", "ENV", "點歌簿：快翻一頁", "按住不放翻得很快，每撥過一頁響一次", "ITM", ["MOV"], {"kw": ["page", "flip"], "dur": [0.05, 6.0]}),
+    ("book_page_land", "ENV", "點歌簿：一頁落下", "慢慢翻的時候，紙落在左邊那疊上", "ITM", ["IMP"], {"kw": ["paper", "page"], "dur": [0.05, 6.0]}),
+    ("slip_take", "ENV", "點歌簿：拿起夾著的單子", "從最後一頁拿起單子，或收進口袋", "ITM", ["MOV"], {"kw": ["paper"], "dur": [0.05, 6.0]}),
+    ("slip_tuck", "ENV", "點歌簿：把單子夾回去", "選擇還回去，把單子放回最後一頁", "ITM", ["MOV"], {"kw": ["paper"], "dur": [0.05, 6.0]}),
+    ("dome_lamp_hum", "ENV", "玻璃罩裡的燈", "上屋頂的短片，罩子裡日光燈的嗡嗡聲", "ELC", ["AMB"], {"kw": ["fluorescent", "hum"], "dur": [0.05, 6.0]}),
     ("pencil_rub", "ENV", "鉛筆塗過紙", "第四章櫃台，用紅筆塗出名單", "ITM", ["MOV"], {"kw": ["pencil", "paper"], "dur": [0.05, 6.0]}),
     # ---- 介面 UIS
     ("ui_move", "UIS", "介面：游標移動", "選單、卡片、清單的游標移動（介面事件 focus）；最常響、最輕", "UIS", [], {"hint": ["ui_menu_move"], "dur": [0.0, 1.0]}),

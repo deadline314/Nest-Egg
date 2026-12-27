@@ -5402,6 +5402,142 @@
    ],
    "volume_db": 0.0,
    "note": "NE-576：打在雲母的膠上：軟軟陷進去，濕的一聲彈回來，沒有玻璃碎聲"
+  },
+  "book_heavy_lift": {
+   "files": [
+    "res://audio/sfx/book_heavy_lift_01.ogg",
+    "res://audio/sfx/book_heavy_lift_02.ogg"
+   ],
+   "pack": [
+    "ia_red-library-foley-props-2",
+    "oga_68-workshop-sounds",
+    "oga_80-cc0-rpg-sfx",
+    "oga_fantasy-weapons-and-apparel-sfx-library"
+   ],
+   "volume_db": -11.0,
+   "note": "NE-576：抱起一本很重的簿子：書皮離開鐵架，紙沉下來，外套跟著繃一下"
+  },
+  "book_heavy_set": {
+   "files": [
+    "res://audio/sfx/book_heavy_set_01.ogg",
+    "res://audio/sfx/book_heavy_set_02.ogg"
+   ],
+   "pack": [
+    "ia_red-library-fights",
+    "ia_red-library-impacts",
+    "oga_35-wooden-crackshitsdestructions",
+    "oga_80-cc0-rpg-sfx",
+    "oga_sound-effects-pack"
+   ],
+   "volume_db": -1.8,
+   "note": "NE-576：很重的簿子放到木桌上：底邊先碰到，整本壓下去，紙頁跟著沉"
+  },
+  "book_heavy_open": {
+   "files": [
+    "res://audio/sfx/book_heavy_open_01.ogg",
+    "res://audio/sfx/book_heavy_open_02.ogg"
+   ],
+   "pack": [
+    "ia_red-library-fights",
+    "oga_80-cc0-rpg-sfx",
+    "oga_fantasy-weapons-and-apparel-sfx-library",
+    "oga_sound-effects-pack"
+   ],
+   "volume_db": -8.0,
+   "note": "NE-576：翻開厚書皮：書背撐開，書皮平放到桌上"
+  },
+  "book_page_lift": {
+   "files": [
+    "res://audio/sfx/book_page_lift_01.ogg",
+    "res://audio/sfx/book_page_lift_02.ogg",
+    "res://audio/sfx/book_page_lift_03.ogg",
+    "res://audio/sfx/book_page_lift_04.ogg"
+   ],
+   "pack": [
+    "oga_scorchers-foley-sounds",
+    "oga_sound-effects-pack"
+   ],
+   "volume_db": -14.9,
+   "note": "NE-576：手指從紙角底下捏起一頁：很小聲的沙一下"
+  },
+  "book_page_turn": {
+   "files": [
+    "res://audio/sfx/book_page_turn_01.ogg",
+    "res://audio/sfx/book_page_turn_02.ogg",
+    "res://audio/sfx/book_page_turn_03.ogg",
+    "res://audio/sfx/book_page_turn_04.ogg",
+    "res://audio/sfx/book_page_turn_05.ogg"
+   ],
+   "pack": [
+    "oga_fantasy-sound-effects-tinysized-sfx",
+    "oga_sound-effects-pack"
+   ],
+   "volume_db": -8.9,
+   "note": "NE-576：慢慢翻過一頁大張的紙：紙抖一下帶過去"
+  },
+  "book_page_flick": {
+   "files": [
+    "res://audio/sfx/book_page_flick_01.ogg",
+    "res://audio/sfx/book_page_flick_02.ogg",
+    "res://audio/sfx/book_page_flick_03.ogg",
+    "res://audio/sfx/book_page_flick_04.ogg",
+    "res://audio/sfx/book_page_flick_05.ogg",
+    "res://audio/sfx/book_page_flick_06.ogg",
+    "res://audio/sfx/book_page_flick_07.ogg"
+   ],
+   "pack": [
+    "oga_scorchers-foley-sounds",
+    "oga_sound-effects-pack"
+   ],
+   "volume_db": -9.0,
+   "note": "NE-576：快翻時拇指撥過一頁：短短啪一下"
+  },
+  "book_page_land": {
+   "files": [
+    "res://audio/sfx/book_page_land_01.ogg",
+    "res://audio/sfx/book_page_land_02.ogg",
+    "res://audio/sfx/book_page_land_03.ogg",
+    "res://audio/sfx/book_page_land_04.ogg"
+   ],
+   "pack": [
+    "ia_red-library-fights",
+    "oga_sound-effects-pack"
+   ],
+   "volume_db": -10.7,
+   "note": "NE-576：翻過去的紙落在左邊那疊上：輕輕貼下去"
+  },
+  "slip_take": {
+   "files": [
+    "res://audio/sfx/slip_take_01.ogg",
+    "res://audio/sfx/slip_take_02.ogg"
+   ],
+   "pack": [
+    "oga_80-cc0-rpg-sfx",
+    "oga_scorchers-foley-sounds"
+   ],
+   "volume_db": -11.6,
+   "note": "NE-576：從書頁中間拿起一張單子：一張薄紙離開，手上抖一下"
+  },
+  "slip_tuck": {
+   "files": [
+    "res://audio/sfx/slip_tuck_01.ogg",
+    "res://audio/sfx/slip_tuck_02.ogg"
+   ],
+   "pack": [
+    "ia_red-library-fights",
+    "oga_sound-effects-pack"
+   ],
+   "volume_db": -12.4,
+   "note": "NE-576：單子夾回書頁中間：沿著紙滑進去，手把它按平"
+  },
+  "dome_lamp_hum": {
+   "files": [
+    "res://audio/sfx/dome_lamp_hum_01.ogg"
+   ],
+   "pack": "oga_unleeched-sound-effects-pack",
+   "volume_db": -8.9,
+   "note": "NE-576：罩子裡的日光燈：安定器低低地嗡，一直沒停（迴圈）",
+   "loop": true
   }
  }
 }

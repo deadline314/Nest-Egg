@@ -3005,6 +3005,62 @@
     "gap": 1.0
    },
    "tip": "機器的零件被打壞時冒出來的電；絕緣巡檢器的探頭也用這個聲音"
+  },
+  "request_book_carry": {
+   "name": "點歌簿：抱起來、放下、翻開",
+   "group": "機關",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "book_heavy_lift",
+     "book_heavy_set",
+     "book_heavy_open"
+    ],
+    "gap": 1.1
+   },
+   "tip": "從檔案櫃抱起來，放到桌上，翻開封面"
+  },
+  "request_book_pages": {
+   "name": "點歌簿：慢慢翻、快翻",
+   "group": "機關",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "book_page_lift",
+     "book_page_turn",
+     "book_page_land",
+     "book_page_flick",
+     "book_page_flick",
+     "book_page_flick"
+    ],
+    "gap": 0.35
+   },
+   "tip": "捏起一頁、翻過去、落下；翻快以後一頁一聲"
+  },
+  "request_book_slip": {
+   "name": "點歌簿：夾著的單子",
+   "group": "機關",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "slip_take",
+     "slip_tuck"
+    ],
+    "gap": 1.0
+   },
+   "tip": "拿起單子，再夾回去"
+  },
+  "dome_lamp": {
+   "name": "玻璃罩裡的燈",
+   "group": "機關",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "dome_lamp_hum"
+    ],
+    "gap": 0.5
+   },
+   "tip": "罩子裡日光燈的嗡嗡聲"
   }
  },
  "slots": {
@@ -4313,6 +4369,36 @@
   ],
   "P-HIT-044": [
    "hit_gel"
+  ],
+  "P-ENV-211": [
+   "request_book_carry"
+  ],
+  "P-ENV-212": [
+   "request_book_carry"
+  ],
+  "P-ENV-213": [
+   "request_book_carry"
+  ],
+  "P-ENV-214": [
+   "request_book_pages"
+  ],
+  "P-ENV-215": [
+   "request_book_pages"
+  ],
+  "P-ENV-217": [
+   "request_book_pages"
+  ],
+  "P-ENV-216": [
+   "request_book_pages"
+  ],
+  "P-ENV-218": [
+   "request_book_slip"
+  ],
+  "P-ENV-219": [
+   "request_book_slip"
+  ],
+  "P-ENV-220": [
+   "dome_lamp"
   ]
  }
 }

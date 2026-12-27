@@ -1230,9 +1230,21 @@ func _test_spatter() -> void:
 	await physics_frames(20)
 	_strike_at(guard, guard.global_position - Vector2(0.0, 36.0), &"arm_front_upper")
 	check(field.flying() == 0, "armour that holds only sparks")
+	check(not Spatter.opened(guard, &"arm_front_upper", &"armor"), "armour that holds only rings")
 	guard.health.current = 40
 	_strike_at(guard, guard.global_position - Vector2(0.0, 36.0), &"arm_front_upper")
 	check(field.flying() > 0, "once it is beaten through he bleeds")
+	check(Spatter.opened(guard, &"arm_front_upper", &"armor") and not Spatter.opened(guard, &"hip", &"cloth"), "and the plate has flesh under it, the cloth sounds as before")
+	var heard: Array[StringName] = []
+	var listen := func(id: StringName) -> void: heard.append(id)
+	Sfx.sound_played.connect(listen)
+	HitFeedback.play(&"armor", guard.global_position, Vector2.LEFT, Color.WHITE)
+	var whole := heard.duplicate()
+	await runner.get_tree().create_timer(0.2).timeout
+	heard.clear()
+	HitFeedback.play(&"armor", guard.global_position, Vector2.LEFT, Color.WHITE, {"opened": true})
+	Sfx.sound_played.disconnect(listen)
+	check(whole == [&"mat_armor"] and heard == [&"mat_armor", &"mat_flesh"], "steel stays on top, flesh comes in under it (%s, %s)" % [whole, heard])
 	field._size.fill(0.8)
 	await physics_frames(90)
 	var before := field.stains().size()

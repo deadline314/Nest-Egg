@@ -115,6 +115,11 @@ static func leaks(enemy: Enemy, bone: StringName, surface: StringName) -> Dictio
 	return _fluids.get(fluid_of(enemy.data, bone), {})
 
 
+## 護甲已經打穿、裡面會流血：打中的聲音底下多一層肉（材質的 sound_opened）。跟設定的「血」無關。
+static func opened(enemy: Enemy, bone: StringName, surface: StringName) -> bool:
+	return enemy != null and surface == &"armor" and bool(leaks(enemy, bone, surface).get("gore", false))
+
+
 ## 從傷口滴下來的一滴：一定夠大，落地留得下痕跡。
 func drip(at: Vector2, velocity: Vector2, fluid: Dictionary) -> void:
 	_throw(at, velocity, fluid)

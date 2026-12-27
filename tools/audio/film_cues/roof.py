@@ -51,6 +51,6 @@ BEDS = {
     "ch2_radio_static": [["roof_stairs", 0.0, -40], ["roof_stairs", 0.9, -21], ["roof_stairs", 5.6, -15], ["roof_door", 0.6, -20], ["roof_door", 1.8, -40]],
     "amb_wind": [["roof_door", GIVES, -40], ["roof_door", 1.3, -3], ["roof_flash", 1.0, -9], ["roof_flash", 6.0, -12], ["roof_hands", 0.3, -22], ["roof_look", 0.3, -14], ["roof_strike", 0.0, -11], ["end", 0.0, -14]],
     # 罩子裡的燈和她哼的歌；扣上那一下全部斷掉。
-    "lamp_buzz": [["roof_flash", 3.0, -40], ["roof_flash", 5.8, -17], ["roof_hands", 0.4, -11], ["roof_look", 0.2, -17], ["roof_latch", CLICK, -13], ["roof_latch", CLICK + 0.05, -40]],
+    "dome_lamp_hum": [["roof_flash", 3.0, -40], ["roof_flash", 5.8, -17], ["roof_hands", 0.4, -11], ["roof_look", 0.2, -17], ["roof_latch", CLICK, -13], ["roof_latch", CLICK + 0.05, -40]],
     "song_borrowed_umbrella": [["roof_flash", 2.9, -40], ["roof_flash", 4.6, -13], ["roof_hands", 0.4, -5], ["roof_hands", 6.3, -5], ["roof_look", 0.2, -10], ["roof_latch", 0.3, -8], ["roof_latch", CLICK, -8], ["roof_latch", CLICK + 0.04, -60]],
 }

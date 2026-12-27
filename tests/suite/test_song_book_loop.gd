@@ -75,6 +75,9 @@ func _test_flipping() -> void:
 	await physics_frames(2)
 	screen.set_process(false)
 	screen.pressing = false
+	var heard: Array[StringName] = []
+	var listen := func(id: StringName) -> void: heard.append(id)
+	Sfx.sound_played.connect(listen)
 	for i in 60:
 		_turn(screen, false)
 	check(screen.pages.top == 0, "the book stays shut on its page until the player holds")
@@ -82,12 +85,14 @@ func _test_flipping() -> void:
 		_turn(screen, true)
 	var early := screen.pages.top
 	check(early >= 1, "holding turns pages (%d)" % early)
+	check(heard.has(&"book_page_lift") and heard.has(&"book_page_turn") and not heard.has(&"book_page_flick"), "a slow page is picked up and carried over (%s)" % [heard])
 	for i in 60:
 		_turn(screen, false)
 	var rest := screen.pages.top
+	heard.clear()
 	for i in 60:
 		_turn(screen, false)
-	check(screen.pages.top == rest, "letting go stops on that page")
+	check(screen.pages.top == rest and heard.is_empty(), "letting go stops on that page, without a sound (%s)" % [heard])
 	var done: Array[bool] = [false]
 	screen._at_the_end.connect(func() -> void: done[0] = true)
 	var apart := 0.0
@@ -97,6 +102,8 @@ func _test_flipping() -> void:
 			apart = maxf(apart, screen._hand.goal.distance_to(SongBookCounter.BOOK_AT + screen.pages.grip_at(screen.pages.held)))
 		if done[0]:
 			break
+	Sfx.sound_played.disconnect(listen)
+	check(heard.has(&"book_page_flick"), "pages turned fast only flick past the thumb (%s)" % [heard])
 	check(done[0] and screen.pages.top == int(_spec()["leaves"]), "it ends on the last page (%d)" % screen.pages.top)
 	check(apart < 0.5, "while a page is in her hand the fingers never leave its corner (%.2f)" % apart)
 	screen.queue_free()

@@ -113,6 +113,9 @@ static func validate() -> PackedStringArray:
 		var sound := StringName(str((def as Dictionary).get("sound", "")))
 		if sound != &"" and not Sfx.has_event(sound):
 			errors.append("%s 的「%s」引用不存在的聲音事件「%s」" % [PATH, id, sound])
+		var opened := StringName(str((def as Dictionary).get("sound_opened", "")))
+		if opened != &"" and not Sfx.has_event(opened):
+			errors.append("%s 的「%s」的 sound_opened 引用不存在的聲音事件「%s」" % [PATH, id, opened])
 		for kind in ["puff", "mark"]:
 			if (def as Dictionary).has(kind) and (typeof((def as Dictionary)[kind]) != TYPE_DICTIONARY or not GunfireAtlas.has(StringName(str(((def as Dictionary)[kind] as Dictionary).get("cell", ""))))):
 				errors.append("%s 的「%s」的 %s 指到開槍圖集沒有的 cell" % [PATH, id, kind])
@@ -157,6 +160,7 @@ static func impact_event(style: StringName) -> StringName:
 ## 在 position 播放材質回饋。normal 是命中面朝外的方向；color 是攻擊方的顏色（材質設定成 projectile 時用）。
 ## flags：weak（弱點）、ricochet（跳彈／被擋）、impact（子彈外觀，疊上「什麼打中」層；不給就不疊）、
 ## quiet_db（聲音再小幾分貝）、incoming（子彈的速度，火花順著彈開的方向飛）、cloth（那件衣服的顏色）、inside（身體裡流的是什麼顏色）、own_sparks（攻擊的人已經噴了自己的火花，材質的火花就不噴）、marks（打在不會動的牆上，留彈痕）、heavy（軌道槍、砲彈、重彈：碎片多一倍也大一號，金屬有一塊白熱的點，牆上的彈痕大一號、邊緣燒黑）、
+## opened（護甲已經打穿，改播材質的 sound_opened）、
 ## through（子彈從背後穿出去的那一點，順著彈道再噴一次）、cut（切割光束：燒紅的切口與往下滴的鐵水）。回傳實際使用的材質 id。
 static func play(material: StringName, position: Vector2, normal: Vector2, color: Color, flags: Dictionary = {}) -> StringName:
 	_ensure_loaded()
@@ -179,6 +183,8 @@ static func play(material: StringName, position: Vector2, normal: Vector2, color
 	if own_sparks and def.has("sparks"):
 		def = def.duplicate()
 		def.erase("sparks")
+	if bool(flags.get("opened", false)) and def.has("sound_opened"):
+		def = def.merged({"sound": def["sound_opened"]}, true)
 	played_count += 1
 	FeelRecord.capture("material", String(id), {"x": snappedf(position.x, 0.1), "y": snappedf(position.y, 0.1), "weak": bool(flags.get("weak", false)), "ricochet": bool(flags.get("ricochet", false))})
 	Feel.record("材質", String(id) + (" 跳彈" if bool(flags.get("ricochet", false)) else (" 弱點" if bool(flags.get("weak", false)) else "")))

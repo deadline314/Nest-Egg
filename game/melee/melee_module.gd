@@ -910,7 +910,7 @@ func hit_pass() -> void:
 				# 傷口照刀揮過去的方向；直直刺進去的沒有揮，用刀身的方向
 				var swept := held_direction(def) if info.swing == 0.0 else Vector2(signf(direction(def).x) * 0.8, info.swing * 0.6)
 				MeleeMark.leave(set_in_use.mark(), struck, entered, swept, direction(def), surface, color_of(def), cloth, set_in_use.mark_hot())
-			HitFeedback.play(surface, shown, Vector2(-host.facing, -0.2), Palette.CYAN, {"weak": info.weak_hit, "quiet_db": MATERIAL_UNDER_MELEE_DB, "cloth": cloth, "inside": Spatter.color_in(struck, info.bone), "own_sparks": marks})
+			HitFeedback.play(surface, shown, Vector2(-host.facing, -0.2), Palette.CYAN, {"weak": info.weak_hit, "quiet_db": MATERIAL_UNDER_MELEE_DB, "cloth": cloth, "inside": Spatter.color_in(struck, info.bone), "opened": Spatter.opened(struck, info.bone, surface), "own_sparks": marks})
 	if landed_now and not feedback_done:
 		feedback_done = true
 		if host._visual != null:

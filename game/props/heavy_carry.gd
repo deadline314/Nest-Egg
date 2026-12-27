@@ -118,7 +118,7 @@ func _physics_process(delta: float) -> void:
 			if _time >= REACH_SECONDS:
 				_box.show()
 				lifted.emit()
-				Sfx.play(&"foley_paper", -10.0, 0.0, 0, 0.7)
+				Sfx.play(&"book_heavy_lift")
 				_next(Step.LIFT)
 		Step.LIFT:
 			if _time >= LIFT_SECONDS:
@@ -133,8 +133,7 @@ func _physics_process(delta: float) -> void:
 		Step.PUT:
 			if _time >= PUT_SECONDS:
 				_box.hide()
-				Sfx.play(&"mat_wood", -7.0, 0.0, 0, 0.62)
-				Sfx.play(&"foley_paper", -13.0, 0.0, 0, 0.7)
+				Sfx.play(&"book_heavy_set")
 				put_down.emit()
 				_next(Step.LEAVE)
 		Step.LEAVE:

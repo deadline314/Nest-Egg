@@ -16,6 +16,8 @@ const BOOK_AT := Vector2(58, 92)
 ## 翻一頁要多久：剛開始、按久了。
 const CYCLE := Vector2(0.95, 0.135)
 const WIND_UP := 2.0
+## 翻到這麼快以後，一頁只剩拇指撥過去的一聲；比這慢時捏起、翻過去、落下各有聲音。
+const RIFFLE := 0.6
 ## 其中手帶著紙走的那一段佔多少。
 const CARRY := 0.58
 ## 帶到哪裡才放手：慢的時候帶過書背，快的時候只撥一下。
@@ -115,7 +117,7 @@ func _draw_held() -> void:
 func _run() -> void:
 	_hold_player(true)
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
-	Sfx.play(&"foley_paper", -8.0, 0.0, 0, 0.8)
+	Sfx.play(&"book_heavy_open")
 	_hand.pose = CounterHand.Pose.FLIP
 	_hand.goal = _rest() + UNDER
 	_hand.spread = 1.0
@@ -165,8 +167,8 @@ func _process(delta: float) -> void:
 	_over.position = _strip.position
 	_over.queue_redraw()
 	var fell := pages.advance(delta, lerpf(FALL.x, FALL.y, _speed))
-	if fell and _speed < 0.5:
-		Sfx.play(&"foley_paper", -19.0, 0.08, 0, 0.75)
+	if fell and _speed < RIFFLE:
+		Sfx.play(&"book_page_land", 0.0, 0.08)
 	_slip.visible = pages.page_under() >= pages.leaves
 	if _slip.held:
 		_hand.goal = _over.position + _slip.corner()
@@ -185,6 +187,8 @@ func turn_on(delta: float, down: bool) -> void:
 			if down:
 				_step = Step.CARRY
 				_beat = 0.0
+				if _speed < RIFFLE:
+					Sfx.play(&"book_page_lift", 0.0, 0.06)
 		Step.CARRY:
 			_beat += delta / (cycle * CARRY)
 			var far := lerpf(RELEASE.x, RELEASE.y, _speed)
@@ -193,7 +197,10 @@ func turn_on(delta: float, down: bool) -> void:
 			_hand.goal = BOOK_AT + pages.grip_at(pages.held)
 			if _beat >= 1.0:
 				pages.let_go()
-				Sfx.play(&"foley_paper", lerpf(-13.0, -17.0, _speed), 0.08, 0, lerpf(1.0, 1.45, _speed))
+				if _speed < RIFFLE:
+					Sfx.play(&"book_page_turn", 0.0, 0.05, 0, lerpf(1.0, 1.2, _speed / RIFFLE))
+				else:
+					Sfx.play(&"book_page_flick", 0.0, 0.08, 0, lerpf(0.95, 1.15, _speed))
 				_from = _hand.goal
 				_beat = 0.0
 				_step = Step.BACK
@@ -235,7 +242,7 @@ func _lift_slip() -> void:
 	tween.tween_property(_hand, "spread", 0.0, 0.25)
 	await tween.finished
 	_slip.held = true
-	Sfx.play(&"foley_paper", -9.0)
+	Sfx.play(&"slip_take")
 	await _move_slip(SLIP_UP, -0.02, SLIP_NEAR, 1.0, 0.6)
 
 
@@ -251,7 +258,7 @@ func _move_slip(to: Vector2, tilt: float, size: float, up: float, seconds: float
 
 func _put_slip_back() -> void:
 	await _move_slip(SLIP_AT, SLIP_TILT, SLIP_SCALE, 0.0, 0.6)
-	Sfx.play(&"foley_paper", -11.0)
+	Sfx.play(&"slip_tuck")
 	_slip.held = false
 	_hand.spread = 1.0
 	var tween := create_tween().set_trans(Tween.TRANS_SINE)
@@ -261,7 +268,7 @@ func _put_slip_back() -> void:
 
 
 func _take_slip() -> void:
-	Sfx.play(&"foley_paper", -9.0)
+	Sfx.play(&"slip_take", -2.0)
 	var tween := create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
 	tween.tween_property(_slip, "position", Vector2(60, VIEW.y), 0.6).as_relative()
 	await tween.finished
