@@ -151,8 +151,8 @@ static func ease_between(from: float, to: float, value: float) -> float:
 
 
 ## 側面看的雨：count 滴，near 越大越靠近鏡頭（長、快、粗、亮）。兩端淡掉才像拖影，不像畫上去的短線。
-## lights：[[位置, 半徑, 顏色]…]，雨落進光裡會被照亮。lean：雨往哪邊斜，鏡頭跟著人跑的時候斜得多。
-static func rain(canvas: CanvasItem, t: float, count: int, near: float, color: Color, salt := 0, lights: Array = [], lean := RAIN_TILT) -> void:
+## lights：[[位置, 半徑, 顏色]…]，雨落進光裡會被照亮。lean：雨往哪邊斜，鏡頭跟著人跑的時候斜得多。dry：雨打不到的地方（玻璃罩裡面）。
+static func rain(canvas: CanvasItem, t: float, count: int, near: float, color: Color, salt := 0, lights: Array = [], lean := RAIN_TILT, dry := Rect2()) -> void:
 	var tilt := lean - 0.03 * sin(t * 0.45) - 0.015 * sin(t * 1.1 + 2.0)   # 陣風
 	for bucket in 2:                      # 同一層裡也有粗有細
 		var points := PackedVector2Array()
@@ -169,6 +169,8 @@ static func rain(canvas: CanvasItem, t: float, count: int, near: float, color: C
 				var close := 1.0 - minf(Vector2(x, y).distance_to(light[0]) / float(light[1]), 1.0)
 				shine = shine.lerp(Color(light[2], maxf(shine.a, 0.75)), close * close)
 			var head := Vector2(x + length * tilt, y + length)
+			if dry.has_area() and (dry.has_point(Vector2(x, y)) or dry.has_point(head)):
+				continue
 			var middle := Vector2(x, y).lerp(head, 0.7)
 			var none := Color(shine, 0.0)
 			points.append_array([Vector2(x, y), middle, middle, head])
@@ -276,6 +278,7 @@ static func drip(canvas: CanvasItem, t: float, at: Vector2, floor_y: float, ever
 			var down := 0.5 * PULL * pow(age - HANG, 2.0)
 			var tail := minf(PULL * (age - HANG) * 0.02, 46.0)
 			_smooth_lines(canvas, PackedVector2Array([at + Vector2(0.0, maxf(down - tail, 0.0)), at + Vector2(0.0, down)]), PackedColorArray([Color(color, 0.0), color]), size * 1.3)
+			canvas.draw_circle(at + Vector2(0.0, down), size * 0.65, color, true, -1.0, true)       # 前端是圓的
 		else:
 			var after := age - HANG - falling
 			var landed := Vector2(at.x, floor_y)

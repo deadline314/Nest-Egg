@@ -3554,6 +3554,27 @@
     ]
    }
   },
+  "ch6_t_roof_arrive": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "film",
+     "id": "roof"
+    }
+   ],
+   "pose_policy": "supported",
+   "silence_music": true,
+   "ambience_only": "amb_kitchen_night",
+   "when": {
+    "not": {
+     "flag": "ch6_roof_resolved",
+     "equals": true
+    }
+   },
+   "title": "第六章　上屋頂",
+   "title_ja": "第六章　屋上へ",
+   "title_en": "Chapter 6: Up to the Roof"
+  },
   "ch6_t_roof_open": {
    "mode": "bubbles",
    "lines": [

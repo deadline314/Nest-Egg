@@ -21,7 +21,7 @@ LATCH = "roof_latch"
 MOTHER = "thorn_mother"             # 名牌照關係寫「棘的母親」，護理員叫她南姨
 CARER = "station_carer"             # 廣播站的護理員，不是第四章那一位
 CARE_SEEN = "ch6_roof_care_seen"    # 接她進屋（或把門留著）演完了，thorn_care.gd 寫
-OPENING, REFUSE = "ch6_t_roof_open", "ch6_t_roof_refuse"
+ARRIVE, OPENING, REFUSE = "ch6_t_roof_arrive", "ch6_t_roof_open", "ch6_t_roof_refuse"
 ENDS = {"cut_before": False, "cut_after": True, "refused": True}    # 結束方式 → 母親被讀過沒有
 DERIVED = {READY: any_of(flag(ARRIVED), all_of(flag(DECIDED), negate(flag(RELAYED))))}
 FLAG_DEFAULTS = {ROOF: False, END: "", CARE_SEEN: False}
@@ -30,6 +30,8 @@ FLAG_DEFAULTS = {ROOF: False, END: "", CARE_SEEN: False}
 def add_roof(source, dispatch):
     source.speakers["thorn"] = {"name": "棘", "name_en": "Thorn", "name_ja": "棘", "color": "#e2a27c",
                                 "portrait": "res://art/portraits/thorn.png", "formal": True}
+    # 第一次走上屋頂先看這一支（ST-99，data/films/roof.json），看完就開打；打過了才回來的不補播。
+    source.add(ARRIVE, "6.06", steps=[{"do": "film", "id": "roof"}], when=negate(flag(ROOF)), mode="animated", title="第六章　上屋頂", budget=40.0, silence_music=True, ambience_only="amb_kitchen_night")
     source.add(OPENING, "6.06", (
         ("thorn", "我是這裡的守衛長。請先離開樓梯，天線旁邊沒有欄杆，會掉下去。"),
         ("rin", "坐在椅子上的那位是誰？"),

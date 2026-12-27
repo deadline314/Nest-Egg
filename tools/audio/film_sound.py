@@ -4,6 +4,7 @@
 每支動畫的聲音表在 film_cues/<名字>.py：
   events() 每一列是 [鏡頭, 鏡頭裡第幾秒, 音效, 分貝, 左右（-1～1）, 低通 Hz 或 0, （只取前幾秒）]
   BEDS 是一直響的底 {音效: [[鏡頭, 鏡頭裡第幾秒, 分貝]…]}，兩點之間直線變化，頭尾之外沒有聲音；鏡頭名 end 是片尾
+  MUSIC（可以不寫）每一列是 [鏡頭, 鏡頭裡第幾秒, 音樂檔, 分貝]
   LOUDEST 是最響那一刻的瞬時響度
 用法（在專案根目錄）：python tools/audio/film_sound.py [名字，預設 opening] [--video 無聲影片 --out 配好音的影片]
 """
@@ -59,6 +60,10 @@ def mix(film: dict, cues) -> tuple:
                 tail = min(len(x), int(0.6 * cut[0] * lib.SR))
                 x[len(x) - tail:] *= np.linspace(1.0, 0.0, tail)
             put(starts[shot] + second + delay, low(x, lowpass), pan)
+    for shot, second, path, db in getattr(cues, "MUSIC", []):
+        x = lib.decode(Path(path)) * lib.from_db(db + level.mix.get("Music", {}).get("volume_db", 0.0))
+        fade = np.clip((starts["end"] - starts[shot] - second - np.arange(len(x)) / lib.SR) / 0.5 + 0.35, 0.35, 1.0)   # 片尾小聲一點，接遊戲裡的戰鬥曲
+        put(starts[shot] + second, x * fade, 0.0)
     for sid, keys in cues.BEDS.items():
         x = lib.decode(Path(files(sid)[0].replace("res://", "")))
         times = [starts[shot] + second for shot, second, _ in keys]

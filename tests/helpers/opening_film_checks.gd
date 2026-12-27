@@ -60,7 +60,7 @@ static func _check_new_game(s: TestSuite) -> void:
 
 
 static func _check_data(s: TestSuite) -> void:
-	for id: String in ["opening", "notebook", "flood", "wake", "thorn"]:
+	for id: String in ["opening", "notebook", "flood", "wake", "thorn", "roof"]:
 		var film := Film.open(id)
 		s.check(film != null, "動畫 %s 讀得到" % id)
 		if film == null:

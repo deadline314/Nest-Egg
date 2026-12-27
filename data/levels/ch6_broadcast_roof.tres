@@ -62,6 +62,7 @@ show_chapter_card = false
 environment = ExtResource("7_ch6_broadcast_roof")
 layout_path = "res://data/levels/ch6_broadcast_roof_map.json"
 lighting_zones = Array[ExtResource("5_lighting_zone")]([SubResource("Resource_2")])
+intro_scene = &"ch6_t_roof_arrive"
 story_triggers = PackedStringArray()
 scenery_reacts = true
 death_credit_cap = 250
