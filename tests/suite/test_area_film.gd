@@ -218,7 +218,7 @@ func _test_skip() -> void:
 
 ## 第一次進來、但走的不是會演短片的那扇門：儀表一直都在，地名不能放右下角。
 func _test_other_door() -> void:
-	var film := await _enter("res://data/levels/ch6_harbor_plaza.tres", &"no_such_door")
+	var film := await _enter("res://data/levels/ch6_harbor_plaza.tres", &"plaza_overpass")
 	await frames(2)
 	var marker := level.get_tree().get_first_node_in_group(LocationMarker.GROUP) as LocationMarker
 	check(film == null and marker != null and marker.left_side, "without the film the place name keeps to its own corner")
