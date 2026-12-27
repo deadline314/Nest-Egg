@@ -84,6 +84,8 @@ static func attach(level: Level, spec: Dictionary, portal: Portal) -> FilmLift:
 
 
 func _ready() -> void:
+	if _portal != null:
+		_portal.close_door(true)   # 還在底下往上升：門到了才開
 	_left = _level.player.global_position.x - LIFT.x * 0.5
 	for picture: String in ["lift_back", "lift_front"]:
 		_art[picture] = LitTextures.load_texture(ART + picture + ".png")
