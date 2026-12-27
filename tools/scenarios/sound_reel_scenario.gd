@@ -157,7 +157,7 @@ func _pick_up() -> void:
 		thing.position = Vector2(from + 34.0 * step, _floor - 6.0)
 		level._entities.add_child(thing)
 	await wait(0.4)
-	_hold(&"move_right", true)
+	Input.action_press(&"move_right", 0.35)  # 慢慢走，一樣一樣分得開
 	var names := things.keys()
 	var at := 0
 	while at < names.size() and player.global_position.x < from + 34.0 * (names.size() + 2):
