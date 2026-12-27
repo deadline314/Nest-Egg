@@ -162,8 +162,12 @@ func _test_surge() -> void:
 	_advance_until(carry, func() -> bool: return carry.wave_near())
 	PadInput.press(&"interact")
 	carry.advance(TICK)
-	await frames(30)
-	var hand: Vector2 = carry._actor.rig.bone(&"hand_front").global_position - carry._actor.global_position
+	var hand := Vector2.ZERO
+	for i in 240:   # 骨架照真實時間動，忙的機器上 30 格還沒伸到
+		await frames(1)
+		hand = carry._actor.rig.bone(&"hand_front").global_position - carry._actor.global_position
+		if hand.x * carry._heading > 6.0 * carry._unit:
+			break
 	check(hand.x * carry._heading > 6.0 * carry._unit, "his near hand reaches ahead for the rope (%s)" % hand)
 	_advance_until(carry, func() -> bool: return not carry.wave_near())
 	PadInput.release(&"interact")
