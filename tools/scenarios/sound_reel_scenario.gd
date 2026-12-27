@@ -2,6 +2,7 @@ class_name SoundReelScenario
 extends "res://tools/scenarios/combat_reel_scenario.gd"
 ## 給試聽頁配畫面的短片（NE-576）：受傷、子彈打中四種鐵、打倒六種敵人、撿起各類東西、熱刃與鞭子揮空和打中。
 ##   python tools/remote_run.py movie --scenario=sound_reel --sound-log --parts=hurt,metal --seconds=40
+## --parts=plate 是穿護甲的人打穿前後的對照，不在預設的六段裡。
 ## 每一段開始時印 REEL <名稱> <第幾格>，剪片與對聲音都用這個格數。
 
 const FIXTURE := "res://art/environment/props/%s.png"
@@ -35,6 +36,7 @@ func run() -> void:
 			"metal": await _metal()
 			"kill": await _kill()
 			"pickup": await _pick_up()
+			"plate": await _plate()
 			"blade", "whip": await _swing("melee_" + part, 26.0 if part == "blade" else 64.0)
 			_: push_error("[SoundReel] 沒有這一段：%s" % part)
 	_mark("end")
@@ -104,6 +106,34 @@ func _kill() -> void:
 			print("REEL fall_%s %.3f" % [kind, foe.rig.fall_time()])
 		await wait(2.1)
 		await clear_enemies()
+
+
+## 穿護甲的人：還沒打穿和已經打穿（剩四成血），各打四槍、砍三刀。
+func _plate() -> void:
+	for stage: String in ["whole", "open"]:
+		for tool: String in ["pistol", "melee/melee_blade"]:
+			_take(tool)
+			var blade := tool.begins_with("melee")
+			var foe := spawn_enemy("res://data/enemies/collector_heavy.tres", (player.global_position.x + (26.0 if blade else 96.0)) / TILE, _floor)
+			foe.facing = -1
+			foe.health.setup(9999, 0.0)
+			await settle(8)
+			foe.set_physics_process(false)
+			if stage == "open":
+				foe.health.current = 3999
+			AimInput._last_stick_dir = (foe._center() - player.aim_origin()).normalized()
+			await wait(0.4)
+			_mark("plate_%s_%s" % [stage, "blade" if blade else "gun"])
+			for i in 3 if blade else 4:
+				if blade:
+					await _strike("plate_cut", 0.6)
+					continue
+				_hold(&"shoot", true)
+				await wait(0.08)
+				_hold(&"shoot", false)
+				await wait(0.5)
+			await wait(0.4)
+			await clear_enemies()
 
 
 func _pick_up() -> void:
