@@ -347,6 +347,7 @@
       ]
     },
     "slasher.windup_slash": {
+      "plant": true,
       "duration": 0.35,
       "skip_ik": true,
       "blend": 14,
@@ -369,7 +370,7 @@
             "arm_back_upper": -0.805,
             "arm_back_lower": -0.92
           },
-          "hip_y": 3.45
+          "hip_y": 8.0
         }
       ]
     },
@@ -407,6 +408,7 @@
       ]
     },
     "reclaimer.windup_slash": {
+      "plant": true,
       "duration": 0.4,
       "skip_ik": true,
       "blend": 14,
@@ -429,7 +431,7 @@
             "arm_back_upper": -0.735,
             "arm_back_lower": -0.84
           },
-          "hip_y": 3.15
+          "hip_y": 7.0
         }
       ]
     },
@@ -439,7 +441,7 @@
       "blend": 30,
       "keys": [
         {
-          "t": 0.0,
+          "t": 0.0, "hip_y": 7.4,
           "bones": {
             "arm_front_upper": 2.31,
             "arm_front_lower": 0.315,
@@ -454,10 +456,10 @@
             "chest": 0.367,
             "head": 0.126
           },
-          "hip_y": 2.1
+          "hip_y": 8.4
         },
         {
-          "t": 1.0,
+          "t": 1.0, "hip_y": 7.4,
           "bones": {
             "arm_front_upper": -1.26,
             "arm_front_lower": -0.158,
@@ -1293,6 +1295,7 @@
       ]
     },
     "collector_brute.windup_slash": {
+      "plant": true,
       "duration": 0.35,
       "skip_ik": true,
       "blend": 14,
@@ -1315,7 +1318,7 @@
             "arm_back_upper": -0.805,
             "arm_back_lower": -0.92
           },
-          "hip_y": 3.45
+          "hip_y": 7.0
         }
       ]
     },
@@ -1391,6 +1394,7 @@
       ]
     },
     "ch1_inspector.windup_slash": {
+      "plant": true,
       "duration": 0.35,
       "skip_ik": true,
       "blend": 14,
@@ -1413,7 +1417,7 @@
             "arm_back_upper": -0.805,
             "arm_back_lower": -0.92
           },
-          "hip_y": 3.45
+          "hip_y": 8.0
         }
       ]
     },
@@ -1489,6 +1493,7 @@
       ]
     },
     "ch1_inspector.grab_windup": {
+      "plant": true,
       "duration": 0.45,
       "skip_ik": true,
       "blend": 14,
@@ -1511,7 +1516,7 @@
             "arm_back_upper": 0.55,
             "arm_back_lower": -0.6
           },
-          "hip_y": 2.3
+          "hip_y": 5.0
         }
       ]
     },
@@ -5148,6 +5153,7 @@
       ]
     },
     "ch2_escort.windup": {
+      "plant": true,
       "duration": 0.6,
       "skip_ik": true,
       "blend": 30,
@@ -5170,7 +5176,7 @@
             "arm_back_upper": -0.805,
             "arm_back_lower": -0.92
           },
-          "hip_y": 3.45
+          "hip_y": 1.4
         },
         {
           "t": 0.74,
@@ -5182,7 +5188,7 @@
             "arm_back_upper": -0.805,
             "arm_back_lower": -0.92
           },
-          "hip_y": 3.45
+          "hip_y": 1.4
         },
         {
           "t": 0.92,
@@ -5194,7 +5200,7 @@
             "arm_back_upper": 0.2,
             "arm_back_lower": -0.7
           },
-          "hip_y": 2.3
+          "hip_y": 0.0
         },
         {
           "t": 1.0,
@@ -5206,7 +5212,7 @@
             "arm_back_upper": 0.2,
             "arm_back_lower": -0.7
           },
-          "hip_y": 2.3
+          "hip_y": 0.0
         }
       ]
     },

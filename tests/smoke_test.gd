@@ -107,6 +107,7 @@ func _suites() -> Array[TestSuite]:
 		HaulSuite.new(self),
 		SlopeSuite.new(self),
 		HaulPlaySuite.new(self),
+		WindupFootingSuite.new(self),
 	]
 
 

@@ -290,7 +290,7 @@ var _land_x := 0.0
 var _land_v := 0.0
 ## 待機：腳固定在地上（重心轉移）時兩腳的固定位置（骨架空間 x，前腳與後腳）、這一格是不是待機、固定的權重。
 var _idle_on := false
-var _action_plants := false  ## 這段動作寫了 plant：站定時兩腳踩在原地，身體壓低就是屈膝
+var _action_plants := false  ## 這段動作寫了 plant：站定時兩腳踩在原地，身體壓低就是屈膝（蹲著出招也一樣）
 var _back_foot_width := 1.0  ## 後腳的鞋現在畫多長（1＝原樣）
 var _idle_pin_w := 0.0
 var _steps_in := false  ## 動作資料 idle.step_in：停步時兩腳輪流踏到站姿（NE-627）
@@ -687,7 +687,7 @@ func update(delta: float, input: RigInput) -> void:
 	var floor_pose := input.on_floor and not input.dead and not input.dashing and not is_lying()
 	var ground_idle := bool(_motion["grounding"]) or bool((_motion["idle"] as Dictionary)["pin_feet"]) or _action_plants  # 平常不固定腳的外觀，跪下時也要踩在地上
 	# A braced guard uses the same planted targets when still and the normal stance/swing cycle when moving.
-	var can_pin := floor_pose and ground_idle and not input.crouching and (_idle_on or _action_plants and not _gait_on) and (not input.staggered or reaction.planted()) \
+	var can_pin := floor_pose and ground_idle and (not input.crouching or _action_plants) and (_idle_on or _action_plants and not _gait_on) and (not input.staggered or reaction.planted()) \
 			and (not input.blocking or bool(_motion["block"]["plant_feet"]))
 	var gait_goal := 1.0 if _gait_on and floor_pose else 0.0
 	# 動作自己寫了腿（倒地、爬起、跪下）：腳交給動作，動作接手多少，固定腳就放開多少
