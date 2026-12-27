@@ -270,6 +270,16 @@
   {
    "do": "reach",
    "who": "guard",
+   "hand": "back",
+   "at": [
+    12,
+    6
+   ],
+   "time": 0.35
+  },
+  {
+   "do": "reach",
+   "who": "guard",
    "hand": "front",
    "at": [
     8,
@@ -302,6 +312,11 @@
   {
    "do": "wait",
    "seconds": 0.7
+  },
+  {
+   "do": "release",
+   "who": "guard",
+   "hand": "back"
   },
   {
    "do": "release",

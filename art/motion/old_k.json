@@ -122,7 +122,7 @@
  },
  "npc": {
     "sit": {"chest": 0.06},
-  "body": {"walk": {"stride": 1.42, "duty": 0.6, "reach": 0.988, "lift": 0.035, "heel": -0.32, "toe_off": 0.75, "lean": 0.075, "nod": 0.022, "arm": 0.29, "elbow": 0.3, "pelvis": 0.045, "twist": 1.15}, "kneel": {"knee_radius": 0.25, "toe_lift": 0.16}, "hands": {"sit": {"front": {"at": 0.88, "up": 0.32}, "back": {"at": 0.5, "up": 0.36}}}, "feet": {"sit": [1.1, 0.78]}},
+  "body": {"walk": {"stride": 1.42, "duty": 0.6, "reach": 0.988, "lift": 0.035, "heel": -0.32, "toe_off": 0.75, "lean": 0.075, "nod": 0.022, "arm": 0.29, "elbow": 0.3, "pelvis": 0.045, "twist": 1.15}, "kneel": {"knee_radius": 0.25, "toe_lift": 0.16}, "hands": {"sit": {"front": {"at": 0.88, "up": 0.32}, "back": {"at": 0.35, "up": 0.3}}}, "feet": {"sit": [1.1, 0.78]}},
   "stand": {
    "chest": 0.05,
    "head": 0.05

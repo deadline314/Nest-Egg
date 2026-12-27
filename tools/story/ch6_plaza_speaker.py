@@ -35,7 +35,7 @@ COAT_GRIP = [41.0, 34.0]
 COAT_SCALE = 0.28
 COAT_HAND = [-10.0, -64.0]            # 夾在胸腹前；另一隻手垂在身側（兩隻手疊在一起，後面那隻看起來會像從手腕長出來）
 PALM = [75.5, 40.0]
-KNEES = dict(front=[-13.0, -33.0], back=[-19.0, -34.0])     # 蹲著的人兩隻手擱在自己膝上，不碰到前面的人
+KNEES = dict(front=[-13.0, -33.0], back=[-28.0, -32.0])     # 蹲著的人兩隻手擱在自己膝上，不碰到前面的人
 QUEUE = (
     dict(ident="queue_worker", kind="night_worker", x=49, loop="yawn", phase=1.0),        # 下工直接來排，輪到申請亭前了
     dict(ident="queue_hawker", kind="ch2_hawker", x=92, phase=5.6, expression="somber"),   # 等家人的隊伍裡沒有人笑

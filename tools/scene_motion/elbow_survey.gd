@@ -2,12 +2,15 @@ extends Node
 ## 開發工具：所有場景人物與敵人站著、走路、拿東西時，手肘有沒有從背後露出來（NE-695）。過場由 reach_survey 量。
 ##   godot --headless --path . res://tools/scene_motion/elbow_survey.tscn -- [--only=vig,ch2_vig] [--top=20]
 ## 另外量遠側的手：手掌露出來、前臂卻被身體擋住（NE-530），印成 loose；走路多印整個週期有幾成的格子這樣（share）。--walk 只量空手走路。
-## 每一項印最差的一格；超過的印 ELBOW_OUT；站著、拿東西時遠側的手只露出手掌的另外列成 LOOSE_HAND（不算超過），最後一行印 ELBOW_SURVEY_DONE。
+## 每一項印最差的一格；超過的印 ELBOW_OUT；遠側的手只露出手掌的另外列成 LOOSE_HAND（不算超過）；只列遊戲裡真的會出現的：HOLDS 是每個人套一次量手肘用的，不列，最後一行印 ELBOW_SURVEY_DONE。
 
 const DT := 1.0 / 30.0
 const SETTLE := 12
 const WALK := 56.0
-const LOOSE_SHARE := 0.22  ## 走路時手從身體後面出來、收回去的那一下，手掌一定比前臂早一點露出來；整個週期最多這麼多格
+const ARM_STEPS: Array[String] = ["reach", "carry", "release", "pose"]
+const LOOSE_SHARE := 0.22  ## 走路、擦手時手從身體後面出來、收回去的那一下，手掌一定比前臂早一點露出來；整個週期最多這麼多格
+const ROBED: Array[StringName] = [&"ch6_old_k_counter"]  ## 坐在地上，彎起來的浴袍擋住那隻手（放大看過）；衣服彎折後的形狀這裡量不到
+const PASSING := 0.25  ## 站著、拿東西時也一樣：手收回去、抬起來那一下不算
 ## 抱在胸前、遞到前面、端在肚子前：相對遠側肩膀、手臂全長的倍數（往前、往下）。
 const HOLDS := {"hug": Vector2(0.7, 0.45), "offer": Vector2(0.88, 0.2), "tray": Vector2(0.7, 0.68)}
 
@@ -113,13 +116,13 @@ func _keep(worst: Dictionary) -> void:
 	var share := float(worst.get("loose_frames", 0)) / float(worst["frames"])
 	if walking:
 		_rows.append({"who": worst["who"], "what": "%s share %.2f" % [worst["what"], share], "side": &"loose", "out": share - LOOSE_SHARE})
-	elif share > 0.0:
+	elif share > PASSING and not worst.has("applied"):
 		_loose.append("LOOSE_HAND %s %s %.2f" % [worst["who"], worst["what"], share])
 
 
 ## 站好（或走一段），量每一格。
-func _run(actor: CutsceneActor, who: String, what: String, seconds: float, speed := 0.0) -> void:
-	var worst := {}
+func _run(actor: CutsceneActor, who: String, what: String, seconds: float, speed := 0.0, applied := false) -> void:
+	var worst := {"applied": true} if applied else {}
 	for i in SETTLE + int(seconds / DT):
 		actor.position.x += speed * DT * actor.facing
 		actor._process(DT)
@@ -146,7 +149,7 @@ func _survey_npc(npc: NpcData) -> void:
 	for rest in npc.hand_rests:
 		if not rest.follows_hand:
 			actor.set_hand_target(rest.reach_step())
-	_run(actor, npc.id, "%s %s%s" % [npc.pose, npc.loop, " held" if not npc.hand_rests.is_empty() else ""], 3.0)
+	_run(actor, npc.id, "%s %s%s" % [npc.pose, npc.loop, " held" if not npc.hand_rests.is_empty() else ""], 3.0, 0.0, npc.id in ROBED)
 	actor.free()
 
 
@@ -166,15 +169,15 @@ func _survey_holds(kind: String) -> void:
 		var arm := actor.rig.rest(&"arm_back_lower").length() + actor.rig.rest(&"hand_back").length()
 		var to := actor.shoulder_point(&"back") + (HOLDS[hold] as Vector2) * arm * actor.rig.body_scale()
 		actor.free()
-		_survey_hold(kind, hold, to, -0.2)
+		_survey_hold(kind, hold, to, -0.2, "actor", 1, true)
 
 
-func _survey_hold(kind: String, hold: String, to: Vector2, angle: float, space := "actor", facing := 1) -> void:
+func _survey_hold(kind: String, hold: String, to: Vector2, angle: float, space := "actor", facing := 1, applied := false) -> void:
 	var actor := _actor(kind, facing)
 	actor.set_hand_target({"hand": "back", "space": space, "to": [to.x, to.y], "angle": angle, "time": 0.0})
-	_run(actor, kind, "stand " + hold, 0.5)
+	_run(actor, kind, "stand " + hold, 0.5, 0.0, applied)
 	actor.pose = &"walk"
-	_run(actor, kind, "walk " + hold, 1.4, WALK)
+	_run(actor, kind, "walk " + hold, 1.4, WALK, applied)
 	actor.free()
 
 
@@ -182,8 +185,10 @@ func _survey_hold(kind: String, hold: String, to: Vector2, angle: float, space :
 func _survey_act(path: String) -> void:
 	var spec: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
 	var cast := {}
-	for step: Dictionary in spec["steps"]:
-		if step.get("do") not in ["reach", "carry", "release", "pose"]:
+	var steps: Array = spec["steps"]
+	for at in steps.size():
+		var step: Dictionary = steps[at]
+		if step.get("do") not in ARM_STEPS:
 			continue
 		var who := str(step["who"])
 		if not cast.has(who):
@@ -204,9 +209,22 @@ func _survey_act(path: String) -> void:
 				for i in 40:
 					actor._process(DT)
 				continue
+		if _goes_on(steps, at):
+			continue
 		_run(actor, "%s/%s" % [path.get_file().get_basename(), who], "%s %s" % [step["do"], step.get("at", "")], 0.3)
 	for who: String in cast:
 		(cast[who] as Node).free()
+
+
+## 後面馬上接著同一個人的下一個動作（中間沒有等）：遊戲裡兩隻手一起動，等都做了再量。
+func _goes_on(steps: Array, at: int) -> bool:
+	for i in range(at + 1, steps.size()):
+		var next: Dictionary = steps[i]
+		if next.get("do") in ["wait", "say", "walk"]:
+			return false
+		if next.get("do") in ARM_STEPS and next["who"] == steps[at]["who"]:
+			return true
+	return false
 
 
 ## 敵人：站著、瞄準照 StanceAudit 給的輸入，再加走路。
@@ -219,7 +237,7 @@ func _survey_enemy(enemy: EnemyData) -> void:
 		for pose: String in ["calm", "ready", "aim", "aim_up", "aim_down", "walk"]:
 			var input := StanceAudit.stand(rig, enemy, "ready" if pose == "walk" else pose)
 			input.velocity.x = enemy.move_speed if pose == "walk" else 0.0
-			var worst := {}
+			var worst := {"applied": true} if enemy.rig_weapon != "" and pose != "walk" else {}   # 兩隻手都在槍上，前臂被槍擋住很正常
 			for i in 45:
 				rig.animate(DT, input)
 				_note(rig, enemy.id, "%s %s" % [pose, enemy.rig_weapon], worst)

@@ -59,7 +59,10 @@ func _test_elbow_behind() -> void:
 	actor._shown_facing = npc.facing
 	actor.pose = npc.pose
 	for rest in npc.hand_rests:
-		actor.set_hand_target(rest.reach_step())
+		var step := rest.reach_step()
+		if rest.hand == &"back":
+			step["to"] = [-9.5, -17.0]   # 貼著膝蓋：肩膀不讓開，手肘就會頂到背後
+		actor.set_hand_target(step)
 	for i in 60:
 		actor._process(1.0 / 30.0)
 	var kept := ElbowChecks.excess(actor.rig, &"back")

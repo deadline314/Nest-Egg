@@ -115,7 +115,7 @@
   ]
  },
  "npc": {
-    "body": {"walk": {"twist": 1.5}, "hands": {"stand": {"front": {"height": 0.0, "out": 0.16, "tilt": 1.1}, "back": {"height": 0.02, "out": 0.25, "tilt": 1.1}}}},
+    "body": {"walk": {"twist": 1.5}, "hands": {"stand": {"front": {"height": 0.0, "out": 0.16, "tilt": 1.1}, "back": {"height": -0.04, "out": 0.4, "tilt": 1.1}}}},
   "stand": {
    "chest": 0.1,
    "head": 0.1
