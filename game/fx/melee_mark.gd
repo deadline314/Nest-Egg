@@ -2,7 +2,7 @@ class_name MeleeMark
 extends Node2D
 ## 近戰武器在身上留下的傷口（NE-679）：cut 一道長的切口、dots 兩個小的刺口、welt 一條彎的鞭痕；
 ## through 是長的切口，碎屑再從背後噴出去；dust 不留傷口，只有錘下去往兩邊擠出來的灰。武器資料的 mark 決定用哪一種。
-## 布料裂開、兩邊翻起來、裡面暗紅；血從傷口滲出來、往下流兩三道、在衣服上暈開，走動時滴在地上，大約兩秒走完，之後一直留著。
+## 布料裂開、兩邊翻起來、裡面暗紅；血從傷口滲出來、往下流一粗一細兩道、在衣服上暈開。粗的流到手肘（或衣服）最低的地方，在那裡積成一滴再落地。
 ## 護甲和機器是裂開的外殼，流的是 Spatter 說的油；只有會燒的武器（資料的 mark_hot）砍金屬，邊才燒紅一下。設定關掉血就只剩裂口。
 ## 傷口的每個點記在自己那根骨頭上，身體彎的時候跟著彎；和身體用同一種打光、同一層，前面的手和槍會擋住它。臉上不畫。
 
@@ -29,19 +29,29 @@ const SLIM := 0.085  ## 半寬最多是長度的幾成：短的傷口也要細�
 const OPEN := 0.1
 const WET := Vector2(0.12, 0.6)
 const RUN_FROM := 0.55
-const RUN_APART := 0.28
-const RUN_TIME := 1.1
-const SOAK := Vector2(0.6, 2.4)
+const RUN_APART := 0.45
+const RUN_SPEED := 17.0  ## 血一秒往下流幾像素
+const SOAK := Vector2(0.6, 3.0)
 const DRY := Vector2(5.0, 12.0)
-const SETTLED := 12.5
-const RUN_LONG := 20.0
-const RUN_STEP := 2.5
-## 第幾道血要流多兇才有。
-const RUN_NEEDS: Array[float] = [0.0, 0.55, 0.95]
+const SPREADING := 3.5
+const SETTLED := 13.5
+## 兩道血：從傷口的哪裡開始、最多流多長（像素）、開頭和尾端的半寬、尾端那顆血珠的半徑。粗的在低的那一頭，細的在另一頭，自己停在半路。
+const RUNS: Array[Dictionary] = [
+	{"from": 0.74, "long": 42.0, "top": 0.6, "end": 0.2, "bead": 0.42},
+	{"from": 0.2, "long": 8.0, "top": 0.3, "end": 0.1, "bead": 0.25},
+]
+const RUN_STEP := 1.2
+const RUN_THINS := 4.5  ## 離開傷口幾像素就細下來
+const SMOOTH := 3
+const RUN_GAP := 1.6  ## 兩道之間至少隔幾像素
+const RUN_ON_BODY := 20.0  ## 軀幹上最多流這麼長，不流到褲子底下
+const BAND := Vector2(0.55, 0.85)  ## 上臂的這一段常有臂章和袖子的皺褶：血在這裡順著布往手臂中間拐一下
+## 衣服暈開：由傷口往外一圈一圈，走到幾成、有多濃。
+const SOAK_RINGS := [[0.0, 0.92], [0.3, 0.8], [0.65, 0.45], [1.0, 0.0]]
+const SOAK_RAYS := 24
 ## 滴在地上：走幾像素滴一滴（流得少、流得多），站著不動也當成走這麼快，滴幾秒。
 const DRIP_EVERY := Vector2(30.0, 12.0)
 const DRIP_STILL := 9.0
-const DRIP_FROM := 1.7
 const DRIP_FOR := 9.0
 const HOT_TIME := 0.9
 const HOT := Color(1.3, 0.46, 0.13)
@@ -57,17 +67,16 @@ var _bare := false
 var _hot := false
 var _cloth := Color.GRAY
 var _fluid: Dictionary = {}
-## 每一道：{ends: 三個點、runs: 往下流的路（每條一串點）}；點是 [骨頭, 在那根骨頭上的座標]。
+## 每一道：{ends: 三個點、runs: 往下流的路（每條 {look: RUNS 的一筆, path: 一串點}）}；裂口的點是 [骨頭, 在那根骨頭上的座標]，血的點黏在衣服上（BodyOutline.stick）。
 var _slits: Array[Dictionary] = []
 var _soak: Array = []
-var _soak_middle: Array = []
 var _rough := PackedFloat32Array()
 var _planned := false
-var _still := false  ## 整個傷口都在同一根骨頭上：畫好之後不用每一格重畫
+var _tip := Vector2.INF  ## 上次畫的時候血流到哪裡：關節沒動就不用重畫
+var _swell := 0.0  ## 掛在最低處的那一滴有多大（0～1），滿了就落下
 var _time := 0.0
 var _flow := 0.0
 var _bled := true
-var _walked := 0.0
 var _last_x := 0.0
 var _ember: Node2D
 
@@ -163,7 +172,7 @@ static func _find_room(faces: Array[Dictionary], at: Vector2, along: Vector2, tr
 				if back + ahead < SHORTEST:
 					continue
 				var below := 0.0
-				while below < RUN_LONG * 0.6 and _on_top(faces, point + Vector2(0.0, below + 2.0)) >= 0:
+				while below < RUN_ON_BODY * 0.6 and _on_top(faces, point + Vector2(0.0, below + 2.0)) >= 0:
 					below += 2.0
 				var bone := String(faces[top]["bone"])
 				var suits := 4.0 if bone == "arm_front_upper" else -6.0 if bone.ends_with("_lower") else 0.0  # 上臂一直看得到；前臂和小腿太細，血沒地方流
@@ -213,62 +222,92 @@ func _add(from: Vector2, to: Vector2) -> void:
 	_slits.append({"half": wide, "ends": [_bound(from), _bound(middle), _bound(to)], "runs": []})
 
 
-## 血要往哪裡流：挨打的晃動過了才決定，不然手一抬，血痕就跟傷口錯開。手腳上只流在同一段，關節一彎才不會滑到外面；軀幹整塊都可以。
+## 血要往哪裡流：挨打的晃動過了才決定，不然手一抬，血痕就跟傷口錯開。手臂是上下兩段一起算，血才流得到手肘；軀幹整塊都可以。
 func _plan_flow() -> void:
 	_planned = true
 	var limb: Array[Dictionary] = []
-	var on_body := _limb(_bone) == "body"
 	for face in _enemy.hurtbox.outline.faces():
-		if face["bone"] == _bone or (on_body and _limb(face["bone"]) == "body"):
+		if face["bone"] == _bone or (_limb(face["bone"]) == _limb(_bone) and not _too_small(face["bone"])):
 			limb.append(face)
-	for slit in _slits:
-		var ends: Array = slit["ends"]
+			z_index = maxi(z_index, face["layer"])  # 流到手肘時不會被前臂蓋住
+	if limb.is_empty():
+		return
+	var ran := PackedVector2Array()
+	for i in _slits.size():
+		var ends: Array = _slits[i]["ends"]
 		var from := _place(ends[0])
 		var to := _place(ends[2])
-		var starts: Array[float] = [0.78, 0.14, 0.46]
-		for i in clampi(int(from.distance_to(to) / 1.8), 1, starts.size()):
-			slit["runs"].append(_run(limb, _curve(from, _place(ends[1]), to, clampf(starts[i] + _rough[i] * 0.06, 0.1, 0.92)), i * 7))
+		if to.y < from.y:
+			var high := to
+			to = from
+			from = high
+		# 一道傷口流兩道血；兩個小刺口各流一道。
+		for look: Dictionary in RUNS if _slits.size() == 1 else [RUNS[mini(i, 1)]]:
+			_slits[i]["runs"].append({"look": look, "path": _run(limb, _curve(from, _place(ends[1]), to, float(look["from"])), look, ran)})
 	_plan_soak(limb)
-	_still = true
-	for slit in _slits:
-		for line: Array in slit["runs"]:
-			_still = _still and line.all(func(point: Array) -> bool: return point[0] == get_parent())
 
 
-## 一道血走的路：直直往下；流到手臂或衣服的邊，就沿著邊往低的那一頭流，再沒有路就停在那裡滴。
-func _run(limb: Array[Dictionary], at: Vector2, pick: int) -> Array:
-	var line := [_bound(at)]
-	var turns: Array[float] = [0.0, 0.5, -0.5, 1.0, -1.0, 1.35, -1.35]
-	for step in int(RUN_LONG / RUN_STEP):
-		var way := Vector2(_rough[(pick + step / 2) % 48] * 0.35, 1.0).normalized()
+## 一道血走的路：順著布往下，碰到手臂或衣服的邊就沿著邊往低的那一頭流，流到最低處停住。ran 是已經流過的路，要離開一點。
+func _run(limb: Array[Dictionary], at: Vector2, look: Dictionary, ran: PackedVector2Array) -> Array:
+	var taken := ran.duplicate()
+	var line := PackedVector2Array([at])
+	var turns: Array[float] = [0.0, 0.4, -0.4, 0.8, -0.8, 1.0, -1.0]  # 不橫著走：過了手肘再往前流，手一抬那裡就不是最低處
+	var step := RUN_STEP
+	var pick := randi() % 48
+	var left := float(look["long"]) if _limb(_bone) != "body" else minf(float(look["long"]), RUN_ON_BODY)
+	while left > 0.0 and step > 0.2:
+		var way := Vector2(_rough[(pick + line.size() / 2) % 48] * 0.55 + _lean(at), 1.0).normalized()
 		var top := -1
 		for turn in turns:
-			top = _on_top(limb, at + way.rotated(turn) * (RUN_STEP + 0.6))
-			if top >= 0:
-				at += way.rotated(turn) * RUN_STEP
-				if turn != 0.0:
-					turns = [0.0, turn, turn * 1.3]  # 選了一頭就不再回頭
+			var next := at + (Vector2.DOWN.rotated(turn) if turn != 0.0 else way) * step
+			top = _on_top(limb, next + at.direction_to(next) * 0.3)
+			if top >= 0 and not Array(taken).any(func(old: Vector2) -> bool: return old.distance_to(next) < RUN_GAP):
+				at = next
+				if absf(turn) > 0.5:
+					turns = turns.filter(func(other: float) -> bool: return other * turn >= 0.0)  # 選了一頭就不再回頭
 				break
+			top = -1
 		if top < 0:
-			break
-		line.append(_bound(at, limb[top]["bone"]))
-	return line
+			step *= 0.5
+			continue
+		left -= step
+		line.append(at)
+	for again in SMOOTH:  # 液體沒有折角
+		var before := line.duplicate()
+		for i in range(1, line.size() - 1):
+			line[i] = (before[i - 1] + before[i] * 2.0 + before[i + 1]) * 0.25
+	ran.append_array(line)
+	return Array(line).map(func(point: Vector2) -> Array: return BodyOutline.stick(limb[maxi(_on_top(limb, point), 0)]["node"], point))
 
 
-## 衣服會濕掉的那一塊：繞著傷口、往下多一點，不超出那隻手腳或軀幹。
+## 上臂綁著臂章的那一段：布是繞著手臂的，血往手臂中間拐一下再往下。
+func _lean(at: Vector2) -> float:
+	var lower := StringName(String(_bone).replace("_upper", "_lower"))
+	if lower == _bone or not _enemy.rig.has_bone(lower):
+		return 0.0
+	var top := _enemy.rig.bone(_bone).global_position
+	var along := _enemy.rig.bone(lower).global_position - top
+	var way := inverse_lerp(BAND.x, BAND.y, (at - top).dot(along) / maxf(along.length_squared(), 0.01))
+	var off := (top + along * BAND.y - at).x
+	return signf(off) * clampf(absf(off) * 0.6, 0.9, 1.3) * sin(PI * way) if way > 0.0 and way < 1.0 else 0.0
+
+
+## 衣服會濕掉的那一塊：由裂口往外、往下多一點，每個方向吸得不一樣遠，不超出那隻手腳或軀幹。每個方向記裂口上和最外面的兩點，中間幾圈畫的時候再分。
 func _plan_soak(limb: Array[Dictionary]) -> void:
 	var from := _place(_slits[0]["ends"][0])
 	var to := _place(_slits[-1]["ends"][2])
-	var middle := (from + to) * 0.5 + Vector2(0.0, 0.6)
+	var middle := (from + to) * 0.5
 	var along := (to - from) * 0.42
-	_soak_middle = _bound(middle)
-	for i in 18:
-		var way := Vector2.from_angle(TAU * i / 18.0)
-		var out := along * way.x + Vector2(way.x * 1.6, way.y * (4.6 if way.y > 0.0 else 2.0)) * (1.0 + 0.28 * _rough[i + 20])
-		var far := 0.0
-		while far < 1.0 and _on_top(limb, middle + out * (far + 0.12)) >= 0:
-			far += 0.12
-		_soak.append(_bound(middle + out * minf(far, 1.0)))
+	for i in SOAK_RAYS:
+		var way := Vector2.from_angle(TAU * i / SOAK_RAYS)
+		var root := middle + along * way.x
+		var far := 1.0 + 0.35 * _rough[i] + 0.45 * _rough[32 + i / 3]  # 細的毛邊加上幾塊大的凹凸
+		var out := Vector2(way.x * 3.4, way.y * (7.5 if way.y > 0.0 else 2.8)) * maxf(far, 0.35)
+		var room := 0.0
+		while room < 1.0 and _on_top(limb, root + out * (room + 0.1)) >= 0:
+			room += 0.1
+		# 碰到布的邊就整條縮短，邊上一樣是淡到沒有。
+		_soak.append([root, root + out * room].map(func(at: Vector2) -> Array: return BodyOutline.stick(limb[maxi(_on_top(limb, at), 0)]["node"], at)))
 
 
 static func _limb(bone: StringName) -> String:
@@ -276,14 +315,14 @@ static func _limb(bone: StringName) -> String:
 	return name if name.begins_with("arm") or name.begins_with("leg") else "body"
 
 
-## 世界座標的點記到骨頭上：沒說是哪一根就是傷口自己那根。
-func _bound(point: Vector2, on: StringName = &"") -> Array:
-	var bone := _enemy.rig.bone(on if on != &"" else _bone)
+## 世界座標的點記到傷口自己那根骨頭上。
+func _bound(point: Vector2) -> Array:
+	var bone := _enemy.rig.bone(_bone)
 	return [bone, bone.global_transform.affine_inverse() * point]
 
 
 static func _place(point: Array) -> Vector2:
-	return (point[0] as Node2D).global_transform * (point[1] as Vector2)
+	return BodyOutline.stuck(point)
 
 
 func _here(point: Array) -> Vector2:
@@ -319,7 +358,10 @@ func _process(delta: float) -> void:
 		_plan_flow()
 	var bleeds := _bleeds()
 	var flow := move_toward(_flow, _wanted_flow(), delta * 0.6)
-	if _time < SETTLED or not _still or flow != _flow or bleeds != _bled:
+	var tip := _here(_slits[0]["runs"][0]["path"].back()) if _planned else Vector2.INF
+	var busy := _time < SPREADING or (_time < SETTLED and Engine.get_process_frames() % 4 == 0)  # 流完之後只剩慢慢乾掉
+	if busy or flow != _flow or bleeds != _bled or tip.distance_squared_to(_tip) > 0.01:
+		_tip = tip
 		queue_redraw()
 	_flow = flow
 	_bled = bleeds
@@ -327,20 +369,19 @@ func _process(delta: float) -> void:
 		_ember.queue_redraw()
 		_ember.visible = _time < HOT_TIME
 	var x := _enemy.global_position.x
-	if bleeds and _time > DRIP_FROM and _time < DRIP_FROM + DRIP_FOR and not _enemy.is_dying():
-		_walked += absf(x - _last_x) + DRIP_STILL * delta
-		if _walked > lerpf(DRIP_EVERY.x, DRIP_EVERY.y, clampf(_flow, 0.0, 1.0)):
-			_walked = 0.0
-			Fx.spatter().drip(_lowest(), Vector2((x - _last_x) / maxf(delta, 0.001) * 0.5, 0.0), _fluid)
+	if bleeds and _planned and not _enemy.is_dying():
+		var arrived: float = RUN_FROM + _slits[0]["runs"][0]["path"].size() * RUN_STEP / RUN_SPEED
+		if _reach() >= 1.0 and _time > arrived and _time < arrived + DRIP_FOR:
+			_swell += (absf(x - _last_x) + DRIP_STILL * delta) / lerpf(DRIP_EVERY.x, DRIP_EVERY.y, clampf(_flow, 0.0, 1.0))
+			if _swell > 1.0:
+				_swell = 0.0
+				Fx.spatter().drip(BodyOutline.stuck(_slits[0]["runs"][0]["path"].back()) + Vector2(0.0, 1.0), Vector2((x - _last_x) / maxf(delta, 0.001) * 0.5, 0.0), _fluid)
 	_last_x = x
 
 
-## 流得最低的那一點：血從那裡滴下去。
-func _lowest() -> Vector2:
-	if not _planned:
-		return global_position
-	var run: Array = _slits[0]["runs"][0]
-	return _place(run[roundi((run.size() - 1) * minf(_flow, 1.0))])
+## 流得多不多決定粗的那道能走到幾成：砍傷一路流到最低處，鞭痕只滲出一點。
+func _reach() -> float:
+	return minf(1.0, _flow * 1.6)
 
 
 func _draw() -> void:
@@ -427,47 +468,76 @@ func _draw_inside(edges: Array[PackedVector2Array], half: float, wet: float) -> 
 		draw_line(edges[1][3].lerp(edges[0][3], 0.25), edges[1][5].lerp(edges[0][5], 0.3), Color(_fluid["shine"] as Color, 0.7 * wet * full), 0.25, true)
 
 
-## 往下流的兩三道：一道比一道晚，走走停停，最下面是一滴。
+## 往下流的血：開頭寬、越往下越細，尾端是一顆血珠；粗的那道流到最低處，血珠在那裡越掛越大，滿了就落下。
 func _draw_runs(runs: Array, wet: float) -> void:
 	var color := _dark((_fluid["dry"] as Color).lerp(_fluid["color"], wet), 0.52)
+	var down := _down()
 	for i in runs.size():
-		var strong := smoothstep(RUN_NEEDS[i], RUN_NEEDS[i] + 0.15, _flow) if i > 0 else 1.0
-		var gone := clampf((_time - RUN_FROM - RUN_APART * i) / RUN_TIME, 0.0, 1.0)
-		gone = (1.0 - (1.0 - gone) * (1.0 - gone)) + 0.05 * sin(gone * TAU * 2.0) * (1.0 - gone)
-		var path: Array = runs[i]
-		var far := (path.size() - 1) * minf(1.0, gone * strong * _flow * (1.0 - 0.22 * i))
-		if far < 0.15:
+		var look: Dictionary = runs[i]["look"]
+		var path: Array = runs[i]["path"]
+		var whole := maxf(1.0, path.size() * RUN_STEP / RUN_SPEED)
+		var gone := clampf((_time - RUN_FROM - (RUN_APART if look != RUNS[0] else 0.0)) / whole, 0.0, 1.0)
+		gone += 0.04 * sin(gone * TAU * 2.0) * (1.0 - gone)  # 走走停停
+		var far := (path.size() - 1) * gone * _reach()
+		if far < 0.3:
 			continue
 		var line := PackedVector2Array()
 		for k in int(far) + 1:
 			line.append(_here(path[k]))
-		var next := mini(int(far) + 1, path.size() - 1)
-		line.append(_here(path[int(far)]).lerp(_here(path[next]), fposmod(far, 1.0)) if fposmod(far, 1.0) > 0.01 else line[-1] + _down() * 0.05)
-		var thick := 0.34 - 0.06 * i
+		if far - int(far) > 0.05:
+			line.append(_here(path[int(far)]).lerp(_here(path[int(far) + 1]), far - int(far)))
 		var left := PackedVector2Array()
 		var right := PackedVector2Array()
 		for k in line.size():
-			var side := _down().orthogonal() * thick * lerpf(1.0, 0.5, float(k) / line.size()) * (1.0 + 0.35 * _rough[(k * 5 + i * 9) % 48])
-			left.append(line[k] + side)
-			right.append(line[k] - side)
-		_fill(left + _turned(right), color)
-		draw_circle(line[-1], thick * 1.15, color, true, -1.0, true)
+			var side := (line[mini(k + 1, line.size() - 1)] - line[maxi(k - 1, 0)]).normalized().orthogonal()
+			var half := lerpf(float(look["end"]), float(look["top"]), exp(-k * RUN_STEP / RUN_THINS)) * (1.0 + 0.25 * _rough[(k / 2 + i * 9) % 48])
+			left.append(line[k] + side * half)
+			right.append(line[k] - side * half)
+		_grid([left, right], [color, color], false)
+		var bead := float(look["bead"]) * (1.0 + (0.6 * _swell if look == RUNS[0] else 0.0))
+		var tip := line[-1] + down * bead * 0.6
+		var drop := PackedVector2Array([line[-1] - down * bead * 0.9])  # 上尖下圓的一滴
+		for k in 11:
+			drop.append(tip + down.rotated(-2.1 + 0.42 * k) * bead)
+		_fill(drop, color)
 		if wet > 0.05:
-			draw_circle(line[-1] - _down() * 0.15 - _down().orthogonal() * 0.12, thick * 0.35, Color(_fluid["shine"] as Color, 0.75 * wet), true, -1.0, true)
+			draw_circle(tip - (down + down.orthogonal()) * bead * 0.35, bead * 0.28, Color(_fluid["shine"] as Color, 0.75 * wet), true, -1.0, true)
 
 
-## 衣服暈開：外圈淡、裡圈深，慢慢長大。
+## 衣服暈開：裂口旁邊最濃，往外慢慢變淡到沒有。
 func _draw_soak() -> void:
 	var grown := smoothstep(SOAK.x, SOAK.y, _time) * clampf(0.45 + 0.6 * _flow, 0.0, 1.0)
-	if grown < 0.05:
+	if grown < 0.05 or _soak.is_empty():
 		return
-	var middle := _here(_soak_middle)
-	var color := _dark(_fluid["dry"], 0.75).lerp(_dark(_cloth, 0.3), 0.3)
-	for ring: Array in [[1.0, 0.55], [0.8, 0.5]]:
-		var shape := PackedVector2Array()
-		for i in _soak.size():
-			shape.append(middle.lerp(_here(_soak[i]), grown * float(ring[0]) * (1.0 + (0.1 * _rough[i + 3] if float(ring[0]) < 1.0 else 0.0))))
-		_fill(shape, Color(color, float(ring[1])))
+	var color := _dark(_fluid["dry"], 0.8).lerp(_dark(_cloth, 0.3), 0.1)
+	var rings: Array[PackedVector2Array] = []
+	var colors: Array[Color] = []
+	for ring: Array in SOAK_RINGS:
+		rings.append(PackedVector2Array())
+		colors.append(Color(color, float(ring[1])))
+	for ray: Array in _soak:
+		var root := _here(ray[0])
+		var edge := _here(ray[1])
+		for k in SOAK_RINGS.size():
+			rings[k].append(root.lerp(edge, grown * float(SOAK_RINGS[k][0])))
+	_grid(rings, colors, true)
+
+
+## 幾排一樣多的點連成一片，每排一個顏色，排和排之間慢慢過渡；closed 時頭尾相接。
+func _grid(rows: Array[PackedVector2Array], colors: Array[Color], closed: bool) -> void:
+	var points := PackedVector2Array()
+	var tints := PackedColorArray()
+	var corners := PackedInt32Array()
+	var wide := rows[0].size()
+	for row in rows.size():
+		points.append_array(rows[row])
+		for k in wide:
+			tints.append(colors[row])
+			if row > 0 and (closed or k < wide - 1):
+				var here := row * wide + k
+				var next := row * wide + (k + 1) % wide
+				corners.append_array([here, next, here - wide, next, next - wide, here - wide])
+	RenderingServer.canvas_item_add_triangle_array(get_canvas_item(), corners, points, tints)
 
 
 ## 傷口裡的血比飛出去的那幾滴暗得多：厚、又背光。

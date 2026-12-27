@@ -163,7 +163,7 @@ func closest_point(point: Vector2, within := INF) -> Vector2:
 	return best
 
 
-## 現在看得見的每一片圖：{bone, layer 畫在第幾層, shapes 世界座標的多邊形, box 外框}，由前往後排；要連問很多點時先拿這份，不用每一點重算。
+## 現在看得見的每一片圖：{node, bone, layer 畫在第幾層, shapes 世界座標的多邊形, box 外框}，由前往後排；要連問很多點時先拿這份，不用每一點重算。
 func faces() -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	for part in _parts:
@@ -174,7 +174,7 @@ func faces() -> Array[Dictionary]:
 		for shape in shapes:
 			for point in shape:
 				box = Rect2(point, Vector2.ZERO) if box == Rect2() else box.expand(point)
-		result.push_front({"bone": part.bone, "layer": part.node.z_index, "shapes": shapes, "box": box})
+		result.push_front({"node": part.node, "bone": part.bone, "layer": part.node.z_index, "shapes": shapes, "box": box})
 	result.sort_custom(func(one: Dictionary, other: Dictionary) -> bool: return one["layer"] > other["layer"])
 	return result
 
@@ -215,6 +215,22 @@ static func pixel_at(node: CanvasItem, point: Vector2) -> Vector2:
 		return local - (node as Sprite2D).offset
 	var at := _bind(mesh, PackedVector2Array([local]), RigPartMesh.drawn_points(mesh))
 	return mesh.uv[int(at[0])] * at[3] + mesh.uv[int(at[1])] * at[4] + mesh.uv[int(at[2])] * (1.0 - at[3] - at[4])
+
+
+## 把世界座標的一點黏在這片圖上，之後用 stuck() 問它現在在哪裡：會彎的圖記在網格的哪一格，關節彎了點也跟著彎。
+static func stick(node: CanvasItem, point: Vector2) -> Array:
+	var local := node.get_global_transform().affine_inverse() * point
+	var mesh := node as Polygon2D
+	return [node, local if mesh == null else _bind(mesh, PackedVector2Array([local]), RigPartMesh.drawn_points(mesh))]
+
+
+static func stuck(point: Array) -> Vector2:
+	var node := point[0] as CanvasItem
+	if point[1] is Vector2:
+		return node.get_global_transform() * (point[1] as Vector2)
+	var at: PackedFloat32Array = point[1]
+	var mesh := RigPartMesh.drawn_points(node as Polygon2D)
+	return node.get_global_transform() * (mesh[int(at[0])] * at[3] + mesh[int(at[1])] * at[4] + mesh[int(at[2])] * (1.0 - at[3] - at[4]))
 
 
 ## 一塊凸多邊形（刀刃掃過的三角形、玩家的身體）有沒有碰到身體；回傳碰到的點，沒有就是 INF。

@@ -1152,6 +1152,25 @@ func _test_weapon_marks() -> void:
 	await end_level(level)
 
 
+## 兩道血一粗一細、不碰在一起；粗的流到那隻手（或衣服）的最低處，血就從那裡滴下去。
+func _check_runs(guard: Enemy, cut: MeleeMark) -> void:
+	var runs: Array = cut._slits[0]["runs"]
+	check(runs.size() == 2 and runs[0]["look"]["top"] > runs[1]["look"]["top"], "one cut bleeds in a thick run and a thin one")
+	var lines := runs.map(func(run: Dictionary) -> Array: return run["path"].map(BodyOutline.stuck))
+	var apart := INF
+	for point: Vector2 in lines[1]:
+		for other: Vector2 in lines[0]:
+			apart = minf(apart, point.distance_to(other))
+	check(apart > 1.0, "the two runs keep apart (%.1f px)" % apart)
+	if not String(cut._bone).begins_with("arm"):
+		return
+	var low := -INF
+	for face in guard.hurtbox.outline.faces():
+		if String(face["bone"]).begins_with(MeleeMark._limb(cut._bone)):
+			low = maxf(low, (face["box"] as Rect2).end.y)
+	check(low - lines[0].back().y < 4.0, "the thick run ends at the lowest part of the arm (%.1f px above it)" % (low - lines[0].back().y))
+
+
 ## 傷口：護甲沒打穿不流；布的傷口會流血並滴在地上；血關掉就只剩裂口；只有會燒的刀砍金屬才燒紅。
 func _test_bleeding(guard: Enemy, at: Vector2) -> void:
 	for old in _marks(guard):
@@ -1181,6 +1200,7 @@ func _test_bleeding(guard: Enemy, at: Vector2) -> void:
 		await physics_frames(1)
 		most = maxi(most, Fx.spatter().flying())
 	check(is_instance_valid(cut) and most > 0, "after two seconds it drips on the ground and the cut stays (%d drops)" % most)
+	_check_runs(guard, cut)
 	Settings.set_value(Settings.DISPLAY_SECTION, "blood", false)
 	await frames(2)
 	check(not cut._bled, "with blood turned off only the torn cloth is left")

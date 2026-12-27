@@ -2,7 +2,7 @@ extends "res://tools/scenarios/gun_walk_scenario.gd"
 ## 刀傷（NE-679）：主角砍一刀就往後退，敵人追上來，鏡頭跟著敵人，看裂開、滲、流、暈開、滴。用引擎的 --write-movie 錄：
 ##   godot --path . --fixed-fps 60 --resolution 1280x720 --write-movie <檔案>.avi res://tools/screenshot.tscn -- --out=<資料夾> --scenario=wound [--weapons=melee_blade:sweeper,melee_dagger:slasher] [--cuts=3] [--no-blood] [--view=4] [--still]
 ## --still：敵人站著不動，直接在胸口留一道，只看傷口本身；第三個是剩多少血（0～1）：--weapons=cut:sweeper:0.8,dots:slasher:0.3
-## --weapons 寫「武器:敵人」；--cuts 砍幾刀。砍中的那一格印「WOUND 武器:敵人 frame=」。
+## --weapons 寫「武器:敵人」，後面加「:dry」那一段就關掉血；--cuts 砍幾刀。砍中的那一格印「WOUND 武器:敵人 frame=」。
 
 var _cuts := 1
 var _still := false
@@ -27,6 +27,9 @@ func _walk(id: String) -> void:
 	if _still:
 		await _pose(parts)
 		return
+	var dry := parts.size() > 2 and parts[2] == "dry"
+	if dry:
+		Settings.set_value(Settings.DISPLAY_SECTION, "blood", false)
 	player.loadout.select(player.loadout.equip(load("res://data/weapons/melee/%s.tres" % parts[0]) as WeaponData))
 	var foe := spawn_enemy("res://data/enemies/%s.tres" % parts[1], _x / TILE + 1.9, _floor)
 	foe.health.setup(200, 0.0)
@@ -46,7 +49,7 @@ func _walk(id: String) -> void:
 		foe.health.current = 200 - 50 * (i + 1)
 		await wait(0.35)
 	_hold(&"move_left", true)
-	await wait(4.2)
+	await wait(2.6 if dry else 4.2)
 	_hold(&"move_left", false)
 
 
