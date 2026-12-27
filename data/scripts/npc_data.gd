@@ -8,8 +8,9 @@ enum Kind { PERSON, OBJECT }
 
 const PERSON_PROMPT := {"zh": "{interact} 和%s說話", "ja": "{interact} %sと話す", "en": "{interact} Talk to %s"}
 const OBJECT_PROMPT := {"zh": "{interact} 看一下%s", "ja": "{interact} %sを調べる", "en": "{interact} Look at %s"}
-## 附近有敵人在戰鬥時取代交談提示的說明（NE-432）：人物與調查點共用。
+## 附近有敵人在戰鬥時取代交談提示的說明（NE-432）：對人說話和對東西動手各一句。
 const COMBAT_PROMPT := {"zh": "有敵人盯著你，打倒或甩掉他們再來聊", "ja": "敵に見つかってる。倒すか、まいてから話そう", "en": "Someone's after you. Beat them or lose them, then come talk"}
+const COMBAT_OBJECT_PROMPT := {"zh": "先解決敵人。", "ja": "先に敵を片づける。", "en": "Deal with the enemies first."}
 
 ## 站位微調的上限：半格。
 const MAX_OFFSET := 8.0
@@ -111,8 +112,9 @@ func prompt_text(language: String = StoryLocale.SOURCE_LANGUAGE) -> String:
 	return templates.get(language, templates[StoryLocale.SOURCE_LANGUAGE]) % display_name
 
 
-static func combat_prompt_text(language: String = StoryLocale.SOURCE_LANGUAGE) -> String:
-	return COMBAT_PROMPT.get(language, COMBAT_PROMPT[StoryLocale.SOURCE_LANGUAGE])
+func combat_prompt_text(language: String = StoryLocale.SOURCE_LANGUAGE) -> String:
+	var lines := COMBAT_OBJECT_PROMPT if kind == Kind.OBJECT else COMBAT_PROMPT
+	return lines.get(language, lines[StoryLocale.SOURCE_LANGUAGE])
 
 
 ## 依已談過的次數與劇情進度挑出這次要說的一段（符合條件的最後一段）。回傳在 talks 中的位置，沒有可用的回傳 -1。

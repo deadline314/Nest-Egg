@@ -3165,6 +3165,7 @@
   "art/minigames/counter/counter_long.webp": {"sha": "b3fbfa95b7848127", "verdict": "none", "read": "whole"},
   "art/minigames/counter/hand_grip.png": {"sha": "f5648fbdecaf3f43", "verdict": "none", "read": "whole"},
   "art/minigames/counter/hand_open.png": {"sha": "e4863430534b876f", "verdict": "none", "read": "whole"},
+  "art/minigames/counter/hand_parts.png": {"sha": "af2cc33680d48a5a", "verdict": "none", "read": "whole"},
   "art/minigames/counter/hand_press.png": {"sha": "e6c5a3bc1c8f2027", "verdict": "none", "read": "whole"},
   "art/minigames/counter/ledger_open.webp": {"sha": "6ee36040365da2f1", "verdict": "none", "read": "whole"},
   "art/minigames/counter/paid_en.png": {"sha": "fc762d7e7dcb577f", "verdict": "ok", "read": "marks", "text": "PAID Yong"},

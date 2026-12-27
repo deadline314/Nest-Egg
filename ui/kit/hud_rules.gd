@@ -27,7 +27,7 @@ const DEFAULTS := {
 			"board_repeat": true, "world_marks_radius": 0.0,
 		},
 	},
-	"timing": {"on_change_seconds": 3.0, "objective_seconds": 6.0, "idle_reveal_seconds": 3.0, "board_taught_seconds": 2.5},
+	"timing": {"on_change_seconds": 3.0, "objective_seconds": 6.0, "idle_reveal_seconds": 3.0, "board_taught_seconds": 2.5, "hint_read_seconds": 0.8},
 	"limits": {"max_text_elements": 3, "max_boards_per_chapter": 3},
 	"text_priority": {
 		"order": ["speech", "key_move", "notice", "interaction", "challenge", "ambient", "object_hint", "board"],

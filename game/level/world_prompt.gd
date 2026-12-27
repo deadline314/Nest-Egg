@@ -68,6 +68,7 @@ var enabled := true:
 var once := ""
 ## 只看一次的提示在畫面上最多留幾倍的「讀完」時間：一直待在旁邊也會收掉。
 const ONCE_STAY := 2.0
+## 看得到的時間一路累加：被別的提示蓋掉再出來，不從頭算。
 var _read := 0.0
 ## 這個提示是不是「在講話」的文字（教學看板）：是的話要和氣泡輪流，只在拿到發言時展開（TextTraffic，NE-491）。
 ## 平常是按鍵提示；沒有寫按鍵、也不屬於互動對象的，就是物件的小提示（kind），有更重要的字時先不出。
@@ -348,7 +349,7 @@ func _process(delta: float) -> void:
 	var near := enabled and not _display_text.is_empty() and not _already_known() and _player_near(false) and not _out_of_shot()
 	if near and not once.is_empty() and _alpha >= 0.99:
 		_read += delta
-		if _read >= HudRules.timing("board_taught_seconds"):
+		if _read >= HudRules.timing("hint_read_seconds"):
 			_learn()
 	_wanted = near
 	if near or _alpha > 0.0:
@@ -362,6 +363,8 @@ func _process(delta: float) -> void:
 	var previous := _alpha
 	var previous_nudge := _nudge
 	_alpha = 0.0 if not near and previous > 0.0 and _interaction_superseded() else move_toward(_alpha, target, FADE_SPEED * delta)
+	if _alpha <= 0.0 and _already_known():
+		_read = 0.0
 	if _nudge != _nudge_target:
 		if previous <= 0.0 or Settings.get_reduce_ui_motion() or not PromptLayout.can_slide(self, _nudge_target):
 			# Pick a safe reading position before fading in; never sweep text through actors.
@@ -430,8 +433,6 @@ func _player_near(blocked := _presentation_blocked()) -> bool:
 		return false
 	var in_reach: bool = reach_check.call() if reach_check.is_valid() \
 			else player != null and player.global_position.distance_to(global_position - offset) <= radius
-	if not in_reach and _alpha <= 0.0:
-		_read = 0.0
 	var wants := in_reach and not _said_enough() and (not is_instance_valid(interaction_owner) or Story.framing.is_interaction_prompt_target(interaction_owner))
 	var lane := kind()
 	if not wants:

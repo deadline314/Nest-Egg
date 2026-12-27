@@ -2,7 +2,7 @@ class_name SlipCounterScenario
 extends ScenarioBase
 
 const LEVEL := "res://data/levels/ch2_pawnshop.tres"
-## 手怎麼走：哪一樣放到哪一個角。第一次先把鈴放在字上，再拿開。
+## 手怎麼走：哪一樣放到哪一個角。印章放得太快，會被紙推開一點；鈴第一次放在字上，再拿開。
 const MOVES := [[&"stamp", Vector2(92, -116)], [&"teacup", Vector2(-91, 116)], [&"bell", Vector2(2, 70)], [&"bell", Vector2(91, 116)]]
 
 var _screen: SlipCounter
@@ -99,10 +99,11 @@ func _carry(id: StringName, to: Vector2, index: int) -> void:
 			weight = _screen.weights[i]
 	await _glide(weight.position + Vector2(0, -12), 0.5)
 	await _tap(&"ui_accept")
-	await wait(0.12)
-	var goal := _screen.slip.position + to.rotated(_screen.slip.rotation) - _screen._grip
-	await _glide(goal, 0.75, index)
-	await wait(0.1)
+	await wait(0.45)
+	var goal := _screen.slip.position + _screen.slip.on_table(to) - _screen._grip
+	await _glide(goal, 0.4 if index == 0 else 0.75, index)
+	if index > 0:
+		await wait(0.1)
 	await _tap(&"ui_accept")
 	await wait(0.75)
 	await _shot("%d_%s_down" % [index + 2, id])
@@ -115,7 +116,7 @@ func _glide(to: Vector2, seconds: float, index := -1) -> void:
 	while time < seconds:
 		await get_tree().process_frame
 		time += get_process_delta_time()
-		var t := smoothstep(0.0, 1.0, time / seconds)
+		var t := smoothstep(0.0, 1.0, time / seconds) if index != 0 else minf(1.0, time / seconds)
 		_screen.reach = from.lerp(to, t) + Vector2(0, -16.0 * sin(PI * t))
 		if index == 1 and not half and t > 0.5:
 			half = true

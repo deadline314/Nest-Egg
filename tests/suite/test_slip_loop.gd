@@ -12,6 +12,7 @@ func run() -> void:
 	_test_data()
 	await _test_paper()
 	await _test_counter()
+	await _test_hands()
 	await _test_return()
 	await _test_lend()
 	await _test_doorman()
@@ -82,6 +83,73 @@ func _test_counter() -> void:
 	loop._on_decided(&"keep")
 	check(SlipLoop.carried() and not loop._can_look(), "a kept slip goes with her and is not offered again")
 	await end_level(level)
+
+
+## 手和東西：夾著的時候手指一直在東西上；印章平躺、茶杯留下水漬；手放太快，輕的東西被推開但還壓得住；寫字時筆尖不離開那一行。
+func _test_hands() -> void:
+	var level := await _open(SHOP)
+	var counter := SlipCounter.new()
+	counter.configure(_spec(), level.player)
+	runner.add_child(counter)
+	while not counter.pressing:
+		await frames(1)
+	for still: Node in [counter, counter._hand] + counter.weights:
+		still.set_process(false)   # 每一步都固定走 1/60 秒，不看這台電腦多快
+	var by_id: Dictionary[String, CounterWeight] = {}
+	for i in counter.weights.size():
+		by_id[_spec()["weights"][i]["id"]] = counter.weights[i]
+	var loose := 0.0
+	for move: Array in [["stamp", 1, false], ["teacup", 2, false], ["bell", 3, true]]:
+		var thing := by_id[move[0]]
+		counter.reach = thing.position
+		counter._pick_up(counter.nearest())
+		check(counter.holding == thing, "the hand takes the %s" % move[0])
+		for i in 90:
+			if i == 60:
+				counter._pace = 999.0 if move[2] else 0.0
+				counter.put_down()
+			elif counter._step == SlipCounter.Step.CARRY:
+				thing.position = thing.position.lerp(counter.corner_at(move[1]), 0.15)
+			counter._go_on(1.0 / 60.0)
+			counter.slip.weigh(_feet(counter))
+			counter.slip.step(1.0 / 60.0)
+			thing._process(1.0 / 60.0)
+			counter._hand._process(1.0 / 60.0)
+			if i > 24 and i < 62:
+				loose = maxf(loose, counter._hand.goal.distance_to(thing.hold_at()))
+		check(counter._step == SlipCounter.Step.FREE and counter.slip.goal_of(move[1], _feet(counter)) == 0.0, "the %s holds its corner down" % move[0])
+	check(loose < 3.0, "the fingers stay on what they carry (%.1f px)" % loose)
+	check(absf(by_id["stamp"]._lay) > 1.0, "the stamp lies on its side, not on its ink")
+	check(counter._sheet.rings.size() == 1, "the cup leaves one ring of tea")
+	for corner in CurlingSlip.CORNERS:
+		var at := counter.slip.position + counter.slip.on_table(corner)
+		check(at.y > 116.0 and at.y < 294.0, "the slip lies inside the stitches of the mat (%.0f)" % at.y)
+		check(counter.slip.to_local_flat(at).distance_to(corner) < 0.1, "a place on the counter maps back to the same place on the paper")
+	counter._book.lines = PackedStringArray(["舊單子一張　榕伯的　凜拿去還"])
+	counter._hand.pose = CounterHand.Pose.WRITE
+	counter._hand.stay_out()
+	counter._hand._down = 0.0
+	var away := 0.0
+	for i in 160:
+		counter._scribe(i / 159.0, 14)
+		await frames(1)
+		counter._hand._process(1.0 / 60.0)
+		var pen: Vector2 = counter._pen_at()
+		var hand: Vector2 = counter._hand.position
+		var gap := hand.distance_to(pen)
+		if i > 40:   # 手伸進來以後
+			away = maxf(away, gap)
+	check(away < 30.0, "the pen stays on the line while she writes (%.1f px)" % away)
+	counter.queue_free()
+	await end_level(level)
+
+
+func _feet(counter: SlipCounter) -> Array[Vector2]:
+	var feet: Array[Vector2] = [CurlingSlip.CORNERS[0]]
+	for weight in counter.weights:
+		if weight != counter.holding:
+			feet.append(counter.slip.to_local_flat(weight.position))
+	return feet
 
 
 func _npc(id: StringName) -> NpcActor:

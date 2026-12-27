@@ -11,6 +11,7 @@ const BATCH := 12
 
 
 func run() -> void:
+	_test_heights()
 	_test_shapes_are_fresh()
 	await _test_every_enemy()
 	await _test_near_misses()
@@ -92,7 +93,7 @@ func _still(x_tile: float, path := GRUNT_PATH) -> Enemy:
 func _test_near_misses() -> void:
 	await open_level(3.0)
 	level.player.process_mode = Node.PROCESS_MODE_DISABLED
-	for path: String in ["res://data/enemies/slasher.tres", "res://data/enemies/ch2_escort.tres"]:
+	for path: String in ["res://data/enemies/slasher.tres", "res://data/enemies/flamer.tres"]:
 		var enemy := await _still(20.0, path)
 		var line := Checks.near_miss(enemy)
 		check(line[2] > 6.0, "%s: a shot can cross %.0f px of the old box without touching the body" % [enemy.data.id, line[2]])
@@ -163,3 +164,18 @@ func _test_blast_and_contact() -> void:
 	await physics_frames(2)
 	check(not enemy._spares_hidden_player(player.hurtbox) or not enemy.is_engaged(), "standing inside the body is touching")
 	await end_level(level)
+
+
+## 大人站在一起要像同一個尺寸的人：沒有人比一般大人矮一成半以上（小孩另外算）。
+func _test_heights() -> void:
+	const CHILDREN: Array[String] = ["wataru", "xiaowei"]
+	var tall: Dictionary[String, float] = {}
+	for id in DirAccess.get_directories_at("res://art/characters"):
+		var height := RigLibrary.standing_height(id)
+		if height > 0.0 and id not in CHILDREN:
+			tall[id] = height
+	var sorted := tall.values()
+	sorted.sort()
+	var usual: float = sorted[sorted.size() / 2]
+	for id in tall:
+		check(tall[id] >= usual * 0.86, "%s stands as tall as other grown people (%.1f of %.1f)" % [id, tall[id], usual])

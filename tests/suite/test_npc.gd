@@ -712,8 +712,11 @@ func _test_combat_blocks_talk() -> void:
 	await physics_frames(2)
 	check(threat.is_engaged() and Music.engaged_enemies() > 0, "the combat fixture uses a real nearby alerted enemy")
 	check(not npc.interaction_available(), "an engaged enemy nearby makes the person unavailable")
-	check(prompt.text == NpcData.combat_prompt_text(Story.language) and prompt.interaction_owner == null and prompt._player_near(),
+	check(prompt.text == npc_data.combat_prompt_text(Story.language) and prompt.interaction_owner == null and prompt._player_near(),
 			"the talk prompt becomes the short combat explanation")
+	var thing := NpcData.new()
+	thing.kind = NpcData.Kind.OBJECT
+	check(thing.combat_prompt_text("zh") == "先解決敵人。" and not npc_data.combat_prompt_text("zh").contains("先解決"), "a thing says to deal with the enemies first, only a person says to come back and talk")
 	var credits_before := Progression.credits
 	await _press_interact()
 	check(npc.talk_count == 0 and not get_tree_paused() and not Story.is_cinematic_active(), "pressing interact during combat does not start or pause anything")

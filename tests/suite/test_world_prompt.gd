@@ -96,9 +96,13 @@ func _test_shown_once() -> void:
 	for i in 30:
 		prompt._process(1.0 / 60.0)
 	check(prompt.display_alpha() >= 0.99 and not HudRules.taught(WorldPrompt.teach_id(words)), "the first time the hint is shown, a glance does not count")
-	prompt._process(HudRules.timing("board_taught_seconds"))
+	prompt.reach_check = func() -> bool: return false   # 被別的提示蓋掉
+	prompt._process(1.0)
+	prompt.reach_check = func() -> bool: return true
+	for i in 45:
+		prompt._process(1.0 / 60.0)
 	check(HudRules.taught(WorldPrompt.teach_id(words)) and prompt.display_alpha() > 0.0, "reading it to the end is remembered without cutting it off")
-	for i in 3:
+	for i in 4:
 		prompt._process(HudRules.timing("board_taught_seconds"))
 	check(prompt.display_alpha() <= 0.0, "a hint that has been read goes away even if she stays beside it")
 	HudRules.forget_taught(WorldPrompt.teach_id(words))

@@ -767,7 +767,7 @@ func _refresh_combat_prompt() -> void:
 		return
 	_combat_prompt_shown = blocked
 	_combat_prompt_left = HudRules.timing("board_taught_seconds")
-	_prompt.text = NpcData.combat_prompt_text(Story.language) if blocked else data.prompt_text(Story.language)
+	_prompt.text = data.combat_prompt_text(Story.language) if blocked else data.prompt_text(Story.language)
 	# 說明不是邀請：不綁互動對象，才不會因為「這個人物不能互動」而被收起來。
 	_prompt.interaction_owner = null if blocked else self
 

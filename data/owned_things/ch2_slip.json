@@ -12,9 +12,9 @@
   ]
  },
  "weights": [
-  {"id": "teacup", "art": "res://art/minigames/counter/teacup.png", "width": 50, "base": 0.14, "at": [150, 196]},
-  {"id": "stamp", "art": "res://art/minigames/appraisal/stamp.png", "width": 47, "base": 0.12, "at": [120, 300]},
-  {"id": "bell", "art": "res://art/minigames/appraisal/bell.png", "width": 50, "base": 0.26, "at": [516, 196], "sound": "shop_bell"}
+  {"id": "teacup", "art": "res://art/minigames/counter/teacup.png", "width": 47, "base": 0.14, "at": [150, 196], "heft": 1.0, "wet": true, "grip": [0, -24, 0.9]},
+  {"id": "stamp", "art": "res://art/minigames/appraisal/stamp.png", "width": 45, "base": 0.12, "at": [118, 282], "heft": 0.55, "lies": true, "grip": [0, -34, 0.2]},
+  {"id": "bell", "art": "res://art/minigames/appraisal/bell.png", "width": 45, "base": 0.26, "at": [516, 196], "heft": 0.35, "sound": "shop_bell", "grip": [0, -26, 0.0]}
  ],
  "ledger": {
   "morning": "res://data/minigames/ch2_pawnshop_appraisal.tres",
