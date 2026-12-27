@@ -63,22 +63,34 @@ func _in_wall(at: Vector2) -> bool:
 	return not level.get_world_2d().direct_space_state.intersect_point(query, 1).is_empty()
 
 
+## 打完一台會把同一場戰鬥的人都清掉；輪到的那一台已經倒下，就重開這一關再打它，名單上的每一台都真的打過。
 func _test_level(id: String, kinds: Array) -> void:
+	var standing := await _open_level(id, kinds)
+	for kind: String in kinds:
+		var fought := 0
+		var count := mini((standing[kind] as Array).size(), PER_LEVEL)
+		for n in count:
+			if not is_instance_valid(standing[kind][n]) or (standing[kind][n] as Enemy).is_dying():
+				await end_level(level)
+				standing = await _open_level(id, kinds)
+			await _fight(id, standing[kind][n])
+			fought += 1
+		print("HABIT COUNT %s %s %d" % [id, kind, fought])
+		check(fought > 0, "%s: at least one %s was really fought" % [id, kind])
+	await end_level(level)
+
+
+## 開一關，回傳每一種敵人在這一關的名單（每次開都同一個順序）。
+func _open_level(id: String, kinds: Array) -> Dictionary:
 	var data := (load("res://data/levels/%s.tres" % id) as LevelData).duplicate() as LevelData
 	data.intro_scene = &""  # 開場劇情在播的時候沒有人會動
 	level = await start_level(data)
 	level.player.health.setup(9999, 0.0)
 	await physics_frames(10)
-	var found: Array[Enemy] = []
-	for node in runner.get_tree().get_nodes_in_group(&"enemies"):
-		if node is Enemy and String((node as Enemy).data.id) in kinds:
-			found.append(node)
-	check(not found.is_empty(), "%s has somebody who changes his way of fighting" % id)
+	var standing := {}
 	for kind: String in kinds:
-		var same := found.filter(func(enemy: Variant) -> bool: return is_instance_valid(enemy) and not (enemy as Enemy).is_dying() and String((enemy as Enemy).data.id) == kind)
-		for enemy: Enemy in same.slice(0, PER_LEVEL):
-			await _fight(id, enemy)
-	await end_level(level)
+		standing[kind] = runner.get_tree().get_nodes_in_group(&"enemies").filter(func(node: Node) -> bool: return node is Enemy and String((node as Enemy).data.id) == kind)
+	return standing
 
 
 func _fight(id: String, enemy: Enemy) -> void:
