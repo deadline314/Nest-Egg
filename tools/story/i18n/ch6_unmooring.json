@@ -623,14 +623,6 @@
   "en": "Find out how the broadcast went",
   "ja": "放送がどうなったか聞く"
  },
- "屋頂的事結束了。蘇會在廣場的喇叭報這次播出的結果。": {
-  "en": "It's over on the roof. Wake will say how the broadcast went over the plaza speaker.",
-  "ja": "屋上のことは終わった。蘇が広場のスピーカーで、今回の放送のことを知らせてくれる。"
- },
- "回廣場聽蘇報結果。": {
-  "en": "Go back to the plaza and listen to Wake",
-  "ja": "広場に戻って、蘇の知らせを聞く"
- },
  "接聽來電。": {
   "ja": "電話に出る",
   "en": "Answer the call"
@@ -1558,18 +1550,6 @@
   "en": "Next.",
   "ja": "次の方。"
  },
- "有，我太太在這裡。": {
-  "en": "Found her. My wife's right here.",
-  "ja": "あった。うちのかみさん、ここにいる。"
- },
- "後面兩頁還沒有念。我在這裡等。": {
-  "en": "They haven't read the other two pages yet. I'll wait here.",
-  "ja": "あとの二ページはまだ読まれてない。ここで待つよ。"
- },
- "妳先生叫什麼名字？我幫妳找。": {
-  "en": "What's your husband's name? I'll help you look.",
-  "ja": "旦那さん、名前は？ 一緒に探すよ。"
- },
  "這件不能穿喔，這是我們家凜的。": {
   "en": "You can't wear this one. It's our Rin's.",
   "ja": "これは着ちゃだめだよ。うちの凛のだから。"
@@ -1888,5 +1868,21 @@
  "好，那我幫您記在單子上。": {
   "ja": "はい。では、一覧にそう書いておきます。",
   "en": "All right. I'll note that on the list."
+ },
+ "第六章　名字傳出去": {
+  "en": "Chapter 6: The Names Go Out",
+  "ja": "第六章　名前が街に届く"
+ },
+ "第六章　名字念到一半": {
+  "en": "Chapter 6: Halfway Through a Name",
+  "ja": "第六章　名前の途中で"
+ },
+ "屋頂的事結束了，名單可以播出去了。": {
+  "en": "The roof is settled. The list can go out now.",
+  "ja": "屋上のことは片づいた。これで名簿を放送できる。"
+ },
+ "從屋頂下來，回前庭聽廣播。": {
+  "en": "Come down from the roof and listen to the broadcast in the yard.",
+  "ja": "屋上から下りて、前庭で放送を聞く。"
  }
 }

@@ -4,7 +4,7 @@
 每支動畫的聲音表在 film_cues/<名字>.py：
   events() 每一列是 [鏡頭, 鏡頭裡第幾秒, 音效, 分貝, 左右（-1～1）, 低通 Hz 或 0, （只取前幾秒）]
   BEDS 是一直響的底 {音效: [[鏡頭, 鏡頭裡第幾秒, 分貝]…]}，兩點之間直線變化，頭尾之外沒有聲音；鏡頭名 end 是片尾
-  MUSIC（可以不寫）每一列是 [鏡頭, 鏡頭裡第幾秒, 音樂檔, 分貝]
+  MUSIC（可以不寫）每一列是 [鏡頭, 鏡頭裡第幾秒, 音樂檔, 分貝, （從曲子的第幾秒, 到第幾秒）]；有寫範圍的，到了那一秒一下子收掉
   LOUDEST 是最響那一刻的瞬時響度
 用法（在專案根目錄）：python tools/audio/film_sound.py [名字，預設 opening] [--video 無聲影片 --out 配好音的影片]
 """
@@ -60,8 +60,12 @@ def mix(film: dict, cues) -> tuple:
                 tail = min(len(x), int(0.6 * cut[0] * lib.SR))
                 x[len(x) - tail:] *= np.linspace(1.0, 0.0, tail)
             put(starts[shot] + second + delay, low(x, lowpass), pan)
-    for shot, second, path, db in getattr(cues, "MUSIC", []):
-        x = lib.decode(Path(path)) * lib.from_db(db + level.mix.get("Music", {}).get("volume_db", 0.0))
+    for shot, second, path, db, *part in getattr(cues, "MUSIC", []):
+        first, last = part or (0.0, 1e9)
+        x = lib.decode(Path(path))[int(first * lib.SR):int(min(last, 1e6) * lib.SR)]
+        if part:      # 從曲子中間切出來的一段：頭慢慢進來，尾一下子收掉
+            x = x * np.clip(np.arange(len(x)) / lib.SR / 3.0, 0.0, 1.0) * np.clip((len(x) - np.arange(len(x))) / lib.SR / 0.12, 0.0, 1.0)
+        x = x * lib.from_db(db + level.mix.get("Music", {}).get("volume_db", 0.0))
         fade = np.clip((starts["end"] - starts[shot] - second - np.arange(len(x)) / lib.SR) / 0.5 + 0.35, 0.35, 1.0)   # 片尾小聲一點，接遊戲裡的戰鬥曲
         put(starts[shot] + second, x * fade, 0.0)
     for sid, keys in cues.BEDS.items():

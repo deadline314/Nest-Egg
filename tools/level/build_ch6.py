@@ -333,6 +333,7 @@ def overpass():
 
 def relay():
     room = kit.Area("broadcast_outside", "廣播站前庭", 56, GROUND)
+    room.trigger(2, "ch6_dispatch_names_film")   # 名字傳出去（ST-99）：從屋頂下來，兩個出口都在這一欄右邊，一進門就播；條件還沒到就不播
     room.stand(4, "ⅴ")
     room.stand(8, "P")
     room.prop("broadcast_outside__antenna_tower", 15)
@@ -402,7 +403,7 @@ def main():
             activity.update(home.JACKET_TAKEN)
         if room.id == "pawnshop":
             # 陪老K坐過就播結尾和章末畫面，播完留在店裡，剩下的支線照樣能做（ST-86）
-            activity.update(chapter_card_flag=f'&"{home.COUNTER_DONE}"', outro_scene='&"ch6_t_ending"')
+            activity.update(chapter_card_flag=f'&"{home.COUNTER_DONE}"', outro_scene='&"ch6_t_ending_shop"')
             activity["lamp_search"] = "res://data/lamp_search/pawnshop.json"   # 燈留在第五章最後掛的地方（NE-586）
         if room.id in home.JACKET_ROOMS:
             activity["jacket_off_flag"] = f'&"{home.JACKET_HUNG}"'

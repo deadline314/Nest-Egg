@@ -140,7 +140,7 @@ func _test_chapter_exit_goal() -> void:
 
 ## 第四、五、六章的章末畫面 (ST-85、ST-86)：播一次、不結束關卡；播到一半離開的補播，早就走到下一章的不補。
 func _test_chapter_cards_stay_in_the_world() -> void:
-	for entry: Array in [["ch4_pawnshop", &"ch4_pawnshop_homecoming_seen", &""], ["ch5_phone_alley", &"ch5_ledger_broadcast_requested", &""], ["ch6_pawnshop", GOAL, &"ch6_t_ending"]]:
+	for entry: Array in [["ch4_pawnshop", &"ch4_pawnshop_homecoming_seen", &""], ["ch5_phone_alley", &"ch5_ledger_broadcast_requested", &""], ["ch6_pawnshop", GOAL, &"ch6_t_ending_shop"]]:
 		var data := load("res://data/levels/%s.tres" % entry[0]) as LevelData
 		var seen := StringName(ChapterCard.SEEN % data.chapter)
 		check(data.chapter_card_flag == entry[1] and data.outro_scene == entry[2] and data.complete_on_flag == &"", "%s ends its chapter without leaving the level" % entry[0])
@@ -156,7 +156,7 @@ func _test_chapter_cards_stay_in_the_world() -> void:
 		GameState.set_flag(entry[1])
 		var card := await _chapter_card(level)
 		check(card != null and card._lock_token != 0 and not GameState.has_flag(seen), "the last step in %s brings up the end card" % entry[0])
-		check(entry[2] == &"" or (Story.was_seen(entry[2]) and Story.was_seen(&"ch6_t_ending_shop")), "the ending plays to its last scene before the card")
+		check(entry[2] == &"" or Story.was_seen(entry[2]), "the ending plays to its last scene before the card")
 		var door: StringName = level._portals.keys()[0]
 		await end_level(level)
 

@@ -141,13 +141,6 @@
   "ch6_t_roof_ladder_refused": [
    ["ch6_t_roof_ladder_refused_01","梯子放下去了。你們快點上來一個人，這裡有一個阿姨要人幫忙。","はしごを下ろしたよ。誰か早く上がってきて。助けてほしいおばさんがいるんだ。","The ladder's down. Somebody get up here, quick. There's a lady who needs help.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
-  "ch6_t_broadcast_result_complete": [
-   ["ch6_t_broadcast_result_complete_01","三頁我都念完了。如果想知道自己的那一筆，可以到廣場來問我。","三ページとも読み終わりました。ご自分の記録を知りたい方は、広場に来て、私に聞いてください。","I've read all three pages. If you want to know about your own entry, come ask me in the plaza.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
-  ],
-  "ch6_t_broadcast_result_interrupted": [
-   ["ch6_t_broadcast_result_interrupted_01","剛才訊號斷掉了，後面兩頁沒有播出去。我會再找時間重新播一次。","先ほど信号が途切れて、残りの二ページは流れませんでした。日を改めて、もう一度放送します。","We lost the signal, and the last two pages didn't go out. I'll find another time to broadcast them.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch6_t_broadcast_result_interrupted_02","第一頁我再念一次，有名字、復原費，還有是誰幫他付的。","一ページ目をもう一度読みます。お名前、復元費、それから、誰が代わりに払ったのか。","I'm going to read the first page again. It has the names, the restoration fees, and who paid for them.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
-  ],
   "ch6_t_broadcast_result_complete_again": [
    ["ch6_t_broadcast_result_complete_again_01","三頁我都念完了。如果想知道自己的那一筆，可以到廣場來問我。","三ページとも読み終わりました。ご自分の記録を知りたい方は、広場に来て、私に聞いてください。","I've read all three pages. If you want to know about your own entry, come ask me in the plaza.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
@@ -217,12 +210,6 @@
   ],
   "ch6_t_carrot": [
    ["ch6_t_carrot_01","我們家那個不吃紅蘿蔔喔。我都已經切得很細了，她還是可以全部挑出來。","うちの子はにんじんを食わんのだ。細かく切っておいても、全部よけちまう。","Our girl won't eat carrots. I cut them up as small as I can, and she still picks out every one.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
-  ],
-  "ch6_t_ending": [
-   ["ch6_t_ending_01","下一位。","次の方。","Next.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch6_t_ending_02","有，我太太在這裡。","あった。うちのかみさん、ここにいる。","Found her. My wife's right here.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch6_t_ending_03","後面兩頁還沒有念。我在這裡等。","あとの二ページはまだ読まれてない。ここで待つよ。","They haven't read the other two pages yet. I'll wait here.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch6_t_ending_04","妳先生叫什麼名字？我幫妳找。","旦那さん、名前は？ 一緒に探すよ。","What's your husband's name? I'll help you look.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch6_t_ending_shop": [
    ["ch6_t_ending_shop_01","這件不能穿喔，這是我們家凜的。","これは着ちゃだめだよ。うちの凛のだから。","You can't wear this one. It's our Rin's.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}],

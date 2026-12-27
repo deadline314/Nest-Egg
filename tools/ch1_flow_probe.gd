@@ -7,7 +7,7 @@ extends Node
 const LEVEL := "res://data/levels/ch1_%s.tres"
 ## 區域檔名的格式（第二章的探針沿用這份工具時改成 ch2）。
 var level_pattern := LEVEL
-const STEP_LIMIT := 2400
+const STEP_LIMIT := 4200          # 整段播完的影片最長 60 秒
 ## A single interaction can chain several scenes. Keep a separate overall ceiling.
 const DRIVE_CHAIN_LIMIT := STEP_LIMIT * 4
 

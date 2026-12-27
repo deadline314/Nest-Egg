@@ -132,6 +132,6 @@ show_chapter_card = false
 environment = ExtResource("14_ch6_broadcast_outside")
 layout_path = "res://data/levels/ch6_broadcast_outside_map.json"
 lighting_zones = Array[ExtResource("12_lighting_zone")]([SubResource("Resource_6")])
-story_triggers = PackedStringArray()
+story_triggers = PackedStringArray("ch6_dispatch_names_film")
 scenery_reacts = true
 death_credit_cap = 250

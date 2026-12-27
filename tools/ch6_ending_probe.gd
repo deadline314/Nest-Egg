@@ -1,5 +1,5 @@
 extends "res://tools/ch6_lamp_bed_probe.gd"
-## ST-72: chapter six from the plaza announcement (6.07) to the last booth (6.12) in one save, through Main, nothing set in between.
+## ST-72: chapter six from the names film in the yard (6.07) to the last booth (6.12) in one save, through Main, nothing set in between.
 ## After every result the run goes back to the main menu and continues, and exactly one main goal must be showing until the chapter ends.
 ## The interrupted run plays with "skip cutscenes" turned on; --keep-line watches everything.
 ## At the end every finished cutscene of the chapter is replayed and must change nothing that is saved.
@@ -35,13 +35,15 @@ func _write() -> void:
 	StoryItems.acquire(ORIGINAL)
 	Progression.credits = PRICE + 250
 	var store := _main.get("_run_store") as RunSaveStore
-	_check(store.write(RunSnapshot.capture(PLAZA, {"position": [START.x, START.y], "health": 4, "world": {}, "loadout": {}}), true),
-			"prepared a test save on the plaza, down from the roof")
-	if not await _resume_to(PLAZA):
+	_check(store.write(RunSnapshot.capture(YARD, {"position": [START.x, START.y], "health": 4, "world": {}, "loadout": {}}), true),
+			"prepared a test save in the yard, down from the roof")
+	if not await _resume_to(YARD):
 		return
-	_check_next("ch6_broadcast_result")
-	await _service(INTERCOM)
+	await _drive([], func() -> bool: return GameState.has_flag(SETTLED))
 	_check_done([SETTLED])
+	if not await _portal(&"relay_overpass", OVERPASS) or not await _portal(&"overpass_plaza", PLAZA):
+		return
+	await _service(INTERCOM)
 	await _service(WOMAN)
 	if not await _reload(PLAZA):
 		return

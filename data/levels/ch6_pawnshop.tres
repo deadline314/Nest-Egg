@@ -92,6 +92,6 @@ intro_scene = &"ch6_t_home_arrive"
 story_triggers = PackedStringArray()
 scenery_reacts = true
 chapter_card_flag = &"ch6_counter_care_done"
-outro_scene = &"ch6_t_ending"
+outro_scene = &"ch6_t_ending_shop"
 jacket_off_flag = &"ch6_jacket_hung"
 death_credit_cap = 250

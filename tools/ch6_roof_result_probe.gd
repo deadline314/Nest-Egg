@@ -4,7 +4,6 @@ extends "res://tools/ch6_broadcast_result_probe.gd"
 ## --end=cut_before|cut_after|refused, --keep-line for the branch that kept the line (otherwise the call was passed to Rin).
 ## --mode=write, then --mode=continue in a second process with the same --save-dir. The fight itself is covered by the Thorn suites.
 
-const OVERPASS := "res://data/levels/ch6_broadcast_overpass.tres"
 const ROOF_LEVEL := "res://data/levels/ch6_broadcast_roof.tres"
 const READY := &"ch6_roof_ready"
 const LADDER := &"ch6_roof_ladder_open"
@@ -99,15 +98,17 @@ func _back_on_the_ladder() -> void:
 	await _portal(&"roof_ladder", YARD)
 
 
-## NE-568: from the ladder over the overpass to the plaza, where the announcement plays and settles the broadcast.
+## ST-99: coming down the ladder the names film plays by itself and settles the broadcast; the plaza speaker then only repeats it.
 func _hear_it_in_the_plaza() -> void:
+	await _drive([], func() -> bool: return GameState.has_flag(SETTLED))
+	_check(_played.has("ch6_t_names" if _keep else "ch6_t_names_cut") and GameState.has_flag(COMPLETE) == _keep, "the yard shows the outcome of the call")
 	if not await _portal(&"relay_overpass", OVERPASS):
 		return
 	await _look("overpass")
 	if not await _portal(&"overpass_plaza", PLAZA):
 		return
 	await _service(INTERCOM)
-	_check(_played.has("ch6_t_broadcast_result_" + _outcome) and GameState.has_flag(SETTLED) and GameState.has_flag(COMPLETE) == _keep, "the plaza hears the outcome of the call")
+	_check(_played.has("ch6_t_broadcast_result_%s_again" % _outcome), "the plaza repeats the outcome of the call")
 
 
 func _refuse_at_ladder(store: RunSaveStore, scene: StringName) -> bool:

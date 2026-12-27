@@ -52699,25 +52699,6 @@
     "transfer_corridor.webp": "eac9b5a39cf7e315fb6b47f2ce9e387092b0bcf6134fe308b73f40dd3ec1fd50"
    }
   },
-  "plaza_queue_far": {
-   "texture": "art/environment/backdrop/plaza_queue_far.png",
-   "source_sha256": "0ac6cc08ca4c9be5926c58a5259b0cb195f9049f42aaf466e6c8bba4335e7c90",
-   "source_commit": "548b4d641",
-   "steps": [
-    {
-     "name": "line_1",
-     "paint": {
-      "kind": "rim"
-     },
-     "record": {
-      "pixels_sha256": "38d1240849e1a98e547182ceb00e694962d7a2c9e2d5e3a4f1b6540916ee6499"
-     }
-    }
-   ],
-   "result_sha256": {
-    "plaza_queue_far.png": "cbe5ec665ba393411cf7ae68e65b1b63d99de74a4c284ca730102db64c83f2cf"
-   }
-  },
   "rin_notebook__open": {
    "texture": "art/environment/scene_props/rin_notebook/rin_notebook__open.png",
    "source_sha256": "0b09a3fb6111c128e3d7fba6a82f1740233e228534339bea9284e738b9bf7e60",

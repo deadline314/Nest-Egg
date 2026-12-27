@@ -2,7 +2,7 @@ shader_type canvas_item;
 render_mode unshaded;
 // 開場動畫的圖層（ST-89）：小範圍推動、水面晃動、蒸汽飄動、往下掉的放射模糊。沒設的效果不作用。
 
-const int NUDGES = 6;
+const int NUDGES = 8;
 uniform vec4 nudge_at[NUDGES];      // 中心 xy、半徑 xy（貼圖像素）
 uniform vec2 nudge_by[NUDGES];      // 往哪裡推（貼圖像素）
 uniform int nudge_count = 0;

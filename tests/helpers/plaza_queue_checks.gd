@@ -115,7 +115,7 @@ static func _check_behaviour(s: TestSuite, level: Level, people: Array[NpcActor]
 	for npc in people:
 		poses[snappedf(npc._actor.rig.bone(&"head").global_position.y - npc.global_position.y, 0.001)] = true
 	s.check(poses.size() >= people.size() - 1, "they do not breathe on the same beat (%d of %d differ)" % [poses.size(), people.size()])
-	var middle := people[2]
+	var middle: NpcActor = people.filter(func(npc: NpcActor) -> bool: return npc.data.id == &"ch6_queue_nurse")[0]
 	level.player.global_position.x = middle.global_position.x - 8.0
 	level.player.velocity = Vector2.ZERO
 	await s.frames(12)
@@ -138,5 +138,5 @@ static func _check_behaviour(s: TestSuite, level: Level, people: Array[NpcActor]
 	var had: bool = GameState.has_flag(&"ch6_broadcast_settled")
 	GameState.set_flag(&"ch6_broadcast_settled", true, false)
 	var talkers := people.filter(func(npc: NpcActor) -> bool: return not npc.is_silent())
-	s.check(talkers == [middle] and middle.data.id == &"ch6_queue_nurse", "after the announcement only the woman in line answers: %d" % talkers.size())
+	s.check(talkers == [middle], "after the announcement only the woman in line answers: %d" % talkers.size())
 	GameState.set_flag(&"ch6_broadcast_settled", had, false)

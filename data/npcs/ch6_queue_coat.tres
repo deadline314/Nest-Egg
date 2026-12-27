@@ -23,7 +23,7 @@ region = Rect2(0, 0, 82, 48)
 
 [resource]
 script = ExtResource("1_npc_data")
-id = &"ch6_queue_last"
+id = &"ch6_queue_coat"
 display_name = "抱著外套的男人"
 speaker = "resident"
 rig_id = "harbor_lamplighter_demo"
@@ -35,4 +35,4 @@ reactions = Array[ExtResource("3_npc_reaction")]([SubResource("Resource_0")])
 bystander = true
 hand_rests = Array[ExtResource("4_npc_hand_rest")]([SubResource("Resource_1")])
 start_phase = 3.5
-offset_x = 7
+offset_x = 0.5

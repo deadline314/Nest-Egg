@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://prs52651mbql"
-path="res://.godot/imported/ch6_plaza_board.webp-6eee3a29ef0e8ce37fe9bc4df0033369.ctex"
+uid="uid://su5kb0kjdxea"
+path="res://.godot/imported/hawker_round.webp-0011262bd18d58a2c402b5b57cfcd8e5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/environment/stages/ch6_plaza_board.webp"
-dest_files=["res://.godot/imported/ch6_plaza_board.webp-6eee3a29ef0e8ce37fe9bc4df0033369.ctex"]
+source_file="res://art/film/names/hawker_round.webp"
+dest_files=["res://.godot/imported/hawker_round.webp-0011262bd18d58a2c402b5b57cfcd8e5.ctex"]
 
 [params]
 
@@ -23,7 +23,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""

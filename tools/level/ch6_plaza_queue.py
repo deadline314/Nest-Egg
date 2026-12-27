@@ -9,20 +9,20 @@ from pathlib import Path
 
 sys.path.append(str(Path(__file__).resolve().parents[1] / "story"))
 import ch6_plaza_speaker as scene  # noqa: E402
-from ch6_broadcast_result import NURSE, SETTLED, TALK, WOMAN  # noqa: E402
+from ch6_broadcast_result import COMPLETE, NURSE, SETTLED, TALK, WOMAN  # noqa: E402
 
 TILE = 16
 POLE_COL = 30
 SCENE_POLE = 400                       # 過場裡喇叭桿的中心（POLE_X 是左緣）
 GLYPHS = ("㈠", "㈡", "㈢", "㈣", "㈤")
 NAMES = {"queue_worker": "排隊的工人", "queue_hawker": "排隊的攤販", "queue_nurse": "排隊的女人",
-         "queue_umbrella": "撐傘的居民", "queue_last": "抱著外套的男人"}
+         "queue_umbrella": "撐傘的居民", "queue_coat": "抱著外套的男人"}
 # 玩家走近時只動頭：各站各的位置，由近到遠先後注意到她。
 REACTIONS = {"queue_worker": "chin_up", "queue_hawker": "nod", "queue_nurse": "chin_up",
-             "queue_umbrella": "nod", "queue_last": "chin_up"}
+             "queue_umbrella": "nod", "queue_coat": "chin_up"}
 
-# 蹲下抱頭時往旁邊讓的關卡像素：小販離前面的工人近，原地蹲下膝蓋會疊到他身上。
-DUCK_ASIDE = {"queue_hawker": 4.0}
+# 蹲下抱頭時往旁邊讓的關卡像素：工人離前面抱外套的人近，原地蹲下膝蓋會疊到他身上。
+DUCK_ASIDE = {"queue_worker": 4.0}
 
 
 # 公告播完以前，隊伍裡沒有人能搭話；播完以後只有排隊的女人回答凜（劇本 6.07）。
@@ -55,6 +55,8 @@ def register(kit, prefix):
                              bystander=True, start_phase=person["phase"], offset_x=x - (col + 0.5) * TILE, duck_offset_x=DUCK_ASIDE.get(person["ident"], 0.0),
                              hand_rests=_hand_rests(person))
         kit.NPCS[key].update(TALKS.get(person["ident"], {}))
+        if person["ident"] == scene.HAWKER:
+            kit.NPCS[key]["spawn_unless_flag"] = COMPLETE       # 聽到太太的名字就走了（ST-99）
         kit.REACTIONS[key] = [dict(gesture=REACTIONS[person["ident"]])]
         kit.RES[glyph] = f"res://data/npcs/{key}.tres"
         placed.append((glyph, col))

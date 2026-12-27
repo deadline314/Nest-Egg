@@ -15,20 +15,6 @@
     "seen_area_ch6_harbor_plaza"
    ]
   },
-  "ch6_plaza_board": {
-   "level": "ch6_harbor_plaza",
-   "rect": [
-    688,
-    154,
-    384,
-    216
-   ],
-   "path": "res://art/environment/stages/ch6_plaza_board.webp",
-   "source": "db94874f0f4dc079",
-   "flags": [
-    "seen_area_ch6_harbor_plaza"
-   ]
-  },
   "ch5_phone_alley": {
    "level": "ch5_phone_alley",
    "rect": [

@@ -1,6 +1,6 @@
 extends "res://tools/ch6_lamp_control_probe.gd"
-## NE-568: the plaza announcement through Main, one test save per outcome.
-## Prepares its own save with the roof already resolved (NE-567 is the only writer of that flag; it does not exist yet).
+## NE-568, ST-99: the names film in the yard and the plaza after it, through Main, one test save per outcome.
+## Prepares its own save with the roof already resolved (NE-567 is the only writer of that flag).
 ## --mode=write, then --mode=continue in a second process with the same --save-dir. --keep-line picks the full broadcast.
 
 const ROOF := &"ch6_roof_resolved"
@@ -11,6 +11,7 @@ const BOARD_OBJECT := &"ch6_plaza_board"
 const SHEET_OBJECT := &"ch6_plaza_sheet"
 const WOMAN_SCENE := "ch6_t_broadcast_result_queue"
 const START := Vector2(700, 320)
+const OVERPASS := "res://data/levels/ch6_broadcast_overpass.tres"
 
 var _keep := false
 var _outcome := ""
@@ -39,14 +40,18 @@ func _write() -> void:
 	_check(_played.has("ch6_t_board_waiting") and _played.has("ch6_t_sheet_waiting"), "before the announcement the board waits and the sheet only explains the columns")
 	var woman := _object(WOMAN)
 	_check(woman != null and woman.is_silent(), "the woman in line cannot be asked before the announcement")
-	var scene := StringName("ch6_t_broadcast_result_" + _outcome)
-	await _service(INTERCOM, [], scene)
-	_check(not GameState.has_flag(SETTLED) and not GameState.has_flag(COMPLETE), "walking away from the announcement writes nothing")
-	if not await _refuse_result_save(store, scene):
+	var scene := "ch6_t_names" if _keep else "ch6_t_names_cut"
+	if not await _portal(&"plaza_overpass", OVERPASS) or not await _portal(&"overpass_relay", YARD):
 		return
+	await _drive([], func() -> bool: return GameState.has_flag(SETTLED))
+	await _settle(12)
 	var saved: Dictionary = store.read()["story"]["flags"]
 	_check(saved.get(String(SETTLED)) == true and saved.get(String(COMPLETE)) == _keep, "both halves of the result are saved together")
-	_check(_played.count(String(scene)) == 2, "one abandoned hearing and one settled hearing")
+	_check(_played.count(scene) == 1, "the film plays once")
+	if not await _portal(&"relay_overpass", OVERPASS) or not await _portal(&"overpass_plaza", PLAZA):
+		return
+	woman = _object(WOMAN)
+	_check(_object(&"ch6_queue_hawker").is_present() != _keep, "the vendor has left the line only if his wife was named")
 	await _after()
 	_check(StoryItems.holds(ORIGINAL), "the original ledger stays in Rin's bag")
 	_check(not woman.is_silent(), "the woman can be asked now")
@@ -81,29 +86,6 @@ func _after() -> void:
 			shown[String(prop.data.id).get_slice("__screen_", 1)] = prop.visible
 	_check(shown == {"panes": true, "page_1": true, "pages_2_3": _keep}, "the board in the plaza lights only the aired pages: %s" % shown)
 	_check(_result_snapshot((_main.get("_run_store") as RunSaveStore).read()) == before, "listening again changes nothing that is saved")
-
-
-func _refuse_result_save(store: RunSaveStore, scene: StringName) -> bool:
-	var speaker := _object(INTERCOM)
-	_level.player.global_position = speaker.global_position + Vector2(-7, 0)
-	await _settle(12)
-	var done := [false]
-	var talk := func() -> void:
-		done[0] = await speaker._talk()
-	talk.call()
-	await _drive([], func() -> bool: return Story._current_cinematic == scene)
-	var retained := FileAccess.get_file_as_bytes(store.path)
-	if DirAccess.make_dir_absolute(store.path + ".tmp") != OK:
-		_check(false, "cannot create the isolated save obstruction")
-		return false
-	await _drive([], func() -> bool: return is_instance_valid(Story.result_completion.get("_prompt")))
-	_check(not done[0] and not GameState.has_flag(SETTLED) and FileAccess.get_file_as_bytes(store.path) == retained,
-			"a refused write publishes no result and keeps the previous save")
-	_check(DirAccess.remove_absolute(store.path + ".tmp") == OK, "removed the obstruction")
-	Story.result_completion.call("_retry")
-	await _drive([], func() -> bool: return done[0])
-	_check(done[0] and GameState.has_flag(SETTLED), "retry settles it once")
-	return done[0]
 
 
 ## 有畫面時拍下廣場上的廣播牌。

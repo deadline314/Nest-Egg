@@ -36,15 +36,17 @@ COAT_SCALE = 0.28
 COAT_HAND = [-10.0, -64.0]            # 夾在胸腹前；另一隻手垂在身側（兩隻手疊在一起，後面那隻看起來會像從手腕長出來）
 PALM = [75.5, 40.0]
 KNEES = dict(front=[-13.0, -33.0], back=[-28.0, -32.0])     # 蹲著的人兩隻手擱在自己膝上，不碰到前面的人
+HAWKER, NURSE_X = "queue_hawker", 214.0
+# 從申請亭往後排的順序照「名字傳出去」那支動畫（ST-99，data/films/names.json）；動畫裡小販走掉以後，隊尾空著。
 QUEUE = (
-    dict(ident="queue_worker", kind="night_worker", x=49, loop="yawn", phase=1.0),        # 下工直接來排，輪到申請亭前了
-    dict(ident="queue_hawker", kind="ch2_hawker", x=92, phase=5.6, expression="somber"),   # 等家人的隊伍裡沒有人笑
-    dict(ident="queue_nurse", kind="nurse", x=151, pose="squat", phase=2.9, hands=KNEES,
-         pose_reason="值完夜班來排，隊伍半天沒動，蹲下來歇腳。", pose_support="兩腳踩在廣場地磚上，後面的人把傘撐在她頭上。"),
-    dict(ident="queue_umbrella", kind="resident", x=206, phase=4.2, holds=(UMBRELLA, UMBRELLA_GRIP, UMBRELLA_HAND)),
-    # 隊尾：手上抱著要給裡面那個人換的外套。
-    # 外觀不能用當過有名字或有台詞角色的人（玩家會認成同一個人）
-    dict(ident="queue_last", kind="harbor_lamplighter_demo", x=254, phase=3.5, holds=(COAT, COAT_GRIP, COAT_HAND)),
+    # 手上抱著要給裡面那個人換的外套。外觀不能用當過有名字或有台詞角色的人（玩家會認成同一個人）
+    dict(ident="queue_coat", kind="harbor_lamplighter_demo", x=49, phase=3.5, holds=(COAT, COAT_GRIP, COAT_HAND)),
+    dict(ident="queue_worker", kind="night_worker", x=94, loop="yawn", phase=1.0),        # 下工直接來排
+    dict(ident="queue_umbrella", kind="resident", x=164, phase=4.2, holds=(UMBRELLA, UMBRELLA_GRIP, UMBRELLA_HAND)),
+    dict(ident="queue_nurse", kind="nurse", x=NURSE_X, pose="squat", phase=2.9, hands=KNEES,
+         pose_reason="值完夜班來排，隊伍半天沒動，蹲下來歇腳。", pose_support="兩腳踩在廣場地磚上。"),
+    # 隊尾的小販：等的就是喇叭裡會念到的人。等家人的隊伍裡沒有人笑
+    dict(ident=HAWKER, kind="ch2_hawker", x=262, phase=5.6, expression="somber"),
 )
 PAUSES = (2.0, 1.4, 1.2, 1.0)  # 開頭只有雨聲的廣場、念完名字、認出聲音、燈說完
 
@@ -57,11 +59,11 @@ STAGE = Stage(
     layers=({"kind": "gradient", "top": "#04041a", "bottom": "#000000", "parallax": 0.0},
             *({**layer, "id": BARRIERS} if BARRIERS in layer["path"] else layer for layer in SET.layers(-36.0)),
             {"kind": "sprite", "id": UMBRELLA, "path": UMBRELLA_ART,
-             "source_width": 364, "pos": [144, 155], "scale": UMBRELLA_SCALE, "filter": "linear", "visible": False,
+             "source_width": 364, "pos": [102, 155], "scale": UMBRELLA_SCALE, "filter": "linear", "visible": False,
              "depth": "front", "support": "排隊的人撐在手上"},
             {"kind": "sprite", "id": COAT, "path": "res://art/environment/scene_props/guest_book_contacts/chen_soup_props.png",
-             "source_width": 128, "region": [0, 0, 82, 48], "pos": [249, 222], "scale": COAT_SCALE, "filter": "linear", "visible": False,
-             "depth": "front", "support": "隊尾的人抱在胸前"},
+             "source_width": 128, "region": [0, 0, 82, 48], "pos": [44, 222], "scale": COAT_SCALE, "filter": "linear", "visible": False,
+             "depth": "front", "support": "排隊的人抱在胸前"},
             {"kind": "rain", "depth": "front", "opacity": 0.38, "rain": 0.95, "wind": 0.3, "floor": FLOOR}),
     # 只看隊伍的鏡頭（第六章結尾）：路燈和申請機的光多打一點在人身上，看得到臉和衣服；背景不變
     light_states=(("queue", {"ambient": "#cfc6dc", "lights": [1.7, 1.9]}),))

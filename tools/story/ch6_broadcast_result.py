@@ -1,7 +1,7 @@
-"""6.07 隊伍還在（NE-568）：屋頂的事結束後，蘇在廣場喇叭裡報這次播出的結果；廣播牌、牆上的公共稿和排隊的女人。
+"""6.07 隊伍還在（NE-568）：屋頂的事結束後，名單播到城裡；之後廣場的喇叭、廣播牌、牆上的公共稿和排隊的女人都照結果換。
 
-控制室留了線：三頁都播完。電話轉給了凜：只播出第一頁，喇叭重播那一段，然後停在「播出中斷，待續」。
-公告整段聽完才一次寫入兩個旗標（SETTLED＝有結果了、COMPLETE＝三頁都播完）；中途離開什麼都不寫，回來可以重聽。
+從屋頂下到前庭先看「名字傳出去」（ST-99，data/films/names.json）：控制室留了線，名字念完，小販離開隊伍；
+電話轉給了凜，念到一半就斷了，他還在排（names_cut.json）。看完或跳過都一次寫入兩個旗標（SETTLED＝有結果了、COMPLETE＝三頁都播完）。
 廣播牌與公共稿只畫播出去的頁（tools/assets/build_ch6_broadcast_insert.py）；圖上只有編號與格子；
 牌子的標題、欄名和總數由遊戲照語言寫在圖上（總數照 ch6_broadcast_pages.py 的格子算），其他文字都在字幕裡。
 舞台、隊伍和鏡頭沿用 CH6-1（ch6_plaza_speaker.py）。
@@ -16,9 +16,10 @@ import ch6_plaza_speaker as plaza
 from ch6_control_station_story import DECIDED, RELAYED
 
 ROOF = "ch6_roof_resolved"             # 屋頂的事已結束：只由 NE-567 寫，這裡只讀
-SETTLED = "ch6_broadcast_settled"      # 公告聽完，播出有結果了
+SETTLED = "ch6_broadcast_settled"      # 播出有結果了
 COMPLETE = "ch6_broadcast_complete"    # true＝三頁都播完；false＝播出中斷，待續
 INTERCOM, BOARD, SHEET, NURSE = "plaza_intercom", "plaza_board", "plaza_sheet", "queue_nurse"
+YARD, FILM = "yard_gauge", "names_film"      # 前庭的水位尺（任務指到這裡）；前庭一進門的觸發點
 TALK = "ch6_t_broadcast_result_queue"
 WOMAN = "queue_woman"                  # 名牌只寫「排隊的女人」；人就是 CH6-1 隊伍裡蹲著的那一位
 
@@ -109,6 +110,11 @@ def _speaker() -> list[dict]:
     return plaza._shot(plaza.SHOT_SPEAKER, 0.8)
 
 
+def _waiting(steps: list[dict]) -> list[dict]:
+    """名字念完了，小販已經離開隊伍；念到一半斷掉的話他還在排。"""
+    return [step for step in steps if step.get("id") != plaza.HAWKER]
+
+
 def _complete_steps() -> tuple[dict, ...]:
     """喇叭：名單念完了 → 廣播牌三頁一頁一頁亮起來 → 廣場上的隊伍沒有散。"""
     return (
@@ -116,7 +122,7 @@ def _complete_steps() -> tuple[dict, ...]:
         say("su", "三頁我都念完了。如果想知道自己的那一筆，可以到廣場來問我。"),
         *_close(BOARD_STAGE, "board", 0), wait(0.6),
         *_light_page(1), wait(0.7), *_light_page(2), wait(0.7), *_light_page(3), wait(3.2),
-        *plaza._shot(plaza.SHOT_WIDE, 0.8), wait(2.2),
+        *_waiting(plaza._shot(plaza.SHOT_WIDE, 0.8)), wait(2.2),
         fade(1.0, 0.8),
     )
 
@@ -136,19 +142,20 @@ def _interrupted_steps() -> tuple[dict, ...]:
     )
 
 
-SHOT_ASK = dict(x=147, y=237, zoom=2.0, feet=235)     # 蹲著的兩個人胸口以上都在對話框上面
-ASK_X = 84.0           # 凜蹲在隊伍前面，和蹲著的女人平視；兩張臉之間留半個人寬
+SHOT_ASK = dict(x=196, y=237, zoom=2.0, feet=235)     # 蹲著的兩個人胸口以上都在對話框上面
+ASK_X = plaza.NURSE_X - 67.0      # 凜蹲在隊伍前面，和蹲著的女人平視；兩張臉之間留半個人寬
 
 
 def _queue_steps() -> tuple[dict, ...]:
     """凜蹲到她面前、手擱在自己膝上問；女人先抬頭看她，再回答。"""
     scene, rin, *people = plaza._shot(SHOT_ASK, 0.6)
     people = [{**step, "speaker": WOMAN} if step["do"] == "actor" and step["id"] == NURSE else step for step in people]
+    hawker = [step for step in people if step.get("id") == plaza.HAWKER]
     return (
         scene, {**rin, "pos": [ASK_X, plaza.FLOOR], "hands_still": True, "pose": "squat",
                 "pose_reason": "和蹲著的人平視說話", "pose_support": "雙腳踩在廣場地面"},
         *(dict(do="reach", id="rin", hand=hand, space="actor", to=[-at[0], at[1]], time=0.0, wait=True) for hand, at in plaza.KNEES.items()),
-        *people, letterbox(), wait(0.8),
+        *_waiting(people), dict(do="branch", when=negate(flag(COMPLETE)), steps=hawker), letterbox(), wait(0.8),
         say("rin", "妳剛剛有聽到廣播嗎？這樣妳還要排？"),
         dict(do="gesture", id=NURSE, name="chin_up"), wait(0.4),
         say(WOMAN, "我有聽到。可是他還沒有回來，我還是要排。"),
@@ -178,13 +185,15 @@ def add_broadcast_result(source, dispatch):
     roof, decided, relayed = flag(ROOF), flag(DECIDED), flag(RELAYED)
     settled, complete = flag(SETTLED), flag(COMPLETE)
     pending = (roof, decided, negate(settled))
+    film = dict(mode="animated", silence_music=True, ambience_only="amb_rain", budget=60.0)
     source.speakers[WOMAN] = {"name": "排隊的女人", "name_en": "Woman in Line", "name_ja": "列に並ぶ女の人", "color": "#cfc8b8",
                               "portrait": "res://art/portraits/nurse.png"}
 
-    source.add("ch6_t_broadcast_result_complete", "6.07", steps=_complete_steps(), mode="animated",
-               when=all_of(*pending, negate(relayed)), completion=(set_flag(COMPLETE), set_flag(SETTLED)), cancel_on_skip=True)
-    source.add("ch6_t_broadcast_result_interrupted", "6.07", steps=_interrupted_steps(), mode="animated",
-               when=all_of(*pending, relayed), completion=(set_flag(COMPLETE, False), set_flag(SETTLED)), cancel_on_skip=True)
+    source.add("ch6_t_names", "6.07", steps=[{"do": "film", "id": "names"}], title="第六章　名字傳出去",
+               when=all_of(*pending, negate(relayed)), completion=(set_flag(COMPLETE), set_flag(SETTLED)), **film)
+    source.add("ch6_t_names_cut", "6.07", steps=[{"do": "film", "id": "names_cut"}], title="第六章　名字念到一半",
+               when=all_of(*pending, relayed), completion=(set_flag(COMPLETE, False), set_flag(SETTLED)), **film)
+    dispatch[FILM] = ["ch6_t_names", "ch6_t_names_cut"]
     source.add("ch6_t_broadcast_result_complete_again", "6.07", steps=_complete_steps(), mode="animated",
                when=all_of(settled, complete))
     source.add("ch6_t_broadcast_result_interrupted_again", "6.07", steps=_interrupted_steps(), mode="animated",
@@ -192,7 +201,6 @@ def add_broadcast_result(source, dispatch):
     source.add("ch6_t_broadcast_result_undecided", "6.07", (("label", "回控制台，決定電話要不要轉過去。"),), mode="animated",
                when=all_of(roof, negate(decided)))
     dispatch[INTERCOM] = ["ch6_t_broadcast_result_complete_again", "ch6_t_broadcast_result_interrupted_again",
-                          "ch6_t_broadcast_result_complete", "ch6_t_broadcast_result_interrupted",
                           "ch6_t_broadcast_result_undecided", *dispatch[INTERCOM]]
 
     source.add("ch6_t_board_complete", "6.07", steps=_reading(BOARD_STAGE, "board", 3, "三頁名單都播出去了。"),
@@ -214,8 +222,8 @@ def add_broadcast_result(source, dispatch):
 
     source.quests.append(Quest(
         "ch6_broadcast_result", "main", "聽播出的結果",
-        "屋頂的事結束了。蘇會在廣場的喇叭報這次播出的結果。",
+        "屋頂的事結束了，名單可以播出去了。",
         "", SETTLED,
-        (QuestStep("回廣場聽蘇報結果。", SETTLED, INTERCOM),),
+        (QuestStep("從屋頂下來，回前庭聽廣播。", SETTLED, YARD),),
         visible_flags=(ROOF,), completion_requires_steps=True,
     ))

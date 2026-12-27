@@ -1,6 +1,6 @@
 {
  "kind": "film",
- "about": "第一次走上港區廣場：排隊的人低著頭，喇叭沒有聲音。閃電打中廣播塔，屋頂上的喇叭一支一支亮起來，念出陳海生、周美蘭，念到姓林的那一個就斷了。大家轉回去繼續排，隊尾的男人還抬著頭。",
+ "about": "第一次走上港區廣場：排隊的人低著頭，喇叭沒有聲音。閃電打中廣播塔，屋頂上的喇叭一支一支亮起來，念出陳海生、周美蘭，念到姓林的那一個就斷了。大家轉回去繼續排，隊尾的小販還抬著頭。",
  "portal": "plaza_phone",
  "length": 18.5,
  "camera": [
@@ -22,10 +22,10 @@
   [12.1, 0.8, {"zh": "林——", "ja": "林――", "en": "Lin—"}]
  ],
  "people": [
-  {"npc": "ch6_queue_last", "looks": [[9.0, 1.0, "listen_up"], [16.6, -1.0, ""]]},
+  {"npc": "ch6_queue_hawker", "looks": [[9.0, 1.0, "listen_up"], [16.6, -1.0, ""]]},
   {"npc": "ch6_queue_umbrella", "looks": [[9.4, 1.0, "listen_up"], [14.6, -1.0, ""]]},
   {"npc": "ch6_queue_nurse", "looks": [[10.4, 1.0, "chin_up"], [14.2, -1.0, ""]]},
-  {"npc": "ch6_queue_hawker", "looks": [[9.7, 1.0, "listen_up"], [13.9, -1.0, ""]]},
+  {"npc": "ch6_queue_coat", "looks": [[9.7, 1.0, "listen_up"], [13.9, -1.0, ""]]},
   {"npc": "ch6_queue_worker", "looks": [[10.0, 1.0, "listen_up"], [14.4, -1.0, ""]]}
  ],
  "sounds": [

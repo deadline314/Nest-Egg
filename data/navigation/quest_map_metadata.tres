@@ -5405,7 +5405,7 @@ sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch6_unmooring"
 skip_flags = PackedStringArray()
-story_triggers = PackedStringArray()
+story_triggers = PackedStringArray("ch6_dispatch_names_film")
 hints = PackedStringArray()
 layout_path = "res://data/levels/ch6_broadcast_outside_map.json"
 
@@ -5593,23 +5593,23 @@ id = &"ch6_plaza_board"
 
 [sub_resource type="Resource" id="Resource_accio"]
 script = ExtResource("7_04qia")
-id = &"ch6_queue_worker"
+id = &"ch6_queue_coat"
 
 [sub_resource type="Resource" id="Resource_fcdsn"]
 script = ExtResource("7_04qia")
-id = &"ch6_queue_hawker"
+id = &"ch6_queue_worker"
 
 [sub_resource type="Resource" id="Resource_h72pu"]
 script = ExtResource("7_04qia")
-id = &"ch6_queue_nurse"
+id = &"ch6_queue_umbrella"
 
 [sub_resource type="Resource" id="Resource_jfbek"]
 script = ExtResource("7_04qia")
-id = &"ch6_queue_umbrella"
+id = &"ch6_queue_nurse"
 
 [sub_resource type="Resource" id="Resource_o35bd"]
 script = ExtResource("7_04qia")
-id = &"ch6_queue_last"
+id = &"ch6_queue_hawker"
 
 [sub_resource type="Resource" id="Resource_va1ku"]
 script = ExtResource("1_fuu4v")
@@ -6726,11 +6726,11 @@ digests = Dictionary[String, String]({
 "res://data/levels/ch5_phone_alley.tres": "125779f2963431289b627da3fbf438c59dfe2b2db52a6c03df2cf3d023ae2df3",
 "res://data/levels/ch5_revival_lounge.tres": "1dd4523ec13e71e92eeb5bc6e9c45598b1a2ac6a0f8955a1c8f3c9d3f904234c",
 "res://data/levels/ch6_ali_homefront.tres": "a3101b0a78d595445a7eb5e90cb6c5f94e391fbd322bd11854b419749ddef736",
-"res://data/levels/ch6_broadcast_outside.tres": "ebaa85ff3025cd6f5950d768901c4ec563343075a52d09b44d645ee498c454eb",
+"res://data/levels/ch6_broadcast_outside.tres": "008e6baba82f1e8e05f8e59c56f2bbb9532f7c499d8e689ea414d1d63cad6301",
 "res://data/levels/ch6_broadcast_overpass.tres": "f3761bef2f9c6ff3b85f579ecb4d2c4c7de1c70a33e7a79ea21b235b0d3ef7df",
 "res://data/levels/ch6_broadcast_roof.tres": "ecaafb716cce84aad1d02eee6eaddf68b0352e465aa32802e18afba3415b02d6",
-"res://data/levels/ch6_harbor_plaza.tres": "cb4c492406854431c8689b6957763fd7bce97e3c7a579529bc76a668b152ff0f",
-"res://data/levels/ch6_pawnshop.tres": "269536c0cf2ec7d7636a6f4f4ab551b093ef72c3ce493590e1299cf485f49eae",
+"res://data/levels/ch6_harbor_plaza.tres": "cef410250d85d65a267ac599cf115ce3534987b686cdd163545360ef82883571",
+"res://data/levels/ch6_pawnshop.tres": "d1206d7d79b65ad0e9f24ecf6d4d7456db3cf167d67268d45f0ffe63d599cbde",
 "res://data/levels/ch6_pawnshop_bath.tres": "7d7420772e9ce5421ba64a9a68d0550e4857d147933e0654f1bace83dd67d0f9",
 "res://data/levels/ch6_rain_chase_alley.tres": "dfb7c090051c248db9701bd09c9e8a9cfd09ef0e11868df9af1199a5c82c30c7",
 "res://data/levels/ch6_recording_booth.tres": "81209765347a8f16020403cb312062b8b2a665b4f8a272d08e7ab23d1687c329",
@@ -6897,11 +6897,11 @@ digests = Dictionary[String, String]({
 "res://data/npcs/ch6_plaza_board.tres": "4776f286417ec32ff43fa533b9b1c2e0e766c1ea907aa541cd69e7982ec4e003",
 "res://data/npcs/ch6_plaza_intercom.tres": "ee5f63f317c5734ae89747d932e58836ee93a127f95f840f4029f11488fae8b2",
 "res://data/npcs/ch6_plaza_sheet.tres": "ed72e9d51ec8ca2f4028bd13f96b87e77f1d0dd82be2a0027bac75dfcfbf9f84",
-"res://data/npcs/ch6_queue_hawker.tres": "06db0a511486ae3a4b9b51e5f5c73ebbb497d24c0e43e796d6a00b1d78d9b288",
-"res://data/npcs/ch6_queue_last.tres": "bb78c795d97ad6c6a53a4793c9ce9e9d0a67fd7905b7287410ff3a8fc23217f1",
-"res://data/npcs/ch6_queue_nurse.tres": "9a4d74504caef54502a85b87c6d40ebfb3c758543f3ac08686781839cbc7cda2",
-"res://data/npcs/ch6_queue_umbrella.tres": "ffac765a6df8a0de39dd4198df36cfef8b7a9d3ae787eb18c17b7089c5659b68",
-"res://data/npcs/ch6_queue_worker.tres": "cdbba1287544bc810b52ec32fe9dfb5771a50768b0f60653c13a933bbc76fb19",
+"res://data/npcs/ch6_queue_coat.tres": "363fef3b4938990f47659a618f3b2dc5d44d83f8a13336dbcb2e4bd6dc683ef0",
+"res://data/npcs/ch6_queue_hawker.tres": "37183ca733ee3725b186ee50a9c317729fc875142f565b0730d9315267e4312f",
+"res://data/npcs/ch6_queue_nurse.tres": "4531bc3eb301e1e97797dbdf27f57afb380e52ccf4b94c05b69e7f1800816493",
+"res://data/npcs/ch6_queue_umbrella.tres": "965f570abe5f5ac45cbfc5c025a05981ebfe6eda4dadb625c0e7fcd3f14053aa",
+"res://data/npcs/ch6_queue_worker.tres": "068f5e04c7db7a4af7be316afdb0c6b2676ef06d18abe15b3fa27ad8b5c3f7b2",
 "res://data/npcs/ch6_rain_route_board.tres": "aca0ab29b4d8988fccbfd729edede6d6c45da7bb77bf573ef1bdbfc9b8f32de1",
 "res://data/npcs/ch6_relay_backup.tres": "fe51bd7daa111e00360379109ba6252fd58480cc8ddf1d17edc974636b95dcf6",
 "res://data/npcs/ch6_relay_diverter.tres": "bd91c5b0e55b4fe4696e6cd3ea0093a12bc73391cc962c6f4ff8a3df5b1cd0ce",

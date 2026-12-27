@@ -96,7 +96,7 @@
    "path": "res://art/environment/scene_props/ch6_ending/long_umbrella.png",
    "source_width": 364,
    "pos": [
-    144,
+    102,
     155
    ],
    "scale": 0.235,
@@ -117,14 +117,14 @@
     48
    ],
    "pos": [
-    249,
+    44,
     222
    ],
    "scale": 0.28,
    "filter": "linear",
    "visible": false,
    "depth": "front",
-   "support": "隊尾的人抱在胸前"
+   "support": "排隊的人抱在胸前"
   },
   {
    "kind": "rain",

@@ -1,7 +1,10 @@
 # 高架上遠遠看到的廣場隊伍：由關卡裡的實際隊伍縮小而成，再壓暗、補上濕地面的倒影與燈下的光。
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageEnhance
 from pathlib import Path
+import sys
+import numpy as np
 ROOT=Path(__file__).resolve().parents[3]
+sys.path.insert(0,str(ROOT/'tools/assets')); import repaint
 S=Path(__file__).with_name('plaza_queue_strip.png')
 a=Image.open(S).convert('RGBA'); foot=516
 # 截圖之後隊伍改成全部面向機器：小販和隊尾的人原地左右翻（截圖裡他們還面向右）
@@ -16,6 +19,19 @@ for x in range(1030,1040):   # 圍裙下襬翻走以後留在膝蓋旁的一小�
     for y in range(440,512):
         r,g,b,_=a.getpixel((x,y))
         if r>=b+60: a.putpixel((x,y),(0,0,0,0))
+# 隊伍的順序照關卡（ST-99）：抱外套的人、工人、撐傘的人、護理師。小販站在燈下最後一個，聽到名字之後會走，遠景裡就不畫他
+people=[]
+for box,cut,dx in (((1020,366,1098,516),(1020,366,1034,440),108),((1020,232,1206,516),(1020,320,1098,516),-50),((868,290,944,516),(868,290,877,516),76),((1216,290,1292,512),None,-342)):
+    person=a.crop(box)
+    if cut: person.paste((0,0,0,0),(cut[0]-box[0],cut[1]-box[1],cut[2]-box[0],cut[3]-box[1]))
+    people.append((person,box,dx))
+people[1][0].paste((0,0,0,0),(1194-1020,320-232,1206-1020,516-232))      # 欄柱留在原地
+people[0][0].paste((0,0,0,0),(0,0,6,150)); a.paste((0,0,0,0),(873,290,877,395))      # 圍裙和安全帽剩下的邊
+rail=a.crop((952,396,956,520))
+for person,box,dx in people[1:]+people[:1]: a.paste((0,0,0,0),(max(box[0],877) if box[0]<1000 else box[0],box[1],box[2] if box[2]<1207 or box[0]>1207 else 1194,520))
+a.paste((0,0,0,0),(970,300,1030,520))
+for x in range(878,1194,4): a.paste(rail,(x,396))
+for person,box,dx in people: a.alpha_composite(person,(box[0]+dx,box[1]))
 # 地上的黑影在遠處看不到，切掉腳底以下
 fig=a.crop((590,110,1350,foot+4))
 W,H=fig.width+260,fig.height+150
@@ -38,4 +54,5 @@ o.alpha_composite(dim,(130,top))
 d=ImageDraw.Draw(o); d.rectangle((182,345,207,369),fill=(112,120,140,255)); d.line((185,351,204,351),fill=(48,54,70,255),width=2); d.line((188,362,201,362),fill=(48,54,70,255),width=2)
 d.rectangle((315,279,336,288),fill=(96,140,104,255)); d.line((320,284,331,284),fill=(150,176,150,255),width=2)
 o=o.resize((W//2,H//2),Image.LANCZOS)
+o=Image.fromarray(repaint.rim([np.array(o),None],{'kind':'rim'})[0])      # 去背留下的洋紅邊
 o.save(ROOT/'art/environment/backdrop/plaza_queue_far.png')
