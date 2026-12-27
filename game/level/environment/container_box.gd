@@ -2,9 +2,11 @@ class_name ContainerBox
 extends Node2D
 ## 站得上去的貨櫃（BG-161）：角柱、上框、下框大小固定，中間的浪板照長短取一段，所以不會被拉長。
 ## 地圖 JSON 的覆蓋區材質是 container_* 就用它畫；比較窄高的畫成門那一面，其餘是側面、門在其中一頭。
+## 明暗照著附近的燈與主角的槍燈（BG-166，container_box.gdshader），沒有燈照到的邊就是暗的。
 ## 只管畫：碰撞、腳步聲、穿牆都照原本的地形。太小、太高或缺圖就維持原本的鐵皮材質。
 
 const PAINT := "res://art/environment/containers/container_paint.png"
+const SHADER := preload("res://game/level/environment/container_box.gdshader")
 const WEAR := "res://art/environment/containers/container_wear.png"
 const PX := 8.0
 ## 圖上的版面（世界像素，和 tools/assets/build_containers.py 相同）。
@@ -36,6 +38,14 @@ var _flip := false
 var _from := 0.0
 var _paint: Texture2D
 var _wear: Texture2D
+## 照得到這個貨櫃、最亮的兩盞燈；亮度每一格跟著燈走（會閃、會停電）。
+var _lamps: Array[PointLight2D] = []
+var _gun: PointLight2D
+const LAMP_PARAMS: Array[StringName] = [&"lamp_0", &"lamp_1"]
+const TINT_PARAMS: Array[StringName] = [&"tint_0", &"tint_1"]
+## 多久重新找一次燈（秒）。
+const RESCAN := 1.0
+var _since_scan := RESCAN
 
 
 ## 這塊覆蓋區畫得成一個貨櫃就回傳節點，否則 null。serial 是這張地圖的第幾個，兩個同色的取不同段、門開在不同邊。
@@ -54,11 +64,63 @@ static func create(rect: Rect2, material: StringName, serial: int) -> ContainerB
 	# 一樣的漆曬了不同年，深淺差一點。
 	box._color = Color(COLORS[material]) * LEVEL * (0.9 + 0.1 * float((serial * 2) % 3))
 	box._color.a = 1.0
-	box.material = LightKit.emissive_material()
+	var paint := ShaderMaterial.new()
+	paint.shader = SHADER
+	paint.set_shader_parameter(&"box_at", rect.position)
+	paint.set_shader_parameter(&"box_size", rect.size)
+	box.material = paint
 	box._from = POST + fposmod(serial * 47.0, SIDE.x - rect.size.x - 1.0) if rect.size.x < SIDE.x - 1.0 else POST
 	box._paint = load(PAINT)
 	box._wear = load(WEAR)
 	return box
+
+
+func _process(delta: float) -> void:
+	_since_scan += delta
+	if _since_scan >= RESCAN:
+		_since_scan = 0.0
+		_find_lights()
+	for i in LAMP_PARAMS.size():
+		var lamp := _lamps[i] if i < _lamps.size() and is_instance_valid(_lamps[i]) else null
+		_send(LAMP_PARAMS[i], TINT_PARAMS[i], lamp, _reach(lamp))
+	var gun := _gun if is_instance_valid(_gun) else null
+	_send(&"gun", &"gun_tint", gun, float(gun.get_meta(LightKit.META_REACH, 0.0)) if gun != null else 0.0)
+	if gun != null:
+		(material as ShaderMaterial).set_shader_parameter(&"gun_aim", Vector2(gun.global_rotation, float(gun.get_meta(LightKit.META_HALF_ANGLE, 0.0))))
+
+
+func _send(param: StringName, tint: StringName, light: PointLight2D, reach: float) -> void:
+	var paint := material as ShaderMaterial
+	if light == null or not light.enabled:
+		paint.set_shader_parameter(param, Vector4.ZERO)
+		return
+	paint.set_shader_parameter(param, Vector4(light.global_position.x, light.global_position.y, reach, light.energy))
+	paint.set_shader_parameter(tint, light.color)
+
+
+## 場景燈裡照到這個貨櫃最亮的兩盞，加上主角的槍燈。
+func _find_lights() -> void:
+	var box := Rect2(global_position, _size)
+	var best: Array[float] = [0.0, 0.0]
+	var found: Array[PointLight2D] = [null, null]
+	for node in get_tree().get_nodes_in_group(LightKit.SCENE_LIGHTS):
+		var light := node as PointLight2D
+		if light == null:
+			continue
+		var gap := light.global_position.distance_to(light.global_position.clamp(box.position, box.end))
+		var level := light.energy * (1.0 - gap / maxf(_reach(light), 1.0))
+		if level > best[0]:
+			best = [level, best[0]]
+			found = [light, found[0]]
+		elif level > best[1]:
+			best[1] = level
+			found[1] = light
+	_lamps = found
+	_gun = get_tree().get_first_node_in_group(LightKit.AIMED_LIGHTS) as PointLight2D
+
+
+static func _reach(light: PointLight2D) -> float:
+	return light.texture_scale * LightKit.TEXTURE_SIZE * 0.5 if light != null else 0.0
 
 
 func _draw() -> void:

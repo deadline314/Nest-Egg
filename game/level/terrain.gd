@@ -36,6 +36,10 @@ const CEILING_ALPHA := 0.5
 ## 子彈打穿牆時每隔多遠看一格、最多看多遠（像素）。
 const BORE_STEP := 2.0
 const BORE_MOST := 280.0
+## 比這個長（像素）的實心算地面或樓板，不是站得上去的東西；最長的貨櫃是 185。
+const LONGEST_THING := 190.0
+const LIT_ONLY := preload("res://game/level/environment/lit_only.gdshader")
+var _lit_only := ShaderMaterial.new()
 
 
 func build(layout: LevelLayout, theme: EnvironmentTheme = null, regions: Array[Dictionary] = [], stands: Array[StandLook.Stand] = []) -> void:
@@ -76,10 +80,13 @@ func build(layout: LevelLayout, theme: EnvironmentTheme = null, regions: Array[D
 		_platform_rects.append(top)
 		platform_body.add_child(_make_shape(top, true))
 	_stands = stands
+	_lit_only.shader = LIT_ONLY
 	var every_solid := _solid_rects
 	_solid_rects = _without_fixtures(every_solid)
 	_platform_decks.build(layout, theme, wall_geometry, _without_stands(_platform_rects), _regions)
+	_add_deck_layer("DeckSupports", _platform_decks.draw_supports)   # 支架在地形後面，走道在前面
 	build_chunks(Rect2(Vector2.ZERO, layout.pixel_size()))
+	_add_deck_layer("Decks", _platform_decks.draw_decks)
 	if theme != null and theme.facade_ambient.a > 0.0 and not stands.is_empty():
 		var ambient := _StandAmbient.new()
 		ambient.name = "StandAmbient"
@@ -98,11 +105,42 @@ func build(layout: LevelLayout, theme: EnvironmentTheme = null, regions: Array[D
 		face.name = "GroundFace"
 		add_child(face)
 		face.build(self, _solid_rects, Rect2(Vector2.ZERO, layout.pixel_size()), _tile)
-	# 亮邊自成一層，自發光；本體的頂面線改由它負責。
-	var edges := TerrainEdges.new()
-	edges.name = "Edges"
-	add_child(edges)
-	edges.build(every_solid, _platform_rects, Rect2(Vector2.ZERO, layout.pixel_size()), _theme, _tile, layout)
+	# 亮邊自成一層：地面的自發光；站得上去的東西照著燈亮（BG-166）。
+	for glowing: bool in [true, false]:
+		var solids: Array[Rect2] = every_solid.filter(func(rect: Rect2) -> bool: return _is_ground(rect) == glowing)
+		var platforms: Array[Rect2] = _platform_rects.filter(func(rect: Rect2) -> bool: return _glows_itself(rect) == glowing)
+		var edges := TerrainEdges.new()
+		edges.name = "Edges" if glowing else "StandEdges"
+		edges.emissive = glowing
+		edges.chunk_material = null if glowing else _lit_only
+		add_child(edges)
+		edges.build(solids, platforms, Rect2(Vector2.ZERO, layout.pixel_size()), _theme, _tile, layout)
+
+
+func _add_deck_layer(layer_name: String, paint: Callable) -> void:
+	var layer := _DeckLayer.new()
+	layer.name = layer_name
+	layer.terrain = self
+	layer.paint = paint
+	layer.chunk_material = _lit_only
+	add_child(layer)
+	layer.build_chunks(Rect2(Vector2.ZERO, _layout.pixel_size()))
+
+
+## 地面或樓板：一路填到地圖底下，或長到不像一件東西。貨櫃底下連著地面，仍算貨櫃。
+func _is_ground(rect: Rect2) -> bool:
+	if rect.size.x >= LONGEST_THING:
+		return true
+	for region in _regions:
+		if region["material"] != null and String(region["material"].id).begins_with("container") and _layout.cells_to_pixels(region["rect"]).intersects(rect):
+			return false
+	return rect.end.y >= _layout.pixel_size().y - 0.5
+
+
+## 這段平台本身就是會亮的東西（stands.json 的 lit_edge：玻璃橋面），邊緣維持自己發光。
+func _glows_itself(rect: Rect2) -> bool:
+	return _stands.any(func(stand: StandLook.Stand) -> bool: return stand.lit_edge and is_equal_approx(stand.rect.position.y, rect.position.y) \
+			and stand.rect.position.x < rect.end.x and stand.rect.end.x > rect.position.x)
 
 
 ## position（世界座標）所在位置的地形材質 id；沒有環境主題或沒有材質時回傳空字串。腳步聲依此選擇地面種類。
@@ -234,10 +272,8 @@ func _make_occluder_of(outline: PackedVector2Array) -> LightOccluder2D:
 func _draw_chunk(canvas: CanvasItem, area: Rect2) -> void:
 	_shade_room_edges(canvas, area)
 	_draw_stands(canvas, area)
-	_platform_decks.draw_supports(canvas, area, _material_texture)
 	if _theme != null and not _theme.zones.is_empty():
 		_draw_themed_chunk(canvas, area)
-		_platform_decks.draw_decks(canvas, area, _material_texture)
 		return
 	for full in _solid_rects:
 		var rect := full.intersection(area)
@@ -251,7 +287,6 @@ func _draw_chunk(canvas: CanvasItem, area: Rect2) -> void:
 				canvas.draw_line(Vector2(x, rect.position.y + 3), Vector2(x, rect.end.y), Color(Palette.TERRAIN_EDGE, 0.5), 1.0)
 			x += _tile * 2.0
 		canvas.draw_rect(rect, Palette.TERRAIN_EDGE, false, 1.0)
-	_platform_decks.draw_decks(canvas, area, _material_texture)
 
 
 ## 背牆接到實心地面與天花板的那一條暗下來，房間才有深度。只畫在有背牆的地方；露天沒有牆就沒有。
@@ -482,6 +517,17 @@ class _StandAmbient:
 
 	func _draw_chunk(canvas: CanvasItem, area: Rect2) -> void:
 		terrain._draw_stands(canvas, area)
+
+
+## 走道、架子與它們的支架：沒有燈就暗（BG-166）。
+class _DeckLayer:
+	extends ChunkedDrawer
+
+	var terrain: Terrain
+	var paint: Callable
+
+	func _draw_chunk(canvas: CanvasItem, area: Rect2) -> void:
+		paint.call(canvas, area, terrain._material_texture)
 
 
 class _SlopeCover:

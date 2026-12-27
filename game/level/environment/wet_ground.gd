@@ -21,6 +21,9 @@ const SQUASH := 1.0
 ## 地面濕度 0～1（Weather 的 wet）。
 var wetness := 0.85
 var surface_heights := PackedFloat32Array()
+## 頂面是架子或走道的欄（1）：沒有燈照到就不反光（BG-166）。
+var thing_columns := PackedByteArray()
+const THING_SHEEN := 0.2
 var covered_columns := PackedByteArray()
 var tile_size := 16
 ## 雨（有的話）：擋雨面與水面的清單由它維護，這裡直接讀。
@@ -74,11 +77,11 @@ func _on_footfall(world_position: Vector2, loudness: float) -> void:
 ## 頂面高度表；有屋頂的欄寫成 -10（著色器當作乾的）。
 func _surface_texture() -> ImageTexture:
 	var columns := surface_heights.size()
-	var image := Image.create(maxi(1, columns), 1, false, Image.FORMAT_RF)
+	var image := Image.create(maxi(1, columns), 1, false, Image.FORMAT_RGF)
 	for x in columns:
 		var covered := x < covered_columns.size() and covered_columns[x] == 1
 		var height := surface_heights[x]
-		image.set_pixel(x, 0, Color(-10.0 if covered else (height if is_finite(height) else 1.0e9), 0.0, 0.0))
+		image.set_pixel(x, 0, Color(-10.0 if covered else (height if is_finite(height) else 1.0e9), THING_SHEEN if x < thing_columns.size() and thing_columns[x] == 1 else 1.0, 0.0))
 	return ImageTexture.create_from_image(image)
 
 

@@ -20,7 +20,7 @@ uniform float reflect_strength = 0.0;  // 高畫質的倒映（0＝不畫）
 uniform float squash = 1.0;     // 倒映的比例：1＝等比；大於 1 時這一條映出上方 band × squash 的畫面
 uniform float pixels_per_unit = 2.0;
 uniform vec4 rain_color : source_color = vec4(0.62, 0.72, 0.95, 1.0);
-uniform sampler2D surfaces : filter_nearest, repeat_disable;  // 每一欄的頂面；< -1 表示有屋頂（室內），不濕
+uniform sampler2D surfaces : filter_nearest, repeat_disable;  // r＝每一欄的頂面，< -1 表示有屋頂（室內），不濕；g＝沒有燈時的反光剩幾成（架子上比地面少，BG-166）
 uniform float column_width = 16.0;
 uniform int columns = 0;
 uniform vec4 stops[16];
@@ -107,7 +107,8 @@ void fragment() {
 		float ripple = sin(v_world.y * 1.9 - clock * 5.0 + sin(x * 0.27 + clock * 0.7) * 2.0);
 		// 1. 頂面反光線。
 		float rim = 1.0 - smoothstep(0.6, 1.9, d);
-		light_sum += rain_color.rgb * sheen * rim;
+		float plain = columns > 0 ? texelFetch(surfaces, ivec2(clamp(int(floor(x / column_width)), 0, columns - 1), 0), 0).g : 1.0;
+		light_sum += rain_color.rgb * sheen * rim * plain;
 		// 2. 燈與霓虹的倒影。
 		for (int i = 0; i < 12; i++) {
 			if (i >= light_count) {
@@ -135,7 +136,7 @@ void fragment() {
 			vec2 uv = SCREEN_UV + vec2(wobble * break_up * ripple * 0.6 * SCREEN_PIXEL_SIZE.x, -back * SCREEN_PIXEL_SIZE.y);
 			vec3 mirrored = texture(screen_tex, uv).rgb;
 			float grey = dot(mirrored, vec3(0.2126, 0.7152, 0.0722));
-			light_sum += mix(vec3(grey), mirrored, 0.7) * reflect_strength * fade;
+			light_sum += mix(vec3(grey), mirrored, 0.7) * reflect_strength * fade * plain;
 		}
 #endif
 		COLOR = vec4(light_sum * wetness * edge_fade(x, s), 1.0);

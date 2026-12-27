@@ -31,6 +31,7 @@ class Stand:
 	var step: float      ## 斜著放時一階多寬；0＝沒有踏板
 	var beam: bool       ## 吊東西的鐵樑：不能踩，底下的鐵鍊掛在它上面
 	var wall: bool       ## 固定在牆上，牆上有它的影子
+	var lit_edge: bool   ## 自己會亮（玻璃橋面）：邊緣不用等燈照
 	var floors: PackedFloat32Array   ## 每一欄的地面（世界 y）
 
 static var _kinds: Dictionary = {}
@@ -82,6 +83,7 @@ static func resolve(raw: Array, layout: LevelLayout, level_id: StringName) -> Ar
 		stand.step = float(kind.get("steps", 0.0))
 		stand.solid = layout.cell(int(entry["x0"]), int(entry["y"])) == LevelBuilder.SOLID
 		stand.beam = kind.get("hold") == "beam"
+		stand.lit_edge = bool(kind.get("lit_edge", false))
 		stand.wall = stand.beam or kind.get("hold") == "wall"
 		stand.rect = Rect2(int(entry["x0"]) * tile, int(entry["y"]) * tile, (int(entry["x1"]) - int(entry["x0"]) + 1) * tile, float(kind["height"]))
 		for column: Variant in entry.get("posts", []):

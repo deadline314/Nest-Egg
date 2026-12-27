@@ -1405,6 +1405,7 @@ func _spawn_atmosphere() -> void:
 	_wet_ground.wetness = float(weather.get("wet", Weather.FALLBACK["wet"]))
 	_wet_ground.surface_heights = _layout.surface_heights
 	_wet_ground.covered_columns = _layout.dry_columns()
+	_wet_ground.thing_columns = _layout.platform_columns()
 	_wet_ground.tile_size = _layout.tile_size
 	if _wet_ground.wetness > 0.0:
 		_world.add_child(_wet_ground)

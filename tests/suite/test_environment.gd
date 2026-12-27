@@ -42,6 +42,7 @@ func run() -> void:
 	await _test_midground_and_haze()
 	await _test_ground_section()
 	_test_floor_lips()
+	_test_standing_edges()
 	_test_color_script()
 	_test_story_times()
 	_test_common_props()
@@ -3043,6 +3044,32 @@ func _test_floor_lips() -> void:
 		most = maxf(most, wear)
 	check(least >= TerrainEdges.WEAR_LOW and most <= 1.0 and most - least > 0.3, "the lip is worn unevenly along the floor (%.2f to %.2f)" % [least, most])
 	check(absf(TerrainEdges.wear_at(511.99, 320.0) - TerrainEdges.wear_at(512.01, 320.0)) < 0.01, "neighbouring chunks meet without a jump")
+
+
+## 站得上去的東西照著燈亮（BG-166）：地面的邊自己亮；貨櫃與架子的邊、架子本體要有燈才亮；玻璃橋面自己亮。
+func _test_standing_edges() -> void:
+	for id: String in ["ch1_warehouse", "ch3_glass_edge"]:
+		var data := load("res://data/levels/%s.tres" % id) as LevelData
+		var layout := LevelBuilder.parse(data)
+		var terrain := Terrain.new()
+		terrain.build(layout, data.environment, data.load_regions(), StandLook.of_level(data, layout))
+		var ground := terrain.get_node("Edges") as TerrainEdges
+		var things := terrain.get_node("StandEdges") as TerrainEdges
+		check(ground.emissive and not things.emissive, "%s: only the ground edge glows by itself" % id)
+		for layer: String in ["StandEdges", "DeckSupports", "Decks"]:
+			for chunk in terrain.get_node(layer).get_children():
+				check((chunk as CanvasItem).material == terrain._lit_only, "%s: %s waits for a lamp" % [id, layer])
+		var boxes: Array[Rect2] = []
+		for region in data.load_regions():
+			if str(region["material"]).begins_with("container"):
+				boxes.append(layout.cells_to_pixels(Rect2i(int(region["x0"]), int(region["y0"]), int(region["x1"]) - int(region["x0"]) + 1, int(region["y1"]) - int(region["y0"]) + 1)))
+		for box in boxes:
+			check(not ground._solid_tops.any(func(rect: Rect2) -> bool: return rect.intersects(box)), "%s: the container at %s has no glowing edge" % [id, box.position])
+		if id == "ch3_glass_edge":
+			check(ground._platform_tops.size() == layout.platform_rects.size() and things._platform_tops.is_empty(), "the glass walk keeps its own light")
+		else:
+			check(ground._platform_tops.is_empty() and not boxes.is_empty(), "every rack in %s waits for a lamp" % id)
+		terrain.free()
 
 
 ## 色彩腳本（BG-74）：每個寫到的區域都存在；套用後環境光與暗部色的亮度不變、邊緣光是主光色；向陽區樣板不變；

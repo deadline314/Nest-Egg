@@ -3,6 +3,7 @@ extends ChunkedDrawer
 ## 地形與平台的亮邊：自發光，環境光再暗也看得到可站立的表面，跳躍落點不會看不清。
 ## 只畫頂面的一條窄邊；地形本體仍然受光。亮邊是材質磨亮的稜角在反光（BG-141）：上緣亮、往下淡掉，
 ## 沿線有深有淡（磨損處亮、髒的地方暗，位置固定），不是一條一樣亮的介面線。
+## 地面的亮邊自發光；貨櫃、架子、窗台、欄杆平台這些站得上去的東西 emissive = false，燈與槍燈照到才亮（BG-166）。
 
 const SOLID_EDGE_ALPHA := 0.55
 const PLATFORM_EDGE_ALPHA := 0.7
@@ -64,7 +65,7 @@ func _draw_chunk(canvas: CanvasItem, area: Rect2) -> void:
 	for full in _platform_tops:
 		_draw_line_segments(full, maxf(full.position.x, area.position.x), minf(full.end.x, area.end.x), PLATFORM_EDGE_ALPHA, 1.0)
 	if _layout != null:
-		for slope: Vector4 in _layout.slopes + _layout.ramps:
+		for slope: Vector4 in _layout.slopes if emissive else _layout.ramps:
 			if _layout.stairs.has(slope):
 				continue
 			var from := maxf(slope.x, area.position.x)

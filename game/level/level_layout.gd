@@ -140,6 +140,17 @@ func dry_columns() -> PackedByteArray:
 	return dry
 
 
+## 從上面看下去第一個踩得到的是架子或走道的欄（1），其餘是地面（0）。
+func platform_columns() -> PackedByteArray:
+	var found := PackedByteArray()
+	found.resize(width)
+	for cells in platform_rects:
+		for x in range(cells.position.x, cells.end.x):
+			if is_equal_approx(surface_heights[x], float(cells.position.y * tile_size)):
+				found[x] = 1
+	return found
+
+
 ## 這一格有沒有被斜坡蓋到（格子本身是空的，裡面有一塊斜面）。
 func on_slope(x: int, y: int) -> bool:
 	for slope in slopes:

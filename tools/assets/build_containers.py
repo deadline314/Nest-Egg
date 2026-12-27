@@ -14,6 +14,8 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
+from soft_lines import soften
+
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "art/environment/scene_props/dock_warehouse/dock_warehouse__closed_container.png"
@@ -54,7 +56,7 @@ def main() -> None:
     doors(paint_image, wear_image)
     stains(wear_image, np.asarray(paint_image)[..., 0] < 40)
     OUT.mkdir(parents=True, exist_ok=True)
-    paint_image.save(OUT / "container_paint.png")
+    soften(paint_image, 52).save(OUT / "container_paint.png")
     wear_image.save(OUT / "container_wear.png")
 
 

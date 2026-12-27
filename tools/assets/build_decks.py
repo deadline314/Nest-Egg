@@ -16,6 +16,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import depth_normals
+from soft_lines import soften
 
 ROOT = Path(__file__).resolve().parents[2]
 PX = 8       # 一個世界像素畫幾個貼圖像素
@@ -262,7 +263,7 @@ def build(name: str) -> Path:
     folder = ROOT / "art/environment/decks"
     folder.mkdir(parents=True, exist_ok=True)
     path = folder / f"{name}.png"
-    Image.fromarray(small, "RGBA").save(path)
+    soften(Image.fromarray(small, "RGBA"), 24).save(path)
     normal = depth_normals.depth_normal_map(small.astype(np.float32) / 255.0, "flat", round_px=5.0)
     Image.fromarray((normal * 255.0 + 0.5).astype(np.uint8), "RGBA").save(folder / f"{name}_n.png")
     print(path.relative_to(ROOT))
