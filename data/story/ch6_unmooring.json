@@ -134,6 +134,11 @@
   "ch6_counter_care_done": false,
   "ch6_restorations": 0,
   "ch6_thorn_losses": 0,
+  "ch6_song_request_choice": "unset",
+  "ch6_song_slip_taken": false,
+  "ch6_song_slip_returned": false,
+  "ch6_roof_song": false,
+  "ch6_act_friday_song": false,
   "ch6_su_approach_confirmed": false,
   "ch6_yard_gauge_read": false,
   "ch6_relay_water_diverted": false,
@@ -169,8 +174,6 @@
   "ch6_su_hat_told": false,
   "ch6_su_hat_found": false,
   "ch6_yard_rigger_met": false,
-  "ch6_song_slip_taken": false,
-  "ch6_roof_song": false,
   "ch6_roof_ready": false,
   "ch6_bath_ready": false,
   "ch6_bath_called": false,
@@ -180,7 +183,8 @@
   "ch6_notebook_once_more": false,
   "ch6_notebook_second_try": false,
   "ch6_notebook_full_page": false,
-  "ch6_song_slip_in_hand": false
+  "ch6_song_slip_in_hand": false,
+  "ch6_friday_song_ready": false
  },
  "transactions": {
   "ch6.lamp.bed_transfer": {
@@ -301,6 +305,18 @@
       "flag": "ch6_roof_song",
       "equals": true
      }
+    }
+   ]
+  },
+  "ch6_friday_song_ready": {
+   "all": [
+    {
+     "flag": "ch6_counter_care_done",
+     "equals": true
+    },
+    {
+     "flag": "ch6_roof_song",
+     "equals": true
     }
    ]
   }
@@ -14390,36 +14406,293 @@
    ],
    "overlay": true
   },
-  "ch6_t_request_book": {
+  "ch6_t_request_look": {
    "mode": "animated",
    "steps": [
     {
      "do": "say",
      "speaker": "label",
-     "text": "點歌簿翻在這個月。每個禮拜五都有人點《借傘謠》，點歌人都寫守衛室。",
-     "ja": "リクエスト帳は今月のページが開いている。毎週金曜に『傘貸しうた』が入っていて、名前はどれも「守衛室」だ。",
-     "en": "The request book is open to this month. Someone asks for \"The Umbrella Song\" every Friday, and the name is always \"Security Office.\""
+     "text": "每個禮拜五都有人點《借傘謠》，點歌人都寫守衛室。點給誰那一欄，每次都寫了又塗掉。",
+     "ja": "毎週金曜に『傘貸しうた』のリクエスト。依頼人はいつも「守衛室」。宛名の欄は、毎回書いてから塗りつぶしてある。",
+     "en": "Every Friday, someone asks for \"The Umbrella Song.\" It's always from the security office. The \"For\" line is filled in and scribbled out every time."
+    }
+   ],
+   "overlay": true
+  },
+  "ch6_t_request_ask": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "這首每個禮拜都有人點喔？",
+     "ja": "この曲、毎週リクエストが来るの？",
+     "en": "Somebody asks for this every week?"
+    },
+    {
+     "do": "say",
+     "speaker": "su",
+     "text": "守衛室的人。他禮拜五都會先打來，問我今天放不放。",
+     "ja": "守衛室の人です。金曜になると先に電話してきて、今日は流しますかと。",
+     "en": "Someone in the security office. Every Friday he calls first to ask if I'm playing it."
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "他自己要聽的？",
+     "ja": "自分で聴くの？",
+     "en": "Is it for him?"
+    },
+    {
+     "do": "wait",
+     "time": 0.35
+    },
+    {
+     "do": "say",
+     "speaker": "su",
+     "text": "他說他在值班，聽不到。",
+     "ja": "勤務中だから聴けない、と言っていました。",
+     "en": "He told me he's on duty then. He can't listen."
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "那是點給誰的？",
+     "ja": "じゃあ、誰に？",
+     "en": "Then who's it for?"
+    },
+    {
+     "do": "say",
+     "speaker": "su",
+     "text": "那一欄他寫了又塗掉，我就沒有問了。",
+     "ja": "その欄は、書いてから塗りつぶしてありました。だから聞いていません。",
+     "en": "He filled that part in, then scribbled it out. So I didn't ask."
+    }
+   ],
+   "overlay": true
+  },
+  "ch6_t_request_choice": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "choice",
+     "text": "這張點歌單要怎麼辦？",
+     "default": "keep",
+     "options": [
+      {
+       "id": "return",
+       "text": "夾回點歌簿",
+       "target": "ch6_t_request_return",
+       "ja": "リクエスト帳に戻す",
+       "en": "Put it back in the request book"
+      },
+      {
+       "id": "keep",
+       "text": "先帶在身上",
+       "target": "ch6_t_request_keep",
+       "ja": "しばらく持っておく",
+       "en": "Hold on to it for now"
+      }
+     ],
+     "ja": "このリクエスト票、どうする？",
+     "en": "What should Rin do with the slip?"
+    }
+   ],
+   "overlay": true
+  },
+  "ch6_t_request_choice_cut": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "choice",
+     "text": "這張點歌單要怎麼辦？",
+     "default": "keep",
+     "options": [
+      {
+       "id": "return",
+       "text": "夾回點歌簿",
+       "target": "ch6_t_request_back",
+       "ja": "リクエスト帳に戻す",
+       "en": "Put it back in the request book"
+      },
+      {
+       "id": "keep",
+       "text": "先帶在身上",
+       "target": "ch6_t_request_keep",
+       "ja": "しばらく持っておく",
+       "en": "Hold on to it for now"
+      }
+     ],
+     "ja": "このリクエスト票、どうする？",
+     "en": "What should Rin do with the slip?"
+    }
+   ],
+   "overlay": true
+  },
+  "ch6_t_request_return": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "su",
+     "text": "試音還缺一首歌，就放這首吧。先接屋頂那支喇叭。",
+     "ja": "試験放送に一曲足りなかったの。これにします。まずは屋上のスピーカーだけ。",
+     "en": "I'm one song short for the test. I'll use this one. Just the roof speaker for now."
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "現在放？",
+     "ja": "今、流すの？",
+     "en": "Right now?"
+    },
+    {
+     "do": "say",
+     "speaker": "su",
+     "text": "帶子要先倒回去，妳先去忙。",
+     "ja": "テープを巻き戻さないと。先に行って。",
+     "en": "The tape has to rewind. You go ahead."
+    }
+   ],
+   "overlay": true
+  },
+  "ch6_t_request_keep": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "這張先借我。",
+     "ja": "これ、ちょっと貸して。",
+     "en": "Let me borrow this."
+    },
+    {
+     "do": "say",
+     "speaker": "su",
+     "text": "禮拜五以前要還我，那天晚上要放。",
+     "ja": "金曜までに返して。その晩に流すから。",
+     "en": "I need it back by Friday. It goes on that night."
+    }
+   ],
+   "overlay": true
+  },
+  "ch6_t_request_back": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "su",
+     "text": "我這邊的線斷了，歌排不進去。控制室有空白的點歌單，妳幫我寫一張。",
+     "ja": "こちらの線が切れて、曲を入れられません。制御室に白紙のリクエスト票があります。代わりに書いて。",
+     "en": "My line's dead, so I can't get the song in. There are blank slips in the control room. Write one up for me."
+    }
+   ],
+   "overlay": true
+  },
+  "ch6_t_request_remind": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "su",
+     "text": "那張點歌單還在妳那裡嗎？禮拜五快到了。",
+     "ja": "あのリクエスト票、まだそちらに？　もうすぐ金曜です。",
+     "en": "Do you still have that request slip? It's almost Friday."
+    }
+   ],
+   "overlay": true
+  },
+  "ch6_b_song_thorn": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "thorn",
+     "text": "今天又不是禮拜五……",
+     "ja": "今日は金曜じゃないのに……",
+     "en": "It isn't Friday..."
+    }
+   ]
+  },
+  "ch6_b_song_mother": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "thorn_mother",
+     "text": "這首你小時候都要聽完才肯睡。",
+     "ja": "これ、あんたは小さい頃、最後まで聴かないと寝なかったのよ。",
+     "en": "When you were little, you wouldn't sleep till this was over."
+    }
+   ]
+  },
+  "ch6_b_song_mother_late": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "thorn_mother",
+     "text": "我兒子最喜歡這首了。你也會唱喔？",
+     "ja": "うちの子、これが大好きでねえ。あなたも歌えるの？",
+     "en": "My son loves this one. Do you know it too?"
+    }
+   ]
+  },
+  "ch6_b_song_friday": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "su",
+     "text": "禮拜五晚上九點，守衛室點的《借傘謠》。",
+     "ja": "金曜、夜九時。守衛室からのリクエストで『傘貸しうた』。",
+     "en": "Friday, nine p.m. \"The Umbrella Song,\" for the security office."
+    },
+    {
+     "speaker": "su",
+     "text": "他說要給媽媽聽。",
+     "ja": "お母さんに聴かせたいそうです。",
+     "en": "He says it's for his mother."
+    }
+   ]
+  },
+  "ch6_t_ledger_read": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "old_k",
+     "text": "這本是誰寫的啊？寫了好多東西喔。",
+     "ja": "これは誰が書いたんだ？　ずいぶん色々書いてあるな。",
+     "en": "Who wrote all this? There's a lot of it."
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "都是你收的。",
+     "ja": "全部、おじいさんが預かったもの。",
+     "en": "It's everything you took in."
+    },
+    {
+     "do": "say",
+     "speaker": "old_k",
+     "text": "這個凜每一頁都有，她很常來喔？",
+     "ja": "この凛ってのは、どのページにもおるな。よく来るのか？",
+     "en": "This Rin is on every page. She come by a lot?"
+    },
+    {
+     "do": "wait",
+     "time": 0.35
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "嗯，她每天都來……",
+     "ja": "うん。毎日来る……",
+     "en": "Yeah. Every day..."
     }
    ],
    "overlay": true,
    "when": {
-    "not": {
-     "flag": "ch6_song_slip_taken",
-     "equals": true
-    }
-   },
-   "results": [
-    {
-     "kind": "item_acquire",
-     "id": "ch6_song_request"
-    },
-    {
-     "kind": "flag",
-     "id": "ch6_song_slip_taken",
-     "value": true
-    }
-   ],
-   "completion_policy": "main_terminal_results_v1"
+    "flag": "ch6_counter_care_done",
+    "equals": true
+   }
   },
   "ch6_t_song_console_empty": {
    "mode": "animated",
@@ -14489,6 +14762,41 @@
      "id": "ch6_song_request",
      "destination": "ch6_song_console"
     },
+    {
+     "kind": "flag",
+     "id": "ch6_roof_song",
+     "value": true
+    }
+   ],
+   "completion_policy": "main_terminal_results_v1"
+  },
+  "ch6_t_song_console_written": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "前面還有三張，要排隊喔。",
+     "ja": "前に三枚あるから、順番待ちだな。",
+     "en": "There are three ahead of this one. It'll have to wait its turn."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "all": [
+     {
+      "flag": "ch6_song_slip_returned",
+      "equals": true
+     },
+     {
+      "not": {
+       "flag": "ch6_roof_song",
+       "equals": true
+      }
+     }
+    ]
+   },
+   "results": [
     {
      "kind": "flag",
      "id": "ch6_roof_song",
@@ -16844,30 +17152,6 @@
     }
    ]
   },
-  "ch6_dispatch_request_book": {
-   "mode": "dispatch",
-   "routes": [
-    {
-     "when": {
-      "all": [
-       {
-        "not": {
-         "flag": "ch6_song_slip_taken",
-         "equals": true
-        }
-       },
-       {
-        "not": {
-         "flag": "ch6_song_slip_taken",
-         "equals": true
-        }
-       }
-      ]
-     },
-     "target": "ch6_t_request_book"
-    }
-   ]
-  },
   "ch6_dispatch_song_console": {
    "mode": "dispatch",
    "routes": [
@@ -16892,6 +17176,33 @@
   "ch6_dispatch_song_console_place": {
    "mode": "dispatch",
    "routes": [
+    {
+     "when": {
+      "all": [
+       {
+        "all": [
+         {
+          "flag": "ch6_song_slip_returned",
+          "equals": true
+         },
+         {
+          "not": {
+           "flag": "ch6_roof_song",
+           "equals": true
+          }
+         }
+        ]
+       },
+       {
+        "not": {
+         "flag": "ch6_roof_song",
+         "equals": true
+        }
+       }
+      ]
+     },
+     "target": "ch6_t_song_console_written"
+    },
     {
      "when": {
       "all": [

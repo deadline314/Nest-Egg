@@ -8,6 +8,7 @@ extends Node2D
 ##         沒有貼圖的寫 "box": [寬, 高] 與 "color"（門縫的光、影子），或 "glow": [寬, 高]（往外淡掉的一灘光，at 是中心），"lit": true 是自己會亮的
 ##         "sheet": [欄數, 列數] 是一格一格的影片（螢幕裡的畫面），用 film 步驟放
 ##         cast 寫 "here": true 的是地圖上本來就站在那裡的人，借來演，位置不動
+##   voices {講者: [欄, 離地高度]}：看不到人的聲音從哪裡傳出來（廣場的喇叭）
 ##   since 有這個旗標以後才出現；until 有這個旗標以後就不再出現；not_while [從哪個旗標, 到哪個旗標]：這兩個之間先不出現（別人正在用這個地方）
 ##         scale 可以寫 [寬, 高] 兩個倍率；cast 的 lift 是站在多高的東西上（階梯，像素）
 ##         "in_front_of": 名字 是畫在那個人前面的東西（他站在車斗後面，側板擋住他的手）
@@ -191,6 +192,12 @@ func _ready() -> void:
 		_entities.add_child(sparks)
 		sparks.global_position = _spot(_spec["sparks"][id]["at"])
 		_sparks[id] = {"node": sparks, "on": true, "wait": 0.0}
+	for speaker: String in _spec.get("voices", {}):
+		var voice := Node2D.new()
+		voice.set_meta(MapBubbles.VOICE_OF, speaker)
+		voice.add_to_group(MapBubbles.VOICES)
+		_entities.add_child(voice)
+		voice.global_position = _spot(_spec["voices"][speaker])
 	if _spec.has("hum"):
 		_loop(_spec["hum"], float(_spec["hum"].get("reach", SONG_REACH)))
 	_set_up()

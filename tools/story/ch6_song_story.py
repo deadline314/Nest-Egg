@@ -1,27 +1,26 @@
-"""6.05～6.06 上屋頂之前的三處提示、排進節目的那首歌，與連輸三次後耳機裡的話（NE-605）。
+"""6.05～6.06 上屋頂之前的提示、排進節目的那首歌，與連輸三次後耳機裡的話（NE-605）。
 
-提示都只是那個地方本來就有的東西：前庭放倒的梯子、門邊掛鉤上的橡膠靴、錄音室的點歌簿。沒有人說屋頂上該怎麼做，沒看也打得過。
+提示都只是那個地方本來就有的東西：前庭放倒的梯子、門邊掛鉤上的橡膠靴、錄音室的點歌簿（ch6_song_book.py）。沒有人說屋頂上該怎麼做，沒看也打得過。
 點歌單夾到播放台上只是排進節目，當下沒有歌；停電以後站裡的喇叭才放（game/enemies/boss/thorn_dark.gd）。
 位置與出現條件在 tools/level/ch6_thorn_hints.py；台詞由故事線寫（story-NE-605）。
 """
 from __future__ import annotations
 
-from ch1_closure import all_of, flag, grant, negate, set_flag, transfer
+import ch6_song_book
+from ch1_closure import all_of, flag, negate, set_flag, transfer
 from ch6_broadcast_result import ROOF
 from ch6_control_station_story import RELAYED
+from ch6_song_book import SLIP, SONG, TAKEN
 
-RIGGER, BOOTS, BOOK, CONSOLE, CONSOLE_PLACE = "yard_rigger", "stair_boots", "request_book", "song_console", "song_console_place"
+RIGGER, BOOTS, CONSOLE, CONSOLE_PLACE = "yard_rigger", "stair_boots", "song_console", "song_console_place"
 MET = "ch6_yard_rigger_met"
-SLIP = "ch6_song_request"
-TAKEN = "ch6_song_slip_taken"
-SONG = "ch6_roof_song"                  # 點歌單夾上去了
-IN_HAND = "ch6_song_slip_in_hand"       # 推得：拿了還沒夾
+IN_HAND = "ch6_song_slip_in_hand"       # 推得：看過單子，歌還沒排進去
 LOSSES = "ch6_thorn_losses"             # 輸給棘幾次（章節的 cause_counters）
 CAUSE = "thorn_"                        # 他每一種傷害的來源名稱都這樣開頭
 THIRD = 3
 
-FLAG_DEFAULTS = {LOSSES: 0}
-DERIVED = {IN_HAND: all_of(flag(TAKEN), negate(flag(SONG)))}
+FLAG_DEFAULTS = {LOSSES: 0, **ch6_song_book.FLAG_DEFAULTS}
+DERIVED = {IN_HAND: all_of(flag(TAKEN), negate(flag(SONG))), **ch6_song_book.DERIVED}
 KEPT, FORWARDED = "ch6_t_roof_third_loss_kept", "ch6_t_roof_third_loss_forwarded"
 RESPAWN = [
     {"scene": scene, "min_deaths": THIRD, "counter": LOSSES, "when": all_of(state, negate(flag(ROOF)))}
@@ -52,12 +51,10 @@ def add_thorn_hints(source, dispatch) -> None:
 
     source.documents[SLIP] = {
         "name": "點歌單", "description": "夾在點歌簿裡的單子，歌名是《借傘謠》。",
-        "body": "點歌人寫的是守衛室，點的是《借傘謠》，希望電台在禮拜五晚上九點播。想說的話那一欄寫了又塗掉，只看得出一個「媽」字。",
-        "icon": "doc_stub", "source_actor": f"ch6_{BOOK}",
+        "body": "點歌人寫的是守衛室，點的是《借傘謠》，希望電台在禮拜五晚上九點播。點給誰那一欄寫了又塗掉，只看得出一個「媽」字。",
+        "icon": "doc_stub",
     }
-    source.add("ch6_t_request_book", "6.05", (("label", "點歌簿翻在這個月。每個禮拜五都有人點《借傘謠》，點歌人都寫守衛室。"),),
-               when=negate(flag(TAKEN)), mode="animated", completion=(grant(SLIP), set_flag(TAKEN)))
-    dispatch[BOOK] = ["ch6_t_request_book"]
+    ch6_song_book.install(source)
 
     source.add("ch6_t_song_console_empty", "6.05", (("label", "播放台旁邊夾著三張點歌單，都還沒有放。"),), when=negate(flag(SONG)), mode="animated")
     source.add("ch6_t_song_console_revisit", "6.05", (("label", "點歌單夾在最下面，上面還有三張。"),), when=flag(SONG), mode="animated")
@@ -65,6 +62,7 @@ def add_thorn_hints(source, dispatch) -> None:
     source.add("ch6_t_song_console_placed", "6.05", (("rin", "前面還有三張，要排隊喔。"),),
                when=all_of(flag(TAKEN), negate(flag(SONG))), mode="animated", completion=(transfer(SLIP, f"ch6_{CONSOLE}"), set_flag(SONG)))
     dispatch[CONSOLE_PLACE] = ["ch6_t_song_console_placed"]
+    ch6_song_book.written(source, dispatch, CONSOLE_PLACE, "ch6_t_song_console_written")
 
     source.add(KEPT, "6.06", (
         ("lamp", "妳先坐一下啦，喘口氣。"),

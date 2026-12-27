@@ -15,6 +15,8 @@ const RULE_STEP := 34.5
 const PAGE := Vector2(1062, 1608)
 ## 橫線往右微微下彎，字跟著斜。
 const SAG := 0.022
+## 折到下一列的字往右縮多少，看得出是同一筆。
+const INDENT := 9.0
 
 
 ## at：書的上緣中央；open：0～1 翻開到哪裡；written(i)：第 i 行寫了多少（0～1）。
@@ -39,9 +41,12 @@ static func draw(on: CanvasItem, at: Vector2, open: float, heading: String, line
 		on.draw_string(hand, Vector2(room - wide, 0), payer, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FS_BODY, Color(INK, 0.7 * open))
 		room -= wide + 12.0
 		on.draw_line(Vector2(room + 5.0, -11), Vector2(room + 1.0, size.y * 0.8), Color(INK, 0.24 * open), 1.0)
-	# 有一行太長（英文）就整頁一起寫小一點，不跑出那一欄。
+	# 有一行太長（英文、日文）就接到中間空著的那一格；還是放不下才整頁一起寫小一點，不跑出那一欄。
 	var px := 12
-	while px > 7 and Array(lines).any(func(line: String) -> bool: return hand_width(hand, line, px) > room):
+	var folded: Array[PackedStringArray] = []
+	for line in lines:
+		folded.append(PackedStringArray([line]) if hand_width(hand, line, px) <= room else fold(hand, line, px))
+	while px > 7 and folded.any(func(rows: PackedStringArray) -> bool: return Array(rows).any(func(row: String) -> bool: return hand_width(hand, row, px) > (room if row == rows[0] else room - INDENT))):
 		px -= 1
 	var tip := Vector2.ZERO
 	for i in lines.size():
@@ -50,11 +55,29 @@ static func draw(on: CanvasItem, at: Vector2, open: float, heading: String, line
 		if part <= 0.0:
 			tip = row.origin
 			break
-		var line := lines[i]
 		on.draw_set_transform_matrix(row)
-		tip = row * Vector2(handwrite(on, hand, line.substr(0, ceili(float(line.length()) * part)), Vector2.ZERO, px, Color(INK, 0.9 * open), i * 97), 0)
+		var left_to_write := ceili(float("".join(folded[i]).length()) * part)
+		for j in folded[i].size():
+			if left_to_write <= 0:
+				break
+			var at_row := Vector2(INDENT * float(j), step * float(j))
+			tip = row * Vector2(handwrite(on, hand, folded[i][j].substr(0, left_to_write), at_row, px, Color(INK, 0.9 * open), i * 97 + j * 41), at_row.y)
+			left_to_write -= folded[i][j].length()
 	on.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	return tip
+
+
+## 在空格的地方折成兩列，兩列差不多長。沒有空格可以折就是原來那一行。
+static func fold(font: Font, line: String, px: int) -> PackedStringArray:
+	var best := PackedStringArray([line])
+	var least := hand_width(font, line, px)
+	for i in line.length():
+		if line[i] == " " or line[i] == "　":
+			var longer := maxf(hand_width(font, line.left(i), px), hand_width(font, line.substr(i + 1), px) + INDENT)
+			if longer < least:
+				least = longer
+				best = PackedStringArray([line.left(i), line.substr(i + 1)])
+	return best
 
 
 ## 書伸到畫面外的那一段暗下來，按鍵列才讀得到。

@@ -92,6 +92,7 @@ const SCENARIOS := {
 	"slip_places": "res://tools/scenarios/slip_places_scenario.gd",
 	"lunchbox": "res://tools/scenarios/lunchbox_scenario.gd",
 	"ward_list": "res://tools/scenarios/ward_list_scenario.gd",
+	"song_book": "res://tools/scenarios/song_book_scenario.gd",
 	"slopes": "res://tools/scenarios/slopes_scenario.gd",
 	"stands": "res://tools/scenarios/stands_scenario.gd",
 	"crate_cover": "res://tools/scenarios/crate_cover_scenario.gd",

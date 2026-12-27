@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="NpcData" load_steps=7 format=3]
+[gd_resource type="Resource" script_class="NpcData" load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://data/scripts/npc_data.gd" id="1_npc_data"]
 [ext_resource type="Script" path="res://data/scripts/npc_talk.gd" id="2_npc_talk"]
@@ -10,6 +10,12 @@ script = ExtResource("2_npc_talk")
 scene = &"ch6_dispatch_su_hat"
 
 [sub_resource type="Resource" id="Resource_1"]
+script = ExtResource("2_npc_talk")
+scene = &"ch6_t_request_remind"
+requires_held_item = &"ch6_song_request"
+once = true
+
+[sub_resource type="Resource" id="Resource_2"]
 script = ExtResource("3_npc_hand_rest")
 hand = &"front"
 at = Vector2(-8, -31)
@@ -30,7 +36,7 @@ loop = &""
 facing = -1
 prompt = "{interact} 和蘇說話"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Talk to Wake", "ja": "{interact} 蘇と話す"})
-talks = Array[ExtResource("2_npc_talk")]([SubResource("Resource_0")])
+talks = Array[ExtResource("2_npc_talk")]([SubResource("Resource_0"), SubResource("Resource_1")])
 bystander = true
-hand_rests = Array[ExtResource("3_npc_hand_rest")]([SubResource("Resource_1")])
+hand_rests = Array[ExtResource("3_npc_hand_rest")]([SubResource("Resource_2")])
 offset_x = 8

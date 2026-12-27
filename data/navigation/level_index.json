@@ -546,7 +546,7 @@
 			"height": 24.0,
 			"id": "ch6_recording_booth",
 			"layout_path": "res://data/levels/ch6_recording_booth_map.json",
-			"sha256": "23f7002e8168114b1813e4326565dac81cbc2b82fd6acb6ef3b7e0da5e3cedef",
+			"sha256": "81209765347a8f16020403cb312062b8b2a665b4f8a272d08e7ab23d1687c329",
 			"tile_size": 16.0
 		},
 		{

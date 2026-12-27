@@ -77,18 +77,6 @@ func _build_counter() -> void:
 	_write_on(_lid, PackedStringArray([RecorderLoop.local(_spec["label"])]), TAPE, 16)
 
 
-func _sheet_of(art: Texture2D, from: Rect2, to: Rect2) -> void:
-	var part := Sprite2D.new()
-	part.texture = art
-	part.region_enabled = true
-	part.region_rect = from
-	part.centered = false
-	part.scale = to.size / from.size
-	part.position = to.position
-	part.modulate = DIM
-	_strip.add_child(part)
-
-
 func _layer(art: String) -> Sprite2D:
 	var sprite := Sprite2D.new()
 	sprite.texture = _art(ART + art + ".png")

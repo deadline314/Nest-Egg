@@ -16,9 +16,9 @@
  "ledger": {
   "today": {"zh": "今天", "ja": "今日", "en": "Today"},
   "payer": {"zh": "付錢的人", "ja": "払った人", "en": "Paid by"},
-  "return": {"zh": "病房的清單一張　凜拿回去了　傘還在那邊", "ja": "病棟の一覧一枚　凛が返した　傘はまだ向こう", "en": "One list from the ward. Rin took it back. The umbrella's still there."},
-  "sell": {"zh": "病房的清單一張　凜投進回收櫃，領 {amount}", "ja": "病棟の一覧一枚　凛が回収ボックスへ、{amount}受け取り", "en": "One list from the ward. Rin put it in the return box and got {amount}."},
-  "keep": {"zh": "病房的清單一張　在凜那裡　傘還沒拿", "ja": "病棟の一覧一枚　凛が持っている　傘はまだ", "en": "One list from the ward. Rin has it. The umbrella hasn't been picked up."}
+  "return": {"zh": "病房的清單一張　凜拿回去了　傘還在那邊", "ja": "病棟の一覧一枚　凛が返した　傘はまだ向こう", "en": "One ward list. Rin took it back. The umbrella's still there."},
+  "sell": {"zh": "病房的清單一張　凜投進回收櫃，領 {amount}", "ja": "病棟の一覧一枚　凛が回収ボックスへ、{amount}受け取り", "en": "One ward list. Rin put it in the return box for {amount}."},
+  "keep": {"zh": "病房的清單一張　在凜那裡　傘還沒拿", "ja": "病棟の一覧一枚　凛が持っている　傘はまだ", "en": "One ward list. Rin has it. The umbrella's still there."}
  },
  "prompts": {
   "look": {"zh": "{interact} 在燈下看單子", "ja": "{interact} 明かりの下で一覧を見る", "en": "{interact} Look at the list under the lamp"},

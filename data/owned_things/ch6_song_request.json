@@ -1,0 +1,40 @@
+{
+ "_doc": "第六章的點歌簿（NE-614，design/27-one-loop）。位置是世界像素；翻頁在 game/minigames/counter/song_book_counter.gd，東西在誰那裡在 game/level/song_book_loop.gd。friday 是每個禮拜五都一樣的那一頁，letter 是塗掉的字；others 是翻過去看得到的別人。",
+ "leaves": 24,
+ "cabinet": {"level": "ch6_recording_booth", "stand": [212, 262], "at": [241.75, 278]},
+ "console": {"at": [317, 292]},
+ "book": {"level": "ch6_pawnshop", "stand": [882, 920], "from": "ch6_counter_care_done"},
+ "plaza": {"level": "ch6_harbor_plaza"},
+ "form": {
+  "time": {"zh": "時間", "ja": "時間", "en": "Time"},
+  "song": {"zh": "歌名", "ja": "曲名", "en": "Song"},
+  "from": {"zh": "點歌", "ja": "依頼", "en": "From"},
+  "to": {"zh": "點給", "ja": "宛て", "en": "For"}
+ },
+ "friday": {
+  "time": {"zh": "禮拜五 21:00", "ja": "金曜 21:00", "en": "Fri 21:00"},
+  "song": {"zh": "借傘謠", "ja": "傘貸しうた", "en": "The Umbrella Song"},
+  "from": {"zh": "守衛室", "ja": "守衛室", "en": "Security office"},
+  "letter": {"zh": "媽", "ja": "母", "en": "Mom"}
+ },
+ "others": [
+  {"time": {"zh": "禮拜四 19:30", "ja": "木曜 19:30", "en": "Thu 19:30"}, "song": {"zh": "第二個路口", "ja": "二つ目の角", "en": "Second Corner"}, "from": {"zh": "計程車行", "ja": "タクシー会社", "en": "Taxi rank"}, "to": {"zh": "還在\n跑車的人", "ja": "まだ走って\nいる人", "en": "Whoever's\nstill driving"}},
+  {"time": {"zh": "禮拜六 20:00", "ja": "土曜 20:00", "en": "Sat 20:00"}, "song": {"zh": "末班船", "ja": "最終の船", "en": "Last Ferry"}, "from": {"zh": "三號碼頭", "ja": "三番埠頭", "en": "Pier 3"}, "to": {"zh": "晚班的大家", "ja": "夜勤の\nみんな", "en": "The night\nshift"}},
+  {"time": {"zh": "禮拜一 21:00", "ja": "月曜 21:00", "en": "Mon 21:00"}, "song": {"zh": "海風", "ja": "潮風", "en": "Sea Wind"}, "from": {"zh": "魚市場阿芬", "ja": "魚市場の芬", "en": "Fen, fish market"}, "to": {"zh": "我先生", "ja": "うちの人", "en": "My husband"}},
+  {"time": {"zh": "禮拜天 18:00", "ja": "日曜 18:00", "en": "Sun 18:00"}, "song": {"zh": "生日歌", "ja": "誕生日の歌", "en": "Birthday Song"}, "from": {"zh": "五樓的爸爸", "ja": "五階の父", "en": "Dad, 5th floor"}, "to": {"zh": "小圓\n六歲了", "ja": "まるちゃん\n六歳", "en": "Yuan,\nwho is six"}},
+  {"time": {"zh": "禮拜二 22:00", "ja": "火曜 22:00", "en": "Tue 22:00"}, "song": {"zh": "晚安曲", "ja": "おやすみの曲", "en": "Good Night"}, "from": {"zh": "病房護理站", "ja": "病棟の詰所", "en": "Ward desk"}, "to": {"zh": "睡不著的人", "ja": "眠れない人", "en": "Anyone\nstill awake"}},
+  {"time": {"zh": "禮拜三 20:30", "ja": "水曜 20:30", "en": "Wed 20:30"}, "song": {"zh": "下雨的時候", "ja": "雨のとき", "en": "When It Rains"}, "from": {"zh": "巷口麵店", "ja": "角の麺屋", "en": "Noodle shop"}, "to": {"zh": "忘了拿傘\n的客人", "ja": "傘を忘れた\nお客さん", "en": "Whoever left\nan umbrella"}}
+ ],
+ "ledger": {
+  "today": {"zh": "最近", "ja": "最近", "en": "Lately"},
+  "payer": {"zh": "付錢的人", "ja": "払った人", "en": "Paid by"},
+  "return": {"zh": "點歌單一張　守衛室的　還給蘇了", "ja": "リクエスト票一枚　守衛室のもの　蘇に返した", "en": "Song request ×1. The security office's. Gave it back to Wake."},
+  "keep": {"zh": "點歌單一張　守衛室的　還在我這裡", "ja": "リクエスト票一枚　守衛室のもの　まだ持っている", "en": "Song request ×1. The security office's. I still have it."}
+ },
+ "prompts": {
+  "look": {"zh": "{interact} 把點歌簿拿到燈下", "ja": "{interact} リクエスト帳を明かりの下へ", "en": "{interact} Take the request book to the lamp"},
+  "flip": {"zh": "{ui_accept} 按住翻頁", "ja": "{ui_accept} 押しながらめくる", "en": "{ui_accept} Hold to turn the pages"},
+  "book": {"zh": "{interact} 和老K看帳本", "ja": "{interact} 老Kと帳簿を見る", "en": "{interact} Look at the ledger with Old K"},
+  "browse": {"zh": "{ui_left}/{ui_right} 看旁邊　{ui_accept} 闔上帳本", "ja": "{ui_left}/{ui_right} 横を見る　{ui_accept} 帳簿を閉じる", "en": "{ui_left}/{ui_right} Look along the counter   {ui_accept} Close the book"}
+ }
+}

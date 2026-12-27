@@ -383,8 +383,53 @@
   "ch6_t_stair_boots": [
    ["ch6_t_stair_boots_01","好大一雙。","大きい長靴だな。","These are huge.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
+  "ch6_t_request_ask": [
+   ["ch6_t_request_ask_01","這首每個禮拜都有人點喔？","この曲、毎週リクエストが来るの？","Somebody asks for this every week?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch6_t_request_ask_02","守衛室的人。他禮拜五都會先打來，問我今天放不放。","守衛室の人です。金曜になると先に電話してきて、今日は流しますかと。","Someone in the security office. Every Friday he calls first to ask if I'm playing it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_t_request_ask_03","他自己要聽的？","自分で聴くの？","Is it for him?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch6_t_request_ask_04","他說他在值班，聽不到。","勤務中だから聴けない、と言っていました。","He told me he's on duty then. He can't listen.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_t_request_ask_05","那是點給誰的？","じゃあ、誰に？","Then who's it for?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch6_t_request_ask_06","那一欄他寫了又塗掉，我就沒有問了。","その欄は、書いてから塗りつぶしてありました。だから聞いていません。","He filled that part in, then scribbled it out. So I didn't ask.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_request_return": [
+   ["ch6_t_request_return_01","試音還缺一首歌，就放這首吧。先接屋頂那支喇叭。","試験放送に一曲足りなかったの。これにします。まずは屋上のスピーカーだけ。","I'm one song short for the test. I'll use this one. Just the roof speaker for now.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_t_request_return_02","現在放？","今、流すの？","Right now?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch6_t_request_return_03","帶子要先倒回去，妳先去忙。","テープを巻き戻さないと。先に行って。","The tape has to rewind. You go ahead.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_request_keep": [
+   ["ch6_t_request_keep_01","這張先借我。","これ、ちょっと貸して。","Let me borrow this.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_t_request_keep_02","禮拜五以前要還我，那天晚上要放。","金曜までに返して。その晩に流すから。","I need it back by Friday. It goes on that night.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_request_back": [
+   ["ch6_t_request_back_01","我這邊的線斷了，歌排不進去。控制室有空白的點歌單，妳幫我寫一張。","こちらの線が切れて、曲を入れられません。制御室に白紙のリクエスト票があります。代わりに書いて。","My line's dead, so I can't get the song in. There are blank slips in the control room. Write one up for me.",{"emotion":"tense","intensity":2,"volume":"normal","pace":"fast","contour":"statement"}]
+  ],
+  "ch6_t_request_remind": [
+   ["ch6_t_request_remind_01","那張點歌單還在妳那裡嗎？禮拜五快到了。","あのリクエスト票、まだそちらに？　もうすぐ金曜です。","Do you still have that request slip? It's almost Friday.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_b_song_thorn": [
+   ["ch6_b_song_thorn_01","今天又不是禮拜五……","今日は金曜じゃないのに……","It isn't Friday...",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"trailing"}]
+  ],
+  "ch6_b_song_mother": [
+   ["ch6_b_song_mother_01","這首你小時候都要聽完才肯睡。","これ、あんたは小さい頃、最後まで聴かないと寝なかったのよ。","When you were little, you wouldn't sleep till this was over.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_b_song_mother_late": [
+   ["ch6_b_song_mother_late_01","我兒子最喜歡這首了。你也會唱喔？","うちの子、これが大好きでねえ。あなたも歌えるの？","My son loves this one. Do you know it too?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
+  ],
+  "ch6_b_song_friday": [
+   ["ch6_b_song_friday_01","禮拜五晚上九點，守衛室點的《借傘謠》。","金曜、夜九時。守衛室からのリクエストで『傘貸しうた』。","Friday, nine p.m. \"The Umbrella Song,\" for the security office.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_b_song_friday_02","他說要給媽媽聽。","お母さんに聴かせたいそうです。","He says it's for his mother.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_ledger_read": [
+   ["ch6_t_ledger_read_01","這本是誰寫的啊？寫了好多東西喔。","これは誰が書いたんだ？　ずいぶん色々書いてあるな。","Who wrote all this? There's a lot of it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_t_ledger_read_02","都是你收的。","全部、おじいさんが預かったもの。","It's everything you took in.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_t_ledger_read_03","這個凜每一頁都有，她很常來喔？","この凛ってのは、どのページにもおるな。よく来るのか？","This Rin is on every page. She come by a lot?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch6_t_ledger_read_04","嗯，她每天都來……","うん。毎日来る……","Yeah. Every day...",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"trailing"}]
+  ],
   "ch6_t_song_console_placed": [
    ["ch6_t_song_console_placed_01","前面還有三張，要排隊喔。","前に三枚あるから、順番待ちだな。","There are three ahead of this one. It'll have to wait its turn.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_t_song_console_written": [
+   ["ch6_t_song_console_written_01","前面還有三張，要排隊喔。","前に三枚あるから、順番待ちだな。","There are three ahead of this one. It'll have to wait its turn.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch6_t_roof_third_loss_kept": [
    ["ch6_t_roof_third_loss_kept_01","妳先坐一下啦，喘口氣。","まず座って、ひと息つきなよ。","Sit down for a minute and catch your breath.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],

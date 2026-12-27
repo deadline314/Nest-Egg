@@ -19,7 +19,7 @@
   "payer": {"zh": "付錢的人", "ja": "払った人", "en": "Paid by"},
   "return": {"zh": "鐵便當盒一個　夾層顧門的　凜放回去了", "ja": "鉄の弁当箱一つ　中層の門番のもの　凛が戻した", "en": "Iron lunch box ×1. The clinic doorman's. Rin put it back."},
   "keep": {"zh": "鐵便當盒一個　夾層顧門的　在凜那裡", "ja": "鉄の弁当箱一つ　中層の門番のもの　凛が持っている", "en": "Iron lunch box ×1. The clinic doorman's. Rin has it."},
-  "pawn": {"zh": "鐵便當盒一個　夾層顧門的　給凜 {amount}，等他來拿", "ja": "鉄の弁当箱一つ　中層の門番のもの　凛に{amount}、持ち主待ち", "en": "Iron lunch box ×1. The clinic doorman's. Gave Rin {amount}. Waiting for him to come."}
+  "pawn": {"zh": "鐵便當盒一個　夾層顧門的　給凜 {amount}，等他來拿", "ja": "鉄の弁当箱一つ　中層の門番のもの　凛に{amount}、持ち主待ち", "en": "Iron lunch box ×1. The doorman's. Gave Rin {amount}. Held for him."}
  },
  "prompts": {
   "look": {"zh": "{interact} 把便當盒放上櫃台", "ja": "{interact} 弁当箱を台に置く", "en": "{interact} Set the lunch box on the counter"},

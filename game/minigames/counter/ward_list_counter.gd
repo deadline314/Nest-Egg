@@ -81,18 +81,6 @@ func _build_counter() -> void:
 	_board.add_child(sheet)
 
 
-func _sheet_of(art: Texture2D, from: Rect2, to: Rect2) -> void:
-	var part := Sprite2D.new()
-	part.texture = art
-	part.region_enabled = true
-	part.region_rect = from
-	part.centered = false
-	part.scale = to.size / from.size
-	part.position = to.position
-	part.modulate = DIM
-	_strip.add_child(part)
-
-
 func _add_board(art: Texture2D, off: Vector2, tint: Color) -> void:
 	var part := Sprite2D.new()
 	part.texture = art

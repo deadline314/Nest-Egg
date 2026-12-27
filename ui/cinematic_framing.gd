@@ -180,8 +180,8 @@ func interaction_prompt_target() -> Node2D:
 
 func _nearest_interaction() -> Node2D:
 	var player := get_tree().get_first_node_in_group(&"player") as Node2D
-	if player == null:
-		return null
+	if player == null or player is Player and not is_nan(player.cart_drive):
+		return null   # 正被帶著走（開門、抱東西）：手上沒空，不提示別的事
 	for candidate in _priority_interactions:
 		if is_instance_valid(candidate) and bool(candidate.call("interaction_available")):
 			return candidate

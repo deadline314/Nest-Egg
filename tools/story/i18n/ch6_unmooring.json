@@ -1374,11 +1374,6 @@
   "en": "These are huge.",
   "note": "NE-605 ch6_t_stair_boots"
  },
- "點歌簿翻在這個月。每個禮拜五都有人點《借傘謠》，點歌人都寫守衛室。": {
-  "ja": "リクエスト帳は今月のページが開いている。毎週金曜に『傘貸しうた』が入っていて、名前はどれも「守衛室」だ。",
-  "en": "The request book is open to this month. Someone asks for \"The Umbrella Song\" every Friday, and the name is always \"Security Office.\"",
-  "note": "NE-605 ch6_t_request_book"
- },
  "妳先坐一下啦，喘口氣。": {
   "ja": "まず座って、ひと息つきなよ。",
   "en": "Sit down for a minute and catch your breath.",
@@ -1433,11 +1428,6 @@
   "ja": "放送局の外の電話ボックスで、一度電話をかける。",
   "en": "Make a call from the phone booth outside the broadcast station.",
   "note": "6.12 目標"
- },
- "點歌人寫的是守衛室，點的是《借傘謠》，希望電台在禮拜五晚上九點播。想說的話那一欄寫了又塗掉，只看得出一個「媽」字。": {
-  "ja": "リクエストは守衛室から。曲は『傘貸しうた』、放送の希望は金曜の夜九時。ひとことの欄は、書いてから塗りつぶしてある。「母さん」とだけ読める。",
-  "en": "Requested by the Security Office: \"The Umbrella Song,\" to air Friday at 9 p.m. Something was written in the message box and then scribbled out. The only word you can make out is \"Mom.\"",
-  "note": "NE-605 點歌單"
  },
  "剛剛有念到我太太欸。": {
   "ja": "さっき、うちのやつの名前が呼ばれたよ。",
@@ -1685,5 +1675,114 @@
   "ja": "……息子さん、もうすぐ迎えに来ますよ。",
   "en": "...He'll be here to get you soon.",
   "note": "ST-98"
+ },
+ "點歌人寫的是守衛室，點的是《借傘謠》，希望電台在禮拜五晚上九點播。點給誰那一欄寫了又塗掉，只看得出一個「媽」字。": {
+  "ja": "リクエストは守衛室から。曲は『傘貸しうた』、放送の希望は金曜の夜九時。宛名の欄は、書いてから塗りつぶしてある。「母」の字だけ読める。",
+  "en": "Requested by the Security Office: \"The Umbrella Song,\" to air Friday at 9 p.m. Something was written on the \"For\" line and then scribbled out. The only word you can make out is \"Mom.\"",
+  "note": "NE-605 點歌單"
+ },
+ "這首每個禮拜都有人點喔？": {
+  "ja": "この曲、毎週リクエストが来るの？",
+  "en": "Somebody asks for this every week?"
+ },
+ "守衛室的人。他禮拜五都會先打來，問我今天放不放。": {
+  "ja": "守衛室の人です。金曜になると先に電話してきて、今日は流しますかと。",
+  "en": "Someone in the security office. Every Friday he calls first to ask if I'm playing it."
+ },
+ "他自己要聽的？": {
+  "ja": "自分で聴くの？",
+  "en": "Is it for him?"
+ },
+ "他說他在值班，聽不到。": {
+  "ja": "勤務中だから聴けない、と言っていました。",
+  "en": "He told me he's on duty then. He can't listen."
+ },
+ "那是點給誰的？": {
+  "ja": "じゃあ、誰に？",
+  "en": "Then who's it for?"
+ },
+ "那一欄他寫了又塗掉，我就沒有問了。": {
+  "ja": "その欄は、書いてから塗りつぶしてありました。だから聞いていません。",
+  "en": "He filled that part in, then scribbled it out. So I didn't ask."
+ },
+ "試音還缺一首歌，就放這首吧。先接屋頂那支喇叭。": {
+  "ja": "試験放送に一曲足りなかったの。これにします。まずは屋上のスピーカーだけ。",
+  "en": "I'm one song short for the test. I'll use this one. Just the roof speaker for now."
+ },
+ "現在放？": {
+  "ja": "今、流すの？",
+  "en": "Right now?"
+ },
+ "帶子要先倒回去，妳先去忙。": {
+  "ja": "テープを巻き戻さないと。先に行って。",
+  "en": "The tape has to rewind. You go ahead."
+ },
+ "這張先借我。": {
+  "ja": "これ、ちょっと貸して。",
+  "en": "Let me borrow this."
+ },
+ "禮拜五以前要還我，那天晚上要放。": {
+  "ja": "金曜までに返して。その晩に流すから。",
+  "en": "I need it back by Friday. It goes on that night."
+ },
+ "我這邊的線斷了，歌排不進去。控制室有空白的點歌單，妳幫我寫一張。": {
+  "ja": "こちらの線が切れて、曲を入れられません。制御室に白紙のリクエスト票があります。代わりに書いて。",
+  "en": "My line's dead, so I can't get the song in. There are blank slips in the control room. Write one up for me."
+ },
+ "這首你小時候都要聽完才肯睡。": {
+  "ja": "これ、あんたは小さい頃、最後まで聴かないと寝なかったのよ。",
+  "en": "When you were little, you wouldn't sleep till this was over."
+ },
+ "我兒子最喜歡這首了。你也會唱喔？": {
+  "ja": "うちの子、これが大好きでねえ。あなたも歌えるの？",
+  "en": "My son loves this one. Do you know it too?"
+ },
+ "禮拜五晚上九點，守衛室點的《借傘謠》。": {
+  "ja": "金曜、夜九時。守衛室からのリクエストで『傘貸しうた』。",
+  "en": "Friday, nine p.m. \"The Umbrella Song,\" for the security office."
+ },
+ "他說要給媽媽聽。": {
+  "ja": "お母さんに聴かせたいそうです。",
+  "en": "He says it's for his mother."
+ },
+ "那張點歌單還在妳那裡嗎？禮拜五快到了。": {
+  "ja": "あのリクエスト票、まだそちらに？　もうすぐ金曜です。",
+  "en": "Do you still have that request slip? It's almost Friday."
+ },
+ "這本是誰寫的啊？寫了好多東西喔。": {
+  "ja": "これは誰が書いたんだ？　ずいぶん色々書いてあるな。",
+  "en": "Who wrote all this? There's a lot of it."
+ },
+ "都是你收的。": {
+  "ja": "全部、おじいさんが預かったもの。",
+  "en": "It's everything you took in."
+ },
+ "這個凜每一頁都有，她很常來喔？": {
+  "ja": "この凛ってのは、どのページにもおるな。よく来るのか？",
+  "en": "This Rin is on every page. She come by a lot?"
+ },
+ "今天又不是禮拜五……": {
+  "ja": "今日は金曜じゃないのに……",
+  "en": "It isn't Friday..."
+ },
+ "嗯，她每天都來……": {
+  "ja": "うん。毎日来る……",
+  "en": "Yeah. Every day..."
+ },
+ "每個禮拜五都有人點《借傘謠》，點歌人都寫守衛室。點給誰那一欄，每次都寫了又塗掉。": {
+  "ja": "毎週金曜に『傘貸しうた』のリクエスト。依頼人はいつも「守衛室」。宛名の欄は、毎回書いてから塗りつぶしてある。",
+  "en": "Every Friday, someone asks for \"The Umbrella Song.\" It's always from the security office. The \"For\" line is filled in and scribbled out every time."
+ },
+ "這張點歌單要怎麼辦？": {
+  "ja": "このリクエスト票、どうする？",
+  "en": "What should Rin do with the slip?"
+ },
+ "夾回點歌簿": {
+  "ja": "リクエスト帳に戻す",
+  "en": "Put it back in the request book"
+ },
+ "先帶在身上": {
+  "ja": "しばらく持っておく",
+  "en": "Hold on to it for now"
  }
 }

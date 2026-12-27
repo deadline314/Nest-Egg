@@ -82,6 +82,11 @@ const OPENING_NEAR := 112.0
 const OPENING_MAX := 16.0
 ## 控制室排了那首歌：停電之後站裡的喇叭會放。
 const SONG_FLAG := &"ch6_roof_song"
+## 停電以後喇叭放起那首歌：他停下來說的第一句，隔幾秒她接的那一句；椅子讀過她以後，她把他當成別人（NE-614）。
+const SONG_HEARD := &"ch6_b_song_thorn"
+const SONG_ANSWER := "ch6_b_song_mother"
+const SONG_ANSWER_LATE := "ch6_b_song_mother_late"
+const SONG_ANSWER_AFTER := 3.4
 ## 上面那盞燈最多先暗到這裡；真的熄掉要等椅子上那一盞。
 const LAST_GLOW := 0.9
 
@@ -135,6 +140,8 @@ var _rising := false
 var _read_this_time := false
 var _heard_her := false
 var _said: Dictionary[String, bool] = {}
+## 他聽到那首歌說了話，她還沒接。
+var _song_unanswered := false
 var _shown_left := -1
 var _shown_cells := -1.0
 var _wince_left := 0.0
@@ -1504,6 +1511,9 @@ func _rise_left() -> float:
 
 ## 她這次要說的話；這一場說過的不再說，沒有新的話就是空的。
 func _next_words() -> StringName:
+	if _song_unanswered:   # 他被聲音引走了，下次她開口先說這一句
+		_song_unanswered = false
+		return StringName(SONG_ANSWER if reads == 0 else SONG_ANSWER_LATE)
 	for line: String in KNOWS if reads == 0 else [ANSWERS[mini(reads, ANSWERS.size() - 1)]]:
 		if not _said.has(line):
 			_said[line] = true
@@ -1526,11 +1536,18 @@ func _listen_enter() -> void:
 	_storm_late = 0.0
 	facing = 1
 	dark.forget()
-	dark.speak(_next_words())
+	if GameState.has_flag(SONG_FLAG) and not _said.has(SONG_HEARD):
+		_said[SONG_HEARD] = true
+		_song_unanswered = true
+		Story.play(SONG_HEARD, false)
+	else:
+		dark.speak(_next_words())
 
 
 func _listen_tick(delta: float) -> void:
 	velocity.x = move_toward(velocity.x, 0.0, LUNGE_BRAKE * delta)
+	if _song_unanswered and fsm.time_in_state >= SONG_ANSWER_AFTER:
+		dark.speak(_next_words())
 	var target := _target()
 	if _has_keys() and target != null and absf(target.global_position.x - global_position.x) <= KEYS_NEAR and absf(target.global_position.y - global_position.y) < 30.0:
 		break_part(&"keys")

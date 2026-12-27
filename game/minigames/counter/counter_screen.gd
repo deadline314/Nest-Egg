@@ -148,6 +148,19 @@ func _extend(top: Sprite2D) -> void:
 		_strip.add_child(more)
 
 
+## 桌面圖的一塊鋪到畫面的哪裡。
+func _sheet_of(art: Texture2D, from: Rect2, to: Rect2) -> void:
+	var part := Sprite2D.new()
+	part.texture = art
+	part.region_enabled = true
+	part.region_rect = from
+	part.centered = false
+	part.scale = to.size / from.size
+	part.position = to.position
+	part.modulate = DIM
+	_strip.add_child(part)
+
+
 func _add_pool(at: Vector2, size: Vector2, strength: float) -> void:
 	var pool := Sprite2D.new()
 	pool.texture = LightKit.soft_texture()
@@ -221,6 +234,7 @@ func _hold_player(hold: bool) -> void:
 	if is_instance_valid(_player):
 		_player.set_avoidance_held(hold)
 		_player.set_noncombat_room(hold)
+		_player.cart_drive = 0.0 if hold else NAN   # 俯身看著的時候，旁邊的東西不跳提示
 	if is_inside_tree():
 		get_tree().set_group(Hud.GROUP, &"visible", not hold)
 
@@ -285,6 +299,7 @@ func _exit_tree() -> void:
 	if is_instance_valid(_player):
 		_player.set_avoidance_held(false)
 		_player.set_noncombat_room(false)
+		_player.cart_drive = NAN
 	get_tree().set_group(Hud.GROUP, &"visible", true)
 
 

@@ -104,6 +104,9 @@ static func flag_table(scenes: Dictionary, death_tables: Dictionary, text_files:
 		if path == WardListLoop.PATH:
 			for flag in WardListLoop.flags():
 				_add(table, flag, "writes", "%s 的單子" % path)
+		if path == SongBookLoop.PATH:
+			for flag in SongBookLoop.flags():
+				_add(table, flag, "writes", "%s 的點歌單" % path)
 		if path == SlipLoop.PATH:
 			for flag in SlipLoop.flags():
 				_add(table, flag, "writes", "%s 的單子" % path)
@@ -488,6 +491,10 @@ static func level_model(datas: Dictionary, layouts: Dictionary, scenes: Dictiona
 			for id in WardListLoop.scene_ids():
 				scene_entries.append({"id": id, "after": ""})
 			level_flags.append_array(WardListLoop.flags())
+		if data.id in [&"ch6_recording_booth", &"ch6_pawnshop"]:
+			for id in SongBookLoop.scene_ids():
+				scene_entries.append({"id": id, "after": ""})
+			level_flags.append_array(SongBookLoop.flags())
 		for act: String in StreetAct.listed(data):
 			for id in StreetAct.scene_ids(act):
 				scene_entries.append({"id": id, "after": ""})

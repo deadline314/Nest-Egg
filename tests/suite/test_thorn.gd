@@ -436,6 +436,26 @@ func _test_beat_talk() -> void:
 
 
 ## 摸黑揮銅纜：先有聲音和火花，砸在他以為她在的地方；讓開就沒事，躺在地上的線沒有電。
+## 喇叭放起他點的歌：他先說話，隔幾秒她接；椅子讀過她以後，她把他當成別人。
+func _test_song_talk() -> void:
+	_place(_boss.global_position.x / TILE - 14.0)
+	GameState.set_flag(ThornBoss.SONG_FLAG, true)
+	await wait_state(_boss, &"idle", 300)
+	_boss.dark.forget()
+	_boss.dark._voice_in = 0.0
+	check(await wait_state(_boss, &"listen", 200) and _boss._said.has(ThornBoss.SONG_HEARD), "he stops when his own song comes on and says so")
+	await physics_frames(60)
+	check(_boss._song_unanswered, "she lets him finish")
+	await physics_frames(180)
+	check(not _boss._song_unanswered and _boss.fsm.is_in(&"listen"), "then she answers and he goes on listening")
+	_boss._song_unanswered = true
+	var before := _boss.reads
+	_boss.reads = 1
+	check(_boss._next_words() == StringName(ThornBoss.SONG_ANSWER_LATE), "once the chair has read her she takes him for somebody else")
+	_boss.reads = before
+	GameState.set_flag(ThornBoss.SONG_FLAG, false)
+
+
 func _test_lash() -> void:
 	var health := _level.player.health
 	await wait_state(_boss, &"idle", 400)
@@ -491,6 +511,7 @@ func _test_dark() -> void:
 	var song := _boss.dark._song
 	check(song != null and song.playing and song.stream.get(&"loop") == true, "the song from the roof speaker goes round until the fight is over")
 	song.stop()
+	await _test_song_talk()
 	await _test_lash()
 	await _test_wince()
 	check(_boss.chair.lit == 3, "and his mother still remembers everything")

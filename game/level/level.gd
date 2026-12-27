@@ -443,6 +443,7 @@ func _build_entry() -> void:
 	SlipLoop.attach(self)
 	LunchboxLoop.attach(self)
 	WardListLoop.attach(self)
+	SongBookLoop.attach(self)
 	OpeningErrand.attach(self)
 	HomeMeal.attach(self)
 	StreetAct.attach(self, _layout, _entities)

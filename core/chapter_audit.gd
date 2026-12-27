@@ -96,6 +96,8 @@ static func flag_writers(story_paths: Array[String] = Story.CHAPTER_PATHS) -> Di
 		result[flag] = true   # 診所櫃台上的便當盒由程式寫（NE-614）
 	for flag in WardListLoop.flags():
 		result[flag] = true   # 病房的清單由程式寫（NE-614）
+	for flag in SongBookLoop.flags():
+		result[flag] = true   # 錄音室的點歌單由程式寫（NE-614）
 	for flag in SlipLoop.flags():
 		result[flag] = true   # 櫃台上的單子由程式寫（NE-614）
 	result.erase("")

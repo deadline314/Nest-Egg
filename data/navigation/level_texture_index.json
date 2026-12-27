@@ -4636,7 +4636,7 @@
 		"res://data/levels/ch6_harbor_plaza.tres": {
 			"layout": "res://data/levels/ch6_harbor_plaza_map.json",
 			"level_sha256": "cb4c492406854431c8689b6957763fd7bce97e3c7a579529bc76a668b152ff0f",
-			"layout_sha256": "c73aeac5701ea8401529dead0c8cdaf6f2ba44ecfcf8e3bb2db3126dc7e17a32",
+			"layout_sha256": "00b1bcd8094c75ecd1dc2246d34722b142d712a688e3dfa5de7a7b1972b27522",
 			"paths": {
 				"res://art/environment/scene_props/mezzanine/mezzanine__grating_stairs.png": true,
 				"res://art/environment/scene_props/mezzanine/mezzanine__grating_stairs_n.png": false,
@@ -4960,8 +4960,8 @@
 		},
 		"res://data/levels/ch6_recording_booth.tres": {
 			"layout": "res://data/levels/ch6_recording_booth_map.json",
-			"level_sha256": "23f7002e8168114b1813e4326565dac81cbc2b82fd6acb6ef3b7e0da5e3cedef",
-			"layout_sha256": "8da66263211e388f8ad7363e76dbb415b07e413db574a35b335e7ad3d581afa4",
+			"level_sha256": "81209765347a8f16020403cb312062b8b2a665b4f8a272d08e7ab23d1687c329",
+			"layout_sha256": "21a30619daa5273e56258f7c06a1bb886ab00e54e9d313399e9ba9e35b3c699b",
 			"paths": {
 				"res://art/environment/scene_props/recording_booth/recording_booth__mixing_console.png": true,
 				"res://art/environment/scene_props/recording_booth/recording_booth__mixing_console_n.png": false,

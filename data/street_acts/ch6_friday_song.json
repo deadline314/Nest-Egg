@@ -1,0 +1,27 @@
+{
+ "_說明": "港區廣場的禮拜五晚上（NE-614 第六章）：點歌單還給蘇以後，喇叭念出守衛室點的歌、點給誰，附近的人往喇叭走過去，歌放到凜離開廣場。",
+ "flag": "ch6_act_friday_song",
+ "since": "ch6_friday_song_ready",
+ "zone": [14, 56],
+ "row": 19,
+ "leave": 40,
+ "voices": {"su": [30.4, 112]},
+ "cast": {
+  "worker": {"npc": "res://data/npcs/ch2_mover_front.tres", "col": 39.5},
+  "resident": {"npc": "res://data/npcs/ch4_loading_mate.tres", "col": 45}
+ },
+ "steps": [
+  {"do": "wait", "seconds": 1.0},
+  {"do": "say", "scene": "ch6_b_song_friday"},
+  {"do": "song", "id": "song_borrowed_umbrella", "at": [30.4, 112], "volume": -3},
+  {"do": "wait", "seconds": 0.8},
+  {"do": "face", "who": "worker", "dir": -1},
+  {"do": "walk", "who": "resident", "col": 35.6, "with": true},
+  {"do": "wait", "seconds": 0.7},
+  {"do": "walk", "who": "worker", "col": 33.4},
+  {"do": "gesture", "who": "worker", "gesture": "chin_up", "loop": "look_up"},
+  {"do": "wait", "seconds": 1.6},
+  {"do": "face", "who": "resident", "dir": -1},
+  {"do": "gesture", "who": "resident", "gesture": "chin_up", "loop": "listen"}
+ ]
+}

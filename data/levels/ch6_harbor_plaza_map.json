@@ -75,5 +75,6 @@
     {"x0": 0, "x1": 2, "y0": 15, "y1": 15, "material": "steel_plate"}
   ],
   "ground_section": {"style": "masonry", "start": 14, "min_level": 0.18, "fade_depth": 260, "fade": 0.6, "under_deck": 1.0, "lip_shadow": 0.7},
-  "lamp_fixtures": {"6,12": {"fixture": "street_head", "glow": 0.4, "energy": 0.8}, "43,12": {"fixture": "street_head", "glow": 0.4, "energy": 0.8}, "60,12": {"fixture": "street_head", "glow": 0.4, "energy": 0.8}}
+  "lamp_fixtures": {"6,12": {"fixture": "street_head", "glow": 0.4, "energy": 0.8}, "43,12": {"fixture": "street_head", "glow": 0.4, "energy": 0.8}, "60,12": {"fixture": "street_head", "glow": 0.4, "energy": 0.8}},
+  "street_acts": ["res://data/street_acts/ch6_friday_song.json"]
 }

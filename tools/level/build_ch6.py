@@ -150,6 +150,8 @@ def configure():
         kit.NPCS[key].update(ward.STATES.get(name, {}))
         kit.NPCS[key].update(hints.STATES.get(name, {}))
         kit.RES[glyph] = f"res://data/npcs/{key}.tres"
+    # 點歌單還在凜身上（NE-614）：屋頂的事過了以後，蘇問一次。
+    kit.NPCS["ch6_su_hat"]["talks"] += [("ch6_t_request_remind", 0, 0, {"requires_held_item": "ch6_song_request", "once": True})]
     return queue.register(kit, PREFIX)
 
 
@@ -209,6 +211,7 @@ def plaza(people):
                       (48, "across_shopfront", "00", ["01", "22"], "00"),
                       (56, "across_shutter_block", "00", ["30", "12"], "00"),
                       (64, "across_shopfront", "0", ["1", "2"], "0")]
+    room.map_extra = {**getattr(room, "map_extra", {}), "street_acts": ["res://data/street_acts/ch6_friday_song.json"]}   # 禮拜五的歌（NE-614）
     room.features = {"landmark": "廣場喇叭與貨梯", "loop": "貨梯上高架，出口仍可返回電話亭。"}
     return room
 

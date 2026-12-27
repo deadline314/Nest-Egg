@@ -5,6 +5,8 @@ extends CounterScreen
 var heading := ""
 var payer := ""
 var lines := PackedStringArray()
+## 翻開以後在旁邊說的話；說完就闔上。
+var talk := &""
 
 
 func _build_counter() -> void:
@@ -21,6 +23,11 @@ func _run() -> void:
 	_shade.modulate.a = 1.0
 	Sfx.play(&"foley_paper", -8.0)
 	await _bend(1.0)
-	await _browse()
+	if talk != &"" and not Story.was_seen(talk):
+		await _raise(TALK_RAISE * 0.4)
+		await Story.play_and_wait(talk, false)
+		await _raise(0.0)
+	else:
+		await _browse()
 	await _bend(0.0)
 	_leave()
