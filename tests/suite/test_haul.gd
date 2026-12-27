@@ -366,7 +366,7 @@ func _test_nothing_hurts_him() -> void:
 	await physics_frames(10)
 	var shot := DamageInfo.create(40, Combat.Team.PLAYER, &"test_shot")
 	shot.is_projectile = true
-	shot.origin = _level.player.global_position
+	shot.origin = porter.actor.position   # 真的子彈記的是打中的位置，不是開槍的人站哪裡
 	check(porter._body_box.receive(shot) == Hurtbox.Result.BLOCKED and porter.stance == &"shield", "a bullet meets the umbrella")
 	check(porter._umbrella._shake == 1.0, "and the cloth shakes")
 	var at := _haul._x()
@@ -374,6 +374,10 @@ func _test_nothing_hurts_him() -> void:
 	check(_haul.phase == HaulEncounter.Phase.STALK and _haul._x() < at - 5.0, "he keeps walking (%.0f px)" % (at - _haul._x()))
 	await physics_frames(50)
 	check(porter.stance == &"over", "then the umbrella goes back over his head")
+	_haul._place(_level.player.global_position.x + 40.0, 18)
+	await physics_frames(2)
+	check(porter._body_box.receive(shot) == Hurtbox.Result.IGNORED and porter.stance == &"hook", "a muzzle against him: no room for the umbrella, he steps aside")
+	check(await _until([HaulEncounter.Phase.STALK], 1.5), "and comes on")
 	_haul._place(_level.player.global_position.x + 40.0, 18)
 	var cut := DamageInfo.create(40, Combat.Team.PLAYER, &"test_blade")
 	cut.origin = _level.player.global_position

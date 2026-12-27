@@ -33,8 +33,15 @@ const EXIT_LEAD := 1.6
 const SAME_FLOOR := 24.0
 ## 走近、撲過去：看得到他把手張開才撲，撲的距離固定，跳起來、衝刺或在上面都抓不到。
 const STALK_SPEED := 50.0
-## 她跑開時他跨大步追；比她跑得慢，她要停下來鑽洞、開門才追得上。
+## 她跑開時他撐著傘飄在後面：離得遠就比她快一點，跟到 HOLD 這麼近就慢下來，她停下來鑽洞、開門才追得上。
 const CHASE_SPEED := 104.0
+const CATCH_UP := 1.25
+const HOLD := 120.0
+## 槍口貼到這麼近，傘撐不開。
+const MUZZLE_REACH := 62.0
+## 比這快就用飄的，腳離地這麼高。
+const FLOAT_FROM := 120.0
+const FLOAT_UP := 9.0
 ## 她不在他走得到的地方這麼久，他就去繞路。
 const GIVE_UP := 1.0
 const TOO_FAR := 380.0
@@ -49,9 +56,11 @@ const TELL_REACH := 68.0
 const LUNGE_SECONDS := 0.32
 const MISS_SECONDS := 0.95
 const MISS_PASSED := 0.5
-const TRIES := 2
-const STALK_SECONDS := 9.0
+const TRIES := 4
+const STALK_SECONDS := 20.0
 const PASSED := 60.0
+## 同一個出口剛用過，有別的就先用別的。
+const USED := 12.0
 const LEAVE_SECONDS := 0.45
 const ROOF := 210.0
 const FLOAT_SECONDS := 1.0
@@ -440,8 +449,9 @@ func _glide(way: float, speed: float, delta: float) -> void:
 	var ground := _ground()
 	var ahead := _floor(_lane_x(_x() + way * GLIDE_AHEAD))
 	var over := ahead < ground - TILE * 1.5
-	var to := minf(ground, ahead) if over else ground
-	var floats := over or ground - at > TILE * 0.75
+	var fast := speed > FLOAT_FROM
+	var to := (minf(ground, ahead) if over else ground) - (FLOAT_UP if fast else 0.0)
+	var floats := over or fast or ground - at > TILE * 0.75
 	porter.actor.position.y = move_toward(at, to, (GLIDE_SPEED if floats else speed * 1.5) * delta)
 	porter.actor.ground_y = maxf(porter.actor.position.y, ground)
 	if floats and porter.stance == &"over":
@@ -462,6 +472,7 @@ func _physics_process(delta: float) -> void:
 	if not is_instance_valid(player) or player.is_dead() or GameplayLock.is_locked():
 		return
 	_time += delta
+	porter.muzzle_close = absf(player.global_position.x - _x()) < MUZZLE_REACH
 	_safe = maxf(0.0, _safe - delta)
 	_use_blocks(delta)
 	_tick_smoke(delta)
@@ -479,6 +490,8 @@ func _physics_process(delta: float) -> void:
 		Phase.TELL:
 			if _time >= OPEN_ARMS and _can_catch(_x(), GRAB_WIDTH):
 				_begin_carry()   # 自己跑進他張開的手裡
+			elif _time >= OPEN_ARMS and _fleeing() and absf(player.global_position.x - _x()) > GRAB_REACH:
+				_begin_stalk()   # 她已經跑開了：不站著等，收手接著追
 			elif _time >= TELL_SECONDS and (_time >= TELL_MAX or absf(player.global_position.x - _x()) < TELL_REACH):
 				_lunge()
 		Phase.LUNGE: _reach_out()
@@ -591,10 +604,10 @@ func _next_exit() -> Dictionary:
 	var best := {}
 	var least := INF
 	for place: Dictionary in _part()["exits"]:
-		var away := float(place["x"]) - then
+		var away := -EXIT_BEHIND if str(place["by"]) == "roof" else float(place["x"]) - then   # 從上面下來的跟著她落地
 		if absf(away) < EXIT_NEAR or absf(away) > EXIT_FAR or _spread(int(place["x"]), int(place["row"])).is_empty():
 			continue
-		var score := absf(away + EXIT_BEHIND) + (12.0 if absi(int(place["row"]) - row) > 6 else 0.0)
+		var score := absf(away + EXIT_BEHIND) + (12.0 if absi(int(place["row"]) - row) > 6 else 0.0) + (USED if place == _exit else 0.0)
 		if score < least:
 			least = score
 			best = place
@@ -647,11 +660,21 @@ func _begin_arrive(place: Dictionary) -> void:
 	_place(_from.x, int(place["row"]))
 	_look(_toward_player())
 	_set_phase(Phase.GLOW)
+	_frame(porter.actor)
+
+
+## 鏡頭拉遠一點，把後面的他留在畫面裡；null＝回到平常。
+func _frame(who: Node2D) -> void:
+	var camera := get_viewport().get_camera_2d() as LevelCamera
+	if camera != null:
+		camera.chaser = who
 
 
 ## 光先到：從他要出來的那一側慢慢照過去，越來越亮。
 func _glow() -> void:
 	var out := minf(1.0, _time / GLOW_SECONDS)
+	if str(_exit["by"]) == "roof":
+		_from = _behind_her()
 	_shine(_from.x - _side * 46.0 * (1.0 - out), _from.y, GLOW_ENERGY * smoothstep(0.0, 1.0, out))
 	if out < 1.0:
 		return
@@ -680,6 +703,7 @@ func _arrive() -> void:
 	match str(_exit["by"]):
 		"roof":
 			var down := minf(1.0, _time / FLOAT_SECONDS)
+			_from = _behind_her()
 			porter.actor.position = _from + Vector2(sin(down * PI * 2.0) * 7.0, -ROOF * (1.0 - down) * (1.0 + down * 0.25))
 			_shade = down
 			porter.reachable(down > 0.3)
@@ -688,6 +712,7 @@ func _arrive() -> void:
 			if down < 1.0:
 				return
 			Sfx.play(&"land_wet", -8.0)
+			_place(_from.x, roundi(_from.y / TILE))
 			_land()
 		"door":
 			_door_light.energy = GLOW_ENERGY
@@ -695,6 +720,16 @@ func _arrive() -> void:
 		"fog":
 			porter.show_lantern(smoothstep(0.0, 0.5, _time))
 			_step_out(_time - FOG_SECONDS)
+
+
+## 從上面下來的時候一路跟著她：落在她後面 HOLD 的地方；那裡沒有地方站就停在上一個站得住的地方。
+func _behind_her() -> Vector2:
+	var x := player.global_position.x - HOLD
+	var y := _layout.floor_below(_col(x), roundi(player.global_position.y / TILE) - GLIDE_ROWS - 1)
+	if x < _px(float(_part()["entry"][0])) or not _fits(Vector2i(_col(x), roundi(y / TILE))):
+		return _from
+	var ramp := _layout.slope_height(x, y)
+	return Vector2(x, ramp if is_finite(ramp) else y)
 
 
 func _step_out(since: float) -> void:
@@ -736,14 +771,23 @@ func _stalk(delta: float) -> void:
 	if _lost > GIVE_UP or _time > STALK_SECONDS or absf(gap) > TOO_FAR:
 		_begin_leave()
 		return
-	if _safe <= 0.0 and _on_his_floor() and absf(gap) < GRAB_FROM and (_time > 0.35 or absf(gap) < TELL_REACH):
+	var fleeing := _fleeing()
+	if _safe <= 0.0 and _on_his_floor() and absf(gap) < (TELL_REACH if fleeing else GRAB_FROM):
 		porter.walking(false)
 		porter.take(&"spread")
 		Sfx.play(&"brush_cloth", -8.0)
 		_set_phase(Phase.TELL)
 		return
-	var fleeing := signf(player.velocity.x) == signf(gap) and absf(player.velocity.x) > 40.0
-	_walk(player.global_position.x if absf(gap) > 30.0 else _x(), CHASE_SPEED if fleeing else STALK_SPEED, delta)
+	var speed := STALK_SPEED
+	if fleeing:
+		speed = maxf(CHASE_SPEED, absf(player.velocity.x) * CATCH_UP) if absf(gap) > HOLD else CHASE_SPEED
+	elif absf(gap) > GRAB_FROM:
+		speed = CHASE_SPEED
+	_walk(player.global_position.x if absf(gap) > 30.0 else _x(), speed, delta)
+
+
+func _fleeing() -> bool:
+	return signf(player.velocity.x) == signf(player.global_position.x - _x()) and absf(player.velocity.x) > 40.0
 
 
 func _lunge() -> void:
@@ -779,7 +823,7 @@ func _after_miss() -> void:
 		if whistle:
 			Sfx.play(&"iron_whistle", 0.0)
 			_helpers_due = true
-	elif _tries >= TRIES or absf(player.global_position.x - _x()) > PASSED or not _on_his_floor():
+	elif _tries >= TRIES or (_move == "rope" and not _on_his_floor()):   # 她爬上去了，繩子搆不到
 		_begin_leave()
 	elif _move == "rope":
 		_begin_swing()
@@ -1142,6 +1186,7 @@ func _leave(delta: float) -> void:
 
 ## 她到了：他把外套鋪在木箱上（自己跑到的話，他已經彎著腰在鋪），鋪好收起傘，走進鐵門，門在他身後關上，不再回來。
 func _begin_farewell(here := false) -> void:
+	_frame(null)
 	_retire(here)
 	_brought = here
 	if here:

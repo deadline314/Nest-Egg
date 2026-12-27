@@ -19,6 +19,7 @@ func run() -> void:
 		for i in play.results.size():
 			var one := play.results[i]
 			check(one["done"], "%s %d gets to the basement" % [skill, i + 1])
+			check(one["seen"] >= 0.4, "%s %d can see him coming after her (%.0f%% of the run)" % [skill, i + 1, one["seen"] * 100.0])
 			check(one["hurt"] == 0, "%s %d is never hurt" % [skill, i + 1])
 			check(one["closest"] < 0.0 or one["closest"] >= HaulEncounter.SAFE_SECONDS, "%s %d is left alone after being caught (%.1f s)" % [skill, i + 1, one["closest"]])
 		play.queue_free()

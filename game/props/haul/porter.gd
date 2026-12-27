@@ -72,13 +72,13 @@ const OPEN_WAIT := 1.2   ## 撐傘最多等手舉多久
 const WARD_SECONDS := 0.45
 const WARD_TILT := 1.3
 const WARD_TURN := 3.0
-## 槍口貼到這麼近，傘撐不開（會插到她身上），一樣側身讓開。
-const MUZZLE_REACH := 62.0
 ## 不是子彈、來自這麼近的地方就是刀。
 const BLADE_REACH := 110.0
 
 var actor: CutsceneActor
 var has_umbrella := true
+## 她的槍口已經貼在他身上（HaulEncounter 每一格填）；子彈的 origin 是打中的位置，看不出開槍的人多近。
+var muzzle_close := false
 var stance: StringName = &"over"
 var shown := 1.0
 var has_whistle := true
@@ -190,10 +190,10 @@ func _box(size: Vector2) -> Hurtbox:
 	return box
 
 
-## 刀砍空，其他的全部由傘面擋下。
+## 刀砍空，其他的全部由傘面擋下。槍口貼著他時傘撐不開（會插到她身上），一樣側身讓開。
 func _answer(info: DamageInfo) -> Hurtbox.Guard:
-	var reach := MUZZLE_REACH if info.is_projectile else BLADE_REACH
-	if not info.environmental and absf(info.origin.x - actor.global_position.x) < reach:
+	var close := muzzle_close if info.is_projectile else absf(info.origin.x - actor.global_position.x) < BLADE_REACH
+	if close and not info.environmental:
 		struck.emit(info)
 		return Hurtbox.Guard.MISS
 	_ward(info)

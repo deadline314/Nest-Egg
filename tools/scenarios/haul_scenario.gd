@@ -112,8 +112,8 @@ func count(skill: String, runs: int, first_seed := 1, from := 0) -> Array[float]
 			return []
 		var one: Dictionary = await _one_run(i)
 		results.append(one)
-		rows.append("%d,%.1f,%s,%s,%d,%s,%.1f,%d" % [_dice.seed, _elapsed, " ".join(one["grabs"].map(str)),
-				" ".join(one["seconds"].map(func(time: float) -> String: return "%.1f" % time)), _haul.carried, one["done"], one["closest"], one["hurt"]])
+		rows.append("%d,%.1f,%s,%s,%d,%s,%.1f,%d,%.2f" % [_dice.seed, _elapsed, " ".join(one["grabs"].map(str)),
+				" ".join(one["seconds"].map(func(time: float) -> String: return "%.1f" % time)), _haul.carried, one["done"], one["closest"], one["hurt"], one["seen"]])
 		print("[Haul] ", skill, " ", rows[-1])
 		for part in sums.size():
 			sums[part] += one["grabs"][part]
@@ -156,11 +156,14 @@ func _one_run(index: int) -> Dictionary:
 	var spent := ROUTES.map(func(_part: Array) -> float: return 0.0)
 	var closest := INF
 	var last := -INF
+	var seen := 0.0
+	var began := _elapsed
 	while _elapsed < _seconds and _haul.phase not in [HaulEncounter.Phase.FAREWELL, HaulEncounter.Phase.GONE]:
 		await get_tree().physics_frame
 		var delta := get_physics_process_delta_time()
 		_elapsed += delta
 		spent[_haul.stretch] += delta
+		seen += delta * int(_in_view())
 		if _haul.phase != _phase:
 			if _haul.phase == HaulEncounter.Phase.CARRY:
 				grabs[_haul.stretch] += 1
@@ -178,8 +181,15 @@ func _one_run(index: int) -> Dictionary:
 		print("[Haul] 沒跑完：在 (%.1f, %.1f)，要去 %s，%s，鎖定 %s，樹暫停 %s，狀態 %s" % [player.global_position.x / 16.0, player.global_position.y / 16.0, _route[_next],
 				HaulEncounter.Phase.keys()[_haul.phase], GameplayLock.is_locked(), get_tree().paused, Player.State.keys()[player.state]])
 		print("\n".join(_log.slice(maxi(0, _log.size() - 25))))
-	return {"grabs": grabs, "seconds": spent, "closest": closest if closest < INF else -1.0, "hurt": health - player.health.current,
+	return {"grabs": grabs, "seconds": spent, "closest": closest if closest < INF else -1.0, "hurt": health - player.health.current, "seen": seen / maxf(0.01, _elapsed - began),
 			"done": _haul.phase in [HaulEncounter.Phase.FAREWELL, HaulEncounter.Phase.GONE]}
+
+
+## 他是不是真的看得到：站在畫面裡，不是只聽得到聲音。
+func _in_view() -> bool:
+	var porter := _haul.porter
+	var at := porter.actor.get_global_transform_with_canvas().origin
+	return porter.visible and porter.shown > 0.5 and Rect2(Vector2.ZERO, get_viewport().get_visible_rect().size).has_point(at)
 
 
 ## 前面的主線都算做完，右上角的目標才會是這一段的。

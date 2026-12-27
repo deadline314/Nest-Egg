@@ -29,6 +29,9 @@ const LEDGE_MIN_DROP := 24.0
 const LEDGE_MARGIN := 12.0
 ## 背後的敵人和主角高度差超過這個值就不算（在別層樓）。
 const REAR_SCAN_HEIGHT := 160.0
+## 有人在後面追時拉遠到這個倍率；追的人在這麼近以內就留在畫面裡，前瞻讓給他。
+const CHASE_SCALE := 0.8
+const CHASE_WATCH := 190.0
 ## 看不看得到對手，從腳底往上這麼高的地方量。
 const CHEST_HEIGHT := 28.0
 ## 已經在打的對手多退這麼遠才不算，站在距離邊緣時鏡頭不會來回切。
@@ -73,6 +76,8 @@ var _fall_lead := 0.0
 var _anchor_y := 0.0
 ## 背後交戰中的敵人要留在畫面裡所需的距離（世界像素，0＝背後沒有威脅）。
 var _rear_room := 0.0
+## 正在追她、但不是敵人的那個人（後巷的老鬼）；null＝沒有人在追。
+var chaser: Node2D
 var _restrained_view := Vector2.ZERO
 var _engaged_nearby := false
 ## 打鬥的構圖：剩幾秒（0＝不在打）、鏡頭該離主角多遠（往對手那邊）。
@@ -285,7 +290,7 @@ func _physics_process(delta: float) -> void:
 	offset = (_kick + shake_offset) * screen_scale
 	rotation = SHAKE_ROTATION_PER_PX * shake_offset.length() * _noise.get_noise_2d(_noise_time, 100.0) * 2.0
 	position_smoothing_speed = tuning.smoothing_speed
-	_view_scale = lerpf(_view_scale, _ceiling_scale if _ceiling != INF else 1.0, 1.0 - exp(-VIEW_SCALE_SPEED * maxf(0.0, delta)))
+	_view_scale = lerpf(_view_scale, _ceiling_scale if _ceiling != INF else _chase_scale(), 1.0 - exp(-VIEW_SCALE_SPEED * maxf(0.0, delta)))
 	zoom = Vector2.ONE * tuning.zoom * lerpf(_view_scale, scale_to_show(_glance_rect), _glance) * (1.0 + _pulse_amount(delta))
 
 
@@ -513,7 +518,11 @@ func _restrained_look() -> float:
 
 
 func _rear_forward_room() -> float:
-	return maxf(0.0, get_viewport_rect().size.x * 0.5 / tuning.zoom - _rear_room)
+	return maxf(0.0, get_viewport_rect().size.x * 0.5 / (tuning.zoom * _chase_scale()) - _rear_room)
+
+
+func _chase_scale() -> float:
+	return CHASE_SCALE if is_instance_valid(chaser) else 1.0
 
 
 ## 一次走訪敵人，更新這些構圖需求：
@@ -564,6 +573,10 @@ func _scan_threats() -> void:
 				floor_goal = maxf(floor_goal, _floor_goal)
 			elif drop > 0.0 and drop <= tuning.below_watch_range:
 				floor_goal = maxf(floor_goal, drop + tuning.below_margin - below_visible())
+	if is_instance_valid(chaser) and chaser.is_visible_in_tree():
+		var gap := (origin.x - chaser.global_position.x) * facing
+		if gap > 0.0 and gap <= CHASE_WATCH and absf(chaser.global_position.y - origin.y) <= REAR_SCAN_HEIGHT:
+			_rear_room = maxf(_rear_room, gap + tuning.rear_margin)
 	_lift_goal = clampf(_lift_goal, 0.0, tuning.above_max_lift)
 	_floor_goal = floor_goal
 	_frame_fight(opponents, opponent_drop)

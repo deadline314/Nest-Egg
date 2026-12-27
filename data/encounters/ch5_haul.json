@@ -8,13 +8,13 @@
  "identified": "ch5_bian_coat_identified",
  "delivered": "ch5_haul_set_down_at_door",
  "stretches": [
-  {"from": 1, "entry": [9, 18], "end": 58, "detour": 5.0, "exits": [{"x": 14, "row": 18, "by": "door", "move": "grab"}, {"x": 34, "row": 18, "by": "door", "move": "grab"}, {"x": 50, "row": 18, "by": "door", "move": "grab"}], "blocks": [{"id": "alley_poles", "kind": "poles", "cells": [29, 30, 14, 17], "use": [31, 18]}, {"id": "alley_shutter", "kind": "shutter", "cells": [57, 58, 12, 17]}]},
-  {"from": 59, "entry": [60, 18], "end": 104, "detour": 5.0, "exits": [{"x": 82.5, "row": 24, "by": "door", "move": "grab"}, {"x": 95, "row": 24, "by": "door", "move": "grab"}], "blocks": [{"id": "kitchen_shutter", "kind": "shutter", "cells": [103, 104, 19, 23]}]},
-  {"from": 105, "entry": [107, 24], "end": 146, "detour": 5.0, "exits": [{"x": 108, "row": 24, "by": "door", "move": "grab"}, {"x": 125, "row": 24, "by": "door", "move": "rope"}], "steam": [[112, 22], [122, 19], [133, 22]], "blocks": [{"id": "laundry_rack_near", "kind": "rack", "cells": [116, 118, 20, 23], "use": [119, 24]}, {"id": "laundry_rack_far", "kind": "rack", "cells": [129, 131, 20, 23], "use": [132, 24]}]},
-  {"from": 147, "entry": [149, 13], "end": 182, "detour": 5.0, "exits": [{"x": 150, "row": 13, "by": "roof", "move": "grab"}, {"x": 160, "row": 13, "by": "roof", "move": "grab"}, {"x": 175, "row": 13, "by": "roof", "move": "grab"}], "blocks": []},
-  {"from": 183, "entry": [184, 13], "end": 210, "detour": 5.0, "exits": [{"x": 190.5, "row": 22, "by": "door", "move": "grab"}, {"x": 207, "row": 22, "by": "roof", "move": "grab"}], "blocks": []},
-  {"from": 211, "entry": [212, 22], "end": 264, "detour": 5.0, "slides": [[214, 237], [241, 264]], "exits": [{"x": 212, "row": 22, "by": "fog", "move": "grab"}, {"x": 246, "row": 34, "by": "fog", "move": "smoke"}], "blocks": []},
-  {"from": 265, "entry": [266, 40], "end": 287, "detour": 5.0, "helpers": {"door": 279.1, "row": 40, "scale": 0.84, "stand": [274.2, 276.6]}, "exits": [{"x": 267, "row": 40, "by": "fog", "move": "grab"}], "blocks": [{"id": "cellar_shutter", "kind": "shutter", "cells": [284, 285, 34, 39]}]}
+  {"from": 1, "entry": [9, 18], "end": 58, "detour": 2.0, "exits": [{"x": 14, "row": 18, "by": "door", "move": "grab"}, {"x": 34, "row": 18, "by": "door", "move": "grab"}, {"x": 50, "row": 18, "by": "door", "move": "grab"}], "blocks": [{"id": "alley_poles", "kind": "poles", "cells": [29, 30, 14, 17], "use": [31, 18]}, {"id": "alley_shutter", "kind": "shutter", "cells": [57, 58, 12, 17]}]},
+  {"from": 59, "entry": [60, 18], "end": 104, "detour": 2.0, "exits": [{"x": 82.5, "row": 24, "by": "door", "move": "grab"}, {"x": 95, "row": 24, "by": "door", "move": "grab"}], "blocks": [{"id": "kitchen_shutter", "kind": "shutter", "cells": [103, 104, 19, 23]}]},
+  {"from": 105, "entry": [107, 24], "end": 146, "detour": 2.0, "exits": [{"x": 108, "row": 24, "by": "door", "move": "grab"}, {"x": 125, "row": 24, "by": "door", "move": "rope"}], "steam": [[112, 22], [122, 19], [133, 22]], "blocks": [{"id": "laundry_rack_near", "kind": "rack", "cells": [116, 118, 20, 23], "use": [119, 24]}, {"id": "laundry_rack_far", "kind": "rack", "cells": [129, 131, 20, 23], "use": [132, 24]}]},
+  {"from": 147, "entry": [149, 13], "end": 182, "detour": 2.0, "exits": [{"x": 150, "row": 13, "by": "roof", "move": "grab"}], "blocks": []},
+  {"from": 183, "entry": [184, 13], "end": 210, "detour": 2.0, "exits": [{"x": 190.5, "row": 22, "by": "door", "move": "grab"}, {"x": 207, "row": 22, "by": "roof", "move": "grab"}], "blocks": []},
+  {"from": 211, "entry": [212, 22], "end": 264, "detour": 2.0, "slides": [[214, 237], [241, 264]], "exits": [{"x": 212, "row": 22, "by": "roof", "move": "grab"}, {"x": 246, "row": 34, "by": "fog", "move": "smoke"}], "blocks": []},
+  {"from": 265, "entry": [266, 40], "end": 287, "detour": 2.0, "helpers": {"door": 279.1, "row": 40, "scale": 0.84, "stand": [274.2, 276.6]}, "exits": [{"x": 267, "row": 40, "by": "fog", "move": "grab"}], "blocks": [{"id": "cellar_shutter", "kind": "shutter", "cells": [284, 285, 34, 39]}]}
  ],
  "door": 294,
  "way_out": "stair_basement",
