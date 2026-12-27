@@ -1894,7 +1894,9 @@ def write_theme(area, theme_key):
                                 'tint = Color(1.5, 1.5, 1.8, 1)', 'glow_intensity = 1.4']))
     sky_sub = w.sub([f'script = ExtResource("{layer_script}")', f'texture = "res://art/environment/backdrop/{sky}.webp"', 'scroll_scale = 0.03',
                      'bottom_y = 300.0', 'texture_scale = 2', 'tint = Color(1.38, 1.4, 1.44, 1)', f'source_width = {SKY_SOURCE_WIDTH}',
-                     'drift = -3.0'])  # 天空緩慢往左飄（每秒像素）
+                     'drift = -3.0'] if not hasattr(area, 'sky_at') else   # 天空緩慢往左飄（每秒像素）；area.sky_at（左邊, 底邊）把天空固定在這裡，看得到太陽
+                    [f'script = ExtResource("{layer_script}")', f'texture = "res://art/environment/backdrop/{sky}.webp"', 'scroll_scale = 0.03',
+                     f'landmark_x = {area.sky_at[0]}', f'bottom_y = {area.sky_at[1]}', 'texture_scale = 2', 'tint = Color(1.38, 1.4, 1.44, 1)', f'source_width = {SKY_SOURCE_WIDTH}'])
     dirs = ', '.join(json.dumps(SCENE_PROPS % s) for s in prop_scenes)
     res = [f'script = ExtResource("{w.script_id}")',
            'zones = Array[ExtResource("%s")]([%s])' % (zone_script, ', '.join(f'SubResource("{zone}")' for zone in zones)),

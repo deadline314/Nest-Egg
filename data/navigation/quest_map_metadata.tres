@@ -2058,16 +2058,16 @@ script = ExtResource("3_sfgi7")
 id = &"market_banyan"
 target_level = "res://data/levels/ch2_loading.tres"
 target_portal = &"loading_banyan"
-prompt = "{interact} 從榕伯攤子後面去裝卸間"
+prompt = "{interact} 從榕伯的拉門去裝卸間"
 localized_prompts = Dictionary[String, String]({
-"en": "{interact} Go through the back of Old Banyan's stall to the loading bay",
-"ja": "{interact} 榕じいの屋台の裏から荷さばき場へ行く"
+"en": "{interact} Go through Old Banyan's sliding door to the loading bay",
+"ja": "{interact} 榕じいの引き戸から荷さばき場へ行く"
 })
 requires_flag = &"ch2_slip_returned"
-locked_text = "榕伯攤子後面的拉門關著。"
+locked_text = "榕伯的拉門關著。"
 localized_locked_text = Dictionary[String, String]({
-"en": "The sliding door behind Old Banyan's stall is shut.",
-"ja": "榕じいの屋台の裏の引き戸は閉まっている。"
+"en": "Old Banyan's sliding door is shut.",
+"ja": "榕じいの引き戸は閉まっている。"
 })
 width = 32
 height = 68
@@ -6693,7 +6693,7 @@ digests = Dictionary[String, String]({
 "res://data/levels/ch2_ledger_office.tres": "a9a53075456336edb4afbd3bae7c7ea2e1120eeb518f632a74b61d28e70e1306",
 "res://data/levels/ch2_loading.tres": "4fb2c386f0668f0c2eb49d6373ee8a94b06a318e88738678e3d7aa1c14003900",
 "res://data/levels/ch2_lounge_front.tres": "c8cad2f5cf90796b1d67a8675b9a3a523a1d3b8699f52ad83f6fdff54e7c8cf3",
-"res://data/levels/ch2_market.tres": "5c0246551d4cedd6e5b25aab30cba903e58a2f05ac5dd6c1a0da79aa045e7271",
+"res://data/levels/ch2_market.tres": "49f096c43100e85e0ca4852e6a50ffedcfefcc022db0556ea83cfeea6a658959",
 "res://data/levels/ch2_market_gate.tres": "691fa63748244d3c6a20d7d525a722b41956d8ca19d8da09e7d75bb843994955",
 "res://data/levels/ch2_pawnshop.tres": "6e3374b0d5f67dac0b547c9f624a4022d200d61f90bb7c1fc4af8916421e7dc5",
 "res://data/levels/ch2_rooftop.tres": "66f28c29ec887c61181f2fe261d2f93004eaa089075a1e51ff970f42263501cc",

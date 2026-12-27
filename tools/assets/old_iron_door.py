@@ -1,11 +1,13 @@
 """畫舊鐵門（二樓帳房的家屬出口，地圖和過場 S13 是同一扇）：倉庫那扇鐵門的底圖，加上掉漆和上下的鏽；門框嵌進磚牆，上面一根水泥過梁。
 
+同一種嵌法也用在榕伯的木拉門（公眾攤道和裝卸間兩頭）。
+
 用法：python tools/assets/old_iron_door.py
 """
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter
 
 PARTS = Path(__file__).resolve().parents[2] / "art/environment/scene_props/door_parts"
 STAGE_PANEL = PARTS.parent / "ch2_medic_transport/ch2_medic_transport__exit_panel.png"
@@ -99,6 +101,27 @@ def set_in_wall(frame):
     return Image.fromarray(fallen.astype(np.uint8), "RGBA")
 
 
+def calm(image, most):
+    """太亮的邊壓到 most 以下，不動其他地方。"""
+    art = np.asarray(image.convert("RGBA")).astype(float) / 255.0
+    light = art[..., :3] @ [0.3, 0.59, 0.11]
+    art[..., :3] *= np.clip(most / np.maximum(light, 1e-3), 0, 1)[..., None]
+    return Image.fromarray((art * 255).astype(np.uint8), "RGBA")
+
+
+def finger_pull(leaf):
+    """拉門沒有球形把手：換成凹進去的長條把手。"""
+    leaf = leaf.copy()
+    x, y = round(leaf.width * 0.9), round(leaf.height * 0.475)
+    wide, tall = round(leaf.width * 0.14), round(leaf.height * 0.165)
+    patch = leaf.crop((x - wide // 2, y + tall // 2 + 4, x - wide // 2 + wide, y + tall // 2 + 4 + tall))
+    leaf.paste(patch, (x - wide // 2, y - tall // 2))
+    draw = ImageDraw.Draw(leaf)
+    draw.rounded_rectangle((x - 9, y - 38, x + 9, y + 38), 8, (112, 84, 44, 255), (24, 16, 12, 255), 2)
+    draw.rounded_rectangle((x - 5, y - 32, x + 5, y + 32), 5, (20, 14, 12, 255))
+    return leaf
+
+
 def shorter(image, size):
     """過場的門比較矮：等比縮到一樣寬，再從門中間那塊素面抽掉一段。"""
     image = image.convert("RGBA").resize((size[0], round(image.height * size[0] / image.width)), Image.LANCZOS)
@@ -117,22 +140,38 @@ def flat_around(normal):
     return out
 
 
+def normals(source, name):
+    for part in ("leaf", "frame"):
+        path = PARTS / f"door_parts__{source}_{part}_n.png"
+        if path.exists():
+            image = Image.open(path)
+            (flat_around(image) if part == "frame" else image).save(PARTS / f"door_parts__{name}_{part}_n.png", optimize=True)
+
+
+def opening(name, frame, whole, hole):
+    """印出 door_looks.json 要填的門洞；hole 是原本門框圖裡的門洞。"""
+    left, top = MARGIN[:2]
+    x0, y0, x1, y1 = hole
+    print(name, "size", whole.size, "opening", [round(v, 4) for v in (
+        (left + x0 * frame.width) / whole.width, (top + y0 * frame.height) / whole.height,
+        (left + x1 * frame.width) / whole.width, (top + y1 * frame.height) / whole.height)])
+
+
 if __name__ == "__main__":
     leaf = Image.open(PARTS / "door_parts__steel_leaf.png")
     frame = Image.open(PARTS / "door_parts__steel_frame.png").convert("RGBA")
     weathered(leaf, 0.5, 0.84).save(PARTS / "door_parts__old_iron_leaf.png", optimize=True)
     whole = set_in_wall(weathered(frame, 0.3, 0.9))
     whole.save(PARTS / "door_parts__old_iron_frame.png", optimize=True)
-    for part in ("leaf", "frame"):
-        normal = PARTS / f"door_parts__steel_{part}_n.png"
-        if normal.exists():
-            image = Image.open(normal)
-            (flat_around(image) if part == "frame" else image).save(PARTS / f"door_parts__old_iron_{part}_n.png", optimize=True)
+    normals("steel", "old_iron")
     for suffix in ("", "_n"):
         panel = STAGE_PANEL.with_name(STAGE_PANEL.stem + suffix + ".png")
         shorter(Image.open(PARTS / f"door_parts__old_iron_leaf{suffix}.png"), (206, 405)).save(panel, optimize=True)
-    left, top, right, bottom = MARGIN
-    x0, y0, x1, y1 = 0.1187, 0.0574, 0.8406, 0.9471   # 原本門框圖裡的門洞
-    print("size", whole.size, "opening", [round(v, 4) for v in (
-        (left + x0 * frame.width) / whole.width, (top + y0 * frame.height) / whole.height,
-        (left + x1 * frame.width) / whole.width, (top + y1 * frame.height) / whole.height)])
+    opening("old_iron", frame, whole, (0.1187, 0.0574, 0.8406, 0.9471))
+    # 榕伯的拉門
+    frame = Image.open(PARTS / "door_parts__wood_frame.png").convert("RGBA")
+    finger_pull(calm(Image.open(PARTS / "door_parts__wood_leaf.png"), 0.34)).save(PARTS / "door_parts__old_wood_leaf.png", optimize=True)
+    whole = set_in_wall(calm(frame, 0.3))
+    whole.save(PARTS / "door_parts__old_wood_frame.png", optimize=True)
+    normals("wood", "old_wood")
+    opening("old_wood", frame, whole, (0.1437, 0.1118, 0.8438, 0.9529))

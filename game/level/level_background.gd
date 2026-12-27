@@ -39,6 +39,7 @@ var _window_level := 1.0
 ## 遠閃照亮的雲層（平常隱藏）：照片天空的複本，或沒有照片天空時的一片柔光。
 var _sky_flash: Sprite2D
 var _sky_flash_level := 0.0
+var _photo_sky: Sprite2D
 static var _haze_texture: GradientTexture2D
 static var _white_texture: ImageTexture
 
@@ -144,8 +145,9 @@ func _add_photo_sky() -> void:
 	sprite.scale = Vector2.ONE * factor
 	sprite.modulate = sky.tint
 	sprite.light_mask = 0
-	sprite.position = Vector2(0.0, sky.bottom_y - float(texture.get_height()) * factor)
+	sprite.position = Vector2(sky.landmark_x, sky.bottom_y - float(texture.get_height()) * factor)
 	parallax.add_child(sprite)
+	_photo_sky = sprite
 	# 遠閃：同一張天空再疊一張（加亮、平常隱藏），亮起時看得出雲的形狀。
 	_sky_flash = sprite.duplicate() as Sprite2D
 	_sky_flash.name = "SkyFlash"
@@ -154,6 +156,15 @@ func _add_photo_sky() -> void:
 	_sky_flash.visible = false
 	parallax.add_child(_sky_flash)
 	add_child(parallax)
+
+
+## 天空照片上的一點（0～1）現在在世界的哪裡，例如太陽；天空左右重複，取離 near_x 最近的那一張。沒有照片天空時是 INF。
+func sky_point(uv: Vector2, near_x: float) -> Vector2:
+	if _photo_sky == null:
+		return Vector2.INF
+	var at := _photo_sky.to_global(_photo_sky.texture.get_size() * uv)
+	var half := _photo_sky.texture.get_size().x * _photo_sky.scale.x * 0.5
+	return Vector2(wrapf(at.x, near_x - half, near_x + half), at.y)
 
 
 ## 沒有照片天空時的遠閃：和程式天空同一層（固定在畫面上），蓋住整個天空的一片柔光。

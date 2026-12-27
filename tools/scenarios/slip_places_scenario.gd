@@ -1,13 +1,13 @@
 class_name SlipPlacesScenario
 extends ScenarioBase
-## 單子離開櫃台以後（NE-614）：榕伯攤子後面的拉門、裝卸間那一頭、帳房門口拿出來給人看。
+## 單子離開櫃台以後（NE-614）：榕伯的拉門、裝卸間那一頭、帳房門口拿出來給人看。
 ## --only=give,door 只跑這幾段（錄影用）。
 
 
 func run() -> void:
 	Story.auto_skip = false
-	await _at("res://data/levels/ch2_market.tres", 75.0, "market_shut", {})
-	await _at("res://data/levels/ch2_market.tres", 77.0, "market_open", {&"ch2_slip_returned": true})
+	await _at("res://data/levels/ch2_market.tres", 56.0, "market_shut", {})
+	await _at("res://data/levels/ch2_market.tres", 58.0, "market_open", {&"ch2_slip_returned": true})
 	await _at("res://data/levels/ch2_loading.tres", 108.0, "loading_open", {&"ch2_slip_returned": true})
 	await _at("res://data/levels/ch2_ledger_front.tres", 21.9, "door", {&"ch2_slip_choice": "keep", &"ch2_named_1": true, &"ch2_named_2": true})
 	await _at("res://data/levels/ch2_market.tres", 74.6, "give", {&"ch2_slip_choice": "return"})

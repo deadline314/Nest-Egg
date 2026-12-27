@@ -3,7 +3,7 @@ extends RefCounted
 ## 道具指令的有限資料契約；不接受任意節點路徑、屬性或回呼。
 
 const FIELDS := {
-	"prop_move": ["do", "id", "to", "angle", "time", "wait", "ease"],
+	"prop_move": ["do", "id", "to", "angle", "open", "time", "wait", "ease"],
 	"prop_hold": ["do", "id", "actor", "hand", "point", "follow_rotation", "hang", "in_place", "over_hand"],
 	"prop_release": ["do", "id"],
 	"prop_visible": ["do", "id", "visible"],
@@ -22,8 +22,10 @@ static func problem(step: Dictionary) -> String:
 		return "prop action requires a named stage prop"
 	match kind:
 		"prop_move":
-			if not step.has("to") and not step.has("angle"):
-				return "prop_move requires to or angle"
+			if not step.has("to") and not step.has("angle") and not step.has("open"):
+				return "prop_move requires to, angle or open"
+			if step.has("open") and (not number(step["open"]) or float(step["open"]) < 0.0 or float(step["open"]) > 1.0):
+				return "prop_move open must be within 0..1"
 			if step.has("to") and not point(step["to"]):
 				return "prop_move to requires two finite stage coordinates"
 			if step.has("angle") and not angle(step["angle"]):

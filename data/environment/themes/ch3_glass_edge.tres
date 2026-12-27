@@ -79,11 +79,11 @@ source_width = 1280
 script = ExtResource("3_backdrop_layer")
 texture = "res://art/environment/backdrop/sky_blue_clouds.webp"
 scroll_scale = 0.03
-bottom_y = 300.0
+landmark_x = -730.0
+bottom_y = 453.0
 texture_scale = 2
 tint = Color(1.38, 1.4, 1.44, 1)
 source_width = 4096
-drift = -3.0
 
 [resource]
 script = ExtResource("1_environment_theme")

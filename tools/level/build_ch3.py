@@ -480,9 +480,10 @@ def build_glass_edge():
         a.lamp(x, 7)
     a.zone(0, 'sunlit_edge')
     # 主光（BG-67）：立面上方偏左的午後太陽，光柱往右下斜照到地上的光斑一帶。其他區段照這份當樣板。
-    a.map_extra = {'key_light': {
+    a.sky_at = (-730.0, 453.0)   # 太陽露在高塔左邊，進場短片一路看著同一顆（NE-638）
+    a.map_extra = {'fixture_tint': [1.0, 0.76, 0.55], 'key_light': {
         'x': 17, 'y': 12, 'color': [1.0, 0.68, 0.4], 'energy': 0.8, 'light_radius': 700,
-        'halo_radius': 320, 'halo_alpha': 0.75, 'front_wash': 0.08,
+        'halo_radius': 320, 'halo_alpha': 0.16, 'front_wash': 0.08,
         'shafts': {'count': 6, 'angle': 34, 'length': 360, 'width': 30, 'spread': 300},
         'occlusion': [0.12, 0.88], 'period': 48},
         # 近前景（BG-68）：走道外緣的花台、矮籬與玫瑰叢（只露出小腿高），上緣垂下的枝葉與燈籠串。

@@ -260,7 +260,7 @@
    "visible": true,
    "depth": "back",
    "lighting": "physical",
-   "support": "固定門框內滑門導軌"
+   "support": "門框左邊的門軸"
   },
   {
    "kind": "sprite",

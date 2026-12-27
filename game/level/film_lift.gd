@@ -1,14 +1,18 @@
 class_name FilmLift
 extends Node2D
-## 進場短片裡搭玻璃電梯上來的一段（NE-638 玻璃邊緣）：她站在關卡裡平常進來的位置，四周先蓋上一片會動的景：
-## 雨裡的城市往下沉、整片雲從頭上壓下來、衝出雲頂看到太陽，電梯停住時這片景淡掉，她已經站在關卡裡。
-## 全部照短片的秒數算。資料：{ride [[秒, 升到多高], …], cloud [雲底, 雲頂] 的高度, fade [秒, 秒] 這片景淡掉的頭尾}
+## 進場短片裡搭玻璃電梯上來的一段（NE-638 玻璃邊緣）：從頭到尾是同一趟，中間不換景。
+## 雨裡的城市往下沉、整片雲從頭上壓下來、衝出雲頂看到太陽。出了雲，後面就是關卡自己的天空和城市；
+## 鏡頭、電梯和她一起從關卡底下升上來，平台從上面下來，電梯鑽進樓裡，停好開門，她就站在平常進來的門裡。
+## 她的身體一直站在門口，降下去的只有看得到的樣子。
+## 全部照短片的秒數算。資料：{ride [[秒, 升到多高], …], cloud [雲底, 雲頂] 的高度, doors 門幾秒打開}
 
 const ART := "res://art/environment/scene_props/film/"
 const BACKDROP := "res://art/environment/backdrop/"
 const WALL := "res://art/environment/facades/street_tower_b%d.png"
 const FLOOR := 320.0                       ## 關卡的地面
-const VIEW := Rect2(-130, 40, 830, 370)     ## 短片的鏡頭看得到的範圍都要蓋住
+const VIEW := Rect2(-190, 30, 890, 390)     ## 短片的鏡頭看得到的範圍都要蓋住
+## 出了雲之後，鏡頭離平常的位置最多低這麼多：要低到還看不見平台。
+const DEEP := 900.0
 const LIFT := Vector2(84.0, 112.0)
 const LIFT_FLOOR := 102.0                  ## 廂底在圖上多低
 const WALL_SIZE := Vector2(64.0, 72.0)
@@ -18,14 +22,19 @@ const SEA := Vector2(512.0, 160.0)
 const DECKS := 12
 const DECK_SPEED := 1.25
 ## 雲頂的三片雲海：[離地多高, 跟著電梯往下退多快, 左右錯開, 縮放]
-const SEAS: Array = [[62.0, 0.24, 90.0, 0.62], [66.0, 0.33, 300.0, 0.85], [70.0, 0.46, 0.0, 1.2]]
+const SEAS: Array = [[62.0, 0.42, 90.0, 0.62], [66.0, 0.5, 300.0, 0.85], [70.0, 0.62, 0.0, 1.2]]
 const DARK_CLOUD := Color(0.26, 0.285, 0.32)
 const PALE_CLOUD := Color(0.62, 0.6, 0.58)
 const SUNNY := Color(0.98, 0.7, 0.5)
-const SKY_TINT := Color(0.98, 0.7, 0.46)
 const RAIN_SKY := Color(0.17, 0.2, 0.225)
 const HER_IN_RAIN := Color(0.62, 0.7, 0.86)
-const SUN := Vector2(330.0, 138.0)
+const SUN_IN_SKY := Vector2(0.479, 0.273)  ## 太陽在天空那張圖的哪裡
+const SLAB_UNDER := 384.0                  ## 平台的底面（關卡最下緣）
+const PIER := Rect2(436.0, 398.0, 128.0, 1000.0)
+## 全部排在關卡的牆後面：電梯上到平台時，自然被地板和牆擋住。
+const HER_Z := WorldLayers.BACK_WALL - 2 - WorldLayers.CHARACTER_MAX_Z
+const SCENE_Z := HER_Z + WorldLayers.CHARACTER_MIN_Z - 1
+const FRONT_Z := WorldLayers.BACK_WALL - 1
 const DROPS := 70
 const FLASH := 1.1                         ## 衝出雲頂那一下的亮，幾秒退掉
 
@@ -35,12 +44,15 @@ var _time := 0.0
 var _height := 0.0
 var _left := 0.0
 var _out_at := 0.0
-var _scene: CanvasGroup
+var _top := 0.0      ## 升到多高就是關卡
+var _drop := 0.0     ## 鏡頭、電梯和她現在比平常低多少
+var _sun := Vector2.ZERO
+var _portal: Portal
+var _arrived := false
+var _scene: Node2D
 var _front: Node2D
 var _shine: Node2D
 var _art := {}
-var _hidden: Array[CanvasItem] = []
-var _near := {}
 var _rain: AudioStreamPlayer
 var _sight := Node2D.new()   ## 她在看的地方：先是外面的城市，出了雲頂是太陽
 var _wind: AudioStreamPlayer
@@ -52,17 +64,19 @@ static func problem_in(raw: Variant) -> String:
 	var wrong := AreaFilm._rows_problem(raw.get("ride"), 2, AreaFilm.LENGTH_MAX)
 	if wrong != "" or (raw["ride"] as Array).size() < 2:
 		return "lift 的 ride %s" % (wrong if wrong != "" else "至少要兩筆")
-	for key: String in ["cloud", "fade"]:
-		if not raw.get(key) is Array or not AreaFilm._numbers(raw[key], 2) or raw[key][0] >= raw[key][1]:
-			return "lift 的 %s 要有頭尾兩個數字" % key
+	if not raw.get("cloud") is Array or not AreaFilm._numbers(raw["cloud"], 2) or raw["cloud"][0] >= raw["cloud"][1]:
+		return "lift 的 cloud 要有頭尾兩個數字"
+	if not (raw.get("doors") is float or raw.get("doors") is int) or float(raw["doors"]) < float(raw["ride"][-1][0]):
+		return "lift 的 doors 要是秒數，而且在電梯停住之後"
 	return ""
 
 
-static func attach(level: Level, spec: Dictionary) -> FilmLift:
+static func attach(level: Level, spec: Dictionary, portal: Portal) -> FilmLift:
 	var lift := FilmLift.new()
 	lift.name = "FilmLift"
 	lift._spec = spec
 	lift._level = level
+	lift._portal = portal
 	level.add_child(lift)
 	return lift
 
@@ -71,7 +85,7 @@ func _ready() -> void:
 	_left = _level.player.global_position.x - LIFT.x * 0.5
 	for picture: String in ["cloud_sea", "lift_back", "lift_front"]:
 		_art[picture] = LitTextures.load_texture(ART + picture + ".png")
-	for picture: String in ["sky_haze", "sky_blue_clouds", "far_skyline_steel", "mid_buildings_steel"]:
+	for picture: String in ["sky_haze", "far_skyline_steel", "mid_buildings_steel"]:
 		_art[picture] = LitTextures.load_texture(BACKDROP + picture + ".webp")
 	for i in 5:
 		_art[i] = LitTextures.load_texture(WALL % i)
@@ -79,39 +93,27 @@ func _ready() -> void:
 	while step < 20.0 and AreaFilm.sample(_spec["ride"], 1, step) < _spec["cloud"][1]:
 		step += 0.05
 	_out_at = step
-	# 關卡自己的燈、主光與近前景先藏起來，跟著這片景淡掉時才出來。
-	if is_instance_valid(_level._lighting.key_light):
-		_hidden.append(_level._lighting.key_light)
-	for node in _level.find_children("*", "", true, false):
-		if node is Lamp:
-			_hidden.append(node)
-		elif node is NearForeground or node is ForegroundLayer:
-			_near[node] = node.z_index   # 剪影不吃透明度，改成墊在這片景後面
-			node.z_index = WorldLayers.ENTITY_BEHIND - 1
-	_level.camera.limit_enabled = false  # 她站在關卡最左邊，電梯外面那棟樓在關卡外
+	_top = _spec["ride"][-1][1]
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_ON
+	_level.camera.limit_enabled = false  # 電梯外面那棟樓和平台底下都在關卡外
 	add_child(_sight)
-	_scene = CanvasGroup.new()
-	_scene.fit_margin = 0.0
-	_scene.z_as_relative = false
-	_scene.z_index = WorldLayers.ENTITY_BEHIND
-	add_child(_scene)
-	_canvas(_scene, _draw_scene, LightKit.emissive_material())
-	_front = _canvas(self, _draw_front, LightKit.emissive_material())
-	_front.z_as_relative = false
-	_front.z_index = WorldLayers.FRONT_PROPS + 1
-	_shine = _canvas(self, _draw_shine, LightKit.additive_emissive_material())
-	_shine.z_as_relative = false
-	_shine.z_index = WorldLayers.FRONT_PROPS + 2
+	_scene = _canvas(_draw_scene, LightKit.emissive_material(), SCENE_Z)
+	_front = _canvas(_draw_front, LightKit.emissive_material(), FRONT_Z)
+	_shine = _canvas(_draw_shine, LightKit.additive_emissive_material(), FRONT_Z)
+	_level.show_foreground(false)
+	_level.player.z_index = HER_Z
 	_rain = _loop(&"amb_rain_window")
 	_wind = _loop(&"amb_wind")
 
 
-func _canvas(under: Node, how: Callable, with: Material) -> Node2D:
+func _canvas(how: Callable, with: Material, layer: int) -> Node2D:
 	var node := Node2D.new()
 	node.material = with
 	node.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	node.z_as_relative = false
+	node.z_index = layer
 	node.draw.connect(how)
-	under.add_child(node)
+	add_child(node)
 	return node
 
 
@@ -125,9 +127,9 @@ func _loop(id: StringName) -> AudioStreamPlayer:
 	return player
 
 
-## 這片景還蓋住多少（1＝全部，0＝已經在關卡裡）。
-func cover() -> float:
-	return 1.0 - smoothstep(float(_spec["fade"][0]), float(_spec["fade"][1]), _time)
+## 鏡頭要跟著低多少。
+func drop() -> float:
+	return _drop
 
 
 ## 在雲裡多深：0 還在雨裡，1 出了雲頂。
@@ -138,55 +140,64 @@ func _through() -> float:
 func show_at(time: float) -> void:
 	_time = time
 	_height = AreaFilm.sample(_spec["ride"], 1, time)
-	var left := cover()
+	_drop = clampf(_top - _height, 0.0, DEEP)
+	position.y = _drop
 	var player := _level.player
-	_scene.self_modulate.a = left
-	_front.modulate.a = left
-	_shine.modulate.a = left
-	_tone(left)
-	player.modulate = Color.WHITE.lerp(HER_IN_RAIN, left * (1.0 - smoothstep(0.75, 1.0, _through())))
-	_sight.position = (player.global_position + Vector2(260.0, -10.0)).lerp(SUN, smoothstep(0.1, 1.4, time - _out_at))
+	player.show_lower(_drop)
+	player.modulate = Color.WHITE.lerp(HER_IN_RAIN, 1.0 - smoothstep(0.75, 1.0, _through()))
+	var sun := _level.sun_at(SUN_IN_SKY)
+	_sun = to_local(sun) if sun.is_finite() else Vector2(330.0, 138.0)
+	if not _arrived:
+		_sight.position = (player.global_position + Vector2(260.0, -10.0)).lerp(_sun, smoothstep(0.1, 1.4, time - _out_at))
 	if not player.gun_lowered:
 		player.gun_lowered = true
 		player.set_watching(true, _sight)
-	_rain.volume_db = linear_to_db(maxf(0.001, left * (1.0 - smoothstep(0.0, 0.25, _through()))))
-	_wind.volume_db = linear_to_db(maxf(0.001, left * smoothstep(0.1, 0.6, _through()) * 0.7))
-	for node in _scene.get_children():
-		(node as Node2D).queue_redraw()
-	_front.queue_redraw()
-	_shine.queue_redraw()
+	_rain.volume_db = linear_to_db(maxf(0.001, 1.0 - smoothstep(0.0, 0.25, _through())))
+	_wind.volume_db = linear_to_db(maxf(0.001, smoothstep(0.1, 0.6, _through()) * 0.7 * (1.0 - smoothstep(_spec["doors"] - 1.5, _spec["doors"], time))))
+	if not _arrived and time >= float(_spec["doors"]):
+		_arrive()
+	for node: Node2D in [_scene, _front, _shine]:
+		node.queue_redraw()
 
 
-func _tone(left: float) -> void:
-	for node in _hidden:
-		if is_instance_valid(node):
-			node.modulate.a = 1.0 - left
+## 電梯停好：她回到平常的圖層，只有門板提到她前面，門往兩邊滑開就看得到她。
+func _arrive() -> void:
+	_arrived = true
+	_level.player.z_index = WorldLayers.PLAYER_Z
+	if _portal == null:
+		return
+	_raise_leaves(true)
+	_portal.open_door()
+
+
+func _raise_leaves(on: bool) -> void:
+	for leaf: NodePath in [^"DoorLeaf", ^"DoorLeafPair"]:
+		var node := _portal.get_node_or_null(leaf) as CanvasItem
+		if node != null:
+			node.z_as_relative = not on
+			node.z_index = WorldLayers.FRONT_PROPS if on else 0
 
 
 func done() -> void:
 	if is_instance_valid(_level) and is_instance_valid(_level.camera):
 		_level.camera.limit_enabled = true
+		_level.show_foreground(true)
 	if is_instance_valid(_level) and is_instance_valid(_level.player):
 		_level.player.modulate = Color.WHITE
 		_level.player.gun_lowered = false
-		_tone(0.0)
-	for node: Variant in _near:
-		if is_instance_valid(node):
-			node.z_index = _near[node]
+		_level.player.z_index = WorldLayers.PLAYER_Z
+		_level.player.show_lower(0.0)
+	if is_instance_valid(_portal):
+		_raise_leaves(false)
+		_portal.close_door()
 	queue_free()
 
 
 func _draw_scene() -> void:
-	var on := _scene.get_child(0) as Node2D
+	var on := _scene
 	var bottom: float = _spec["cloud"][0]
 	var above := _height > lerpf(bottom, _spec["cloud"][1], 0.5)
-	if above:
-		var sky: Texture2D = _art["sky_blue_clouds"]
-		var size := sky.get_size() / sky.get_width() * 1365.0
-		var sun := Vector2(size.x * 0.479, size.y * 0.273)
-		on.draw_rect(VIEW, Color(0.149, 0.43, 0.85) * SKY_TINT)
-		on.draw_texture_rect(sky, Rect2(SUN - sun, size), false, SKY_TINT)
-	else:
+	if not above:   # 出了雲就是關卡自己的天空和城市
 		on.draw_rect(VIEW, RAIN_SKY)
 		on.draw_texture_rect_region(_art["sky_haze"], Rect2(VIEW.position + Vector2(0.0, _height * 0.012), VIEW.size), Rect2(700, 260, 1400, 536), Color(0.8, 0.86, 0.95))
 		_city(on, "far_skyline_steel", 392.0 + _height * 0.075, Color(1.5, 1.65, 1.85), 60.0)
@@ -194,6 +205,8 @@ func _draw_scene() -> void:
 		_city(on, "mid_buildings_steel", 420.0 + _height * 0.17, Color(1.15, 1.25, 1.4), 330.0)
 		_rain_on(on, 0, DROPS, 0.8, Color(0.6, 0.7, 0.82, 0.3))
 	_draw_clouds(on)
+	if above:
+		_draw_under(on)
 	_draw_wall(on)
 	on.draw_texture_rect(_art["lift_back"], Rect2(Vector2(_left, FLOOR - LIFT_FLOOR), LIFT), false)
 
@@ -249,6 +262,31 @@ func _bottom(on: Node2D, under: float) -> void:
 	on.draw_set_transform(Vector2.ZERO)
 
 
+## 平台底下：一排鋼樑、從這棟樓撐出去的斜撐，和遠一點撐著它的另一棟樓。跟著關卡一起從上面下來。
+func _draw_under(on: Node2D) -> void:
+	var y := SLAB_UNDER - 5.0 - _drop   # 往上疊一點，和地面底部之間才不會漏光
+	if y > VIEW.end.y or y + PIER.size.y < VIEW.position.y:
+		return
+	var tint := Color(1.7, 1.36, 1.05)
+	for column in 2:
+		for story in ceili(PIER.size.y / WALL_SIZE.y):
+			on.draw_texture_rect(_art[WALL_ORDER[(story * 2 + column * 5) % WALL_ORDER.size()]], Rect2(Vector2(PIER.position.x + WALL_SIZE.x * column, y + 14.0 + story * WALL_SIZE.y), WALL_SIZE + Vector2(0.3, 0.3)), false, Color(tint * 0.8, 1.0))
+	var steel := Color(0.16, 0.13, 0.125)
+	var lit := Color(0.62, 0.42, 0.28)
+	for foot: float in [96.0, 168.0]:
+		var from := Vector2(8.0, y + foot)
+		var to := Vector2(foot * 1.7, y + 10.0)
+		on.draw_line(from, to, steel, 7.0, true)
+		on.draw_line(from + Vector2(2.0, 3.0), to + Vector2(2.0, 3.0), lit * 0.7, 1.0, true)
+	on.draw_rect(Rect2(0.0, y - 1.0, VIEW.end.x, 15.0), steel)
+	on.draw_rect(Rect2(0.0, y + 12.6, VIEW.end.x, 1.4), lit)
+	var x := 24.0
+	while x < VIEW.end.x:
+		on.draw_rect(Rect2(x, y + 1.0, 2.0, 11.0), Color(0.1, 0.085, 0.085))
+		x += 48.0
+	on.draw_rect(Rect2(_left - 3.0, y - 1.0, LIFT.x + 6.0, 15.4), Color(0.035, 0.03, 0.035))   # 電梯井口
+
+
 ## 電梯貼著上去的那棟樓與軌道。在雲裡只剩淡淡的影子。
 func _draw_wall(on: Node2D) -> void:
 	var inside := smoothstep(0.0, 0.08, _through()) * (1.0 - smoothstep(0.9, 1.0, _through()))
@@ -258,7 +296,7 @@ func _draw_wall(on: Node2D) -> void:
 	for i in ceili(VIEW.size.y / WALL_SIZE.y) + 2:
 		var story := first + i
 		var y := FLOOR + _height - (story + 1) * WALL_SIZE.y
-		for column in 2:
+		for column in 3:
 			on.draw_texture_rect(_art[WALL_ORDER[posmod(story + column * 4, WALL_ORDER.size())]], Rect2(_left - 6.0 - WALL_SIZE.x * (column + 1), y, WALL_SIZE.x + 0.3, WALL_SIZE.y + 0.3), false, tint)
 		on.draw_rect(Rect2(_left - 8.0, y + 30.0, 10.0, 4.0), Color(0.09, 0.1, 0.12) * tint)
 	for x: float in [_left - 6.0, _left - 1.5]:
@@ -301,12 +339,12 @@ func _draw_shine() -> void:
 	if since < -0.4:
 		return
 	var up := smoothstep(-0.4, 0.5, since)
-	_shine.draw_texture_rect(LightKit.soft_texture(), Rect2(SUN - Vector2(150.0, 150.0), Vector2(300.0, 300.0)), false, Color(1.0, 0.82, 0.56, 0.3 * up))
+	_shine.draw_texture_rect(LightKit.soft_texture(), Rect2(_sun - Vector2(150.0, 150.0), Vector2(300.0, 300.0)), false, Color(1.0, 0.82, 0.56, 0.3 * up))
 	for i in 4:
 		var aim := deg_to_rad(118.0 + i * 13.0 + sin(_time * 0.4 + i) * 1.5)
 		var wide := deg_to_rad(1.6 + 1.1 * float(i % 2))
 		var glow := Color(1.0, 0.84, 0.6, (0.09 if i % 2 == 0 else 0.055) * up)
 		var gone := Color(glow, 0.0)
-		_shine.draw_polygon([SUN, SUN + Vector2.from_angle(aim - wide) * 420.0, SUN + Vector2.from_angle(aim + wide) * 420.0], [glow, gone, gone])
+		_shine.draw_polygon([_sun, _sun + Vector2.from_angle(aim - wide) * 420.0, _sun + Vector2.from_angle(aim + wide) * 420.0], [glow, gone, gone])
 	if since > 0.0:
 		_shine.draw_rect(VIEW, Color(1.0, 0.85, 0.62, 0.2 * pow(maxf(0.0, 1.0 - since / FLASH), 2.0)))

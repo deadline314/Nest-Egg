@@ -7,6 +7,7 @@ extends RefCounted
 ## alpha（整層透明度）、additive（加亮混合）、sky（這一層是天空：閃電只亮天空，天空貼圖 sky*.webp 不用另外標）、
 ## actor_slot（夾在演員之間：畫在第 n 組演員圖層的位置，比它小的演員在後面、比它大的在前面；用在櫃台、吧台這種前面站人、後面也站人的家具，NE-500）。
 
+const SWING := preload("res://game/cutscene/door_swing.gdshader")
 const SOFT_TEXTURE_SIZE := 128
 const FALLBACK_COLOR := Color("ff00ff")
 
@@ -415,6 +416,16 @@ class _Sprite:
 	var _anchored_children: Array[WeakRef] = []
 	var _wisps: Array[SteamWisp] = []
 	var _motion: ShaderMaterial
+	## 門板往裡推開幾成（0 關著、1 全開）；門軸在圖的左邊，樣子和地圖上的門（Portal）一樣。
+	var openness := 0.0:
+		set(value):
+			openness = value
+			if not material is ShaderMaterial or (material as ShaderMaterial).shader != SWING:
+				material = ShaderMaterial.new()
+				(material as ShaderMaterial).shader = SWING
+				(material as ShaderMaterial).set_shader_parameter(&"narrow", Portal.SWING_MIN_WIDTH)
+				(material as ShaderMaterial).set_shader_parameter(&"dark", Portal.SWING_SHADE)
+			(material as ShaderMaterial).set_shader_parameter(&"open", value)
 
 	## 有同名 `_glow.png` 時疊上自發光層（加亮混合），道具的窗光、霓虹在演出裡也會亮。
 	func _init(def: Dictionary) -> void:

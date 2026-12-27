@@ -1435,6 +1435,11 @@ func _start_drop_through() -> void:
 	position.y += 2.0
 
 
+## 只把看得到的樣子往下移（進場短片搭電梯上來用）；身體還站在原地。0＝回到平常。
+func show_lower(by: float) -> void:
+	_visual.position.y = by
+
+
 ## Screen-space followers need the same physics samples as the rendered player.
 ## Godot exposes the interpolated transform getter only for 3D.
 func presentation_position() -> Vector2:

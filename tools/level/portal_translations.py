@@ -1,7 +1,7 @@
 """Localized action labels and lock reasons for the formal chapter portals."""
 
 PROMPTS = {
-    "從榕伯攤子後面去裝卸間": ("Go through the back of Old Banyan's stall to the loading bay", "榕じいの屋台の裏から荷さばき場へ行く"),
+    "從榕伯的拉門去裝卸間": ("Go through Old Banyan's sliding door to the loading bay", "榕じいの引き戸から荷さばき場へ行く"),
     "回榕伯的攤子": ("Go back to Old Banyan's stall", "榕じいの屋台に戻る"),
     "後門": ("Back door", "裏口"),
     "去試新收的靶": ("Try out the new targets", "引き取った的を試しに行く"),
@@ -111,7 +111,7 @@ PROMPTS = {
 }
 
 LOCKS = {
-    "榕伯攤子後面的拉門關著。": ("The sliding door behind Old Banyan's stall is shut.", "榕じいの屋台の裏の引き戸は閉まっている。"),
+    "榕伯的拉門關著。": ("Old Banyan's sliding door is shut.", "榕じいの引き戸は閉まっている。"),
     "拉門從另一邊關著。": ("The sliding door is shut from the other side.", "引き戸は向こう側から閉まっている。"),
     "後巷淹水了，走不過去。": ("The back alley is flooded. You can't get through.", "裏路地が水浸しで、通れない。"),
     "先看看箱子裡還剩什麼。": ("See what's left in the box first.", "先に、箱に何が残っているか見る。"),

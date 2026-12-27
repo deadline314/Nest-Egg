@@ -168,7 +168,7 @@
 			"height": 40.0,
 			"id": "ch2_market",
 			"layout_path": "res://data/levels/ch2_market_map.json",
-			"sha256": "5c0246551d4cedd6e5b25aab30cba903e58a2f05ac5dd6c1a0da79aa045e7271",
+			"sha256": "49f096c43100e85e0ca4852e6a50ffedcfefcc022db0556ea83cfeea6a658959",
 			"tile_size": 16.0
 		},
 		{

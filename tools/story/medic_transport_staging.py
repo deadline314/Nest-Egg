@@ -3,7 +3,7 @@
 舞台（地面 y=296，演員縮放 1.9，凜約 111 高 ≈ 65 舞台像素／公尺），由左到右：
 書架 → 帳桌 x218～380（桌上摺好的防水油布）→ 粉紅小房間 x400～500（鷺倒下時在她身後）→
 裝卸機 x495～592（長臂樞紐在機身左上角，約胸口高；紅色斷電桿在左側板）→ 黑色牆柱 x591～611（沒有人在它後面）→
-家屬出口鐵柵門 x612～698（拉開時滑到左邊靠著牆柱，鍊子勾在柱上的掛鉤）。通風窗在裝卸機上方，冷白的光斜落到鷺倒下的地方。
+家屬出口舊鐵門 x612～698（往裡推開，門軸在左邊，鍊子勾在柱上的掛鉤）。通風窗在裝卸機上方，冷白的光斜落到鷺倒下的地方。
 
 燈光（舞台檔 light_states）：on 兩盞吊燈與機器的燈亮著；off 斷電後只剩粉紅小房間、通風窗與桌上的電池檯燈；
 door 再加上門外的冷藍光與雨。斷電那一下先閃一次再熄。
@@ -91,12 +91,11 @@ LEVER_UP = -1.75
 LEVER_DOWN = -2.3      # 拉向自己：從朝上轉到朝左上（tools/s13_contact_probe 量過手搆得到）
 BEACON = [LOADER_POS[0] + 114.0 * LOADER_SCALE, LOADER_POS[1] + 33.0 * LOADER_SCALE]
 
-# --- 鐵柵門（原出口門框與門板，移到牆柱右邊）-----------------------------------------------------------
+# --- 舊鐵門（原出口門框與門板，移到牆柱右邊；門軸在左，往裡推開，和地圖上同一扇，NE-638）-----------------------------------------------------------
 DOOR_SCALE = 145.0 / 456.0
 DOOR_POS = [612.0, FLOOR - 456 * DOOR_SCALE]
 PANEL_POS = [DOOR_POS[0] + 32 * DOOR_SCALE, DOOR_POS[1] + 44 * DOOR_SCALE]
 PANEL_GRIP = [104.5, 190.5]
-PANEL_OPEN = [PANEL_POS[0] - 58.0, PANEL_POS[1]]
 DOOR_INSIDE = [DOOR_POS[0] + 11.0, PANEL_POS[1], 64.0, FLOOR - PANEL_POS[1]]
 CHAIN_SCALE = 0.55 * M / 165.0
 CHAIN_POS = [603.0, 196.0]
@@ -233,7 +232,7 @@ WIDTHS = {'closed_umbrella': 109, 'yellow_umbrella': 56, 'stretcher': 545, 'rest
           'tarp_folded': png_size('tarp_folded')[0], 'open_ledger': png_size('open_ledger')[0], 'tarp_draped': 352,
           'cot_deck': 680, 'cot_legs': png_size('cot_legs')[0], 'cot_legs_folded': 553, 'vent_window': 172, 'chain_hook': 17, 'restraint_chair': 148}
 SUPPORT = {'pause_box': '帳房右側實牆支架', 'pause_lock': '牆上隔離箱暫停閂', 'maintenance_key': '醫護掌心/制服腰袋',
-           'restraint': '擔架床框的固定束帶', 'strap_over': '擔架側欄上的固定扣', 'equipment_bag': '擔架側框的掛鉤', 'exit_panel': '固定門框內滑門導軌',
+           'restraint': '擔架床框的固定束帶', 'strap_over': '擔架側欄上的固定扣', 'equipment_bag': '擔架側框的掛鉤', 'exit_panel': '門框左邊的門軸',
            'loader_body': '四個實心輪落在帳房地板 y296', 'loader_arm': '機身左上角的軸座', 'breaker_lever': '機身左側板的斷電桿槽',
            'tarp_folded': '帳桌桌面 y237', 'open_ledger': '帳桌桌面 y237', 'cot_legs': '四個腳輪落在地板 y296', 'cot_legs_folded': '四個腳輪落在地板 y296', 'chain_hook': '牆柱上的掛鉤',
            'vent_window': '右牆高處的窗框', 'restraint_chair': '四隻椅腳落在地板 y296'}
@@ -256,7 +255,7 @@ def layers():
         # 熄燈版背景（吊燈熄掉之後；用 light_states 淡入）
         dict(kind='sprite', id='lights_off_bg', path='res://art/environment/scenes/yong_hideout_lights_off.webp',
              pos=[-64, -36.0], scale=0.5, filter='linear', source_width=1536, alpha=0.0),
-        # 門外：雨夜巷子的冷藍（鐵柵門後面），雨一直在下
+        # 門外：雨夜巷子的冷藍（舊鐵門後面），雨一直在下
         dict(kind='rect', id='door_outside', rect=DOOR_INSIDE, color='#0a1320'),
         dict(kind='glow', id='door_glow', pos=[655, 236], radius=70, color='#7aa6e8', intensity=0.9, additive=True, alpha=0.0),
         dict(kind='rain', id='door_rain', area=DOOR_INSIDE, count=46, opacity=0.42, wind=-0.08, alpha=0.45),
@@ -272,7 +271,7 @@ def layers():
         sprite('pause_box', 'medic_side_box', S13_BOX_POS, BOX_SCALE),
         sprite('pause_lock', LOCK, [LOCK_POINT[0] - 28.5 * LOCK_SCALE, LOCK_POINT[1] - 8.5 * LOCK_SCALE], LOCK_SCALE, visible=False, front=True),
         sprite('maintenance_key', KEY, [LOCK_POINT[0], LOCK_POINT[1] + 20], KEY_SCALE, visible=False, front=True),
-        # 家屬出口：門框在前、門板在後；拉開後鍊子勾在牆柱的掛鉤
+        # 家屬出口：門框在前、門板在後；推開後鍊子勾在牆柱的掛鉤
         sprite('exit_panel', PANEL, PANEL_POS, DOOR_SCALE),
         sprite('chain_hook', CHAIN, CHAIN_POS, CHAIN_SCALE, visible=False, front=True),
         sprite('exit_frame', 'family_exit_frame', DOOR_POS, DOOR_SCALE, front=True),
@@ -314,7 +313,7 @@ def layers():
 
 
 LIGHT_STATES = {
-    # 開場：兩盞吊燈、綠檯燈、粉紅小房間、裝卸機的琥珀燈；門關著，門外的雨透過鐵柵看得到一點。
+    # 開場：兩盞吊燈、綠檯燈、粉紅小房間、裝卸機的琥珀燈；門關著，門外的雨從門縫看得到一點。
     'on': {'ambient': '#8a5c52', 'lights': [1.0, 1.0, 0.6, 0.0, 0.4],
            'layers': {'lights_off_bg': 0.0, 'lamp_glow': 1.0, 'loader_beacon': 0.85, 'vent_shaft': 0.3, 'door_glow': 0.0, 'door_rain': 0.45}},
     # 斷電那一下的閃：吊燈半亮
@@ -323,7 +322,7 @@ LIGHT_STATES = {
     # 熄燈：只剩粉紅小房間、通風窗的冷光、電池檯燈
     'off': {'ambient': '#3f3036', 'lights': [0.0, 1.0, 1.6, 0.0, 1.0],
             'layers': {'lights_off_bg': 1.0, 'lamp_glow': 0.0, 'loader_beacon': 0.0, 'vent_shaft': 0.85, 'door_glow': 0.0, 'door_rain': 0.45}},
-    # 鐵柵門拉開：門外的冷藍光和雨一起進來
+    # 舊鐵門推開：門外的冷藍光和雨一起進來
     'door': {'ambient': '#3f3640', 'lights': [0.0, 1.0, 1.6, 1.0, 1.0],
              'layers': {'lights_off_bg': 1.0, 'lamp_glow': 0.0, 'loader_beacon': 0.0, 'vent_shaft': 0.85, 'door_glow': 0.55, 'door_rain': 1.0,
                         'door_rain_front': 1.0}},
@@ -414,7 +413,7 @@ def show(prop_id, visible=True):
     return dict(do='prop_visible', id=prop_id, visible=visible)
 
 
-def prop_to(prop_id, to=None, angle=None, time=0.0, wait_for=False, ease=None):
+def prop_to(prop_id, to=None, angle=None, time=0.0, wait_for=False, ease=None, swing=None):
     step = dict(do='prop_move', id=prop_id, time=time, wait=wait_for)
     if ease:
         step['ease'] = ease
@@ -422,6 +421,8 @@ def prop_to(prop_id, to=None, angle=None, time=0.0, wait_for=False, ease=None):
         step['to'] = [round(to[0], 2), round(to[1], 2)]
     if angle is not None:
         step['angle'] = angle
+    if swing is not None:
+        step['open'] = swing
     return step
 
 
@@ -486,13 +487,12 @@ def medic_opening(*, keep):
 
 
 def _open_gate(who, kind, walk=.6, hand='front'):
-    """拉開鐵柵門：手握門板、滑到左邊靠著牆柱。"""
+    """推開舊鐵門：手按在門板上往裡推，門轉進去，手放下。"""
     return (move(who, [PANEL_POS[0] + PANEL_GRIP[0] * DOOR_SCALE + 10, FLOOR], walk), dict(do='face', id=who, dir=-1),
             reach(who, kind, hand=hand, prop=PANEL, to=PANEL_GRIP, time=.35),
             sfx('gate', -10),
-            prop_to(PANEL, PANEL_OPEN, time=.8),
-            move(who, [PANEL_OPEN[0] + PANEL_GRIP[0] * DOOR_SCALE + 8, FLOOR], .8, pose='walk'),
-            reach(who, kind, hand=hand, release=True, time=.3))
+            prop_to(PANEL, swing=1.0, time=.8), wait(.3),
+            reach(who, kind, hand=hand, release=True, time=.3), wait(.3))
 
 
 def escort_steps(route):
@@ -501,7 +501,7 @@ def escort_steps(route):
     leaving = 3.6 if route == 'keep' else 4.4   # 小薇腿短：走到畫面外要這麼久，不能用趕的
     steps = [
         dict(do='gesture', id='egret', name='open_palm'),
-        # 救護員拉開鐵柵門，先走出去等她
+        # 救護員推開舊鐵門，先走出去等她
         *_open_gate('medic', 'ch2_medic'),
         move('medic', [MEDIC_OUTSIDE_X, FLOOR], 1.7, wait=False), wait(.7),
         # 傘比她的手到地面還長，走路要稍微提著；她起步才轉身，位置會跟著左右對調，所以寫轉身前的那一側
@@ -513,7 +513,7 @@ def escort_steps(route):
     steps += [wait(leaving), *(() if route == 'keep' else (dict(do='prop_release', id=YELLOW), show(YELLOW, False))),
               dict(do='remove', id='xiaowei'), dict(do='remove', id='medic'),
               # 鍊子沒勾住：門板自己彈回去關上
-              prop_to(PANEL, PANEL_POS, time=.35, wait_for=True), sfx('gate', -6)]
+              prop_to(PANEL, swing=0.0, time=.35, wait_for=True), sfx('gate', -6)]
     if route == 'keep':
         steps += [dict(do='face', id='yong', dir=1), wait(.6)]
     return tuple(steps)
@@ -560,7 +560,7 @@ def rin_reads(hand_at, time=0.0):
 def cabinet_opening():
     """取帳：凜在帳桌前背對房間翻帳；鷺拿著傘走向裝卸機，觀眾看得到、凜看不到。
     cut 路的阿勇綁在畫面左緣外的椅子上，取帳那句從畫面外說。keep 路的阿勇還站在門邊（ST-69：不先走開再回來講話），
-    講完那句才自己拉開鐵柵門出去（cabinet_keep_exit）。演員的安排見 YONG_OFFSTAGE_X。"""
+    講完那句才自己推開舊鐵門出去（cabinet_keep_exit）。演員的安排見 YONG_OFFSTAGE_X。"""
     return (
         lights('on'),
         camera(372, 262, 1.38),
@@ -578,11 +578,11 @@ def cabinet_opening():
 
 
 def cabinet_keep_exit():
-    """keep 路：阿勇講完取帳那句，轉身拉開鐵柵門出去，門板彈回關上（下一段的門是關著的）。"""
+    """keep 路：阿勇講完取帳那句，轉身推開舊鐵門出去，門板彈回關上（下一段的門是關著的）。"""
     return (_staging_branch(KEEP_ROUTE, [
         wait(.4), *_open_gate('yong', 'yong', walk=1.3, hand='back'),
         move('yong', [YONG_OUTSIDE_X, FLOOR], 1.6),
-        prop_to(PANEL, PANEL_POS, time=.35, wait_for=True), sfx('gate', -6), wait(.3)]),)
+        prop_to(PANEL, swing=0.0, time=.35, wait_for=True), sfx('gate', -6), wait(.3)]),)
 
 
 def cabinet_walk():
@@ -690,15 +690,15 @@ def fall_clear():
         dict(do='prop_release', id=TARP_FOLDED), show(TARP_FOLDED, False), reach('rin', 'rin', release=True, time=.3, wait=False),
         show(TARP_DRAPED), sfx('step_dirt', -18), wait(.7),
         pose('rin', 'idle'), wait(.4),
-        # 走到鐵柵門，拉開，把鍊子勾到牆柱的掛鉤；門外的冷光和雨聲進來
+        # 走到舊鐵門，推開，把鍊子勾到牆柱的掛鉤；門外的冷光和雨聲進來
         camera(470, 262, 1.4, time=2.0),
         move('rin', [PANEL_POS[0] + PANEL_GRIP[0] * DOOR_SCALE + 20, FLOOR], 2.0),
         dict(do='face', id='rin', dir=-1),
         reach('rin', 'rin', prop=PANEL, to=PANEL_GRIP, time=.35),
-        sfx('gate', -8), prop_to(PANEL, PANEL_OPEN, time=.9),
-        lights('door', 1.2),
-        move('rin', [PANEL_OPEN[0] + PANEL_GRIP[0] * DOOR_SCALE + 15, FLOOR], .9),  # 退開一點，掛鍊子時手才伸得出去
-        reach('rin', 'rin', release=True, time=.25),
+        sfx('gate', -8), prop_to(PANEL, swing=1.0, time=.9),
+        lights('door', 1.2), wait(.35),
+        reach('rin', 'rin', release=True, time=.25, wait=False),
+        move('rin', [PANEL_POS[0] - 58.0 + PANEL_GRIP[0] * DOOR_SCALE + 15, FLOOR], .9),  # 走到掛鉤旁邊，掛鍊子時手才伸得出去
         reach('rin', 'rin', to=[CHAIN_POS[0] + 2, CHAIN_POS[1] + 6], time=.4),
         show(CHAIN), sfx('rattle', -10), wait(.3),
         reach('rin', 'rin', release=True, time=.35),

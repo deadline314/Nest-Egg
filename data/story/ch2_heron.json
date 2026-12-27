@@ -10833,22 +10833,11 @@
      "id": "family_exit_panel",
      "time": 0.8,
      "wait": false,
-     "to": [
-      564.18,
-      164.99
-     ]
+     "open": 1.0
     },
     {
-     "do": "move",
-     "id": "medic",
-     "to": [
-      605.4046052631578,
-      296.0
-     ],
-     "time": 0.8,
-     "pose": "walk",
-     "then": "idle",
-     "wait": true
+     "do": "wait",
+     "time": 0.3
     },
     {
      "do": "reach",
@@ -10857,6 +10846,10 @@
      "time": 0.3,
      "wait": true,
      "release": true
+    },
+    {
+     "do": "wait",
+     "time": 0.3
     },
     {
      "do": "move",
@@ -10929,10 +10922,7 @@
      "id": "family_exit_panel",
      "time": 0.35,
      "wait": true,
-     "to": [
-      622.18,
-      164.99
-     ]
+     "open": 0.0
     },
     {
      "do": "sfx",
@@ -11521,22 +11511,11 @@
      "id": "family_exit_panel",
      "time": 0.8,
      "wait": false,
-     "to": [
-      564.18,
-      164.99
-     ]
+     "open": 1.0
     },
     {
-     "do": "move",
-     "id": "medic",
-     "to": [
-      605.4046052631578,
-      296.0
-     ],
-     "time": 0.8,
-     "pose": "walk",
-     "then": "idle",
-     "wait": true
+     "do": "wait",
+     "time": 0.3
     },
     {
      "do": "reach",
@@ -11545,6 +11524,10 @@
      "time": 0.3,
      "wait": true,
      "release": true
+    },
+    {
+     "do": "wait",
+     "time": 0.3
     },
     {
      "do": "move",
@@ -11603,10 +11586,7 @@
      "id": "family_exit_panel",
      "time": 0.35,
      "wait": true,
-     "to": [
-      622.18,
-      164.99
-     ]
+     "open": 0.0
     },
     {
      "do": "sfx",
@@ -12039,21 +12019,11 @@
        "id": "family_exit_panel",
        "time": 0.8,
        "wait": false,
-       "to": [
-        564.18,
-        164.99
-       ]
+       "open": 1.0
       },
       {
-       "do": "move",
-       "id": "yong",
-       "to": [
-        605.4046052631578,
-        296.0
-       ],
-       "time": 0.8,
-       "pose": "walk",
-       "wait": true
+       "do": "wait",
+       "time": 0.3
       },
       {
        "do": "reach",
@@ -12062,6 +12032,10 @@
        "time": 0.3,
        "wait": true,
        "release": true
+      },
+      {
+       "do": "wait",
+       "time": 0.3
       },
       {
        "do": "move",
@@ -12079,10 +12053,7 @@
        "id": "family_exit_panel",
        "time": 0.35,
        "wait": true,
-       "to": [
-        622.18,
-        164.99
-       ]
+       "open": 0.0
       },
       {
        "do": "sfx",
@@ -12951,16 +12922,25 @@
      "id": "family_exit_panel",
      "time": 0.9,
      "wait": false,
-     "to": [
-      564.18,
-      164.99
-     ]
+     "open": 1.0
     },
     {
      "do": "fx",
      "kind": "lights",
      "state": "door",
      "time": 1.2
+    },
+    {
+     "do": "wait",
+     "time": 0.35
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "time": 0.25,
+     "wait": false,
+     "release": true
     },
     {
      "do": "move",
@@ -12973,14 +12953,6 @@
      "pose": "walk",
      "then": "idle",
      "wait": true
-    },
-    {
-     "do": "reach",
-     "id": "rin",
-     "hand": "front",
-     "time": 0.25,
-     "wait": true,
-     "release": true
     },
     {
      "do": "reach",

@@ -17,7 +17,7 @@ extends Node2D
 ##   shops    [[格, 秒, 開多高], …] 牆面上的店把鐵門拉起來、開燈，見 film_shops.gd
 ##   rent     收帳人沿街收錢，收完一間那一間才熄燈，要和 shops 一起寫，見 film_rent.gd
 ##   flood    {door, at, close, ground} 牆上的大滑門被水衝開，紙箱跟著沖出來，見 film_flood.gd；演完紙箱留在地上
-##   lift     {ride, cloud, fade} 搭玻璃電梯穿過雲上來，停在她平常進來的地方，見 film_lift.gd
+##   lift     {ride, cloud, doors} 搭玻璃電梯穿過雲上來，停在她平常進來的地方，見 film_lift.gd
 ##   pump     泵室的集水槽與葉輪，平常也在關卡裡，見 pump_sump.gd
 ##   arms     舊廠天花板上的機械臂，平常也在關卡裡，見 factory_arms.gd
 ##   passage  灰道後牆鐵柵窗後面的走道，平常也在關卡裡，見 gray_passage.gd
@@ -382,7 +382,7 @@ func _ready() -> void:
 	if spec.has("pump"):
 		_pump = PumpSump.install(_level, spec["pump"])
 	if spec.has("lift"):
-		_lift = FilmLift.attach(_level, spec["lift"])
+		_lift = FilmLift.attach(_level, spec["lift"], _level.portal(StringName(spec["portal"])))
 	for track: String in TRACKS:
 		_done[track] = 0
 		while _done[track] < (spec.get(track, []) as Array).size() and float(spec[track][_done[track]][0]) < time:
@@ -474,6 +474,8 @@ func _step(delta: float) -> void:
 	var at := _camera_at(time)
 	if _still:
 		at = Vector3(spec["still"]["at"][0] * TILE, spec["still"]["at"][1] * TILE, spec["still"]["at"][2])
+	if _lift != null:
+		at.y += _lift.drop()
 	_level.camera.drive_presentation(self, Vector2(at.x, at.y), at.z)
 	_shade.queue_redraw()
 	_slings.queue_redraw()

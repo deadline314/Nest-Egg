@@ -743,6 +743,8 @@ func _do_prop_move(step: Dictionary) -> void:
 	if duration == 0.0:
 		if step.has("to"):
 			node.position = target
+		if step.has("open") and node is StageLayers._Sprite:
+			node.openness = float(step["open"])
 		if step.has("angle") and hold == null:
 			node.rotation = float(step["angle"])
 		elif hold != null:
@@ -757,6 +759,8 @@ func _do_prop_move(step: Dictionary) -> void:
 	var trans := Tween.TRANS_LINEAR if step.get("ease", "smooth") == "linear" else Tween.TRANS_SINE
 	if step.has("to"):
 		tween.tween_property(node, "position", target, duration).set_trans(trans).set_ease(Tween.EASE_IN_OUT)
+	if step.has("open") and node is StageLayers._Sprite:
+		tween.tween_property(node, "openness", float(step["open"]), duration).set_trans(trans).set_ease(Tween.EASE_IN_OUT)
 	if step.has("angle"):
 		var angle := float(step["angle"])
 		var turning := tween.tween_property(node, "rotation", angle, duration) if hold == null else tween.tween_property(hold, "turn", hold.turn_for(angle), duration)

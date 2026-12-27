@@ -124,9 +124,9 @@ PORTALS = {
               requires='ch2_market_contact_done', locked='先去代收處問這筆代收款。'),
     'Ⅷ': dict(id='market_sc1', to=AREA('loading'), target='loading_sc1', mode=0, prompt='{interact} 走橋梯捷徑到裝卸間', style='door',
               requires='ch2_sc1_open', locked='橋梯收在上面，要從裝卸間那一側放下來。'),
-    # 榕伯攤子後面的拉門（NE-614）：把單子還給他才走得過去，直接到裝卸間，不必經過貨道。
-    '㊋': dict(id='market_banyan', to=AREA('loading'), target='loading_banyan', mode=0, prompt='{interact} 從榕伯攤子後面去裝卸間', style='door', w=28, h=56,
-              requires='ch2_slip_returned', locked='榕伯攤子後面的拉門關著。'),
+    # 榕伯的拉門（NE-614）：把單子還給他才走得過去，直接到裝卸間，不必經過貨道。開在租攤窗口右邊那面有牆的樓（NE-638）。
+    '㊋': dict(id='market_banyan', to=AREA('loading'), target='loading_banyan', mode=0, prompt='{interact} 從榕伯的拉門去裝卸間', style='door', w=28, h=56,
+              requires='ch2_slip_returned', locked='榕伯的拉門關著。'),
     '㊌': dict(id='loading_banyan', to=AREA('market'), target='market_banyan', mode=0, prompt='{interact} 回榕伯的攤子', style='door', w=28, h=56,
               requires='ch2_slip_returned', locked='拉門從另一邊關著。'),
     # 阿梨的小廚房
@@ -340,7 +340,7 @@ def _build_market_v1():
     # 榕伯的涼茶攤
     a.prop('neon_market__tea_urn', 73, dx=-4)
     a.stand(72, 'Ⓑ')
-    a.stand(77, '㊋')   # 攤子後面的拉門（NE-614）
+    a.stand(58, '㊋')   # 榕伯的拉門（NE-614）：攤子後面是貨物和捲門，門要開在牆上（NE-638）
     # 傘桶拿掉（NE-462）：傘桶是當舖門口禾的規矩，只留在當舖；中景也不再隨機撒傘架與魚車。
     # 公告屏與小販
     a.prop('neon_market__speech_screen', 90)
@@ -415,7 +415,7 @@ def _build_loading_v1():
     # 裝卸間
     a.ceiling(104, 148, 10)
     a.block(104, 104, 10, 16)
-    a.stand(108, '㊌')   # 榕伯攤子後面那扇拉門的另一頭（NE-614）
+    a.stand(108, '㊌')   # 榕伯那扇拉門的另一頭（NE-614）
     a.stand(112, 'ⓛ')
     a.prop('dock_warehouse__collection_book_stand', 112, dx=1)   # 代收簿攤開在簽收檯上（BG-41）
     a.prop('dock_warehouse__open_container', 120)
@@ -654,7 +654,7 @@ def build_market():
     # 0-1 菜攤、2-3 魚攤、4-5 收起來的南北貨攤；代收處、租攤窗口、公告屏前面排捲門拉下的攤子，不和前面的東西搶。
     a.buildings = [(0, 'street_stall', '0123', ['0123'], '0101'), (16, 'street_flat', '83', ['30'], '10'),
                    (24, 'street_stall', '45', [], '01'), (32, 'street_stall', '2301', ['2301'], '0101'), (48, 'street_stall', '45', [], '01'),
-                   (56, 'street_flat', '05', ['23'], '12'), (64, 'street_stall', '0145', ['0123'], '0101'), (80, 'street_stall', '2301', [], '0101'),
+                   (56, 'street_flat', '55', ['23'], '12'), (64, 'street_stall', '0145', ['0123'], '0101'), (80, 'street_stall', '2301', [], '0101'),
                    (96, 'street_stall', '4523', ['2301'], '0101'),
                    (112, 'street_slate', '13', ['01', '22', '01'], '01'),
                    (120, 'street_flat', '356', ['045'], '011'), (132, 'street_stall', '23', [], '01')]

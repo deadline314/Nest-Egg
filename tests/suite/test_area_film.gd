@@ -344,14 +344,25 @@ func _test_lift() -> void:
 	if film == null or film._lift == null:
 		return
 	var lift := film._lift
-	check(lift.cover() == 1.0 and not level.camera.limit_enabled, "the ride hides the level behind it")
+	var entry := level.portal(&"edge_lift")
+	check(lift.drop() > 500.0 and not level.camera.limit_enabled and entry.door_openness() == 0.0, "the ride starts far below the level, its door shut")
+	var last := lift.drop()
+	var steady := true
+	var met := false
+	var toward_sun := true
 	var highest := 0.0
 	for i in 1300:
 		await physics_frames(1)
 		if not is_instance_valid(film) or film._over:
 			break
 		highest = maxf(highest, lift._through())
+		steady = steady and lift.drop() <= last and last - lift.drop() < 12.0 and is_equal_approx(level.player._visual.position.y, lift.drop())
+		last = lift.drop()
+		toward_sun = toward_sun and level.player.facing > 0
+		met = met or (last == 0.0 and entry.door_openness() > 0.9)
 	check(highest >= 1.0, "it comes out above the clouds")
+	check(toward_sun, "she looks out at the city and the sun, never at the wall")
+	check(steady and met, "one ride all the way up: nothing jumps, and the door opens once it has stopped")
 	_check_after_ride("after the ride")
 	await end_level(level)
 	film = await _enter(EDGE, &"edge_lift")
@@ -621,7 +632,7 @@ func _far_arm_is_under(porter: HaulPorter, rider: CharacterRig) -> bool:
 
 func _check_after_ride(when: String) -> void:
 	var key := level._lighting.key_light
-	check(level.camera.limit_enabled and level.player.modulate == Color.WHITE and not level.player.gun_lowered, "%s, camera, colours and gun are back to normal" % when)
+	check(level.camera.limit_enabled and level.player.modulate == Color.WHITE and not level.player.gun_lowered and level.player._visual.position.y == 0.0 and level.player.z_index == WorldLayers.PLAYER_Z, "%s, camera, colours and gun are back to normal" % when)
 	check(not is_instance_valid(key) or key.modulate.a == 1.0, "%s, the sun of the level shines" % when)
 
 

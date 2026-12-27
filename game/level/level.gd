@@ -810,6 +810,7 @@ func _spawn_static_entities() -> void:
 		checkpoint.host = self
 		checkpoint.look_id = PhoneLine.look_id(data.resource_path, PhoneLine.cell_at(pos, _layout.tile_size))
 		checkpoint.travel_requested.connect(_on_phone_travel)
+		checkpoint.modulate = _fixture_tint()
 		_entities.add_child(checkpoint)
 	for pos in _layout.health_pickups:
 		var key := "health@%d,%d" % [int(pos.x), int(pos.y)]
@@ -932,6 +933,7 @@ func _add_spawn(spawn: Dictionary, key: String, trackable: bool) -> Node2D:
 		if node is Portal:
 			_portals[(resource as PortalData).id] = node
 			node.used.connect(_on_portal_used)
+			node.modulate = _fixture_tint()
 		if trackable:
 			_tracked[key] = node
 			var lost: int = int(_area.get("damage", {}).get(key, 0))
@@ -978,6 +980,32 @@ func _play_staged_entry(spawn: Dictionary, key: String, door_position: Vector2, 
 			entrance.arriving = false
 	if portal != null and is_instance_valid(portal):
 		portal.close_door()
+
+
+## 這一關的出入口；沒有這個 id 時回傳 null。
+func portal(id: StringName) -> Portal:
+	return _portals.get(id)
+
+
+## 天空照片上的一點（太陽）現在在世界的哪裡；這一關沒有照片天空時是 INF。
+func sun_at(uv: Vector2) -> Vector2:
+	return _background.sky_point(uv, camera.global_position.x)
+
+
+## 畫面下緣的前景剪影；鏡頭低到地面底下時（進場短片搭電梯）要先收起來，不然會橫在半空中。
+func show_foreground(on: bool) -> void:
+	_foreground.modulate.a = 1.0 if on else 0.0
+
+
+## 門和電話亭也吃這一關的光（地圖 JSON 的 fixture_tint [紅, 綠, 藍]）；沒寫就照原色。
+func _fixture_tint() -> Color:
+	var raw: Variant = data.load_layout_value("fixture_tint")
+	if raw == null:
+		return Color.WHITE
+	if not raw is Array or not AreaFilm._numbers(raw, 3):
+		push_error("[Level] %s（%s）的 fixture_tint 要三個數字，照原色畫" % [data.id, data.layout_path])
+		return Color.WHITE
+	return Color(raw[0], raw[1], raw[2])
 
 
 func _portal_at(cell: Vector2i) -> Portal:

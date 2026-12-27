@@ -5,7 +5,7 @@ static func run(s: TestSuite) -> void:
 	var hold := {"do": "prop_hold", "id": "body", "actor": "k", "hand": "front", "point": [12, 15]}
 	for step: Dictionary in [move, hold, {"do": "prop_release", "id": "body"}, {"do": "prop_visible", "id": "water", "visible": true}]:
 		s.check(CutscenePropAction.problem(step).is_empty(), "finite named prop command validates: " + step["do"])
-	for edit: Dictionary in [{"id": "../body"}, {"angle": INF}, {"time": -1}, {"time": 6}, {"wait": 1}, {"to": [0, NAN]}, {"to": [8193, 0]}, {"method": "free"}]:
+	for edit: Dictionary in [{"id": "../body"}, {"angle": INF}, {"time": -1}, {"time": 6}, {"wait": 1}, {"to": [0, NAN]}, {"to": [8193, 0]}, {"open": 1.5}, {"open": "1"}, {"method": "free"}]:
 		s.check(not CutscenePropAction.problem(move.merged(edit, true)).is_empty(), "reject malformed prop move without arbitrary node access: " + str(edit))
 	for edit: Dictionary in [{"actor": ""}, {"hand": "rear"}, {"point": [-1, 0]}, {"point": [0]}, {"point": [0, "2"]}]:
 		s.check(not CutscenePropAction.problem(hold.merged(edit, true)).is_empty(), "reject malformed prop pickup: " + str(edit))
