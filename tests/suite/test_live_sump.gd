@@ -280,6 +280,8 @@ func _test_wave() -> void:
 ## 正常血量、只送按鍵打完整場：電完全幫不上忙也打得贏，用電也打得贏。
 func _test_guns_alone() -> void:
 	var guns := await _play_through(false)
+	if not guns["won"]:   # 流彈一直把電打開時，偶爾會兩邊隔著水耗到輸（12 場 0 次，CI 遇過 1 次）；換個反應速度再打一次，連輸兩次才算打不贏
+		guns = await _play_through(false, 2)
 	check(guns["won"] and guns["shocked"] == 0, "the fight can be won with a gun alone (%s)" % guns)
 	var power := await _play_through(true)
 	check(power["won"] and power["surges"] > 0 and power["shocked"] > 0, "and with the breakers (%s)" % power)
