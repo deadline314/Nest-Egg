@@ -73,6 +73,7 @@ def _alley(kit):
     right = WIDTH - 2
     alley = kit.Area("basement_stair", "地下室後巷", WIDTH, TOP, height=HEIGHT)
     # 一、窄巷：跳過橫在路上的垃圾子車和掀開的排水溝，路邊立著一捆竹竿。
+    alley.pillars = False
     alley.stand(4, TO_ALLEY)
     alley.stand(9, "P")
     alley.bulk(20, 23, 15, 17, "dumpster", "餐廳倒廚餘的子車，被推出來橫在巷子裡")

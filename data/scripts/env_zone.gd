@@ -12,6 +12,8 @@ extends Resource
 @export_range(1, 16) var interior_scale: int = 4
 ## 室內牆面鏤空（露出夜景）的機率。
 @export_range(0.0, 1.0) var hole_chance: float = 0.22
+## 室內牆每隔一段一根工字鋼柱；磚樓裡沒有這種柱子就關掉，牆上才不會多一條直的。
+@export var pillars: bool = true
 ## 備註：這一段是什麼地方（例如「屋頂巷弄」）。
 @export var label: String = ""
 

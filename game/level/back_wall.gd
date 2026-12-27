@@ -245,7 +245,7 @@ func _draw_interior(canvas: CanvasItem, col: int, rect: Rect2) -> void:
 		canvas.draw_rect(cell, WALL_COLOR)
 		canvas.draw_rect(cell, SEAM_COLOR, false, 1.0)
 	var x := col * panel
-	if col % (PILLAR_EVERY / PANEL_TILES) == 0 and x >= rect.position.x and x < rect.end.x:
+	if (zone == null or zone.pillars) and col % (PILLAR_EVERY / PANEL_TILES) == 0 and x >= rect.position.x and x < rect.end.x:
 		_draw_pillar(canvas, Rect2(x, rect.position.y, _tile, rect.size.y))
 
 

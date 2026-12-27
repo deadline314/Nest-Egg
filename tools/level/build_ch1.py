@@ -1865,6 +1865,8 @@ def write_theme(area, theme_key):
             scale = getattr(area, 'interior_scale', None) or material_scale(wall)
             body += [f'interior = "res://art/environment/materials/{wall}_body.png"', f'interior_scale = {scale}']
         body += [f'hole_chance = {zone_holes}', f'label = "{area.name}"']
+        if not getattr(area, 'pillars', True):
+            body.append('pillars = false')
         zones.append(w.sub(body))
     # 照設計排好的樓（area.buildings，BG-114）：[(起點欄, 立面, 一樓, [二樓, 三樓, ...], 屋簷)]，每一層是一串模組編號，例如 '102'。
     buildings = []
