@@ -12,6 +12,7 @@ func run() -> void:
 	await _open_stage()
 	await _check_slot_scenes(PackedStringArray(), true)
 	await _test_cancel_and_replace()
+	await _test_scenes_do_not_mute_each_other()
 	await _test_preview_replacement()
 	await _close_stage()
 	await _test_lab_with_stage()
@@ -83,6 +84,13 @@ func _test_cancel_and_replace() -> void:
 	check(is_equal_approx(_stage.speed, SoundStage.MIN_SPEED), "the speed cannot go below the minimum")
 	_stage.speed = TEST_SPEED_UP / 3.0
 	Engine.time_scale = TEST_SPEED_UP
+
+
+## 痛呼 0.9 秒內最多一次。接著放同一個示範時要重新算，不能被上一個示範擋掉。
+func _test_scenes_do_not_mute_each_other() -> void:
+	for n in 2:
+		await _stage.run_scene("chr_player_hurt")
+		check(_stage.recorded_unique().has("hurt"), "the hurt demo is heard every time, also right after itself (%d: %s)" % [n + 1, ", ".join(_stage.recorded_unique())])
 
 
 func _test_preview_replacement() -> void:

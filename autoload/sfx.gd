@@ -646,6 +646,11 @@ func load_events() -> void:
 		_layer_keys[id] = keys
 
 
+## 忘掉每個聲音上次是什麼時候響的。音效實驗室換一段示範時用，免得被上一段擋掉。
+func forget_limits() -> void:
+	_limit_times.clear()
+
+
 ## 發聲上限（limit：{"count": 次數, "window": 秒}）：同一個事件（或事件的某一層）在 window 秒內最多響 count 次，
 ## 超過的直接略過，連續命中與霰彈多顆同時命中才不會疊成爆音。每個鍵一個固定長度的時間環，不每次配置。
 func limit_allows(key: String, limit: Variant, now: int) -> bool:

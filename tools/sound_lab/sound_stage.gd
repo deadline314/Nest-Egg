@@ -114,6 +114,7 @@ func run_action(action: String, params: Dictionary, label: String, preview: Dict
 		return false
 	recorded.clear()
 	Sfx.clear_previews()
+	Sfx.forget_limits()
 	for id: Variant in preview.keys():
 		var entry: Variant = preview[id]
 		if entry is Dictionary:
