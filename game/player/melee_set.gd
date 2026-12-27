@@ -180,6 +180,12 @@ func mark() -> String:
 	return str(_data.get("mark", ""))
 
 
+## 刀身會燒：砍開金屬的時候邊會燒紅（MeleeMark）。
+func mark_hot() -> bool:
+	_ensure_loaded()
+	return bool(_data.get("mark_hot", false))
+
+
 ## 連段一刀接一刀，不回持刀姿勢（MeleeFlow）。
 func flows() -> bool:
 	_ensure_loaded()
@@ -247,10 +253,12 @@ static func definition_problems(raw: Variant, source: String) -> PackedStringArr
 	if not raw is Dictionary or not raw.get("attacks") is Dictionary:
 		return PackedStringArray([source + "/attacks must be an object"])
 	for key: Variant in raw:
-		if not key is String or (key not in ["combo", "combo_window", "attacks", "extension", "idle_sound", "guard_sounds", "hold", "contact_span", "ready", "links", "flow", "guard", "mark"] and not key.begins_with("_")):
+		if not key is String or (key not in ["combo", "combo_window", "attacks", "extension", "idle_sound", "guard_sounds", "hold", "contact_span", "ready", "links", "flow", "guard", "mark", "mark_hot"] and not key.begins_with("_")):
 			errors.append("%s/%s unknown field" % [source, key])
 	if raw.has("mark") and (not raw["mark"] is String or not MeleeMark.KINDS.has(raw["mark"])):
 		errors.append("%s/mark must be one of %s" % [source, ", ".join(MeleeMark.KINDS)])
+	if raw.has("mark_hot") and not raw["mark_hot"] is bool:
+		errors.append(source + "/mark_hot must be true or false")
 	if raw.has("flow") and not raw["flow"] is bool:
 		errors.append(source + "/flow must be true or false")
 	if raw.has("guard_sounds"):

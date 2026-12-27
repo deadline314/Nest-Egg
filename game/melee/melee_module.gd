@@ -907,7 +907,9 @@ func hit_pass() -> void:
 				MeleeFx.crack(shown, direction(def), color_of(def))
 			var cloth := struck.skin_color(info) if struck != null and surface == HitFeedback.CLOTH else HitFeedback.PLAIN_CLOTH
 			if marks:
-				MeleeMark.leave(set_in_use.mark(), struck, entered, held_direction(def), direction(def), surface, color_of(def), cloth)
+				# 傷口照刀揮過去的方向；直直刺進去的沒有揮，用刀身的方向
+				var swept := held_direction(def) if info.swing == 0.0 else Vector2(signf(direction(def).x) * 0.8, info.swing * 0.6)
+				MeleeMark.leave(set_in_use.mark(), struck, entered, swept, direction(def), surface, color_of(def), cloth, set_in_use.mark_hot())
 			HitFeedback.play(surface, shown, Vector2(-host.facing, -0.2), Palette.CYAN, {"weak": info.weak_hit, "quiet_db": MATERIAL_UNDER_MELEE_DB, "cloth": cloth, "inside": Spatter.color_in(struck, info.bone), "own_sparks": marks})
 	if landed_now and not feedback_done:
 		feedback_done = true

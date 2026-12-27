@@ -1133,22 +1133,58 @@ func _test_weapon_marks() -> void:
 	var chest := guard.rig.bone(&"chest").global_position
 	var at := guard.hurtbox.closest_point(chest + Vector2(-30.0, -4.0))
 	var chips := Fx.sprites().alive_count()
-	for kind in ["through", "dust"]:
+	for kind in ["dust"]:
 		MeleeMark.leave(kind, guard, at, Vector2.RIGHT, Vector2.RIGHT, &"cloth", Color.ORANGE, Color.GRAY)
-	check(_marks(guard).is_empty() and Fx.sprites().alive_count() > chips, "chips and dust fly off without a mark on the body")
-	for kind in ["cut", "dots", "welt"]:
+	check(_marks(guard).is_empty() and Fx.sprites().alive_count() > chips, "dust flies off without a mark on the body")
+	for kind in ["cut", "dots", "welt", "through"]:
 		MeleeMark.leave(kind, guard, at, Vector2.RIGHT, Vector2.RIGHT, &"cloth", Color.ORANGE, Color.GRAY)
 		var mark: MeleeMark = _marks(guard).back()
 		var outside := 0
-		for shape in mark._shapes:
+		for shape in mark.opening():
 			for point in shape:
-				outside += 0 if guard.hurtbox.closest_point(mark.global_transform * point).distance_to(mark.global_transform * point) < 1.5 else 1
+				outside += 0 if guard.hurtbox.closest_point(point).distance_to(point) < 1.5 else 1
 		check(outside == 0, "the %s stays on the body (%d points off)" % [kind, outside])
 	for i in MeleeMark.MOST + 3:
 		MeleeMark.leave("cut", guard, at, Vector2.RIGHT, Vector2.RIGHT, &"cloth", Color.ORANGE, Color.GRAY)
 	await frames(2)
 	check(_marks(guard).size() == MeleeMark.MOST, "old marks make room for new ones (%d)" % _marks(guard).size())
+	await _test_bleeding(guard, at)
 	await end_level(level)
+
+
+## 傷口：護甲沒打穿不流；布的傷口會流血並滴在地上；血關掉就只剩裂口；只有會燒的刀砍金屬才燒紅。
+func _test_bleeding(guard: Enemy, at: Vector2) -> void:
+	for old in _marks(guard):
+		old.free()
+	var heavy := spawn("res://data/enemies/heavy_gunner.tres", 28.0)
+	heavy.facing = -1
+	await physics_frames(10)
+	var plated := heavy.hurtbox.closest_point(heavy.rig.bone(&"chest").global_position + Vector2(-40.0, 0.0))
+	MeleeMark.leave("cut", heavy, plated, Vector2(0.8, 0.6), Vector2.RIGHT, &"armor", Color.ORANGE, Color.GRAY, true)
+	var plate: MeleeMark = _marks(heavy).back()
+	check(plate._ember != null and not plate._bleeds(), "a burning blade leaves a hot dry crack in armour that still holds")
+	heavy.queue_free()
+	guard = spawn("res://data/enemies/sweeper.tres", 24.0)
+	guard.health.setup(99, 0.0)
+	guard.facing = -1
+	await physics_frames(10)
+	at = guard.hurtbox.closest_point(guard.rig.bone(&"chest").global_position + Vector2(-30.0, 0.0))
+	MeleeMark.leave("cut", guard, at, Vector2(0.8, 0.6), Vector2.RIGHT, &"cloth", Color.ORANGE, Color.GRAY, true)
+	var cut: MeleeMark = _marks(guard).back()
+	check(cut._ember == null and cut._bleeds(), "the same blade does not make cloth glow, and the cut bleeds")
+	var calm := cut._wanted_flow()
+	guard.health.current = 10
+	check(cut._wanted_flow() > calm, "it runs harder when little health is left")
+	Fx.spatter()._life.fill(0.0)
+	var most := 0
+	for i in 240:
+		await physics_frames(1)
+		most = maxi(most, Fx.spatter().flying())
+	check(is_instance_valid(cut) and most > 0, "after two seconds it drips on the ground and the cut stays (%d drops)" % most)
+	Settings.set_value(Settings.DISPLAY_SECTION, "blood", false)
+	await frames(2)
+	check(not cut._bled, "with blood turned off only the torn cloth is left")
+	Settings.set_value(Settings.DISPLAY_SECTION, "blood", true)
 
 
 func _marks(enemy: Enemy) -> Array[Node]:

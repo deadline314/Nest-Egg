@@ -163,6 +163,22 @@ func closest_point(point: Vector2, within := INF) -> Vector2:
 	return best
 
 
+## 現在看得見的每一片圖：{bone, layer 畫在第幾層, shapes 世界座標的多邊形, box 外框}，由前往後排；要連問很多點時先拿這份，不用每一點重算。
+func faces() -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	for part in _parts:
+		if part.node == null or not part.node.is_visible_in_tree():
+			continue
+		var shapes := part.world()
+		var box := Rect2()
+		for shape in shapes:
+			for point in shape:
+				box = Rect2(point, Vector2.ZERO) if box == Rect2() else box.expand(point)
+		result.push_front({"bone": part.bone, "layer": part.node.z_index, "shapes": shapes, "box": box})
+	result.sort_custom(func(one: Dictionary, other: Dictionary) -> bool: return one["layer"] > other["layer"])
+	return result
+
+
 ## 離 point 最近的是哪一片圖、在那張圖上的哪裡：{node, pixel, color, also}（color 是那片圖的平均色，also 是疊在同一處的其他圖）；bone 有寫就只找掛在那根骨頭上的。沒有是空的。
 func skin_at(point: Vector2, bone: StringName = &"") -> Dictionary:
 	var nearest: Part

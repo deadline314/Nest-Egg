@@ -12,12 +12,17 @@ static func of(hurtbox: Hurtbox, info: DamageInfo) -> StringName:
 	var enemy := hurtbox.root().get_parent() as Enemy
 	if enemy == null or hurtbox != enemy.hurtbox and hurtbox.hit_material != &"":
 		return hurtbox.material_id()
-	var skin := _skin(enemy.data.rig_skin)
-	if skin.is_empty():
-		return MACHINE if enemy.data.hit_material == &"metal" else enemy.data.hit_material
 	var bone := String(info.bone if info.bone != &"" else info.part)
 	if bone.is_empty() and enemy.hurtbox.outline != null and info.contact_point.is_finite():
 		bone = String(enemy.hurtbox.outline.bone_at(info.contact_point))
+	return on_bone(enemy, bone)
+
+
+## 這個敵人這根骨頭外面是什麼做的。
+static func on_bone(enemy: Enemy, bone: String) -> StringName:
+	var skin := _skin(enemy.data.rig_skin)
+	if skin.is_empty():
+		return MACHINE if enemy.data.hit_material == &"metal" else enemy.data.hit_material
 	var result := str(skin.get("default", enemy.data.hit_material))
 	var longest := 0
 	var bones: Dictionary = skin.get("bones", {})

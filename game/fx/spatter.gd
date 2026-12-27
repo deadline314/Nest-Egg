@@ -108,6 +108,19 @@ static func fluid_of(enemy: EnemyData, bone := &"") -> String:
 	return str(own)
 
 
+## 這個敵人這裡被砍開會流什麼（傷口用）；護甲還沒打穿、裡面沒有東西就是空的。
+static func leaks(enemy: Enemy, bone: StringName, surface: StringName) -> Dictionary:
+	if surface == &"armor" and enemy.health.ratio() > ARMOR_HOLDS:
+		return {}
+	return _fluids.get(fluid_of(enemy.data, bone), {})
+
+
+## 從傷口滴下來的一滴：一定夠大，落地留得下痕跡。
+func drip(at: Vector2, velocity: Vector2, fluid: Dictionary) -> void:
+	_throw(at, velocity, fluid)
+	_size[posmod(_next - 1, DROPS)] = randf_range(LEAVES_MARK, lerpf(LEAVES_MARK, DROP_SIZE.y, 0.5))
+
+
 ## 傷口冒出來的那一小團霧是什麼顏色：和裡面流的一樣。
 static func color_in(enemy: Enemy, bone: StringName) -> Color:
 	var fluid: Dictionary = _fluids.get(fluid_of(enemy.data, bone), {}) if enemy != null else {}
