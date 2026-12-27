@@ -1,17 +1,20 @@
 extends Node
 ## 開發工具：所有場景人物與敵人站著、走路、拿東西時，手肘有沒有從背後露出來（NE-695）。過場由 reach_survey 量。
 ##   godot --headless --path . res://tools/scene_motion/elbow_survey.tscn -- [--only=vig,ch2_vig] [--top=20]
-## 每一項印最差的一格；超過的印 ELBOW_OUT，最後一行印 ELBOW_SURVEY_DONE。
+## 另外量遠側的手：手掌露出來、前臂卻被身體擋住（NE-530），印成 loose；走路多印整個週期有幾成的格子這樣（share）。--walk 只量空手走路。
+## 每一項印最差的一格；超過的印 ELBOW_OUT；站著、拿東西時遠側的手只露出手掌的另外列成 LOOSE_HAND（不算超過），最後一行印 ELBOW_SURVEY_DONE。
 
 const DT := 1.0 / 30.0
 const SETTLE := 12
 const WALK := 56.0
+const LOOSE_SHARE := 0.22  ## 走路時手從身體後面出來、收回去的那一下，手掌一定比前臂早一點露出來；整個週期最多這麼多格
 ## 抱在胸前、遞到前面、端在肚子前：相對遠側肩膀、手臂全長的倍數（往前、往下）。
 const HOLDS := {"hug": Vector2(0.7, 0.45), "offer": Vector2(0.88, 0.2), "tray": Vector2(0.7, 0.68)}
 
 var _stage := Node2D.new()
 var _only := PackedStringArray()
 var _rows: Array[Dictionary] = []
+var _loose: PackedStringArray = []
 
 
 func _ready() -> void:
@@ -22,17 +25,23 @@ func _ready() -> void:
 			_only = arg.trim_prefix("--only=").split(",", false)
 		elif arg.begins_with("--top="):
 			top = int(arg.trim_prefix("--top="))
+	var walk_only := OS.get_cmdline_user_args().has("--walk")
 	var kinds := {}
 	for data in _all("res://data/npcs") as Array[Resource]:
 		var npc := data as NpcData
 		if npc == null or npc.rig_id == "" or RigLibrary.character(npc.rig_id).is_empty():
 			continue
 		kinds[npc.rig_id] = true
-		if _wanted(npc.id, npc.rig_id):
+		if not walk_only and _wanted(npc.id, npc.rig_id):
 			_survey_npc(npc)
 	for kind: String in kinds:
 		if _wanted(kind, kind):
-			_survey_holds(kind)
+			_survey_walk(kind)
+			if not walk_only:
+				_survey_holds(kind)
+	if walk_only:
+		_finish(top)
+		return
 	if _wanted("ch2_vig", "vig"):   # 收帳人抱著帳本、翻帳本
 		for facing: int in [1, -1]:
 			_survey_hold("vig", "ledger facing %d" % facing, CollectorRound.TUCK_HAND, CollectorRound.TUCK_ANGLE, "chest", facing)
@@ -43,6 +52,10 @@ func _ready() -> void:
 		var enemy := data as EnemyData
 		if enemy != null and enemy.rig_skin != "" and _wanted(enemy.id, enemy.rig_skin):
 			_survey_enemy(enemy)
+	_finish(top)
+
+
+func _finish(top: int) -> void:
 	_rows.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a["out"] > b["out"])
 	var over := 0
 	for i in _rows.size():
@@ -50,6 +63,8 @@ func _ready() -> void:
 		over += int(row["out"] > 0.0)
 		if row["out"] > 0.0 or i < top:
 			print("%s %s %s %s %.2f" % ["ELBOW_OUT" if row["out"] > 0.0 else "ELBOW", row["who"], row["what"], row["side"], row["out"]])
+	for line in _loose:
+		print(line)
 	print("ELBOW_SURVEY_DONE cases=%d over=%d" % [_rows.size(), over])
 	get_tree().quit()
 
@@ -80,14 +95,26 @@ func _note(rig: CharacterRig, who: String, what: String, worst: Dictionary) -> v
 		worst[side] = maxf(worst.get(side, -INF), ElbowChecks.excess(rig, side))
 	worst["shoulder"] = maxf(worst.get("shoulder", -INF), ElbowChecks.shoulder_out(rig))
 	worst["cloth"] = maxf(worst.get("cloth", -INF), ElbowChecks.cloth_out(rig))
+	var loose := ElbowChecks.loose_hand(rig)
+	worst["frames"] = int(worst.get("frames", 0)) + 1
+	worst["loose_frames"] = int(worst.get("loose_frames", 0)) + int(loose > 0.0)
+	worst["loose"] = maxf(worst.get("loose", -INF), loose)
 	worst["who"] = who
 	worst["what"] = what
 
 
 func _keep(worst: Dictionary) -> void:
+	var walking := str(worst["what"]) == "walk"   # 空手走路；拿著東西走照拿東西的規則
 	for side: StringName in [&"front", &"back", &"shoulder", &"cloth"]:
+		if walking and side == &"back":
+			continue   # 走路時手肘本來就會擺到身體後面
 		if is_finite(worst.get(side, -INF)):
 			_rows.append({"who": worst["who"], "what": worst["what"], "side": side, "out": worst[side]})
+	var share := float(worst.get("loose_frames", 0)) / float(worst["frames"])
+	if walking:
+		_rows.append({"who": worst["who"], "what": "%s share %.2f" % [worst["what"], share], "side": &"loose", "out": share - LOOSE_SHARE})
+	elif share > 0.0:
+		_loose.append("LOOSE_HAND %s %s %.2f" % [worst["who"], worst["what"], share])
 
 
 ## 站好（或走一段），量每一格。
@@ -120,6 +147,14 @@ func _survey_npc(npc: NpcData) -> void:
 		if not rest.follows_hand:
 			actor.set_hand_target(rest.reach_step())
 	_run(actor, npc.id, "%s %s%s" % [npc.pose, npc.loop, " held" if not npc.hand_rests.is_empty() else ""], 3.0)
+	actor.free()
+
+
+## 空手走路，走滿兩個週期以上。
+func _survey_walk(kind: String) -> void:
+	var actor := _actor(kind)
+	actor.pose = &"walk"
+	_run(actor, kind, "walk", 2.5, WALK)
 	actor.free()
 
 

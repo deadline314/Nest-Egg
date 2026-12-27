@@ -7958,7 +7958,7 @@
     },
     {
      "do": "wait",
-     "time": 0.45
+     "time": 0.7
     },
     {
      "do": "pose",
@@ -8191,7 +8191,7 @@
      "do": "move",
      "id": "rin",
      "to": [
-      374.0,
+      393.0,
       292
      ],
      "time": 1.6,
@@ -8205,9 +8205,60 @@
     {
      "do": "pose",
      "id": "rin",
+     "pose": "kneel",
+     "pose_reason": "要跪到老K跟前，先單膝著地、一手撐著膝蓋。",
+     "pose_support": "一腳踩著、一膝跪在店裡的地板上。"
+    },
+    {
+     "do": "wait",
+     "time": 0.5
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      383.0,
+      255.0
+     ],
+     "time": 0.4,
+     "wait": true,
+     "angle": 2.45,
+     "contact": [
+      73,
+      40
+     ]
+    },
+    {
+     "do": "wait",
+     "time": 0.25
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "release": true,
+     "time": 0.6,
+     "wait": false
+    },
+    {
+     "do": "pose",
+     "id": "rin",
      "pose": "kneel_both",
      "pose_reason": "跪到老K跟前，看著他。",
      "pose_support": "兩膝與腳背在店裡的地板上，臀部坐在腳跟上。"
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
+      391.0,
+      274.0
+     ],
+     "angle": 2.45,
+     "time": 0.8,
+     "wait": false
     },
     {
      "do": "wait",
@@ -8218,8 +8269,8 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      343.0,
-      257.0
+      347.0,
+      258.5
      ],
      "time": 0.5,
      "wait": true,
@@ -8312,7 +8363,7 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      374.0,
+      393.0,
       292
      ],
      "facing": -1,
@@ -8327,10 +8378,22 @@
     {
      "do": "reach",
      "id": "rin",
+     "hand": "back",
+     "to": [
+      391.0,
+      274.0
+     ],
+     "angle": 2.45,
+     "time": 0.0,
+     "wait": false
+    },
+    {
+     "do": "reach",
+     "id": "rin",
      "hand": "front",
      "to": [
-      343.0,
-      257.0
+      347.0,
+      258.5
      ],
      "time": 0.0,
      "wait": true,
@@ -10628,7 +10691,7 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      374.0,
+      393.0,
       292
      ],
      "facing": -1,
@@ -10640,6 +10703,18 @@
      "pose": "kneel_both",
      "pose_reason": "跪到老K跟前，幫他蓋外套。",
      "pose_support": "兩膝與腳背在店裡的地板上，臀部坐在腳跟上。"
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
+      391.0,
+      274.0
+     ],
+     "angle": 2.45,
+     "time": 0.0,
+     "wait": false
     },
     {
      "do": "prop_visible",
@@ -11140,7 +11215,7 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      374.0,
+      393.0,
       292
      ],
      "facing": -1,
@@ -11152,6 +11227,18 @@
      "pose": "kneel_both",
      "pose_reason": "跪到老K跟前，幫他蓋外套。",
      "pose_support": "兩膝與腳背在店裡的地板上，臀部坐在腳跟上。"
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "back",
+     "to": [
+      391.0,
+      274.0
+     ],
+     "angle": 2.45,
+     "time": 0.0,
+     "wait": false
     },
     {
      "do": "prop_visible",
@@ -11264,8 +11351,8 @@
      "id": "rin",
      "hand": "front",
      "to": [
-      343.0,
-      257.0
+      347.0,
+      258.5
      ],
      "time": 0.8,
      "wait": true,

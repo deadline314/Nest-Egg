@@ -10,7 +10,7 @@
     "closed_texture": "head_closed",
     "timing": {}
   },
-  "description": "老 K 洗完澡換上的乾衣（NE-570）。骨架、頭、腿、靴子和手都是老 K 原本的；由 art_src/characters/old_k_robe/build.py 產生。",
+  "description": "老 K 洗完澡換上的乾衣（NE-570）。骨架、頭和手是老 K 原本的，袍子底下是光著的小腿和舊拖鞋（NE-530）；由 art_src/characters/old_k_robe/build.py 產生。",
   "textures": {
     "pelvis": {
       "file": "parts/pelvis.png",
@@ -46,10 +46,11 @@
         35.59,
         183.72
       ],
+      "touched_up": true,
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
     "leg_upper": {
-      "file": "../old_k/parts/leg_upper.png",
+      "file": "parts/leg_upper.png",
       "size": [
         180,
         338
@@ -58,52 +59,33 @@
         87.34,
         73.29
       ],
-      "joint_edges": [
-        -3.17,
-        -2.98,
-        -3.38,
-        -3.36,
-        -3.15,
-        -3.14,
-        -3.2
-      ],
       "leg_trimmed": true,
       "hip_fitted": true,
-      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+      "note": "老 K 的大腿換成袍子的布色"
     },
     "leg_lower": {
-      "file": "../old_k/parts/leg_lower.png",
+      "file": "parts/leg_lower.png",
       "size": [
-        142,
-        218
+        124,
+        288
       ],
       "pivot": [
-        68.92,
-        10.17
+        62.0,
+        20.0
       ],
-      "joint_edges": [
-        -3.17,
-        -2.98,
-        -3.38,
-        -3.36,
-        -3.15,
-        -3.14,
-        -3.2
-      ],
-      "leg_trimmed": true,
-      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+      "note": "art_src/characters/old_k_robe/bare_leg.py"
     },
     "foot": {
-      "file": "../old_k/parts/foot.png",
+      "file": "parts/foot.png",
       "size": [
-        165,
-        133
+        172,
+        112
       ],
       "pivot": [
-        45.93,
-        55.61
+        48.0,
+        34.0
       ],
-      "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+      "note": "art_src/characters/old_k_robe/bare_leg.py"
     },
     "arm_upper": {
       "file": "parts/arm_upper.png",
@@ -163,6 +145,7 @@
         35.59,
         183.72
       ],
+      "touched_up": true,
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
     "head_closed": {
@@ -175,7 +158,58 @@
         35.59,
         183.72
       ],
+      "touched_up": true,
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
+    },
+    "coat_tail_sit": {
+      "file": "../old_k/parts/coat_tail_sit.png",
+      "size": [
+        286,
+        429
+      ],
+      "pivot": [
+        93.06,
+        116.77
+      ],
+      "note": "tools/comfyui/pose_redraw.py"
+    },
+    "coat_tail_crouch": {
+      "file": "../old_k/parts/coat_tail_crouch.png",
+      "size": [
+        468,
+        401
+      ],
+      "pivot": [
+        250.06,
+        122.77
+      ],
+      "note": "tools/comfyui/pose_redraw.py"
+    },
+    "hand_pinch": {
+      "file": "../old_k/parts/hand_pinch.png",
+      "size": [
+        468,
+        231
+      ],
+      "pivot": [
+        34.0,
+        128.0
+      ],
+      "texture_scale": 0.0128,
+      "note": "art_src/characters/pinch_hand/build.py"
+    },
+    "hand_pinch_thumb": {
+      "file": "../old_k/parts/hand_pinch_thumb.png",
+      "size": [
+        468,
+        231
+      ],
+      "pivot": [
+        34.0,
+        128.0
+      ],
+      "texture_scale": 0.0128,
+      "note": "art_src/characters/pinch_hand/build.py"
     },
     "coat_tail_slump": {
       "file": "parts/coat_tail_slump.png",
@@ -229,28 +263,28 @@
       "texture": "leg_upper",
       "bone": "leg_back_upper",
       "z": -5,
-      "tint": 1.116
+      "tint": 0.62
     },
     {
       "name": "leg_back_lower",
       "texture": "leg_lower",
       "bone": "leg_back_lower",
       "z": -5,
-      "tint": 1.116
+      "tint": 0.62
     },
     {
       "name": "foot_back",
       "texture": "foot",
       "bone": "foot_back",
       "z": -5,
-      "tint": 1.116
+      "tint": 0.62
     },
     {
       "name": "leg_front_upper",
       "texture": "leg_upper",
       "bone": "leg_front_upper",
       "z": -1,
-      "tint": 1.8
+      "tint": 1.0
     },
     {
       "name": "pelvis",
@@ -269,14 +303,14 @@
       "texture": "leg_lower",
       "bone": "leg_front_lower",
       "z": 3,
-      "tint": 1.8
+      "tint": 1.0
     },
     {
       "name": "foot_front",
       "texture": "foot",
       "bone": "foot_front",
       "z": 3,
-      "tint": 1.8
+      "tint": 1.0
     },
     {
       "name": "coat_tail",
@@ -296,7 +330,23 @@
       "name": "hand_front",
       "texture": "hand",
       "bone": "hand_front",
-      "z": 7
+      "z": 7,
+      "grip_texture": "hand",
+      "grip_offset": [
+        0.0,
+        0.0
+      ],
+      "grip_shapes": {
+        "pinch": {
+          "texture": "hand_pinch",
+          "over": "hand_pinch_thumb",
+          "offset": [
+            3.059,
+            -0.461
+          ],
+          "bend": 60
+        }
+      }
     },
     {
       "name": "arm_front_upper",

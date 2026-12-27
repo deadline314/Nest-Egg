@@ -15,7 +15,12 @@ const VESTS: Array[String] = ["vig"]  ## 穿背心、袖窿裡墊了袖子布料
 const CLOTH_LIMIT := 0.3  ## 袖窿的布料可以露出幾點（三點以下是手臂外框的鋸齒）
 const CLOTH_STEP := 3     ## 每幾個貼圖像素看一點
 const SAME_CLOTH := 0.3   ## 三個顏色加起來差這麼多以內算同一塊布
+const HAND_SHOWN := 0.3   ## 遠側的手掌露出這麼多才算看得到（NE-530）
+const FOREARM_LEAST := 1.0 / 3.0  ## 看得到手掌時，前臂至少要露出這麼多，手才接得回身體
+const ARM_STEP := 6       ## 遠側的手和前臂每幾個貼圖像素看一點
+const COVERS: Array[StringName] = [&"chest", &"hip", &"coat_1", &"coat_2", &"leg_front_upper"]  ## 會蓋住遠側手臂的部位；近側手臂只是擦過，不算
 
+static var _arms := {}  # 外觀 → {covers: [{bone, image, pivot}], hand/arm: 不透明的點（相對關節）, scale}
 static var _shapes := {}  # 外觀 → {rows: 每一像素高的背部邊緣 x（相對腰關節）, top, sleeve: 遠側兩節手臂在手肘附近的邊緣（骨頭 → 相對關節的點）}
 
 
@@ -68,6 +73,64 @@ static func shoulder_out(rig: CharacterRig) -> float:
 		var at := place * point
 		out = maxf(out, at.x - fronts[clampi(floori(at.y - float(shape["top"])), 0, fronts.size() - 1)])
 	return out / float(shape["length"]) - SHOULDER_LIMIT
+
+
+## 遠側的手掌和前臂各露出幾成（x 手掌、y 前臂）；沒有這些零件時是 (0, 1)。
+static func far_arm_shown(rig: CharacterRig) -> Vector2:
+	var art := _arm_art(rig.skin_id)
+	if not rig.has_bone(&"hand_back") or art["hand"].is_empty() or art["arm"].is_empty():
+		return Vector2(0.0, 1.0)
+	return Vector2(_shown(rig, art, &"hand_back", art["hand"]), _shown(rig, art, &"arm_back_lower", art["arm"]))
+
+
+## 手掌露出來、前臂卻少露多少（正的＝看起來是一隻手飄在外面）；看不到手掌時是 -INF。
+static func loose_hand(rig: CharacterRig) -> float:
+	var shown := far_arm_shown(rig)
+	return FOREARM_LEAST - shown.y if shown.x >= HAND_SHOWN else -INF
+
+
+static func _shown(rig: CharacterRig, art: Dictionary, bone: StringName, points: PackedVector2Array) -> float:
+	var clear := points.size()
+	var place := rig.bone(bone).global_transform
+	var covers: Array = art["covers"].map(func(cover: Dictionary) -> Transform2D: return rig.bone(cover["bone"]).global_transform.affine_inverse() * place)
+	for point in points:
+		for i in covers.size():
+			var cover: Dictionary = art["covers"][i]
+			var image: Image = cover["image"]
+			var pixel := Vector2i(((covers[i] as Transform2D) * point / float(art["scale"]) + (cover["pivot"] as Vector2)).floor())
+			if Rect2i(Vector2i.ZERO, image.get_size()).has_point(pixel) and image.get_pixelv(pixel).a >= SOLID:
+				clear -= 1
+				break
+	return float(clear) / points.size()
+
+
+static func _arm_art(skin_id: String) -> Dictionary:
+	if _arms.has(skin_id):
+		return _arms[skin_id]
+	var skin := RigLibrary.character(skin_id)
+	var scale := float(skin["texture_scale"])
+	var art := {"covers": [], "hand": PackedVector2Array(), "arm": PackedVector2Array(), "scale": scale}
+	_arms[skin_id] = art
+	for part: Dictionary in skin["parts"]:
+		var bone := StringName(part["bone"])
+		var slot := "hand" if bone == &"hand_back" else "arm" if bone == &"arm_back_lower" else ""
+		var texture: Dictionary = skin["textures"].get(part["texture"], {})
+		if texture.is_empty() or (slot == "" and bone not in COVERS) or (slot != "" and not art[slot].is_empty()):
+			continue
+		var image := Image.load_from_file(ProjectSettings.globalize_path(RigLibrary.character_dir(skin_id).path_join(str(texture["file"]))))
+		if image == null:
+			continue
+		var pivot := RigLibrary.vec2(texture["pivot"])
+		if slot == "":
+			art["covers"].append({"bone": bone, "image": image, "pivot": pivot})
+			continue
+		var points := PackedVector2Array()
+		for y in range(0, image.get_height(), ARM_STEP):
+			for x in range(0, image.get_width(), ARM_STEP):
+				if image.get_pixel(x, y).a >= SOLID:
+					points.append((Vector2(x, y) - pivot) * scale)
+		art[slot] = points
+	return art
 
 
 ## 軀幹上補袖窿用的袖子布料，有多少露在近側手臂的後面（每十點一點，正的＝露出來，已經扣掉容許值）；沒有這塊布料時是 -INF。

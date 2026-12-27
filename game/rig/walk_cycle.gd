@@ -9,9 +9,13 @@ extends RefCounted
 
 const DEFAULTS := {"stride": 1.6, "speed_at": 1.55, "stride_exp": 0.5, "stride_range": [0.7, 2.1], "max_speed": 2.9,
 	"duty": 0.6, "front": 0.42, "reach": 0.985, "lift": 0.035, "heel": -0.35, "toe_off": 0.5,
-	"flat_from": 0.1, "toe_until": 0.4, "toe_long": 0.0, "ball": 0.22, "pelvis": 0.035, "shoulder": 0.05, "lean": 0.03, "arm": 0.34, "elbow": 0.22,
-	"nod": 0.024, "head_keep": 0.6, "twist": 1.4, "open": 0.6, "carry_stride": 0.2, "carry_swing": 0.07, "carry_elbow": 0.27, "carry_forward": 0.1, "bob": 0.6,
+	"flat_from": 0.1, "toe_until": 0.4, "toe_long": 0.0, "ball": 0.22, "pelvis": 0.05, "shoulder": 0.05, "lean": 0.03, "arm": 0.34, "elbow": 0.28,
+	"nod": 0.03, "head_keep": 0.6, "head_late": 0.7, "twist": 1.8, "open": 0.6, "carry_stride": 0.2, "carry_swing": 0.07, "carry_elbow": 0.27, "carry_forward": 0.1, "bob": 0.6,
+	"far_front": [0.05, 0.2], "far_back": [0.0, 0.0],
 	"brisk": [1.5, 2.6], "brisk_duty": 0.55, "fastest": 2.2}
+
+## far_front／far_back：遠側的手擺到最前面、最後面時，肩膀往前送多少（腰到頸根的比例）、上臂再往前多少弧度。
+## 往前擺看得到整段前臂，往後擺整隻藏在身體後面（NE-530）。
 
 ## 步子在腿長的這兩個倍數之間，蹬地從 toe_off 變成 toe_long（0＝不變）：步子大又不抬腳跟，身體每一步都會往下掉。
 const LONG_STEP := Vector2(2.08, 2.32)

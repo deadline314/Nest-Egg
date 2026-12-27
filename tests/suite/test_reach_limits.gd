@@ -13,6 +13,7 @@ func run() -> void:
 	_test_arm_limits()
 	_test_elbow_behind()
 	_test_armhole_cloth()
+	_test_loose_hand()
 	var people := _survey([], ELBOWS)   # 場景人物與敵人站、走、拿東西時手肘不從背後露出來（NE-695）
 	check(people["reaches"] > 500, "every person and enemy stands, walks and holds something (%d cases)" % people["reaches"])
 	for line: String in people["over"]:
@@ -85,6 +86,35 @@ func _test_armhole_cloth() -> void:
 	var out := ElbowChecks.cloth_out(rig)
 	check(is_finite(kept) and kept <= 0.0 and out > 0.0, "the arm hides the cloth inside the vest's armhole, and cloth left showing is reported (%.2f, %.2f)" % [kept, out])
 	rig.free()
+
+
+## 遠側的手露出來時前臂要接得回身體（NE-530）：阿梨走路、收帳人抱帳本都做得到；帳本往胸口收 4 像素，前臂就藏到身體後面，要抓得到。
+func _test_loose_hand() -> void:
+	var walk := _loose_share("ali", Vector2.INF)
+	check(walk < 0.2, "a far hand that swings forward shows its forearm (%.2f of the steps without)" % walk)
+	var book := _loose_share("vig", CollectorRound.TUCK_HAND)
+	var pulled := _loose_share("vig", CollectorRound.TUCK_HAND - Vector2(4.0, 0.0))
+	check(book == 0.0 and pulled > 0.5, "the ledger rests on a hand whose forearm shows, and a hand alone in front of the chest is reported (%.2f, %.2f of the steps)" % [book, pulled])
+
+
+## 走路時有幾成的格子只看得到手掌；hold 是遠側的手放在胸口哪裡（INF＝空手）。
+func _loose_share(kind: String, hold: Vector2) -> float:
+	var stage := Node2D.new()   # 手的目標從舞台座標換算，演員要站在一個 2D 節點下
+	var actor := CutsceneActor.new()
+	runner.add_child(stage)
+	stage.add_child(actor)
+	actor.set_process(false)
+	actor.setup(StringName(kind), kind, "", 1.0, "")
+	if hold.is_finite():
+		actor.set_hand_target({"hand": "back", "space": "chest", "to": [hold.x, hold.y], "angle": CollectorRound.TUCK_ANGLE, "time": 0.0})
+	actor.pose = &"walk"
+	var floating := 0
+	for i in 90:
+		actor.position.x += 56.0 / 30.0
+		actor._process(1.0 / 30.0)
+		floating += int(i >= 30 and ElbowChecks.loose_hand(actor.rig) > 0.0)
+	stage.free()
+	return floating / 60.0
 
 
 ## 手的目標掃過身體前後與頭附近：擺出來的手臂，手肘不高過下巴、前臂不橫過臉；夠得到又合理的地方照樣碰得到。

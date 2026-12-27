@@ -165,6 +165,7 @@ var _balance_limit := 0.0
 var _balance_gain := 0.85
 var _leg_turn := 0.0  ## 現在兩腿根部前後錯開多少
 var _balance_x := 0.0
+var _weight := Vector3.ZERO  ## 起步停下的重心：速度快慢兩種追法（走路速度的倍數），z 是頭跟上的那一份
 var _hands: Dictionary = {}
 var _own_feet: Dictionary = {}  ## 這個人坐著時兩隻腳習慣放哪裡（npc.body.feet，格式同姿勢資料的 feet.x）
 var _wrist_limit := PI  ## 手腕最多彎多少（弧度）
@@ -229,6 +230,11 @@ const STEP_LIFT := 0.12
 ## 彎背低頭每秒追上多少；彎的那一份有多少在背的上半段。
 const BOW_SPEED := 3.0
 const BOW_HIGH := 0.65
+## 起步與停下的重心：身體先往要去的方向傾、停下時多往後坐一點，頭晚一點才跟上（NE-530）。
+const WEIGHT_FAST := 13.0  ## 每秒追上多少：身體感覺到速度變了
+const WEIGHT_SLOW := 4.5  ## 重心跟上來
+const WEIGHT_HEAD := 7.0  ## 頭跟上身體
+const WEIGHT_LEAN := 0.2  ## 從站著變成一般走路速度時，上身最多傾多少（弧度的倍率）
 const FIST_TIME := 0.12  ## 握起來時手腕轉直要多久
 
 
@@ -297,10 +303,15 @@ func _body_pose(delta: float, input: RigInput, v: Vector2, aim_angle: float) -> 
 	_bow = _bow.lerp(input.npc_bow, 1.0 - exp(-BOW_SPEED * delta))
 	if not _use_npc:
 		_show_pose_parts(&"")
-		return super._body_pose(delta, input, v, aim_angle) if _body == null else _moving_pose(delta, input, v, aim_angle)
+		if _body == null:
+			return super._body_pose(delta, input, v, aim_angle)
+		var moving := _moving_pose(delta, input, v, aim_angle)
+		_shift_weight(moving, delta, v.x, input)
+		return moving
 	_walking = false
 	var pose := _posture_pose(delta, input)
 	if _body != null:
+		_shift_weight(pose, delta, v.x, input)
 		pose[&"_hip_x"] = float(pose.get(&"_hip_x", 0.0)) + _balance_x
 		_body.split_spine(pose, _pose_before, _pose_now, posture_progress())
 		if _lie_w <= 0.0:
@@ -311,6 +322,19 @@ func _body_pose(delta: float, input: RigInput, v: Vector2, aim_angle: float) -> 
 		_skip_apply = _lie_w <= 0.0 and _feet_weight >= 1.0 and not _feet_to.is_empty()
 		_skip_chain = _skip_apply
 	return pose
+
+
+## 提著重物的人身體被重量穩住，幾乎不晃；不然停下後手已經去放東西，肩膀還在回正，手會碰不準。
+func _shift_weight(pose: Dictionary, delta: float, speed: float, input: RigInput) -> void:
+	var pace := clampf(speed / (float(_walk.tune["speed_at"]) * _leg_length), -1.5, 1.5) if _lie_w <= 0.0 else 0.0
+	_weight.x = lerpf(_weight.x, pace, 1.0 - exp(-WEIGHT_FAST * delta))
+	_weight.y = lerpf(_weight.y, pace, 1.0 - exp(-WEIGHT_SLOW * delta))
+	var lean := (_weight.x - _weight.y) * WEIGHT_LEAN * (1.0 - clampf(maxf(input.carry.x, input.carry.y), 0.0, 1.0))
+	_weight.z = lerpf(_weight.z, lean, 1.0 - exp(-WEIGHT_HEAD * delta))
+	if absf(lean) + absf(_weight.z) < 0.0005:
+		return
+	pose[&"chest"] = float(pose.get(&"chest", 0.0)) + lean
+	pose[&"head"] = float(pose.get(&"head", 0.0)) - _weight.z
 
 
 ## 彎的是背的上半段，脖子與頭再往前低：下半身照樣站著、走著。
@@ -356,7 +380,9 @@ func _moving_pose(delta: float, input: RigInput, v: Vector2, aim_angle: float) -
 		var nod := float(_walk.tune["nod"]) * _walk.roll(_walk_stride, _leg_length) * cos(_phase * 2.0 - 0.5)
 		pose[&"chest"] = float(pose[&"chest"]) + nod * 0.5
 		pose[SoftBody.UPPER_CHEST] = float(_walk.tune["shoulder"]) * 0.5 * cos(_phase * 2.0) + nod * 0.5
-		pose[&"head"] = float(pose.get(&"head", 0.0)) - nod * float(_walk.tune["head_keep"])
+		# 頭晚一點點才補回來，點頭會從背傳到頭上，不是整塊一起動
+		var late := float(_walk.tune["nod"]) * _walk.roll(_walk_stride, _leg_length) * cos(_phase * 2.0 - 0.5 - float(_walk.tune["head_late"]))
+		pose[&"head"] = float(pose.get(&"head", 0.0)) - late * float(_walk.tune["head_keep"])
 		pose[&"hip"] = float(pose.get(&"hip", 0.0)) + float(_walk.tune["pelvis"]) * swing
 		pose[&"chest"] = float(pose[&"chest"]) - float(_walk.tune["pelvis"]) * swing
 	if input.crouching and pose.has(&"_hip_y"):
@@ -494,6 +520,11 @@ func drop_gesture(within := 0.18) -> void:
 ## 用走的最快多快（骨架自己的像素／秒）；再快就要用跑的。
 func walk_speed() -> float:
 	return float(_walk.tune["fastest"]) * _leg_length
+
+
+## 步伐走到哪裡（弧度，一圈是左右各一步）；手上的東西跟著晃用。
+func step_phase() -> float:
+	return _phase
 
 
 ## 姿勢切換的進度（0~1，主要動作的緩動後進度；沒有在切換時是 1）。過場演員從座位起身時，用它讓身體落回地面與起身同步。
@@ -1277,7 +1308,12 @@ func _solve_arms(input: RigInput, aim_angle: float) -> void:
 func _tuck_far_arm() -> void:
 	_far_slide = 0.0
 	var chain: Array = ARM_CHAINS[1]
-	if not _use_npc or limb_of(chain[0]) == null:
+	if limb_of(chain[0]) == null:
+		return
+	if not _use_npc:
+		_far_slide = _walk_shoulder()
+		if _far_slide > 0.0:
+			_place_far_shoulder(_far_slide)
 		return
 	var wrist: Vector2 = _global_pos[chain[2]]
 	var hand: float = _global_angle[chain[2]]
@@ -1288,6 +1324,19 @@ func _tuck_far_arm() -> void:
 		for bone_name: StringName in chain:
 			_rig.bone(bone_name).rotation = wrapf(_rig.bone(bone_name).rotation, -PI, PI)
 		_forward_chain(chain)
+
+
+## 走路時遠側的手往前擺，肩膀跟著送出去；不送的話前臂整段在身體後面，只有手掌露出來（NE-530）。
+func _walk_shoulder() -> float:
+	if not _walking or not _rig.weapon_def().is_empty() or not _global_pos.has(&"neck"):
+		return 0.0
+	var length := (_global_pos[&"neck"] as Vector2).distance_to(_global_pos[&"chest"])
+	return lerpf(float(_walk.tune["far_back"][0]), float(_walk.tune["far_front"][0]), _far_forward()) * smoothstep(0.0, 1.0, _gait_w) * length
+
+
+## 遠側的手往前擺了多少：0 最後面，1 最前面。經過身體邊緣那一下比較快，手才不會半露在那裡。
+func _far_forward() -> float:
+	return smoothstep(0.0, 1.0, 0.5 + 0.5 * cos(_phase))
 
 
 func _slide_far_shoulder(target: Vector2, offset: Vector2, asked: float, weight: float) -> void:
@@ -1419,6 +1468,8 @@ func _swing_arms(input: RigInput) -> void:
 		var reach := size * (1.0 + 0.35 * load)
 		_rig.bone(chain[0]).rotation += (swing * 0.8 - 0.2) * reach * float(_walk.tune["arm"]) - sin(_phase) * way * _arm_swing(input)
 		_rig.bone(chain[1]).rotation -= (0.5 - 0.5 * cos(_phase - 0.55) * way) * reach * float(_walk.tune["elbow"])
+		if i == 1:
+			_rig.bone(chain[0]).rotation -= lerpf(float(_walk.tune["far_back"][1]), float(_walk.tune["far_front"][1]), _far_forward()) * size
 		_forward_chain(chain)
 
 

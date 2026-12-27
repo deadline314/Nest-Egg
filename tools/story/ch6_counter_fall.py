@@ -36,8 +36,9 @@ STOOL_TOP = FLOOR - 21 * SCALE
 STOOL_GRIP = [48, 8]                     # 提凳子的地方：坐墊左邊（凳子圖的像素）
 STOOL_MASS = [82, 120]                   # 凳子的重心
 K_START, K_EDGE, K_DOWN = 470.0, 319.0, 337.0      # 坐下時背剛好貼著櫃台右端
-RIN_START, RIN_STOOL, RIN_KNEEL = 556.0, STOOL_X - 25.0, 374.0      # 凳子在她身前，不是在她身下
-KNEE = [343.0, 257.0]                    # 他近側的膝蓋，布的前緣
+RIN_START, RIN_STOOL, RIN_KNEEL = 556.0, STOOL_X - 25.0, 393.0      # 凳子在她身前，不是在她身下
+HAND_DOWN = [RIN_KNEEL - 10.0, 255.0]     # 跪下去時手撐著自己立起來的那個膝蓋；撐地板的話頭會碰到他
+KNEE = [347.0, 258.5]                    # 他近側的膝蓋，布的前緣
 RAG_SCALE = round(SCALE * 9.0 / rag_art.SOURCE[0], 4)
 RAG_GRIP = rag_art.RIN_GRIP
 RAG_FLOOR = [312.0, FLOOR + 1.0 - 132 * RAG_SCALE]     # 抹布掉在他手邊的地上
@@ -99,6 +100,11 @@ def _reach(who: str, to, time=0.5, **extra) -> dict:
     return {**step, "contact": RIN_PALM} if who == "rin" else step
 
 
+def far_hand_tucked(time: float = 0.0) -> dict:
+    """跪著時遠側的手撐在自己腿後面、整隻藏住，不然只露出一隻手掌。"""
+    return dict(do="reach", id="rin", hand="back", to=[RIN_KNEEL - 2.0, 274.0], angle=RIN_ON_KNEE, time=time, wait=False)
+
+
 def _let_go(who: str, time=0.3) -> dict:
     return dict(do="reach", id=who, hand="front", release=True, time=time, wait=True)
 
@@ -125,7 +131,7 @@ def fall_steps() -> tuple[dict, ...]:
         letterbox(), fade(0.0, 0.8), wait(0.5),
         move("k", K_EDGE, FLOOR, t=3.0),
         wait(0.3), cam(**SHOT_DOWN, t=1.6, feet=FEET),
-        pose("k", "half_squat", pose_reason="腿軟，還想撐住。", pose_support="兩腳踩著地板。"), wait(0.45),
+        pose("k", "half_squat", pose_reason="腿軟，還想撐住。", pose_support="兩腳踩著地板。"), wait(0.7),
         pose("k", "squat", pose_reason="腿軟，抓住櫃台的桌沿往下滑。", pose_support="兩腳踩著地板，一手抓著櫃台的桌沿。"), wait(0.35),
         _reach("k", EDGE, 0.35, angle=2.4), wait(0.7),
         dict(do="prop_release", id=RAG), *_rag(rag_art.USED, RAG_FLOOR, 0.3), sfx("brush_cloth", -20), wait(0.2),
@@ -153,7 +159,11 @@ def _bend() -> tuple:
 def _kneel() -> tuple:
     return (
         face("rin", -1),
-        pose("rin", "kneel_both", pose_reason="跪到老K跟前，看著他。", pose_support="兩膝與腳背在店裡的地板上，臀部坐在腳跟上。"), wait(1.0),
+        # 先彎膝、一手撐著膝蓋，一邊膝蓋先著地，再把另一邊收過來坐到腳跟上
+        pose("rin", "kneel", pose_reason="要跪到老K跟前，先單膝著地、一手撐著膝蓋。", pose_support="一腳踩著、一膝跪在店裡的地板上。"), wait(0.5),
+        _reach("rin", HAND_DOWN, 0.4, angle=RIN_ON_KNEE), wait(0.25), dict(_let_go("rin", 0.6), wait=False),
+        pose("rin", "kneel_both", pose_reason="跪到老K跟前，看著他。", pose_support="兩膝與腳背在店裡的地板上，臀部坐在腳跟上。"),
+        far_hand_tucked(0.8), wait(1.0),
         _reach("rin", KNEE, 0.5, angle=RIN_ON_KNEE),
     )
 
@@ -169,7 +179,7 @@ def seated_steps(shot: dict) -> tuple[dict, ...]:
         _stool(), *_rag(rag_art.USED, RAG_FLOOR),
         _k(K_DOWN, 1, pose="slump", pose_reason=SIT_REASON, pose_support=SIT_SUPPORT),
         _rin(RIN_KNEEL, -1, pose="kneel_both", pose_reason="跪到老K跟前，看著他。", pose_support="兩膝與腳背在店裡的地板上，臀部坐在腳跟上。"),
-        _reach("rin", KNEE, 0.0, angle=RIN_ON_KNEE),
+        far_hand_tucked(), _reach("rin", KNEE, 0.0, angle=RIN_ON_KNEE),
         letterbox(),
     )
 

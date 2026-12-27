@@ -1,4 +1,4 @@
-"""老 K 的乾衣（NE-570）：把睡袍的身體與袖子切成零件，頭、腿、靴子、手直接用老 K 原本的貼圖。
+"""老 K 的乾衣（NE-570）：把睡袍的身體與袖子切成零件，頭、手直接用老 K 原本的貼圖，小腿和拖鞋在 bare_leg.py。
 
     D:/ComfyUI/.venv/Scripts/python.exe art_src/characters/old_k_robe/build.py
 
@@ -17,7 +17,8 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[3]
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(ROOT / "tools/comfyui"))
+sys.path[:0] = [str(ROOT / "tools/comfyui"), str(HERE)]
+import bare_leg  # noqa: E402
 from cut_layers import NOTE, part_transform, render_part  # noqa: E402
 
 OUT = ROOT / "art/characters/old_k_robe"
@@ -140,6 +141,14 @@ def calm_normals() -> None:
     calm_cut("coat_tail_slump", cv2.polylines(np.zeros(lap.size[::-1], "uint8"), [np.round(np.array(LAP_TOP) - corner).astype("int32")], False, 1, 1) > 0)
 
 
+def robe_thigh(path: Path) -> Image.Image:
+    """大腿在袍子裡面，走路時偶爾從下襬後面露出一點：照原本褲子的明暗換成布的顏色。"""
+    data = np.array(Image.open(path).convert("RGBA")).astype(float)
+    light = data[..., :3].mean(2) / np.percentile(data[..., :3].mean(2)[data[..., 3] > 200], 90)
+    data[..., :3] = np.clip(light, 0.12, 1.1)[..., None] * (170, 136, 74)
+    return Image.fromarray(np.clip(data, 0, 255).astype("uint8"))
+
+
 def main() -> None:
     spec = json.loads((ROOT / "tools/comfyui/specs/old_k_side.json").read_text(encoding="utf8"))
     old = json.loads((ROOT / "art/characters/old_k/character.json").read_text(encoding="utf8"))
@@ -169,6 +178,12 @@ def main() -> None:
         textures[name] = {"file": f"parts/{name}.png", "size": [width, height],
                           "pivot": [round(float(pivot[0]), 2), round(float(pivot[1]), 2)], "note": NOTE}
         print(name, width, height, textures[name]["pivot"])
+    for name, image, pivot in (("leg_lower", bare_leg.shin(), bare_leg.KNEE), ("foot", bare_leg.foot(), bare_leg.ANKLE)):
+        image.save(OUT / f"parts/{name}.png")
+        textures[name] = {"file": f"parts/{name}.png", "size": list(image.size), "pivot": list(pivot), "note": "art_src/characters/old_k_robe/bare_leg.py"}
+    robe_thigh(ROOT / "art/characters/old_k" / old["textures"]["leg_upper"]["file"]).save(OUT / "parts/leg_upper.png")
+    textures["leg_upper"] = dict(old["textures"]["leg_upper"], file="parts/leg_upper.png", note="老 K 的大腿換成袍子的布色")
+    textures["leg_upper"].pop("joint_edges", None)      # 量的是褲子的膝蓋；光著的小腿比較細，兩截對不起來
     lap, pivot = seated_lap()
     lap.save(OUT / "parts/coat_tail_slump.png")
     textures["coat_tail_slump"] = {"file": "parts/coat_tail_slump.png", "size": list(lap.size), "pivot": pivot, "note": "seated.png 的下襬"}
@@ -185,6 +200,8 @@ def main() -> None:
             entry.pop("tint", None)
             if entry["name"].startswith("arm_back"):
                 entry["tint"] = BACK_ARM_TINT
+        if entry["bone"].startswith(("leg_", "foot_")):     # 原本的倍率是給很暗的褲子和靴子用的
+            entry["tint"] = BACK_ARM_TINT if "_back" in entry["bone"] else 1.0
         if entry["name"] == "hand_front":
             entry["z"] = HAND_Z
         if entry["name"] == "arm_front_lower":
@@ -192,7 +209,7 @@ def main() -> None:
         parts.append(entry)
     parts.sort(key=lambda entry: entry["z"])
     skin = dict(old, id="old_k_robe", display_name="老K（乾衣）", textures=textures, parts=parts, pose_parts=pose_parts,
-                description="老 K 洗完澡換上的乾衣（NE-570）。骨架、頭、腿、靴子和手都是老 K 原本的；由 art_src/characters/old_k_robe/build.py 產生。")
+                description="老 K 洗完澡換上的乾衣（NE-570）。骨架、頭和手是老 K 原本的，袍子底下是光著的小腿和舊拖鞋（NE-530）；由 art_src/characters/old_k_robe/build.py 產生。")
     (OUT / "character.json").write_text(json.dumps(skin, ensure_ascii=False, indent=2) + "\n", encoding="utf8", newline="\n")
 
 

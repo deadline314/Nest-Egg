@@ -20,6 +20,7 @@ const PRESENCE_FADE := 0.6
 const ENTER_SPEED := 44.0
 ## 轉身時手上的東西跟著手多久（轉身本身約 0.4 秒，手再晚一點才停）。
 const TURN_CARRY := 0.9
+const HELD_SWAY := 0.05  ## 走路時手上的東西晃多少（弧度）
 ## 捧起來以前，東西擺在桌上的哪裡（從捧著的位置算）。
 const ON_TABLE := Vector2(4.0, 2.4)
 ## 泡泡底邊離頭頂、提示文字底邊離泡泡頂的距離。
@@ -292,8 +293,20 @@ func _step_stroll(delta: float) -> void:
 	var from := global_position.x
 	global_position.x = move_toward(from, _stroll_x, _stroll_speed * delta)
 	_actor.carried(Vector2(global_position.x - from, 0.0))
+	_sway_held()
 	if is_equal_approx(global_position.x, _stroll_x):
 		halt()
+
+
+## 走路時手上的傘、外套繞著握的地方晃，比腳步晚一點，不會像貼在手上（NE-530）。
+func _sway_held() -> void:
+	var walker := _actor.rig.animator as NpcAnimator
+	if walker == null:
+		return
+	for rest in _rests():
+		var held := _actor.get_node_or_null("Held_%s" % rest.hand) as Node2D
+		if held != null:
+			held.rotation = lerpf(held.rotation, HELD_SWAY * sin(2.0 * walker.step_phase() - 1.1), 0.2)
 
 
 ## 用走的最快多快；再快就變成小跑。

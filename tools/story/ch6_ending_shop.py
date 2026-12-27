@@ -132,7 +132,7 @@ def coat_steps() -> tuple[dict, ...]:
         # 手照原路從他頭後面抬起來，人跟著站直，手才放下來
         dict(counter._reach("rin", CLEAR, 0.45, angle=TOWARD_HIM), wait=False), wait(0.2), pose("rin", "idle"), wait(0.65), counter._let_go("rin", 0.7), wait(0.8),
         # 他摸到外套的邊，把它從背上拉下來，抖兩下，對折、再壓平。她已經跪下來，不然他的手會伸到她臉上
-        *_seated(SHOT_SLEEVE), _kneeling(), *_show(DRAPED, ON_BACK), wait(0.4),
+        *_seated(SHOT_SLEEVE), _kneeling(), counter.far_hand_tucked(), *_show(DRAPED, ON_BACK), wait(0.4),
         counter._reach("k", LAPEL, 0.8), wait(0.6),
         *_coat(PUT_ON, ON_BACK), _play(PUT_ON, 1.0, back=True), sfx("brush_cloth", -16),
         dict(_coat(PUT_ON, CHEST, 1.0)[1], wait=False), counter._reach("k", CHEST, 1.0), wait(0.15),
@@ -147,7 +147,7 @@ def coat_steps() -> tuple[dict, ...]:
         *_seated(SHOT_LAP), *_show(FOLDED, LAP), counter._reach("k", [LAP[0] - 6.0, LAP[1] - 5.0], 0.0), wait(0.4), sfx("brush_cloth", -18),
         counter._reach("k", [LAP[0] + 5.0, LAP[1] - 5.0], 0.5), counter._reach("k", [LAP[0], LAP[1] - 4.0], 0.4), wait(0.9),
         # 她伸手，他把外套收回自己懷裡
-        *_seated(SHOT_COVER), _kneeling(), *_show(FOLDED, LAP), counter._reach("k", [LAP[0], LAP[1] - 4.0], 0.0), wait(0.5),
+        *_seated(SHOT_COVER), _kneeling(), counter.far_hand_tucked(), *_show(FOLDED, LAP), counter._reach("k", [LAP[0], LAP[1] - 4.0], 0.0), wait(0.5),
         dict(counter._reach("rin", [LAP[0] + 10.0, LAP[1] - 5.0], 0.8), wait=False), wait(0.4),
         counter._look_up(), wait(0.5),
         dict(counter._reach("k", [AWAY[0], AWAY[1] - 4.0], 0.5), wait=False), *_coat(FOLDED, AWAY, 0.5), wait(0.3),
