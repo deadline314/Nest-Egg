@@ -5,6 +5,7 @@ extends Node2D
 ## 明暗照著附近的燈與主角的槍燈（BG-166，container_box.gdshader），沒有燈照到的邊就是暗的。
 ## 只管畫：碰撞、腳步聲、穿牆都照原本的地形。太小、太高或缺圖就維持原本的鐵皮材質。
 
+const GROUP := &"container_boxes"
 const PAINT := "res://art/environment/containers/container_paint.png"
 const SHADER := preload("res://game/level/environment/container_box.gdshader")
 const WEAR := "res://art/environment/containers/container_wear.png"
@@ -57,6 +58,7 @@ static func create(rect: Rect2, material: StringName, serial: int) -> ContainerB
 		return null
 	var box := ContainerBox.new()
 	box.name = "Container%d" % serial
+	box.add_to_group(GROUP)
 	box.position = rect.position
 	box._size = rect.size
 	box._doors = rect.size.x <= rect.size.y
@@ -73,6 +75,20 @@ static func create(rect: Rect2, material: StringName, serial: int) -> ContainerB
 	box._paint = load(PAINT)
 	box._wear = load(WEAR)
 	return box
+
+
+## 蓋住這一點的貨櫃，沒有就是 null。
+static func covering(tree: SceneTree, at: Vector2) -> ContainerBox:
+	for node in tree.get_nodes_in_group(GROUP):
+		var box := node as ContainerBox
+		if box != null and Rect2(box.global_position, box._size).has_point(at):
+			return box
+	return null
+
+
+## 漆的顏色，還沒乘上燈光。
+func tint() -> Color:
+	return _color
 
 
 func _process(delta: float) -> void:

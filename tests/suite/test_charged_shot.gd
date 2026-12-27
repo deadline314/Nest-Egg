@@ -374,6 +374,8 @@ func _test_railgun() -> void:
 	check(_mag() == 0, "剩下的一次用完（剩 %d 發）" % _mag())
 	check(behind.health.current <= TOUGH - rail.charged.shot.projectile.damage and behind._stun_left > 0.0, "穿過貨櫃打中後面的人（剩 %d）" % behind.health.current)
 	check(Fx.wall_bore().holes() == 2, "貨櫃兩邊各留一個洞")
+	var box := ContainerBox.covering(runner.get_tree(), Vector2(BLOCK_X + 8.0, FLOOR - 24.0))
+	check(box != null and Fx.wall_bore().get_children().all(func(hole: Node2D) -> bool: return hole.material == box.material), "撕開的鐵皮跟著貨櫃的打光")
 	check(absf(_player.global_position.x - (BLOCK_X - 90.0)) > 8.0, "後座讓人往後滑一步（%.0f 像素）" % (_player.global_position.x - (BLOCK_X - 90.0)))
 	behind.queue_free()
 	_player.loadout.set_ammo(_player.loadout.active_slot, 3, 9)

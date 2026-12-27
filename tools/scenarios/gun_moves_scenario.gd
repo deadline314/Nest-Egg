@@ -1,6 +1,6 @@
 extends "res://tools/scenarios/combat_reel_scenario.gd"
 ## 步槍「拆件」與軌道槍「穿牆」（NE-648），在試玩場地裡真的按鍵打。用引擎的 --write-movie 錄：
-##   --scenario=gun_moves --move=rifle|rail [--view=1.7] [--low]
+##   --scenario=gun_moves --move=rifle|rail [--view=1.7] [--shift=往右移幾像素] [--low]
 ## 每一段開頭印「MOVE 名稱 frame=」；每段結束印有沒有打成，沒有就算失敗。
 
 const PLACE := "../../tools/dev_jump/gun_moves_level:%d:20"
@@ -10,6 +10,7 @@ const BODY := "-"  ## 不指定部位：瞄身體
 
 var _move := "rifle"
 var _view := 1.7
+var _shift := 0.0
 var _camera: Camera2D
 
 
@@ -20,6 +21,7 @@ func run() -> void:
 		match argument.get_slice("=", 0):
 			"--move": _move = argument.get_slice("=", 1)
 			"--view": _view = float(argument.get_slice("=", 1))
+			"--shift": _shift = float(argument.get_slice("=", 1))
 	seed(648)
 	Enemy.activation_culling_enabled = false  # 無畫面試走時敵人永遠算在畫面外
 	_place = PLACE % (RIFLE_COLUMN if _move == "rifle" else RAIL_COLUMN)
@@ -54,7 +56,7 @@ func _setup(column: float, foe_column: float, id: String) -> Enemy:
 	var foe := spawn_enemy("res://data/enemies/%s.tres" % id, foe_column, _floor)
 	foe.health.setup(40, 0.0)
 	foe.facing = -1
-	_camera.global_position = Vector2((_x + foe_column * TILE) * 0.5, _floor - 44.0)
+	_camera.global_position = Vector2((_x + foe_column * TILE) * 0.5 + _shift, _floor - 44.0)
 	_camera.reset_smoothing()
 	return foe
 
