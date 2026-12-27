@@ -1562,7 +1562,7 @@
 		},
 		"res://data/levels/ch2_loading.tres": {
 			"layout": "res://data/levels/ch2_loading_map.json",
-			"level_sha256": "4fb2c386f0668f0c2eb49d6373ee8a94b06a318e88738678e3d7aa1c14003900",
+			"level_sha256": "d40b17a9daa0e2edc7e73c4b70ef22ca953100512f83a3be614692615a38c143",
 			"layout_sha256": "f357a247613b0c98415b65c2b3733e88f69bf2451c97b8d217c3e845ae437eb2",
 			"paths": {
 				"res://art/environment/scene_props/harbor_street/harbor_street__pole_wire_knot.png": true,
