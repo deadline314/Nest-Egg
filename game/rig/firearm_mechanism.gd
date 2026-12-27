@@ -219,6 +219,15 @@ func refit_hand() -> Vector2:
 	return _swap.hand(_foregrip) if is_refitting() else Vector2.ZERO
 
 
+## 換槍托時槍先放低：放低幾成（0～1）、放到哪裡（從前肩算起的 x、y，槍口的角度）。
+func refit_low() -> float:
+	return _swap.lowered if is_refitting() else 0.0
+
+
+func refit_gun() -> Vector3:
+	return _swap.low if is_refitting() else Vector3.ZERO
+
+
 ## 開了一槍：簧和槍機動一下。
 func fired() -> void:
 	finish_refit()

@@ -15,6 +15,7 @@ const BODY_SWAY := 0.02  ## 身體、骨盆每格前進量偏離平均幾成
 const HEAD_SWAY := 0.25
 const SLIP_MOST := 0.05  ## 踩平的腳滑動，是走路速度的幾成；改之前主角在關卡裡是 0.15
 const TURN_DROP := 0.05  ## 走到一半轉身，骨盆一格最多上下多少個腿長；踏錯腳時會掉 0.4
+const KNEE_MOST := 0.45  ## 身體經過支撐腳正上方時膝蓋最多彎多少（弧度）；一直半蹲著走，身體會被腿卡住一頓一頓
 const ARM_LEAST := 0.3   ## 走路時手臂至少擺多少（弧度）
 
 
@@ -53,6 +54,7 @@ func _judge(label: String, watch: WalkWatch, arms := true) -> Dictionary:
 			"%s：前進得平順（身體 %.2f、骨盆 %.2f、頭 %.2f）" % [label, r["body"], r["hip"], r["head"]])
 	check(float(r["slip"]) <= SLIP_MOST, "%s：踩平的腳不滑（%.2f）" % [label, r["slip"]])
 	if arms:
+		check(float(r["knee"]) <= KNEE_MOST, "%s：撐著身體的那條腿幾乎打直（膝蓋 %.2f）" % [label, r["knee"]])
 		check(float(r["arm"]) >= ARM_LEAST, "%s：手臂跟著步子擺（%.2f）" % [label, r["arm"]])
 	return r
 

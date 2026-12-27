@@ -463,6 +463,7 @@ func firing_muzzle() -> Vector2:
 	if rig != null and rig.is_valid() and not rig.weapon_def().is_empty() and player.aim_dir.is_finite() and not player.is_reloading():
 		_sync_aim_pose(player.aim_dir)
 		# Publish the aimed muzzle before the first shot after releasing guard.
+		_input.gun_lower = 0.0
 		_input.guard_firearm_weight = 0.0
 		_combat_hold = COMBAT_HOLD
 		rig.animator.readiness.snap_ready()
@@ -1086,6 +1087,10 @@ func _physics_process(delta: float) -> void:
 			PartSwap.Beat.OFF: WeaponSounds.play(player.loadout.active_weapon(), &"reload_start", -8.0)
 			PartSwap.Beat.SEATED: WeaponSounds.play(player.loadout.active_weapon(), &"reload_done", -6.0)
 		shell_hand = _weapon_mechanism.refit_hand()
+		_input.gun_lower = _weapon_mechanism.refit_low()
+		_input.gun_tuck = _weapon_mechanism.refit_gun()
+	else:
+		_input.gun_lower = 0.0
 	if player.is_reloading():
 		aim = aim.slerp(Vector2(player.facing * 0.6, 0.8), reload_dip())
 		if loads_shells():

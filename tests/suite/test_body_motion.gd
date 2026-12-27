@@ -84,7 +84,7 @@ func _test_rest_shape() -> void:
 		rig.free()
 
 
-## 呼吸：肚子與胸口有起伏，骨盆不跟著上下，腳不動；兩個人不同步。
+## 呼吸：腰以上整塊往上一點點、圖不變形（待看 76），骨盆不跟著上下，腳不動；兩個人不同步。
 func _test_breathing() -> void:
 	var phases: Array[float] = []
 	for skin in SKINS:
@@ -92,22 +92,22 @@ func _test_breathing() -> void:
 		var input := _input()
 		input.npc_still = true
 		_run(rig, input, 1.0)
-		var belly := Vector2(INF, -INF)
+		var chest := Vector2(INF, -INF)
 		var hip := Vector2(INF, -INF)
 		var slide := 0.0
 		var foot := _at(rig, &"foot_front")
 		for i in 360:
 			rig.animate(DT, input)
-			var b := rig.bone(SoftBody.BELLY).position.x
+			var b := rig.bone(&"chest").position.y
 			var h := rig.bone(&"hip").position.y
-			belly = Vector2(minf(belly.x, b), maxf(belly.y, b))
+			chest = Vector2(minf(chest.x, b), maxf(chest.y, b))
 			hip = Vector2(minf(hip.x, h), maxf(hip.y, h))
 			slide = maxf(slide, foot.distance_to(_at(rig, &"foot_front")))
-		var swell := belly.y - belly.x
-		check(swell > 0.15, "%s breathes with the belly (%.2f px)" % [skin, swell])
+		var rise := chest.y - chest.x
+		check(rise > 0.15 and rise <= 0.6, "%s lifts the chest a little with each breath (%.2f px)" % [skin, rise])
 		check(hip.y - hip.x < 0.45, "%s does not bob as a whole (%.2f px)" % [skin, hip.y - hip.x])
 		check(slide < 0.12, "%s stands on the same spot while breathing and shifting weight (%.2f px)" % [skin, slide])
-		phases.append(rig.bone(SoftBody.BELLY).position.x - rig.rest(SoftBody.BELLY).x)
+		phases.append(rig.bone(&"chest").position.y - rig.rest(&"chest").y)
 		rig.free()
 	phases.sort()
 	check(phases[-1] - phases[0] > 0.05, "people in one scene do not breathe in step")

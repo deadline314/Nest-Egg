@@ -174,6 +174,10 @@ var _fist := [0.0, 0.0]  ## 兩隻手握起來了多少（0～1）
 var _elbow_limit := 0.0  ## 上臂和前臂最小的夾角（弧度）
 var _rest_arm: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO]  ## 手放在腿上時，三段手臂比姿勢資料多轉了多少
 var _arm_busy := PackedFloat32Array([0.0, 0.0])
+const HOLD_TWIST := 1.4  ## 走路時手上拿著東西，肩膀最多轉多少（同 walk 的 twist）：再多肩頭和袖窿會露出來
+const BARE_SLIDE := 0.0  ## 沒有外套擋著時遠側肩膀往前多少：往前一點肩頭就從胸前露出來
+var _holding := 0.0  ## 手正放在指定的地方有幾成（上一格）：手有事做時肩膀跟著穩住
+var _held := 0.0  ## _holding 慢慢跟上的值
 var _far_slide := 0.0  ## 姿勢資料的手臂這一格讓遠側肩膀往前多少（骨架像素）
 var _slide_from := 0.0  ## 起步、停步那一刻的 _far_slide，和手臂的角度一起接過去
 var _slide_shown := 0.0
@@ -368,6 +372,8 @@ func _moving_pose(delta: float, input: RigInput, v: Vector2, aim_angle: float) -
 		_step_open = move_toward(_step_open, 1.0, delta / STEP_OPEN_TIME)
 		# 提著重物步子會變小，但換腳不快過上限，不然看起來是碎步（起步那一步照樣從小步張開）
 		_walk.set_pace(v.x, _leg_length)
+		var back := 1.0 if v.x < 0.0 else 0.0
+		_walk.back = back if _gait_w <= 0.0 else move_toward(_walk.back, back, SLOW_BLEND_SPEED * delta)
 		var least := 2.0 * absf(v.x) / MAX_WALK_STEPS * lerpf(float(_walk.tune["open"]), 1.0, _step_open)
 		_walk_stride = maxf(_walk.stride(v.x, _leg_length, maxf(_load.x, _load.y), _step_open), least)
 		_phase = phase + v.x * TAU / _walk_stride * delta
@@ -749,7 +755,9 @@ func _step_legs(stage_grounded: bool) -> void:
 	_first_step = false
 	_place_feet(offsets, angles, 1.0, lerpf(_rest_sag, sag, w), lerpf(STAND_REACH, float(_walk.tune["reach"]), w), false, _land_sag())
 	_note_step()
-	_body.set_twist(cos(_phase) * w * float(_walk.tune["twist"]) * (1.0 - 0.5 * maxf(_load.x, _load.y)))
+	_held = move_toward(_held, _holding, SLOW_BLEND_SPEED * _delta)
+	_holding = 0.0
+	_body.set_twist(cos(_phase) * w * lerpf(float(_walk.tune["twist"]), minf(float(_walk.tune["twist"]), HOLD_TWIST), _held) * (1.0 - 0.5 * maxf(_load.x, _load.y)))
 
 
 ## 這隻腳現在踩著嗎。慢下來時踩地的比例會變長，已經抬起來的腳不能又算回踩著，不然會往回跳一下、多響一聲腳步。
@@ -850,7 +858,6 @@ func _note_step() -> void:
 func _drape_hems() -> void:
 	super._drape_hems()
 	if _body != null:
-		_body.apply_breath()
 		_body.step_skirts(_delta, _global_angle, _speed, -(_global_pos[&"hip"] as Vector2).y)
 
 
@@ -1304,6 +1311,11 @@ func _solve_arms(input: RigInput, aim_angle: float) -> void:
 		_step_ride()
 
 
+func place_hand(which: StringName, target: Vector2, hand_angle: float, weight := 1.0, contact_offset: Variant = null, lean_limit := 0.0, over_face := false) -> bool:
+	_holding = maxf(_holding, weight)
+	return super.place_hand(which, target, hand_angle, weight, contact_offset, lean_limit, over_face)
+
+
 ## 遠側的手照姿勢資料放在身前時（端著東西、翻資料），手不動，肩膀往前送、手肘跟著收到身體後面（NE-695）。
 func _tuck_far_arm() -> void:
 	_far_slide = 0.0
@@ -1378,6 +1390,8 @@ func _arm_bent(wrist: Vector2) -> float:
 
 
 func _place_far_shoulder(slide: float) -> void:
+	if _rig.is_shoulder_bare():
+		slide = minf(slide, BARE_SLIDE)
 	var chain: Array = ARM_CHAINS[1]
 	var bone := _rig.bone(chain[0])
 	if _body == null or bone == null or not _global_pos.has(&"neck"):

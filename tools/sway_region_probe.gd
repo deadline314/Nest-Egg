@@ -1,6 +1,6 @@
 extends Node2D
 ## 開發工具（NE-257）：只動一個區域擺動，量它在畫面上實際移動多少，並輸出並排對照圖。
-## 用法：godot --path . res://tools/sway_region_probe.tscn -- --out=/絕對路徑/檔名.png [--skin=rin] [--region=chest_follow]
+## 用法：godot --path . res://tools/sway_region_probe.tscn -- --out=/絕對路徑/檔名.png [--skin=rin] [--region=coat_1]
 ##   [--angles=-0.08,0,0.08] [--zoom=1.92] [--left]
 ## 其他擺動全部固定在 0，所以差異只來自這一個區域；--zoom 是關卡鏡頭倍率（畫面再被 640×360 → 1280×720 放大兩倍）。
 ## 結果：PNG（每個角度一格＋與 0 度的差異放大圖）與同名 .json（每個角度改變的像素數、改變範圍）。
@@ -12,7 +12,7 @@ extends Node2D
 
 var _out := ""
 var _skin := "rin"
-var _region := "chest_follow"
+var _region := "coat_1"
 var _angles: PackedFloat32Array = [-0.08, 0.0, 0.08]
 var _zoom := 1.92
 var _left := false

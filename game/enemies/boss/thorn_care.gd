@@ -38,7 +38,7 @@ const WRAP_TIME := 0.7  ## 手從她背後搭上去要多久
 const ROUND_BACK := Vector2(-15.0, -31.0)  ## 近側的手先從她背後繞到這裡，再搭上去
 ## 她的手和他托著的手離她多遠：前面是轉身前（手臂伸在前面，手肘不往背後翹），後面是一起走的時候。高度從兩人的地面中間算。
 const HER_HANDS: Array[Vector2] = [Vector2(-13.0, -30.0), Vector2(8.5, -30.0)]
-const HIS_PALM: Array[Vector2] = [Vector2(-12.5, -28.8), Vector2(0.0, -31.5)]
+const HIS_PALM: Array[Vector2] = [Vector2(-12.5, -29.6), Vector2(0.0, -32.3)]
 const NEAR_ARM: PackedStringArray = ["arm_front_lower", "hand_front"]
 ## 她駝著背、看著地上；他低頭看她（背、頭彎多少，弧度）。
 const STOOPED := Vector2(0.34, 0.3)

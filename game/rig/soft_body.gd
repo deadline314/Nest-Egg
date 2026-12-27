@@ -1,6 +1,6 @@
 class_name SoftBody
 extends RefCounted
-## 連續的身體（NE-585）：替人形骨架補上胸椎、肩胛、腹部、胸廓與裙襬骨頭，並決定身體每一點跟著哪幾根骨頭走。
+## 連續的身體（NE-585）：替人形骨架補上胸椎、肩胛與裙襬骨頭，並決定身體每一點跟著哪幾根骨頭走。
 ##
 ## 舊骨架的軀幹只有「骨盆、胸」兩塊板子，彎腰全折在腰上那一條線、肩膀釘死、呼吸只能整個人上下移。
 ## 這裡在讀進來的骨架定義上加骨頭（同一份 art/rigs/*.json，不另存一套骨架）；所有新骨頭在靜止時不轉不移，
@@ -10,22 +10,18 @@ extends RefCounted
 
 const DATA_PATH := "res://art/rigs/body_model.json"
 const UPPER_CHEST := &"upper_chest"
-const BELLY := &"belly"
-const RIBS := &"ribs"
 const SHOULDERS: Array[StringName] = [&"clavicle_front", &"clavicle_back"]
 const ARMS: Array[StringName] = [&"arm_front_upper", &"arm_back_upper"]
 const SKIRT_FRONT: Array[StringName] = [&"skirt_front", &"skirt_front_hem"]
 const SKIRT_BACK: Array[StringName] = [&"skirt_back", &"skirt_back_hem"]
 ## 權重表每一欄對應的骨頭（weights_at 的順序）。
-const BONES: Array[StringName] = [&"hip", &"chest", UPPER_CHEST, &"clavicle_front", &"clavicle_back", BELLY, RIBS, &"skirt_front", &"skirt_front_hem", &"skirt_back", &"skirt_back_hem"]
-const BODY_BONES := 7  ## BONES 前面這幾根是身體，後面是裙襬
+const BONES: Array[StringName] = [&"hip", &"chest", UPPER_CHEST, &"clavicle_front", &"clavicle_back", &"skirt_front", &"skirt_front_hem", &"skirt_back", &"skirt_back_hem"]
+const BODY_BONES := 5  ## BONES 前面這幾根是身體，後面是裙襬
 const NONE := &""
 const COAT := &"coat"
 const APRON := &"apron"
 
 const DEFAULTS := {"upper_chest": 0.45, "lumbar_zone": 0.33, "thoracic_zone": 0.3, "shoulder_reach": 0.42, "shoulder_weight": 0.7, "far_shoulder": 0.0, "grid": 1.5}
-## 腹部、胸廓：中心相對關節的位置（腰到頸根的比例）、半徑、最大權重。
-const BUMPS := {"belly": [0.24, -0.06, 0.42, 0.9], "ribs": [0.26, 0.02, 0.44, 0.9]}
 
 var grid := 1.5
 
@@ -38,9 +34,6 @@ var _thoracic := 1.0
 var _shoulders: Array[Vector2] = []
 var _shoulder_reach := 1.0
 var _shoulder_weight := 0.0
-var _bump_at: Array[Vector2] = []
-var _bump_radius: Array[float] = []
-var _bump_weight: Array[float] = []
 
 
 ## 這份骨架能不能補成連續的身體：要有骨盆、腰、頸與兩條掛在胸上的手臂。四足、機器等其他生物維持原樣。
@@ -57,7 +50,7 @@ static func suits(definition: Dictionary) -> bool:
 
 ## 只推動網格表面、沒有零件或別的骨頭掛在上面的骨頭。
 static func is_surface(bone_name: StringName) -> bool:
-	return bone_name == BELLY or bone_name == RIBS or SKIRT_FRONT.has(bone_name) or SKIRT_BACK.has(bone_name)
+	return SKIRT_FRONT.has(bone_name) or SKIRT_BACK.has(bone_name)
 
 
 ## 這個外觀有沒有裙襬零件；沒有的人不必多帶四根骨頭。
@@ -79,8 +72,6 @@ static func extend(definition: Dictionary, skin_id: String, skirted: bool) -> Di
 	var length := waist.distance_to(at[&"neck"])
 	var upper := waist.lerp(at[&"neck"], clampf(number(tune, "upper_chest", DEFAULTS["upper_chest"], "skeleton", skin_id), 0.2, 0.8))
 	var far_shoulder := Vector2(number(tune, "far_shoulder", DEFAULTS["far_shoulder"], "skeleton", skin_id) * length, 0.0)
-	var belly := numbers(tune, "belly", BUMPS["belly"], "skeleton", skin_id)
-	var ribs := numbers(tune, "ribs", BUMPS["ribs"], "skeleton", skin_id)
 	var knee: Vector2 = (at[&"leg_front_lower"] as Vector2) - (at[&"leg_front_upper"] as Vector2)
 	var list: Array = []
 	for entry: Dictionary in definition["bones"]:
@@ -95,8 +86,6 @@ static func extend(definition: Dictionary, skin_id: String, skirted: bool) -> Di
 			list.append(entry)
 		if bone_name == &"chest":
 			list.append(_bone(UPPER_CHEST, &"chest", upper - waist))
-			list.append(_bone(BELLY, &"chest", Vector2(belly[0], belly[1]) * length))
-			list.append(_bone(RIBS, UPPER_CHEST, Vector2(ribs[0], ribs[1]) * length))
 			for skirt: Array[StringName] in [SKIRT_FRONT, SKIRT_BACK] if skirted else []:
 				list.append(_bone(skirt[0], &"hip", Vector2.ZERO))
 				list.append(_bone(skirt[1], skirt[0], knee))
@@ -124,11 +113,6 @@ func setup(at: Dictionary, skin_id: String) -> void:
 	_shoulder_weight = clampf(number(tune, "shoulder_weight", DEFAULTS["shoulder_weight"], "skeleton", skin_id), 0.0, 1.0)
 	grid = clampf(number(tune, "grid", DEFAULTS["grid"], "skeleton", skin_id), 0.75, 4.0)
 	_shoulders = [at[SHOULDERS[0]], at[SHOULDERS[1]]]
-	for pair: Array in [["belly", BELLY], ["ribs", RIBS]]:
-		var bump := numbers(tune, pair[0], BUMPS[pair[0]], "skeleton", skin_id)
-		_bump_at.append(at[pair[1]])
-		_bump_radius.append(maxf(0.5, float(bump[2]) * length))
-		_bump_weight.append(clampf(float(bump[3]), 0.0, 1.0))
 
 
 ## 靜止位置 p 的權重（順序同 BONES，總和 1）。skirt 是裙襬種類；extent 是那個零件的前後範圍（x 後緣、y 前緣），分前片與後片用。
@@ -140,11 +124,6 @@ func weights_at(p: Vector2, skirt: StringName = NONE, extent := Vector2.ZERO) ->
 	w[0] = 1.0 - lumbar
 	w[1] = lumbar * (1.0 - thoracic)
 	w[2] = lumbar * thoracic
-	for i in _bump_at.size():
-		var bump := _bump_weight[i] * (1.0 - smoothstep(0.1, 1.0, _bump_at[i].distance_to(p) / _bump_radius[i]))
-		for j in BODY_BONES:
-			w[j] *= 1.0 - bump
-		w[5 + i] += bump
 	# 肩膀附近的衣料跟著肩胛走，手臂根部才不會和身體錯開；兩肩重疊的地方各分一半
 	var front := _shoulder_weight * (1.0 - smoothstep(0.2, 1.0, _shoulders[0].distance_to(p) / _shoulder_reach))
 	var back := _shoulder_weight * (1.0 - smoothstep(0.2, 1.0, _shoulders[1].distance_to(p) / _shoulder_reach))
@@ -160,10 +139,10 @@ func weights_at(p: Vector2, skirt: StringName = NONE, extent := Vector2.ZERO) ->
 		var hem := smoothstep(_hip.y + _thigh * 0.72, _hip.y + _thigh * 1.16, p.y)
 		for j in BODY_BONES:
 			w[j] *= 1.0 - hang
-		w[7] = hang * fore * (1.0 - hem)
-		w[8] = hang * fore * hem
-		w[9] = hang * (1.0 - fore) * (1.0 - hem)
-		w[10] = hang * (1.0 - fore) * hem
+		w[5] = hang * fore * (1.0 - hem)
+		w[6] = hang * fore * hem
+		w[7] = hang * (1.0 - fore) * (1.0 - hem)
+		w[8] = hang * (1.0 - fore) * hem
 	return w
 
 

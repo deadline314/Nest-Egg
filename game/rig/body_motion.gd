@@ -3,8 +3,8 @@ extends RefCounted
 ## 連續身體的動態（NE-585）：把姿勢資料的「上身前彎多少」分給骨盆、腰椎、胸椎，並算呼吸、肩胛跟著手臂、裙襬跟著腿。
 ## 只處理角度與位移，不管姿勢從哪裡來；數值全在 art/rigs/body_model.json，角色差異在 art/motion/<角色>.json 的 npc.body。
 
-const STYLE_KEYS: Array[String] = ["rate", "depth", "belly", "ribs", "shoulder", "inhale", "pause"]
-const CALM := {"rate": 14.0, "depth": 1.0, "belly": 1.0, "ribs": 0.7, "shoulder": 0.35, "inhale": 0.4, "pause": 0.12}
+const STYLE_KEYS: Array[String] = ["rate", "depth", "chest", "shoulder", "inhale", "pause"]
+const CALM := {"rate": 14.0, "depth": 1.0, "chest": 0.7, "shoulder": 0.35, "inhale": 0.4, "pause": 0.12}
 const SPINE: Array[StringName] = [&"hip", &"chest", SoftBody.UPPER_CHEST]
 const LEGS: Array[StringName] = [&"leg_front_upper", &"leg_back_upper"]
 const LIMITS := {"hip": [-0.5, 1.3], "chest": [-0.35, 0.65], "upper_chest": [-0.3, 0.5], "neck": [-0.5, 0.6], "head": [-0.5, 0.8]}
@@ -39,7 +39,6 @@ var _vectors: Array[Vector2] = []
 var _exert: Dictionary = {}
 var _now: Dictionary = CALM.duplicate()
 var _phase := 0.0
-var _ribs_now := 0.0
 var _style_now := &""
 var _style_asked := &""
 var _style_posture := &""
@@ -48,12 +47,9 @@ var _style_blending := &""
 var _style_left := 0.0
 var _spine_from := 0.12
 var _spine_to := 0.75
-var _ribs_lag := 0.05
 var _shoulder_lag := 0.1
-var _extend := 0.018
-var _head_keep := 0.7
-var _belly: Bone2D
-var _ribs: Bone2D
+var _chest: Bone2D
+var _chest_rest := Vector2.ZERO
 var _upper_chest: Bone2D
 var _neck: Bone2D
 var _head: Bone2D
@@ -63,12 +59,12 @@ var _bow_free := 0.2
 var _bow_back := 0.5
 var _shoulders: Array[Bone2D] = []
 var _shoulder_rest: Array[Vector2] = []
-var _belly_rest := Vector2.ZERO
-var _ribs_rest := Vector2.ZERO
 var _boost := 0.0
 var _glide: Array[Vector2] = [Vector2.ZERO, Vector2.ZERO]
 var _twist := 0.0
 var _load := Vector2.ZERO
+const CHEST_RISE := 0.6  ## 吸滿時胸口最多往上多少（骨架像素）
+const HEAD_KEEP := 0.7  ## 上身後仰時頭抵掉多少，臉還是朝前
 const LOAD_LEAN := 0.05  ## 提重物時上身往後、往另一側讓開一點（弧度）
 const LOAD_DROP := 0.9  ## 提重物那側的肩膀往下沉多少（骨架像素）；另一側抬起三成
 var _skirt_angle := PackedFloat32Array([0.0, 0.0, 0.0, 0.0])
@@ -95,12 +91,9 @@ func setup(rig: CharacterRig) -> void:
 	var breath := SoftBody.tuning("breath", skin)
 	_spine_from = _number(spine, "from", 0.12)
 	_spine_to = _number(spine, "to", 0.75)
-	_ribs_lag = _number(breath, "ribs_lag", 0.05)
 	_shoulder_lag = _number(breath, "shoulder_lag", 0.1)
-	_extend = _number(breath, "extend", 0.018)
-	_head_keep = _number(breath, "head_keep", 0.7)
-	_belly = rig.bone(SoftBody.BELLY)
-	_ribs = rig.bone(SoftBody.RIBS)
+	_chest = rig.bone(&"chest")
+	_chest_rest = rig.rest(&"chest")
 	_upper_chest = rig.bone(SoftBody.UPPER_CHEST)
 	_neck = rig.bone(&"neck")
 	_head = rig.bone(&"head")
@@ -109,12 +102,10 @@ func setup(rig: CharacterRig) -> void:
 	_bow_free = _number(bow, "free", 0.2)
 	_bow_back = clampf(_number(bow, "back", 0.5), 0.0, 1.0)
 	_skull = Vector2(0.0, -_number(bow, "skull", 0.18) * _size * SPINE_LENGTH)
-	_belly_rest = rig.rest(SoftBody.BELLY)
-	_ribs_rest = rig.rest(SoftBody.RIBS)
 	for bone_name in SoftBody.SHOULDERS:
 		_shoulders.append(rig.bone(bone_name))
 		_shoulder_rest.append(rig.rest(bone_name))
-	for pair: Array in [["belly", [0.42, 0.0]], ["ribs", [0.3, -0.22]], ["shoulder", [0.05, -0.3]]]:
+	for pair: Array in [["chest", [0.0, -0.5]], ["shoulder", [0.0, -0.25]]]:
 		var value := SoftBody.numbers(breath, pair[0], pair[1], "breath", skin)
 		_vectors.append(Vector2(value[0], value[1]) * _size)
 	_style_data = _table(breath, "styles")
@@ -297,24 +288,19 @@ func step_shoulders(delta: float, walking: bool) -> void:
 ## upper 是這一格胸椎的姿勢角度。
 func apply(upper: float) -> void:
 	var depth := float(_now.get("now_depth", 1.0))
-	var ribs := _air(_phase - _ribs_lag) * depth * float(_now["ribs"]) + _boost
+	# 腰以上整塊往上移，胸口的形狀不變；鼓起一小塊會把衣服上的線條拉歪（待看 76）
+	var rise := minf(breath_in * depth * float(_now["chest"]) + _boost, 1.0) * _vectors[0]
 	var lift := _air(_phase - _shoulder_lag) * depth * float(_now["shoulder"]) + _boost * 0.5
-	_ribs_now = ribs
+	_chest.position = _chest_rest + rise.limit_length(CHEST_RISE)
 	for i in 2:
-		_shoulders[i].position = _shoulder_rest[i] + _vectors[2] * lift + _glide[i] \
+		_shoulders[i].position = _shoulder_rest[i] + _vectors[1] * lift + _glide[i] \
 				+ Vector2(_twist * (-0.9 if i == 0 else 0.9), (_load[i] - 0.3 * _load[1 - i]) * LOAD_DROP) * _size
-	var extend := _extend * ribs + LOAD_LEAN * maxf(_load.x, _load.y)
-	_upper_chest.rotation = upper - extend
-	_neck.rotation += extend * _head_keep
+	var back := LOAD_LEAN * maxf(_load.x, _load.y)
+	_upper_chest.rotation = upper - back
+	_neck.rotation += back * HEAD_KEEP
 	# 低頭是繞著頭骨下緣點下去，不是繞著領口往前甩：下巴往胸口收，後頸露出來的長度不變
 	var nod := maxf(0.0, _neck.rotation + _head.rotation)
 	_head.position = _head_rest + (_skull - _skull.rotated(nod)).rotated(-_neck.rotation)
-
-
-## 腹與胸廓只推動網格，不影響別的骨頭，一格寫一次就好。
-func apply_breath() -> void:
-	_belly.position = _belly_rest + _vectors[0] * breath_in * float(_now.get("now_depth", 1.0)) * float(_now["belly"])
-	_ribs.position = _ribs_rest + _vectors[1] * _ribs_now
 
 
 # --- 裙襬 ---------------------------------------------------------------

@@ -856,12 +856,11 @@ func _test_flowing_hair() -> void:
 	var limits := {}
 	for spring in rin.springs():
 		limits[StringName(str(spring.get("id", spring.get("bone", ""))))] = Vector2(float(spring.get("min", -1.0)), float(spring.get("max", 1.0)))
-	var ids: Array[StringName] = [&"hair_1", &"hair_2", &"hair_flow_1", &"hair_flow_2"]
+	var ids: Array[StringName] = [&"hair_1", &"hair_2"]
 	var bound := true
 	for id in ids:
 		bound = bound and animator._spring_angle.has(id) and limits.has(id)
-	check(bound and rin._sway_targets.has(&"hair_flow_1") and rin._sway_targets.has(&"hair_flow_2"),
-			"both hair pieces have a bend region from root to tip on top of their bones")
+	check(bound and rin.hair != null and rin.hair.pieces.size() == 2, "both hair pieces follow one strand on top of their bones")
 	if not bound:
 		holder.queue_free()
 		return
@@ -886,20 +885,71 @@ func _test_flowing_hair() -> void:
 			high = maxf(high, value)
 		var limit: Vector2 = limits[id]
 		within = within and low >= limit.x - 0.0001 and high <= limit.y + 0.0001
-		if id == &"hair_flow_1" or id == &"hair_flow_2":
-			check(high - low > 0.06, "%s keeps drifting while she stands still (%.3f rad)" % [id, high - low])
-			check(high < limit.y and low > limit.x, "%s idles inside its limits instead of resting against one" % id)
 	check(within, "every hair spring stays within its angle limits")
-	check(absf(_series_correlation(series[&"hair_1"], series[&"hair_flow_2"])) < 0.95,
-			"the hair tip does not move in lockstep with the root (%.2f)" % _series_correlation(series[&"hair_1"], series[&"hair_flow_2"]))
-	check(absf(_series_correlation(series[&"hair_flow_1"], series[&"hair_flow_2"])) < 0.98,
-			"the two hair pieces are not a scaled copy of each other (%.2f)" % _series_correlation(series[&"hair_flow_1"], series[&"hair_flow_2"]))
 	check(not HumanoidAnimator.spring_problem({"bone": "hair_1", "wind_rate": "x"}).is_empty()
 			and not HumanoidAnimator.spring_problem({"bone": "hair_1", "wind_gust": NAN}).is_empty()
 			and HumanoidAnimator.spring_problem({"bone": "hair_1", "wind_rate": 0.5, "wind_phase": -1.0, "wind_gust": 0.8}).is_empty(),
 			"broken breeze values are reported and valid ones accepted")
+	_check_strand(rin, input)
 	holder.queue_free()
 	await frames(1)
+
+
+## 馬尾是一條會自己跟上的髮束（NE-709）：站著飄、跑起來往後、停下時髮尾比根部晚到、三綹不同步；不折、不抖、不往臉前面甩。
+func _check_strand(rin: CharacterRig, input: RigInput) -> void:
+	var hair := rin.hair
+	var ends: Array[int] = []
+	for i in hair._count:
+		if is_equal_approx(hair._along[i], hair._along[-1]):
+			ends.append(i)
+	check(ends.size() == HairStrand.LOCKS, "the ponytail ends in %d locks" % HairStrand.LOCKS)
+	var sharpest := 0.0
+	var forward := 0.0
+	var shake := 0.0
+	var apart := 0.0
+	var still := Vector2(INF, -INF)
+	var root_back := -1  # 停下後根部、髮尾各在第幾格回到一半
+	var tip_back := -1
+	var root_at := 0.0
+	var tip_at := 0.0
+	var was := 0.0
+	var was_step := 0.0
+	for i in 420:
+		input.velocity.x = 210.0 if i >= 120 and i < 240 else 0.0
+		if i == 330:
+			input.facing = -input.facing
+		rin.animate(DT, input)
+		for joint in hair._count:
+			var up := hair._parent[joint]
+			if up >= 0:
+				sharpest = maxf(sharpest, absf(hair._shown[joint] - hair._shown[up]))
+			forward = maxf(forward, hair._goal[joint] - hair._angle[joint])
+		apart = maxf(apart, absf(hair._shown[ends[0]] - hair._shown[ends[2]]))
+		var tip := hair._shown[ends[1]]
+		if i < 120:
+			still = Vector2(minf(still.x, tip), maxf(still.y, tip))
+			if i > 2:
+				shake = maxf(shake, absf(tip - was - was_step))
+		was_step = tip - was
+		was = tip
+		if i == 239:
+			root_at = hair._shown[0]
+			tip_at = tip
+		if i > 239 and i < 330:
+			if root_back < 0 and hair._shown[0] < root_at * 0.5:
+				root_back = i
+			if tip_back < 0 and tip < tip_at * 0.5:
+				tip_back = i
+	check(sharpest <= float(hair._tune["bend"]) + 0.001, "no two joints of the strand fold sharply (%.2f rad)" % sharpest)
+	check(forward <= float(hair._tune["forward"]) + 0.001, "the strand never swings past her face (%.2f rad)" % forward)
+	check(still.y - still.x > 0.05, "the tips drift in a light breeze while she stands (%.2f rad)" % (still.y - still.x))
+	check(shake < 0.004, "the drift is smooth, not a shiver (%.4f rad per frame squared)" % shake)
+	check(apart > 0.05, "the locks do not move as one piece (%.2f rad apart)" % apart)
+	check(root_at > 0.3 and tip_back > root_back and root_back > 0, "after she stops the tips settle later than the root (frame %d, then %d)" % [root_back, tip_back])
+	for piece in hair.pieces:
+		var area := piece.draw_area()
+		check(Array(RigPartMesh.drawn_points(piece)).all(func(point: Vector2) -> bool: return point.is_finite() and area.has_point(point)), "%s stays inside the area the engine culls by" % piece.name)
+	check(HairStrand.create(null, {}, "test") == null and HairStrand.create({"bones": ["none", "none"]}, {}, "test") == null, "a rig without a usable strand keeps its plain hair")
 
 
 func _series_correlation(a: Array, b: Array) -> float:

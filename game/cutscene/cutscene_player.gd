@@ -1001,6 +1001,7 @@ func _do_actor(step: Dictionary) -> void:
 	actor.set_idle_actions(bool(step.get("fidget", false)), bool(step.get("hands_still", false)), bool(step.get("arms_down", false)))
 	if step.has("jacket_off_flag"):
 		actor.wear_jacket(not GameState.has_flag(StringName(str(step["jacket_off_flag"]))))
+	_apply_jacket(actor, step)
 	if step.get("kind") == PlayerVisual.SKIN_ID:
 		var player := get_tree().get_first_node_in_group(&"player") as Player
 		if player != null and not player.is_dead():
@@ -1048,7 +1049,14 @@ func _do_pose(step: Dictionary) -> void:
 			actor.set_loop(StringName(str(step.get("loop", ""))), float(step.get("loop_scale", 1.0)))
 		_apply_expression(actor, step)
 		_apply_breath(actor, step)
+		_apply_jacket(actor, step)
 		_apply_layer(actor, step)
+
+
+## actor／pose 步驟可帶 "jacket"：外套穿著（true）還是脫下來了（false）。沒寫就不動。
+func _apply_jacket(actor: CutsceneActor, step: Dictionary) -> void:
+	if step.has("jacket"):
+		actor.wear_jacket(bool(step["jacket"]))
 
 
 ## pose／move 步驟可帶 "layer"：人繞到家具或別人的前面、後面。要在兩者不重疊的時候換，不然畫面會跳。

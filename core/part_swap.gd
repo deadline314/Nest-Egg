@@ -14,6 +14,7 @@ const FALLBACK := {"from": [-1, 0], "reach": 0.6, "seat": 0.5, "seat_time": 0.4}
 static var _data: Dictionary = {}
 
 var slot: StringName
+var time := TIME  ## 整個幾秒；手上的槍有的位置要慢一點（hands）
 var _was: StringName
 var _now: StringName
 var _at := 1.0
@@ -53,7 +54,7 @@ func tick(delta: float) -> Beat:
 	if _at >= 1.0:
 		return Beat.NONE
 	var before := _at
-	_at = minf(1.0, _at + delta / TIME)
+	_at = minf(1.0, _at + delta / time)
 	if _at >= 1.0:
 		return Beat.SEATED
 	return Beat.OFF if before < OUT and _at >= OUT else Beat.NONE
@@ -116,6 +117,12 @@ static func move_of(at_slot: StringName, id: StringName) -> Dictionary:
 		return move
 	RigLibrary.report_once("part_moves:%s/%s" % [at_slot, id], "[PartSwap] %s：位置「%s」零件「%s」的動作「%s」%s，改用直接滑進去。" % [DATA, at_slot, id, name, problem(move) if move is Dictionary else "不存在"])
 	return FALLBACK
+
+
+## 手上換這個位置時的時間，和槍先放低到哪裡（沒寫就不放低）。
+static func hands_of(at_slot: StringName) -> Dictionary:
+	move_of(at_slot, &"")
+	return (_data.get("hands", {}) as Dictionary).get(String(at_slot), {})
 
 
 static func problem(move: Dictionary) -> String:

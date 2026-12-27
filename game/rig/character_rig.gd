@@ -84,7 +84,7 @@ var _order: Array[StringName] = []
 var _springs: Array[Dictionary] = []
 var _sway_targets: Dictionary[StringName, Array] = {}
 var _sway_angle: Dictionary[StringName, float] = {}
-var _riders: Array[Rider] = []
+var hair: HairStrand  ## 會自己跟上的髮束；沒有設定的角色是 null，頭髮照骨頭整片轉
 ## 會脫落的零件，依脫落順序（先掉在前）；同一個 armor_order 的零件算同一步，一起脫落（例如夾克的四片、前後腿的同一段絲襪）。
 var _armor: Array[Array] = []
 ## 衣物底下的破損層（character.json 零件的 under）：完整衣物都在時被蓋住，不需要畫，第一片脫落後才顯示。
@@ -312,54 +312,6 @@ func set_sway(id: StringName, angle: float) -> void:
 		(target[0] as CanvasItem).set_instance_shader_parameter(target[1], Vector2(target[2], angle))
 
 
-## 接在另一個區域末端的零件（warp.after，例：馬尾下半截接在上半截的尾端）：前一截彎到哪裡就跟到哪裡，
-## 自己那根骨頭的轉動也改成在圖上彎，不整塊硬轉；兩截的接口才不會錯開、露出切邊（NE-701）。
-class Rider:
-	var part: Sprite2D
-	var placed: Transform2D
-	var bone: Bone2D
-	var joint: Vector2
-	var root: Vector2
-	var leader: StringName
-	var id: StringName
-	var shape: String
-	var width: float
-
-
-func _ride(rider: Rider) -> void:
-	var lead: float = _sway_angle.get(rider.leader, 0.0)
-	var bend := rider.bone.rotation
-	var carried := Transform2D(lead, rider.root) * Transform2D(0.0, rider.joint - rider.root)
-	rider.part.transform = Transform2D(-bend, Vector2.ZERO) * Transform2D(0.0, -rider.joint) * carried * rider.placed
-	rider.part.set_instance_shader_parameter(rider.shape, Vector2(rider.width, bend + float(_sway_angle.get(rider.id, 0.0))))
-
-
-func _bind_rider(spring: Dictionary, part: Sprite2D, shape: String, skin: Dictionary) -> void:
-	var warp: Dictionary = spring["warp"]
-	var leader := StringName(str(warp["after"]))
-	for other in _springs:
-		if StringName(str(other.get("id", ""))) != leader:
-			continue
-		var lead: Dictionary = other["warp"]
-		var bone := part.get_parent() as Bone2D
-		var picture: Dictionary = (skin.get("textures", {}) as Dictionary).get(str(lead.get("part", "")), {})
-		if bone == null or picture.is_empty():
-			break
-		var rider := Rider.new()
-		rider.part = part
-		rider.placed = part.transform
-		rider.bone = bone
-		rider.joint = _rest[StringName(bone.name)]
-		rider.root = (RigLibrary.vec2(lead["from"]) - RigLibrary.vec2(picture.get("pivot"))) * _texture_scale
-		rider.leader = leader
-		rider.id = StringName(str(spring["id"]))
-		rider.shape = shape
-		rider.width = float(warp["width"])
-		_riders.append(rider)
-		return
-	push_warning("[CharacterRig] %s 的擺動區域 %s 找不到它要接的 %s，照原本的骨頭擺" % [skin_id, spring["id"], leader])
-
-
 ## 零件建好之後，把每個區域擺動接到使用那張貼圖的零件上（一個零件最多兩個區域）。
 func _bind_sway(skin: Dictionary) -> void:
 	var used: Dictionary[int, int] = {}
@@ -395,8 +347,6 @@ func _bind_sway(skin: Dictionary) -> void:
 			if not _sway_targets.has(StringName(str(spring["id"]))):
 				_sway_targets[StringName(str(spring["id"]))] = []
 			(_sway_targets[StringName(str(spring["id"]))] as Array).append([part, names[1], float(warp["width"])])
-			if warp.has("after") and part is Sprite2D:
-				_bind_rider(spring, part, names[1], skin)
 			found = true
 		if not found:
 			push_warning("[CharacterRig] %s 的擺動區域 %s 找不到用貼圖 %s 的圖片零件" % [skin_id, spring["id"], ", ".join(textures)])
@@ -483,8 +433,8 @@ func animate(delta: float, input: RigInput) -> void:
 	_follow_lighting()
 	_update_hand_grips(input)
 	animator.update(delta, input)
-	for rider in _riders:
-		_ride(rider)
+	if hair != null:
+		hair.step(delta, Vector2(input.velocity.x * facing, input.velocity.y), input.dead)
 	if not is_nan(footstep_db):
 		_play_footfalls()
 	var scene_tree := get_tree()
@@ -1224,6 +1174,11 @@ func set_armor_ratio(ratio: float, burst := true) -> void:
 	_seat_bare_shoulder(broken)
 
 
+## 外層脫掉了，肩膀直接露出來。
+func is_shoulder_bare() -> bool:
+	return _shoulder_bare
+
+
 ## 外層脫掉以後，近側手臂的關節往前移到身體自己的肩膀上；穿著外層時照外套的袖籠（外觀定義的 bare_shoulder）。
 func _seat_bare_shoulder(bare: bool) -> void:
 	const SHOULDER := &"arm_front_upper"
@@ -1472,6 +1427,8 @@ func _build_skeleton(definition: Dictionary) -> void:
 				_springs.append(entry)
 			else:
 				push_warning("[CharacterRig] %s 的 springs 有無效項目（需要存在的 bone，或 id 加 warp：part／parts、from、to、width）：%s" % [skin_id, entry])
+	if not force_rigid_limbs:
+		hair = HairStrand.create(definition.get("strand"), _bones, "%s 的骨架" % skin_id)
 	var anchor: Variant = definition.get("weapon_anchor", {})
 	if typeof(anchor) == TYPE_DICTIONARY:
 		_anchor_bone = StringName(str(anchor.get("bone", "chest")))
@@ -1525,7 +1482,10 @@ func _build_parts(skin: Dictionary) -> void:
 		var part_pos := RigLibrary.vec2(entry.get("offset"))
 		var part_rot := float(entry.get("rotation", 0.0))
 		var part: CanvasItem = null
-		if _soft_body != null:
+		if hair != null and hair.takes(part_name):
+			target_bone = hair.host()
+			part = hair.add_piece(texture, size, pivot, Transform2D(part_rot, Vector2.ONE * _texture_scale, 0.0, (part_pos if bone_name == StringName(target_bone.name) else _rest[bone_name] + part_pos)))
+		if part == null and _soft_body != null:
 			part = _make_body_mesh(bone_name, part_name, texture, glow_texture, size, pivot, Transform2D(part_rot, Vector2.ONE * _texture_scale, 0.0, part_pos), glow_tint)
 		if part == null and bend_limbs and is_zero_approx(part_rot) and not (bone_name in [&"hip", &"chest"] and tex_name.begins_with("armor_")):
 			part = _make_limb_mesh(bone_name, texture, glow_texture, size, pivot, part_pos, glow_tint, bool(entry.get("root_attach", false)), StringName(str(entry.get("bend_partner", ""))), _texture_scale, false, _joint_edges(tex_def), _seat_span(tex_def, tex_name))
@@ -1554,7 +1514,7 @@ func _build_parts(skin: Dictionary) -> void:
 					"grip_scale": Vector2.ONE * float(grip_scale), "offset": offset, "shaft": shaft if shaft.is_finite() else Vector2.ZERO, "closed": false})
 				_load_grip_shapes(_hand_grips[-1], entry.get("grip_shapes", {}), textures, base_dir)
 		(_skeleton if part is RigBodyMesh else target_bone).add_child(part)
-		if part is RigPartMesh:
+		if part is RigPartMesh and not part is HairStrand.Piece:
 			_limb_art[part as RigPartMesh] = str(entry.get("texture", ""))
 		if int(entry.get("armor_order", 0)) > 0:
 			armor_entries.append([int(entry["armor_order"]), part])

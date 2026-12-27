@@ -238,6 +238,44 @@
   },
   {
    "kind": "sprite",
+   "path": "res://art/environment/scene_props/ch6_ending/rin_coat_held.png",
+   "scale": 0.094,
+   "source_width": 680,
+   "filter": "linear",
+   "pivot": [
+    90,
+    30
+   ],
+   "id": "chair_coat",
+   "pos": [
+    189.5,
+    226.0
+   ],
+   "angle": -0.2,
+   "visible": false,
+   "support": "披在椅背上"
+  },
+  {
+   "kind": "sprite",
+   "path": "res://art/environment/scene_props/ch6_ending/rin_coat_held.png",
+   "scale": 0.094,
+   "source_width": 680,
+   "filter": "linear",
+   "pivot": [
+    90,
+    30
+   ],
+   "id": "rin_coat",
+   "pos": [
+    189.5,
+    226.0
+   ],
+   "visible": false,
+   "depth": "front",
+   "support": "凜剛脫下來，提在手上"
+  },
+  {
+   "kind": "sprite",
    "id": "rin_bowl",
    "path": "res://art/environment/scene_props/pawnshop_kitchen_contacts/rice_bowl_full.png",
    "pos": [

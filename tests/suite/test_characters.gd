@@ -339,15 +339,15 @@ func _test_rigs() -> void:
 	await frames(2)
 
 
-## 馬尾上下兩截的接口：上半截彎到哪裡，下半截的接點就在哪裡（NE-701）。
+## 馬尾上下兩截的接口（NE-701）：兩張圖照同一條髮束彎，重疊的那一列不管怎麼甩都疊在一起。
 func _test_tail_joint() -> void:
 	var holder := Node2D.new()
 	runner.add_child(holder)
 	var rig := CharacterRig.new()
 	holder.add_child(rig)
 	rig.setup("rin")
-	check(rig._riders.size() == 1, "Rin's lower tail is tied to the end of the upper one")
-	if rig._riders.is_empty():
+	check(rig.hair != null and rig.hair.pieces.size() == 2, "Rin's tail is two pictures on one strand")
+	if rig.hair == null or rig.hair.pieces.size() != 2:
 		holder.queue_free()
 		return
 	var input := RigInput.new()
@@ -357,14 +357,19 @@ func _test_tail_joint() -> void:
 	for i in 240:
 		input.velocity = Vector2(220.0 if i % 120 < 60 else 0.0, 0.0)
 		rig.animate(1.0 / 60.0, input)
-		var rider: CharacterRig.Rider = rig._riders[0]
-		var lead: float = rig._sway_angle[rider.leader]
-		var end := rider.root + (rider.joint - rider.root).rotated(lead)
-		var start := rider.bone.transform * (rider.part.transform * (rider.placed.affine_inverse() * Vector2.ZERO))
-		apart = maxf(apart, end.distance_to(start))
-		bent = maxf(bent, absf(lead))
-	check(bent > 0.05 and apart < 0.05, "the two pieces of Rin's tail meet while she starts and stops (bent %.2f, apart %.3f)" % [bent, apart])
+		apart = maxf(apart, _tail_middle(rig.hair.pieces[0]).distance_to(_tail_middle(rig.hair.pieces[1])))
+		bent = maxf(bent, absf(rig.hair._shown[-1] - rig.hair._shown[0]))
+	check(bent > 0.05 and apart < 0.1, "the two pieces of Rin's tail meet while she starts and stops (bent %.2f, apart %.3f)" % [bent, apart])
 	holder.queue_free()
+
+
+## 兩張圖都有的那一列（髮束第 8 像素），中線畫在哪裡。
+func _tail_middle(piece: HairStrand.Piece) -> Vector2:
+	var points := RigPartMesh.drawn_points(piece)
+	for i in points.size() - 1:
+		if piece._row[i] == 8 and is_zero_approx(piece._off[i].y) and piece._off[i].x <= 0.0 and piece._off[i + 1].x > 0.0:
+			return piece.transform * points[i].lerp(points[i + 1], -piece._off[i].x / (piece._off[i + 1].x - piece._off[i].x))
+	return Vector2.INF
 
 
 ## 凜脫掉外套（NE-701）：近側手臂的關節要落在畫好的肩膀上，後背從肩胛到腰都要有身體；穿回去關節回原位。

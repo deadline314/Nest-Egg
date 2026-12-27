@@ -171,13 +171,15 @@ const FLIGHT_FROM := 0.7
 const FLIGHT_FULL := 1.0
 const WALK_DUTY := 0.55
 ## 遊戲裡走得快、步子大：腳跟著地的角度大一點、後腳早一點踮起來，腳踝墊高了骨盆就不用沉下去，支撐腿接近打直（NE-615）。角色可以用 move.walk_feet 改自己的（NE-656）。
-const SLOW_TUNE := {"duty": 0.56, "front": 0.457, "heel": -0.45, "toe_off": 0.8, "reach": 0.995, "bob": 0.6}
+const SLOW_TUNE := {"duty": 0.56, "front": 0.457, "heel": -0.45, "toe_off": 0.8, "reach": 0.996, "bob": 0.75}
 const SLOW_FEET: Array[String] = ["front", "heel", "toe_off", "toe_long", "toe_until"]
 const SLOW_STRIDE := 1.0  # 遊戲裡走路的步子是過場的幾倍；再大就像在跨步（NE-704）
 const SLOW_BLEND_SPEED := 8.0  # 走路與小跑每秒換過幾成
 ## 每秒最多換幾步（NE-615）：走路、全速跑。資料的步子太小時把步子放大，不讓腳碎踏。
 const MAX_WALK_STEPS := 2.35
 const MAX_RUN_STEPS := 3.4
+const MAX_BACK_STEPS := 4.8  # 倒退是小碎步，換腳比往前跑密
+const BACK_TRAVEL := 0.9  # 倒退時一隻腳踩著最多往前滑過腿長的幾倍；再大就像往後跨弓箭步
 ## 一隻腳踩在地上時最多從身下滑過多長（腿長的倍數）：慢慢走、跑、腳掌會滾動的走路。步子再大就靠騰空，腳不拖地、骨盆不用壓低。
 const STANCE_TRAVEL := Vector3(1.16, 0.92, 1.42)
 ## 揮刀時骨盆與肩膀的轉動（動作資料的 yaw_hip、yaw_chest，弧度，正＝近的一側往前）：側面看就是兩邊的髖與肩前後錯開這麼多（像素）。
@@ -260,6 +262,7 @@ var _overlay: Dictionary[StringName, float] = {}
 var _slow: WalkCycle  ## 慢速用的走路步態（move.walk_blend 有寫才有）；快起來連續混回小跑
 var _slow_w := 0.0  ## 走路步態占多少（0＝跑）
 var _slow_stride := 1.0
+var _back_w := 0.0  ## 倒退的比例：不管多快都用走路的腳法，上身直著
 var _carry_sway := 0.0
 var _yaw := Vector2.ZERO
 var _head_x := NAN
@@ -617,6 +620,8 @@ func update(delta: float, input: RigInput) -> void:
 		_inertia.reset(local_velocity.x)  # 翻轉面向時速度的正負號會變，不能當成加速度
 		if _last_facing != 0:
 			reset_springs()
+			if _rig.hair != null:
+				_rig.hair.turn()
 			_kick_springs("turn", 1.0)  # 只有在 events 寫了 turn 的擺動（掛在身上的纜線、鑰匙）會甩，其他照舊從靜止開始
 			_on_turned()
 		_last_facing = input.facing
@@ -980,9 +985,12 @@ func _body_pose(delta: float, input: RigInput, v: Vector2, aim_angle: float) -> 
 		if _slow != null:
 			var span: Array = move["walk_blend"]
 			var too_fast := smoothstep(1.0, 1.25, absf(v.x) / (float(_slow.tune["max_speed"]) * _leg_length))  # 腿走不了這麼快就一定是跑
-			_slow_w = move_toward(_slow_w, 1.0 - maxf(too_fast, smoothstep(float(span[0]), float(span[1]), speed_ratio)), SLOW_BLEND_SPEED * delta)
+			_back_w = move_toward(_back_w, 1.0 if v.x < 0.0 else 0.0, SLOW_BLEND_SPEED * delta)
+			_slow.back = _back_w
+			_slow_w = move_toward(_slow_w, 1.0 if v.x < 0.0 else 1.0 - maxf(too_fast, smoothstep(float(span[0]), float(span[1]), speed_ratio)), SLOW_BLEND_SPEED * delta)
 			stride = lerpf(stride, _slow.stride(v.x, _leg_length) * SLOW_STRIDE, _slow_w)
-		stride = _fit_stride(maxf(stride, 2.0 * absf(v.x) / lerpf(MAX_WALK_STEPS, MAX_RUN_STEPS, smoothstep(0.55, 0.95, speed_ratio))), v.x)
+		var most_steps := MAX_BACK_STEPS if v.x < 0.0 and _slow != null else lerpf(MAX_WALK_STEPS, MAX_RUN_STEPS, smoothstep(0.55, 0.95, speed_ratio))
+		stride = _fit_stride(maxf(stride, 2.0 * absf(v.x) / most_steps), v.x)
 		_slow_stride = stride
 		_phase += v.x * TAU / stride * delta
 		if grounded:
@@ -994,6 +1002,7 @@ func _body_pose(delta: float, input: RigInput, v: Vector2, aim_angle: float) -> 
 			_gait_duty = clampf(lerpf(maxf(WALK_DUTY, float(move["duty"])), float(move["duty"]), flight), 0.25, 0.8)
 			_gait_duty = lerpf(_gait_duty, float(SLOW_TUNE["duty"]), _slow_w)
 			var travel := lerpf(lerpf(STANCE_TRAVEL.x, STANCE_TRAVEL.y, smoothstep(0.4, 0.6, speed_ratio)), STANCE_TRAVEL.z, _slow_w)
+			travel = lerpf(travel, BACK_TRAVEL, _back_w)
 			_gait_duty = _fit_duty(maxf(0.25, minf(_gait_duty, travel * _leg_length / stride)), v.x)
 			if _slow_w > 0.0:
 				_slow.duty = _gait_duty
@@ -1011,8 +1020,9 @@ func _body_pose(delta: float, input: RigInput, v: Vector2, aim_angle: float) -> 
 				var slow := lerpf(float(move["bob_slow"]), 1.0, minf(speed_ratio, 1.0))
 				var bob := GaitShape.body_sag(_cycle, _gait_duty, float(move["bounce"]) * slow, float(move["rise"]) * flight * slow)
 				_gait_bob = 0.0 if is_nan(bob) else bob
-			pose[&"chest"] = float(move["chest_lean"]) * speed_ratio * signf(v.x)
-			pose[&"hip"] = float(move["hip_tilt"]) * minf(speed_ratio, 1.0) * signf(v.x)
+			var forward := maxf(0.0, signf(v.x))  # 倒退時上身直著，不往後仰
+			pose[&"chest"] = float(move["chest_lean"]) * speed_ratio * forward
+			pose[&"hip"] = float(move["hip_tilt"]) * minf(speed_ratio, 1.0) * forward
 			pose[&"_hip_y"] = 0.0
 		else:
 			var front := sin(_phase)
@@ -1763,6 +1773,8 @@ func spring_angles() -> Array[float]:
 ## 所有次級擺動（頭髮、衣襬、區域擺動）回到靜止位置、速度歸零。重生、進出過場、換場景後呼叫；翻面與瞬移時動畫器自己會呼叫。
 func reset_springs() -> void:
 	_stop_peak = 0.0
+	if _rig.hair != null:
+		_rig.hair.settle()
 	for spring in _springs:
 		var key := _spring_key(spring)
 		_spring_angle[key] = clampf(float(spring.get("rest", 0.0)), float(spring.get("min", SPRING_MIN)), float(spring.get("max", SPRING_MAX)))
@@ -2510,9 +2522,10 @@ func _solve_arms(input: RigInput, aim_angle: float) -> void:
 			gun_angle = lerp_angle(aim_angle, float(_guard_firearm_stow["angle"]), firearm_weight)
 			gun_grip = _fit_guard_grip(grip.lerp(stowed, firearm_weight), gun_angle)
 		# 槍拿在哪裡（從前肩算起的握把位置與槍口角度，NE-678）：先收在胸前，動作自己有寫就照動作；兩隻手照樣用 IK 握著槍。
-		if _tuck_w > 0.0:
-			gun_angle = lerp_angle(gun_angle, input.gun_tuck.z + _hurt_gun(), smoothstep(0.0, 1.0, _tuck_w))
-			gun_grip = _held_at(gun_grip, input.gun_tuck.x, input.gun_tuck.y, _tuck_w, gun_angle)
+		var tuck := maxf(_tuck_w, input.gun_lower)
+		if tuck > 0.0:
+			gun_angle = lerp_angle(gun_angle, input.gun_tuck.z + _hurt_gun(), smoothstep(0.0, 1.0, tuck))
+			gun_grip = _held_at(gun_grip, input.gun_tuck.x, input.gun_tuck.y, tuck, gun_angle)
 		if _action_w > 0.0 and _action_pose.has(&"_gun_x"):
 			gun_angle = lerp_angle(gun_angle, float(_action_pose[&"_gun_angle"]) + _hurt_gun(), smoothstep(0.0, 1.0, _action_w))
 			gun_grip = _held_at(gun_grip, float(_action_pose[&"_gun_x"]), float(_action_pose[&"_gun_y"]), _action_w, gun_angle)

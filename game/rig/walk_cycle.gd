@@ -3,15 +3,15 @@ extends RefCounted
 ## 走路的一步（NE-585，純函式，不碰骨架）：腳跟著地 → 踩平 → 腳跟離地、以腳尖蹬 → 前擺。
 ## 舊的走路腳掌全程放平，腳踝要搆到步幅兩端只能把整個骨盆壓低，所以人物一直屈著兩膝走。
 ## 人的做法是讓腳掌滾動：前腳用腳跟、後腳用腳尖著地，腳踝被抬高，骨盆就不必下沉。
-## 後腳要到對側腳快著地才蹬起，大腿才會一路往後、接著馬上往前收（NE-704）。早一點抬腳跟，後腿會先縮回來停住，
-## 剛好前腿也在最前面，兩條腿一起停十格左右，每一步看起來都頓一下。
+## 骨盆在腳正好踩在身體下面的那一刻最高，支撐腿幾乎打直（膝蓋彎 10～16 度，待看 76）。最高點放晚了，或怕搆不到地就把人壓低，
+## 兩腳併攏時兩個膝蓋會同時彎著，看起來像蹲一下再甩出去。身體夠高的時候後腳可以早一點踮起來，後腿伸直往後，不會縮回來停住。
 ## 相位 p 是一隻腳自己的週期（0＝腳跟著地，duty＝腳尖離地，之後前擺）。長度單位由呼叫端的 leg（髖到踝）決定。
 
 const DEFAULTS := {"stride": 1.6, "speed_at": 1.55, "stride_exp": 0.5, "stride_range": [0.7, 2.1], "max_speed": 2.9,
-	"duty": 0.6, "front": 0.42, "reach": 0.985, "lift": 0.035, "heel": -0.35, "toe_off": 0.5,
+	"duty": 0.6, "front": 0.42, "reach": 0.996, "lift": 0.035, "heel": -0.35, "toe_off": 0.6, "push_from": 0.4, "push_time": 0.18,
 	"flat_from": 0.1, "toe_until": 0.4, "toe_long": 0.0, "ball": 0.22, "pelvis": 0.05, "shoulder": 0.05, "lean": 0.03, "arm": 0.34, "elbow": 0.28,
-	"nod": 0.03, "head_keep": 0.6, "head_late": 0.7, "twist": 1.8, "open": 0.6, "carry_stride": 0.2, "carry_swing": 0.07, "carry_elbow": 0.27, "carry_forward": 0.1, "bob": 0.6,
-	"far_front": [0.05, 0.2], "far_back": [0.0, 0.0],
+	"nod": 0.03, "head_keep": 0.6, "head_late": 0.7, "twist": 1.8, "open": 0.6, "carry_stride": 0.2, "carry_swing": 0.07, "carry_elbow": 0.27, "carry_forward": 0.1, "bob": 0.9,
+	"far_front": [0.05, 0.2], "far_back": [0.0, 0.0], "back_stride": 0.72, "back_heel": -0.08, "back_toe": 0.3,
 	"brisk": [1.5, 2.6], "brisk_duty": 0.55, "fastest": 2.2}
 
 ## far_front／far_back：遠側的手擺到最前面、最後面時，肩膀往前送多少（腰到頸根的比例）、上臂再往前多少弧度。
@@ -19,8 +19,6 @@ const DEFAULTS := {"stride": 1.6, "speed_at": 1.55, "stride_exp": 0.5, "stride_r
 
 ## 步子在腿長的這兩個倍數之間，蹬地從 toe_off 變成 toe_long（0＝不變）：步子大又不抬腳跟，身體每一步都會往下掉。
 const LONG_STEP := Vector2(2.08, 2.32)
-const PUSH_TIME := 0.13  ## 蹬地佔步伐週期多少
-const PUSH_LATEST := 0.49  ## 最晚從這裡開始蹬：對側腳在 0.5 著地
 ## 前擺接上踩地段兩端的速度，各取幾成：離地時的前後與高度、著地前的前後
 const LEAVE_SPEED := Vector2(0.8, 0.7)
 const LAND_SPEED := 0.8
@@ -30,6 +28,8 @@ const SAG_SPARE := 1.03  # 取樣之間漏掉的一點點
 
 var tune: Dictionary = {}
 var duty := 0.62  ## 現在一隻腳踩地多久（週期的比例）；走得快就踩得短
+var back := 0.0  ## 有幾成是倒退著走（0～1）：步子小，腳尖先點地再放平，腳離地時幾乎不翹腳尖（待看 49）
+var _sag_back := -1.0
 var _sag_stride := -1.0
 var _sag_duty := -1.0
 var _sag_deepest := 0.0
@@ -62,6 +62,7 @@ func stride(speed: float, leg: float, load := 0.0, opened := 1.0) -> float:
 	var span: Array = tune["stride_range"]
 	var ratio := absf(speed) / maxf(0.01, float(tune["speed_at"]) * leg)
 	var full := clampf(float(tune["stride"]) * pow(ratio, float(tune["stride_exp"])), float(span[0]), float(span[1]))
+	full *= lerpf(1.0, float(tune["back_stride"]), back)
 	return leg * maxf(full * lerpf(float(tune["open"]), 1.0, opened), minf(full, float(span[0]))) * (1.0 - float(tune["carry_stride"]) * load)
 
 
@@ -73,12 +74,12 @@ func roll(stride_length: float, leg: float) -> float:
 ## 腳踝相對髖關節的位置與腳掌角度：x 前後、y 離地多高（鞋底滾動抬高的也算）、z 腳掌絕對角度（正＝腳尖下壓）。
 func foot(p: float, stride_length: float, leg: float, ankle: float) -> Vector3:
 	var size := roll(stride_length, leg)
-	var heel := float(tune["heel"]) * size
+	var heel := lerpf(float(tune["heel"]), float(tune["back_heel"]), back) * size
 	var long: float = tune["toe_long"]
 	var push: float = tune["toe_off"]
 	if long > 0.0:
 		push = lerpf(push, long, smoothstep(LONG_STEP.x, LONG_STEP.y, stride_length / leg))
-	var toe_off := push * size
+	var toe_off := lerpf(push, float(tune["back_toe"]), back) * size
 	if p < duty:
 		return _standing(p, stride_length, heel, toe_off, leg, ankle)
 	var span := 1.0 - duty
@@ -103,26 +104,27 @@ func _standing(p: float, stride_length: float, heel: float, toe_off: float, leg:
 ## 膝蓋一直留一點彎，身體才不會一高一低。
 func sag(p: float, stride_length: float, leg: float, ankle: float) -> float:
 	_measure(stride_length, leg, ankle)
-	return _sag_deepest * SAG_SPARE * _dip(p)
+	return leg * (1.0 - float(tune["reach"])) + _sag_deepest * SAG_SPARE * _dip(p)
 
 
 func _measure(stride_length: float, leg: float, ankle: float) -> void:
-	if absf(stride_length - _sag_stride) > 0.01 * leg or absf(duty - _sag_duty) > 0.002:
+	if absf(stride_length - _sag_stride) > 0.01 * leg or absf(duty - _sag_duty) > 0.002 or absf(back - _sag_back) > 0.01:
 		_sag_stride = stride_length
 		_sag_duty = duty
+		_sag_back = back
 		_sag_deepest = 0.0
 		var reach := leg * float(tune["reach"])
 		for i in SAG_SAMPLES:  # 左右腳相同，看半個週期就夠
 			var at := 0.5 * i / SAG_SAMPLES
 			for foot_at: float in [at, at + 0.5]:
 				var step := foot(foot_at, stride_length, leg, ankle)
-				var need := leg - step.y - sqrt(maxf(0.0, reach * reach - step.x * step.x))
+				var need := reach - step.y - sqrt(maxf(0.0, reach * reach - step.x * step.x))
 				_sag_deepest = maxf(_sag_deepest, need / _dip(at))
 
 
-## 腳前後張開時最低（1）、一隻腳撐在身體下面時最高（1 - bob）。
+## 腳前後張開時最低（1）、踩著的腳正好在髖關節下面時最高（1 - bob）。踩地不到一半（兩腳會同時離地）時膝蓋一直彎著，幾乎不起伏。
 func _dip(p: float) -> float:
-	return 1.0 - float(tune["bob"]) * (0.5 - 0.5 * cos(TAU * 2.0 * (p - (duty - 0.5) * 0.5)))
+	return 1.0 - float(tune["bob"]) * clampf((duty - 0.38) / 0.14, 0.15, 1.0) * (0.5 - 0.5 * cos(TAU * 2.0 * (p + 0.25 - float(tune["front"]) * duty)))
 
 
 ## 腳尖踩在原地、腳跟抬起 angle（正＝腳尖下壓）時腳踝的位置：x、離地高度、腳掌角度。
@@ -141,8 +143,9 @@ func planted(p: float, stride_length: float) -> float:
 	return stride_length * duty * (float(tune["front"]) - p / duty)
 
 
+## push_from 最晚從哪裡開始踮腳跟、push_time 至少佔步伐週期多少（對側腳在 0.5 著地）。
 func _push(p: float) -> float:
-	var from := minf(PUSH_LATEST, duty - PUSH_TIME)
+	var from := minf(float(tune["push_from"]), duty - float(tune["push_time"]))
 	var t := clampf((p - from) / (duty - from), 0.0, 1.0)
 	return t * t
 

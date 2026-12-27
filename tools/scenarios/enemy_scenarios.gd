@@ -100,6 +100,7 @@ const SCENARIOS := {
 	"stalker_walk": "res://tools/scenarios/stalker_walk_scenario.gd",
 	"rin_gaits": "res://tools/scenarios/rin_gaits_scenario.gd",
 	"part_swap": "res://tools/scenarios/part_swap_scenario.gd",
+	"hair": "res://tools/scenarios/hair_scenario.gd",
 	"rin_low": "res://tools/scenarios/rin_low_scenario.gd",
 	"rin_walk": "res://tools/scenarios/rin_walk_scenario.gd",
 	"blade_reforge": "res://tools/scenarios/blade_reforge_scenario.gd",

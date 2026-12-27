@@ -1540,7 +1540,7 @@ func _test_lighting() -> void:
 		missing_normals += 0 if ResourceLoader.exists(RigLibrary.WEAPONS_PATH.get_base_dir().path_join(weapon_file).get_basename() + "_n.png") else 1
 	missing_normals += 0 if ResourceLoader.exists("res://art/materials/metal_panel_n.png") else 1
 	_check(missing_normals == 0, "every part, weapon and terrain material has a normal map (%d missing)" % missing_normals)
-	var rig_part := level.player._visual.rig._parts[0] as Sprite2D
+	var rig_part := level.player._visual.rig._parts.filter(func(part: CanvasItem) -> bool: return part is Sprite2D)[0] as Sprite2D  # 馬尾和手腳是網格
 	_check(rig_part.texture is CanvasTexture and (rig_part.texture as CanvasTexture).normal_texture != null, "character parts use normal-mapped textures")
 	var panel_texture: Texture2D = terrain.get("_panel")
 	_check(panel_texture is CanvasTexture and (panel_texture as CanvasTexture).normal_texture != null, "terrain uses a normal-mapped metal panel")

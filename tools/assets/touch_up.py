@@ -9,6 +9,8 @@ The recipe lists them in order, in texture pixels of the part:
 erase: the area goes. ink: a line in the colour of outlines, only where the part is. paint: the area takes the colour found at `like`, the shape
 stays; with "around_ink": true the dark lines in it stay too. add: new area behind what is there, in the colour at `like`. match: the area shifts to the colour at `like` and keeps its folds and lines.
 close: gaps narrower than "width" inside the area are filled with the colours beside them (a crack between a neck and its collar).
+tone: {"tone": [dark, light], "to": [dark, light]} moves the whole picture from its own shadow and light colour to another part's (skin that is a
+shade off from the face); outlines stay.
 like is a place on the part, or a colour as [blue, green, red] when it has to come from another part.
 grow: the picture gets this many empty rows on top, as the first step (skin that goes on up under the hair); the places after it count from the new top.
 "soft": n lets the edge of any of them run out over about n pixels.
@@ -77,9 +79,14 @@ def repair(picture: np.ndarray, steps: list[dict]) -> np.ndarray:
         if "grow" in step:
             out = np.pad(out, ((int(step["grow"]), 0), (0, 0), (0, 0)))
             continue
+        if "tone" in step:
+            for c in range(3):
+                own, to = (sorted([INK[c], float(dark[c]), float(light[c]), 255.0]) for dark, light in (step["tone"], step["to"]))
+                out[..., c] = np.interp(out[..., c], own, to)
+            continue
         kind = next((k for k in ("erase", "ink", "paint", "add", "match", "close") if k in step), None)
         if kind is None:
-            raise SystemExit(f"touch_up: a step needs grow, erase, ink, paint, add, match or close: {step}")
+            raise SystemExit(f"touch_up: a step needs grow, tone, erase, ink, paint, add, match or close: {step}")
         cover = drawn(out.shape[:2], step[kind], float(step.get("width", 3)) if kind == "ink" else 0.0)
         if "soft" in step:
             cover = cv2.GaussianBlur(cover, (0, 0), float(step["soft"]))
@@ -149,6 +156,8 @@ def test() -> None:
     folded[10:30, 12:14, :3] //= 2
     folded = repair(folded, [{"match": [[10, 10], [30, 10], [30, 30], [10, 30]], "like": [45, 60, 75]}])
     assert tuple(folded[20, 20, :3]) == (45, 60, 75) and abs(int(folded[20, 12, 2]) - 38) < 2
+    toned = repair(np.array([[(97, 120, 208, 255), (161, 189, 253, 255), (*INK, 255)]], np.uint8), [{"tone": [[97, 120, 208], [161, 189, 253]], "to": [[103, 113, 176], [160, 178, 236]]}])
+    assert [tuple(c) for c in toned[0, :, :3]] == [(103, 113, 176), (160, 178, 236), INK]
     split = part.copy()
     split[10:30, 19:21, 3] = 0
     whole = repair(split, [{"close": [[0, 0], [40, 0], [40, 40], [0, 40]], "width": 5}])

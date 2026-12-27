@@ -51,7 +51,7 @@ func _bone_lean(bone: StringName, facing: int) -> float:
 
 
 ## 等速那一段的結果：speed 每秒幾個腿長、body／hip／head 前進量偏離平均最多幾成、held 姿勢停住最久幾格、hold 佔一步的幾成、peak 大腿最快是平均的幾倍、
-## slip 踩平的腳滑多少（走路速度的幾成）、step 一步多長、arm 上臂擺動幅度。等速不到一秒回傳空的。
+## knee 身體經過支撐腳正上方時那條腿的膝蓋彎多少（弧度）、slip 踩平的腳滑多少（走路速度的幾成）、step 一步多長、arm 上臂擺動幅度。等速不到一秒回傳空的。
 func report() -> Dictionary:
 	var speeds := PackedFloat64Array()
 	var top := 0.0
@@ -73,6 +73,7 @@ func report() -> Dictionary:
 	var swings := PackedFloat64Array()
 	var out := {"speed": speed, "body": 0.0, "hip": 0.0, "head": 0.0, "slip": 0.0, "held": 0}
 	var arm := Vector2(INF, -INF)
+	var knees := PackedFloat64Array()  # 兩條腿交錯那一刻，撐著身體那條腿的膝蓋彎多少
 	var strides := PackedFloat64Array()  # 兩條腿交錯的時刻，一步一次
 	var floor_y := -INF
 	for i in range(best.x, best.y):
@@ -94,6 +95,7 @@ func report() -> Dictionary:
 		swings.append(absf(spread - spread_was) / dt)
 		if (spread > 0.0) != (spread_was > 0.0):
 			strides.append(now[0])
+			knees.append(absf(now[14] if now[7] > now[9] else now[15]))
 		arm = Vector2(minf(arm.x, now[16]), maxf(arm.y, now[16]))
 	var mean := 0.0
 	for swing in swings:
@@ -107,6 +109,8 @@ func report() -> Dictionary:
 	out["peak"] = peak
 	out["step"] = speed * (strides[-1] - strides[0]) / (strides.size() - 1) if strides.size() > 1 else 0.0
 	out["arm"] = arm.y - arm.x
+	knees.sort()
+	out["knee"] = knees[-1] if not knees.is_empty() else 0.0
 	out["hold"] = float(out["held"]) * time / swings.size() / maxf(0.01, float(out["step"]) / speed)  # 一步裡停住幾成；慢走的一步本來就久，不能只看格數
 	return out
 

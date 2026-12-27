@@ -442,6 +442,11 @@ func follow_bones(root_moves: bool) -> void:
 	_last = follow
 	_last_root = root_follow
 	_deform(follow, root_follow)
+	_send_shape()
+
+
+## 把現在的頂點交給畫面。
+func _send_shape() -> void:
 	if _mesh != null:  # 還沒畫過的話，第一次畫就會用現在的頂點
 		var bytes := _deformed.to_byte_array()
 		_mesh.surface_update_vertex_region(0, 0, bytes)

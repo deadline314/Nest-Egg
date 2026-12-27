@@ -2368,6 +2368,7 @@
      "seat_sag": 0.528,
      "layer": 1,
      "hands_still": true,
+     "jacket": false,
      "pose": "sit",
      "pose_reason": "回家吃晚飯，坐在有靠背的餐椅上。",
      "pose_support": "左邊那張餐椅的椅面，背靠椅背；雙腳落在廚房地板。"
@@ -2521,7 +2522,7 @@
     {
      "do": "prop_move",
      "id": "rin_bowl",
-     "angle": -0.349,
+     "angle": -0.209,
      "time": 0.4,
      "wait": false
     },
@@ -2534,14 +2535,14 @@
       145
      ],
      "time": 0.4,
-     "angle": -1.047,
+     "angle": -0.628,
      "wait": false,
      "space": "part",
      "target_actor": "rin",
      "part": "head",
      "offset": [
-      14.74,
-      5.02
+      18.28,
+      9.07
      ],
      "grip": true,
      "shape": "bowl"
@@ -2568,8 +2569,8 @@
      "target_actor": "rin",
      "part": "head",
      "offset": [
-      18.35,
-      -0.15
+      22.15,
+      3.45
      ],
      "grip": true
     },
@@ -2593,8 +2594,8 @@
      "target_actor": "rin",
      "part": "head",
      "offset": [
-      7.2,
-      3.6
+      11.0,
+      7.2
      ],
      "grip": true,
      "shape": "chopsticks"
@@ -2697,14 +2698,14 @@
       145
      ],
      "time": 0.3,
-     "angle": -1.047,
+     "angle": -0.628,
      "wait": false,
      "space": "part",
      "target_actor": "rin",
      "part": "head",
      "offset": [
-      15.34,
-      5.22
+      17.48,
+      8.07
      ],
      "grip": true,
      "shape": "bowl"
@@ -2788,14 +2789,14 @@
       145
      ],
      "time": 0.3,
-     "angle": -1.047,
+     "angle": -0.628,
      "wait": false,
      "space": "part",
      "target_actor": "rin",
      "part": "head",
      "offset": [
-      14.74,
-      5.02
+      18.28,
+      9.07
      ],
      "grip": true,
      "shape": "bowl"
@@ -2815,8 +2816,8 @@
      "target_actor": "rin",
      "part": "head",
      "offset": [
-      7.2,
-      3.6
+      11.0,
+      7.2
      ],
      "grip": true,
      "shape": "chopsticks"
@@ -2898,14 +2899,14 @@
       145
      ],
      "time": 0.3,
-     "angle": -1.047,
+     "angle": -0.628,
      "wait": false,
      "space": "part",
      "target_actor": "rin",
      "part": "head",
      "offset": [
-      15.34,
-      5.22
+      17.48,
+      8.07
      ],
      "grip": true,
      "shape": "bowl"
@@ -2989,14 +2990,14 @@
       145
      ],
      "time": 0.3,
-     "angle": -1.047,
+     "angle": -0.628,
      "wait": false,
      "space": "part",
      "target_actor": "rin",
      "part": "head",
      "offset": [
-      14.74,
-      5.02
+      18.28,
+      9.07
      ],
      "grip": true,
      "shape": "bowl"
@@ -3016,8 +3017,8 @@
      "target_actor": "rin",
      "part": "head",
      "offset": [
-      7.2,
-      3.6
+      11.0,
+      7.2
      ],
      "grip": true,
      "shape": "chopsticks"
@@ -3105,8 +3106,8 @@
      "target_actor": "rin",
      "part": "head",
      "offset": [
-      18.35,
-      -0.15
+      22.15,
+      3.45
      ],
      "grip": true
     },
@@ -3577,6 +3578,7 @@
      "seat_sag": 0.528,
      "layer": 1,
      "hands_still": true,
+     "jacket": false,
      "pose": "sit",
      "pose_reason": "回家吃晚飯，坐在有靠背的餐椅上。",
      "pose_support": "左邊那張餐椅的椅面，背靠椅背；雙腳落在廚房地板。"
@@ -3987,7 +3989,7 @@
     {
      "do": "prop_move",
      "id": "rin_bowl",
-     "angle": -0.349,
+     "angle": -0.209,
      "time": 0.4,
      "wait": false
     },
@@ -4000,14 +4002,14 @@
       145
      ],
      "time": 0.4,
-     "angle": -1.047,
+     "angle": -0.628,
      "wait": false,
      "space": "part",
      "target_actor": "rin",
      "part": "head",
      "offset": [
-      14.74,
-      5.02
+      18.28,
+      9.07
      ],
      "grip": true,
      "shape": "bowl"
@@ -4034,8 +4036,8 @@
      "target_actor": "rin",
      "part": "head",
      "offset": [
-      18.35,
-      -0.15
+      22.15,
+      3.45
      ],
      "grip": true
     },
@@ -4059,8 +4061,8 @@
      "target_actor": "rin",
      "part": "head",
      "offset": [
-      7.2,
-      3.6
+      11.0,
+      7.2
      ],
      "grip": true,
      "shape": "chopsticks"
@@ -4084,14 +4086,14 @@
       145
      ],
      "time": 0.3,
-     "angle": -1.047,
+     "angle": -0.628,
      "wait": false,
      "space": "part",
      "target_actor": "rin",
      "part": "head",
      "offset": [
-      15.34,
-      5.22
+      17.48,
+      8.07
      ],
      "grip": true,
      "shape": "bowl"
@@ -4175,14 +4177,14 @@
       145
      ],
      "time": 0.3,
-     "angle": -1.047,
+     "angle": -0.628,
      "wait": false,
      "space": "part",
      "target_actor": "rin",
      "part": "head",
      "offset": [
-      14.74,
-      5.02
+      18.28,
+      9.07
      ],
      "grip": true,
      "shape": "bowl"
@@ -4202,8 +4204,8 @@
      "target_actor": "rin",
      "part": "head",
      "offset": [
-      7.2,
-      3.6
+      11.0,
+      7.2
      ],
      "grip": true,
      "shape": "chopsticks"
@@ -4278,14 +4280,14 @@
       145
      ],
      "time": 0.3,
-     "angle": -1.047,
+     "angle": -0.628,
      "wait": false,
      "space": "part",
      "target_actor": "rin",
      "part": "head",
      "offset": [
-      15.34,
-      5.22
+      17.48,
+      8.07
      ],
      "grip": true,
      "shape": "bowl"
@@ -4369,14 +4371,14 @@
       145
      ],
      "time": 0.3,
-     "angle": -1.047,
+     "angle": -0.628,
      "wait": false,
      "space": "part",
      "target_actor": "rin",
      "part": "head",
      "offset": [
-      14.74,
-      5.02
+      18.28,
+      9.07
      ],
      "grip": true,
      "shape": "bowl"
@@ -4396,8 +4398,8 @@
      "target_actor": "rin",
      "part": "head",
      "offset": [
-      7.2,
-      3.6
+      11.0,
+      7.2
      ],
      "grip": true,
      "shape": "chopsticks"
@@ -4485,8 +4487,8 @@
      "target_actor": "rin",
      "part": "head",
      "offset": [
-      18.35,
-      -0.15
+      22.15,
+      3.45
      ],
      "grip": true
     },
@@ -10055,7 +10057,7 @@
      "do": "move",
      "id": "k",
      "to": [
-      214,
+      216,
       292
      ],
      "time": 3.4,

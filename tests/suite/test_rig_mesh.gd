@@ -273,8 +273,12 @@ func _test_seat() -> void:
 		var edges: Array[PackedVector2Array] = []
 		var knees: Array[Vector2] = []
 		for which: StringName in [&"leg_front_upper", &"leg_back_upper"]:
-			var thigh := rig.find_children(String(which), "RigPartMesh", true, false)[0] as RigPartMesh
 			var bone := rig.bone(which)
+			var found := rig.find_children("*", "RigPartMesh", true, false).filter(func(part: RigPartMesh) -> bool: return part.visible and part.seat != Vector2.ZERO and part._self_bone == bone)
+			check(not found.is_empty(), "%s %s: the thigh is drawn with its seat" % [skin, which])
+			if found.is_empty():
+				continue
+			var thigh: RigPartMesh = found[0]
 			bone.rotation = 0.45 if which == &"leg_front_upper" else -0.45
 			thigh.refresh()
 			var edge := PackedVector2Array()
@@ -285,6 +289,9 @@ func _test_seat() -> void:
 			knees.append(bone.transform * rig.bone(StringName(String(which).replace("upper", "lower"))).position)
 			check(edge.size() >= 3 and thigh.fold_count() == 0, "%s %s: the seat has its own rows and nothing folds (%d rows, %d folds)" % [skin, which, edge.size(), thigh.fold_count()])
 		var apart := 0.0
+		if edges.size() < 2:
+			holder.queue_free()
+			continue
 		for i in mini(edges[0].size(), edges[1].size()):
 			apart = maxf(apart, edges[0][i].distance_to(edges[1][i]))
 		check(apart < 0.05 and knees[0].distance_to(knees[1]) > 5.0, "%s: the seat stays one piece while the knees are %.1f px apart (%.2f px)" % [skin, knees[0].distance_to(knees[1]), apart])

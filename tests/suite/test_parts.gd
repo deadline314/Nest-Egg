@@ -443,13 +443,22 @@ func _test_gun_art() -> void:
 		check(ahead > 5.0 if part.slot == &"muzzle" else is_zero_approx(ahead), "%s 的槍口在對的位置（%.1f）" % [id, ahead])
 		PartShop.fit(part.owner, part.slot, &"")
 		var behind := INF
-		for tick in 50:
+		for tick in ceili(PartSwap.hands_of(part.slot).get("time", PartSwap.TIME) * 60.0) + 48:
 			await physics_frames(1)
 			var elbow := rig.bone(&"arm_back_lower").global_position - rig.bone(&"arm_back_upper").global_position
 			behind = minf(behind, elbow.x * player.facing)
 		check(behind > -2.5, "拆 %s 時遠側的手肘不會頂出背後（%.1f）" % [id, behind])
 		check(not gun.is_refitting() and rig._weapon_sprite.texture == plain and RigLibrary.vec2(rig.weapon_def()["muzzle"]) == bare, "%s 拆下來就回到原本的槍" % id)
 	check(not gun._hot.visible and not gun._sparks.has_area(), "拆下電叉後不發紅、不跳電")
+	PartShop.fit(&"spread", &"muzzle", &"spread_dragon")
+	PartShop.fit(&"spread", &"muzzle", &"")
+	check(not gun.is_refitting() and not gun._swap.visible, "同一瞬間換上又換回來，不會卡在換零件")
+	PartShop.fit(&"spread", &"stock", &"spread_sawn")
+	await physics_frames(40)
+	check(gun.refit_low() > 0.99, "換槍托時槍先放低")
+	PartShop.fit(&"spread", &"stock", &"")
+	gun.finish_refit()
+	check(gun.refit_low() == 0.0, "直接裝好時槍不留在低的位置")
 	PartShop.fit(&"spread", &"muzzle", &"spread_dragon")
 	await physics_frames(3)
 	PartShop.fit(&"spread", &"muzzle", &"spread_fork")

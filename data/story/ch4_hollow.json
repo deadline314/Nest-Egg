@@ -790,11 +790,204 @@
      "do": "scene",
      "id": "ch4_pawnshop_meal",
      "pos": [
-      256,
-      258.9
+      212,
+      260.1
      ],
-     "zoom": 1.5,
-     "fade": 0.5
+     "zoom": 1.56,
+     "fade": 0
+    },
+    {
+     "do": "fade",
+     "to": 1.0,
+     "time": 0
+    },
+    {
+     "do": "prop_visible",
+     "id": "chair_coat",
+     "visible": false
+    },
+    {
+     "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "speaker": "rin",
+     "pos": [
+      167.0,
+      292
+     ],
+     "facing": 1,
+     "scale": 2.0,
+     "weapon": "",
+     "layer": 1,
+     "hands_still": true,
+     "pose": "idle",
+     "jacket": true
+    },
+    {
+     "do": "fade",
+     "to": 0.0,
+     "time": 0.35
+    },
+    {
+     "do": "wait",
+     "time": 0.5
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      176.0,
+      210.0
+     ],
+     "time": 0.4,
+     "angle": -1.0,
+     "wait": true
+    },
+    {
+     "do": "wait",
+     "time": 0.12
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      158.0,
+      234.0
+     ],
+     "time": 0.42,
+     "angle": 1.2,
+     "wait": false,
+     "grip": true
+    },
+    {
+     "do": "wait",
+     "time": 0.2
+    },
+    {
+     "do": "pose",
+     "id": "rin",
+     "pose": "idle",
+     "jacket": false
+    },
+    {
+     "do": "prop_move",
+     "id": "rin_coat",
+     "to": [
+      166.5,
+      194.0
+     ],
+     "angle": 0,
+     "time": 0,
+     "wait": false
+    },
+    {
+     "do": "prop_visible",
+     "id": "rin_coat",
+     "visible": true
+    },
+    {
+     "do": "sfx",
+     "id": "brush_cloth",
+     "volume": -18
+    },
+    {
+     "do": "prop_move",
+     "id": "rin_coat",
+     "to": [
+      158.0,
+      234.0
+     ],
+     "angle": 0.22,
+     "time": 0.24,
+     "wait": true
+    },
+    {
+     "do": "prop_hold",
+     "id": "rin_coat",
+     "actor": "rin",
+     "hand": "front",
+     "point": [
+      90,
+      30
+     ],
+     "follow_rotation": false,
+     "hang": [
+      55,
+      210
+     ]
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      177.0,
+      230.0
+     ],
+     "time": 0.4,
+     "angle": 1.2,
+     "wait": true,
+     "grip": true
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      189.5,
+      226.0
+     ],
+     "time": 0.42,
+     "angle": 1.2,
+     "wait": true,
+     "grip": true
+    },
+    {
+     "do": "prop_release",
+     "id": "rin_coat"
+    },
+    {
+     "do": "prop_visible",
+     "id": "rin_coat",
+     "visible": false
+    },
+    {
+     "do": "prop_visible",
+     "id": "chair_coat",
+     "visible": true
+    },
+    {
+     "do": "wait",
+     "time": 0.15
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "release": true,
+     "time": 0.4,
+     "wait": true
+    },
+    {
+     "do": "wait",
+     "time": 0.15
+    },
+    {
+     "do": "fade",
+     "to": 1.0,
+     "time": 0.3
+    },
+    {
+     "do": "scene",
+     "id": "ch4_pawnshop_meal",
+     "pos": [
+      212,
+      260.1
+     ],
+     "zoom": 1.56,
+     "fade": 0
     },
     {
      "do": "actor",
@@ -811,9 +1004,20 @@
      "seat_sag": 0.528,
      "layer": 1,
      "hands_still": true,
+     "jacket": false,
      "pose": "sit",
      "pose_reason": "回家吃晚飯，坐在有靠背的餐椅上。",
      "pose_support": "左邊那張餐椅的椅面，背靠椅背；雙腳落在廚房地板。"
+    },
+    {
+     "do": "prop_visible",
+     "id": "chair_coat",
+     "visible": true
+    },
+    {
+     "do": "fade",
+     "to": 0.0,
+     "time": 0.35
     },
     {
      "do": "sfx",
@@ -880,7 +1084,7 @@
     {
      "do": "prop_move",
      "id": "rin_bowl",
-     "angle": -0.349,
+     "angle": -0.209,
      "time": 0.4,
      "wait": false
     },
@@ -893,14 +1097,14 @@
       145
      ],
      "time": 0.4,
-     "angle": -1.047,
+     "angle": -0.628,
      "wait": false,
      "space": "part",
      "target_actor": "rin",
      "part": "head",
      "offset": [
-      14.74,
-      5.02
+      18.28,
+      9.07
      ],
      "grip": true,
      "shape": "bowl"
@@ -927,8 +1131,8 @@
      "target_actor": "rin",
      "part": "head",
      "offset": [
-      18.35,
-      -0.15
+      22.15,
+      3.45
      ],
      "grip": true
     },
@@ -952,8 +1156,8 @@
      "target_actor": "rin",
      "part": "head",
      "offset": [
-      7.2,
-      3.6
+      11.0,
+      7.2
      ],
      "grip": true,
      "shape": "chopsticks"
@@ -977,14 +1181,14 @@
       145
      ],
      "time": 0.3,
-     "angle": -1.047,
+     "angle": -0.628,
      "wait": false,
      "space": "part",
      "target_actor": "rin",
      "part": "head",
      "offset": [
-      15.34,
-      5.22
+      17.48,
+      8.07
      ],
      "grip": true,
      "shape": "bowl"
@@ -1068,14 +1272,14 @@
       145
      ],
      "time": 0.3,
-     "angle": -1.047,
+     "angle": -0.628,
      "wait": false,
      "space": "part",
      "target_actor": "rin",
      "part": "head",
      "offset": [
-      14.74,
-      5.02
+      18.28,
+      9.07
      ],
      "grip": true,
      "shape": "bowl"
@@ -1095,8 +1299,8 @@
      "target_actor": "rin",
      "part": "head",
      "offset": [
-      7.2,
-      3.6
+      11.0,
+      7.2
      ],
      "grip": true,
      "shape": "chopsticks"
@@ -1171,14 +1375,14 @@
       145
      ],
      "time": 0.3,
-     "angle": -1.047,
+     "angle": -0.628,
      "wait": false,
      "space": "part",
      "target_actor": "rin",
      "part": "head",
      "offset": [
-      15.34,
-      5.22
+      17.48,
+      8.07
      ],
      "grip": true,
      "shape": "bowl"
@@ -1262,14 +1466,14 @@
       145
      ],
      "time": 0.3,
-     "angle": -1.047,
+     "angle": -0.628,
      "wait": false,
      "space": "part",
      "target_actor": "rin",
      "part": "head",
      "offset": [
-      14.74,
-      5.02
+      18.28,
+      9.07
      ],
      "grip": true,
      "shape": "bowl"
@@ -1289,8 +1493,8 @@
      "target_actor": "rin",
      "part": "head",
      "offset": [
-      7.2,
-      3.6
+      11.0,
+      7.2
      ],
      "grip": true,
      "shape": "chopsticks"
@@ -1370,14 +1574,14 @@
       145
      ],
      "time": 0.3,
-     "angle": -1.047,
+     "angle": -0.628,
      "wait": false,
      "space": "part",
      "target_actor": "rin",
      "part": "head",
      "offset": [
-      15.34,
-      5.22
+      17.48,
+      8.07
      ],
      "grip": true,
      "shape": "bowl"
@@ -1461,14 +1665,14 @@
       145
      ],
      "time": 0.3,
-     "angle": -1.047,
+     "angle": -0.628,
      "wait": false,
      "space": "part",
      "target_actor": "rin",
      "part": "head",
      "offset": [
-      14.74,
-      5.02
+      18.28,
+      9.07
      ],
      "grip": true,
      "shape": "bowl"
@@ -1488,8 +1692,8 @@
      "target_actor": "rin",
      "part": "head",
      "offset": [
-      7.2,
-      3.6
+      11.0,
+      7.2
      ],
      "grip": true,
      "shape": "chopsticks"
@@ -1577,8 +1781,8 @@
      "target_actor": "rin",
      "part": "head",
      "offset": [
-      18.35,
-      -0.15
+      22.15,
+      3.45
      ],
      "grip": true
     },
@@ -1635,6 +1839,201 @@
     {
      "do": "prop_release",
      "id": "meal_chopsticks"
+    },
+    {
+     "do": "wait",
+     "time": 0.3
+    },
+    {
+     "do": "fade",
+     "to": 1.0,
+     "time": 0.3
+    },
+    {
+     "do": "scene",
+     "id": "ch4_pawnshop_meal",
+     "pos": [
+      212,
+      260.1
+     ],
+     "zoom": 1.56,
+     "fade": 0
+    },
+    {
+     "do": "fade",
+     "to": 1.0,
+     "time": 0
+    },
+    {
+     "do": "prop_visible",
+     "id": "chair_coat",
+     "visible": true
+    },
+    {
+     "do": "actor",
+     "id": "rin",
+     "kind": "rin",
+     "speaker": "rin",
+     "pos": [
+      167.0,
+      292
+     ],
+     "facing": 1,
+     "scale": 2.0,
+     "weapon": "",
+     "layer": 1,
+     "hands_still": true,
+     "pose": "idle",
+     "jacket": false
+    },
+    {
+     "do": "fade",
+     "to": 0.0,
+     "time": 0.35
+    },
+    {
+     "do": "prop",
+     "id": "rin_bowl",
+     "state": "empty"
+    },
+    {
+     "do": "prop",
+     "id": "dining_table",
+     "state": "less"
+    },
+    {
+     "do": "wait",
+     "time": 0.3
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      189.5,
+      226.0
+     ],
+     "time": 0.45,
+     "angle": 1.2,
+     "wait": true,
+     "grip": true
+    },
+    {
+     "do": "prop_move",
+     "id": "rin_coat",
+     "to": [
+      189.5,
+      226.0
+     ],
+     "angle": -0.2,
+     "time": 0,
+     "wait": false
+    },
+    {
+     "do": "prop_visible",
+     "id": "rin_coat",
+     "visible": true
+    },
+    {
+     "do": "prop_visible",
+     "id": "chair_coat",
+     "visible": false
+    },
+    {
+     "do": "prop_hold",
+     "id": "rin_coat",
+     "actor": "rin",
+     "hand": "front",
+     "point": [
+      90,
+      30
+     ],
+     "follow_rotation": false,
+     "hang": [
+      55,
+      210
+     ]
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      177.0,
+      230.0
+     ],
+     "time": 0.42,
+     "angle": 1.2,
+     "wait": true,
+     "grip": true
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      158.0,
+      234.0
+     ],
+     "time": 0.36,
+     "angle": 1.2,
+     "wait": true,
+     "grip": true
+    },
+    {
+     "do": "prop_release",
+     "id": "rin_coat"
+    },
+    {
+     "do": "sfx",
+     "id": "brush_cloth",
+     "volume": -18
+    },
+    {
+     "do": "prop_move",
+     "id": "rin_coat",
+     "to": [
+      166.5,
+      194.0
+     ],
+     "angle": 0,
+     "time": 0.3,
+     "wait": true
+    },
+    {
+     "do": "pose",
+     "id": "rin",
+     "pose": "idle",
+     "jacket": true
+    },
+    {
+     "do": "prop_visible",
+     "id": "rin_coat",
+     "visible": false
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "to": [
+      176.0,
+      210.0
+     ],
+     "time": 0.4,
+     "angle": -1.0,
+     "wait": true
+    },
+    {
+     "do": "wait",
+     "time": 0.15
+    },
+    {
+     "do": "reach",
+     "id": "rin",
+     "hand": "front",
+     "release": true,
+     "time": 0.4,
+     "wait": true
     },
     {
      "do": "wait",
@@ -4070,10 +4469,14 @@
      "id": "rail_terminal",
      "to": [
       339.0,
-      282.0
+      274.0
      ],
      "time": 0.95,
      "wait": false
+    },
+    {
+     "do": "wait",
+     "time": 0.25
     },
     {
      "do": "move",

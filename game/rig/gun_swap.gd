@@ -7,8 +7,12 @@ const WAIST := Vector2(6.0, 11.0)  # 零件收到哪裡：握把前面、下面�
 const IN_HAND := Vector2(0.3, 0.55)  # 離開多遠時零件從順著槍走變成拿在手裡走
 const TO_WAIST := Vector2(0.35, 1.0)  # 離開多遠時開始往腰側、到腰側
 const HAND_NEAREST := 8.0  # 手最多退到握把前面這裡：槍托在肩膀旁邊，手再往後，手肘會頂出背後、蓋在頭髮上
+const LOWER := 0.28  # 要放低的位置：拆之前花幾秒把槍放下，裝好後再花幾秒舉回來
+const REACH_FROM := 0.35  # 槍降到幾成時手才離開護木
 const HAND_ON := 0.14  # 手花多少時間從護木到零件、再回護木
 
+var low := Vector3.ZERO  ## 換這個位置時槍放低到哪裡；零是不用放低
+var lowered := 0.0  ## 現在放低幾成
 var _gun: Dictionary = {}
 var _want: Dictionary[StringName, StringName] = {}
 var _on: Dictionary[StringName, StringName] = {}
@@ -18,6 +22,7 @@ var _scale := 1.0
 var _grip := Vector2.ZERO
 var _drawn: Array[StringName] = []  # [位置, 舊的, 新的, 現在畫的]
 var _home := Vector2.ZERO
+var _raising := false  # 裝好了，槍正要舉回來
 var _fresh := false  # 剛換了一張圖，還沒放到定位
 
 
@@ -43,6 +48,13 @@ func begin(gun: Dictionary, before: Array[StringName], now: Array[StringName], b
 	_drawn.clear()
 	if _swap != null:
 		_swap.to(_want[_swap.slot])
+		if _swap.is_moving():
+			_raising = false
+		elif not _raising:  # 還沒開始拆就換回來：這個位置已經好了
+			_on[_swap.slot] = _want[_swap.slot]
+			_next()
+			if _swap == null:
+				hide()
 	else:
 		_next()
 	if _swap != null:
@@ -59,6 +71,8 @@ func finish() -> void:
 	if _swap == null:
 		return
 	_swap = null
+	lowered = 0.0
+	_raising = false
 	_on = _want.duplicate()
 	hide()
 	_body.texture = _gun["body"]
@@ -72,15 +86,28 @@ func tick(delta: float) -> PartSwap.Beat:
 	for slot in _want:
 		if slot != _swap.slot and _want[slot] != _on[slot]:
 			waiting += 1
+	if low != Vector3.ZERO and (_raising or lowered < 1.0):
+		lowered = move_toward(lowered, 0.0 if _raising else 1.0, delta * waiting / LOWER)
+		if _raising and lowered <= 0.0:
+			_raising = false
+			_go_on()
+		return PartSwap.Beat.NONE
 	var beat := _swap.tick(delta * waiting)
 	if beat == PartSwap.Beat.SEATED:
 		_on[_swap.slot] = _swap.shown()
-		_next()
-		if _swap == null:
-			hide()
-			_body.texture = _gun["body"]
-			return beat
+		if low != Vector3.ZERO:
+			_raising = true
+		else:
+			_go_on()
 	return beat
+
+
+## 這個位置好了，換下一個；沒有了就是裝好的樣子。
+func _go_on() -> void:
+	_next()
+	if _swap == null:
+		hide()
+		_body.texture = _gun["body"]
 
 
 ## 骨架動完之後放零件；hand 是後手現在握著的那一點（槍的座標，像素）。
@@ -100,9 +127,9 @@ func place(hand_at: Vector2) -> void:
 func hand(foregrip: Vector2) -> Vector2:
 	if _swap == null:
 		return Vector2.ZERO
-	var on := smoothstep(0.0, HAND_ON, _swap.progress()) * (1.0 - smoothstep(1.0 - HAND_ON, 1.0, _swap.progress()))
+	var on := smoothstep(REACH_FROM, 1.0, lowered) if low != Vector3.ZERO else smoothstep(0.0, HAND_ON, _swap.progress()) * (1.0 - smoothstep(1.0 - HAND_ON, 1.0, _swap.progress()))
 	var to := _home + _carried()
-	return (Vector2(maxf(to.x, HAND_NEAREST), to.y) - foregrip) * on
+	return (Vector2(to.x if low != Vector3.ZERO else maxf(to.x, HAND_NEAREST), to.y) - foregrip) * on
 
 
 func _by_slot(parts: Array[StringName]) -> Dictionary[StringName, StringName]:
@@ -123,6 +150,10 @@ func _next() -> void:
 			continue
 		if (_gun.get("swap", {}) as Dictionary).has(String(slot)):
 			_swap = PartSwap.new(slot, _on[slot])
+			var hands := PartSwap.hands_of(slot)
+			_swap.time = float(hands.get("time", PartSwap.TIME))
+			var at: Array = hands.get("gun", [0, 0, 0])
+			low = Vector3(at[0], at[1], at[2])
 			_swap.to(_want[slot])
 			return
 		_on[slot] = _want[slot]
