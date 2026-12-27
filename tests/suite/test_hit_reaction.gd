@@ -327,6 +327,9 @@ func _test_death_direction_and_force() -> void:
 	await open_level(10.0)
 	var front := _spawn_still_trooper(60.0)
 	var back := _spawn_still_trooper(66.0)
+	# 每具身體倒下的快慢差到 7%：兩個人都用不快不慢的那一種，第 40 格才比得準。
+	front.rig.animator._death_seed = 0.0
+	back.rig.animator._death_seed = 0.0
 	_kill_with(front, true, 1.0)
 	_kill_with(back, false, 1.0)
 	check(front._rig_input.death_dir > 0.0 and back._rig_input.death_dir < 0.0, "the last hit's direction is passed to the death animation")
