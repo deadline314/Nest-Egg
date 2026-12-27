@@ -1,10 +1,10 @@
 class_name CounterHand
 extends Node2D
-## 櫃台上凜的手（NE-614）：張開伸過去、快碰到時換成捏的手、夾住、放下、鬆開；手掌壓紙；握筆寫字。手臂一直從畫面下面伸進來。
+## 櫃台上凜的手（NE-614）：張開伸過去、快碰到時換成捏的手、夾住、放下、鬆開；手掌壓紙；握筆寫字；橫拿鉛筆塗。手臂一直從畫面下面伸進來。
 ## 每張圖同一個手腕位置（art_src/minigames/counter/hands.py、hand_parts.py），換動作時手腕不會跳。
-## 捏和握筆的手拆成零件：手指在關節轉，不是換圖。
+## 捏東西和拿筆的手拆成零件：手指在關節轉，不是換圖。
 
-enum Pose { OPEN, GRIP, PRESS, WRITE, PINCH }
+enum Pose { OPEN, GRIP, PRESS, WRITE, PINCH, SHADE }
 
 const PARTS := preload("res://art/minigames/counter/hand_parts.png")
 const WHOLE: Dictionary[Pose, String] = {Pose.OPEN: "hand_open", Pose.GRIP: "hand_grip", Pose.PRESS: "hand_press"}
@@ -14,8 +14,8 @@ const TOP := 40.0
 const ARM := Rect2(1800, 0, 290, 1096)
 ## 手掌和茶杯一樣寬。
 const SCALE_DOWN := 0.31
-## 每個動作碰到東西的那一點（零件格子的座標）：指尖下、拳頭裡、掌心前緣、筆尖、拇指和食指中間。
-const TOUCH: Array[Vector2] = [Vector2(165, 74), Vector2(172, 190), Vector2(172, 148), Vector2(53, 58), Vector2(116, 112)]
+## 每個動作碰到東西的那一點（零件格子的座標）：指尖下、拳頭裡、掌心前緣、筆尖、拇指和食指中間、鉛筆芯的側面。
+const TOUCH: Array[Vector2] = [Vector2(165, 74), Vector2(172, 190), Vector2(172, 148), Vector2(53, 58), Vector2(116, 112), Vector2(-25, 113)]
 ## 關節的轉動點。
 const FINGERS := Vector2(189, 198)
 const FINGERS_TIP := Vector2(184, 143)
@@ -24,6 +24,11 @@ const THUMB_TIP := Vector2(77, 169)
 const PEN_INDEX := Vector2(215, 162)
 const PEN_THUMB := Vector2(119, 238)
 const PEN_REST := Vector2(194, 243)
+const PENCIL_INDEX := Vector2(213, 182)
+const PENCIL_THUMB := Vector2(104, 249)
+const PENCIL_REST := Vector2(165, 214)
+## 鉛筆伸出手的左邊：圖往右放了這麼多才裝得進格子。
+const PENCIL_ASIDE := 60.0
 ## 手指張到最開時各轉多少（弧度）：拇指往左、四指往右，指尖往裡彎。
 const SPREAD_THUMB := -0.62
 const SPREAD_FINGERS := 0.44
@@ -32,12 +37,16 @@ const MAX_OPEN := 1.3
 ## 肩膀在畫面下面多遠、偏哪一邊：手移到哪裡，手臂都朝著那裡斜。寫字時手肘往外開。
 const SHOULDER := Vector2(372, 640)
 const WRITE_SHOULDER := Vector2(700, 600)
+const SHADE_SHOULDER := Vector2(450, 640)
 const WAIT_BELOW := 250.0
 const COME_IN := 0.45
 const TINT := Color(0.8, 0.79, 0.8)
 ## 手離桌面越高，影子越遠越淡。
 const SHADOW_NEAR := Vector2(3.5, 4.0)
 const SHADOW_FAR := Vector2(15.0, 13.0)
+## 鉛筆芯的側面平貼著紙：影子從碰到紙的那一點開始，越往手那邊離得越開。
+const SHADE_SPREAD := 1.045
+const SHADE_TURN := 0.035
 ## 手移得快的時候手肘先走、手掌跟在後面，最多斜這麼多。
 const LAG := 0.17
 
@@ -52,7 +61,7 @@ var pose := Pose.OPEN:
 				_open = 1.0
 ## 捏的手指張開多少：0 是圖上的樣子（快合起來），1 張到最開，負的是夾緊。
 var spread := 1.0
-## 寫字時手指往前伸（正）還是縮回來（負）。
+## 寫字和塗的時候手指往前伸（正）還是縮回來（負）。
 var flex := 0.0
 ## 筆尖往旁邊走、手掌還貼著紙的時候整隻手轉多少。
 var twist := 0.0
@@ -121,11 +130,14 @@ func _process(delta: float) -> void:
 
 func _show() -> void:
 	position = goal + Vector2(0.0, _down - lift * CounterWeight.RISE + dip)
-	var elbow := WRITE_SHOULDER if pose == Pose.WRITE else SHOULDER
+	var elbow := WRITE_SHOULDER if pose == Pose.WRITE else (SHADE_SHOULDER if pose == Pose.SHADE else SHOULDER)
 	rotation = position.direction_to(elbow).angle() - PI * 0.5 + (twist if pose == Pose.WRITE else _lean)
 	for hand in _hands:
 		hand.show_pose(pose, _open, flex, _shift)
-	_shadow.position = SHADOW_NEAR.lerp(SHADOW_FAR, height).rotated(-rotation)
+	var flat := pose == Pose.SHADE
+	_shadow.position = (Vector2.ZERO if flat else SHADOW_NEAR).lerp(SHADOW_FAR, height).rotated(-rotation)
+	_shadow.scale = Vector2.ONE * (SHADE_SPREAD if flat else 1.0)
+	_shadow.rotation = SHADE_TURN if flat else 0.0
 	_shadow.self_modulate = Color(1, 1, 1, lerpf(0.5, 0.2, height))
 
 
@@ -135,6 +147,7 @@ class _Rig:
 	var _whole: Dictionary[Pose, Sprite2D] = {}
 	var _pinch := Node2D.new()
 	var _pen := Node2D.new()
+	var _pencil := Node2D.new()
 	var _fingers: Sprite2D
 	var _fingers_tip: Sprite2D
 	var _thumb: Sprite2D
@@ -142,6 +155,9 @@ class _Rig:
 	var _pen_index: Sprite2D
 	var _pen_thumb: Sprite2D
 	var _pen_stick: Sprite2D
+	var _pencil_index: Sprite2D
+	var _pencil_thumb: Sprite2D
+	var _pencil_stick: Sprite2D
 
 	func _init() -> void:
 		for pose: Pose in WHOLE:
@@ -151,7 +167,7 @@ class _Rig:
 			hand.position.y = TOP
 			add_child(hand)
 			_whole[pose] = hand
-		for hand: Node2D in [_pinch, _pen]:
+		for hand: Node2D in [_pinch, _pen, _pencil]:
 			var arm := _part(hand, 0, Vector2.ZERO)
 			arm.region_rect = ARM
 			arm.position.y = TOP
@@ -166,6 +182,11 @@ class _Rig:
 		_pen_stick = _part(_pen, 8, PEN_REST)
 		_pen_index = _part(_pen, 7, PEN_INDEX)
 		_pen_thumb = _part(_pen, 9, PEN_THUMB)
+		_part(_pencil, 10, Vector2.ZERO)
+		_pencil_stick = _part(_pencil, 12, PENCIL_REST)
+		_pencil_stick.offset.x -= PENCIL_ASIDE
+		_pencil_index = _part(_pencil, 11, PENCIL_INDEX)
+		_pencil_thumb = _part(_pencil, 13, PENCIL_THUMB)
 
 	func _part(under: Node2D, cell: int, pivot: Vector2, from := Vector2.ZERO) -> Sprite2D:
 		var part := Sprite2D.new()
@@ -183,6 +204,7 @@ class _Rig:
 			_whole[other].visible = other == pose
 		_pinch.visible = pose == Pose.PINCH
 		_pen.visible = pose == Pose.WRITE
+		_pencil.visible = pose == Pose.SHADE
 		var touch := TOUCH[pose]
 		if pose == Pose.PINCH:
 			_thumb.rotation = SPREAD_THUMB * open
@@ -195,4 +217,9 @@ class _Rig:
 			_pen_thumb.rotation = 0.085 * flex
 			_pen_stick.rotation = 0.055 * flex
 			touch = PEN_REST + (touch - PEN_REST).rotated(_pen_stick.rotation)
+		elif pose == Pose.SHADE:
+			_pencil_index.rotation = 0.07 * flex
+			_pencil_thumb.rotation = 0.07 * flex
+			_pencil_stick.rotation = 0.05 * flex
+			touch = PENCIL_REST + (touch - PENCIL_REST).rotated(_pencil_stick.rotation)
 		position = (shift - touch) * scale

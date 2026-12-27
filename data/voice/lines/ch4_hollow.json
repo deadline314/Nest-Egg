@@ -315,6 +315,44 @@
    ["ch4_t_arena_third_loss_alone_01","妳先坐一下，不要急著站起來。","まず座って。急いで立たなくていいから。","Sit down first. Don't rush to get up.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch4_t_arena_third_loss_alone_02","鷺姐早上傳了一句話給我，只打到一半。我本來想等她回來再問的。","鷺さんが今朝くれたメッセージ、途中で切れてるんだ。帰ってきたら聞こうと思ってた。","Egret sent me a message this morning. It stops halfway. I was going to ask her when she got back.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
+  "ch4_t_list_look": [
+   ["ch4_t_list_look_01","這把是妳的吧？","これ、鷺姐のでしょ。","That's yours, isn't it?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch4_t_list_look_02","對啊，我每個禮拜天都放在那邊，今天也是。","そう。日曜はいつもあそこに預けてる。今日もね。","Yep. I leave it there every Sunday. Today too.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch4_t_list_look_03","那妳等一下回去不要忘記拿。","じゃあ、帰りに忘れないでよ。","Then don't forget it on the way out.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch4_t_list_return": [
+   ["ch4_t_list_return_01","我等一下拿回去給她們。","あとで返してくる。","I'll take it back to them later.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch4_t_list_return_02","那妳順便幫我看一下，傘還在不在。","なら、ついでに傘があるか見てきてよ。","Then check on my umbrella while you're there.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch4_t_list_keep": [
+   ["ch4_t_list_keep_01","他們是從上面一格一格擦下來的。","上から一行ずつ消してってる。","They're going down it one row at a time.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch4_t_list_keep_02","那下一個就輪到我的傘了。","じゃ、次はあたしの傘か。","Then my umbrella's next.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch4_t_list_sell": [
+   ["ch4_t_list_sell_01","收到清單一張，酬金已發放，謝謝您的配合。","一覧表を一枚、受領しました。謝礼をお支払いします。ご協力ありがとうございました。","One list received. Your payment has been issued. Thank you for your cooperation.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch4_t_list_sell_02","喂，我的傘還寫在上面欸。","ちょっと、あたしの傘が載ってたんだけど。","Hey, my umbrella was on there.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch4_t_list_sell_03","傘在病房，又不會跟著不見。","傘は病棟にあるんだから、なくならないよ。","The umbrella's in the ward. It's not going anywhere.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch4_t_list_nurse": [
+   ["ch4_t_list_nurse_01","妳在哪裡找到的？這張我們補寫了三次，每次都被擦掉。","どこにあったの？　三回も書き直したのに、そのたびに消されちゃって。","Where did you find it? We've filled this in three times, and it gets wiped every time.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch4_t_list_nurse_02","誰擦的？","誰が消すの？","Who's wiping it?",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch4_t_list_nurse_03","清理隊的隊長啊。有一次沒擦乾淨，人都走到電梯口了，又跑回來擦。","清掃隊の隊長さん。一度なんか、消し残しがあったって、エレベーターの前からわざわざ戻ってきたの。","The cleaning team's captain. Missed a bit once, got all the way to the elevator, and came running back for it.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch4_t_list_nurse_04","妳要回舊廠的話，走員工梯比較近，鑰匙給妳。","旧工場に戻るなら、職員用の階段が近いよ。はい、鍵。","If you're headed back to the old factory, the staff stairs are quicker. Here's the key.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch4_b_list_next": [
+   ["ch4_b_list_next_01","單子上這一格，字變淡了。","この行、字が薄くなってる。","The writing on this row is fading.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
+  ],
+  "ch4_t_list_rack_returned": [
+   ["ch4_t_list_rack_returned_01","禮拜天那把傘還在架子上，妳要幫她拿回去嗎？","日曜の方の傘、まだ傘立てにあるの。持って帰ってあげる？","Sunday's umbrella is still in the stand. Do you want to take it home for her?",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"question"}],
+   ["ch4_t_list_rack_returned_02","先放著吧……","まだ、置いといて……","Leave it there for now...",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"trailing"}]
+  ],
+  "ch4_t_list_rack_sold": [
+   ["ch4_t_list_rack_sold_01","架子上有一把傘，斷了兩根骨頭，單子上找不到。妳知道是誰的嗎？","傘立てに、骨が二本折れた傘があるの。一覧に載ってなくて。誰のか知らない？","There's an umbrella in the stand with two broken ribs. It isn't on the list. Do you know whose it is?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch4_t_list_rack_sold_02","知道……","知ってる……","Yeah...",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"trailing"}]
+  ],
+  "ch4_t_list_rack_kept": [
+   ["ch4_t_list_rack_kept_01","走的時候拿……","お帰りの際に、か……","Collect on the way out...",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"trailing"}]
+  ],
   "ch4_t_homecoming_choice": [
    ["ch4_t_homecoming_choice_01","妳回來啦？今天怎麼這麼晚，湯我都熱三次了。鷺怎麼沒有跟妳一起回來？","帰ったか。今日はずいぶん遅かったな、スープを三回も温め直したぞ。鷺は一緒じゃないのか？","You're home? What took you so long today? I've warmed the soup up three times. Didn't Egret come back with you?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
   ],

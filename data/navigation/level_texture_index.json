@@ -3299,11 +3299,17 @@
 		"res://data/levels/ch4_factory_safety.tres": {
 			"layout": "res://data/levels/ch4_factory_safety_map.json",
 			"level_sha256": "9b2ed02fe4d7d350aece9a252089937d532fc5afd5da3b947d9c997a6cbbe3d8",
-			"layout_sha256": "8c0a0b28f74931696e0253b2cc03742e327052976ac3bb907c197ef06f61c299",
+			"layout_sha256": "8c39b9d10f4b58451813869a531eec9fad835192403b1d71b7fa3618c7d744e6",
 			"paths": {
 				"res://art/environment/scene_props/factory_office/factory_office__scattered_papers.png": true,
 				"res://art/environment/scene_props/factory_office/factory_office__scattered_papers_n.png": false,
 				"res://art/environment/scene_props/factory_office/factory_office__scattered_papers_glow.png": false,
+				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__work_bench.png": true,
+				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__work_bench_n.png": false,
+				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__work_bench_glow.png": false,
+				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__return_box.png": true,
+				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__return_box_n.png": false,
+				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__return_box_glow.png": false,
 				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__cleaner_gear_case.png": true,
 				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__cleaner_gear_case_n.png": false,
 				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__cleaner_gear_case_glow.png": false,
@@ -3353,8 +3359,8 @@
 		},
 		"res://data/levels/ch4_factory_work.tres": {
 			"layout": "res://data/levels/ch4_factory_work_map.json",
-			"level_sha256": "5cb47dadfda6371d3fc66355529fc8e74ab16f6684577208ae228cf5dae2e14c",
-			"layout_sha256": "bd7633643bd63ceb91e39d206810bc25775fad6c34634225066e10c169628f5f",
+			"level_sha256": "61c63536ab0cf2f63e1bbdb898d2919df02cb55aa9e674ed6915012c43014796",
+			"layout_sha256": "120faad456844cb61ef3cc243257aead1799f5846a801c0b42777c98c897b4f7",
 			"paths": {
 				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__danger_plate.png": true,
 				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__danger_plate_n.png": false,
@@ -3709,8 +3715,8 @@
 		},
 		"res://data/levels/ch4_ward_reception.tres": {
 			"layout": "res://data/levels/ch4_ward_reception_map.json",
-			"level_sha256": "24dad21d46765fe71bc61b2e2d791bc0f5c2880d1492a1d895e49d863d7e8a08",
-			"layout_sha256": "4d27793cf5c2871724483a256c2acfcfcafc684a2ded730ca0bf81ee86820d61",
+			"level_sha256": "4656adec97f577b61ea270ee12bd6e52a7e2de886ad49528840941dff1f2d61b",
+			"layout_sha256": "3ac85be3ca1f04728104dc00e85374b8a673f9f3acd1560700abc1c9d6871117",
 			"paths": {
 				"res://art/environment/scene_props/clinic/clinic__waiting_chairs.png": true,
 				"res://art/environment/scene_props/clinic/clinic__waiting_chairs_n.png": false,
@@ -3721,6 +3727,9 @@
 				"res://art/environment/scene_props/nursing_ward/nursing_ward__folded_wheelchair.png": true,
 				"res://art/environment/scene_props/nursing_ward/nursing_ward__folded_wheelchair_n.png": false,
 				"res://art/environment/scene_props/nursing_ward/nursing_ward__folded_wheelchair_glow.png": false,
+				"res://art/environment/scene_props/clinic/clinic__umbrella_stand.png": true,
+				"res://art/environment/scene_props/clinic/clinic__umbrella_stand_n.png": false,
+				"res://art/environment/scene_props/clinic/clinic__umbrella_stand_glow.png": false,
 				"res://art/environment/scene_props/clinic/clinic__fern_pot.png": true,
 				"res://art/environment/scene_props/clinic/clinic__fern_pot_n.png": false,
 				"res://art/environment/scene_props/clinic/clinic__fern_pot_glow.png": false,

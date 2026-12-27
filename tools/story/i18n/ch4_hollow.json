@@ -1102,5 +1102,113 @@
  "那個便當盒還在妳那裡喔？老賈最近都用湯碗，灑得到處都是。": {
   "ja": "あのお弁当箱、まだ持ってる？　賈さん、最近は汁椀で食べるから、こぼしてばっかりで。",
   "en": "Do you still have that lunch box? Jia's been eating out of a soup bowl, and it goes everywhere."
+ },
+ "病房寄放物品清單。前面三格被擦掉了，只剩圍巾、手套、電影票根幾個字的痕跡。": {
+  "ja": "病棟の預かり品一覧。上の三行は消されていて、「マフラー」「手袋」「映画の半券」の跡だけが残っている。",
+  "en": "The ward's list of items left in its care. The first three rows have been rubbed out. You can just make out \"scarf,\" \"glove,\" and \"movie ticket.\""
+ },
+ "最後一格擦了三次，還看得到字：禮拜天的訪客，傘一把，走的時候拿。": {
+  "ja": "最後の行は三度消されているが、まだ読める。「日曜の面会の方　傘一本　お帰りの際に」。",
+  "en": "The last row has been erased three times, and it's still there: \"Sunday visitor. One umbrella. Collect on the way out.\""
+ },
+ "這把是妳的吧？": {
+  "ja": "これ、鷺姐のでしょ。",
+  "en": "That's yours, isn't it?"
+ },
+ "對啊，我每個禮拜天都放在那邊，今天也是。": {
+  "ja": "そう。日曜はいつもあそこに預けてる。今日もね。",
+  "en": "Yep. I leave it there every Sunday. Today too."
+ },
+ "那妳等一下回去不要忘記拿。": {
+  "ja": "じゃあ、帰りに忘れないでよ。",
+  "en": "Then don't forget it on the way out."
+ },
+ "我等一下拿回去給她們。": {
+  "ja": "あとで返してくる。",
+  "en": "I'll take it back to them later."
+ },
+ "那妳順便幫我看一下，傘還在不在。": {
+  "ja": "なら、ついでに傘があるか見てきてよ。",
+  "en": "Then check on my umbrella while you're there."
+ },
+ "收到清單一張，酬金已發放，謝謝您的配合。": {
+  "ja": "一覧表を一枚、受領しました。謝礼をお支払いします。ご協力ありがとうございました。",
+  "en": "One list received. Your payment has been issued. Thank you for your cooperation."
+ },
+ "喂，我的傘還寫在上面欸。": {
+  "ja": "ちょっと、あたしの傘が載ってたんだけど。",
+  "en": "Hey, my umbrella was on there."
+ },
+ "傘在病房，又不會跟著不見。": {
+  "ja": "傘は病棟にあるんだから、なくならないよ。",
+  "en": "The umbrella's in the ward. It's not going anywhere."
+ },
+ "他們是從上面一格一格擦下來的。": {
+  "ja": "上から一行ずつ消してってる。",
+  "en": "They're going down it one row at a time."
+ },
+ "那下一個就輪到我的傘了。": {
+  "ja": "じゃ、次はあたしの傘か。",
+  "en": "Then my umbrella's next."
+ },
+ "妳在哪裡找到的？這張我們補寫了三次，每次都被擦掉。": {
+  "ja": "どこにあったの？　三回も書き直したのに、そのたびに消されちゃって。",
+  "en": "Where did you find it? We've filled this in three times, and it gets wiped every time."
+ },
+ "誰擦的？": {
+  "ja": "誰が消すの？",
+  "en": "Who's wiping it?"
+ },
+ "清理隊的隊長啊。有一次沒擦乾淨，人都走到電梯口了，又跑回來擦。": {
+  "ja": "清掃隊の隊長さん。一度なんか、消し残しがあったって、エレベーターの前からわざわざ戻ってきたの。",
+  "en": "The cleaning team's captain. Missed a bit once, got all the way to the elevator, and came running back for it."
+ },
+ "妳要回舊廠的話，走員工梯比較近，鑰匙給妳。": {
+  "ja": "旧工場に戻るなら、職員用の階段が近いよ。はい、鍵。",
+  "en": "If you're headed back to the old factory, the staff stairs are quicker. Here's the key."
+ },
+ "單子上這一格，字變淡了。": {
+  "ja": "この行、字が薄くなってる。",
+  "en": "The writing on this row is fading."
+ },
+ "禮拜天那把傘還在架子上，妳要幫她拿回去嗎？": {
+  "ja": "日曜の方の傘、まだ傘立てにあるの。持って帰ってあげる？",
+  "en": "Sunday's umbrella is still in the stand. Do you want to take it home for her?"
+ },
+ "先放著吧……": {
+  "ja": "まだ、置いといて……",
+  "en": "Leave it there for now..."
+ },
+ "架子上有一把傘，斷了兩根骨頭，單子上找不到。妳知道是誰的嗎？": {
+  "ja": "傘立てに、骨が二本折れた傘があるの。一覧に載ってなくて。誰のか知らない？",
+  "en": "There's an umbrella in the stand with two broken ribs. It isn't on the list. Do you know whose it is?"
+ },
+ "知道……": {
+  "ja": "知ってる……",
+  "en": "Yeah..."
+ },
+ "傘架上只有一把傘，斷了兩根傘骨，傘面還是濕的。": {
+  "ja": "傘立てには一本だけ。骨が二本折れていて、まだ濡れている。",
+  "en": "There's one umbrella in the stand. Two of its ribs are broken, and it's still wet."
+ },
+ "走的時候拿……": {
+  "ja": "お帰りの際に、か……",
+  "en": "Collect on the way out..."
+ },
+ "拿回去給護理員": {
+  "ja": "看護師に返す",
+  "en": "Take it back to the nurse"
+ },
+ "投進天穹的回收櫃": {
+  "ja": "天穹の回収ボックスに入れる",
+  "en": "Put it in the Skydome return box"
+ },
+ "先帶在身上": {
+  "ja": "しばらく持っておく",
+  "en": "Hold on to it for now"
+ },
+ "這張清單要怎麼辦？": {
+  "ja": "この一覧、どうする？",
+  "en": "What should Rin do with the list?"
  }
 }

@@ -64,7 +64,7 @@ POINTS.update({
     # 清掃工作廊之前的三處提示（NE-609；台詞在 tools/story/ch4_atropos_hints.py）：不擋路，沒看也打得過。
     "loading_hand": ("revival_lounge", 19, GROUND - 1),   # 換班口，圓桌旁
     "cut_shelf": ("factory_loading", 63, GROUND - 1),
-    "recount_list": ("factory_safety", 11, GROUND - 1),   # 散在工具箱旁的紙
+    "recount_list": ("factory_safety", 9, GROUND - 1),   # 散在工作檯旁的紙
 })
 PEOPLE["shift_nurse"] = ("早班護理員", "shift_nurse", "glance")
 PEOPLE["loading_hand"] = ("搬運工", "loading_hand", "yawn")
@@ -89,6 +89,10 @@ PORTALS = {
     "Ⅴ": ("ward_staff", "ward_reception", "reception_staff", "從內廊回外櫃檯", "", ""),
     "Ⅵ": ("reception_staff", "nursing_ward", "ward_staff", "從內廊進病房", "ch4_inner_exit_open",
           "內廊的門要從病房裡面打開。"),
+    "⇈": ("reception_stairs", "factory_work", "work_stairs", "走員工梯去舊廠", "ch4_staff_stairs_open",
+          "員工梯的門鎖著。"),   # 把清單還給護理員，她給的鑰匙（NE-614）；出口在清掃線的另一頭
+    "⇊": ("work_stairs", "ward_reception", "reception_stairs", "走員工梯回病房", "ch4_staff_stairs_open",
+          "員工梯的門鎖著。"),
     "Ⅶ": ("reception_lounge", "revival_lounge", "lounge_reception", "沿連廊去復原館", "ch4_collection_slip_saved",
           "先去床頭櫃拿公用取件聯。"),
     "Ⅷ": ("lounge_reception", "ward_reception", "reception_lounge", "回病房外櫃檯", "", ""),
@@ -218,6 +222,11 @@ def _configure():
         (f"ch4_t_lunchbox_nurse_{end}", 0, 0, {"after_scene": "ch4_t_nurse_first", "once": True, **needs})
         for end, needs in (("returned", {"requires_flag": "ch3_lunchbox_returned"}), ("pawned", {"requires_flag": "ch3_lunchbox_pawned"}),
                            ("kept", {"requires_held_item": "ch3_iron_lunchbox"}))]
+    # 病房的寄放清單（NE-614）：說好拿回來的，鷺離開以前交給她；鷺離開以後，她講傘架上那把傘。
+    kit.NPCS["ch4_shift_nurse"]["talks"] += [
+        ("ch4_t_list_nurse", 0, 0, {"requires_flag": "ch4_ward_list_returning", "unless_flag": "ch4_egret_departed", "requires_held_item": "ch4_ward_list", "once": True}),
+        ("ch4_t_list_rack_returned", 0, 0, {"requires_flag": "ch4_ward_list_returned", "after_scene": "ch4_t_nurse_egret_gone", "once": True}),
+        ("ch4_t_list_rack_sold", 0, 0, {"requires_flag": "ch4_ward_list_sold", "after_scene": "ch4_t_nurse_egret_gone", "once": True})]
     kit.NPCS["ch4_loading_hand"].update(rig="night_worker")
     kit.NPCS["ch4_recount_list"].update(spawn_unless_flag="ch4_recount_list_taken")
     kit.RES.update({**SECRET_DOCS, **WARD_LIST})
@@ -277,7 +286,9 @@ def _reception():
     area.prop("clinic__waiting_chairs", 13)
     area.prop("clinic__reception_window", 21)   # 照護者（27）站在櫃台旁邊，螢幕不在她的臉後面
     area.prop("nursing_ward__folded_wheelchair", 29)   # 推來就沒有人來接回去的輪椅（BG-140）
-    area.prop("clinic__fern_pot", 37)
+    area.stand(17, "⇈")
+    area.prop("clinic__umbrella_stand", 37)   # 進病房前放傘的地方：鷺每個禮拜天都放在這裡（NE-614）
+    area.prop("clinic__fern_pot", 35)
     area.prop("clinic__water_dispenser", 39)
     area.prop("clinic__reading_desk", 46)
     return area
@@ -493,8 +504,10 @@ def _factory_safety():
     area.platform(32, 41, 14)
     area.stand(39, "⤓", row=13)
     area.stand(41, "↦")
-    area.prop("factory_office__scattered_papers", 11)   # 抄了又劃掉的點貨單（NE-609）
-    area.prop("abandoned_factory__cleaner_gear_case", 14)
+    area.prop("factory_office__scattered_papers", 9)   # 抄了又劃掉的點貨單（NE-609）
+    area.prop("abandoned_factory__work_bench", 12, dx=6)   # 看螢幕的人的工作檯，燈還開著：在這裡把病房的單子塗出字（NE-614）
+    area.prop("abandoned_factory__return_box", 16)   # 天穹的回收櫃：撿到公司的東西投進去就領錢
+    area.prop("abandoned_factory__cleaner_gear_case", 28, y=GROUND - 1)
     area.prop("common__watch_monitor", 14, y=16, support="wall")   # 看守清理線的黑白螢幕（ST-90）
     area.map_extra = {**getattr(area, "map_extra", {}), "street_acts": ["res://data/street_acts/ch4_pen.json"]}   # 螢幕裡：她讓開一枝筆，撿起來放回去
     area.prop("abandoned_factory__power_panel", 19, y=18, dx=6, support="wall")   # 手搆得到的高度
@@ -522,6 +535,7 @@ def _factory_work():
     area.stand(30, "⧈")
     area.stand(60, "⭗", row=13)
     area.stand(84, "↪")
+    area.stand(71, "⇊")
     # 鏽浪板牆被撕開（BG-144）；小警示鐵牌只釘在清掃線前面。
     area.prop("abandoned_factory__danger_plate", 26, y=18, support="wall")
     area.prop("abandoned_factory__danger_plate", 54, y=10, support="wall")
@@ -533,7 +547,7 @@ def _factory_work():
     area.prop("floor_marking", 34, y=GROUND - 1)
     area.prop("floor_marking", 55, y=13)
     area.prop("abandoned_factory__rust_tank", 45, y=GROUND - 1)   # 沖壓機比平台高，會被攔腰切斷；換成放得進底下的水槽（BG-124）
-    area.prop("abandoned_factory__power_panel", 69, y=18, support="wall")   # 手搆得到的高度，在兩根平台托架之間
+    area.prop("abandoned_factory__power_panel", 65, y=18, support="wall")   # 手搆得到的高度，在兩根平台托架之間
     for x in (10, 27, 42, 60, 78):
         area.lamp(x, 5)
     area.features = {"landmark": "亮線間隔顯示的固定工作帶。", "loop": "低處和高架交錯，可從另一層繞過白線。",

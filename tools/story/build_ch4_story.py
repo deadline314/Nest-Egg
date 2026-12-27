@@ -11,6 +11,7 @@ sys.path.insert(0, str(ROOT / "tools/level"))
 from build_ch4 import CHAPTER, POINTS  # noqa: E402
 import ch4_roof_story  # noqa: E402
 import ch4_atropos_hints  # noqa: E402
+import ch4_ward_list  # noqa: E402
 from ch4_office_evidence import add_office_evidence  # noqa: E402
 from ch4_pawnshop_return import STAGE as RETURN_STAGE, add_pawnshop_return  # noqa: E402
 import ch4_counter_note  # noqa: E402
@@ -356,6 +357,7 @@ def build_spec():
     add_ward_letter(source, dispatch, CONSENT, COLLECTED)
     ch4_roof_story.install(source, dispatch)
     ch4_atropos_hints.install(source, dispatch)
+    ch4_ward_list.install(source)
     add_pawnshop_return(source, dispatch)
     route_back_to_choices(source, dispatch, "ch4")
     source.bindings.update({
@@ -423,7 +425,7 @@ def build_spec():
     return ChapterSpec(CHAPTER_INFO, source, "ch4", dispatch, POINTS,
         death_sequences=restoration_states.CH4_SEQUENCES, restoration_states=restoration_states.STATES,
         respawn_scenes=ch4_atropos_hints.respawn(EGRET_GONE, ATROPOS_RETREAT), cause_counters={ch4_atropos_hints.CAUSE: ch4_atropos_hints.LOSSES},
-        flag_defaults={**restoration_states.FLAG_DEFAULTS, **ch4_atropos_hints.FLAG_DEFAULTS, "ch4_work_cover_erased": False, "ch4_arena_cover_erased": False, ATROPOS_MID: False, ATROPOS_RETREAT: False})
+        flag_defaults={**restoration_states.FLAG_DEFAULTS, **ch4_atropos_hints.FLAG_DEFAULTS, **ch4_ward_list.FLAG_DEFAULTS, "ch4_work_cover_erased": False, "ch4_arena_cover_erased": False, ATROPOS_MID: False, ATROPOS_RETREAT: False})
 
 
 def main():

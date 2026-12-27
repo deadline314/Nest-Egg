@@ -1,0 +1,32 @@
+{
+ "_doc": "第四章病房的寄放清單（NE-614，design/27-one-loop）。位置是世界像素；玩法在 game/minigames/counter/ward_list_counter.gd 與 game/level/ward_list_loop.gd。rows 的 left 是寫過的痕跡剩多少（0～1）。",
+ "sell_credits": 120,
+ "early": 1.6,
+ "bench": {"level": "ch4_factory_safety", "stand": [184, 236]},
+ "box": {"level": "ch4_factory_safety", "stand": [238, 260], "at": [264, 286]},
+ "rack": {"level": "ch4_ward_reception", "stand": [576, 616]},
+ "lanes": {"level": "ch4_factory_work"},
+ "book": {"level": "ch4_pawnshop", "stand": [834, 878], "from": "ch4_pawnshop_homecoming_seen"},
+ "rows": [
+  {"left": 0.86, "text": {"zh": "圍巾一條", "ja": "マフラー　一本", "en": "One scarf"}},
+  {"left": 0.8, "text": {"zh": "手套一隻", "ja": "手袋　片方", "en": "One glove"}},
+  {"left": 0.86, "text": {"zh": "電影票根一張", "ja": "映画の半券　一枚", "en": "One movie ticket"}},
+  {"left": 1.0, "text": {"zh": "禮拜天的訪客\n傘一把，走的時候拿", "ja": "日曜の面会の方\n傘一本　お帰りの際に", "en": "Sunday visitor.\nOne umbrella. Collect\non the way out."}}
+ ],
+ "ledger": {
+  "today": {"zh": "今天", "ja": "今日", "en": "Today"},
+  "payer": {"zh": "付錢的人", "ja": "払った人", "en": "Paid by"},
+  "return": {"zh": "病房的清單一張　凜拿回去了　傘還在那邊", "ja": "病棟の一覧一枚　凛が返した　傘はまだ向こう", "en": "One list from the ward. Rin took it back. The umbrella's still there."},
+  "sell": {"zh": "病房的清單一張　凜投進回收櫃，領 {amount}", "ja": "病棟の一覧一枚　凛が回収ボックスへ、{amount}受け取り", "en": "One list from the ward. Rin put it in the return box and got {amount}."},
+  "keep": {"zh": "病房的清單一張　在凜那裡　傘還沒拿", "ja": "病棟の一覧一枚　凛が持っている　傘はまだ", "en": "One list from the ward. Rin has it. The umbrella hasn't been picked up."}
+ },
+ "prompts": {
+  "look": {"zh": "{interact} 在燈下看單子", "ja": "{interact} 明かりの下で一覧を見る", "en": "{interact} Look at the list under the lamp"},
+  "rub": {"zh": "{ui_left}/{ui_right} 移動　{ui_accept} 按住塗", "ja": "{ui_left}/{ui_right} 動かす　{ui_accept} 押しながらこする", "en": "{ui_left}/{ui_right} Move   {ui_accept} Hold to rub"},
+  "hint": {"zh": "紙上可以用鉛筆塗", "ja": "紙を鉛筆でこする", "en": "Rub the paper with the pencil"},
+  "post": {"zh": "{interact} 把單子投進回收櫃", "ja": "{interact} 一覧を回収ボックスに入れる", "en": "{interact} Put the list in the return box"},
+  "rack": {"zh": "{interact} 看傘架", "ja": "{interact} 傘立てを見る", "en": "{interact} Look at the umbrella stand"},
+  "book": {"zh": "{interact} 翻帳本", "ja": "{interact} 帳簿を見る", "en": "{interact} Look at the ledger"},
+  "browse": {"zh": "{ui_left}/{ui_right} 看旁邊　{ui_accept} 闔上帳本", "ja": "{ui_left}/{ui_right} 横を見る　{ui_accept} 帳簿を閉じる", "en": "{ui_left}/{ui_right} Look along the counter   {ui_accept} Close the book"}
+ }
+}

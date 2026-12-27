@@ -4,6 +4,9 @@ extends Area2D
 ## The warning and the live hitbox cover the same local rectangle.
 
 const SweepPresentation = preload("res://game/hazards/sweep_presentation.gd")
+## 要掃了，還沒動。
+signal warned
+
 const WAKE_MARGIN := 80.0
 const SOURCE := &"factory_sweep"
 
@@ -19,6 +22,8 @@ var _contact: ContactHitbox
 var _enemy_contact: ContactHitbox
 var _swept: Array[HealthComponent] = []
 var _armed := true
+## 提早幾倍的時間看得出來它要掃（帶著病房的單子，NE-614）。
+var early := 1.0
 
 
 func configure(profile: MechanismData, tile: int) -> void:
@@ -105,8 +110,9 @@ func _already_swept(hurtbox: Hurtbox) -> bool:
 
 func _warn() -> void:
 	_state = State.WARNING
-	_time_left = _profile.sweep_warning_seconds
+	_time_left = _profile.sweep_warning_seconds * early
 	Sfx.play(&"telegraph", -14.0)
+	warned.emit()
 
 
 func _physics_process(delta: float) -> void:
@@ -141,7 +147,7 @@ func _show() -> void:
 	if _state == State.LIVE:
 		SweepPresentation.show_live(_fx, area)
 	else:
-		var progress := 1.0 - maxf(0.0, _time_left) / _profile.sweep_warning_seconds
+		var progress := 1.0 - maxf(0.0, _time_left) / (_profile.sweep_warning_seconds * early)
 		SweepPresentation.show_warning(_fx, area, 0.5 if Settings.get_reduce_ui_motion() else progress)
 
 

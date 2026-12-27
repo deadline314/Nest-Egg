@@ -348,7 +348,7 @@
 			"height": 24.0,
 			"id": "ch4_factory_work",
 			"layout_path": "res://data/levels/ch4_factory_work_map.json",
-			"sha256": "5cb47dadfda6371d3fc66355529fc8e74ab16f6684577208ae228cf5dae2e14c",
+			"sha256": "61c63536ab0cf2f63e1bbdb898d2919df02cb55aa9e674ed6915012c43014796",
 			"tile_size": 16.0
 		},
 		{
@@ -393,7 +393,7 @@
 			"height": 24.0,
 			"id": "ch4_ward_reception",
 			"layout_path": "res://data/levels/ch4_ward_reception_map.json",
-			"sha256": "24dad21d46765fe71bc61b2e2d791bc0f5c2880d1492a1d895e49d863d7e8a08",
+			"sha256": "4656adec97f577b61ea270ee12bd6e52a7e2de886ad49528840941dff1f2d61b",
 			"tile_size": 16.0
 		},
 		{

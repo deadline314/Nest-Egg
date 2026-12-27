@@ -604,6 +604,14 @@
   "who": "清潔的人",
   "use": "通風口，只剩一顆螺絲掛著"
  },
+ "clinic__umbrella_stand": {
+  "m": 1.0,
+  "kind": "reacts",
+  "why": "進病房前放濕傘的地方，旁邊就是病房的門",
+  "made_of": ["metal", "loose"],
+  "who": "早班護理員",
+  "use": "訪客進去以前把傘插在這裡，走的時候拿"
+ },
  "clinic__fern_pot": {
   "m": 0.97,
   "kind": "reacts",
@@ -1101,6 +1109,22 @@
   "made_of": ["loose", "water"],
   "who": "清潔的人",
   "use": "剛拖過，叫人慢慢走"
+ },
+ "abandoned_factory__work_bench": {
+  "m": 1.57,
+  "kind": "reacts",
+  "why": "看螢幕的人坐在這裡，燈沒關",
+  "made_of": ["metal", "power"],
+  "who": "看守清理線的人",
+  "use": "檯燈下寫紀錄、修小東西"
+ },
+ "abandoned_factory__return_box": {
+  "m": 1.18,
+  "kind": "reacts",
+  "why": "天穹在自己的廠裡放的回收櫃，比旁邊的東西都新",
+  "made_of": ["metal", "power"],
+  "who": "天穹",
+  "use": "撿到公司的東西投進上面的口，下面的盤子出錢"
  },
  "abandoned_factory__cleaner_gear_case": {
   "m": 0.97,

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="LevelData" load_steps=13 format=3]
+[gd_resource type="Resource" script_class="LevelData" load_steps=14 format=3]
 
 [ext_resource type="Script" path="res://data/scripts/level_data.gd" id="1_level_data"]
 [ext_resource type="Script" path="res://data/scripts/portal_data.gd" id="2_portal_data"]
@@ -36,6 +36,20 @@ height = 68
 style = "door"
 
 [sub_resource type="Resource" id="Resource_2"]
+script = ExtResource("2_portal_data")
+id = &"work_stairs"
+target_level = "res://data/levels/ch4_ward_reception.tres"
+target_portal = &"reception_stairs"
+requires_flag = &"ch4_staff_stairs_open"
+locked_text = "員工梯的門鎖著。"
+localized_locked_text = Dictionary[String, String]({"en": "The door to the staff stairs is locked.", "ja": "職員用の階段の扉には鍵がかかっている。"})
+prompt = "{interact} 走員工梯回病房"
+localized_prompts = Dictionary[String, String]({"en": "{interact} Take the staff stairs back to the ward", "ja": "{interact} 職員用の階段で病棟に戻る"})
+width = 32
+height = 68
+style = "door"
+
+[sub_resource type="Resource" id="Resource_3"]
 script = ExtResource("7_lighting_zone")
 start_tile = 0
 blend_tiles = 12
@@ -51,6 +65,7 @@ height = 24
 legend = Dictionary[String, Resource]({
 "↤": SubResource("Resource_0"),
 "↪": SubResource("Resource_1"),
+"⇊": SubResource("Resource_2"),
 "ⓟ": ExtResource("3_ch4_work_observation"),
 "⧈": ExtResource("4_ch4_work_test_cover"),
 "⭗": ExtResource("5_ch4_upper_sweep"),
@@ -62,7 +77,7 @@ persistent_world = true
 show_chapter_card = false
 environment = ExtResource("9_ch4_factory_work")
 layout_path = "res://data/levels/ch4_factory_work_map.json"
-lighting_zones = Array[ExtResource("7_lighting_zone")]([SubResource("Resource_2")])
+lighting_zones = Array[ExtResource("7_lighting_zone")]([SubResource("Resource_3")])
 story_triggers = PackedStringArray()
 scenery_reacts = true
 death_credit_cap = 250

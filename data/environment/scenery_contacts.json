@@ -1882,6 +1882,21 @@
       1.0
     ]
   },
+  "abandoned_factory__return_box": {
+    "spans": [
+      [
+        0.0875,
+        0.875
+      ]
+    ],
+    "bottom_margin": 0.0,
+    "bounds": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
   "abandoned_factory__ruin_view_brick": {
     "spans": [
       [
@@ -1992,6 +2007,25 @@
       [
         0,
         1
+      ]
+    ],
+    "bottom_margin": 0.0,
+    "bounds": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
+  "abandoned_factory__work_bench": {
+    "spans": [
+      [
+        0.0303,
+        0.11364
+      ],
+      [
+        0.89394,
+        0.97348
       ]
     ],
     "bottom_margin": 0.0,
@@ -4217,6 +4251,21 @@
       [
         0.13675,
         0.94017
+      ]
+    ],
+    "bottom_margin": 0.0,
+    "bounds": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
+  "clinic__umbrella_stand": {
+    "spans": [
+      [
+        0.0,
+        0.90541
       ]
     ],
     "bottom_margin": 0.0,

@@ -1,6 +1,6 @@
-"""櫃台上會動的手（NE-614）：把捏東西和握筆的兩張手拆成手掌、手指、拇指、筆，接在同一條手臂上。
+"""櫃台上會動的手（NE-614）：把捏東西、握筆、橫拿鉛筆的三張手拆成手掌、手指、拇指、筆，接在同一條手臂上。
 
-用法：python art_src/minigames/counter/hand_parts.py <放 hand_pinch.png、hand_pen.png 的資料夾>
+用法：python art_src/minigames/counter/hand_parts.py <放 hand_pinch.png、hand_pen.png、hand_pencil.png 的資料夾>
 輸出 art/minigames/counter/hand_parts.png：每一格的原點一樣，疊起來就是原本的手；轉動點與格子順序寫在 counter_hand.gd。
 手臂、手腕、顏色都照原本那三張手（hand_open.png），換動作時不會跳。
 """
@@ -31,6 +31,12 @@ PEN = dict(size=.535, turn=-34.8, wrist=(733, 692), layers=[
     ("index", [[(300, 346), (374, 274), (446, 230), (476, 206), (520, 228), (610, 288), (622, 318), (590, 352), (548, 356), (532, 345), (478, 290), (470, 290), (420, 342), (386, 372), (345, 372)]]),
     ("pen", [[(196, 330), (275, 348), (300, 350), (826, 510), (832, 536), (815, 552), (270, 392), (196, 346)]]),
     ("thumb", [[(306, 392), (330, 384), (374, 398), (418, 442), (446, 462), (504, 508), (528, 524), (508, 548), (488, 600), (456, 588), (380, 540), (366, 512), (330, 458)]])])
+# 橫拿鉛筆（第四章）：手掌和握筆那張同一個位置，所以大小、角度、手腕都一樣；筆伸出格子左邊，整支往右放 aside 這麼多。
+PENCIL = dict(aside=60, size=.535, turn=-34.8, wrist=(733, 692), layers=[
+    ("palm", None),
+    ("index", [[(250, 462), (300, 425), (345, 404), (446, 358), (460, 350), (562, 317), (590, 334), (602, 374), (592, 397), (562, 408), (465, 424), (432, 440), (368, 464), (312, 482), (264, 480)]]),
+    ("pencil", [[(126, 508), (181, 479), (257, 470), (322, 466), (377, 448), (470, 432), (530, 424), (562, 430), (562, 492), (497, 499), (423, 505), (322, 512), (188, 538), (126, 517)]]),
+    ("thumb", [[(303, 513), (322, 501), (400, 522), (419, 525), (478, 542), (499, 554), (493, 587), (474, 621), (405, 590), (400, 584), (317, 552)]])])
 
 
 def mask(size, shapes):
@@ -81,12 +87,12 @@ def behind(px, taken):
     return np.dstack([np.where(taken[..., None] > .02, rgb, px[..., :3]), alpha * 255]).astype("uint8")
 
 
-def place(px, spec):
+def place(px, spec, aside=0):
     """轉成手臂直直往下，手腕對到同一點。"""
     angle = np.deg2rad(-spec["turn"])
     c, s = np.cos(angle) * spec["size"] * BIG, np.sin(angle) * spec["size"] * BIG
     x, y = spec["wrist"]
-    turn = np.array([[c, -s, WRIST[0] * BIG - c * x + s * y], [s, c, WRIST[1] * BIG - s * x - c * y]])
+    turn = np.array([[c, -s, (WRIST[0] + aside) * BIG - c * x + s * y], [s, c, WRIST[1] * BIG - s * x - c * y]])
     pre = px.astype("float32")
     pre[..., :3] *= pre[..., 3:] / 255
     big = cv2.warpAffine(pre, turn, (CELL[0] * BIG, CELL[1] * BIG), flags=cv2.INTER_AREA)
@@ -96,7 +102,11 @@ def place(px, spec):
 
 
 def pieces(source, spec, like):
-    px = warm(np.array(Image.open(source).convert("RGBA")), like)
+    raw = np.array(Image.open(source).convert("RGBA"))
+    grey = raw.copy()
+    if "aside" in spec:   # 這張畫成米白色：先去色，才會跟另外兩張一樣是金屬
+        grey[..., :3] = raw[..., :3].mean(-1, keepdims=True)
+    px = warm(grey, like)
     size = (px.shape[1], px.shape[0])
     masks = {name: mask(size, shapes) for name, shapes in spec["layers"] if shapes}
     out = []
@@ -108,11 +118,11 @@ def pieces(source, spec, like):
             layer[..., 3] = (layer[..., 3] * cut).astype("uint8")
         else:
             m = masks[name]
-            if name == "pen":   # 食指和拇指壓在筆上面的地方，筆不重複畫
+            if name in ("pen", "pencil"):   # 食指和拇指壓在筆上面的地方，筆不重複畫
                 m = m * (1 - np.clip(masks["index"] + masks["thumb"], 0, 1))
-            layer = px.copy()
+            layer = (raw if name == "pencil" else px).copy()   # 鉛筆的綠漆和木頭留著
             layer[..., 3] = (layer[..., 3] * m).astype("uint8")
-        out.append((name, place(layer, spec)))
+        out.append((name, place(layer, spec, spec["aside"] if name == "pencil" else 0)))
     return out
 
 
@@ -127,9 +137,9 @@ def arm(like):
 def main():
     source = Path(sys.argv[1])
     like = np.array(Image.open(OUT / "hand_open.png").convert("RGBA"))
-    cells = pieces(source / "hand_pinch.png", PINCH, like[:430]) + pieces(source / "hand_pen.png", PEN, like[:430])
+    cells = pieces(source / "hand_pinch.png", PINCH, like[:430]) + pieces(source / "hand_pen.png", PEN, like[:430]) + pieces(source / "hand_pencil.png", PENCIL, like[:430])
     lower = arm(like)
-    sheet = Image.new("RGBA", (CELL[0] * 6 + lower.width, lower.height))
+    sheet = Image.new("RGBA", (CELL[0] * 6 + lower.width, max(lower.height, CELL[1] * 3)))
     for i, (name, cell) in enumerate(cells):
         sheet.paste(cell, (CELL[0] * (i % 6), CELL[1] * (i // 6)))
         print(i, name, cell.getbbox())
@@ -137,7 +147,8 @@ def main():
     sheet.save(OUT / "hand_parts.png", optimize=True)
     print(sheet.size)
     for spec, points in ((PINCH, dict(fingers=(510, 572), fingers_tip=(520, 470), thumb=(308, 598), thumb_tip=(318, 478), touch=(386, 372))),
-                         (PEN, dict(index=(565, 330), thumb=(500, 550), pen=(620, 478), nib=(200, 336)))):
+                         (PEN, dict(index=(565, 330), thumb=(500, 550), pen=(620, 478), nib=(200, 336))),
+                         (PENCIL, dict(index=(584, 362), thumb=(488, 582), pencil=(545, 463), lead=(146, 511)))):
         turn, size = np.deg2rad(-spec["turn"]), spec["size"]
         for name, (x, y) in points.items():
             x, y = (x - spec["wrist"][0]) * size, (y - spec["wrist"][1]) * size
