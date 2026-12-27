@@ -7,6 +7,8 @@ extends Node2D
 ## 玩家死亡時關卡整個重建，競技場閘門一律從打開開始，不會把人關在裡面。完成狀態存進世界狀態，之後不再觸發。
 
 const SIDE_MARGIN := 24.0
+const WAVE_SPACING := 40.0
+const WAVE_ALERT_SECONDS := 2.0
 const CHECK_INTERVAL := 0.25
 const FEET_MARGIN := 8.0
 const LOCK_ENTRY_MARGIN_TILES := 2.0
@@ -118,24 +120,59 @@ func _physics_process(delta: float) -> void:
 		return
 	var living := living_members()
 	if _reinforce_index < data.reinforcements.size() and living <= 1:
-		_reinforce()
+		for i in mini(data.reinforcement_wave, data.reinforcements.size() - _reinforce_index):
+			_reinforce(i / 2)
 		living = living_members()
 	if living == 0 and _reinforce_index >= data.reinforcements.size():
 		_finish(false)
+	elif data.reinforcement_wave > 1 and _reinforce_index > 0:
+		_hunt()
 
 
-## 從範圍左右邊緣輪流加入下一個增援。
-func _reinforce() -> void:
+## 一整波是來找人的：打完之前都知道她在哪裡，不會走到一半回頭巡邏。
+func _hunt() -> void:
+	var player := get_tree().get_first_node_in_group(&"player") as Node2D
+	if player == null:
+		return
+	for ref in _members:
+		var enemy := ref.get_ref() as Enemy
+		if enemy != null:
+			enemy.raise_alert(player.global_position, WAVE_ALERT_SECONDS)
+
+
+## 從範圍左右邊緣輪流加入下一個增援；同一波、同一邊的第 rank 個站得裡面一點，不會疊在一起。
+func _reinforce(rank := 0) -> void:
 	var enemy_data := data.reinforcements[_reinforce_index]
 	var left := _reinforce_index % 2 == 0
 	_reinforce_index += 1
 	if enemy_data == null or not spawner.is_valid():
 		push_error("[EncounterZone] %s（格 %s）無法生成增援（沒有資料或沒有生成器）" % [data.id, cell])
 		return
-	var x := _zone.position.x + SIDE_MARGIN if left else _zone.end.x - SIDE_MARGIN
-	var enemy: Variant = spawner.call(enemy_data, global_position + Vector2(x, -2.0))
+	var inset := SIDE_MARGIN + rank * WAVE_SPACING
+	var span := _entry_span() if data.reinforcement_wave > 1 else Vector2(_zone.position.x, _zone.end.x)
+	var x := span.x + inset if left else span.y - inset
+	var enemy: Variant = spawner.call(enemy_data, _entry_at(global_position + Vector2(x, -2.0)))
 	if enemy is Enemy:
 		_members.append(weakref(enemy))
+
+
+## 一整波從鏡頭外面一點點進來（左邊緣、右邊緣，相對自己）：生在更遠的地方會睡著，永遠走不到。
+func _entry_span() -> Vector2:
+	var view := get_viewport().get_canvas_transform().affine_inverse() * get_viewport().get_visible_rect()
+	var out := SIDE_MARGIN + WAVE_SPACING * ceilf(data.reinforcement_wave * 0.5)
+	return Vector2(maxf(_zone.position.x, view.position.x - out - global_position.x), minf(_zone.end.x, view.end.x + out - global_position.x))
+
+
+## 範圍的底邊在凹下去的地方時（集水槽），邊緣的地面比較高：埋在地裡就往上找到地面。
+func _entry_at(at: Vector2) -> Vector2:
+	var space := get_world_2d().direct_space_state
+	var probe := PhysicsPointQueryParameters2D.new()
+	probe.position = at + Vector2(0.0, -4.0)
+	probe.collision_mask = Layers.WORLD
+	while not space.intersect_point(probe, 1).is_empty() and probe.position.y > global_position.y + _zone.position.y:
+		probe.position.y -= _tile * 0.5
+		at.y -= _tile * 0.5
+	return at
 
 
 func _finish(forced: bool) -> void:

@@ -58,6 +58,8 @@ var _speed_all := 0.0
 var _aim := 0.0
 var _recoil := 0.0
 var _flash_left := 0.0
+## 站在某種光旁邊時一直亮著的輪廓（水面反光）；受擊的一閃蓋過它，閃完回到這個值。
+var _rim_rest := Vector3.ZERO
 var _rim_on := false
 var _flash_brightness := FLASH_BRIGHTNESS
 var _active_flash_brightness := 1.0
@@ -648,11 +650,21 @@ func flash(from := Vector2.ZERO) -> void:
 	_update_flash(0.0)
 
 
+## 從 from 那一側照來的輪廓光，一直亮到下次再設；power 0＝沒有。
+func rim(from: Vector2, power: float) -> void:
+	var rest := LightKit.hit_rim(from, power) if power > 0.0 and _lighting_fill > 0.0 else Vector3.ZERO
+	if rest.is_equal_approx(_rim_rest):
+		return
+	_rim_rest = rest
+	if not _rim_on and _light_material != null:
+		_light_material.set_shader_parameter("hit_rim", _rim_rest)
+
+
 func _update_flash(delta: float) -> void:
 	_flash_left = maxf(0.0, _flash_left - delta)
 	if _rim_on and _flash_left <= 0.0:
 		_rim_on = false
-		_light_material.set_shader_parameter("hit_rim", Vector3.ZERO)
+		_light_material.set_shader_parameter("hit_rim", _rim_rest)
 	var k := _active_flash_brightness if _flash_left > 0.0 else 1.0
 	modulate = Color(_wear.r * k, _wear.g * k, _wear.b * k, 1.0)
 

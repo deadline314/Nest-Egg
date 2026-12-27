@@ -267,7 +267,7 @@
 			"height": 42.0,
 			"id": "ch3_pump",
 			"layout_path": "res://data/levels/ch3_pump_map.json",
-			"sha256": "05e4d37c4e9a461c9b56baa4a69694466ccd07a8191af51c7fa59c1379b5c4c1",
+			"sha256": "d7519833c2c48fd00c5134f461c5b326d1f71292b17e0a03a719c1a1e3dd6d7d",
 			"tile_size": 16.0
 		},
 		{

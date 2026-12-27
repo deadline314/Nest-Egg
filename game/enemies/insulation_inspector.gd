@@ -308,17 +308,18 @@ func _electrify() -> void:
 	var probe := _probe_point()
 	for node in WaterSurfaces.all():
 		var water := node as LiveWater
-		if water == null or water.is_live() or absf(water.surface_y() - _floor_y) > 8.0:
+		if water == null or water.is_live() or absf(water.surface_y() + water.depth - _floor_y) > 8.0:
 			continue
 		var span := water.water_span()
 		var away := maxf(span.x - probe.x, probe.x - span.y)
 		if away <= 0.0:
 			_wetted = null
-			water.warn()
-			water.go_live(WATER_SECONDS)
+			if water.state != LiveWater.State.CALM and water.short_circuit.is_valid():
+				continue   # 池子已經在預警了
+			water.touch_live(WATER_SECONDS)
 			Fx.arc(probe, Vector2(probe.x, water.surface_y()), LiveWater.LIVE_COLOR, 0.2, 1.4, 0.2)
 			Sfx.play(&"zap", -6.0, 0.1)
-		elif away <= WATER_WARN and water.state == LiveWater.State.CALM and (water.global_position.x - probe.x) * _drag_way > 0.0:
+		elif away <= WATER_WARN and not water.short_circuit.is_valid() and water.state == LiveWater.State.CALM and (water.global_position.x - probe.x) * _drag_way > 0.0:
 			_forget_water()
 			_wetted = water
 			water.warn()

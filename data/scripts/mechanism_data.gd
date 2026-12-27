@@ -35,6 +35,8 @@ enum Kind {
 @export var channel: StringName = &""
 ## 開關（SWITCH、POWER_SWITCH）也能用射擊、近戰或爆炸切換，像蒸汽閥一樣打不壞（NE-563：從升降梯上射地面的電箱）。
 @export var shootable := false
+## 只通一下的開關（只對 SWITCH，NE-706）：打開之後幾秒自己跳回來，這段時間再按沒有用；同頻道的開關一起動。不存進世界狀態。0＝一般開關。
+@export_range(0.0, 60.0, 0.1) var resets_after := 0.0
 ## 開關第一次打開時，鏡頭拉遠框住這一塊（地圖格，含起點）給玩家看它動了什麼（NE-563：在地面斷電時，看到上面的門開了、
 ## 腳下的升降梯停了）。空的＝不看。拉遠的倍率由框的大小決定，最多拉到平常的 0.4 倍。
 @export var reveal_rect := Rect2i()
@@ -67,6 +69,8 @@ enum Kind {
 @export_group("Encounter")
 ## 增援：成員剩下 1 個以下時，依序從範圍左右邊緣各加入一個（輪流）。
 @export var reinforcements: Array[EnemyData] = []
+## 增援一次來幾個（NE-706：分兩波的遭遇把它設成一整波）。
+@export_range(1, 6) var reinforcement_wave := 1
 ## 鎖場最長秒數：超過就強制解鎖並記錄（敵人卡在到不了的地方、掉出地圖時不會把人永遠關住）。
 @export var max_lock_seconds: float = 90.0
 ## 鎖場開始與結束時顯示的一句話（空白＝不顯示）；結束句建議講重點，例如「通道打開了」。
@@ -178,6 +182,8 @@ func validate() -> PackedStringArray:
 				problems.append("%s 的升降梯行程與速度必須大於 0" % id)
 	if reveal_rect.has_area() and kind not in [Kind.SWITCH, Kind.POWER_SWITCH]:
 		problems.append("%s 不是開關，不能設 reveal_rect" % id)
+	if resets_after > 0.0 and kind != Kind.SWITCH:
+		problems.append("%s 不是頻道開關，不能設 resets_after" % id)
 	if shootable and kind not in [Kind.SWITCH, Kind.POWER_SWITCH]:
 		problems.append("%s 不是開關，不能設 shootable" % id)
 	if size_tiles.x < 1 or size_tiles.y < 1:

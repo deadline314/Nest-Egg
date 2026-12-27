@@ -224,7 +224,8 @@ COMBAT_ZONES = {
 ENCOUNTERS = {
     'pump': {
         '下槽抽水巡檢器': [(28, 'Ж')],                    # 第一次見到地面亮線：只有一台
-        '下槽絕緣巡檢器': [(67, 'Ж'), (52, 'Ш', 15)],    # 吊軌掛在上橋底下（第 15 列）、集水槽上方；巡檢器守右邊乾地的配電盤（NE-459）
+        # 吊軌掛在上橋底下（第 15 列）、集水槽上方；一台在水裡巡，第一次推電源就看得到水會電人，右岸等下一波（NE-706）。
+        '下槽絕緣巡檢器': [(50, 'Ж', 22), (55, 'Ш', 15)],
     },
     'mezzanine': {
         '維修帶雙巡檢器': [(46, 'Ш', 16), (52, 'Ж')],    # 吊軌在照護步道底下；走步道就能繞過
@@ -585,6 +586,7 @@ def build_office_hall():
 LAYOUT_DY = 16
 # 泵室的集水槽範圍（欄，含頭尾；NE-459）。
 SUMP_X0, SUMP_X1 = 40, 61
+SUMP_BANK = 6   # 兩邊斜坡各幾欄，和 data/area_films/ch3_pump.json 的 bank 一致
 
 
 def build_plaza():
@@ -631,8 +633,17 @@ def build_pump():
     # 水位與通電由玩法線的「可升降的區域水位」元件接上（LEVEL_VARIETY.md 的 water_zones，旗標 ch3_pump_low、
     # ch3_wet_branch_isolated）；水的畫面由 game/level/pump_sump.gd 畫（NE-638）；維修備料靠 ch3_pump_low 才出現。
     a.clear(SUMP_X0, SUMP_X1, 36, 38)
+    # 兩邊是推維修車下去的斜坡（NE-706）：主角走得上來，巡檢器也走得下去。
+    a.slope(SUMP_X0, SUMP_X0 + SUMP_BANK - 1, 36, 39, '推維修車下到葉輪旁邊的坡道')
+    a.slope(SUMP_X1 - SUMP_BANK + 1, SUMP_X1, 39, 36, '推維修車下到葉輪旁邊的坡道')
     a.block(0, a.w - 1, 39, a.h - 1)   # 槽底下再墊兩列實心（版面高度 42），鏡頭看得到槽底，不會貼著畫面下緣
-    a.prop('sluice_hall__water_level_gauge_tower', 42, y=38, react='sump_gauge')   # 槽裡的水位計塔：頂燈排水前紅、到低線轉綠
+    # 葉輪的電源箱左右岸各一個，電纜由 pump_sump.gd 拉到輪軸；推上去水會通電（NE-706，data/area_films/ch3_pump.json 的 surge）。
+    kit.RES['⏚'] = 'res://data/props/ch3_sump_breaker.tres'
+    kit.RES['≋'] = 'res://data/props/ch3_pump_waves.tres'
+    a.put(35, 35, '⏚')
+    a.put(67, 35, '⏚')
+    a.put(47, 38, '≋')   # 整條下槽是一場：地圖上的三台，再來一波四台
+    a.prop('sluice_hall__water_level_gauge_tower', 47, y=38, react='sump_gauge')   # 槽裡的水位計塔：頂燈排水前紅、到低線轉綠
     # 槽壁的兩盞工作燈：水退到低線才亮（劇本第 138 行「下槽照明亮」）；排水前槽裡是水，看不到槽底。
     for x in (53, 57):
         a.prop('sluice_hall__orange_flood_lamp', x, y=37, support='wall', react='sump_work_lamp')

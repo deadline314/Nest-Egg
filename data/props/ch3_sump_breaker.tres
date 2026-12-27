@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="MechanismData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/scripts/mechanism_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"ch3_sump_breaker"
+kind = 2
+display_name = "葉輪電源箱"
+localized_names = Dictionary[String, String]({"en": "Impeller Breaker", "ja": "羽根車の電源箱"})
+hint = "{interact} 推上葉輪電源"
+localized_hints = Dictionary[String, String]({"en": "{interact} Throw the impeller breaker", "ja": "{interact} 羽根車の電源を入れる"})
+color = Color(0.35, 0.88, 1.0, 1.0)
+channel = &"ch3_sump_surge"
+shootable = true
+resets_after = 11.2

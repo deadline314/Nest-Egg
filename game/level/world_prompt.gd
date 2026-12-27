@@ -343,7 +343,7 @@ func _process(delta: float) -> void:
 		_alpha = 0.0
 		_nudge_target = Vector2.ZERO
 		return
-	var near := enabled and not _already_known() and _player_near(false) and not _out_of_shot()
+	var near := enabled and not _display_text.is_empty() and not _already_known() and _player_near(false) and not _out_of_shot()
 	if near and not once.is_empty() and _alpha >= 0.99:
 		_read += delta
 		if _read >= HudRules.timing("board_taught_seconds"):

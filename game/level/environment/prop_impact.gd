@@ -427,6 +427,9 @@ func _short(at: Vector2) -> void:
 		if near.distance_to(at) > float(s.get("reach", 150.0)):
 			continue
 		Fx.arc(at, near, LiveWater.LIVE_COLOR, 0.25, 1.6, 0.18)
+		if water.short_circuit.is_valid():
+			water.touch_live(0.0)   # 大水池有自己的預警時間，不能用小水窪的
+			continue
 		water.warn()
 		var tween := water.create_tween()
 		tween.tween_interval(CONDUCT_DELAY)

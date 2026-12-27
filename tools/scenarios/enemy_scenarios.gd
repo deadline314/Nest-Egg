@@ -174,6 +174,7 @@ const SCENARIOS := {
 	"sound_reel": "res://tools/scenarios/sound_reel_scenario.gd",
 	"combat_reel": "res://tools/scenarios/combat_reel_scenario.gd",
 	"field_fights": "res://tools/scenarios/field_fights_scenario.gd",
+	"live_sump": "res://tools/scenarios/live_sump_scenario.gd",
 	"boss_fights": "res://tools/scenarios/boss_fights_scenario.gd",
 	"broken_legs": "res://tools/scenarios/broken_legs_scenario.gd",
 	"body_light": "res://tools/scenarios/body_light_scenario.gd",

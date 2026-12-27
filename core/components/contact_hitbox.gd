@@ -24,6 +24,8 @@ var spares: Callable
 var repeat_every := 0.0
 ## 選用：碰到的人整個被撞飛（NE-610）。空的＝只有擊退。
 var launch: LaunchData = null
+## 選用：碰到之後沾在身上的狀態（NE-641；水裡的電會讓機器抖、冒煙、停住）。
+var status: HitStatusData = null
 
 var _shape: RectangleShape2D
 var _shape_node: CollisionShape2D
@@ -74,6 +76,7 @@ func _physics_process(delta: float) -> void:
 		info.bypass_guard = bypass_guard
 		info.environmental = environmental
 		info.launch = launch
+		info.status = status
 		# 以碰撞形狀中心作為攻擊來源（而非節點原點／腳底），讓格擋方向判定準確。
 		var origin := _origin_for(hurtbox)
 		var side := signf(hurtbox.global_position.x - origin.x)

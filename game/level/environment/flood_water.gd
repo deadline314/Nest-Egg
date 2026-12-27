@@ -94,6 +94,11 @@ func surface_at(x: float) -> float:
 	return y - crest_at(x)
 
 
+## 水底在哪裡；有斜坡的池子自己算。
+func floor_at(_x: float) -> float:
+	return floor_y
+
+
 func crest_at(x: float) -> float:
 	if crest_x == INF:
 		return 0.0
@@ -166,7 +171,7 @@ func _shape() -> void:
 		var y := surface_at(x)
 		_body[i * 2] = Vector2(x, y - above)
 		_uvs[i * 2] = Vector2(x, -above)
-		var bottom := minf(y + body, floor_y)
+		var bottom := minf(y + body, floor_at(x))
 		_body[i * 2 + 1] = Vector2(x, bottom)
 		_uvs[i * 2 + 1] = Vector2(x, bottom - y)
 		# 牆腳那一側起伏小一點，浪頭在遠處也矮一點

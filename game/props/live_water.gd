@@ -12,6 +12,9 @@ const WATER_HEIGHT := 3.0
 const SHOCK_HEIGHT := 7.0
 ## 站在通電的水裡，每隔幾秒被電一下。
 const SHOCK_EVERY := 0.5
+## 被水電到的機器抖幾秒、停幾秒動不了。
+const JOLT_SECONDS := 0.65
+const JOLT_STOP := 0.6
 ## 外殼絕緣、站在通電的水裡也沒事的受擊框所在的群組。
 const INSULATED := &"insulated"
 const WATER_COLOR := Color(0.32, 0.5, 0.62, 0.7)
@@ -24,6 +27,10 @@ const STEPS := 24
 
 var state: State = State.CALM
 var width := 0.0
+## 水面下還有多深（池子，NE-706）：泡在水裡的都會觸電。水由擁有它的東西畫（PumpSump），這裡只管觸電與水面的電弧。0＝地上的積水。
+var depth := 0.0
+## 選用：有東西把電帶進水裡時（絕緣巡檢器拖著的探頭）交給池子的主人照它的步調通電；沒有就當場通電。
+var short_circuit: Callable
 var hit_players: ContactHitbox
 var hit_enemies: ContactHitbox
 ## 大片的水面：畫出清楚的水線、看得進去的水色與漂動的倒影，不靠光暈暗示範圍。
@@ -55,6 +62,10 @@ func setup(p_width: float, damage: int, source: StringName, spares := Callable()
 	width = p_width
 	hit_players = _make_shock(Combat.Team.ENEMY, damage, source, spares)
 	hit_enemies = _make_shock(Combat.Team.PLAYER, damage, source, spares)
+	hit_enemies.status = HitStatusData.new()
+	hit_enemies.status.kind = HitStatusData.Kind.SHOCK
+	hit_enemies.status.seconds = JOLT_SECONDS
+	hit_enemies.status.stop_time = JOLT_STOP
 
 
 func _make_shock(team: Combat.Team, damage: int, source: StringName, spares: Callable) -> ContactHitbox:
@@ -74,8 +85,20 @@ static func _is_insulated(hurtbox: Hurtbox) -> bool:
 	return (hurtbox.main if hurtbox.main != null else hurtbox).is_in_group(INSULATED)
 
 
+## 池子的水位變了：水面多寬、還有多深。
+func reshape(p_width: float, p_depth: float) -> void:
+	width = p_width
+	depth = p_depth
+	if state != State.CALM:
+		HazardZones.register(self, rect().grow_individual(0.0, 0.0, 0.0, 2.0))
+	for box: ContactHitbox in [hit_players, hit_enemies]:
+		box.resize(Vector2(width, depth), Vector2(0.0, depth * 0.5))
+
+
 ## 觸電範圍在世界座標的矩形（測試與量測用）。
 func rect() -> Rect2:
+	if depth > 0.0:
+		return Rect2(global_position + Vector2(-width * 0.5, 0.0), Vector2(width, depth))
 	return Rect2(global_position + Vector2(-width * 0.5, -SHOCK_HEIGHT), Vector2(width, SHOCK_HEIGHT))
 
 
@@ -104,6 +127,15 @@ func go_live(seconds: float) -> void:
 	_arc_in = 0.0
 	hit_players.active = true
 	hit_enemies.active = true
+
+
+## 帶電的東西碰到水。
+func touch_live(seconds: float) -> void:
+	if short_circuit.is_valid():
+		short_circuit.call()
+		return
+	warn()
+	go_live(seconds)
 
 
 func calm() -> void:
@@ -141,6 +173,8 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
+	if depth > 0.0:
+		return
 	var half := width * 0.5
 	var water := WATER_COLOR
 	if state == State.LIVE:

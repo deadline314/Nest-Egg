@@ -102,6 +102,10 @@ const TARGET_HEIGHT := 24.0
 const CLOSE_AIM := 48.0
 ## 貼得這麼近時槍口已經頂到人，沒有子彈飛行的時間，鎖定多留這麼久（秒）。
 const CLOSE_LOCK_EXTRA := 0.05
+## 被電到的機器：抖多大、幾秒換一邊、冒出來的煙。
+const SHOCK_SHAKE := 0.7
+const SHOCK_EVERY := 0.05
+const SHOCK_SMOKE := Color(0.5, 0.56, 0.6, 0.5)
 const RIG_DEATH_TIME := 0.9
 const CORPSE_REST := 0.3  # 躺平後再留這麼久才淡出
 const CORPSE_FADE := 0.4
@@ -238,6 +242,7 @@ var _body_kick := 0.0
 var _body_kick_dir := 1.0
 var _damage_stage := 0
 var _damage_fx_left := 0.0
+var _shock_in := 0.0
 var _poise_load := 0.0
 var _reaction_grace_left := 0.0
 const TELEGRAPH_LIGHT_RADIUS := 90.0
@@ -1069,6 +1074,7 @@ func _physics_process(delta: float) -> void:
 	_hurt_voice_left = maxf(0.0, _hurt_voice_left - delta)
 	_body_kick = maxf(0.0, _body_kick - BODY_KICK_DECAY * delta)
 	_tick_damage_fx(delta)
+	_tick_shock(delta)
 	_poise_load = maxf(0.0, _poise_load - POISE_RECOVER * delta)
 	_reaction_grace_left = maxf(0.0, _reaction_grace_left - delta)
 	_shove_left = maxf(0.0, _shove_left - delta)
@@ -1178,6 +1184,22 @@ func _update_damage_stage() -> void:
 
 
 ## 受損的機械持續冒煙與漏電（越嚴重越密，克制的數量）。
+## 電還在身上的機器：整台左右發抖、一小口一小口冒煙，看得出是被電到不是被打到。
+func _tick_shock(delta: float) -> void:
+	if _dying or rig != null or _status == null or not _status.has(HitStatusData.Kind.SHOCK) or not _status.is_machine():
+		return
+	_body_kick = maxf(_body_kick, SHOCK_SHAKE)
+	_shock_in -= delta
+	if _shock_in > 0.0:
+		return
+	_shock_in = SHOCK_EVERY
+	_body_kick_dir = -_body_kick_dir
+	if creature != null:
+		creature.jolt(false, SHOCK_SHAKE)
+	if randf() < 0.45:
+		Fx.smoke(_center() + Vector2(randf_range(-0.35, 0.35) * data.body_size.x, -data.body_size.y * 0.4), 1, 4.0, 0.8, 9.0, SHOCK_SMOKE)
+
+
 func _tick_damage_fx(delta: float) -> void:
 	if _damage_stage <= 0 or _dying:
 		return

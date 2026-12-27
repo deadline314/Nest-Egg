@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="MechanismData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://data/scripts/mechanism_data.gd" id="1_script"]
+[ext_resource type="Script" path="res://data/scripts/enemy_data.gd" id="2_enemy"]
+[ext_resource type="Resource" path="res://data/enemies/pump_inspector.tres" id="3_pump"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"ch3_pump_waves"
+kind = 5
+display_name = "集水槽兩邊的巡檢器"
+localized_names = Dictionary[String, String]({"en": "Inspectors on both sides of the sump", "ja": "排水槽の両側の巡回機"})
+channel = &"ch3_pump_waves"
+size_tiles = Vector2i(62, 9)
+reinforcements = Array[ExtResource("2_enemy")]([ExtResource("3_pump"), ExtResource("3_pump"), ExtResource("3_pump"), ExtResource("3_pump")])
+reinforcement_wave = 4

@@ -2597,8 +2597,8 @@
 		},
 		"res://data/levels/ch3_pump.tres": {
 			"layout": "res://data/levels/ch3_pump_map.json",
-			"level_sha256": "05e4d37c4e9a461c9b56baa4a69694466ccd07a8191af51c7fa59c1379b5c4c1",
-			"layout_sha256": "2bdb20f9d0f8e4a22d3c57795a3318c4692ba7e4dabc3e2e8e14f0fee55ef387",
+			"level_sha256": "d7519833c2c48fd00c5134f461c5b326d1f71292b17e0a03a719c1a1e3dd6d7d",
+			"layout_sha256": "3bdd67030f2e538483a7752615672dfc2c84a3c0d66a87342a5bbda00baa734a",
 			"paths": {
 				"res://art/environment/scene_props/sluice_hall/sluice_hall__drain_wheel.png": true,
 				"res://art/environment/scene_props/sluice_hall/sluice_hall__drain_wheel_n.png": false,

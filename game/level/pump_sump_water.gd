@@ -6,6 +6,8 @@ const LIP := 64.0          ## 離池邊多近開始壓平
 
 var middle := 0.0
 var brim := 0.0
+var pit := Vector2.ZERO    ## 池子上緣的左右；bank 是兩邊斜坡各有多寬
+var bank := 0.0
 var heave := 0.0           ## 葉輪前面抬高（負的是往下吸）多少
 var rough := 0.0           ## 水面多亂
 
@@ -17,3 +19,8 @@ func surface_at(x: float) -> float:
 	if y < brim:   # 高過地面的部分只留在池子中間，靠近池邊壓回地面
 		y = brim - (brim - y) * smoothstep(0.0, LIP, minf(x - view.x, view.y - x))
 	return minf(y, floor_y - 1.0)
+
+
+func floor_at(x: float) -> float:
+	var into := minf(x - pit.x, pit.y - x)
+	return floor_y if into >= bank else lerpf(brim, floor_y, maxf(0.0, into) / bank)

@@ -43,6 +43,8 @@ var _spills: Array[SpilledWater] = []
 var _spilled_at := INF
 var _dribble_in := 0.0
 var _ram_end_x := 0.0
+## 衝撞會走過的地面，一段一段的轉折點：斜坡上亮線要貼著坡。
+var _ram_path := PackedVector2Array()
 var _floor_ray := PhysicsRayQueryParameters2D.new()
 var _wall_ray := PhysicsRayQueryParameters2D.new()
 
@@ -251,21 +253,35 @@ func _plan_ram() -> float:
 	var reach := maxf(PROBE_STEP, data.ability_radius)
 	var end := global_position.x
 	var travelled := PROBE_STEP
+	var foot := global_position.y
+	_ram_path = PackedVector2Array([Vector2(end + facing * half, foot)])
 	while travelled <= reach:
 		var x := global_position.x + facing * travelled
-		_wall_ray.from = Vector2(end + facing * half, global_position.y - 6.0)
-		_wall_ray.to = Vector2(x + facing * half, global_position.y - 6.0)
+		_wall_ray.from = Vector2(end + facing * half, foot - 6.0)
+		_wall_ray.to = Vector2(x + facing * half, foot - 6.0)
 		_wall_ray.collision_mask = Layers.SOLID
 		if not space.intersect_ray(_wall_ray).is_empty():
 			break
-		_floor_ray.from = Vector2(x + facing * half, global_position.y - 4.0)
-		_floor_ray.to = Vector2(x + facing * half, global_position.y + PROBE_DROP)
+		_floor_ray.from = Vector2(x + facing * half, foot - 6.0)
+		_floor_ray.to = Vector2(x + facing * half, foot + PROBE_DROP)
 		_floor_ray.collision_mask = Layers.WORLD
-		if space.intersect_ray(_floor_ray).is_empty():
+		var ground := space.intersect_ray(_floor_ray)
+		if ground.is_empty():
 			break
 		end = x
+		foot = (ground["position"] as Vector2).y
+		_extend_path(Vector2(end + facing * half, foot))
 		travelled += PROBE_STEP
 	return end
+
+
+## 同一個坡度只留頭尾兩點，亮線才是連著的一整條。
+func _extend_path(at: Vector2) -> void:
+	var count := _ram_path.size()
+	if count >= 2 and is_equal_approx((at.y - _ram_path[-1].y) / (at.x - _ram_path[-1].x), (_ram_path[-1].y - _ram_path[-2].y) / (_ram_path[-1].x - _ram_path[-2].x)):
+		_ram_path[-1] = at
+	else:
+		_ram_path.append(at)
 
 
 ## 預兆：衝撞路線在地上亮起（紅＝會撞到你），越接近出發越亮、越往前延伸；終點有一道短停止線。
@@ -279,7 +295,13 @@ func _show_telegraph() -> void:
 	var t := 1.0 - clampf(_telegraph_left / maxf(0.01, data.telegraph_time), 0.0, 1.0)
 	var start := global_position.x + facing * data.body_size.x * 0.5
 	var end := _ram_end_x + facing * data.body_size.x * 0.5
-	telegraph_fx().ground(Vector2(start, global_position.y), Vector2(lerpf(start, end, minf(1.0, 0.35 + t)), global_position.y), 0.3 + 0.7 * t)
+	var lit := absf(end - start) * minf(1.0, 0.35 + t)
+	for i in range(1, _ram_path.size()):
+		var from := _ram_path[i - 1]
+		var left := lit - absf(from.x - start)
+		if left <= 0.0:
+			break
+		telegraph_fx().ground(from, from.lerp(_ram_path[i], minf(1.0, left / absf(_ram_path[i].x - from.x))), 0.3 + 0.7 * t)
 	telegraph_fx().glint(_eye_point(), t, Palette.WARNING)
 
 

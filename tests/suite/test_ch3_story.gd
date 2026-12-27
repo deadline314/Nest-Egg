@@ -51,11 +51,11 @@ func _test_pump_sump() -> void:
 		bridge = bridge and str(rows[29])[x] == "="
 	check(bridge, "the dry upper bridge still spans the whole pump room on row 29")
 	var sump := true
-	for x in range(40, 62):
+	for x in range(46, 56):   # 兩邊各六格是走得上來的斜坡（NE-706）
 		for y in range(36, 39):
 			sump = sump and str(rows[y])[x] != "#"
 		sump = sump and str(rows[39])[x] == "#"
-	check(sump and str(rows[36])[39] == "#" and str(rows[36])[62] == "#", "the sump is a three-row pit between dry floors (columns 40-61)")
+	check(sump and str(rows[36])[39] == "#" and str(rows[36])[62] == "#", "the sump is a three-row pit between dry floors, with a slope on each side (columns 40-61)")
 	var locker_x := -1
 	var badge_x := -1
 	var spares: Array[Vector2i] = []
