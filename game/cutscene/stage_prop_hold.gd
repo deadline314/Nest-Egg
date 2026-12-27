@@ -79,7 +79,7 @@ func setup(id: String, sprite: StageLayers._Sprite, actor: CutsceneActor, hand: 
 		_bound_material = sprite.material
 	if not in_place:  # in_place：東西還插在桶子裡，只是扶著它；搬到手的圖層會整支跳到桶子前面
 		sprite.z_as_relative = false
-		sprite.z_index = WorldLayers.stage_actor_z(actor.layer_slot) + actor.rig.held_draw_z(hand) + (2 if over_hand else 0)  # over_hand：從後面托著，東西蓋住手
+		sprite.z_index = WorldLayers.stage_actor_z(actor.layer_slot) + (actor.rig.hand_draw_z(hand) + 1 if over_hand else actor.rig.held_draw_z(hand))  # over_hand：從後面托著，東西蓋住手（捏著的拇指再蓋回來）
 	actor.keep_hand_with_body(hand)
 	return ""
 

@@ -2502,7 +2502,7 @@ func _update_hand_grips(input: RigInput) -> void:
 
 ## 握拳以外的握法（character.json 的 grip_shapes：名稱→貼圖、接觸點 offset、手腕最多彎幾度 bend），例如拿筷子、托碗。壞掉的那一種記警告後略過。
 func _load_grip_shapes(entry: Dictionary, shapes: Variant, textures: Dictionary, base_dir: String) -> void:
-	entry["shapes"] = {&"": {"grip_texture": entry["grip_texture"], "grip_pivot": entry["grip_pivot"], "grip_scale": entry["grip_scale"], "offset": entry["offset"], "bend": -1.0}}
+	entry["shapes"] = {&"": {"grip_texture": entry["grip_texture"], "grip_pivot": entry["grip_pivot"], "grip_scale": entry["grip_scale"], "offset": entry["offset"], "bend": -1.0, "over": null}}
 	entry["bend"] = -1.0
 	for shape_name: String in (shapes if shapes is Dictionary else {}):
 		var shape: Dictionary = shapes[shape_name] if shapes[shape_name] is Dictionary else {}
@@ -2513,7 +2513,12 @@ func _load_grip_shapes(entry: Dictionary, shapes: Variant, textures: Dictionary,
 			push_warning("[CharacterRig] %s/%s 的握法 %s 缺貼圖或接觸點，略過" % [skin_id, entry["bone"], shape_name])
 			continue
 		entry["shapes"][StringName(shape_name)] = {"grip_texture": LitTextures.load_texture(path, Vector2i(RigLibrary.vec2(def.get("size")))), "grip_pivot": RigLibrary.vec2(def.get("pivot")),
-			"grip_scale": Vector2.ONE * float(def.get("texture_scale", _texture_scale)), "offset": offset, "bend": deg_to_rad(clampf(float(shape.get("bend", 50.0)), 0.0, 90.0))}
+			"grip_scale": Vector2.ONE * float(def.get("texture_scale", _texture_scale)), "offset": offset, "bend": deg_to_rad(clampf(float(shape.get("bend", 50.0)), 0.0, 90.0)), "over": null}
+		# over：捏著東西時畫在東西前面的那一片（拇指），和握著的手同一個畫布
+		var over_def: Dictionary = textures.get(str(shape.get("over", "")), {})
+		var over_path := base_dir.path_join(str(over_def.get("file", "")))
+		if not over_def.is_empty() and ResourceLoader.exists(over_path):
+			entry["shapes"][StringName(shape_name)]["over"] = LitTextures.load_texture(over_path, Vector2i(RigLibrary.vec2(over_def.get("size"))))
 
 
 ## 手合起來時用哪一種握法（空字串＝握拳）。沒有這種握法時回傳 false，維持原本的。
@@ -2547,7 +2552,26 @@ func _set_hand_closed(entry: Dictionary, closed: bool) -> void:
 	sprite.offset = -entry["grip_pivot"] if closed else -entry["open_pivot"]
 	sprite.scale = entry["grip_scale"] if closed else entry["open_scale"]
 	entry["closed"] = closed
+	_show_over(sprite, entry.get("over") if closed else null)
 	sprite.reset_physics_interpolation()  # 兩張圖的大小不同：不從舊的大小補間過來，不然會閃一格巨大的手
+
+
+## 手指夾著東西：拇指那一片疊在東西前面，位置、大小、亮度都跟手一樣。
+func _show_over(hand: Sprite2D, texture: Texture2D) -> void:
+	var over := hand.get_node_or_null(^"Over") as Sprite2D
+	if over == null:
+		if texture == null:
+			return
+		over = Sprite2D.new()
+		over.name = "Over"
+		over.centered = false
+		over.z_index = 2
+		over.use_parent_material = true
+		hand.add_child(over)
+	over.visible = texture != null
+	over.texture = texture
+	over.offset = hand.offset
+	over.self_modulate = hand.self_modulate
 
 
 func _texture_glow_gain(value: Variant, tex_name: String) -> float:

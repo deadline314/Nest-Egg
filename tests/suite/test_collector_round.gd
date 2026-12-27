@@ -183,13 +183,13 @@ func _test_taking_the_list() -> void:
 			continue
 		seen += 1
 		var held: Dictionary = round._held["list"]
-		var grip := list.to_local(round._grip(held["who"], held["hand"]))
-		var paper := list.get_rect()
-		loose = maxf(loose, (grip - grip.clamp(paper.position, paper.end)).length() * list.global_scale.x)
-		if was != list.global_position:   # 機器忙的時候畫面更新一次會跨好幾格，除以跨過的格數
+		var wrist: Vector2 = CollectorRound.FINGERS[&"pinch"]["wrist"]
+		loose = maxf(loose, list.to_global(CollectorRound.PAPER_PIN - wrist).distance_to(round._grip(held["who"], held["hand"])))
+		var middle := list.to_global(CollectorRound.PAPER_MIDDLE - wrist)
+		if was != middle:   # 機器忙的時候畫面更新一次會跨好幾格，除以跨過的格數
 			if was.is_finite():
-				jump = maxf(jump, was.distance_to(list.global_position) / maxi(1, Engine.get_physics_frames() - moved))
-			was = list.global_position
+				jump = maxf(jump, was.distance_to(middle) / maxi(1, Engine.get_physics_frames() - moved))
+			was = middle
 			moved = Engine.get_physics_frames()
 		with_book = with_book and (round._items.has("ledger") or round._npc.contact_part(&"hand_back").get_meta(&"fingers", &"") == &"ledger_hand")
 		if round._time > 4.8 and round._time < 5.9:

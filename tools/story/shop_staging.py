@@ -45,7 +45,8 @@ SHOP_LEANING_UMBRELLA = {
 }
 SHOP_UMBRELLA_HANDLE = [47.5, 66.0]   # 彎柄下面直的那一段：拳頭上面看得到彎柄
 OLD_K_PALM = [92.0, 46.0]             # 老K手的圖上，手指彎起來握住東西的地方（他只有這一張手，手指本來就彎著）
-OLD_K_FINGERS = [112.0, 50.0]         # 指尖：夾一張紙
+PINCH = {"grip": True, "shape": "pinch"}      # 捏紙的手：食指和下面三指 → 紙 → 拇指（art_src/characters/pinch_hand/build.py）
+PAPERS = ("opening_receipt", "opening_ticket")
 UMBRELLA_PULL = 34.0                  # 順著傘的方向往上抽多遠，傘尖才離開桶口
 # 凜的本子：黑色硬皮、角被水泡過。拿在手上（closed）、翻開寫字（open）。
 RIN_NOTEBOOK = {
@@ -60,8 +61,8 @@ RIN_NOTEBOOK_GRIP = [60.0, 64.0]   # 拇指壓在書溝下緣：手只擋住底�
 RIN_RECEIPT_GRIP, K_RECEIPT_GRIP = [80.0, 60.0], [16.0, 60.0]
 RIN_TICKET_GRIP, K_TICKET_GRIP = [330.0, 250.0], [50.0, 250.0]
 BOOT_GRIP = [20.0, 60.0]
-INNER_POCKET = (-8.0, -69.0)           # 外套內袋：用遠側的手掏，紙從身體後面出來，不會憑空出現在半空
-PAPER_UP = (-20.0, -86.0)              # 凜把紙拿在胸前：上臂貼著身體、手肘彎著；要給人才往前遞
+INNER_POCKET = (-12.0, -69.0)           # 外套內袋：用遠側的手掏，紙從身體後面出來，不會憑空出現在半空
+PAPER_UP = (-31.0, -84.0)              # 凜把紙拿在胸前：上臂貼著身體、手肘彎著；要給人才往前遞
 
 
 def _in_hand(ident, path, scale, width, **extra):
@@ -270,7 +271,7 @@ def put_away_notebook(x):
 
 
 K_NEAR_X, RIN_NEAR_X = 256, 311        # 隔著櫃台右端，伸手遞得到東西
-HANDOVER = (289.0, 208.0)              # 兩個人的手在櫃台右端上方碰到的地方
+HANDOVER = (286.0, 208.0)              # 兩個人的手在櫃台右端上方碰到的地方
 K_READS = (17.0, -76.0)                # 老K把紙收回自己胸前、桌燈上面，手肘彎著（相對他站的地方）
 K_POCKET = (5.0, -54.0)                 # 大衣側邊的口袋：手往下放，手肘不會翹到背後
 # 換電池：凜坐在櫃台後面的凳子上，老K站在旁邊修她的鞋子。櫃台擋住她沒穿鞋的腳。
@@ -290,12 +291,13 @@ def _by(x, point):
 def _bring_out(who, prop, grip, at, time=0.35, hand="front"):
     """東西從 at 這個位置拿到手上（口袋裡掏出來，或一開場就已經拿著：time=0）。"""
     s = OPENING_PROPS[prop]["scale"]
-    fist = {"grip": True} if who == "rin" else {}   # 凜的手張開和握住是兩張圖；老K只有一張，手指本來就彎著
+    pinched = prop in PAPERS and hand == "back"
+    fist = PINCH if pinched else {"grip": True} if who == "rin" else {}   # 凜的手張開和握住是兩張圖；老K只有一張，手指本來就彎著
     return [
         {"do": "prop_move", "id": prop, "to": [round(at[0] - grip[0] * s, 2), round(at[1] - grip[1] * s, 2)], "time": 0},
         _reach(who, at, hand=hand, time=time) | fist,
         _reach(who, grip, hand=hand, prop=prop, time=time / 2) | fist,
-        {"do": "prop_hold", "id": prop, "actor": who, "hand": hand, "point": grip, "follow_rotation": False},
+        {"do": "prop_hold", "id": prop, "actor": who, "hand": hand, "point": grip, "follow_rotation": False} | ({"over_hand": True} if pinched else {}),
         _show(prop),
     ]
 
@@ -303,15 +305,16 @@ def _bring_out(who, prop, grip, at, time=0.35, hand="front"):
 def _put_away(who, prop, at, hand="front"):
     into = [_reach(who, at, hand=hand, time=0.45)]
     if who == "k":   # 紙跟著手指轉向下，塞進口袋
-        into = [{"do": "prop_move", "id": prop, "angle": 1.3, "time": 0.4, "wait": False}, _k_holds(into[0] | {"angle": 1.2}, OLD_K_FINGERS)]
+        into = [{"do": "prop_move", "id": prop, "angle": 1.3, "time": 0.4, "wait": False}, into[0] | {"angle": 1.2}]
     return [*into, _show(prop, False), {"do": "prop_release", "id": prop}, _release(who, hand=hand, time=0.3)]
 
 
 def _take_from_rin(prop, grip):
     return [
-        _k_holds(_reach("k", grip, prop=prop, time=0.45), OLD_K_FINGERS),
+        _reach("k", grip, prop=prop, time=0.45) | PINCH,
+        {"do": "wait", "time": 0.15},      # 兩個人各捏一邊，停一下凜才放手
         {"do": "prop_release", "id": prop},
-        {"do": "prop_hold", "id": prop, "actor": "k", "hand": "front", "point": grip, "follow_rotation": False},
+        {"do": "prop_hold", "id": prop, "actor": "k", "hand": "front", "point": grip, "follow_rotation": False, "over_hand": True},
         dict(_release("rin", hand="back", time=0.3), wait=False),
     ]
 
@@ -339,12 +342,12 @@ def opening_counter(say, wait):
         _reach("rin", HANDOVER, hand="back", time=0.4),   # 他走到面前才遞過去
         *_take_from_rin("opening_receipt", K_RECEIPT_GRIP),
         {"do": "pose", "id": "k", "pose": "read", "pose_reason": "低頭看收據，上身靠近桌燈。", "pose_support": "雙腳踩著店裡的地板。"},
-        _k_holds(_reach("k", _by(K_NEAR_X, K_READS), time=0.55), OLD_K_FINGERS),   # 收回胸前、湊到燈邊看：他怕是她的
+        _reach("k", _by(K_NEAR_X, K_READS), time=0.55),   # 收回胸前、湊到燈邊看：他怕是她的
         wait(0.9),
         say("old_k", "這張收據是誰的？"),
         say("rin", "麵攤那邊撿的。有個送件的摔死了，剛剛才回來，已經在吃麵了。"),
         {"do": "pose", "id": "k", "pose": "idle"},   # 看完了，抬頭
-        _k_holds(_reach("k", _by(K_NEAR_X, (K_READS[0] - 2.0, K_READS[1] + 8.0)), time=0.5), OLD_K_FINGERS),
+        _reach("k", _by(K_NEAR_X, (K_READS[0] - 2.0, K_READS[1] + 8.0)), time=0.5),
         wait(0.4),
         say("old_k", "喔。我看到收據，還以為是妳的。"),
         say("rin", "付款人那格是空的，機器沒墨水了吧。你要的話拿去，背面還可以寫字。"),

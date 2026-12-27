@@ -10420,7 +10420,7 @@
      "do": "prop_move",
      "id": "opening_receipt",
      "to": [
-      43.6,
+      39.6,
       215.2
      ],
      "time": 0
@@ -10430,13 +10430,14 @@
      "id": "rin",
      "hand": "back",
      "to": [
-      54.0,
+      50.0,
       223.0
      ],
      "time": 0.35,
      "wait": true,
      "angle": 0.0,
-     "grip": true
+     "grip": true,
+     "shape": "pinch"
     },
     {
      "do": "reach",
@@ -10451,7 +10452,8 @@
      "angle": 0.0,
      "space": "prop",
      "prop": "opening_receipt",
-     "grip": true
+     "grip": true,
+     "shape": "pinch"
     },
     {
      "do": "prop_hold",
@@ -10462,7 +10464,8 @@
       80.0,
       60.0
      ],
-     "follow_rotation": false
+     "follow_rotation": false,
+     "over_hand": true
     },
     {
      "do": "prop_visible",
@@ -10474,8 +10477,8 @@
      "id": "rin",
      "hand": "back",
      "to": [
-      42.0,
-      206.0
+      31.0,
+      208.0
      ],
      "time": 0.4,
      "wait": true,
@@ -13718,7 +13721,7 @@
      "do": "prop_move",
      "id": "opening_receipt",
      "to": [
-      292.6,
+      288.6,
       215.2
      ],
      "time": 0
@@ -13728,13 +13731,14 @@
      "id": "rin",
      "hand": "back",
      "to": [
-      303.0,
+      299.0,
       223.0
      ],
      "time": 0.35,
      "wait": true,
      "angle": 0.0,
-     "grip": true
+     "grip": true,
+     "shape": "pinch"
     },
     {
      "do": "reach",
@@ -13749,7 +13753,8 @@
      "angle": 0.0,
      "space": "prop",
      "prop": "opening_receipt",
-     "grip": true
+     "grip": true,
+     "shape": "pinch"
     },
     {
      "do": "prop_hold",
@@ -13760,7 +13765,8 @@
       80.0,
       60.0
      ],
-     "follow_rotation": false
+     "follow_rotation": false,
+     "over_hand": true
     },
     {
      "do": "prop_visible",
@@ -13772,8 +13778,8 @@
      "id": "rin",
      "hand": "back",
      "to": [
-      291.0,
-      206.0
+      280.0,
+      208.0
      ],
      "time": 0.4,
      "wait": true,
@@ -13807,7 +13813,7 @@
      "id": "rin",
      "hand": "back",
      "to": [
-      289.0,
+      286.0,
       208.0
      ],
      "time": 0.4,
@@ -13827,10 +13833,12 @@
      "angle": 0.0,
      "space": "prop",
      "prop": "opening_receipt",
-     "contact": [
-      112.0,
-      50.0
-     ]
+     "grip": true,
+     "shape": "pinch"
+    },
+    {
+     "do": "wait",
+     "time": 0.15
     },
     {
      "do": "prop_release",
@@ -13845,7 +13853,8 @@
       16.0,
       60.0
      ],
-     "follow_rotation": false
+     "follow_rotation": false,
+     "over_hand": true
     },
     {
      "do": "reach",
@@ -13872,11 +13881,7 @@
      ],
      "time": 0.55,
      "wait": true,
-     "angle": 0.0,
-     "contact": [
-      112.0,
-      50.0
-     ]
+     "angle": 0.0
     },
     {
      "do": "wait",
@@ -13912,11 +13917,7 @@
      ],
      "time": 0.5,
      "wait": true,
-     "angle": 0.0,
-     "contact": [
-      112.0,
-      50.0
-     ]
+     "angle": 0.0
     },
     {
      "do": "wait",
@@ -13961,11 +13962,7 @@
      ],
      "time": 0.45,
      "wait": true,
-     "angle": 1.2,
-     "contact": [
-      112.0,
-      50.0
-     ]
+     "angle": 1.2
     },
     {
      "do": "prop_visible",
@@ -13988,7 +13985,7 @@
      "do": "prop_move",
      "id": "opening_ticket",
      "to": [
-      293.1,
+      289.1,
       215.5
      ],
      "time": 0
@@ -13998,13 +13995,14 @@
      "id": "rin",
      "hand": "back",
      "to": [
-      303.0,
+      299.0,
       223.0
      ],
      "time": 0.35,
      "wait": true,
      "angle": 0.0,
-     "grip": true
+     "grip": true,
+     "shape": "pinch"
     },
     {
      "do": "reach",
@@ -14019,7 +14017,8 @@
      "angle": 0.0,
      "space": "prop",
      "prop": "opening_ticket",
-     "grip": true
+     "grip": true,
+     "shape": "pinch"
     },
     {
      "do": "prop_hold",
@@ -14030,7 +14029,8 @@
       330.0,
       250.0
      ],
-     "follow_rotation": false
+     "follow_rotation": false,
+     "over_hand": true
     },
     {
      "do": "prop_visible",
@@ -14042,8 +14042,8 @@
      "id": "rin",
      "hand": "back",
      "to": [
-      291.0,
-      206.0
+      280.0,
+      208.0
      ],
      "time": 0.4,
      "wait": true,
@@ -14154,8 +14154,8 @@
      "do": "prop_move",
      "id": "opening_ticket",
      "to": [
-      281.1,
-      198.5
+      270.1,
+      200.5
      ],
      "time": 0
     },
@@ -14164,13 +14164,14 @@
      "id": "rin",
      "hand": "back",
      "to": [
-      291.0,
-      206.0
+      280.0,
+      208.0
      ],
      "time": 0,
      "wait": true,
      "angle": 0.0,
-     "grip": true
+     "grip": true,
+     "shape": "pinch"
     },
     {
      "do": "reach",
@@ -14185,7 +14186,8 @@
      "angle": 0.0,
      "space": "prop",
      "prop": "opening_ticket",
-     "grip": true
+     "grip": true,
+     "shape": "pinch"
     },
     {
      "do": "prop_hold",
@@ -14196,7 +14198,8 @@
       330.0,
       250.0
      ],
-     "follow_rotation": false
+     "follow_rotation": false,
+     "over_hand": true
     },
     {
      "do": "prop_visible",
@@ -14222,7 +14225,7 @@
      "id": "rin",
      "hand": "back",
      "to": [
-      303.0,
+      299.0,
       223.0
      ],
      "time": 0.45,
@@ -14313,8 +14316,8 @@
      "do": "prop_move",
      "id": "opening_ticket",
      "to": [
-      281.1,
-      198.5
+      270.1,
+      200.5
      ],
      "time": 0
     },
@@ -14323,13 +14326,14 @@
      "id": "rin",
      "hand": "back",
      "to": [
-      291.0,
-      206.0
+      280.0,
+      208.0
      ],
      "time": 0,
      "wait": true,
      "angle": 0.0,
-     "grip": true
+     "grip": true,
+     "shape": "pinch"
     },
     {
      "do": "reach",
@@ -14344,7 +14348,8 @@
      "angle": 0.0,
      "space": "prop",
      "prop": "opening_ticket",
-     "grip": true
+     "grip": true,
+     "shape": "pinch"
     },
     {
      "do": "prop_hold",
@@ -14355,7 +14360,8 @@
       330.0,
       250.0
      ],
-     "follow_rotation": false
+     "follow_rotation": false,
+     "over_hand": true
     },
     {
      "do": "prop_visible",
@@ -14381,7 +14387,7 @@
      "id": "rin",
      "hand": "back",
      "to": [
-      289.0,
+      286.0,
       208.0
      ],
      "time": 0.4,
@@ -14401,10 +14407,12 @@
      "angle": 0.0,
      "space": "prop",
      "prop": "opening_ticket",
-     "contact": [
-      112.0,
-      50.0
-     ]
+     "grip": true,
+     "shape": "pinch"
+    },
+    {
+     "do": "wait",
+     "time": 0.15
     },
     {
      "do": "prop_release",
@@ -14419,7 +14427,8 @@
       50.0,
       250.0
      ],
-     "follow_rotation": false
+     "follow_rotation": false,
+     "over_hand": true
     },
     {
      "do": "reach",
@@ -14446,11 +14455,7 @@
      ],
      "time": 0.45,
      "wait": true,
-     "angle": 1.2,
-     "contact": [
-      112.0,
-      50.0
-     ]
+     "angle": 1.2
     },
     {
      "do": "prop_visible",
@@ -14536,8 +14541,8 @@
      "do": "prop_move",
      "id": "opening_ticket",
      "to": [
-      281.1,
-      198.5
+      270.1,
+      200.5
      ],
      "time": 0
     },
@@ -14546,13 +14551,14 @@
      "id": "rin",
      "hand": "back",
      "to": [
-      291.0,
-      206.0
+      280.0,
+      208.0
      ],
      "time": 0,
      "wait": true,
      "angle": 0.0,
-     "grip": true
+     "grip": true,
+     "shape": "pinch"
     },
     {
      "do": "reach",
@@ -14567,7 +14573,8 @@
      "angle": 0.0,
      "space": "prop",
      "prop": "opening_ticket",
-     "grip": true
+     "grip": true,
+     "shape": "pinch"
     },
     {
      "do": "prop_hold",
@@ -14578,7 +14585,8 @@
       330.0,
       250.0
      ],
-     "follow_rotation": false
+     "follow_rotation": false,
+     "over_hand": true
     },
     {
      "do": "prop_visible",
@@ -14612,7 +14620,7 @@
      "id": "rin",
      "hand": "back",
      "to": [
-      303.0,
+      299.0,
       223.0
      ],
      "time": 0.45,

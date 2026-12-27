@@ -106,7 +106,7 @@ static func run(s: TestSuite) -> void:
 ## 張著手伸過去，碰到才合；拿著移動不鬆；開始收手才張開。合起來那一格手腕不能跳。
 static func _grip_timing_checks(s: Variant, actor: CutsceneActor, hand: StringName, wrist: Node2D, at: Vector2, label: String) -> void:
 	var fist := func() -> bool:
-		return actor.rig.hand_grip_offset(StringName(wrist.name)) != Vector2.ZERO
+		return actor.rig.pose_snapshot()["hands"][String(wrist.name)]
 	var early := false
 	actor.set_hand_target({"hand": String(hand), "to": [at.x - 4.0, at.y - 4.0], "time": 0.1, "grip": true, "via": true})
 	for frame in 12:
