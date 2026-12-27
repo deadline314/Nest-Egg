@@ -86,7 +86,7 @@ func _click(lamp: Lamp) -> void:
 	var player := get_tree().get_first_node_in_group(&"player") as Node2D
 	var away := player.global_position.distance_to(lamp.global_position) if player != null else INF
 	if away < HEAR and not lamp.dead and not lamp.shot_out:
-		Sfx.play(&"switch", -8.0 - 10.0 * away / HEAR, 0.06)
+		Sfx.play(&"lamp_wake", -8.0 - 10.0 * away / HEAR, 0.06)
 
 
 func _show() -> void:

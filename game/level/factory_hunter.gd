@@ -223,7 +223,7 @@ func _search(delta: float) -> void:
 			_still = 0.0
 			_stare = 0.0
 			_go(State.LOCK)
-			Sfx.play(&"gate_scan_aim", -4.0)
+			Sfx.play(&"arm_notice", -4.0)
 			return
 		seen = body
 	if seen != null:
@@ -250,7 +250,7 @@ func _lock(delta: float) -> void:
 	elif _time >= WARN:
 		_mark = _chest(_target)
 		_go(State.STRIKE)
-		Sfx.play(&"gate_bar_down", -2.0)
+		Sfx.play(&"arm_drop", -2.0)
 
 
 func _strike(delta: float) -> void:
@@ -259,13 +259,13 @@ func _strike(delta: float) -> void:
 		return
 	var off := (_chest(_target) - claw).abs() if is_instance_valid(_target) and _can_hold(_target) else Vector2.INF
 	if off.x > CATCH.x or off.y > CATCH.y:
-		Sfx.play(&"gate_clamp_shut", -8.0, 0.1)
+		Sfx.play(&"arm_miss", -4.0, 0.1)
 		Fx.dust(Vector2(claw.x, _ground(claw.x)), 4, 50.0)
 		_go(State.BACK)
 		return
 	held = _target
 	_grip = held.global_position.y - claw.y
-	Sfx.play(&"gate_clamp_shut", -1.0)
+	Sfx.play(&"arm_grab", -1.0)
 	Fx.sparks(claw, Palette.WHITE, 5, 90.0, 0.2, Vector2.UP)
 	_go(State.LIFT)
 	if held is Player:
@@ -350,7 +350,7 @@ func _hang(delta: float) -> void:
 	if claw == park and _step.disabled:
 		_step.set_deferred(&"disabled", false)
 		_step.position = park + Vector2(FactoryArms.FORE * SIZE * 0.5, 3.0)
-		Sfx.play(&"gate_clamp_shut", -6.0, 0.1)
+		Sfx.play(&"arm_miss", -8.0, 0.1)
 	if fmod(_time, 1.3) < delta:
 		Fx.sparks(_elbow(), SEEK_LIGHT, 3, 60.0, 0.25, Vector2.DOWN)
 
@@ -365,7 +365,7 @@ func _break() -> void:
 	_hose.enabled = false
 	Fx.sparks(_hose.position, SEEK_LIGHT, 10, 130.0, 0.35, Vector2.DOWN)
 	Fx.smoke(_hose.position, 4, 8.0, 0.7, 12.0, Color(0.3, 0.3, 0.32, 0.5))
-	Sfx.play(&"gate_bar_up", -2.0)
+	Sfx.play(&"arm_break", -2.0)
 
 
 func _wants_out() -> bool:

@@ -14,7 +14,7 @@ creature_states = {
 "recover": "drift"
 }
 attack_category = &"beam"
-hit_material = &"glass"
+hit_material = &"gel"
 relaxed_states = PackedStringArray("idle")
 body_size = Vector2(28, 20)
 color = Color(0.7, 0.3, 0.85, 1.0)

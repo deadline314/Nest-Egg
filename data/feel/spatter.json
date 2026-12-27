@@ -6,7 +6,7 @@
   "oil": {"color": "#2a231c", "dry": "#141210", "shine": "#a39a8c", "size": 1.35, "gore": false, "stays": 11.0, "stick": 1.0},
   "gel": {"color": "#7fa9b5", "dry": "#4c6670", "shine": "#d5e8ec", "gore": false, "stays": 5.0, "stick": 0.4}
  },
- "by_material": {"flesh": "blood", "armor": "blood", "cloth": "blood", "metal": "oil", "machine": "oil", "glass": "gel", "wood": "", "energy": ""},
+ "by_material": {"flesh": "blood", "armor": "blood", "cloth": "blood", "metal": "oil", "machine": "oil", "glass": "gel", "gel": "gel", "wood": "", "energy": ""},
  "enemies": {
   "mortar": "blood",
   "warden": "oil",

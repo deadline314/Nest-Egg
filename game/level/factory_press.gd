@@ -61,7 +61,7 @@ func _physics_process(delta: float) -> void:
 	if _time < FALL_TIME:
 		_at = lerpf(RAISED, DOWN, pow(maxf(0.0, _time) / FALL_TIME, 2.0))
 		if before < 0.0 and _time >= 0.0:
-			Sfx.play(&"gate_bar_down", 0.0)
+			Sfx.play(&"press_drop", -2.0)
 		if is_instance_valid(_under) and not _under.is_dying():
 			_under.hang(true)
 			_under.global_position = _under.global_position.move_toward(middle, 240.0 * delta)
@@ -77,8 +77,7 @@ func _physics_process(delta: float) -> void:
 
 
 func _hit() -> void:
-	Sfx.play_named(&"melee_maul_hit_heavy", 0.0, 0.62)
-	Sfx.play(&"gate_clamp_shut", 0.0)
+	Sfx.play(&"press_hit", 0.0)
 	var at := middle - Vector2(0.0, 6.0)
 	Fx.sparks(at, Palette.WHITE, 12, 170.0, 0.3, Vector2.UP)
 	for side: float in [-1.0, 1.0]:

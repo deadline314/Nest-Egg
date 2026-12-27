@@ -146,7 +146,7 @@ func use(player: Player) -> void:
 
 
 func _refuse() -> void:
-	Sfx.play(&"shutter_slip" if _lock != null else &"door_locked", -7.0, 0.06)
+	Sfx.play(&"shutter_chained" if _lock != null else &"shutter_held", -7.0, 0.04)
 	EventBus.world_noise.emit(global_position + _opening.get_center(), LOCKED_NOISE)
 	_prompt.answer(_text("padlock" if _lock != null else "inside"), ANSWER_SECONDS)
 

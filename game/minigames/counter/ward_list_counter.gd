@@ -25,7 +25,9 @@ const DEPTH := 1.5
 ## 一格一格數塗過了沒有；字的範圍裡塗了這麼多就讀得到。
 const CELL_SIZE := 5.0
 const READ_AT := 0.7
-const SCRATCH_EVERY := 30.0
+## 塗多快（每秒幾像素）聲音到頂；停下來或筆提起來就沒有聲音。
+const RUB_FAST := 620.0
+const RUB_DB := -3.0
 const LIFTED := 0.16
 
 ## 每一格讀到了沒有。
@@ -39,6 +41,8 @@ var _cells: Dictionary[Vector2i, bool] = {}
 var _needs: Array[Array] = []
 var _tip := Vector2.INF
 var _travel := 0.0
+var _rub := 0.0          ## 現在塗得多快：0 停著，1 最快
+var _scratch: AudioStreamPlayer
 var _idle := 0.0
 
 signal _uncovered
@@ -54,6 +58,8 @@ func _build_counter() -> void:
 		var size := top.get_size()
 		_sheet_of(top, Rect2(Vector2.ZERO, size), Rect2(0.0, COUNTER_TOP, VIEW.x, VIEW.y - COUNTER_TOP + 4.0))
 		_sheet_of(top, Rect2(0.0, size.y - 12.0, size.x, 6.0), Rect2(0.0, VIEW.y + 3.0, VIEW.x, TALK_RAISE + 20.0))
+	_scratch = _scratch_loop()
+	add_child(_scratch)
 	_board = Node2D.new()
 	_board.position = BOARD_AT
 	var art := _art(ART + "ward_list.png")
@@ -79,6 +85,20 @@ func _build_counter() -> void:
 	rubbing.set_shader_parameter(&"size", _paper.size)
 	sheet.material = rubbing
 	_board.add_child(sheet)
+
+
+func _scratch_loop() -> AudioStreamPlayer:
+	var player := AudioStreamPlayer.new()
+	player.bus = Sfx.BUS
+	var variants := Sfx.bank().variants(&"pencil_rub")
+	if variants.is_empty():
+		AudioData.report("ward_list_rub", "[WardListCounter] 音效庫沒有「pencil_rub」，塗的時候沒有聲音")
+		return player
+	player.stream = variants[0]
+	if &"loop" in player.stream:
+		player.stream = player.stream.duplicate()
+		player.stream.set(&"loop", true)
+	return player
 
 
 func _add_board(art: Texture2D, off: Vector2, tint: Color) -> void:
@@ -186,6 +206,7 @@ func _take_list() -> void:
 # ---------------------------------------------------------------------------
 
 func _process(delta: float) -> void:
+	_hear_rubbing(delta)
 	if not pressing or _blocked():
 		return
 	_move_hand(delta)
@@ -224,9 +245,22 @@ func rub_to(at: Vector2) -> void:
 			_marks.lay(_tip, DEPTH * STEP / swept)
 			_cover(_tip)
 			_travel += STEP
-	if _travel >= SCRATCH_EVERY:
-		_travel = 0.0
-		Sfx.play(&"felt_slide", -17.0, 0.05, 0, 1.7)
+
+
+## 筆芯磨紙的聲音跟著手的快慢：快就響一點、亮一點，慢就小聲而悶。
+func _hear_rubbing(delta: float) -> void:
+	var speed := clampf(_travel / maxf(delta, 0.001) / RUB_FAST, 0.0, 1.0)
+	_travel = 0.0
+	_rub = lerpf(_rub, speed, 1.0 - exp(-20.0 * delta))
+	if _scratch.stream == null:
+		return
+	if _rub < 0.02:
+		_scratch.stop()
+		return
+	_scratch.volume_db = RUB_DB + Sfx.bank().volume_db(&"pencil_rub") + linear_to_db(sqrt(_rub))
+	_scratch.pitch_scale = lerpf(0.82, 1.16, _rub)
+	if not _scratch.playing:
+		_scratch.play(randf() * _scratch.stream.get_length())
 
 
 func _cover(at: Vector2) -> void:

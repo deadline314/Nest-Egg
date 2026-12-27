@@ -139,10 +139,12 @@ func _pounce_enter() -> void:
 		contact.source_id = &"shock_hound_pounce"
 	velocity = Vector2(_lunge_dir * data.ability_speed, -LEAP_VELOCITY)
 	Fx.dust(global_position, 4, 40.0)
-	Sfx.play(&"zap", -6.0, 0.1)
+	Sfx.play(&"hound_leap", -6.0, 0.06)
 
 
 func _pounce_exit() -> void:
+	if is_on_floor():
+		Sfx.play(&"hound_land", -8.0, 0.06)
 	if contact != null:
 		contact.damage = data.contact_damage
 		contact.source_id = data.contact_source_id

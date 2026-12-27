@@ -162,7 +162,7 @@
       "sounds": {
         "open": "door_steel_open",
         "close": "door_steel_close",
-        "locked": "door_locked"
+        "locked": "door_locked_steel"
       },
       "handle": [
         0.8,
@@ -187,7 +187,7 @@
       "sounds": {
         "open": "door_steel_open",
         "close": "door_steel_close",
-        "locked": "door_locked"
+        "locked": "door_locked_steel"
       },
       "handle": [
         0.8,
@@ -212,7 +212,7 @@
       "sounds": {
         "open": "door_wood_open",
         "close": "door_wood_close",
-        "locked": "door_locked"
+        "locked": "door_locked_wood"
       },
       "handle": [
         0.9,
@@ -241,7 +241,7 @@
       "sounds": {
         "open": "door_slide",
         "close": "door_slide",
-        "locked": "door_locked"
+        "locked": "door_locked_slide"
       }
     },
     "office": {
@@ -262,7 +262,7 @@
       "sounds": {
         "open": "door_slide",
         "close": "door_slide",
-        "locked": "door_locked"
+        "locked": "door_locked_slide"
       },
       "handle": [
         0.15,
@@ -291,7 +291,7 @@
       "sounds": {
         "open": "door_steel_open",
         "close": "door_steel_close",
-        "locked": "door_locked"
+        "locked": "door_locked_steel"
       }
     },
     "window_in": {
@@ -315,7 +315,7 @@
       "sounds": {
         "open": "door_wood_open",
         "close": "door_wood_close",
-        "locked": "door_locked"
+        "locked": "door_locked_window"
       }
     },
     "window_out": {
@@ -339,7 +339,7 @@
       "sounds": {
         "open": "door_wood_open",
         "close": "door_wood_close",
-        "locked": "door_locked"
+        "locked": "door_locked_window"
       }
     },
     "lift": {
@@ -361,7 +361,7 @@
       "sounds": {
         "open": "door_slide",
         "close": "door_slide",
-        "locked": "door_locked"
+        "locked": "door_locked_lift"
       },
       "button": [
         0.945,
@@ -377,7 +377,7 @@
       "sounds": {
         "open": "door_slide",
         "close": "door_steel_close",
-        "locked": "door_locked"
+        "locked": "door_locked_lift"
       },
       "lamp": [
         0.5,
@@ -422,7 +422,7 @@
       "sounds": {
         "open": "door_steel_open",
         "close": "door_steel_close",
-        "locked": "door_locked"
+        "locked": "door_locked_bars"
       },
       "handle": [
         0.88,
@@ -453,7 +453,7 @@
       "sounds": {
         "open": "door_steel_open",
         "close": "door_steel_close",
-        "locked": "door_locked"
+        "locked": "door_locked_bars"
       },
       "handle": [
         0.88,
@@ -466,7 +466,7 @@
       "sounds": {
         "open": "door_steel_open",
         "close": "door_steel_close",
-        "locked": "door_locked"
+        "locked": "door_locked_hatch"
       }
     },
     "shaft_ladder": {
@@ -476,7 +476,7 @@
       "sounds": {
         "open": "door_steel_open",
         "close": "door_steel_close",
-        "locked": "door_locked"
+        "locked": "door_locked_hatch"
       }
     },
     "lane": {
@@ -499,7 +499,7 @@
       "sounds": {
         "open": "door_steel_open",
         "close": "door_steel_close",
-        "locked": "door_locked"
+        "locked": "door_locked_bars"
       },
       "handle": [
         0.88,
@@ -516,7 +516,7 @@
       "sounds": {
         "open": "door_steel_open",
         "close": "door_steel_close",
-        "locked": "door_locked"
+        "locked": "door_locked_hatch"
       }
     },
     "bridge_ladder": {
@@ -529,7 +529,7 @@
       "sounds": {
         "open": "door_steel_open",
         "close": "door_steel_close",
-        "locked": "door_locked"
+        "locked": "door_locked_hatch"
       }
     },
     "studio": {
@@ -541,7 +541,7 @@
       "sounds": {
         "open": "door_steel_open",
         "close": "door_steel_close",
-        "locked": "door_locked"
+        "locked": "door_locked_steel"
       },
       "cut": true,
       "motion": "swing",
@@ -581,7 +581,7 @@
       "sounds": {
         "open": "door_slide",
         "close": "door_slide",
-        "locked": "door_locked"
+        "locked": "door_locked_bars"
       },
       "handle": [
         0.88,
@@ -612,7 +612,7 @@
       "sounds": {
         "open": "door_slide",
         "close": "door_slide",
-        "locked": "door_locked"
+        "locked": "door_locked_bars"
       },
       "handle": [
         0.88,
@@ -632,7 +632,7 @@
       "sounds": {
         "open": "door_steel_open",
         "close": "door_steel_close",
-        "locked": "door_locked"
+        "locked": "door_locked_steel"
       },
       "opening": [
         0.4408,
@@ -663,7 +663,7 @@
       "sounds": {
         "open": "door_steel_open",
         "close": "door_steel_close",
-        "locked": "door_locked"
+        "locked": "door_locked_tin"
       }
     },
     "siding_stairs": {
@@ -688,7 +688,7 @@
       "sounds": {
         "open": "door_steel_open",
         "close": "door_steel_close",
-        "locked": "door_locked"
+        "locked": "door_locked_tin"
       },
       "inside": "res://art/environment/scene_props/door_parts/door_parts__stairs_up.png"
     },
@@ -714,7 +714,7 @@
       "sounds": {
         "open": "door_wood_open",
         "close": "door_wood_close",
-        "locked": "door_locked"
+        "locked": "door_locked_steel"
       },
       "handle": [
         0.9,
@@ -744,7 +744,7 @@
       "sounds": {
         "open": "door_wood_open",
         "close": "door_wood_close",
-        "locked": "door_locked"
+        "locked": "door_locked_steel"
       },
       "handle": [
         0.9,
@@ -774,7 +774,7 @@
       "sounds": {
         "open": "door_wood_open",
         "close": "door_wood_close",
-        "locked": "door_locked"
+        "locked": "door_locked_steel"
       },
       "handle": [
         0.9,
@@ -795,11 +795,11 @@
   },
   "gate_sounds": {
     "shutter": {
-      "move": "shutter_roll"
+      "move": "shutter_roll", "locked": "shutter_held"
     },
     "bulkhead": {
       "move": "gate",
-      "latch": "latch_bolt"
+      "latch": "latch_bolt", "locked": "door_locked_steel"
     }
   },
   "props": {

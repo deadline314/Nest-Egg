@@ -258,7 +258,7 @@ func _on_mechanism_toggled(channel: StringName, active: bool) -> void:
 	if channel != data.shut_channel or active == _shut:
 		return
 	_shut = active
-	Sfx.play(DoorLooks.sound(_look.get("sounds", {}), "locked", &"switch"), -8.0, 0.08)
+	Sfx.play(&"latch_bolt", -8.0, 0.08)
 
 
 ## 嘗試使用：可通行就發出 used，否則顯示鎖住的提示。回傳是否通行。

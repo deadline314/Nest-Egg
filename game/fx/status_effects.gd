@@ -16,7 +16,7 @@ const TINGLE := 0.3
 const FADE := 1.0
 ## 身上的火多大：看得到人在做什麼。
 const FLAME := 0.45
-const MACHINE_MATERIALS: Array[StringName] = [&"metal", &"glass"]
+const MACHINE_MATERIALS: Array[StringName] = [&"metal", &"glass", &"gel"]
 
 ## 不會停下來（頭目）。
 var steady := false

@@ -85,8 +85,23 @@ func _test_rubbing() -> void:
 			y += 3.0
 		check(screen.read_rows[row] == 1, "row %d can be read once it is rubbed" % row)
 	check(done[0], "all four rows can be read and the pencil goes down")
+	screen._travel = 0.0
+	_scratch_for(screen, 60.0)
+	var slow := Vector2(screen._scratch.volume_db, screen._scratch.pitch_scale)
+	check(screen._scratch.playing, "a pencil on paper can be heard")
+	_scratch_for(screen, 600.0)
+	check(screen._scratch.volume_db > slow.x + 3.0 and screen._scratch.pitch_scale > slow.y, "rubbing faster is louder and brighter")
+	_scratch_for(screen, 0.0)
+	check(not screen._scratch.playing, "a pencil that stops makes no sound")
 	screen.queue_free()
 	await physics_frames(2)
+
+
+## 用這個速度（每秒幾像素）塗半秒。
+func _scratch_for(screen: WardListCounter, speed: float) -> void:
+	for i in 30:
+		screen._travel = speed / 60.0
+		screen._hear_rubbing(1.0 / 60.0)
 
 
 func _test_bench() -> void:

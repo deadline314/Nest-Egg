@@ -177,7 +177,7 @@ func _is_low() -> bool:
 
 func _on_flag(flag: StringName, _value: Variant) -> void:
 	if flag == StringName(_spec["flag"]) and not _filming and _is_low():
-		Sfx.play(&"power_up", -6.0)
+		Sfx.play(&"pump_start", -6.0)
 
 
 ## 有水的左右範圍：水位低的時候兩邊的斜坡露出來。
@@ -342,7 +342,7 @@ func surge() -> void:
 	_warning = float(_spec["surge"]["warn" if surface_y() > lerpf(_water.brim, _water.floor_y, 0.5) else "warn_full"])
 	_arc_in = 0.0
 	_from = _nearest_cable()
-	Sfx.play(&"arc_discharge", -6.0)
+	Sfx.play(&"pump_charge", -6.0)
 
 
 ## 帶電的東西掉進水裡（巡檢器拖著的探頭）：不走電纜，水面直接開始閃；兩邊的開關箱一起跳掉。
@@ -382,12 +382,12 @@ func _run_surge(delta: float) -> void:
 	var trip := live + float(spec["live"])
 	if before < warn and _surge >= warn:
 		_pool.warn()
-		Sfx.play(&"zap", -10.0, 0.1)
+		Sfx.play(&"pump_warn", -8.0)
 	if before < live and _surge >= live:
 		_pool.go_live(float(spec["live"]))
-		Sfx.play(&"short_circuit", -4.0)
+		Sfx.play(&"pump_live", -4.0)
 	if before < trip and _surge >= trip:
-		Sfx.play(&"power_down", -6.0)
+		Sfx.play(&"pump_trip", -6.0)
 	if _surge >= cycle():
 		_surge = -1.0
 	_charge.queue_redraw()

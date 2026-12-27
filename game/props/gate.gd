@@ -209,7 +209,7 @@ func _try_by_hand() -> void:
 		return
 	var away := Vector2(signf(global_position.x - player.global_position.x), 0.0)
 	_struck.react(global_position + Vector2(0.0, -30.0), away)
-	Sfx.play(&"shutter_slip", -7.0, 0.06)
+	Sfx.play(DoorLooks.sound(_sounds, "locked", &"shutter_held"), -7.0, 0.04)
 	_prompt.reject()
 
 

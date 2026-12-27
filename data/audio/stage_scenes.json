@@ -362,7 +362,7 @@
     "enemy": "shock_hound",
     "seconds": 8
    },
-   "tip": "電擊犬低吼預兆，接著撲上來電擊"
+   "tip": "電擊犬低吼預兆，接著撲上來，落地再滑一小段"
   },
   "chr_behave_mimic": {
    "name": "偽裝箱出手",
@@ -2853,6 +2853,158 @@
     "seconds": 5
    },
    "tip": "打三秒之後督察剩一半生命，音樂在拍點上換到第二段"
+  },
+  "locked_doors": {
+   "name": "拉不開的門",
+   "group": "機關",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "door_locked_wood",
+     "door_locked_steel",
+     "door_locked_slide",
+     "door_locked_bars",
+     "door_locked_tin",
+     "door_locked_window",
+     "door_locked_lift",
+     "door_locked_hatch"
+    ],
+    "gap": 1.2
+   },
+   "tip": "依序：木門、鐵門、拉門、鐵柵門、鐵皮門、窗戶、電梯、鐵蓋"
+  },
+  "locked_shutters": {
+   "name": "拉不開的鐵捲門",
+   "group": "機關",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "shutter_held",
+     "shutter_chained"
+    ],
+    "gap": 1.2
+   },
+   "tip": "依序：從裡面扣著、掛著鎖"
+  },
+  "pump_surge": {
+   "name": "泵室的水通電",
+   "group": "機關",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "pump_start",
+     "pump_charge",
+     "pump_warn",
+     "pump_live",
+     "pump_trip"
+    ],
+    "gap": 3.2
+   },
+   "tip": "依序：抽水機啟動、葉輪合上電、水面冒電、整池通電、電閘跳掉"
+  },
+  "factory_arm": {
+   "name": "會抓人的工廠手臂",
+   "group": "機關",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "arm_notice",
+     "arm_drop",
+     "arm_grab",
+     "arm_miss",
+     "arm_break"
+    ],
+    "gap": 1.3
+   },
+   "tip": "依序：看到人、往下抓、抓到、抓空、壞掉"
+  },
+  "factory_press": {
+   "name": "舊廠的沖床",
+   "group": "機關",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "press_drop",
+     "press_hit"
+    ],
+    "gap": 0.4
+   },
+   "tip": "依序：放下來、砸到底"
+  },
+  "sensor_lamp": {
+   "name": "感應燈",
+   "group": "機關",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "lamp_wake"
+    ],
+    "gap": 0.8
+   },
+   "tip": "有人走近，燈亮起來"
+  },
+  "hound_pounce": {
+   "name": "電擊犬撲過來",
+   "group": "機關",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "hound_leap",
+     "hound_land"
+    ],
+    "gap": 0.6
+   },
+   "tip": "依序：撲出去、落地"
+  },
+  "roof_film": {
+   "name": "上屋頂的短片",
+   "group": "機關",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "block_power",
+     "dome_meet",
+     "dome_tug"
+    ],
+    "gap": 1.0
+   },
+   "tip": "依序：一區的燈跳掉、玻璃罩合上、拉一下扣好的罩子"
+  },
+  "pencil_rub": {
+   "name": "鉛筆塗過紙",
+   "group": "機關",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "pencil_rub"
+    ],
+    "gap": 0.5
+   },
+   "tip": "迴圈放一次；遊戲裡大小和高低跟著塗的速度"
+  },
+  "hit_gel": {
+   "name": "子彈打在雲母的膠上",
+   "group": "命中",
+   "action": "shoot_target",
+   "params": {
+    "material": "gel",
+    "weapon": "rifle",
+    "shots": 3
+   },
+   "tip": "步槍打在雲母材質的靶上，軟而濕，沒有玻璃碎聲"
+  },
+  "parts_short": {
+   "name": "零件打壞冒電",
+   "group": "角色",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "zap",
+     "zap"
+    ],
+    "gap": 1.0
+   },
+   "tip": "機器的零件被打壞時冒出來的電；絕緣巡檢器的探頭也用這個聲音"
   }
  },
  "slots": {
@@ -3032,7 +3184,7 @@
    "chr_behave_mimic"
   ],
   "P-CHR-012": [
-   "chr_behave_shock_hound"
+   "parts_short"
   ],
   "P-CHR-013": [
    "chr_behave_flamer"
@@ -4071,6 +4223,96 @@
   ],
   "P-ENV-181": [
    "film_opening_booth"
+  ],
+  "P-ENV-182": [
+   "locked_doors"
+  ],
+  "P-ENV-183": [
+   "locked_doors"
+  ],
+  "P-ENV-184": [
+   "locked_doors"
+  ],
+  "P-ENV-185": [
+   "locked_doors"
+  ],
+  "P-ENV-186": [
+   "locked_doors"
+  ],
+  "P-ENV-187": [
+   "locked_doors"
+  ],
+  "P-ENV-188": [
+   "locked_doors"
+  ],
+  "P-ENV-189": [
+   "locked_doors"
+  ],
+  "P-ENV-190": [
+   "locked_shutters"
+  ],
+  "P-ENV-191": [
+   "locked_shutters"
+  ],
+  "P-ENV-192": [
+   "pump_surge"
+  ],
+  "P-ENV-193": [
+   "pump_surge"
+  ],
+  "P-ENV-194": [
+   "pump_surge"
+  ],
+  "P-ENV-195": [
+   "pump_surge"
+  ],
+  "P-ENV-196": [
+   "pump_surge"
+  ],
+  "P-ENV-197": [
+   "factory_arm"
+  ],
+  "P-ENV-198": [
+   "factory_arm"
+  ],
+  "P-ENV-199": [
+   "factory_arm"
+  ],
+  "P-ENV-200": [
+   "factory_arm"
+  ],
+  "P-ENV-201": [
+   "factory_arm"
+  ],
+  "P-ENV-202": [
+   "factory_press"
+  ],
+  "P-ENV-203": [
+   "factory_press"
+  ],
+  "P-ENV-204": [
+   "sensor_lamp"
+  ],
+  "P-ENV-205": [
+   "hound_pounce"
+  ],
+  "P-ENV-206": [
+   "hound_pounce"
+  ],
+  "P-ENV-207": [
+   "roof_film"
+  ],
+  "P-ENV-208": [
+   "roof_film"
+  ],
+  "P-ENV-209": [
+   "roof_film"
+  ],
+  "P-ENV-210": [
+   "pencil_rub"
+  ],
+  "P-HIT-044": [
+   "hit_gel"
   ]
  }
 }

@@ -1333,8 +1333,12 @@
     "res://audio/sfx/spin_03.ogg",
     "res://audio/sfx/spin_04.ogg"
    ],
-   "pack": "synth_devices",
-   "volume_db": 3.5,
+   "pack": [
+    "oga_chain-winch-sounds",
+    "oga_equipment-clicks-iii",
+    "oga_motor-sound-effect"
+   ],
+   "volume_db": 1.6,
    "note": "NE-576：程式合成；見 tools/audio/synth_devices.py"
   },
   "vent": {
@@ -4969,6 +4973,435 @@
    "volume_db": -6.0,
    "note": "ST-89：開場鏡 3：整個人掉進水裡，外面的聲音全悶掉，氣泡越來越少；8 秒一次",
    "loop": true
+  },
+  "door_locked_wood": {
+   "files": [
+    "res://audio/sfx/door_locked_wood_01.ogg",
+    "res://audio/sfx/door_locked_wood_02.ogg",
+    "res://audio/sfx/door_locked_wood_03.ogg"
+   ],
+   "pack": [
+    "ia_red-library-impacts",
+    "oga_35-wooden-crackshitsdestructions",
+    "oga_equipment-clicks-iii"
+   ],
+   "volume_db": -0.4,
+   "note": "NE-576：木門拉不開：門把喀一下，薄木板在門框裡悶悶撞兩下"
+  },
+  "door_locked_steel": {
+   "files": [
+    "res://audio/sfx/door_locked_steel_01.ogg",
+    "res://audio/sfx/door_locked_steel_02.ogg",
+    "res://audio/sfx/door_locked_steel_03.ogg"
+   ],
+   "pack": [
+    "ia_red-library-doors",
+    "ia_red-library-impacts",
+    "oga_68-workshop-sounds",
+    "oga_mechanical-sounds"
+   ],
+   "volume_db": 0.2,
+   "note": "NE-576：厚鐵門拉不開：門閂頂住，整片鐵門低低震兩下"
+  },
+  "door_locked_slide": {
+   "files": [
+    "res://audio/sfx/door_locked_slide_01.ogg",
+    "res://audio/sfx/door_locked_slide_02.ogg",
+    "res://audio/sfx/door_locked_slide_03.ogg"
+   ],
+   "pack": [
+    "oga_27-metal-audio-samples-sfx",
+    "oga_75-cc0-breaking-falling-hit-sfx",
+    "oga_elevatordoor"
+   ],
+   "volume_db": -0.6,
+   "note": "NE-576：拉門拉不動：滾輪在軌道裡頓兩下，門邊碰到門框"
+  },
+  "door_locked_bars": {
+   "files": [
+    "res://audio/sfx/door_locked_bars_01.ogg",
+    "res://audio/sfx/door_locked_bars_02.ogg",
+    "res://audio/sfx/door_locked_bars_03.ogg"
+   ],
+   "pack": [
+    "oga_68-workshop-sounds",
+    "oga_80-cc0-rpg-sfx"
+   ],
+   "volume_db": -4.8,
+   "note": "NE-576：鐵柵門拉不開：鐵條晃，鎖著的鐵鍊跟著響"
+  },
+  "door_locked_tin": {
+   "files": [
+    "res://audio/sfx/door_locked_tin_01.ogg",
+    "res://audio/sfx/door_locked_tin_02.ogg",
+    "res://audio/sfx/door_locked_tin_03.ogg"
+   ],
+   "pack": [
+    "oga_100-cc0-metal-and-wood-sfx",
+    "oga_27-metal-audio-samples-sfx",
+    "oga_75-cc0-breaking-falling-hit-sfx"
+   ],
+   "volume_db": -1.4,
+   "note": "NE-576：薄鐵皮門拉不開：鐵皮啪啪抖兩下"
+  },
+  "door_locked_window": {
+   "files": [
+    "res://audio/sfx/door_locked_window_01.ogg",
+    "res://audio/sfx/door_locked_window_02.ogg",
+    "res://audio/sfx/door_locked_window_03.ogg"
+   ],
+   "pack": [
+    "oga_100-cc0-sfx-2",
+    "oga_35-wooden-crackshitsdestructions"
+   ],
+   "volume_db": -1.5,
+   "note": "NE-576：窗戶打不開：窗框喀喀兩下，玻璃在框裡輕輕抖"
+  },
+  "door_locked_lift": {
+   "files": [
+    "res://audio/sfx/door_locked_lift_01.ogg",
+    "res://audio/sfx/door_locked_lift_02.ogg",
+    "res://audio/sfx/door_locked_lift_03.ogg"
+   ],
+   "pack": [
+    "oga_27-metal-audio-samples-sfx",
+    "oga_75-cc0-breaking-falling-hit-sfx",
+    "oga_equipment-clicks-iii",
+    "oga_metal-interactions"
+   ],
+   "volume_db": -5.4,
+   "note": "NE-576：電梯不來：按鈕按下去又彈回來，裡面的接點空響一聲"
+  },
+  "door_locked_hatch": {
+   "files": [
+    "res://audio/sfx/door_locked_hatch_01.ogg",
+    "res://audio/sfx/door_locked_hatch_02.ogg",
+    "res://audio/sfx/door_locked_hatch_03.ogg"
+   ],
+   "pack": [
+    "ia_red-library-fights",
+    "oga_68-workshop-sounds"
+   ],
+   "volume_db": -2.4,
+   "note": "NE-576：地上的鐵蓋拉不起來：蓋子抬一點又落回框裡"
+  },
+  "shutter_held": {
+   "files": [
+    "res://audio/sfx/shutter_held_01.ogg",
+    "res://audio/sfx/shutter_held_02.ogg",
+    "res://audio/sfx/shutter_held_03.ogg"
+   ],
+   "pack": [
+    "oga_100-cc0-metal-and-wood-sfx",
+    "oga_27-metal-audio-samples-sfx",
+    "oga_75-cc0-breaking-falling-hit-sfx",
+    "oga_old-elevator-door"
+   ],
+   "volume_db": 1.4,
+   "note": "NE-576：鐵捲門從裡面扣住：往上扯，鐵片一節一節撞，抬不起來"
+  },
+  "shutter_chained": {
+   "files": [
+    "res://audio/sfx/shutter_chained_01.ogg",
+    "res://audio/sfx/shutter_chained_02.ogg",
+    "res://audio/sfx/shutter_chained_03.ogg"
+   ],
+   "pack": [
+    "oga_100-cc0-metal-and-wood-sfx",
+    "oga_27-metal-audio-samples-sfx",
+    "oga_75-cc0-breaking-falling-hit-sfx",
+    "oga_80-cc0-rpg-sfx",
+    "oga_fantasy-weapons-and-apparel-sfx-library"
+   ],
+   "volume_db": 0.9,
+   "note": "NE-576：鐵捲門掛著鎖：往上扯，掛鎖打在鐵片上，叮叮噹噹"
+  },
+  "pump_start": {
+   "files": [
+    "res://audio/sfx/pump_start_01.ogg"
+   ],
+   "pack": [
+    "ia_red-library-machines-1",
+    "oga_mechanical-sounds"
+   ],
+   "volume_db": -0.2,
+   "note": "NE-576：抽水機啟動：電閘合上，馬達從很慢轉起來"
+  },
+  "pump_charge": {
+   "files": [
+    "res://audio/sfx/pump_charge_01.ogg",
+    "res://audio/sfx/pump_charge_02.ogg",
+    "res://audio/sfx/pump_charge_03.ogg"
+   ],
+   "pack": [
+    "fs_cc0-emp",
+    "oga_electric-buzz",
+    "oga_electricity-sound-effects-0",
+    "oga_mechanical-sounds"
+   ],
+   "volume_db": -0.4,
+   "note": "NE-576：葉輪的電源合上：大電閘打下去，火花啪一聲，電沿著電纜跑出去"
+  },
+  "pump_warn": {
+   "files": [
+    "res://audio/sfx/pump_warn_01.ogg",
+    "res://audio/sfx/pump_warn_02.ogg",
+    "res://audio/sfx/pump_warn_03.ogg"
+   ],
+   "pack": [
+    "fs_cc0-emp",
+    "oga_40-cc0-water-splash-slime-sfx",
+    "oga_electricity-sound-effects-0"
+   ],
+   "volume_db": -0.1,
+   "note": "NE-576：水面開始冒電：幾下零星的小火花，跟著水泡"
+  },
+  "pump_live": {
+   "files": [
+    "res://audio/sfx/pump_live_01.ogg",
+    "res://audio/sfx/pump_live_02.ogg"
+   ],
+   "pack": [
+    "fs_cc0-emp",
+    "oga_40-cc0-water-splash-slime-sfx",
+    "oga_electric-buzz",
+    "oga_electricity-sound-effects-0"
+   ],
+   "volume_db": -1.8,
+   "note": "NE-576：整池水通電三秒：低低的電流聲壓著，水一直被炸開，最後斷掉"
+  },
+  "pump_trip": {
+   "files": [
+    "res://audio/sfx/pump_trip_01.ogg"
+   ],
+   "pack": [
+    "ia_red-library-impacts",
+    "ia_red-library-machines-1",
+    "oga_40-cc0-water-splash-slime-sfx",
+    "oga_mechanical-sounds"
+   ],
+   "volume_db": -1.4,
+   "note": "NE-576：電閘跳掉：重重一聲，馬達轉完剩下的幾圈，水晃回來"
+  },
+  "arm_notice": {
+   "files": [
+    "res://audio/sfx/arm_notice_01.ogg",
+    "res://audio/sfx/arm_notice_02.ogg",
+    "res://audio/sfx/arm_notice_03.ogg"
+   ],
+   "pack": [
+    "oga_chain-winch-sounds",
+    "oga_equipment-clicks-iii",
+    "oga_motor-sound-effect"
+   ],
+   "volume_db": -6.7,
+   "note": "NE-576：工廠手臂看到人：齒輪咬住，關節轉過來停住，爪子張開"
+  },
+  "arm_drop": {
+   "files": [
+    "res://audio/sfx/arm_drop_01.ogg",
+    "res://audio/sfx/arm_drop_02.ogg",
+    "res://audio/sfx/arm_drop_03.ogg"
+   ],
+   "pack": [
+    "oga_80-cc0-rpg-sfx",
+    "oga_chain-winch-sounds",
+    "oga_mechanical-sounds"
+   ],
+   "volume_db": -2.6,
+   "note": "NE-576：工廠手臂往下抓：煞車放掉，鐵鍊嘩地跑出去"
+  },
+  "arm_grab": {
+   "files": [
+    "res://audio/sfx/arm_grab_01.ogg",
+    "res://audio/sfx/arm_grab_02.ogg",
+    "res://audio/sfx/arm_grab_03.ogg"
+   ],
+   "pack": [
+    "ia_red-library-fights",
+    "ia_red-library-foley-props-2",
+    "oga_68-workshop-sounds",
+    "oga_80-cc0-rpg-sfx"
+   ],
+   "volume_db": 0.0,
+   "note": "NE-576：爪子夾到人：三根鐵指合上，衣服被扯住，鏈條繃緊"
+  },
+  "arm_miss": {
+   "files": [
+    "res://audio/sfx/arm_miss_01.ogg",
+    "res://audio/sfx/arm_miss_02.ogg",
+    "res://audio/sfx/arm_miss_03.ogg",
+    "res://audio/sfx/arm_miss_04.ogg"
+   ],
+   "pack": [
+    "oga_100-cc0-sfx-2",
+    "oga_68-workshop-sounds",
+    "oga_75-cc0-breaking-falling-hit-sfx",
+    "oga_breaking-rock",
+    "oga_equipment-clicks-iii"
+   ],
+   "volume_db": -0.5,
+   "note": "NE-576：爪子抓空：鐵指撞到地上，自己合起來彈一下"
+  },
+  "arm_break": {
+   "files": [
+    "res://audio/sfx/arm_break_01.ogg",
+    "res://audio/sfx/arm_break_02.ogg"
+   ],
+   "pack": [
+    "ia_red-library-doors",
+    "ia_red-library-impacts",
+    "oga_100-cc0-metal-and-wood-sfx",
+    "oga_chain-winch-sounds"
+   ],
+   "volume_db": -1.5,
+   "note": "NE-576：手臂壞掉：齒輪崩一格，鏈條滑下來，整支垂著晃"
+  },
+  "press_drop": {
+   "files": [
+    "res://audio/sfx/press_drop_01.ogg",
+    "res://audio/sfx/press_drop_02.ogg"
+   ],
+   "pack": [
+    "ia_red-library-machines-2",
+    "oga_mechanical-sounds"
+   ],
+   "volume_db": -2.3,
+   "note": "NE-576：沖床放下來：離合器喀開，壓著的氣一口放掉"
+  },
+  "press_hit": {
+   "files": [
+    "res://audio/sfx/press_hit_01.ogg",
+    "res://audio/sfx/press_hit_02.ogg",
+    "res://audio/sfx/press_hit_03.ogg"
+   ],
+   "pack": [
+    "ia_red-library-doors",
+    "ia_red-library-fights",
+    "ia_red-library-impacts",
+    "oga_31-pings-and-metal-filing-sounds",
+    "oga_68-workshop-sounds"
+   ],
+   "volume_db": -1.5,
+   "note": "NE-576：沖床砸到底：整塊鐵砧悶響，地面跟著震，機架嗡一下"
+  },
+  "lamp_wake": {
+   "files": [
+    "res://audio/sfx/lamp_wake_01.ogg",
+    "res://audio/sfx/lamp_wake_02.ogg",
+    "res://audio/sfx/lamp_wake_03.ogg",
+    "res://audio/sfx/lamp_wake_04.ogg"
+   ],
+   "pack": [
+    "fs_cc0-emp",
+    "oga_electric-buzz",
+    "oga_electricity-sound-effects-0",
+    "oga_equipment-clicks-iii"
+   ],
+   "volume_db": -6.5,
+   "note": "NE-576：感應燈有人走近就亮：小繼電器喀一下，燈管輕輕跳兩下才亮穩"
+  },
+  "hound_leap": {
+   "files": [
+    "res://audio/sfx/hound_leap_01.ogg",
+    "res://audio/sfx/hound_leap_02.ogg",
+    "res://audio/sfx/hound_leap_03.ogg",
+    "res://audio/sfx/hound_leap_04.ogg"
+   ],
+   "pack": [
+    "fs_cc0-emp",
+    "oga_electricity-sound-effects-0",
+    "oga_fantasy-weapons-and-apparel-sfx-library",
+    "oga_scrapes",
+    "oga_swish-bamboo-stick-weapon-swhoshes"
+   ],
+   "volume_db": 0.6,
+   "note": "NE-576：電擊犬撲出去：鐵爪在地上一蹬，尾巴的電夾啪一聲"
+  },
+  "hound_land": {
+   "files": [
+    "res://audio/sfx/hound_land_01.ogg",
+    "res://audio/sfx/hound_land_02.ogg",
+    "res://audio/sfx/hound_land_03.ogg",
+    "res://audio/sfx/hound_land_04.ogg"
+   ],
+   "pack": [
+    "ia_red-library-fights",
+    "oga_fantasy-weapons-and-apparel-sfx-library",
+    "oga_scrapes"
+   ],
+   "volume_db": -1.7,
+   "note": "NE-576：電擊犬落地：前腳、後腳各一下，身體往前滑，爪子刮地"
+  },
+  "block_power": {
+   "files": [
+    "res://audio/sfx/block_power_01.ogg",
+    "res://audio/sfx/block_power_02.ogg",
+    "res://audio/sfx/block_power_03.ogg",
+    "res://audio/sfx/block_power_04.ogg"
+   ],
+   "pack": [
+    "fs_cc0-emp",
+    "ia_red-library-fights",
+    "oga_electric-buzz",
+    "oga_electricity-sound-effects-0",
+    "oga_mechanical-sounds"
+   ],
+   "volume_db": -0.9,
+   "note": "NE-576：遠處一整區的燈跳掉或回來：變電箱裡的接點沉沉一聲"
+  },
+  "dome_meet": {
+   "files": [
+    "res://audio/sfx/dome_meet_01.ogg",
+    "res://audio/sfx/dome_meet_02.ogg"
+   ],
+   "pack": [
+    "ia_red-library-fights",
+    "oga_100-cc0-sfx-2",
+    "oga_27-metal-audio-samples-sfx",
+    "oga_75-cc0-breaking-falling-hit-sfx"
+   ],
+   "volume_db": 3.2,
+   "note": "NE-576：玻璃罩的兩片合上：鐵框碰鐵框，厚玻璃低低抖一下"
+  },
+  "dome_tug": {
+   "files": [
+    "res://audio/sfx/dome_tug_01.ogg",
+    "res://audio/sfx/dome_tug_02.ogg"
+   ],
+   "pack": [
+    "oga_100-cc0-sfx-2",
+    "oga_27-metal-audio-samples-sfx",
+    "oga_75-cc0-breaking-falling-hit-sfx",
+    "oga_mechanical-sounds"
+   ],
+   "volume_db": 3.2,
+   "note": "NE-576：拉一下扣好的玻璃罩：門扣咬住，框架頓一下，拉不開"
+  },
+  "pencil_rub": {
+   "files": [
+    "res://audio/sfx/pencil_rub_01.ogg"
+   ],
+   "pack": "oga_sound-effects-pack",
+   "volume_db": -1.8,
+   "note": "NE-576：鉛筆側著在紙上來回塗（迴圈）；塗得快就響一點、亮一點，停下來就沒有聲音",
+   "loop": true
+  },
+  "mat_gel": {
+   "files": [
+    "res://audio/sfx/mat_gel_01.ogg",
+    "res://audio/sfx/mat_gel_02.ogg",
+    "res://audio/sfx/mat_gel_03.ogg",
+    "res://audio/sfx/mat_gel_04.ogg",
+    "res://audio/sfx/mat_gel_05.ogg"
+   ],
+   "pack": [
+    "ia_red-library-fights",
+    "ia_red-library-impacts",
+    "oga_40-cc0-water-splash-slime-sfx"
+   ],
+   "volume_db": 0.0,
+   "note": "NE-576：打在雲母的膠上：軟軟陷進去，濕的一聲彈回來，沒有玻璃碎聲"
   }
  }
 }

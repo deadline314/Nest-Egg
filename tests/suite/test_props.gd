@@ -2400,6 +2400,11 @@ func _test_doors() -> void:
 			check(sound != &"" and Sfx.has_sound(sound), "door look %s has its own %s sound: %s" % [look_id, key, sound])
 	_test_exit_looks()
 	check(DoorLooks.look("wood")["sounds"].get("open") != DoorLooks.look("steel")["sounds"].get("open"), "wood and steel doors sound different")
+	var stuck := {}
+	for look_id in ["wood", "steel", "office", "lane", "siding", "window_in", "lift", "floor_hatch"]:
+		stuck[DoorLooks.look(look_id)["sounds"]["locked"]] = true
+	stuck[DoorLooks.gate_sounds("shutter").get("locked")] = true
+	check(stuck.size() == 9, "nine kinds of door each refuse with their own sound: %s" % [stuck.keys()])
 	for part_id in ["shutter", "bulkhead"]:
 		check(not DoorLooks.part(part_id).is_empty(), "gate parts %s load" % part_id)
 		var move: StringName = DoorLooks.sound(DoorLooks.gate_sounds(part_id), "move", &"")

@@ -25,21 +25,21 @@ def events() -> list:
     out += [["roof_stairs", at + 0.12, "step_metal", -16, 0.05, 1800] for at in STEPS]
     out += [["roof_stairs", at, "basement_drip", -4, pan, 0] for at, pan in ((0.9, -0.5), (2.6, 0.6), (4.1, -0.7), (5.2, 0.3))]
     # 門：先吃力，鬆開，撞到底。
-    out += [["roof_door", 0.12, "walkway_creak", -2, 0.3, 0], ["roof_door", 0.40, "walkway_creak", -5, 0.3, 1800], ["roof_door", GIVES, "door_steel_open", 2, 0.35, 0], ["roof_door", STOPS, "gate_bar_down", -1, 0.45, 2600]]
+    out += [["roof_door", 0.12, "walkway_creak", -2, 0.3, 0], ["roof_door", 0.40, "walkway_creak", -5, 0.3, 1800], ["roof_door", GIVES, "door_steel_open", 2, 0.35, 0], ["roof_door", STOPS, "door_locked_steel", 6, 0.45, 2600, 0.3]]
     out += [["roof_flash", FLASH + 0.35, "thunder", 0, 0.3, 0], ["roof_flash", FLASH + 0.55, "thunder_near", -7, 0.2, 0]]
-    out += [["roof_flash", at, "switch", -10, pan, 1600] for at, pan in zip(DARK, (-0.7, 0.7, -0.4, 0.1))]
+    out += [["roof_flash", at, "block_power", -4, pan, 0] for at, pan in zip(DARK, (-0.7, 0.7, -0.4, 0.1))]
     out += [["roof_flash", DARK[-1] + 0.05, "gate_power_down", -6, 0, 1200]]
     # 手：毛線、他的袖子、鑰匙。
     out += [["roof_hands", LAID - 0.35, "brush_cloth", -2, -0.1, 0], ["roof_hands", LETS_GO + 0.25, "brush_cloth", -7, -0.3, 2600], ["roof_hands", LETS_GO + 1.1, "brush_cloth", -7, -0.1, 3200]]
     out += [["roof_hands", TOUCH + 0.05, "key_set", -8, 0.2, 0], ["roof_hands", LIFT + 0.05, "key_drop", -9, 0.2, 0], ["roof_hands", LIFT + 0.75, "key_set", -13, 0.1, 0], ["roof_hands", LIFT + 1.5, "key_set", -17, 0.0, 0]]
     out += [["roof_look", DOOR_HEARD, "door_steel_close", -7, -0.8, 1500]]
     # 玻璃門：滑過來、碰到、扣上、拉兩下。
-    out += [["roof_latch", 0.15, "door_slide", -9, -0.2, 2400], ["roof_latch", MEETS, "janus_glass_slap", -9, -0.05, 2200], ["roof_latch", CLICK, "latch_bolt", 4, 0, 0]]
-    out += [["roof_latch", at + 0.12, "gate_bar_up", -16, 0, 2000] for at in TESTS]
+    out += [["roof_latch", 0.15, "door_slide", -9, -0.2, 2400], ["roof_latch", MEETS, "dome_meet", -4, -0.05, 0], ["roof_latch", CLICK, "latch_bolt", 4, 0, 0]]
+    out += [["roof_latch", at + 0.12, "dome_tug", -5, 0, 0] for at in TESTS]
     # 鑰匙扣上、桿子落地、一區一區來電。
     out += [["roof_strike", 0.05, "latch_bolt", -4, -0.1, 0], ["roof_strike", 0.12, "key_set", -5, -0.1, 0], ["roof_strike", 0.75, "key_set", -13, -0.1, 0]]
     out += [["roof_strike", STRIKE, "land_metal", 7, -0.1, 0], ["roof_strike", STRIKE, "haul_set_down", 5, -0.1, 0], ["roof_strike", STRIKE + 0.02, "film_wade_step", 2, -0.1, 0], ["roof_strike", STRIKE + 0.3, "key_set", -14, -0.1, 0]]
-    out += [["roof_strike", at, "switch", -8, pan, 2200] for at, pan in zip(BACK_ON, (0.2, -0.3, -0.5, 0.4, -0.7, 0.6, -0.9, 0.9))]
+    out += [["roof_strike", at, "block_power", -4, pan, 0] for at, pan in zip(BACK_ON, (0.2, -0.3, -0.5, 0.4, -0.7, 0.6, -0.9, 0.9))]
     return out
 
 
