@@ -63,7 +63,7 @@ def add_roof(source, dispatch):
     ), mode="bubbles")
     source.add("ch6_b_thorn_keys", "6.06", (
         (MOTHER, "你鑰匙有沒有帶？"),
-        ("thorn", "鑰匙我有帶。媽妳先坐著，燈等一下就亮了。"),
+        ("thorn", "有帶。媽妳先坐著，燈等一下就亮了。"),
     ), mode="bubbles")
     source.add("ch6_b_thorn_keys_forgot", "6.06", (
         (MOTHER, "先生，你那串鑰匙跟我兒子的好像。"),

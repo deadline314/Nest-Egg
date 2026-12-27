@@ -111,7 +111,7 @@
   ],
   "ch6_b_thorn_keys": [
    ["ch6_b_thorn_keys_01","你鑰匙有沒有帶？","鍵、ちゃんと持ってる？","Have you got your keys?",{"emotion":"sad","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
-   ["ch6_b_thorn_keys_02","鑰匙我有帶。媽妳先坐著，燈等一下就亮了。","持ってるよ。母さん、座ってて。明かりはすぐ点くから。","Got them. Stay there, Mom. The lights will be back in a minute.",{"emotion":"sad","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch6_b_thorn_keys_02","有帶。媽妳先坐著，燈等一下就亮了。","持ってるよ。母さん、座ってて。明かりはすぐ点くから。","Got them. Stay there, Mom. The lights will be back in a minute.",{"emotion":"sad","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch6_b_thorn_keys_forgot": [
    ["ch6_b_thorn_keys_forgot_01","先生，你那串鑰匙跟我兒子的好像。","あら、その鍵、うちの息子のとそっくりねえ。","Sir, those keys of yours look just like my son's.",{"emotion":"sad","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
