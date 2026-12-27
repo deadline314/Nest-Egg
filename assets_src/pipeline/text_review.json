@@ -3359,7 +3359,7 @@
   "art/vfx/fire/fire_atlas.png": {"sha": "a0cb6edcc5fc75eb", "verdict": "none", "read": "whole"},
   "art/vfx/fire/fire_puffs.png": {"sha": "3e0f70c184b36a65", "verdict": "none", "read": "whole"},
   "art/vfx/gear/torn_hole.png": {"sha": "e967bb103ed012f1", "verdict": "none", "read": "whole"},
-  "art/vfx/gunfire/gunfire_atlas.png": {"sha": "868e1b651606b741", "verdict": "none", "read": "whole"},
+  "art/vfx/gunfire/gunfire_atlas.png": {"sha": "97ccc9249ba21a39", "verdict": "none", "read": "whole"},
   "art/weapons/ch2_bill_bundle.png": {"sha": "ef8ceccb2889e93b", "verdict": "lines", "read": "marks"},
   "art/weapons/ch2_escort_baton.png": {"sha": "981f0747ab90f342", "verdict": "none", "read": "whole"},
   "art/weapons/enemy_gear/enemy_gear.png": {"sha": "6334a8d6314eb91d", "verdict": "lines", "read": "marks"},
