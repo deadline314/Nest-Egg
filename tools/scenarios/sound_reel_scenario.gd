@@ -114,7 +114,7 @@ func _plate() -> void:
 		for tool: String in ["pistol", "melee/melee_blade"]:
 			_take(tool)
 			var blade := tool.begins_with("melee")
-			var foe := spawn_enemy("res://data/enemies/collector_heavy.tres", (player.global_position.x + (26.0 if blade else 96.0)) / TILE, _floor)
+			var foe := spawn_enemy("res://data/enemies/grunt.tres", (player.global_position.x + (26.0 if blade else 96.0)) / TILE, _floor)
 			foe.facing = -1
 			foe.health.setup(9999, 0.0)
 			await settle(8)
