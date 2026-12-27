@@ -145,7 +145,7 @@ func _test_front_and_back() -> void:
 	_boss.hurtbox.hit_received.connect(count)
 	for box in _boss.hurtbox.parts:
 		box.hit_received.connect(count)
-	ProjectilePool.spawn(load("res://data/projectiles/pistol_shot.tres") as ProjectileSpec, Vector2(915.0, FLOOR - 36.0), Vector2.RIGHT, Combat.Team.PLAYER)
+	ProjectilePool.spawn(load("res://data/projectiles/pistol_shot.tres") as ProjectileSpec, Vector2(945.0, FLOOR - 36.0), Vector2.RIGHT, Combat.Team.PLAYER)
 	var leaned := false
 	for i in 40:
 		await physics_frames(1)
@@ -217,7 +217,7 @@ func _test_nail_moves_the_line() -> void:
 	check(nail.hurtbox.global_position.y - AtroposNail.BOX.y > FLOOR - 24.0, "level fire passes over the nail; it takes a low shot or a kick")
 	var info := DamageInfo.create(1, Combat.Team.PLAYER, &"test")
 	info.knockback = Vector2(30.0, 0.0)
-	for i in 4:
+	for i in 2:   # 多打幾下線會一路拉到最右邊，把後面要用的貨也切掉
 		nail.hurtbox.receive(info)
 	await physics_frames(8)
 	check(nail.global_position.x > before + 30.0 and _boss.frame.contains_x(_boss.global_position.x), "the nail slides and the line goes with it (%.0f -> %.0f)" % [before, nail.global_position.x])

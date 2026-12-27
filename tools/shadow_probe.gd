@@ -13,7 +13,7 @@ const RIFLE := "res://data/weapons/rifle.tres"
 ## 關卡、主角的欄、敵人（id、欄、從哪一列往下找地面）、主角面向。
 const SPOTS := {
 	"gunner": {"level": "ch4_factory_approach", "column": 58.0, "row": 16, "face": -1.0, "enemies": [["heavy_gunner", 52.0, 16]]},
-	"sniper": {"level": "ch4_factory_relay", "column": 63.0, "row": 17, "face": 1.0, "enemies": [["sniper", 69.0, 12], ["searchlight_drone", 63.0, 9]]},
+	"sniper": {"level": "ch4_factory_relay", "column": 63.0, "row": 17, "face": 1.0, "enemies": [["sniper", 74.0, 12], ["searchlight_drone", 63.0, 9]]},
 	"cable": {"level": "ch4_factory_relay", "column": 82.0, "row": 19, "face": 1.0, "enemies": [["slasher", 84.0, 19]]},
 }
 const SEQUENCE_LEVEL := "ch4_factory_relay"

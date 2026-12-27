@@ -26,7 +26,7 @@ POINTS = {
     "safety_instruction": ("factory_safety", 23, GROUND - 1),
     "safety_catch": ("factory_safety", 35, 13),
     "work_observation": ("factory_work", 81, GROUND - 1),
-    "egret_at_rail": ("factory_cleaning", 47, 13),
+    "egret_at_rail": ("factory_cleaning", 38, 13),
     "office_release": ("factory_cleaning", 77, GROUND - 1),
     "original_ledger": ("factory_office", 20, GROUND - 1),
     "archive_recorder": ("factory_office", 34, GROUND - 1),
@@ -160,6 +160,8 @@ def _configure():
                     prompt=f"{{interact}} {prompt}", requires=requires, locked=locked)
         for glyph, (ident, target, target_id, prompt, requires, locked) in PORTALS.items()
     }
+    kit.PORTALS["⊠"] = dict(id="gallery_office", to="", target="", mode=0, style="door", w=32, h=68,
+                            prompt="{interact} 開門", locked="這扇門焊死了，打不開。")   # 二樓走廊左端，辦公室那一側封掉了
     kit.PORTALS["↻"] = dict(id="office_sunday_replay", to="", mode=0, style="door", w=28, h=64,
                             local_replay="res://game/cutscene/local_replay/last_sunday.tscn",
                             prompt="{interact} 回到最後一個週日", requires="ch4_original_ledger_saved",
@@ -455,9 +457,20 @@ def _factory_relay():
     area.stand(4, "Ⅿ")
     area.stand(8, "P")
     area.stand(89, "↟")
-    for x0, x1, y in ((12, 16, 18), (18, 22, 16), (27, 39, 14), (43, 59, 14),
-                      (62, 72, 14), (74, 78, 16), (80, 84, 18)):
-        area.platform(x0, x1, y)
+    # 上面那條路走在接線廊自己的東西上（BG-167）：配電櫃 → 牆上的線槽 → 斷掉垂到地上的那一截（斜坡，中途可以上下）
+    # → 線盤 → 大水管（中間爆開，掉得下去）→ 水槽頂 → 發電機。底下全程走得通。
+    area.platform(9, 11, 16, "switch_box", "線槽裡的電線都從這個櫃子出來")
+    area.platform(14, 22, 14, "cable_tray", "架著全廠電線的線槽，沿著牆走")
+    area.platform(27, 32, 14, "cable_tray", "同一條線槽，中間那一段掉了")
+    area.slope(33, 44, 14, GROUND, "線槽鬆脫，一頭垂到地上", kind="cable_tray_fallen")
+    area.platform(47, 49, 17, "cable_reel", "來換電線的人留下的線盤")
+    area.stands[-1]["x0"] = 46   # 左邊的插頭和軸踩不住
+    area.platform(51, 57, 14, "burst_pipe", "送冷卻水的主管，凍裂後沒人關")
+    area.platform(61, 63, 14)
+    area.stands[-1]["x1"] = 65   # 圖一路畫到彎頭；中間爆開的三格踩不住
+    area.platform(68, 77, 15, "boiler_tank", "存冷卻水的水槽，槽頂的走道給人檢查用")
+    area.stands[-1].update(x0=66, x1=79)   # 兩頭圓的封板踩不住
+    area.platform(80, 83, 17, "generator", "停電時給這條線用的發電機")
     area.combat = True
     # 下層巡查是重裝機槍手（NE-455，原本是第一章的清掃兵）：正面擋子彈、站在積水裡，射斷電纜的電擊穿過正面裝甲；
     # 也可以從頭上的維修架越過牠、落到背後。
@@ -471,23 +484,19 @@ def _factory_relay():
     area.stand(13, "Ω")
     area.stand(14, "⚘")
     area.stand(32, "φ")   # 斷電纜（NE-407）：下層巡查的重裝機槍手站在積水裡
-    # 吊掛貨箱（NE-456）：正面打重裝機槍手的掩護。從天花板吊到維修架的缺口裡（鉤子原本穿過維修架，BG-124）、積水左邊；
+    # 吊掛貨箱（NE-456）：正面打重裝機槍手的掩護。從天花板吊到線槽掉了的那個缺口裡、積水左邊；
     # 射斷吊鏈，貨箱落在輸送帶上（帶子只帶得動人，貨箱不會被帶走），之後一直擋在玩家與牠之間：
     # 牠看不到就不轉管，躲在箱後等牠散熱再上前。
     area.stand(25, "¡")
-    # 上層換成狙擊手（NE-451）：雷射掃過下層的長路，站到走道底下就斷線。
-    area.encounter("高處探頭", 58, 73, [(63, "d", 10), (70, "Ф", 13)])
-    area.prop("abandoned_factory__broken_conveyor", 39, y=GROUND - 1)
-    area.prop("abandoned_factory__rust_tank", 51)
-    # 管線與電纜的一區（BG-144）：爆開的主管、掉下來的線槽、剝落露筋的牆，水從這些地方漏下來。
-    area.prop("abandoned_factory__burst_main_pipe", 44, y=9, support="wall")
-    area.prop("abandoned_factory__fallen_cable_tray", 25, y=10, support="wall")
-    area.prop("abandoned_factory__spalled_concrete", 14, y=13, support="wall")
-    area.prop("abandoned_factory__spalled_concrete", 74, y=11, support="wall")
-    area.prop("abandoned_factory__power_panel", 67, y=18, support="wall")   # 手搆得到的高度，在兩根平台托架之間
-    for x in (10, 28, 47, 69, 87):
+    # 上層換成狙擊手（NE-451）：站在水槽頂，雷射掃過下層的長路，躲到水槽或水管底下就斷線。
+    area.encounter("高處探頭", 58, 78, [(63, "d", 10), (74, "Ф", 14)])
+    # 管線與電纜的一區（BG-144）：剝落露筋的牆，水從這些地方漏下來。爆開的主管和掉下來的線槽現在是走得上去的路（BG-167）。
+    area.prop("abandoned_factory__spalled_concrete", 11, y=11, dx=4, support="wall")
+    area.prop("abandoned_factory__power_panel", 45, y=18, dx=-10, support="wall")   # 手搆得到的高度，線槽和線盤之間的空牆
+    # 每一段能站的東西上面都有一盞（BG-166 之後邊緣不會自己亮）；缺口和水管中間爆開的地方留暗
+    for x in (7, 19, 31, 46, 55, 76, 87):
         area.lamp(x, 5)
-    area.features = {"landmark": "管線跨過分段的維修架。", "loop": "兩側階梯連接上層，底層可不停步穿過。",
+    area.features = {"landmark": "爆開的大水管和旁邊的水槽。", "loop": "線槽斷掉的那一截從上層斜到地面，之後線盤和水管再接回上層；底層可不停步穿過。",
                      "vertical": "上層有探頭，地面有看守。", "reward": "可抵達能回裝卸帶的安全臺。"}
     return area
 
@@ -566,28 +575,35 @@ def _factory_cleaning():
     area.stand(14, "C")
     area.stand(88, "↥")
     # 右半邊是平地（NE-609）：清理隊長在這裡拉線，擺的貨由 data/bosses/atropos.json 的 hooks.goods 決定（會被她擦掉）。
-    for x0, x1, y in ((22, 28, 18), (30, 36, 16), (38, 52, 14)):
-        area.platform(x0, x1, y)
+    # 上面那條路（BG-167）：停在牆邊的洗地車 → 二樓鋼走廊 → 塌下來的屋頂，一頭卡在走廊斷口、一頭落在地上，一路滑到清理隊長面前。
+    area.platform(20, 23, 17, "floor_sweeper", "清掃隊停在牆邊的車")
+    area.stands[-1]["x1"] = 24   # 車頭的刷子伸到車棚外面
+    area.platform(26, 40, 14, "gallery", "從二樓辦公室的門出來、通往廠房的走廊；門焊死了，右端被屋頂撞斷", posts=(26, 39))
+    area.stands[-1]["x1"] = 42   # 撞斷翹起來的那一截踩不住
+    area.stand(27, "⊠", row=13)
+    area.slope(41, 53, 14, GROUND, "屋頂塌下一片，一頭卡在走廊上，一頭落到地上", kind="fallen_roof")
     area.stand(64, "⦿")
     area.prop("floor_marking", 16, y=GROUND - 1)
     area.prop("abandoned_factory__press_machine", 80, y=GROUND - 1)   # 頭上沒有平台的地方（BG-124）
-    # 屋頂塌下一角（BG-144）：樑和浪板垂在空地上方，掉下來的碎塊堆在正下方。
-    area.prop("abandoned_factory__collapsed_roof", 53, support="ceiling", ceiling_row=4)
+    # 屋頂塌下一角（BG-144）：洞口在上面，掉下來的那一片斜在正下方（BG-167）。
+    area.prop("abandoned_factory__collapsed_roof", 43, support="ceiling", ceiling_row=4)
     area.prop("abandoned_factory__ruin_view_gray", 75, y=13, support="wall")
     area.prop("abandoned_factory__sash_window_bank", 13, y=12, support="wall")
-    area.prop("abandoned_factory__sash_window_bank", 37, y=12, support="wall")
-    # 平台底下的牆管一直在滴，桶子和拖把就放在底下，沒有人來修（BG-140）
-    area.prop("rain_chase_alley__wall_pipe_run", 49, y=GROUND - 1, support="wall")
-    area.prop("basement_door__junk_pile", 47, y=GROUND - 1)
+    area.prop("abandoned_factory__sash_window_bank", 31, y=12, support="wall")
+    # 走廊底下的牆管一直在滴，桶子和拖把就放在底下，沒有人來修（BG-140）
+    area.prop("rain_chase_alley__wall_pipe_run", 35, y=GROUND - 1, support="wall")
+    area.prop("basement_door__junk_pile", 33, y=GROUND - 1)
     area.prop("abandoned_factory__power_panel", 76, y=18, support="wall")   # 手搆得到的高度（BG-140）
     area.prop("basement_door__wet_floor_sign", 72, y=GROUND - 1)   # 清掃隊立的地面濕滑牌，取代比人還高的警告牌（BG-140）
-    for x in (10, 26, 47, 64, 86):
+    for x in (10, 40, 64, 86):
         area.lamp(x, 5)
+    # 大燈照得到洗地車和清理隊長那一頭（BG-167）；不掛在斜坡、車頂和屋頂破洞的正前方：地上的光圈是平的，比車頂寬
+    area.fixed_lamps({(17, 5): "highbay_pendant", (71, 5): "highbay_pendant"})
     # 清理隊長核對名單的地方立著一盞工地燈（NE-577）：沒有它，深色工作服和後面的牆一樣暗
     area.fixed_lamps({(68, GROUND - 5): "tripod_flood"}, glow=0.4, energy=0.7)
-    area.fixed_lamps({(50, GROUND - 5): "cage_worklight"}, glow=0.6, energy=0.8, radius=0.6)   # 平台底下漏水的牆管與桶子（BG-140）
-    area.features = {"landmark": "鷺所在的固定上層欄杆。", "vertical": "工作帶上層保有可到達的支撐。",
-                     "loop": "可退回清掃工作帶。"}
+    area.fixed_lamps({(37, GROUND - 5): "cage_worklight"}, glow=0.6, energy=0.8, radius=0.6)   # 走廊底下漏水的牆管與桶子（BG-140）
+    area.features = {"landmark": "鷺所在的固定上層欄杆。", "vertical": "洗地車上得了二樓走廊，塌下來的屋頂從走廊滑到地面。",
+                     "loop": "走廊底下也走得通，屋頂從地面走得回走廊；可退回清掃工作帶。"}
     return area
 
 

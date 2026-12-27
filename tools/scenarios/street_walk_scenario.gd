@@ -1,7 +1,8 @@
 extends ScenarioBase
 ## 主角真的走過一段路，看路上的小戲（ST-90）。敵人清掉、對話照常演；用 --write-movie 錄，或加 --every=秒 連拍。
 ##   --scenario=street_walk --level=ch1_street --row=51 --walk=30,46*9,62/180,191*9,202
-## --aim=left 往左瞄（鏡頭跟著往左看）。--flag=<旗標> 開演前就有的旗標。--walk 用 / 分段（每段開頭瞬移到第一欄），逗號是接著走到的欄，*秒數是在那裡停多久，欄前面加 ^ 是跳過去（BG-167）。
+## --aim=left 往左瞄（鏡頭跟著往左看）。--flag=<旗標> 開演前就有的旗標。--walk 用 / 分段（每段開頭瞬移到第一欄），逗號是接著走到的欄，*秒數是在那裡停多久，欄前面加 ^ 是跳過去、~ 是半路滑步，*秒數! 是停下來開槍（BG-167）。
+## --aim=walk 往走的方向瞄，不倒著走。
 
 var _level_id := "ch1_street"
 var _row := 51
@@ -37,7 +38,7 @@ func run() -> void:
 	await clear_enemies()
 	# 有視窗時準心讀系統游標（使用者正在用的滑鼠），鏡頭會偏到一邊；改用虛擬搖桿往前瞄。
 	AimInput.set_virtual_gamepad(player, true)
-	Input.action_press(_aim)
+	Input.action_press("aim_right" if _aim == "aim_walk" else _aim)
 	level.hud.crosshair.modulate.a = 0.0
 	if _every > 0.0:
 		_shoot()
@@ -48,27 +49,43 @@ func run() -> void:
 		snap_camera()
 		await wait(0.6)
 		for stop in stops.slice(1):
-			await _go((float(stop.get_slice("*", 0).trim_prefix("^")) + 0.5) * 16.0, stop.begins_with("^"))
+			await _go((float(stop.get_slice("*", 0).lstrip("^~")) + 0.5) * 16.0, stop.left(1) if stop.left(1) in ["^", "~"] else "")
+			if stop.ends_with("!"):
+				Input.action_press(&"shoot")
 			if "*" in stop:
-				await wait(float(stop.get_slice("*", 1)))
+				await wait(float(stop.get_slice("*", 1).trim_suffix("!")))
+			Input.action_release(&"shoot")
 	for act: Node in level.find_children("*", "StreetAct", true, false):
 		print("ACT %s done=%s" % [act.name, act.done])
 	_every = 0.0
 	await finish()
 
 
-func _go(x: float, leap := false) -> void:
+func _go(x: float, how := "") -> void:
 	var action := &"move_right" if x > player.global_position.x else &"move_left"
 	var side := signf(x - player.global_position.x)
+	if _aim == "aim_walk":
+		Input.action_release(&"aim_left" if side > 0.0 else &"aim_right")
+		Input.action_press(&"aim_right" if side > 0.0 else &"aim_left")
+	await get_tree().physics_frame   # 跟上一次放開錯開，不然這一跳會被當成輕按
+	for i in 60:   # 上一跳還沒落地就先等
+		if player.is_on_floor():
+			break
+		await get_tree().physics_frame
 	Input.action_press(action)
-	if leap:
+	if how == "^":
 		Input.action_press(&"jump")
 	for i in 900:
+		if how == "~" and i == 12:   # 先跑起來再滑
+			Input.action_press(&"dash")
 		if not is_instance_valid(player) or (x - player.global_position.x) * side <= 0.0:
 			break
 		await get_tree().physics_frame
+	if is_instance_valid(player) and (x - player.global_position.x) * side > 0.0:
+		push_warning("[StreetWalk] 走不到第 %d 欄，停在 %.1f%s" % [int(x / 16.0), player.global_position.x / 16.0, "（劇情在等按鍵）" if Story.is_cinematic_active() else ""])
 	Input.action_release(action)
 	Input.action_release(&"jump")
+	Input.action_release(&"dash")
 
 
 func _shoot() -> void:

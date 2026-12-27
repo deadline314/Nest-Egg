@@ -145,7 +145,7 @@
     "retreat_x": 1416,
     "_arena": "她活動與釘子能到的左右界（像素）。",
     "arena": [
-      664,
+      880,
       1392
     ],
     "catches": 4,
@@ -168,7 +168,7 @@
     "unfinished_scene": "ch4_atropos_unfinished",
     "goods": [
       {
-        "x": 884,
+        "x": 916,
         "size": [
           44,
           34

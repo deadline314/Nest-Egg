@@ -2873,8 +2873,8 @@
 		},
 		"res://data/levels/ch4_factory_cleaning.tres": {
 			"layout": "res://data/levels/ch4_factory_cleaning_map.json",
-			"level_sha256": "d9e2a26300cbca26c2c0f6e7b2896f7dee3fc4ad41e243615f95d61dd2c920da",
-			"layout_sha256": "49ef07d046433f1ae44ed9de3e3daeb22f2cf432bde58fff5f244d655fe4a755",
+			"level_sha256": "40816ec7e66443e2c10ebacfdd275e2fde1e280c42cd15042540a80f3e86a6b5",
+			"layout_sha256": "3e2cc539a5b7d582299cf61bb1139ab7b6cd8ed2f88bbdab1f903d70ff9c78a6",
 			"paths": {
 				"res://art/environment/props/floor_marking.png": true,
 				"res://art/environment/props/floor_marking_n.png": false,
@@ -3129,20 +3129,8 @@
 		"res://data/levels/ch4_factory_relay.tres": {
 			"layout": "res://data/levels/ch4_factory_relay_map.json",
 			"level_sha256": "b554679c0dfd39b44361653894964c3b152e481b42a109665b6f73480f05aa30",
-			"layout_sha256": "ef29bbb0c6a8db8585a33f05b817eb04df1d226c71d5c21f5173a0466e76a216",
+			"layout_sha256": "c3b5770bf3e3e050276aaae22cbd3a7dfa1fa8e6418b681874a3e93a72742bbd",
 			"paths": {
-				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__broken_conveyor.png": true,
-				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__broken_conveyor_n.png": false,
-				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__broken_conveyor_glow.png": false,
-				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__rust_tank.png": true,
-				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__rust_tank_n.png": false,
-				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__rust_tank_glow.png": false,
-				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__burst_main_pipe.png": true,
-				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__burst_main_pipe_n.png": false,
-				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__burst_main_pipe_glow.png": false,
-				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__fallen_cable_tray.png": true,
-				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__fallen_cable_tray_n.png": false,
-				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__fallen_cable_tray_glow.png": false,
 				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__spalled_concrete.png": true,
 				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__spalled_concrete_n.png": false,
 				"res://art/environment/scene_props/abandoned_factory/abandoned_factory__spalled_concrete_glow.png": false,

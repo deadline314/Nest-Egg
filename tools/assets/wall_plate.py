@@ -9,7 +9,8 @@
       顯示卡的鎖由 comfy_api 自己拿，不要再包 gpu_lock。
 
   python tools/assets/wall_plate.py wash  <資料夾> ch1_handoff --area x0,y0,x1,y1
-      光滑的大面板用這個代替 paint：不重畫，只加接縫下的水痕和深淺。
+      光滑的大面板用這個代替 paint：不重畫，只加接縫下的水痕和深淺。底圖上的裂縫一直重複的，
+      在 wall_moods.json 寫 plain（拿掉）和 damage（少數幾處各畫一個），格式見 wall_damage.py。
 
   python tools/assets/wall_plate.py carry <新的資料夾> ch1_street --old <舊的資料夾>
       牆面改過、重新擷取之後：沒變的地方沿用已經畫好的，只有變了的那幾塊要再 paint。
@@ -32,6 +33,8 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "tools/comfyui"), str(ROOT / "tools/assets")]
+import wall_damage  # noqa: E402
+
 Image.MAX_IMAGE_PIXELS = None
 CELL = (320, 256)  # 一塊的世界像素
 NORMAL_SCALE = 0.5
@@ -67,6 +70,26 @@ DRIFT = 4.0  # 推回原位之後，任何一塊的門窗最多還能差幾個�
 
 def load(folder: Path, name: str) -> np.ndarray:
     return np.asarray(Image.open(folder / name).convert("RGBA"))
+
+
+def mood_of(level: str) -> dict:
+    return json.loads(MOODS.read_text(encoding="utf-8")).get(level, {})
+
+
+def capture(folder: Path, level: str, normal: bool = False) -> np.ndarray:
+    """擷取下來的牆。wall_moods.json 寫了 plain 的，底圖上畫死的裂縫和剝落先拿掉，不然每一塊都長一樣（BG-167）。"""
+    wall = straight(load(folder, f"{level}_wall.png"))
+    raw = straight(load(folder, f"{level}_wall_n.png")) if normal else wall
+    plain = mood_of(level).get("plain")
+    if not plain:
+        return raw
+    tile = np.asarray(Image.open(ROOT / plain["tile"]).convert("RGB"))
+    gain = wall_damage.slab_columns(wall, tile)
+    if not gain.any():
+        raise SystemExit(f"{level}：牆上找不到 {plain['tile']}，wall_moods.json 的 plain 要改")
+    if normal:
+        tile = np.asarray(Image.open(ROOT / plain["tile"].replace(".png", "_n.png")).convert("RGB"))
+    return wall_damage.swap_tile(raw, wall_damage.clean_tile(tile, plain["slabs"]), gain, not normal)
 
 
 def straight(rgba: np.ndarray) -> np.ndarray:
@@ -141,7 +164,7 @@ def house_corners(picture: np.ndarray, edges: list[int], px: int) -> None:
 
 def normals(folder: Path, level: str, picture: np.ndarray, repainted: bool) -> np.ndarray:
     """原本立面的法線打底（門窗、窗台的立體不變），重畫的圖再加上筆觸的細凹凸。"""
-    raw = straight(load(folder, f"{level}_wall_n.png"))
+    raw = capture(folder, level, normal=True)
     n = raw[..., :3].astype(np.float32) / 127.5 - 1.0
     wrong = np.abs(np.linalg.norm(n, axis=2) - 1.0) > 0.2  # 側牆與屋簷是用顏色畫的，不是法線
     n[wrong] = (0, 0, 1)
@@ -171,7 +194,7 @@ def cells(alpha: np.ndarray, px: int):
 def cut(folder: Path, level: str, picture_path: Path | None) -> int:
     layout = json.loads((folder / f"{level}.json").read_text(encoding="utf-8"))
     px = layout["px"]
-    original = straight(load(folder, f"{level}_wall.png"))
+    original = capture(folder, level)
     picture = original
     if picture_path:
         picture = np.asarray(Image.open(picture_path).convert("RGBA")).copy()
@@ -445,7 +468,7 @@ def paint(folder: Path, level: str, area: list[int], seed: int, limit: int, redo
     moods = json.loads(MOODS.read_text(encoding="utf-8"))
     if level not in moods:
         raise SystemExit(f"{MOODS.relative_to(ROOT)} 沒有 {level}：先寫這是什麼地方、什麼氣氛、髒在哪裡")
-    source = straight(load(folder, f"{level}_wall.png"))
+    source = capture(folder, level)
     finished = folder / f"{level}_painted.png"
     canvas = np.asarray(Image.open(finished).convert("RGBA")).copy() if finished.exists() else source.copy()
     done_path = folder / f"{level}_done.png"
@@ -499,7 +522,7 @@ def paint(folder: Path, level: str, area: list[int], seed: int, limit: int, redo
 def wash(folder: Path, level: str, area: list[int], seed: int) -> int:
     """光滑的大面板不交給模型（沒有東西可以照著畫，它會自己編出門和磚）：原圖留著，只在橫縫下面加水痕、整面深淺不一。"""
     px = json.loads((folder / f"{level}.json").read_text(encoding="utf-8"))["px"]
-    source = straight(load(folder, f"{level}_wall.png"))
+    source = capture(folder, level)
     finished, done_path = folder / f"{level}_painted.png", folder / f"{level}_done.png"
     canvas = np.asarray(Image.open(finished).convert("RGBA")).copy() if finished.exists() else source.copy()
     done = np.asarray(Image.open(done_path)).copy() if done_path.exists() else np.zeros(source.shape[:2], np.uint8)
@@ -510,6 +533,12 @@ def wash(folder: Path, level: str, area: list[int], seed: int) -> int:
     if mood.get("flood"):  # 淹過水的地方：水線離地幾像素
         marks = marks * flood_line(source[box], px, mood["flood"], seed)
     canvas[box][..., :3] = (source[box][..., :3] * marks[..., None]).round().astype(np.uint8)
+    if mood.get("damage"):
+        slabs = source[..., 3] > 0
+        if mood.get("plain"):
+            tile = np.asarray(Image.open(ROOT / mood["plain"]["tile"]).convert("RGB"))
+            slabs &= wall_damage.slab_columns(straight(load(folder, f"{level}_wall.png")), tile)[None, :] > 0
+        canvas[box] = wall_damage.apply(canvas, mood["damage"], slabs, px)[box]
     done[box] = 255
     Image.fromarray(canvas).save(finished, compress_level=1)
     Image.fromarray(done).save(done_path)
@@ -575,7 +604,7 @@ def water_marks(wall: np.ndarray, px: int, seed: int, wet: float = 0.4) -> np.nd
 
 
 def carry(folder: Path, level: str, old: Path) -> int:
-    source, before = straight(load(folder, f"{level}_wall.png")), straight(load(old, f"{level}_wall.png"))
+    source, before = capture(folder, level), capture(old, level)
     if source.shape != before.shape:
         raise SystemExit(f"{level} 的牆從 {before.shape} 變成 {source.shape}，不能沿用")
     kept = lit(json.loads((folder / f"{level}.json").read_text(encoding="utf-8")), source.shape[:2])  # 發光的地方本來就照新的牆，換了不用重畫

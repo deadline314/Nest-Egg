@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="LevelData" load_steps=12 format=3]
+[gd_resource type="Resource" script_class="LevelData" load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://data/scripts/level_data.gd" id="1_level_data"]
 [ext_resource type="Script" path="res://data/scripts/portal_data.gd" id="2_portal_data"]
@@ -35,6 +35,17 @@ height = 68
 style = "door"
 
 [sub_resource type="Resource" id="Resource_2"]
+script = ExtResource("2_portal_data")
+id = &"gallery_office"
+locked_text = "這扇門焊死了，打不開。"
+localized_locked_text = Dictionary[String, String]({"en": "This door is welded shut.", "ja": "この扉は溶接されていて開かない。"})
+prompt = "{interact} 開門"
+localized_prompts = Dictionary[String, String]({"en": "{interact} Open the door", "ja": "{interact} ドアを開ける"})
+width = 32
+height = 68
+style = "door"
+
+[sub_resource type="Resource" id="Resource_3"]
 script = ExtResource("6_lighting_zone")
 start_tile = 0
 blend_tiles = 12
@@ -50,6 +61,7 @@ height = 24
 legend = Dictionary[String, Resource]({
 "↥": SubResource("Resource_0"),
 "↩": SubResource("Resource_1"),
+"⊠": SubResource("Resource_2"),
 "ⓙ": ExtResource("3_ch4_egret_at_rail"),
 "ⓩ": ExtResource("4_ch4_office_release"),
 "⦿": ExtResource("5_atropos")
@@ -60,7 +72,7 @@ persistent_world = true
 show_chapter_card = false
 environment = ExtResource("8_ch4_factory_cleaning")
 layout_path = "res://data/levels/ch4_factory_cleaning_map.json"
-lighting_zones = Array[ExtResource("6_lighting_zone")]([SubResource("Resource_2")])
+lighting_zones = Array[ExtResource("6_lighting_zone")]([SubResource("Resource_3")])
 story_triggers = PackedStringArray()
 scenery_reacts = true
 safe_resume_level = "res://data/levels/ch4_factory_safety.tres"

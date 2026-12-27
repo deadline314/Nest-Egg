@@ -2492,22 +2492,6 @@
   "who": "走掉的人",
   "use": "輪子掉了的辦公椅"
  },
- "abandoned_factory__burst_main_pipe": {
-  "m": 2.29,
-  "kind": "reacts",
-  "why": "爆管",
-  "made_of": ["metal", "water"],
-  "who": "管線工",
-  "use": "送水的主管，凍裂後沒人關"
- },
- "abandoned_factory__fallen_cable_tray": {
-  "m": 1.76,
-  "kind": "reacts",
-  "why": "線槽掉下來",
-  "made_of": ["metal", "power"],
-  "who": "電工",
-  "use": "架著全廠的電線，一頭掉下來了"
- },
  "abandoned_factory__patched_plates": {
   "m": 2.02,
   "kind": "reacts",

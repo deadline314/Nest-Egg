@@ -8,6 +8,7 @@ extends RefCounted
 ## inside 門洞裡看得到的畫面、rest 走得過去時平常開幾成、shut_frame 還不能走時換成哪張圖；沒有門板的（梯子、柵門貨梯）只寫 frame。
 ## 門板畫在整張圖上的（貨梯的柵門、播音室的門、屋頂樓梯間）寫 cut＝true：門板就是 opening 那一塊，從圖上切出來會動；門本身就是場景擺設的，props 寫「擺設: 外觀」。
 ## handle 把手在門板上的哪裡（比例）、button 按鈕在門框圖上的哪裡（按了才開的電梯）、lit 門洞裡亮著的燈光顏色。
+## dark_shut 還不能走時裡面的燈是關的（樓梯間：打開之後才看得到燈）。
 ## shaft 是維修井（ServiceShaft）：down 地上的機械艙蓋、up 牆上的爬梯，climb 是爬梯到天花板多高。
 ## 資料或圖缺了：記錄是哪一種、哪個檔，回傳空字典，門退回舊的簡單畫法，不會讓關卡壞掉。
 
@@ -78,7 +79,7 @@ static func look(look_id: String) -> Dictionary:
 		"lamp": Vector2(float(lamp[0]), float(lamp[1])), "has_lamp": spec.has("lamp"),
 		"hinge": -1 if str(spec.get("hinge", "left")) == "left" else 1,
 		"sounds": spec.get("sounds", {}) if spec.get("sounds") is Dictionary else {},
-		"shaft": str(spec.get("shaft", "")), "climb": float(spec.get("climb", 0.0)),
+		"dark_shut": bool(spec.get("dark_shut", false)), "shaft": str(spec.get("shaft", "")), "climb": float(spec.get("climb", 0.0)),
 	}
 
 

@@ -141,7 +141,8 @@
     "ch1_warehouse.wh_vault": "siding",
     "ch1_warehouse.wh_street": "siding",
     "ch1_lounge.lounge_exit": "home",
-    "ch1_street.street_warehouse": "siding"
+    "ch1_street.street_warehouse": "siding",
+    "ch4_factory_cleaning.gallery_office": "welded"
   },
   "looks": {
     "steel": {
@@ -427,7 +428,8 @@
       "handle": [
         0.88,
         0.51
-      ]
+      ],
+      "dark_shut": true
     },
     "stairs_up": {
       "frame": "res://art/environment/scene_props/door_parts/door_parts__steel_frame.png",
@@ -458,7 +460,8 @@
       "handle": [
         0.88,
         0.51
-      ]
+      ],
+      "dark_shut": true
     },
     "floor_hatch": {
       "frame": "res://art/environment/scene_props/door_parts/door_parts__floor_hatch.png",
@@ -780,6 +783,27 @@
         0.9,
         0.45
       ]
+    },
+    "welded": {
+      "frame": "res://art/environment/scene_props/door_parts/door_parts__old_iron_frame.png",
+      "leaf": "res://art/environment/scene_props/door_parts/door_parts__old_iron_leaf.png",
+      "opening": [
+        0.1648,
+        0.1147,
+        0.7994,
+        0.9503
+      ],
+      "size": [
+        36.4,
+        72.4
+      ],
+      "motion": "swing",
+      "hinge": "left",
+      "sounds": {
+        "open": "door_steel_open",
+        "close": "door_steel_close",
+        "locked": "door_locked_steel"
+      }
     }
   },
   "parts": {
@@ -795,11 +819,13 @@
   },
   "gate_sounds": {
     "shutter": {
-      "move": "shutter_roll", "locked": "shutter_held"
+      "move": "shutter_roll",
+      "locked": "shutter_held"
     },
     "bulkhead": {
       "move": "gate",
-      "latch": "latch_bolt", "locked": "door_locked_steel"
+      "latch": "latch_bolt",
+      "locked": "door_locked_steel"
     }
   },
   "props": {

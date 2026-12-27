@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import depth_normals
@@ -53,6 +53,7 @@ def mirrored(half: Image.Image, middle: Image.Image) -> Image.Image:
 
 
 RAIL = 26   # 欄杆多高（世界像素）
+GALLERY_RAIL = 32
 DECK = 362  # 後陽台原圖裡踩的那條線在第幾列
 
 
@@ -211,7 +212,193 @@ def glass_walk(size: tuple[int, int]) -> Image.Image:
     return sheet
 
 
-CUTTERS = {"glass_walk": glass_walk, "steel_stair": stair_tile(32), "steel_landing": stair_tile(16), "roof_edge": roof_edge, "freezer": freezer, "rice_sacks": rice_sacks, "bike_shed": bike_shed, "wood_floor": wood_floor, "hoist_beam": hoist_beam, "range_hood": range_hood,
+def prop(name: str) -> Image.Image:
+    return Image.open(PROPS / name.split("__")[0] / f"{name}.png").convert("RGBA")
+
+
+def levelled(image: Image.Image, drop: float, pivot: float = 0) -> Image.Image:
+    """把歪著的東西扳平：從 pivot 那一欄起，每往右一個像素、往上移 drop 個像素。"""
+    return image.transform(image.size, Image.AFFINE, (1, 0, 0, drop, 1, -drop * pivot), Image.BICUBIC)
+
+
+TRAY = "abandoned_factory__fallen_cable_tray"
+TRAY_RISE = 14   # 散開的電線比踩的那條線高出多少（世界像素）
+
+
+def cable_tray(size: tuple[int, int]) -> Image.Image:
+    """牆上的線槽（BG-167）：兩端有托架，中間取直的一段。"""
+    raw, sheet, x = prop(TRAY), Image.new("RGBA", size), 0
+    for left, width in ((5, 24), (110, 48), (525, 24)):
+        sheet.paste(cut(raw, (left, -2, left + width * 4.05, -2 + 25 * 4.05), width, 25), (x * PX, 0))
+        x += width
+    return sheet
+
+
+def cable_tray_fallen(size: tuple[int, int]) -> Image.Image:
+    """斷掉垂下來的線槽：斷口照原圖，直的那一截蓋在散開的電線上面。扳平畫，斜度由遊戲給。"""
+    raw, sheet, scale = prop(TRAY), Image.new("RGBA", size), 4.05
+    left, top, high = 1024 - size[0] / PX * scale, 10 - TRAY_RISE * scale, size[1] / PX
+    straight = raw.copy()
+    straight.paste((0, 0, 0, 0), (608, 58, 640, raw.height))   # 歪掉那一截的頭，換成下面扳平的
+    loose = levelled(raw, 0.31, 640)
+    ImageDraw.Draw(loose).polygon([(0, 0), (690, 0), (634, 40), (0, 40)], fill=(0, 0, 0, 0))   # 電線從槽口斜著散出來，不要一刀切齊
+    for picture, start, end, down in ((loose, 634, 1024, 28), (straight, left, 637, 0)):   # 先畫散開的，再蓋上直的
+        part = cut(picture, (start, top + down, end, top + down + high * scale), (end - start) / scale, high)
+        sheet.alpha_composite(part, (round((start - left) / scale * PX), 0))
+    return sheet
+
+
+def worn(image: Image.Image) -> Image.Image:
+    """別的場景借來的機器太新太鮮豔：褪色、壓暗、偏暖，青色的燈和反光變成灰的（BG-167）。"""
+    pixels = np.asarray(image).astype(np.float32)
+    colour, grey = pixels[..., :3], pixels[..., :3].mean(axis=2, keepdims=True)
+    cold = np.clip((pixels[..., 2:3] - pixels[..., :1]) / 40, 0, 1)
+    faded = grey + (colour - grey) * (0.6 - 0.5 * cold)
+    faded = np.where(faded > 110, 110 + (faded - 110) * 0.5, faded) * np.array([0.92, 0.86, 0.78])
+    return Image.fromarray(np.dstack([faded.clip(0, 255), pixels[..., 3]]).astype(np.uint8), "RGBA")
+
+
+def burst_pipe(size: tuple[int, int]) -> Image.Image:
+    """爆開的大水管：左端從牆上的套管出來，兩個吊架掛著，右端是破口和彎頭。中間直管可以接長。"""
+    raw = prop("abandoned_factory__burst_main_pipe")
+    left, scale = 24, (848 + 24) / (size[0] / PX)
+    sheet = Image.new("RGBA", (raw.width + left, raw.height + 40))
+    y, big = 166, Image.new("RGBA", (sheet.width * 4, sheet.height * 4))   # 管子中心在第幾列；套管放大畫再縮，邊緣才平滑
+    pen = ImageDraw.Draw(big)
+    for x, around, tone in ((66, 66, INK), (66, 63, (58, 54, 50, 255)), (66, 56, (40, 38, 37, 255)), (66, 52, (12, 12, 14, 255))):
+        pen.ellipse([4 * v for v in (x - around, y - around, x + around, y + around)], fill=tone)   # 牆上的套管：法蘭圈和黑洞
+    for turn in range(8):
+        at = np.array([66, y]) + 59 * np.array([np.cos(turn * np.pi / 4 + 0.4), np.sin(turn * np.pi / 4 + 0.4)])
+        pen.ellipse((*(at * 4 - 16), *(at * 4 + 16)), fill=(88, 80, 72, 255), outline=INK, width=4)
+    sheet = big.resize(sheet.size, Image.LANCZOS)
+    pen = ImageDraw.Draw(sheet)
+    pipe = Image.new("RGBA", sheet.size)
+    pipe.paste(raw, (left, 0))
+    clear = np.asarray(pipe).copy()
+    columns, rows = np.arange(sheet.width)[None, :], np.arange(sheet.height)[:, None]
+    clear[(columns < 66) & ((columns - 66) ** 2 + (rows - y) ** 2 > 48 ** 2)] = 0   # 左端轉進牆裡，看到的是圓的
+    shade = np.clip((columns - 20) / 50, 0.25, 1.0)[..., None]
+    clear[..., :3] = (clear[..., :3] * shade).astype(np.uint8)
+    sheet.alpha_composite(Image.fromarray(clear, "RGBA"))
+    steel = np.asarray(prop("abandoned_factory__collapsed_roof").crop((190, 48, 540, 64)).convert("L")).astype(np.float32)[..., None] * np.array([1.05, 0.98, 0.9])
+    steel = Image.fromarray(steel.clip(0, 255).astype(np.uint8)).convert("RGBA")   # 吊架用屋頂鋼樑的鐵：畫法才一樣
+    for x in (156, 600 + left):   # 吊架：牆上的托座、吊桿、包住管子的鐵箍
+        rod = steel.rotate(90, expand=True)
+        sheet.paste(rod.crop((3, 20, 11, 130)), (x - 4, 10))
+        sheet.paste(steel.crop((40, 0, 74, 15)), (x - 17, 0))
+        band = np.asarray(sheet.crop((x - 8, 115, x + 8, 218))).astype(np.float32)   # 鐵箍貼著管子的明暗
+        grey = band[..., :3].mean(axis=2, keepdims=True) * np.array([0.98, 0.93, 0.86]) * 0.85
+        sheet.paste(Image.fromarray(np.dstack([grey, np.full(band.shape[:2], 255.0)]).astype(np.uint8), "RGBA"), (x - 8, 115))
+        for box in ((x - 5, 14, x + 4, 116), (x - 18, 0, x + 17, 15), (x - 9, 114, x + 8, 218)):
+            pen.rectangle(box, outline=INK, width=2)
+        for side in (-11, 10):
+            pen.ellipse((x + side - 3, 4, x + side + 3, 10), fill=(96, 88, 78, 255), outline=INK)
+    top = 121 - 32 * scale
+    return cut(sheet, (0, top, sheet.width - 1, top + size[1] / PX * scale), size[0] / PX, size[1] / PX)
+
+
+def floor_sweeper(size: tuple[int, int]) -> Image.Image:
+    """駕駛式洗地車（BG-167）：車身上有一個像字又不是字的刮痕，用旁邊乾淨的鐵皮蓋掉。"""
+    raw = keyed("floor_sweeper")
+    patch = raw.crop((560, 597, 606, 629))
+    mask = Image.new("L", patch.size)
+    ImageDraw.Draw(mask).rectangle((5, 5, patch.width - 6, patch.height - 6), fill=255)
+    raw.paste(patch, (608, 597), mask.filter(ImageFilter.GaussianBlur(2)))
+    return cut(raw, (108, 157, 984, 704), size[0] / PX, size[1] / PX)
+
+
+def gallery(size: tuple[int, int]) -> Image.Image:
+    """二樓鋼走廊（BG-167）：左端焊在牆柱上，右端被屋頂撞斷。原圖的欄杆只到膝蓋，把橫桿之間的空隙拉高，桿子本身不變粗。"""
+    raw, scale, deck, bent = keyed("gallery"), 1500 / (size[0] / PX), 388, 1364
+    tall = round(GALLERY_RAIL * scale)
+    rail = Image.new("RGBA", (raw.width, tall))
+    gap = (tall - 14 - 14 - 46) // 2
+    y = 0
+    for top, bottom, high in ((263, 277, 14), (277, 307, gap), (307, 321, 14), (321, 342, tall - 74 - gap), (342, 388, 46)):
+        rail.paste(raw.crop((0, top, bent, bottom)).resize((bent, high), Image.LANCZOS), (0, y))
+        y += high
+    rail.paste(raw.crop((bent, 263, raw.width, deck)).resize((raw.width - bent, tall), Image.LANCZOS), (bent, 0))
+    sheet = Image.new("RGBA", size)
+    sheet.paste(rail.crop((22, 0, 1522, tall)).resize((size[0], GALLERY_RAIL * PX), Image.LANCZOS), (0, 0))
+    under = size[1] / PX - GALLERY_RAIL
+    sheet.paste(cut(raw, (22, deck, 1522, deck + under * scale), size[0] / PX, under), (0, GALLERY_RAIL * PX))
+    return sheet
+
+
+def _pieces(mask: np.ndarray, least: int) -> np.ndarray:
+    """只留面積夠大的連續塊。"""
+    from scipy import ndimage
+    labels, _ = ndimage.label(mask, np.ones((3, 3)))
+    keep = np.bincount(labels.ravel()) >= least
+    keep[0] = False
+    return keep[labels]
+
+
+ROOF_RISE = 26   # 後面的浪板比踩的那條線高出多少（世界像素）
+ROOF_FALL = 96 / 208   # 遊戲把這張圖往右下斜多少
+
+
+def _torn_sheet(wide: int, high: int, seed: int, tone: float) -> Image.Image:
+    """一片撕破的浪板：料子取自撕開的浪板牆，四邊參差，撕開的邊翻出淺色的鐵。"""
+    width, height = wide * 2, high * 2   # 畫兩倍大再縮，邊緣才不會一格一格
+    dice = np.random.default_rng(seed)
+    strip = prop("abandoned_factory__torn_sheet_wall").crop((62, 120, 152, 560)).convert("RGB").resize((180, 880), Image.LANCZOS)
+    sheet = Image.new("RGB", (width, height))
+    for x in range(0, width, strip.width):
+        sheet.paste(strip.resize((strip.width, max(height, 880))), (x, 0))
+    corners = []
+    for start, end, bite in (((0, 0), (width, 0), 0.16), ((width, 0), (width, height), 0.12), ((width, height), (0, height), 0.3), ((0, height), (0, 0), 0.12)):
+        steps = max(4, round(np.hypot(end[0] - start[0], end[1] - start[1]) / 52))
+        inward = np.array([-(end[1] - start[1]), end[0] - start[0]]) / max(1, np.hypot(end[0] - start[0], end[1] - start[1]))
+        for step in range(steps):
+            at = np.array(start) + (np.array(end) - start) * (step + dice.uniform(-0.3, 0.3)) / steps
+            corners.append(tuple(at + inward * min(width, height) * dice.uniform(0.02, bite)))
+    mask = Image.new("L", sheet.size)
+    ImageDraw.Draw(mask).polygon(corners, fill=255)
+    whole = _pieces(np.asarray(mask.filter(ImageFilter.MinFilter(21))) > 0, width * height // 4)   # 去掉尖角外的碎片
+    mask = Image.fromarray(whole.astype(np.uint8) * 255).filter(ImageFilter.MaxFilter(21))
+    lit = np.asarray(sheet).astype(np.float32) * tone * 1.5
+    inner = np.asarray(mask.filter(ImageFilter.MinFilter(15))) > 0
+    rim = (np.asarray(mask) > 0) & ~inner & (np.asarray(Image.fromarray((dice.random((height // 48 + 1, width // 48 + 1)) * 255).astype(np.uint8)).resize(sheet.size)) > 95)
+    lit[rim] = np.array([128, 124, 116]) * tone
+    lit[(np.asarray(mask) > 0) & (np.asarray(mask.filter(ImageFilter.MinFilter(5))) == 0)] = 14
+    return Image.fromarray(np.dstack([lit.clip(0, 255), np.asarray(mask)]).astype(np.uint8), "RGBA").resize((wide, high), Image.LANCZOS)
+
+
+def fallen_roof(size: tuple[int, int]) -> Image.Image:
+    """塌下來的一片屋頂：前面是踩的鋼樑和桁架，後面帶著一大片撕破的浪板和破布，落地那頭壓著碎塊。圖是平的，斜度由遊戲給。"""
+    pixels = np.asarray(levelled(prop("abandoned_factory__collapsed_roof"), -0.03)).copy()
+    red, blue, light = pixels[..., 0].astype(int), pixels[..., 2].astype(int), pixels[..., :3].max(axis=2)
+    sky = Image.fromarray(((blue - red > 1) & (light < 75)).astype(np.uint8) * 255)
+    sky = _pieces(np.asarray(sky.filter(ImageFilter.MedianFilter(5)).filter(ImageFilter.MaxFilter(3))) > 0, 500)
+    pixels[sky] = 0
+    pixels[~_pieces(pixels[..., 3] > 40, 900)] = 0   # 天空拿掉以後剩下的碎點
+    frame, scale = Image.fromarray(pixels, "RGBA"), 1020 / (size[0] / PX)
+    line = round(ROOF_RISE * scale)   # 踩的那條線在第幾列
+    sheet = Image.new("RGBA", (1020, round(size[1] / PX * scale)))
+    for x, y, width, height, turn, seed, tone in ((20, -70, 300, 270, 3, 4, 0.62), (520, -96, 330, 250, -4, 9, 0.6), (270, -118, 330, 330, -2, 2, 0.85), (740, -40, 230, 130, 5, 7, 0.8)):
+        panel = _torn_sheet(width, height, seed, tone).rotate(turn, Image.BICUBIC, expand=True)
+        sheet.alpha_composite(panel, (x, max(0, line + y)))
+    for box, x, y, wide in (((258, 88, 350, 345), 146, 30, 0.72), ((680, 95, 842, 345), 540, 26, 0.8), ((360, 60, 430, 170), 420, 34, 1.3)):   # 跟上面破洞同一種布
+        flap = frame.crop(box).transpose(Image.FLIP_LEFT_RIGHT)
+        sheet.alpha_composite(flap.resize((round(flap.width * wide), round(flap.height * wide))), (x, line + y))
+    sheet.alpha_composite(frame.crop((0, 35, 1020, 35 + sheet.height - line)), (0, line))
+    sheet.alpha_composite(frame.crop((0, 20, 1020, 35)), (0, line - 15))
+    heap = prop("abandoned_factory__fallen_beam_rubble").crop((0, 40, 1024, 252)).resize((450, 130), Image.LANCZOS)   # 碎塊堆在落地的那頭前面，不高過踩的那條線
+    tall = Image.new("RGBA", (heap.width, heap.height + 210))
+    tall.paste(heap, (0, 210))
+    tall, x = levelled(tall, ROOF_FALL), 1020 - heap.width
+    at = round(line + heap.width * ROOF_FALL) - tall.height + 4
+    over = max(0, line + 14 - at)
+    sheet.alpha_composite(tall.crop((0, over, tall.width, tall.height)), (x, at + over))
+    return sheet.resize(size, Image.LANCZOS)
+
+
+CUTTERS = {"gallery": gallery, "boiler_tank": whole("boiler_tank", (67, 158, 1243, 578)), "floor_sweeper": floor_sweeper,
+           "cable_tray": cable_tray, "cable_tray_fallen": cable_tray_fallen, "burst_pipe": burst_pipe, "fallen_roof": fallen_roof,
+           "cable_reel": lambda size: worn(cut(prop("broadcast_outside__cable_reel"), (-14, 0, 270, 240), size[0] / PX, size[1] / PX)),
+           "generator": lambda size: worn(cut(prop("broadcast_roof__generator_unit"), (0, 0, 451, 360), size[0] / PX, size[1] / PX)),
+           "glass_walk": glass_walk, "steel_stair": stair_tile(32), "steel_landing": stair_tile(16), "roof_edge": roof_edge, "freezer": freezer, "rice_sacks": rice_sacks, "bike_shed": bike_shed, "wood_floor": wood_floor, "hoist_beam": hoist_beam, "range_hood": range_hood,
            "ac_two": whole("ac_two", (88, 90, 688, 1026)), "door_canopy": whole("door_canopy", (52, 123, 1295, 483)),
            "switch_box": whole("switch_box", (136, 169, 824, 974)), "retaining_wall": whole("retaining_wall", (12, 415, 890, 817)),
            "balcony": balcony, "escape": escape, "tarp": tarp, "pipe_rack": pipe_rack,

@@ -99,8 +99,8 @@
    "combat": true,
    "group": "factory_relay",
    "features": {
-    "landmark": "管線跨過分段的維修架。",
-    "loop": "兩側階梯連接上層，底層可不停步穿過。",
+    "landmark": "爆開的大水管和旁邊的水槽。",
+    "loop": "線槽斷掉的那一截從上層斜到地面，之後線盤和水管再接回上層；底層可不停步穿過。",
     "vertical": "上層有探頭，地面有看守。",
     "reward": "可抵達能回裝卸帶的安全臺。"
    },
@@ -132,7 +132,7 @@
      "lock": false,
      "wave_zone": false,
      "x0": 58,
-     "x1": 73,
+     "x1": 78,
      "members": [
       "探照無人機",
       "狙擊手"
@@ -166,8 +166,8 @@
    "group": "factory_cleaning",
    "features": {
     "landmark": "鷺所在的固定上層欄杆。",
-    "vertical": "工作帶上層保有可到達的支撐。",
-    "loop": "可退回清掃工作帶。"
+    "vertical": "洗地車上得了二樓走廊，塌下來的屋頂從走廊滑到地面。",
+    "loop": "走廊底下也走得通，屋頂從地面走得回走廊；可退回清掃工作帶。"
    },
    "encounters": []
   },

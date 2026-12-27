@@ -2667,7 +2667,7 @@ const SPOTS := {
 	"ch4_factory_loading": [["grenadier", 28, 20, [35, 15]]],
 	"ch2_market_gate": [["caller", 51, 36, [47, 31]]],
 	"ch2_ledger_front": [["closet", 58, 20, [56, 16]]],
-	"ch4_factory_relay": [["sniper", 61, 20, [66, 14]], ["cable", 80, 20, [86, 16]]],
+	"ch4_factory_relay": [["sniper", 61, 20, [68, 15]], ["cable", 80, 20, [86, 16]]],
 	"ch1_stall": [["a", 20], ["awning", 41], ["cat_bowl", 39, 13, [41, 11]]],
 	"ch1_vault": [["safe", 29, 29, [33, 25]]],
 	"ch1_street": [["wall", 33], ["market", 84], ["mid", 130], ["dock", 196], ["secret", 187, 52, [182, 48]]],

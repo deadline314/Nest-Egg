@@ -7,6 +7,7 @@ import cv2
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
+import wall_damage
 import wall_plate
 
 
@@ -125,6 +126,30 @@ class Align(unittest.TestCase):
         self.assertGreater(share, 0)
         self.assertLess(np.abs(mended[310:430, 510:590].astype(int) - self.wall[310:430, 510:590]).max(), 12)
         self.assertEqual(wall_plate.mend(self.wall, self.wall, self.area)[1], 0)
+
+    def test_repeated_cracks_are_taken_off_the_slabs_but_not_the_posts(self):
+        tile = np.full((64, 64, 3), 100, np.uint8)
+        tile[:4], tile[:, :4] = 30, 30
+        cracked = tile.copy()
+        cracked[30:32, 20:50] = 10
+        wall = np.dstack([np.tile(cracked, (3, 4, 1)), np.full((192, 256), 255, np.uint8)])
+        wall[:, 100:110, :3] = 20  # 柱子
+        wall[:, 110:116, :3] = (wall[:, 110:116, :3] * 0.65).astype(np.uint8)  # 柱子的影子
+        gain = wall_damage.slab_columns(wall, cracked)
+        out = wall_damage.swap_tile(wall, wall_damage.clean_tile(cracked, [[0, 0, 64, 64]]), gain)
+        self.assertTrue((out[:, 100:110] == wall[:, 100:110]).all())
+        self.assertGreater(out[94:96, 84:98, :3].min(), 95)
+        self.assertGreater(out[94:96, 111:114, :3].min(), 60)
+
+    def test_damage_stays_on_the_slabs_and_every_seed_looks_different(self):
+        plain = np.full((400, 400, 4), 200, np.uint8)
+        area = np.ones((400, 400), bool)
+        area[:, 200:] = False
+        spot = lambda seed: wall_damage.apply(plain, [{"kind": "spall", "at": [45, 40], "size": [30, 20], "seed": seed}, {"kind": "crack", "from": [40, 30], "to": [60, 80], "seed": seed}], area, 4)  # noqa: E731
+        one, two = spot(1), spot(2)
+        self.assertTrue((one[:, 200:] == 200).all())
+        self.assertGreater((one[:, :200, 0] < 150).sum(), 400)
+        self.assertGreater((one != two).any(2).sum(), 400)
 
     def test_window_light_reaches_the_wall_but_not_the_sky(self):
         art = "art/environment/facades/street_flat_b2_glow.png"

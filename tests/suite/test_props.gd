@@ -2467,6 +2467,21 @@ func _test_doors() -> void:
 		var portal: Portal = doors[state]
 		check(portal.door_state() == state and portal._leaf != null and portal._art != null, "door %s builds a frame and a leaf and reports its state" % state)
 		marks[state] = portal.state_marks()
+	var stairs := PortalData.new()   # 打完清理隊長才上得去的樓梯：燈到那時候才亮（BG-165）
+	stairs.id = &"arena_office"
+	stairs.target_level = "res://data/levels/ch4_factory_office.tres"
+	stairs.requires_flag = &"bg84_stairs_not_yet"
+	var stairwell := Portal.new()
+	stairwell.area_id = "ch4_factory_cleaning"
+	stairwell.configure(stairs, Vector2i(10, 10))
+	level.add_child(stairwell)
+	await frames(2)
+	var shut_light := stairwell._view.modulate.get_luminance() if stairwell._view != null else -1.0
+	GameState.set_flag(&"bg84_stairs_not_yet")
+	await motion(0.05)
+	check(shut_light >= 0.0 and shut_light < 0.15 and stairwell._view.modulate == Color.WHITE, "a stairwell stays dark until the way up is open (%.2f, then %s)" % [shut_light, stairwell._view.modulate])
+	GameState.set_flag(&"bg84_stairs_not_yet", false)
+	stairwell.queue_free()
 	check(_door_marks_distinct(marks), "the door states can be told apart without colour: %s" % [marks])
 	check(marks[Portal.STATE_OPEN]["lamp_leak"] and not marks[Portal.STATE_LOCKED]["lamp_leak"] and not marks[Portal.STATE_STORY]["lamp_leak"], "only a door you can go through lets light out under it")
 	var stripped := marks.duplicate(true)

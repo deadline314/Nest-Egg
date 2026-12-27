@@ -250,6 +250,100 @@
    ],
    "height": 7,
    "hold": "slab"
+  },
+  "cable_tray": {
+   "name": "線槽",
+   "cut": [
+    24,
+    48,
+    24
+   ],
+   "height": 22,
+   "hold": "wall",
+   "rise": 3
+  },
+  "cable_tray_fallen": {
+   "name": "斷掉垂下來的線槽",
+   "cut": [
+    0,
+    192,
+    0
+   ],
+   "height": 24,
+   "hold": "wall",
+   "rise": 14
+  },
+  "burst_pipe": {
+   "name": "爆開的大水管",
+   "cut": [42, 28, 142],
+   "height": 48,
+   "hold": "wall",
+   "rise": 32
+  },
+  "cable_reel": {
+   "name": "電纜線盤",
+   "cut": [
+    0,
+    64,
+    0
+   ],
+   "height": 48,
+   "rise": 6,
+   "hold": "floor"
+  },
+  "boiler_tank": {
+   "name": "臥式冷卻水槽",
+   "cut": [
+    0,
+    224,
+    0
+   ],
+   "height": 80,
+   "hold": "floor",
+   "rise": 0
+  },
+  "generator": {
+   "name": "備用發電機",
+   "cut": [
+    0,
+    64,
+    0
+   ],
+   "height": 48,
+   "hold": "floor",
+   "rise": 7
+  },
+  "floor_sweeper": {
+   "name": "駕駛式洗地車",
+   "cut": [
+    0,
+    80,
+    0
+   ],
+   "height": 48,
+   "hold": "floor"
+  },
+  "gallery": {
+   "name": "二樓鋼走廊",
+   "cut": [
+    0,
+    272,
+    0
+   ],
+   "height": 24,
+   "hold": "wall",
+   "rise": 32
+  },
+  "fallen_roof": {
+   "name": "塌下來的屋頂",
+   "cut": [
+    0,
+    208,
+    0
+   ],
+   "height": 64,
+   "hold": "floor",
+   "rise": 26
   }
  }
 }

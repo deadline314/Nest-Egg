@@ -53,6 +53,8 @@ const KERB_STEEL := Color("23272d")
 ## 把手在門板圖上的哪裡（比例；沒寫 handle 的門用這個，門軸在右邊的左右相反）。
 const HANDLE := Vector2(0.8, 0.476)
 const LIT_ROOM := 4.0
+## 燈還沒亮的樓梯間（BG-165）：只剩隱約的台階。
+const DARK_INSIDE := Color(0.09, 0.09, 0.11)
 ## 手扶在門上最低離地多高。
 const GRIP_HEIGHT := 35.0
 const HAND_OPEN_TIME := 0.62
@@ -94,6 +96,7 @@ var _look: Dictionary = {}
 var _leaf: Sprite2D
 var _swing: _SwingLeaf
 var _inside: _DoorInside
+var _view: Sprite2D   ## 門洞裡看得到的畫面（樓梯、井道）
 var _decor: _DoorDecor
 var _opening := Rect2()
 ## 門框（或整座梯子、電梯）畫在哪裡；走得過去時門板平常開幾成（窗、柵門）；兩片門的另一片。
@@ -393,6 +396,7 @@ func _on_local_replay_closed() -> void:
 ## 門板的動畫是純外觀，跟著畫面更新走（不靠物理影格）。
 func _process(delta: float) -> void:
 	var rest: float = _rest_target()
+	_light_view()
 	if is_instance_valid(_act):
 		return   # 門板跟著她的手走
 	if not is_equal_approx(_door_open, _door_target) or not is_equal_approx(_rest, rest):
@@ -492,7 +496,9 @@ func _build_door() -> void:
 func _show_inside() -> void:
 	if _look["inside"] != null:
 		# 樓梯、井道、廚房、巷子深處：門洞裡看得到的畫面，自己帶光。
-		LightKit.mark_emissive(_sprite(_look["inside"], _opening, "DoorInside"))
+		_view = _sprite(_look["inside"], _opening, "DoorInside")
+		LightKit.mark_emissive(_view)
+		_light_view()
 	else:
 		# 門洞裡面（門框圖的門洞是平的黑）：往內漸暗的牆、往裡延伸的地板、另一側漏出目的地區域的光色。
 		_inside = _DoorInside.new()
@@ -505,6 +511,12 @@ func _show_inside() -> void:
 		_inside.show_behind_parent = true
 		LightKit.mark_emissive(_inside)
 		add_child(_inside)
+
+
+## 還不能走的樓梯間裡面是暗的，劇情到了燈才亮（BG-165）。
+func _light_view() -> void:
+	if _view != null and _look.get("dark_shut", false):
+		_view.modulate = Color.WHITE if is_open() else DARK_INSIDE
 
 
 ## 會動的門板。material 是門畫在擺設上時擺設自己的材質，門板才和它同一個顏色。

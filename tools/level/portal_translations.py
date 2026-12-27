@@ -22,6 +22,7 @@ PROMPTS = {
     "進清掃工作廊": ("Enter the sweep work corridor", "清掃の作業通路に入る"),
     "退回工作帶": ("Go back to the work lane", "作業レーンに戻る"),
     "上樓進原帳辦公室": ("Go upstairs to the ledger office", "階段を上がって原簿の事務室に入る"),
+    "開門": ("Open the door", "ドアを開ける"),
     "下樓回工作廊": ("Go back down to the work corridor", "階段を下りて作業通路に戻る"),
     "進清理工作帶": ("Enter the sweep work lane", "清掃の作業レーンに入る"),
     "退回清理線安全臺": ("Go back to the safe platform", "安全台に戻る"),
@@ -128,6 +129,7 @@ LOCKS = {
     "先上屋頂聽燈怎麼說。": ("Go up to the roof and hear what Wick has to say first.", "先に、屋上で灯の話を聞く。"),
 
     "先到工作帶另一頭看讀數。": ("Check the reading at the far end of the work lane first.", "先に、作業レーンの向こう側で数値を見る。"),
+    "這扇門焊死了，打不開。": ("This door is welded shut.", "この扉は溶接されていて開かない。"),
     "等清理隊長撤出工作廊。": ("Wait for the cleanup captain to leave the work corridor.", "清掃隊の隊長が作業通路を出るのを待つ。"),
     "先在安全臺聽完廠內廣播。": ("Listen to the whole announcement at the safe platform first.", "先に、安全台で工場の放送を最後まで聞く。"),
     "先試一次清掃線。": ("Try the sweep line once first.", "先に、清掃線を一度試す。"),
