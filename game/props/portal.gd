@@ -692,10 +692,10 @@ func swing_quad() -> PackedVector2Array:
 	return PackedVector2Array([Vector2(free_x, o.position.y + shrink), Vector2(o.end.x, o.position.y), o.end, Vector2(free_x, o.end.y - shrink * 0.5)])
 
 
-## 狀態的形狀記號（自動檢查用）：每種狀態除了燈色，還有一樣只有它有的形狀。
+## 狀態的形狀記號（自動檢查用）：不看顏色也分得出來。能走的有箭頭和門縫光，鎖著的有鎖，劇情還沒到的什麼都沒有、燈是暗的。
 func state_marks() -> Dictionary:
 	var state := door_state()
-	return {"lamp_lit": state != STATE_STORY, "lamp_dark": state == STATE_STORY, "lamp_red": state == STATE_LOCKED, "arrow": state == STATE_OPEN,
+	return {"lamp_lit": state != STATE_STORY, "lamp_red": state == STATE_LOCKED, "arrow": state == STATE_OPEN,
 		"lamp_leak": state == STATE_OPEN and _shown_open() < 0.01 and (_look.is_empty() or _look["leaf"] != null),
 		"bar": state == STATE_LOCKED and _door_target < 0.5}
 

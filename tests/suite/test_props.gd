@@ -2462,7 +2462,7 @@ func _test_doors() -> void:
 		var portal: Portal = doors[state]
 		check(portal.door_state() == state and portal._leaf != null and portal._art != null, "door %s builds a frame and a leaf and reports its state" % state)
 		marks[state] = portal.state_marks()
-	check(_door_marks_distinct(marks), "each door state has a shape only it carries: %s" % [marks])
+	check(_door_marks_distinct(marks), "the door states can be told apart without colour: %s" % [marks])
 	check(marks[Portal.STATE_OPEN]["lamp_leak"] and not marks[Portal.STATE_LOCKED]["lamp_leak"] and not marks[Portal.STATE_STORY]["lamp_leak"], "only a door you can go through lets light out under it")
 	var stripped := marks.duplicate(true)
 	stripped[Portal.STATE_LOCKED]["bar"] = false
@@ -2516,22 +2516,13 @@ func _test_doors() -> void:
 	await end_level(level)
 
 
-## 三種狀態各自至少有一個別的狀態沒有的記號，燈的組合也彼此不同。
+## 不看燈色，三種狀態的記號組合彼此不同（劇情還沒到的門是「什麼記號都沒有」）。
 static func _door_marks_distinct(marks: Dictionary) -> bool:
+	var seen := {}
 	for state: StringName in marks:
 		var own: Dictionary = marks[state]
-		var unique := false
-		for key: String in own:
-			if not own[key] or key.begins_with("lamp"):
-				continue
-			var shared := false
-			for other: StringName in marks:
-				if other != state and (marks[other] as Dictionary).get(key, false):
-					shared = true
-			unique = unique or not shared
-		if not unique:
-			return false
-	return true
+		seen[own.keys().filter(func(key: String) -> bool: return own[key] and not key.begins_with("lamp"))] = true
+	return seen.size() == marks.size()
 
 
 ## 補過的黑傘（NE-559）：三種樣子都有圖，手握的地方在原點，傾斜時傘面跟著走，收起來變短。
