@@ -1804,7 +1804,7 @@ script = ExtResource("1_fuu4v")
 id = &"ch2_loading"
 display_name = "雨棚背面與裝卸間"
 localized_names = Dictionary[String, String]({
-"en": "Behind the Awnings and Loading Bay",
+"en": "Awnings and Loading Bay",
 "ja": "ひさしの裏と荷さばき場"
 })
 height = 40
@@ -6672,7 +6672,7 @@ digests = Dictionary[String, String]({
 "res://data/levels/ch2_harbor_street.tres": "e5d9ea93bfd663414d667de535ac2177482e6c2c3f6444cea0586f2a0972366e",
 "res://data/levels/ch2_ledger_front.tres": "14ec4dd714afd70a1312744fed11fd1f1774c4f053bf5517fb85aa18cdede917",
 "res://data/levels/ch2_ledger_office.tres": "a9a53075456336edb4afbd3bae7c7ea2e1120eeb518f632a74b61d28e70e1306",
-"res://data/levels/ch2_loading.tres": "4fb2c386f0668f0c2eb49d6373ee8a94b06a318e88738678e3d7aa1c14003900",
+"res://data/levels/ch2_loading.tres": "d40b17a9daa0e2edc7e73c4b70ef22ca953100512f83a3be614692615a38c143",
 "res://data/levels/ch2_lounge_front.tres": "c8cad2f5cf90796b1d67a8675b9a3a523a1d3b8699f52ad83f6fdff54e7c8cf3",
 "res://data/levels/ch2_market.tres": "49f096c43100e85e0ca4852e6a50ffedcfefcc022db0556ea83cfeea6a658959",
 "res://data/levels/ch2_market_gate.tres": "691fa63748244d3c6a20d7d525a722b41956d8ca19d8da09e7d75bb843994955",

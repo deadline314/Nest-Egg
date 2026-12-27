@@ -101,18 +101,10 @@ func _ready() -> void:
 	_slider.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_root.add_child(_slider)
 	_column = VBoxContainer.new()
-	_column.set_anchors_preset(Control.PRESET_BOTTOM_LEFT if left_side else Control.PRESET_BOTTOM_RIGHT)
-	_column.grow_horizontal = Control.GROW_DIRECTION_END if left_side else Control.GROW_DIRECTION_BEGIN
-	_column.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	_column.offset_right = MARGIN_SIDE * (1.0 if left_side else -1.0)
-	_column.offset_bottom = -MARGIN_BOTTOM
-	_column.offset_left = _column.offset_right
-	_column.offset_top = _column.offset_bottom
 	_column.add_theme_constant_override(&"separation", 0)
 	_column.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_slider.add_child(_column)
 	_name_row = HBoxContainer.new()
-	_name_row.alignment = BoxContainer.ALIGNMENT_BEGIN if left_side else BoxContainer.ALIGNMENT_END
 	_name_row.add_theme_constant_override(&"separation", 6)
 	_name_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_column.add_child(_name_row)
@@ -126,14 +118,37 @@ func _ready() -> void:
 	_note_label.size_flags_vertical = Control.SIZE_SHRINK_END
 	_note_label.visible = not parts[1].is_empty()
 	_name_row.add_child(_note_label)
-	_sub_label = UiKit.styled(secondary, &"label", UiStyle.color(&"muted"), HORIZONTAL_ALIGNMENT_LEFT if left_side else HORIZONTAL_ALIGNMENT_RIGHT)
+	_sub_label = UiKit.styled(secondary, &"label", UiStyle.color(&"muted"))
 	_sub_label.visible = not revisit and not secondary.is_empty()
 	_column.add_child(_sub_label)
+	_take_side()
 	PromptLayout.add_obstacle(self, prompt_obstacle_rect)
 	_set_text(0.0)
 	_set_sub(0.0)
 	_start()
 	_update_presentation()
+
+
+## 進場短片演完或被跳過，右下角的儀表回來了：還沒淡出的地名換到左下角。
+func go_left() -> void:
+	if left_side or not HudRules.corner_layout():
+		return
+	left_side = true
+	if is_instance_valid(_column):
+		_take_side()
+		_set_text(_text_alpha)
+
+
+func _take_side() -> void:
+	_column.set_anchors_preset(Control.PRESET_BOTTOM_LEFT if left_side else Control.PRESET_BOTTOM_RIGHT)
+	_column.grow_horizontal = Control.GROW_DIRECTION_END if left_side else Control.GROW_DIRECTION_BEGIN
+	_column.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_column.offset_right = MARGIN_SIDE * (1.0 if left_side else -1.0)
+	_column.offset_bottom = -MARGIN_BOTTOM
+	_column.offset_left = _column.offset_right
+	_column.offset_top = _column.offset_bottom
+	_name_row.alignment = BoxContainer.ALIGNMENT_BEGIN if left_side else BoxContainer.ALIGNMENT_END
+	_sub_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT if left_side else HORIZONTAL_ALIGNMENT_RIGHT
 
 
 func _start() -> void:

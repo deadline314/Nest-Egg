@@ -590,13 +590,14 @@ func _begin_intro() -> void:
 			return
 		if not is_inside_tree():
 			return
+	# 第一次走進來（NE-638）；舊存檔早就來過的區域不補演。
+	var film: AreaFilm = null
+	if not _finished and _resume.is_empty() and _entry_portal != &"" and not _revisit:
+		film = AreaFilm.attach(self)
 	if _resume.is_empty() and (_entry_portal != &"" or data.show_chapter_card) and _announces_location():
-		_show_location()
+		_show_location(film)
 	if _finished:
 		return
-	# 第一次走進來（NE-638）；舊存檔早就來過的區域不補演。
-	if _resume.is_empty() and _entry_portal != &"" and not _revisit:
-		AreaFilm.attach(self)
 	AreaFilm.leave_traces(self)
 	if data.complete_after_intro:
 		_finished = true
@@ -687,14 +688,15 @@ func _announces_location() -> bool:
 	return data.announce_area and not data.complete_after_intro and data.after_intro_portal == &""
 
 
-func _show_location() -> LocationMarker:
+func _show_location(film: AreaFilm = null) -> LocationMarker:
 	# 精簡模式（NE-510）：回訪不再標示地名，第一次到訪才需要知道到了哪裡。
 	if _revisit and not bool(HudRules.value("location_revisit")):
 		return null
 	var marker := LocationMarker.for_level(data, Story.language, _revisit)
 	if marker != null:
-		if AreaFilm.awaits(data.id):  # 短片裡沒有儀表，地名放到她的另一側，不壓在她身上
+		if film != null and film.spec["kind"] == "film":  # 短片裡沒有儀表，地名放到她的另一側，不壓在她身上；儀表一回來就讓出右下角
 			marker.left_side = player.global_position.x > camera.rest_point().x
+			film.ended.connect(marker.go_left)
 		add_child(marker)
 	return marker
 

@@ -26,6 +26,7 @@ func run() -> void:
 	_test_curve()
 	await _test_film()
 	await _test_skip()
+	await _test_other_door()
 	await _test_story_takes_over()
 	await _test_reduced()
 	await _test_flood()
@@ -209,6 +210,18 @@ func _test_skip() -> void:
 	check(not level.player.is_watching() and level.hud.visible, "and gives control back at once")
 	await physics_frames(3)
 	check(level.camera.global_position.distance_to(level.camera.rest_point()) < 40.0, "the camera is back behind her")
+	await frames(2)
+	var marker := level.get_tree().get_first_node_in_group(LocationMarker.GROUP) as LocationMarker
+	check(marker != null and not marker.screen_rect().intersects(HudInstruments.WEAPON_AREA), "the place name leaves the corner the ammunition comes back to")
+	await end_level(level)
+
+
+## 第一次進來、但走的不是會演短片的那扇門：儀表一直都在，地名不能放右下角。
+func _test_other_door() -> void:
+	var film := await _enter("res://data/levels/ch6_harbor_plaza.tres", &"no_such_door")
+	await frames(2)
+	var marker := level.get_tree().get_first_node_in_group(LocationMarker.GROUP) as LocationMarker
+	check(film == null and marker != null and marker.left_side, "without the film the place name keeps to its own corner")
 	await end_level(level)
 
 

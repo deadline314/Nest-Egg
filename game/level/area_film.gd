@@ -156,12 +156,6 @@ static func leave_traces(level: Level) -> void:
 		flood.rest()
 
 
-## 這一區接下來會演進場短片。
-static func awaits(id: StringName) -> bool:
-	var file := "%s/%s.json" % [DIR, id]
-	return enabled and FileAccess.file_exists(file) and not seen(id) and read(file).get("kind") == "film"
-
-
 ## 每一區「演過了」的旗標；劇本載入時一起登記（理由同 EnemyEntrance.flag_defaults）。
 static func flag_defaults() -> Dictionary:
 	var flags := {}

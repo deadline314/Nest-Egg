@@ -14,6 +14,7 @@ func run() -> void:
 	_test_title_font_coverage()
 	_test_contrast()
 	await _test_marker()
+	await _test_marker_everywhere()
 	await _test_marker_still_and_suspended()
 	await _test_end_card()
 	await _test_covered_screens()
@@ -157,6 +158,24 @@ func _test_contrast() -> void:
 	check(sub >= Typography.MIN_CONTRAST, "外文行對比 %.1f:1 至少 %.1f:1" % [sub, Typography.MIN_CONTRAST])
 	check(name_ratio >= sub * 1.3, "地名對比 %.1f:1 比外文行高一階" % name_ratio)
 	check(is_equal_approx(Typography.contrast_ratio(Color.WHITE, Color.BLACK), 21.0), "對比公式：白對黑是 21:1")
+
+
+## 每一張地圖、三種語言的地名都放得進左下角，不碰到右下角的彈數。
+func _test_marker_everywhere() -> void:
+	var over := PackedStringArray()
+	for file in DirAccess.get_files_at("res://data/levels"):
+		var level := load("res://data/levels/" + file) as LevelData if file.ends_with(".tres") else null
+		for language: String in ["zh", "ja", "en"]:
+			var marker := LocationMarker.for_level(level, language, false)
+			if marker == null:
+				continue
+			runner.add_child(marker)
+			await frames(1)
+			var rect := marker.screen_rect()
+			if rect.end.x > HudInstruments.WEAPON_AREA.position.x or rect.position.x < 0.0:
+				over.append("%s %s %s" % [file, language, rect])
+			marker.free()
+	check(over.is_empty(), "every place name in three languages stays clear of the ammunition: %s" % " | ".join(over))
 
 
 func _test_marker() -> void:

@@ -58,6 +58,6 @@ AREA_NAMES = {
     "門禁大廳": {"en": "Entrance Hall", "ja": "入口のホール"},
     "阿梨的小廚房": {"en": "Pear's Little Kitchen", "ja": "梨の小さな台所"},
     "集水槽與泵室": {"en": "Sump and Pump Room", "ja": "排水槽とポンプ室"},
-    "雨棚背面與裝卸間": {"en": "Behind the Awnings and Loading Bay", "ja": "ひさしの裏と荷さばき場"},
+    "雨棚背面與裝卸間": {"en": "Awnings and Loading Bay", "ja": "ひさしの裏と荷さばき場"},
     "電話亭巷": {"en": "Phone Booth Alley", "ja": "電話ボックス横丁"},
 }
