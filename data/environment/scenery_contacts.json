@@ -5548,6 +5548,21 @@
       1.0
     ]
   },
+  "door_parts__floor_hatch": {
+    "spans": [
+      [
+        0.0,
+        0.95833
+      ]
+    ],
+    "bottom_margin": 0.0,
+    "bounds": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
   "door_parts__housing": {
     "spans": [
       [
