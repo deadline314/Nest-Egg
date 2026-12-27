@@ -11,6 +11,12 @@ extends RefCounted
 ## 4. 次要動態：尾巴、砲塔是跟著軀幹加速度晃的彈簧（有延遲、有餘勢、停下後衰減）；轉身用窄化翻面，不是一格瞬間翻過去。
 ##    bends：把一個零件的圖換成網格，從中段彎（彈簧驅動），一片尾板就多一節。
 ##    steady：頸抵銷胸的步態起伏，頭比肩穩。turn_lead：轉身時頭先翻過去、身體再跟上；翻面那一格彈簧歸零，不會被速度變號甩一下。
+##    spine.waist：再多一節腰（身體圖變成胸、腰、臀三節）；步態的 arch 讓腰拱起，胸與臀照弧長靠近，背不會被拉長。
+##    步態的 hop／hop_at 是一圈只騰空一次的高低，flex_at 是脊椎在一圈的哪裡最彎，toe 是擺盪時腳掌往下垂多少（弧度）。
+##    land 是從空中落地那一刻把相位放在一圈的哪裡（前腳剛踩下），落地接著跑時腳步不會踩錯拍。
+##    legs 的 fold：腿收短時中節（後腿的蹠、前腿的腕）跟著折多少，不會整條小腿像一根棍子。
+##    狀態的 plant 可以分 {front, rear}，plant_after 是進狀態後幾秒那一組腳才開始踩地，plant_rate 是換過去多快。
+##    狀態的 brace：從空中落地用前腳撐住，數字是落腳點比站姿往前多少；身體滑過去時前腳留在原地，這段時間不邁步。
 ## 規則與數字的來源見 design/12-cast-redraw/WATCHDOG_MOTION.md。
 
 const TAU_F := TAU
@@ -28,9 +34,11 @@ var _legs: Array[Dictionary] = []
 var _gaits: Array[Dictionary] = []
 var _gait_weights := PackedFloat32Array()
 var _phase := 0.0
-var _plant := 1.0
-var _plant_ramp := 1.0
+var _plant := 1.0  # 前後腳平均踩得多實
+var _plant_ramps := {"front": 1.0, "rear": 1.0}
+var _plants := {"front": 1.0, "rear": 1.0}
 ## 狀態指定的站位（腳相對站姿往前後移多少）：front／rear 兩組，平滑跟過去。
+var _braced := -1.0  ## 落地之後身體已經滑過前腳多遠；負的＝不是從空中落地
 var _stance := {"front": Vector2.ZERO, "rear": Vector2.ZERO}
 var _move := 0.0
 var _spine := {}
@@ -47,8 +55,8 @@ var _steady := {}
 var _skip_accel := true
 ## IK 搆不到目標（被夾到最長或最短）的累計格數（量測用）。
 var _clamps := 0
-## 虛擬零件（chest、hip）目前的通道值：{名稱: {rot, x, y}}；PartCreature 把指向它們的通道寫進來。
-var virtual := {"chest": {"rot": 0.0, "x": 0.0, "y": 0.0}, "hip": {"rot": 0.0, "x": 0.0, "y": 0.0}}
+## 虛擬零件（chest、waist、hip）目前的通道值：{名稱: {rot, x, y}}；PartCreature 把指向它們的通道寫進來。
+var virtual := {"chest": {"rot": 0.0, "x": 0.0, "y": 0.0}, "waist": {"rot": 0.0, "x": 0.0, "y": 0.0}, "hip": {"rot": 0.0, "x": 0.0, "y": 0.0}}
 
 
 ## 依定義檔的 motion 段建立；資料不完整時記錄錯誤並回傳 null（生物照舊用原本的動作）。
@@ -71,7 +79,8 @@ func _setup(config: Dictionary, path: String) -> bool:
 			var g := entry as Dictionary
 			_gaits.append({"name": str(g.get("name", "")), "until": float(g.get("until", INF)), "stride": maxf(4.0, float(g.get("stride", 30.0))),
 					"duty": clampf(float(g.get("duty", 0.6)), 0.2, 0.9), "lift": float(g.get("lift", 3.0)), "bob": float(g.get("bob", 0.0)),
-					"flex": float(g.get("flex", 0.0)), "crouch": float(g.get("crouch", 0.0)),
+					"flex": float(g.get("flex", 0.0)), "flex_at": float(g.get("flex_at", 0.0)), "arch": float(g.get("arch", 0.0)),
+					"hop": float(g.get("hop", 0.0)), "hop_at": float(g.get("hop_at", 0.0)), "toe": float(g.get("toe", 0.0)), "land": float(g.get("land", -1.0)), "crouch": float(g.get("crouch", 0.0)),
 					"center": {"front": float((g.get("center", {}) as Dictionary).get("front", 0.0)), "rear": float((g.get("center", {}) as Dictionary).get("rear", 0.0))},
 					"phases": g.get("phases", {})})
 	_gait_weights.resize(_gaits.size())
@@ -143,7 +152,9 @@ func _build_spine(config: Dictionary, path: String) -> bool:
 			child.reparent(node, false)
 			part["rest_pos"] = (part["rest_pos"] as Vector2) - node.position
 			child.position = part["rest_pos"]
-	_spine = {"chest": nodes["chest"], "hip": nodes["hip"], "chest_at": chest_at, "hip_at": hip_at, "mesh": null, "key": Vector4.INF}
+	# 腰在臀到胸之間的哪裡（0～1）；0＝沒有腰，兩節直接過渡。
+	var waist := clampf((RigLibrary.vec2(config["waist"]).x - hip_at.x) / (chest_at.x - hip_at.x), 0.1, 0.9) if config.has("waist") and chest_at.x > hip_at.x else 0.0
+	_spine = {"chest": nodes["chest"], "hip": nodes["hip"], "chest_at": chest_at, "hip_at": hip_at, "waist": waist, "mesh": null, "key": Vector4.INF, "lift": INF}
 	if sprite != null and sprite.texture != null:
 		_spine["mesh"] = _build_body_mesh(body, sprite, chest_at, hip_at, int(config.get("cols", 12)), int(config.get("rows", 6)))
 	return true
@@ -154,8 +165,9 @@ func _build_body_mesh(body: Dictionary, sprite: Sprite2D, chest_at: Vector2, hip
 	var mesh := _mesh_from_sprite(body, sprite, cols, rows)
 	var rest := mesh.polygon
 	var weights := PackedFloat32Array()
+	var waist := float(_spine["waist"])
 	for p in rest:
-		weights.append(smoothstep(hip_at.x + 4.0, chest_at.x - 4.0, p.x))
+		weights.append(smoothstep(hip_at.x + 4.0, chest_at.x - 4.0, p.x) if waist <= 0.0 else clampf((p.x - hip_at.x) / (chest_at.x - hip_at.x), 0.0, 1.0))
 	_spine["rest"] = rest
 	_spine["weights"] = weights
 	return mesh
@@ -218,7 +230,7 @@ func _build_bend(spring: Dictionary, config: Dictionary, path: String) -> bool:
 	return true
 
 
-func _apply_spine(gait_bob: Vector2, flex: float) -> void:
+func _apply_spine(gait_bob: Vector2, flex: float, arch: float) -> void:
 	if _spine.is_empty():
 		return
 	var chest: Node2D = _spine["chest"]
@@ -229,13 +241,20 @@ func _apply_spine(gait_bob: Vector2, flex: float) -> void:
 	chest.rotation = float(c["rot"]) + flex * 0.5
 	hip.position = (_spine["hip_at"] as Vector2) + Vector2(float(h["x"]), float(h["y"]) + gait_bob.y)
 	hip.rotation = float(h["rot"]) - flex * 0.5
+	var lift := arch - float(virtual["waist"]["y"])
+	if lift > 0.0 and float(_spine["waist"]) > 0.0:
+		# 背拱起來時胸和臀靠近：弧長不變，身體就不會被拉長（弧長約等於弦長加 8h²／3c）。
+		var closer := 4.0 * lift * lift / (3.0 * maxf(4.0, (_spine["chest_at"] as Vector2).x - (_spine["hip_at"] as Vector2).x))
+		chest.position.x -= closer
+		hip.position.x += closer
 	var mesh := _spine["mesh"] as Polygon2D
 	if mesh == null:
 		return
 	var key := Vector4(chest.rotation, hip.rotation, chest.position.y - hip.position.y, chest.position.x - hip.position.x)
-	if key.is_equal_approx(_spine["key"]):
+	if key.is_equal_approx(_spine["key"]) and is_equal_approx(lift, float(_spine["lift"])):
 		return  # 脊椎（胸與臀的相對位置）沒變就不重算網格
 	_spine["key"] = key
+	_spine["lift"] = lift
 	var rest: PackedVector2Array = _spine["rest"]
 	var weights: PackedFloat32Array = _spine["weights"]
 	var chest_t := Transform2D(chest.rotation, chest.position)
@@ -244,10 +263,50 @@ func _apply_spine(gait_bob: Vector2, flex: float) -> void:
 	var hip_at: Vector2 = _spine["hip_at"]
 	var out := PackedVector2Array()
 	out.resize(rest.size())
+	var waist := float(_spine["waist"])
+	if waist > 0.0:
+		_bend_three(out, rest, weights, chest_t, hip_t, waist, lift)
+		mesh.polygon = out
+		return
 	for i in rest.size():
 		var v := rest[i]
 		out[i] = (hip_t * (v - hip_at)).lerp(chest_t * (v - chest_at), weights[i])
 	mesh.polygon = out
+
+
+## 胸、腰、臀三節：每一欄頂點沿一條平滑的背走。兩端照胸與臀的位置和角度，中間照腰的高低，欄位永遠垂直於背，不會折出角。
+func _bend_three(out: PackedVector2Array, rest: PackedVector2Array, weights: PackedFloat32Array, chest_t: Transform2D, hip_t: Transform2D, waist: float, lift: float) -> void:
+	var chest_at: Vector2 = _spine["chest_at"]
+	var hip_at: Vector2 = _spine["hip_at"]
+	var line := chest_t.origin - hip_t.origin
+	var length := (chest_at - hip_at).length()
+	# 三次曲線的兩端切線：身體原本的方向轉過胸、臀的角度。
+	var from := hip_t.x * length
+	var to := chest_t.x * length
+	var turned := angle_difference((chest_at - hip_at).angle(), 0.0)
+	from = from.rotated(-turned)
+	to = to.rotated(-turned)
+	for i in rest.size():
+		var t := weights[i]
+		var v := rest[i]
+		if t <= 0.0:
+			out[i] = hip_t * (v - hip_at)
+			continue
+		if t >= 1.0:
+			out[i] = chest_t * (v - chest_at)
+			continue
+		var t2 := t * t
+		var t3 := t2 * t
+		var spot := hip_t.origin + line * (3.0 * t2 - 2.0 * t3) + from * (t3 - 2.0 * t2 + t) + to * (t3 - t2)
+		var way := line * (6.0 * t - 6.0 * t2) + from * (3.0 * t2 - 4.0 * t + 1.0) + to * (3.0 * t2 - 2.0 * t)
+		# 腰的拱：在腰那裡最高，到胸和臀都回到 0，斜率也是 0。
+		var side := t / waist if t < waist else (1.0 - t) / (1.0 - waist)
+		var hump := side * side * (3.0 - 2.0 * side)
+		var slope := 6.0 * side * (1.0 - side) * (1.0 / waist if t < waist else -1.0 / (1.0 - waist))
+		spot.y -= lift * hump
+		way.y -= lift * slope
+		var along := hip_at.lerp(chest_at, t)
+		out[i] = spot + way.normalized().rotated(turned).orthogonal() * -(v.y - along.y)
 
 
 # ---------------------------------------------------------------------------
@@ -263,8 +322,8 @@ func _build_leg(config: Dictionary, path: String) -> Dictionary:
 			return {}
 		names.append(value if host._by_name.has(value) else "")
 	var leg := {"upper": int(host._by_name[names[0]]), "lower": int(host._by_name[names[1]]), "mid": int(host._by_name[names[2]]) if names[2] != "" else -1,
-			"foot": int(host._by_name[names[3]]), "phases": config.get("phases", {}), "home": Vector2.ZERO, "bend": 1.0,
-			"group": "rear" if names[2] != "" or names[0].contains("rear") else "front"}
+			"foot": int(host._by_name[names[3]]), "phases": config.get("phases", {}), "home": Vector2.ZERO, "bend": 1.0, "fold": float(config.get("fold", 0.0)), "toe": 0.0,
+			"group": "rear" if names[0].contains("rear") or (names[2] != "" and not names[0].contains("front")) else "front"}
 	# 站姿時腳掌關節在生物座標的位置（所有通道為 0），與膝／肘在哪一側（決定 IK 往哪邊彎）。
 	var root_t := _to_host(_joint(leg["upper"]).get_parent())
 	var upper := _rest_t(leg["upper"])
@@ -319,42 +378,66 @@ func _to_host(node: Node) -> Transform2D:
 
 
 ## 每影格：PartCreature 算完通道之後呼叫。forward＝面向前方的速度（像素／秒，往後退是負的）；
-## state_def 是目前狀態的定義（plant：腳要不要踩地 0～1，沒寫是 1；stance：{front: [dx, dy], rear: [dx, dy]} 腳的站位）。
-func apply(delta: float, forward: float, state_def: Dictionary) -> void:
-	_plant_ramp = move_toward(_plant_ramp, clampf(float(state_def.get("plant", 1.0)), 0.0, 1.0), PLANT_RATE * delta)
-	_plant = smoothstep(0.0, 1.0, _plant_ramp)
+## since 是進這個狀態幾秒；state_def 是目前狀態的定義（plant：腳要不要踩地 0～1，沒寫是 1；stance：{front: [dx, dy], rear: [dx, dy]} 腳的站位）。
+func apply(delta: float, forward: float, state_def: Dictionary, since := INF) -> void:
+	var wanted: Variant = state_def.get("plant", 1.0)
+	var after: Dictionary = state_def.get("plant_after", {})
+	for group: String in ["front", "rear"]:
+		if since >= float(after.get(group, 0.0)):
+			var on := clampf(float((wanted as Dictionary).get(group, 1.0) if wanted is Dictionary else wanted), 0.0, 1.0)
+			_plant_ramps[group] = move_toward(float(_plant_ramps[group]), on, float(state_def.get("plant_rate", PLANT_RATE)) * delta)
+			_plants[group] = smoothstep(0.0, 1.0, float(_plant_ramps[group]))
+	var was_in_air := _plant <= 0.0
+	_plant = (float(_plants["front"]) + float(_plants["rear"])) * 0.5
 	var stance: Variant = state_def.get("stance", {})
 	var k := 1.0 - exp(-PLANT_BLEND * delta)
 	for group: String in ["front", "rear"]:
 		var want := RigLibrary.vec2((stance as Dictionary).get(group), Vector2.ZERO) if stance is Dictionary else Vector2.ZERO
 		_stance[group] = (_stance[group] as Vector2).lerp(want, k)
 	var speed := absf(forward)
+	if since <= delta * 1.5:
+		_braced = 0.0 if state_def.has("brace") and was_in_air else -1.0
+	if state_def.has("brace") and _braced >= 0.0:  # 前腳撐在落地的那一點，身體往前滑過去；不邁步
+		_braced += absf(forward) * delta
+		_stance["front"] = Vector2(float(state_def["brace"]) - _braced, 0.0)
+		speed = 0.0
+		_move = 0.0
 	_move = lerpf(_move, smoothstep(0.0, SETTLE_SPEED, speed), 1.0 - exp(-GAIT_BLEND * delta))
 	_blend_gaits(speed, delta)
 	var stride := 0.0
 	var bob := 0.0
 	var flex := 0.0
 	var crouch := 0.0
+	var moving := _move * _plant
 	for g in _gaits.size():
 		stride += _gait_weights[g] * float(_gaits[g]["stride"])
 		bob += _gait_weights[g] * float(_gaits[g]["bob"])
-		flex += _gait_weights[g] * float(_gaits[g]["flex"])
 		crouch += _gait_weights[g] * float(_gaits[g]["crouch"])
+	if was_in_air and _plant > 0.0 and not _gaits.is_empty() and float(_gaits[-1]["land"]) >= 0.0:
+		_phase = float(_gaits[-1]["land"])  # 從空中落地：從前腳剛踩下的那一刻接著跑
 	if stride > 0.0:
 		_phase = fposmod(_phase + forward * delta / stride, 1.0)
+	var arch := 0.0
+	var hop := 0.0
+	for g in _gaits.size():
+		var gait: Dictionary = _gaits[g]
+		var bent := sin(TAU_F * (_phase - float(gait["flex_at"])))
+		flex += _gait_weights[g] * float(gait["flex"]) * bent
+		arch += _gait_weights[g] * float(gait["arch"]) * (bent if bent > 0.0 else bent * 0.35)  # 拱得起來，往下塌不了多少
+		hop -= _gait_weights[g] * float(gait["hop"]) * cos(TAU_F * (_phase - float(gait["hop_at"])))
 	# 肩與臀各自起伏（每圈兩次、相差四分之一圈）；奔跑時脊椎在後腳蹬地時伸展、前腳落地後收縮。
 	# 走得越快身體壓得越低（腿多彎一點，步子才跨得開）：crouch 加在胸與臀。
-	var wave := Vector2(bob * sin(TAU_F * 2.0 * _phase), bob * sin(TAU_F * 2.0 * (_phase + 0.25))) * _move * _plant
-	var gait_bob := wave + Vector2.ONE * crouch * _move * _plant
-	_apply_spine(gait_bob, flex * sin(TAU_F * _phase) * _move * _plant)
+	var wave := Vector2(bob * sin(TAU_F * 2.0 * _phase), bob * sin(TAU_F * 2.0 * (_phase + 0.25))) * moving
+	var gait_bob := wave + Vector2.ONE * (crouch + hop) * moving
+	_apply_spine(gait_bob, flex * moving, arch * moving)
 	if not _steady.is_empty():
 		_joint(_steady["part"]).position.y -= wave.x * float(_steady["ratio"])
 	if not _lead.is_empty():
 		# 頭的寬度相對身體：身體還沒翻、頭已經翻過去時是負的（頭朝新方向）。
 		var lead_width := _lead_turn if absf(_lead_turn) > TURN_MIN_WIDTH else TURN_MIN_WIDTH * signf(float(_face))
 		_joint(_lead["part"]).scale.x *= lead_width / host.scale.x
-	if _plant > 0.001:
-		for leg in _legs:
+	for leg in _legs:
+		if float(_plants[leg["group"]]) > 0.001:
 			_solve_leg(leg)
 	_apply_springs(delta, forward)
 
@@ -376,6 +459,7 @@ func _blend_gaits(speed: float, delta: float) -> void:
 func _gait_offset(leg: Dictionary) -> Vector2:
 	var offset := Vector2.ZERO
 	var heaviest := -1.0
+	var toe := 0.0
 	for g in _gaits.size():
 		var w := _gait_weights[g]
 		if w <= 0.001:
@@ -394,7 +478,9 @@ func _gait_offset(leg: Dictionary) -> Vector2:
 			var s := (q - duty) / (1.0 - duty)
 			o.x += reach * (-0.5 + s)
 			o.y = -float(gait["lift"]) * sin(PI * s)
+			toe += float(gait["toe"]) * sin(PI * s) * w
 		offset += o * w
+	leg["toe"] = toe * _move
 	return offset * _move
 
 
@@ -412,9 +498,19 @@ func _solve_leg(leg: Dictionary) -> void:
 	var parent_to_host := _to_host(parent)
 	var to_parent := parent_to_host.affine_inverse()
 	var target_host := (leg["home"] as Vector2) + _gait_offset(leg) + (_stance[leg["group"]] as Vector2)
+	var w := float(_plants[leg["group"]])
+	if w < 1.0:  # 正在落地：姿勢把腳伸到地面以下時，腳停在地面，不穿下去
+		var drawn := _to_host(foot).origin
+		if drawn.y > (leg["home"] as Vector2).y:
+			target_host = Vector2(lerpf(drawn.x, target_host.x, w), (leg["home"] as Vector2).y)
+			w = 1.0
 	var target := to_parent * target_host
 	var root := upper.position
 	var a_vec := lower.position
+	if mid != null and float(leg["fold"]) != 0.0:
+		# 腿收得越短，中節折得越多；先折再解，腳還是準準落在目標上。
+		var reach := a_vec.length() + (mid.position + foot.position.rotated(mid.rotation)).length()
+		mid.rotation += float(leg["fold"]) * clampf(1.0 - (target - root).length() / reach, 0.0, 0.6) * float(_plants[leg["group"]])
 	var b_vec := (mid.transform * foot.position) if mid != null else foot.position
 	var a := a_vec.length()
 	var b := b_vec.length()
@@ -427,13 +523,12 @@ func _solve_leg(leg: Dictionary) -> void:
 	var upper_rot := upper_angle - a_vec.angle()
 	var knee := root + a_vec.rotated(upper_rot)
 	var lower_rot := (target - knee).angle() - upper_rot - b_vec.angle()
-	var w := _plant
 	upper.rotation = lerp_angle(upper.rotation, upper_rot, w)
 	lower.rotation = lerp_angle(lower.rotation, lower_rot, w)
 	# 腳掌放平：抵銷上面各節的轉動（父節點本身的傾斜也一起抵銷），保留通道給的翻腳。
 	var chain := upper.rotation + lower.rotation + (mid.rotation if mid != null else 0.0)
 	var parent_tilt := parent_to_host.get_rotation()
-	var flat := float(host._parts[int(leg["foot"])]["rest_rot"]) - chain - parent_tilt
+	var flat := float(host._parts[int(leg["foot"])]["rest_rot"]) - chain - parent_tilt + float(leg["toe"])
 	foot.rotation = lerp_angle(foot.rotation, flat, w)
 
 
@@ -478,6 +573,10 @@ static func _bend_mesh(spring: Dictionary, angle: float) -> void:
 func impulse(dir: float, strength := 1.0) -> void:
 	for spring in _springs:
 		spring["vel"] = float(spring["vel"]) + dir * strength * float(spring.get("kick", 0.0))
+
+
+func is_turning() -> bool:
+	return not is_equal_approx(_turn, float(_face)) or not is_equal_approx(_lead_turn, float(_face))
 
 
 ## 轉身：scale.x 在 turn_time 內從一邊經過窄化翻到另一邊（turn_time 0＝瞬間翻面）。

@@ -1,222 +1,194 @@
 {
- "description": "電擊犬（PartCreature）：機械犬身加一條帶電的長尾。奔跑時身體上下起伏並前後俯仰，低吼時壓低身體，撲咬時整個身體伸長，尾巴隨狀態甩動。",
+ "description": "電擊犬（PartCreature＋CreatureMotion）：整隻重切的獵犬。背脊三節、每條腿四節、尾巴五節；腳踩著地就釘住，走路四拍，跑步後腿一起蹬、一圈騰空一次。",
  "dir": "res://art/creatures/shock_hound/",
- "texture_scale": 0.25,
+ "texture_scale": 0.125,
  "parts": [
-  {
-   "name": "body",
-   "file": "body.png",
-   "pivot": [
-    68,
-    63
-   ],
-   "pos": [
-    0,
-    0
-   ],
-   "z": 0
-  },
-  {
-   "name": "tail",
-   "file": "tail.png",
-   "pivot": [
-    68,
-    6
-   ],
-   "pos": [
-    -12,
-    -9
-   ],
-   "parent": "body",
-   "z": -1
-  },
-  {"name": "leg_far_back", "file": "leg_far_back.png", "pivot": [17, 5], "parent": "body", "z": -1, "pos": [-6.25, -6.25]},
-  {"name": "leg_far_front", "file": "leg_far_front.png", "pivot": [7, 5], "parent": "body", "z": -1, "pos": [4.75, -5.5]},
-  {"name": "leg_near_back", "file": "leg_near_back.png", "pivot": [23, 6], "parent": "body", "z": 1, "pos": [-11.25, -6.5]},
-  {"name": "leg_near_front", "file": "leg_near_front.png", "pivot": [5, 5], "parent": "body", "z": 1, "pos": [5.75, -5.5]},
-  {"name": "head", "file": "head.png", "eye": [27, 16], "pivot": [5, 18], "parent": "body", "z": 1, "pos": [8.5, -10.25]}
+  {"name": "body", "file": "body.png", "pivot": [71.21, 32.39], "pos": [0.309, -17.989], "z": 0},
+  {"name": "neck", "file": "neck.png", "pivot": [20.77, 51.19], "pos": [11.498, -2.473], "parent": "body", "z": -1},
+  {"name": "head", "file": "head.png", "pivot": [30.41, 23.99], "pos": [4.266, -4.853], "parent": "neck", "z": 2, "eye": [49.5, 20.8]},
+  {"name": "jaw", "file": "jaw.png", "pivot": [1.98, 3.96], "pos": [1.545, 1.762], "parent": "head", "z": -1},
+  {"name": "head_glow", "file": "head_glow.png", "pivot": [-16.57, 5.19], "pos": [0.0, 0.0], "parent": "head", "z": 1, "glow": true, "tint": 1.9},
+  {"name": "tail", "file": "tail.png", "pivot": [20.03, 4.95], "pos": [-8.407, -0.927], "parent": "body", "z": -1},
+  {"name": "tail_2", "file": "tail_2.png", "pivot": [12.12, 3.71], "pos": [-2.04, 1.669], "parent": "tail", "z": 0},
+  {"name": "tail_3", "file": "tail_3.png", "pivot": [8.65, 3.71], "pos": [-1.082, 2.812], "parent": "tail_2", "z": 0},
+  {"name": "tail_4", "file": "tail_4.png", "pivot": [15.33, 3.71], "pos": [-0.649, 2.875], "parent": "tail_3", "z": 0},
+  {"name": "tail_5", "file": "tail_5.png", "pivot": [32.64, 3.71], "pos": [-1.453, 3.184], "parent": "tail_4", "z": 0},
+  {"name": "tail_glow", "file": "tail_glow.png", "pivot": [32.39, -9.64], "pos": [0.0, 0.0], "parent": "tail_5", "z": 1, "glow": true, "tint": 1.8},
+  {"name": "far_front_upper", "file": "front_upper.png", "pivot": [21.27, 8.65], "pos": [11.491, 0.278], "parent": "body", "z": -7, "tint": 0.52},
+  {"name": "far_front_lower", "file": "front_lower.png", "pivot": [10.14, 8.41], "pos": [-1.947, 6.429], "parent": "far_front_upper", "z": 1, "tint": 0.52},
+  {"name": "far_front_meta", "file": "front_meta.png", "pivot": [6.18, 6.18], "pos": [-0.031, 7.264], "parent": "far_front_lower", "z": 1, "tint": 0.52},
+  {"name": "far_front_paw", "file": "front_paw.png", "pivot": [4.45, 7.67], "pos": [1.113, 3.369], "parent": "far_front_meta", "z": 1, "tint": 0.52},
+  {"name": "far_rear_thigh", "file": "rear_thigh.png", "pivot": [20.03, 11.37], "pos": [-5.509, 0.742], "parent": "body", "z": -6, "tint": 0.52},
+  {"name": "far_rear_shank", "file": "rear_shank.png", "pivot": [35.85, 9.89], "pos": [-0.433, 6.522], "parent": "far_rear_thigh", "z": -1, "tint": 0.52},
+  {"name": "far_rear_meta", "file": "rear_meta.png", "pivot": [6.92, 11.13], "pos": [-3.832, 5.409], "parent": "far_rear_shank", "z": 1, "tint": 0.52},
+  {"name": "far_rear_paw", "file": "rear_paw.png", "pivot": [4.2, 6.43], "pos": [0.247, 4.512], "parent": "far_rear_meta", "z": 1, "tint": 0.52},
+  {"name": "front_upper", "file": "front_upper.png", "pivot": [21.27, 8.65], "pos": [9.891, 0.278], "parent": "body", "z": 3},
+  {"name": "front_lower", "file": "front_lower.png", "pivot": [10.14, 8.41], "pos": [-1.947, 6.429], "parent": "front_upper", "z": 1},
+  {"name": "front_meta", "file": "front_meta.png", "pivot": [6.18, 6.18], "pos": [-0.031, 7.264], "parent": "front_lower", "z": 1},
+  {"name": "front_paw", "file": "front_paw.png", "pivot": [4.45, 7.67], "pos": [1.113, 3.369], "parent": "front_meta", "z": 1},
+  {"name": "rear_thigh", "file": "rear_thigh.png", "pivot": [20.03, 11.37], "pos": [-7.109, 0.742], "parent": "body", "z": 3},
+  {"name": "rear_shank", "file": "rear_shank.png", "pivot": [35.85, 9.89], "pos": [-0.433, 6.522], "parent": "rear_thigh", "z": -1},
+  {"name": "rear_meta", "file": "rear_meta.png", "pivot": [6.92, 11.13], "pos": [-3.832, 5.409], "parent": "rear_shank", "z": 1},
+  {"name": "rear_paw", "file": "rear_paw.png", "pivot": [4.2, 6.43], "pos": [0.247, 4.512], "parent": "rear_meta", "z": 1}
  ],
- "gait": {
-  "stride": 16,
-  "full_speed": 90,
-  "hop": 1.6,
-  "legs": []
+ "gait": {"stride": 22, "full_speed": 120, "legs": []},
+ "motion": {
+  "turn_time": 0.16,
+  "spine": {"part": "body", "chest": [9.6, -0.2], "waist": [-0.6, 0.0], "hip": [-7.0, 0.3], "cols": 20, "rows": 5, "chest_parts": ["neck", "front_upper", "far_front_upper"], "hip_parts": ["rear_thigh", "far_rear_thigh", "tail"]},
+  "steady": {"part": "neck", "ratio": 0.7},
+  "turn_lead": {"part": "head", "speed": 1.8},
+  "legs": [
+   {"upper": "front_upper", "lower": "front_lower", "mid": "front_meta", "foot": "front_paw", "fold": 2.6},
+   {"upper": "far_front_upper", "lower": "far_front_lower", "mid": "far_front_meta", "foot": "far_front_paw", "fold": 2.6},
+   {"upper": "rear_thigh", "lower": "rear_shank", "mid": "rear_meta", "foot": "rear_paw", "fold": -1.6},
+   {"upper": "far_rear_thigh", "lower": "far_rear_shank", "mid": "far_rear_meta", "foot": "far_rear_paw", "fold": -1.6}
+  ],
+  "gaits": [
+   {"name": "walk", "until": 80, "stride": 22, "duty": 0.62, "lift": 2.6, "bob": 0.35, "flex": 0.03, "crouch": 2.0, "toe": 0.45, "center": {"front": -1.4, "rear": 0.8}, "phases": {"rear_paw": 0.0, "front_paw": 0.75, "far_rear_paw": 0.5, "far_front_paw": 0.25}},
+   {"name": "run", "until": 100000, "stride": 50, "duty": 0.34, "lift": 5.0, "bob": 0.0, "flex": 0.42, "flex_at": 0.725, "arch": 2.4, "hop": 1.9, "hop_at": 0.475, "land": 0.62, "crouch": 3.4, "toe": 0.7, "center": {"front": -1.0, "rear": 1.2}, "phases": {"rear_paw": 0.0, "far_rear_paw": 0.95, "far_front_paw": 0.45, "front_paw": 0.38}}
+  ],
+  "springs": [
+   {"part": "tail", "freq": 3.2, "damp": 0.35, "gain": 0.0008, "limit": 0.35, "kick": 3.0},
+   {"part": "tail_3", "freq": 3.0, "damp": 0.3, "gain": 0.0008, "limit": 0.35, "kick": 4.0},
+   {"part": "head", "freq": 5.0, "damp": 0.55, "gain": 0.0002, "limit": 0.15, "kick": 3.0}
+  ]
  },
  "states": {
-  "idle": {
-   "root": {
-    "bob_amp": 0.3,
-    "bob_freq": 1.4
-   },
-   "channels": [
-    {
-     "part": "tail",
-     "prop": "rot",
-     "base": 0.1,
-     "amp": 0.18,
-     "freq": 1.2
-    },
-    {
-     "part": "body",
-     "prop": "sy",
-     "base": 0.0,
-     "amp": 0.015,
-     "freq": 1.4
-    }
-   ]
-  },
-  "prowl": {
-   "root": {
-    "bob_amp": 0.2,
-    "bob_freq": 2.0
-   },
-   "channels": [
-    {
-     "part": "body",
-     "prop": "rot",
-     "base": 0.04,
-     "amp": 0.05,
-     "freq": 3.0
-    },
-    {
-     "part": "tail",
-     "prop": "rot",
-     "base": 0.05,
-     "amp": 0.3,
-     "freq": 3.0
-    }
-   ]
-  },
-  "circle": {
-   "root": {
-    "bob_amp": 0.2,
-    "bob_freq": 2.4
-   },
-   "channels": [
-    {
-     "part": "body",
-     "prop": "rot",
-     "base": 0.06,
-     "amp": 0.06,
-     "freq": 4.0
-    },
-    {
-     "part": "tail",
-     "prop": "rot",
-     "base": 0.1,
-     "amp": 0.35,
-     "freq": 4.0
-    }
-   ]
-  },
-  "growl": {
-   "root": {
-    "bob_amp": 0.0,
-    "bob_freq": 1.0
-   },
-   "channels": [
-    {
-     "part": "body",
-     "prop": "sy",
-     "base": -0.1,
-     "amp": 0.02,
-     "freq": 14.0
-    },
-    {
-     "part": "body",
-     "prop": "sx",
-     "base": 0.07,
-     "amp": 0.0,
-     "freq": 1.0
-    },
-    {
-     "part": "body",
-     "prop": "x",
-     "base": 0.0,
-     "amp": 0.35,
-     "freq": 19.0
-    },
-    {
-     "part": "tail",
-     "prop": "rot",
-     "base": -0.5,
-     "amp": 0.12,
-     "freq": 9.0
-    }
-   ]
-  },
-  "pounce": {
-   "root": {
-    "bob_amp": 0.0,
-    "bob_freq": 1.0
-   },
-   "channels": [
-    {
-     "part": "body",
-     "prop": "rot",
-     "base": -0.22,
-     "amp": 0.0,
-     "freq": 1.0
-    },
-    {
-     "part": "body",
-     "prop": "sx",
-     "base": 0.12,
-     "amp": 0.0,
-     "freq": 1.0
-    },
-    {
-     "part": "body",
-     "prop": "sy",
-     "base": -0.1,
-     "amp": 0.0,
-     "freq": 1.0
-    },
-    {
-     "part": "tail",
-     "prop": "rot",
-     "base": 0.7,
-     "amp": 0.1,
-     "freq": 10.0
-    }
-   ]
-  },
-  "recover": {
-   "root": {
-    "bob_amp": 0.4,
-    "bob_freq": 3.5
-   },
-   "channels": [
-    {
-     "part": "body",
-     "prop": "sy",
-     "base": -0.04,
-     "amp": 0.05,
-     "freq": 5.0
-    },
-    {
-     "part": "body",
-     "prop": "rot",
-     "base": 0.1,
-     "amp": 0.0,
-     "freq": 1.0
-    },
-    {
-     "part": "tail",
-     "prop": "rot",
-     "base": 0.35,
-     "amp": 0.08,
-     "freq": 2.0
-    }
-   ]
-  }
+  "idle": {"root": {"bob_amp": 0.0, "bob_freq": 1.0}, "channels": [
+   {"part": "chest", "prop": "y", "base": 0.1, "amp": 0.16, "freq": 0.45},
+   {"part": "hip", "prop": "y", "base": 0.05, "amp": 0.08, "freq": 0.45, "phase": -0.6},
+   {"part": "neck", "prop": "rot", "base": 0.0, "amp": 0.03, "freq": 0.45, "phase": -0.8},
+   {"part": "head", "prop": "rot", "base": 0.02, "amp": 0.03, "freq": 0.31},
+   {"part": "tail", "prop": "rot", "base": 0.0, "amp": 0.042, "freq": 0.6, "phase": -0.0},
+   {"part": "tail_2", "prop": "rot", "base": 0.02, "amp": 0.056, "freq": 0.6, "phase": -0.7},
+   {"part": "tail_3", "prop": "rot", "base": 0.02, "amp": 0.07, "freq": 0.6, "phase": -1.4},
+   {"part": "tail_4", "prop": "rot", "base": 0.05, "amp": 0.084, "freq": 0.6, "phase": -2.1},
+   {"part": "tail_5", "prop": "rot", "base": 0.05, "amp": 0.098, "freq": 0.6, "phase": -2.8}
+  ]},
+  "prowl": {"root": {"bob_amp": 0.0, "bob_freq": 1.0}, "channels": [
+   {"part": "neck", "prop": "rot", "base": 0.2, "amp": 0.03, "freq": 0.9},
+   {"part": "head", "prop": "rot", "base": -0.12, "amp": 0.03, "freq": 0.9, "phase": -0.6},
+   {"part": "jaw", "prop": "rot", "base": 0.04, "amp": 0.03, "freq": 1.4},
+   {"part": "tail", "prop": "rot", "base": 0.12, "amp": 0.054, "freq": 1.1, "phase": -0.0},
+   {"part": "tail_2", "prop": "rot", "base": 0.06, "amp": 0.072, "freq": 1.1, "phase": -0.7},
+   {"part": "tail_3", "prop": "rot", "base": 0.04, "amp": 0.09, "freq": 1.1, "phase": -1.4},
+   {"part": "tail_4", "prop": "rot", "base": -0.04, "amp": 0.108, "freq": 1.1, "phase": -2.1},
+   {"part": "tail_5", "prop": "rot", "base": -0.06, "amp": 0.126, "freq": 1.1, "phase": -2.8}
+  ]},
+  "circle": {"root": {"bob_amp": 0.0, "bob_freq": 1.0}, "channels": [
+   {"part": "neck", "prop": "rot", "base": -0.12, "amp": 0.05, "freq": 1.2},
+   {"part": "head", "prop": "rot", "base": -0.1, "amp": 0.05, "freq": 1.2, "phase": -0.6},
+   {"part": "jaw", "prop": "rot", "base": 0.2, "amp": 0.06, "freq": 3.0},
+   {"part": "tail", "prop": "rot", "base": 0.3, "amp": 0.096, "freq": 1.6, "phase": -0.0},
+   {"part": "tail_2", "prop": "rot", "base": 0.1, "amp": 0.128, "freq": 1.6, "phase": -0.7},
+   {"part": "tail_3", "prop": "rot", "base": 0.05, "amp": 0.16, "freq": 1.6, "phase": -1.4},
+   {"part": "tail_4", "prop": "rot", "base": -0.05, "amp": 0.192, "freq": 1.6, "phase": -2.1},
+   {"part": "tail_5", "prop": "rot", "base": -0.1, "amp": 0.224, "freq": 1.6, "phase": -2.8}
+  ]},
+  "growl": {"root": {"bob_amp": 0.0, "bob_freq": 1.0}, "stance": {"front": [1.4, 0], "rear": [2.4, 0]}, "plant_rate": 8, "channels": [
+   {"part": "chest", "prop": "y", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, 0], [0.18, 3.0], [0.5, 5.8]]},
+   {"part": "chest", "prop": "x", "base": 0.0, "amp": 0.12, "freq": 13.0, "keys": [[0, 0], [0.5, -1.6]]},
+   {"part": "hip", "prop": "y", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, 0], [0.18, 2.0], [0.5, 5.4]]},
+   {"part": "hip", "prop": "x", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, 0], [0.5, -1.4]]},
+   {"part": "chest", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, 0], [0.5, -0.05]]},
+   {"part": "hip", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, 0], [0.5, -0.12]]},
+   {"part": "waist", "prop": "y", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, 0], [0.5, -1.0]]},
+   {"part": "neck", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, 0], [0.3, 0.42], [0.55, 0.36]]},
+   {"part": "head", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, 0], [0.3, -0.3], [0.55, -0.24]]},
+   {"part": "jaw", "prop": "rot", "base": 0.0, "amp": 0.03, "freq": 15.0, "keys": [[0, 0], [0.25, 0.3]]},
+   {"part": "tail", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0.0, 0.0], [0.12, -0.22], [0.26, 1.357], [0.36, 1.15]]},
+   {"part": "tail_2", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0.0, 0.0], [0.175, -0.22], [0.315, 0.885], [0.415, 0.75]]},
+   {"part": "tail_3", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0.0, 0.0], [0.23, -0.22], [0.37, 0.708], [0.47, 0.6]]},
+   {"part": "tail_4", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0.0, 0.0], [0.285, -0.22], [0.425, 0.59], [0.525, 0.5]]},
+   {"part": "tail_5", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0.0, 0.0], [0.34, -0.22], [0.48, 0.413], [0.58, 0.35]]}
+  ]},
+  "spring": {"root": {"bob_amp": 0.0, "bob_freq": 1.0}, "plant": {"front": 0.0, "rear": 1.0}, "plant_rate": 16, "stance": {"rear": [-2.6, 0]}, "channels": [
+   {"part": "body", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, -0.05], [0.05, -0.42], [0.14, -0.5]]},
+   {"part": "body", "prop": "x", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, 0.0], [0.14, 3.6]]},
+   {"part": "body", "prop": "y", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, 3.0], [0.05, -1.5], [0.14, -5.6]]},
+   {"part": "chest", "prop": "y", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, 2.0], [0.06, -0.6]]},
+   {"part": "hip", "prop": "y", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, 3.0], [0.08, 0.4]]},
+   {"part": "waist", "prop": "y", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, -0.6], [0.14, 0.6]]},
+   {"part": "neck", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, 0.36], [0.14, 0.5]]},
+   {"part": "head", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, -0.2], [0.14, 0.0]]},
+   {"part": "jaw", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, 0.3], [0.14, 0.5]]},
+   {"part": "front_upper", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, 0.0], [0.14, -0.75]]},
+   {"part": "far_front_upper", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, 0.0], [0.16, -0.75]]},
+   {"part": "front_lower", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, -0.5], [0.14, -1.35]]},
+   {"part": "far_front_lower", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, -0.5], [0.16, -1.35]]},
+   {"part": "front_meta", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, 0.3], [0.14, 1.25]]},
+   {"part": "far_front_meta", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, 0.3], [0.16, 1.25]]},
+   {"part": "front_paw", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, 0], [0.14, 0.5]]},
+   {"part": "far_front_paw", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, 0], [0.16, 0.5]]},
+   {"part": "rear_thigh", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, 0.5], [0.14, 0.9]]},
+   {"part": "far_rear_thigh", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, 0.5], [0.14, 0.9]]},
+   {"part": "rear_shank", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, -0.3], [0.14, -0.5]]},
+   {"part": "far_rear_shank", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, -0.3], [0.14, -0.5]]},
+   {"part": "rear_meta", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, 0.4], [0.14, 0.6]]},
+   {"part": "far_rear_meta", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, 0.4], [0.14, 0.6]]},
+   {"part": "rear_paw", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, 0.2], [0.14, 0.6]]},
+   {"part": "far_rear_paw", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, 0.2], [0.14, 0.6]]},
+   {"part": "tail", "prop": "rot", "base": 1.15, "amp": 0.0, "freq": 1.0},
+   {"part": "tail_2", "prop": "rot", "base": 0.75, "amp": 0.0, "freq": 1.0},
+   {"part": "tail_3", "prop": "rot", "base": 0.6, "amp": 0.0, "freq": 1.0},
+   {"part": "tail_4", "prop": "rot", "base": 0.5, "amp": 0.0, "freq": 1.0},
+   {"part": "tail_5", "prop": "rot", "base": 0.35, "amp": 0.0, "freq": 1.0}
+  ]},
+  "pounce": {"root": {"bob_amp": 0.0, "bob_freq": 1.0}, "plant": 0.0, "plant_rate": 16, "channels": [
+   {"part": "body", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, -0.4], [0.1, -0.24], [0.24, -0.04], [0.4, 0.1]]},
+   {"part": "body", "prop": "x", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, 3.0], [0.16, 0.0]]},
+   {"part": "body", "prop": "y", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, -3.6], [0.2, 0.0]]},
+   {"part": "waist", "prop": "y", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, 0.5], [0.22, 0.3], [0.4, -1.4]]},
+   {"part": "chest", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, 0], [0.08, -0.08], [0.4, 0.06]]},
+   {"part": "hip", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, 0.1], [0.08, 0.16], [0.22, 0.1], [0.42, -0.2]]},
+   {"part": "neck", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, 0.42], [0.2, 0.3], [0.4, 0.08]]},
+   {"part": "head", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, -0.06], [0.2, -0.2], [0.4, -0.24]]},
+   {"part": "jaw", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, 0.5], [0.3, 0.5], [0.42, 0.15]]},
+   {"part": "front_upper", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, -0.7], [0.08, -0.9], [0.21, -1.15], [0.32, -1.0], [0.42, -0.8]]},
+   {"part": "far_front_upper", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, -0.7], [0.11, -0.9], [0.24, -1.15], [0.35, -1.0], [0.45, -0.8]]},
+   {"part": "front_lower", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, -1.25], [0.09, -1.0], [0.22, -0.2], [0.32, 0.05], [0.42, 0.08]]},
+   {"part": "far_front_lower", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, -1.25], [0.12, -1.0], [0.25, -0.2], [0.35, 0.05], [0.45, 0.08]]},
+   {"part": "front_meta", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, 1.2], [0.09, 0.9], [0.22, 0.3], [0.32, 0.0], [0.42, -0.05]]},
+   {"part": "far_front_meta", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, 1.2], [0.12, 0.9], [0.25, 0.3], [0.35, 0.0], [0.45, -0.05]]},
+   {"part": "front_paw", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, 0.4], [0.1, 0.5], [0.3, 0.3], [0.42, 0.1]]},
+   {"part": "far_front_paw", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, 0.4], [0.13, 0.5], [0.33, 0.3], [0.45, 0.1]]},
+   {"part": "rear_thigh", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, 0.85], [0.14, 0.8], [0.3, 0.1], [0.42, -0.5]]},
+   {"part": "far_rear_thigh", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, 0.85], [0.16, 0.8], [0.32, 0.1], [0.44, -0.5]]},
+   {"part": "rear_shank", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, -0.45], [0.14, -0.4], [0.3, 0.35], [0.42, 0.6]]},
+   {"part": "far_rear_shank", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, -0.45], [0.16, -0.4], [0.32, 0.35], [0.44, 0.6]]},
+   {"part": "rear_meta", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, 0.6], [0.14, 0.5], [0.3, -0.35], [0.42, -0.45]]},
+   {"part": "far_rear_meta", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, 0.6], [0.16, 0.5], [0.32, -0.35], [0.44, -0.45]]},
+   {"part": "rear_paw", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, 0.6], [0.16, 0.8], [0.42, 0.2]]},
+   {"part": "far_rear_paw", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, 0.6], [0.18, 0.8], [0.44, 0.2]]},
+   {"part": "tail", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0.0, 1.15], [0.05, 1.15], [0.16, 0.35], [0.42, 0.6]]},
+   {"part": "tail_2", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0.0, 0.75], [0.08, 0.75], [0.19, -0.1], [0.42, 0.15]]},
+   {"part": "tail_3", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0.0, 0.6], [0.11, 0.6], [0.22, -0.12], [0.42, 0.1]]},
+   {"part": "tail_4", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0.0, 0.5], [0.14, 0.5], [0.25, -0.15], [0.42, 0.05]]},
+   {"part": "tail_5", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0.0, 0.35], [0.17, 0.35], [0.28, -0.2], [0.42, 0.0]]}
+  ]},
+  "recover": {"root": {"bob_amp": 0.0, "bob_freq": 1.0}, "plant": 1.0, "plant_rate": 10, "plant_after": {"rear": 0.05}, "brace": 8.6, "stance": {"rear": [4.6, 0]}, "channels": [
+   {"part": "body", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, 0.1], [0.12, 0.04], [0.24, 0.0]]},
+   {"part": "chest", "prop": "y", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, 2.0], [0.05, 5.2], [0.16, 4.8], [0.34, 2.4], [0.6, 0.2]]},
+   {"part": "hip", "prop": "y", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, -2.2], [0.12, -1.6], [0.24, 3.0], [0.36, 2.2], [0.62, 0.2]]},
+   {"part": "hip", "prop": "x", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, 0.0], [0.16, 0.5], [0.4, 0.3], [0.62, 0.0]]},
+   {"part": "waist", "prop": "y", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, -1.4], [0.12, -1.9], [0.26, -1.6], [0.5, 0.0]]},
+   {"part": "chest", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, 0.05], [0.1, 0.1], [0.35, 0.0]]},
+   {"part": "hip", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, -0.18], [0.16, -0.16], [0.34, -0.08], [0.55, 0.0]]},
+   {"part": "neck", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, 0.05], [0.1, -0.12], [0.3, -0.06], [0.5, 0.0]]},
+   {"part": "head", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, -0.22], [0.12, -0.02], [0.4, 0.02], [0.6, 0.0]]},
+   {"part": "jaw", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, 0.15], [0.15, 0.05]]},
+   {"part": "rear_thigh", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, -0.5], [0.1, -0.75]]},
+   {"part": "far_rear_thigh", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, -0.5], [0.1, -0.75]]},
+   {"part": "rear_shank", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, 0.6], [0.1, 0.8]]},
+   {"part": "far_rear_shank", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, 0.6], [0.1, 0.8]]},
+   {"part": "rear_meta", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, -0.45], [0.1, -0.4]]},
+   {"part": "far_rear_meta", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0, -0.45], [0.1, -0.4]]},
+   {"part": "tail", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0.0, 0.6], [0.1, 0.95], [0.3, 0.0]]},
+   {"part": "tail_2", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0.0, 0.15], [0.14, 0.4], [0.34, 0.0]]},
+   {"part": "tail_3", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0.0, 0.1], [0.18, 0.25], [0.38, 0.0]]},
+   {"part": "tail_4", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0.0, 0.05], [0.22, 0.2], [0.42, 0.0]]},
+   {"part": "tail_5", "prop": "rot", "base": 0.0, "amp": 0.0, "freq": 1.0, "keys": [[0.0, 0.0], [0.26, 0.15], [0.46, 0.0]]}
+  ]}
  },
- "wreck": {"fall": 95, "bounce": 0.1, "rest": 0.05, "tip": 0.1, "parts": {
-  "head": {"axis": 0.2, "min": -0.3, "max": 0.75},
-  "tail": {"axis": 3.142, "min": -0.9, "max": 0.5},
-  "leg_near_front": {"axis": 1.1, "min": -1.6, "max": 0.3},
-  "leg_far_front": {"axis": 1.2, "min": -1.7, "max": 0.3},
-  "leg_near_back": {"axis": 2.2, "min": -0.2, "max": 1.3},
-  "leg_far_back": {"axis": 1.9, "min": -0.2, "max": 1.4}}},
- "turn": {"time": 0.28, "narrow": 0.3, "parts": {"head": [0.0, 0.6, 0.35], "tail": [0.5, 1.0, 0.3]}}
+ "wreck": {"fall": 95, "bounce": 0.1, "rest": 0.06, "tip": 0.1, "parts": {"neck": {"axis": -0.85, "min": -0.1, "max": 0.9}, "head": {"axis": 0.25, "min": -0.3, "max": 0.6}, "jaw": {"axis": 0.3, "min": 0.0, "max": 0.45}, "tail": {"axis": 2.6, "min": -0.6, "max": 0.3}, "tail_2": {"axis": 1.9, "min": -0.3, "max": 0.8}, "tail_3": {"axis": 1.8, "min": -0.3, "max": 0.8}, "tail_4": {"axis": 1.9, "min": -0.3, "max": 0.7}, "front_upper": {"axis": 1.86, "min": -1.3, "max": 0.4}, "front_lower": {"axis": 1.57, "min": -1.2, "max": 0.1}, "far_front_upper": {"axis": 1.86, "min": -1.5, "max": 0.3}, "far_front_lower": {"axis": 1.57, "min": -0.9, "max": 0.1}, "rear_thigh": {"axis": 1.64, "min": -0.9, "max": 0.9}, "rear_shank": {"axis": 2.19, "min": -0.2, "max": 0.9}, "far_rear_thigh": {"axis": 1.64, "min": -0.6, "max": 1.1}, "far_rear_shank": {"axis": 2.19, "min": -0.1, "max": 0.8}}}
 }

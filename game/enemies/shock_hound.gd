@@ -1,12 +1,13 @@
 class_name ShockHound
 extends Enemy
 ## 電擊犬（成群突襲）
-## 行為：成群巡邏；第一隻發現玩家就低吼、前爪刨地（身體壓低、電弧在身上亂竄）並呼喚同伴；
+## 行為：成群巡邏；第一隻發現玩家就追上來，蹲低、尾巴從根部一節一節甩到背上（電跟著一節一節往上爬）並呼喚同伴；
 ##       蓄力結束朝玩家所在位置撲咬（接觸電擊），落地後硬直。同伴的蓄力會錯開，不會同時撲上來。
 ##       牠們跳不高：玩家站得比 ability_radius 更高（站上平台）就撲不到，只會在底下低吼打轉。
 ## 應對：站上平台；用範圍武器（霰彈、榴彈）一次清一群；撲出的瞬間完美格擋會讓牠暈眩，
 ##       或用衝刺穿過去；落地硬直是輸出的空檔。
-## 數值：detect_range = 發現距離，attack_range = 開始蓄力的距離，telegraph_time = 低吼蓄力，
+## 數值：detect_range = 發現距離，behavior_params.chase = 追人的 [速度, 加速度]（沒寫就用 move_speed 走過去），
+##       attack_range = 開始蓄力的距離，telegraph_time = 低吼蓄力，
 ##       ability_speed = 撲咬的水平速度，ability_time = 落地硬直，ability_damage = 撲咬傷害，
 ##       ability_radius = 撲得到的最大高度（玩家腳比牠的腳高過這個值就不撲）。
 
@@ -18,17 +19,24 @@ const PACK_STAGGER := 0.45
 const PACK_RADIUS := 260.0
 const PACK_ALERT_TIME := 4.0
 const LOCK_RATIO := 0.7
+## 蓄力最後這幾秒後腿蹬直、胸口先抬起來，腳還踩著地；蹬直了才離地。
+const SPRING_TIME := 0.14
+## 落地用前腳撐住，這麼快停下來（像素／秒²）。
+const LANDING_BRAKE := 2800.0
 const BARK_INTERVAL := 1.6
 const ARC_COLOR := Color(0.55, 0.9, 1.0)
-## 平常電在背上跳一下（NE-652）：隔幾秒、背脊的幾個點與尾巴的兩根叉子（離各自關節的像素）。
+## 平常電在背上跳一下（NE-652）：隔幾秒、背脊的幾個點與尾巴夾子的兩片（離各自關節的像素）。
 const IDLE_GAP := Vector2(0.7, 2.2)
-const BACK: Array[Vector2] = [Vector2(-3.0, -13.0), Vector2(1.0, -13.4), Vector2(4.5, -13.6), Vector2(8.0, -12.0)]
-const PRONGS: Array[Vector2] = [Vector2(-16.0, -0.6), Vector2(-16.0, 1.2)]
+const BACK: Array[Vector2] = [Vector2(-6.0, -2.5), Vector2(-2.0, -2.9), Vector2(2.0, -2.8), Vector2(6.0, -3.0), Vector2(10.0, -3.3)]
+const PRONGS: Array[Vector2] = [Vector2(-3.9, 1.4), Vector2(-2.2, 2.9)]
+## 尾巴從根部到夾子的關節；預告時電照這個順序往上爬。
+const TAIL: Array[String] = ["tail", "tail_2", "tail_3", "tail_4", "tail_5"]
+## 夾子的亮度：平常、蓄滿。
+const CLIP_GLOW := Vector2(0.35, 1.6)
 
 var _cooldown := 0.3
 var _lunge_dir := 1.0
 var _bark_left := 0.0
-var _arcs: Array[PackedVector2Array] = []
 var _idle_left := randf_range(IDLE_GAP.x, IDLE_GAP.y)
 
 
@@ -71,10 +79,9 @@ func _prowl_tick(delta: float) -> void:
 		fsm.transition(&"circle")
 		return
 	var distance := _distance_to_target()
-	if distance > data.attack_range and not (is_on_floor() and _is_ledge_ahead()):
-		velocity.x = facing * data.move_speed
-	else:
-		velocity.x = 0.0
+	var chase: Array = data.behavior_params.get("chase", [data.move_speed, INF])
+	var wanted := facing * float(chase[0]) if distance > data.attack_range else 0.0
+	velocity.x = 0.0 if is_on_floor() and _is_ledge_ahead() else move_toward(velocity.x, wanted, float(chase[1]) * delta)
 	if _cooldown <= 0.0 and _token_free() and distance <= data.attack_range:
 		fsm.transition(&"growl")
 
@@ -101,7 +108,6 @@ func _growl_enter() -> void:
 	_start_telegraph(data.telegraph_time)
 	Sfx.play(&"growl", -4.0)
 	_call_pack()
-	_build_arcs()
 
 
 ## 呼喚同伴：附近還在巡邏的同伴進入戒備，蓄力的時間依序錯開。
@@ -123,8 +129,6 @@ func _growl_tick(_delta: float) -> void:
 	if fsm.time_in_state < data.telegraph_time * LOCK_RATIO:
 		_face_target()
 		_lunge_dir = float(facing)
-	if int(fsm.time_in_state * 24.0) % 2 == 0:
-		_build_arcs()
 	if not is_telegraphing():
 		fsm.transition(&"pounce")
 
@@ -151,7 +155,7 @@ func _pounce_tick(_delta: float) -> void:
 
 
 func _recover_tick(delta: float) -> void:
-	velocity.x = move_toward(velocity.x, 0.0, 900.0 * delta)
+	velocity.x = move_toward(velocity.x, 0.0, LANDING_BRAKE * delta)
 	if fsm.time_in_state >= data.ability_time:
 		_face_target()
 		_cooldown = _scaled_cooldown(data.attack_cooldown)
@@ -162,39 +166,50 @@ func _recover_tick(delta: float) -> void:
 # 外觀
 # ---------------------------------------------------------------------------
 
-func _build_arcs() -> void:
-	_arcs.clear()
-	var w := data.body_size.x
-	var h := data.body_size.y
-	for i in 3:
-		var points := PackedVector2Array()
-		var at := Vector2(randf_range(-w * 0.5, w * 0.5), -randf_range(h * 0.2, h))
-		points.append(at)
-		for k in 3:
-			at += Vector2(randf_range(-5.0, 5.0), randf_range(-5.0, 3.0))
-			points.append(at)
-		_arcs.append(points)
+func _creature_state() -> StringName:
+	var state := super._creature_state()
+	return &"spring" if state == &"growl" and _telegraph_left <= SPRING_TIME else state
 
 
 func _show_telegraph() -> void:
+	var charge := 0.0
 	if fsm.is_in(&"growl"):
-		# 電弧在身上亂竄，蓄力越久越亮。
-		var t := clampf(fsm.time_in_state / maxf(0.05, data.telegraph_time), 0.0, 1.0)
-		for points in _arcs:
-			telegraph_fx().arc(global_position + points[0], global_position + points[points.size() - 1] + Vector2(0, 5), 0.3 + 0.7 * t, ARC_COLOR, 6.0)
+		charge = clampf(fsm.time_in_state / maxf(0.05, data.telegraph_time), 0.0, 1.0)
+		_climb_tail(charge)
 	elif fsm.is_in(&"pounce"):
-		var tail := global_position + Vector2(-_lunge_dir * 12.0, -data.body_size.y * 0.5)
-		telegraph_fx().arc(tail, tail + Vector2(-_lunge_dir * 18.0, 2.0), 0.7, ARC_COLOR, 6.0)
+		charge = 1.0
+		_climb_tail(1.0)
 	else:
 		_idle_left -= get_physics_process_delta_time()
 		if _idle_left <= 0.0:
 			_idle_left = randf_range(IDLE_GAP.x, IDLE_GAP.y)
 			_idle_arc()
+	var clip := creature.joint_of("tail_glow") if creature != null else null
+	if clip != null:
+		var power := lerpf(CLIP_GLOW.x, CLIP_GLOW.y, charge)
+		clip.modulate = Color(power, power, power)
 
 
-## 沒在蓄力時的小電：背脊上兩點之間，或尾巴的兩根叉子之間。比蓄力細、暗，看得出牠還沒要撲。
+## 電從尾巴根部一節一節爬到夾子，爬到了就在兩片夾子之間跳。
+func _climb_tail(charge: float) -> void:
+	if creature == null:
+		return
+	var reached := charge * TAIL.size()
+	var from: Node2D = null
+	for i in TAIL.size():
+		var to := creature.joint_of(TAIL[i])
+		if to == null or not to.is_visible_in_tree() or reached < i:
+			return
+		if from != null:
+			telegraph_fx().arc(from.global_position, to.global_position, clampf(reached - i, 0.0, 1.0) * 0.7, ARC_COLOR, 2.0)
+		from = to
+	if charge > 0.85:
+		telegraph_fx().arc(from.to_global(PRONGS[0]), from.to_global(PRONGS[1]), charge, ARC_COLOR, 3.0)
+
+
+## 沒在蓄力時的小電：背脊上兩點之間，或尾巴夾子的兩片之間。比蓄力細、暗，看得出牠還沒要撲。
 func _idle_arc() -> void:
-	var tail := creature.joint_of("tail") if creature != null else null
+	var tail := creature.joint_of(TAIL[-1]) if creature != null else null
 	if tail != null and tail.is_visible_in_tree() and randf() < 0.4:
 		Fx.arc(tail.to_global(PRONGS[0]), tail.to_global(PRONGS[1]), ARC_COLOR, 0.12, 0.8, 0.3, 1)
 		return

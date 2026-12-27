@@ -14,6 +14,8 @@ const SOOT := Color(0.24, 0.24, 0.25)  # 最暗也有這麼亮，不然布屑在
 const PALE := 0.34  # 最亮只到這裡，不然淺色衣服的灰塵會比衣服還亮
 const FADED := 0.75  # 灰塵比衣服本身淡一點
 const HOLLOW := 0.05  # 凸包比圖案多出這個比例以內，直接用凸包（形狀少，算得快）
+## 外輪廓不到這麼大（世界像素平方）的零件，拆不開就不拆。
+const TINY := 12.0
 
 
 func _ready() -> void:
@@ -58,6 +60,8 @@ static func textures() -> Dictionary:
 			var creature := RigLibrary.load_json(PartCreature.PATH % enemy.creature_skin)
 			var scale := float(creature.get("texture_scale", PartCreature.DEFAULT_TEXTURE_SCALE))
 			for part: Dictionary in creature.get("parts", []):
+				if bool(part.get("glow", false)):  # 發光的那幾片是光，不是身體
+					continue
 				result[str(creature.get("dir", "res://art/creatures/%s/" % enemy.creature_skin)).path_join(str(part.get("file", "")))] = scale
 			for key: String in ["body", "head"]:
 				var path := str((creature.get(key, {}) as Dictionary).get("texture", ""))
@@ -104,7 +108,9 @@ static func _shapes(path: String, scale: float) -> Array:
 		hull.resize(hull.size() - 1)
 		var pieces: Array[PackedVector2Array] = [hull]
 		if _area(hull) > area * (1.0 + HOLLOW):
-			pieces = Geometry2D.decompose_polygon_in_convex(outline)
+			# 又小又分岔的零件（夾子），放寬後的輪廓會自己交叉好幾次、拆不開：留著整塊的外輪廓，不要讓這一片打不到。
+			if _area(hull) * scale * scale > TINY or Geometry2D.merge_polygons(outline, PackedVector2Array()).size() <= 2:
+				pieces = Geometry2D.decompose_polygon_in_convex(outline)
 		for piece in pieces:
 			if _area(piece) * scale * scale < SPECK * 0.25:
 				continue

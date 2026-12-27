@@ -11,6 +11,7 @@ const MAX_STEP := 6.0
 func run() -> void:
 	_test_all_build_and_states()
 	_test_smooth_motion()
+	_test_hound_leaps_with_its_legs()
 	_test_show_and_aim()
 	_test_optional_lighting()
 	_test_hit_flash_brightness()
@@ -143,6 +144,63 @@ func _test_smooth_motion() -> void:
 			last = now
 		check(worst <= MAX_STEP, "%s moves smoothly (max step %.2f px)" % [id, worst])
 		creature.queue_free()
+
+
+func _test_hound_leaps_with_its_legs() -> void:
+	var hound := _make("shock_hound")
+	var dt := 1.0 / 60.0
+	for i in 60:
+		hound.animate(dt, &"growl", Vector2.ZERO, 1)
+	var ground := _paw(hound, "rear").y
+	var crouched := _reach(hound, "rear")
+	var lifted := 0.0
+	for i in 9:
+		hound.animate(dt, &"spring", Vector2.ZERO, 1)
+		lifted = maxf(lifted, ground - _paw(hound, "rear").y)
+	check(lifted < 0.6, "the hound's hind paws stay on the ground while the legs push (%.2f px up)" % lifted)
+	check(_reach(hound, "rear") > crouched + 0.12 and ground - _paw(hound, "front").y > 3.0, "it leaves the ground with the hind legs stretched and the front paws up (%.2f, crouched %.2f)" % [_reach(hound, "rear"), crouched])
+	for i in 25:
+		hound.animate(dt, &"pounce", Vector2(240.0, -190.0 + 900.0 * i * dt), 1)
+	var speed := 240.0
+	var travelled := 0.0
+	var stood := INF
+	var slid := 0.0
+	var landed := {}
+	for i in 40:
+		travelled += speed * dt
+		hound.animate(dt, &"recover", Vector2(speed, 0.0), 1)
+		speed = maxf(0.0, speed - 2800.0 * dt)
+		for group: String in ["front", "rear"]:
+			if not landed.has(group) and ground - _paw(hound, group).y < 0.6:
+				landed[group] = i
+		if landed.has("front") and i > 8:
+			stood = travelled + _paw(hound, "front").x if stood == INF else stood
+			slid = maxf(slid, absf(travelled + _paw(hound, "front").x - stood))
+	check(int(landed.get("front", 99)) < int(landed.get("rear", 99)) and landed.has("rear"), "the front paws land first, the hind paws follow (%s)" % landed)
+	check(slid < 0.8, "the front paws hold the spot they landed on (%.2f px)" % slid)
+	hound.queue_free()
+
+
+func _paw(creature: PartCreature, group: String) -> Vector2:
+	return (creature._motion._to_host(_leg_joint(creature, group, "foot")) as Transform2D).origin
+
+
+## 腿伸直了幾成：髖到腳的距離除以整條腿的長度。
+func _reach(creature: PartCreature, group: String) -> float:
+	var length := 0.0
+	var joint := _leg_joint(creature, group, "foot")
+	var top := _leg_joint(creature, group, "upper")
+	while joint != top:
+		length += joint.position.length()
+		joint = joint.get_parent() as Node2D
+	return (creature._motion._to_host(top) as Transform2D).origin.distance_to(_paw(creature, group)) / length
+
+
+func _leg_joint(creature: PartCreature, group: String, key: String) -> Node2D:
+	for leg: Dictionary in creature._motion._legs:
+		if leg["group"] == group:
+			return creature._motion._joint(leg[key])
+	return null
 
 
 func _test_show_and_aim() -> void:

@@ -4,9 +4,7 @@
   "every": 14,
   "dust": 2,
   "spread": 22,
-  "shake": 0.0,
-  "spark": 1,
-  "spark_color": "#35e0ff"
+  "shake": 0.0
  },
  "death": {
   "bursts": [
@@ -48,34 +46,12 @@
   "growl": {
    "at": "feet",
    "dust": 2,
-   "spread": 14,
-   "bursts": [
-    {
-     "color": "#35e0ff",
-     "amount": 8,
-     "speed": 110,
-     "life": 0.3
-    }
-   ],
-   "light": {
-    "color": "#35e0ff",
-    "radius": 38,
-    "energy": 0.84,
-    "time": 0.4
-   }
+   "spread": 14
   },
   "pounce": {
    "at": "feet",
    "dust": 5,
    "spread": 40,
-   "bursts": [
-    {
-     "color": "#35e0ff",
-     "amount": 10,
-     "speed": 200,
-     "life": 0.2
-    }
-   ],
    "shake": 0.7
   }
  }

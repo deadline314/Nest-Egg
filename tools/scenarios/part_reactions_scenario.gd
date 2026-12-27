@@ -46,7 +46,13 @@ const SCENES := {
 	"probe_drag": {"id": "insulation_inspector", "at": 5.0, "facing": -1, "hit": &"probe", "after": 7.0, "up": 70.0, "life": 50, "pools": [3.5, 7.0], "friends": [7.4]},
 	"pouch_leak": {"id": "collector_brute", "at": 9.0, "facing": -1, "hit": &"cash_pouch", "after": 9.0, "ready": 0.05, "life": 50},
 	"ch2_bill_thrower": {"at": 9.0, "facing": -1, "hit": &"hand_front", "after": 3.4},
+	"collector_kneel": {"id": "collector_brute", "at": 9.0, "facing": -1, "hit": &"cash_pouch", "after": 4.6, "ready": 0.05, "life": 50},
+	"hound_hunt": {"id": "shock_hound", "at": 17.0, "facing": -1, "after": 1.0, "watch": 6.0, "life": 50, "retreat": true},
+	"hound_dark": {"id": "shock_hound", "at": 17.0, "facing": -1, "after": 1.0, "watch": 3.6, "life": 50, "retreat": true, "dark": true},
+	"escort_swing": {"id": "ch2_escort", "at": 4.5, "facing": -1, "after": 1.0, "watch": 3.2, "life": 50},
+	"flamer_front": {"id": "flamer", "at": 7.0, "facing": -1, "hit": &"tank", "after": 1.0, "ready": 0.05, "life": 200, "stop": 2.4},
 }
+## watch：主角不開槍，看牠自己動幾秒；stop：開槍打幾秒就換下一段；retreat：牠蓄力時主角往後退，看得到牠落地。
 ## 沒有反應元件、用自己的狀態演的。
 const OWN_STATES: Array[StringName] = [&"fall", &"flipped", &"beached"]
 const LONGEST := 16.0
@@ -151,8 +157,12 @@ func _show_part(id: String, scene: Dictionary) -> void:
 			broken = broken or foe.get(scene["until"]) == true
 		else:
 			broken = broken or foe.is_dying() or foe.reaction != null or now in OWN_STATES or foe.get(&"sac_burst") == true or foe.get(&"cloak_torn") == true
-		if broken:
-			left -= get_physics_process_delta_time()
+		if scene.has("retreat"):
+			_hold(&"move_left", foe.fsm.is_in(&"growl") or foe.fsm.is_in(&"pounce"))
+		if clock > float(scene.get("watch", scene.get("stop", INF))):
+			break
+		if broken or scene.has("watch"):
+			left -= get_physics_process_delta_time() if broken else 0.0
 			_hold(&"shoot", false)
 			continue
 		var target := _aim_point(foe, scene["hit"])

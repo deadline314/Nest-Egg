@@ -1,5 +1,9 @@
 # shock_hound（電擊犬）立繪
 
+**現在遊戲裡用的是 `parts/full.png`（NE-710）**：整隻一張重畫的獵犬，由 `parts/build_parts.py` 切成零件、寫回 `art/creatures/shock_hound.json` 的關節位置。改姿勢直接改那份 JSON 的 `states` 與 `motion`；只有重切圖才要跑腳本。
+
+以下是第一版（NE-91）的紀錄，遊戲已經不用。
+
 票：NE-91。第一章。暗灰機械犬加青色電弧與青色眼睛。
 
 ## 最終圖

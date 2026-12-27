@@ -54,9 +54,12 @@ func _init(creature: PartCreature, spec: Dictionary, broken: StringName, kick: f
 	var limp: Dictionary = spec.get("parts", {})
 	for part: Dictionary in creature.parts_now():
 		var points := PackedVector2Array()
-		var sprite := part["sprite"] as Sprite2D
+		var sprite := part["sprite"] as CanvasItem  # 會彎的身體是網格（Polygon2D），點已經是關節座標
+		var to_joint := Transform2D(0.0, part["still_offset"])
+		if sprite is Polygon2D:
+			to_joint = to_joint.scaled(part["still_scale"])
 		for shape: PackedVector2Array in BodyOutline.shapes_of(BodyOutline.source_of(sprite.texture)):
-			points.append_array(Transform2D(0.0, sprite.offset) * shape)
+			points.append_array(to_joint * shape)
 		var entry := {"name": str(part["name"]), "joint": part["joint"], "sprite": sprite, "points": points, "rest": float(part["rest_rot"])}
 		if not limp.has(entry["name"]):
 			_solid.append(entry)
@@ -64,7 +67,7 @@ func _init(creature: PartCreature, spec: Dictionary, broken: StringName, kick: f
 		entry.merge(limp[entry["name"]])
 		var far := 4.0
 		for point in points:
-			far = maxf(far, (sprite.transform * point).length())
+			far = maxf(far, (sprite.get_transform() * point).length())
 		entry["length"] = far * 0.6
 		entry["speed"] = 0.0
 		entry["dead"] = not entry.has("flap") or entry["name"] == String(broken)
@@ -139,7 +142,7 @@ func tilt() -> float:
 
 func _middle() -> Vector2:
 	for part in _solid:
-		if (part["sprite"] as Sprite2D).is_visible_in_tree():
+		if (part["sprite"] as CanvasItem).is_visible_in_tree():
 			return (part["joint"] as Node2D).position
 	return Vector2.ZERO
 
@@ -256,7 +259,7 @@ func _settle_on(part: Dictionary, gap: float, way: float) -> void:
 
 ## 這一片最低的地方（面向座標的 y，越大越低）。
 func _low(part: Dictionary) -> float:
-	var sprite := part["sprite"] as Sprite2D
+	var sprite := part["sprite"] as CanvasItem
 	if not sprite.is_visible_in_tree():
 		return -INF
 	var at := _creature.get_global_transform().affine_inverse() * sprite.get_global_transform()

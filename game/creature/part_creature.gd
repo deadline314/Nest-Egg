@@ -4,7 +4,7 @@ extends Node2D
 ## 資料在 art/creatures/<id>.json：
 ##   dir / texture_scale   零件圖資料夾與貼圖縮放（預設 0.25：貼圖 4 像素＝世界 1 像素）
 ##   hit_flash_brightness   受擊時的亮度倍率，範圍 1.0 至 1.45，預設 1.45。
-##   parts[]               name、file、pivot（關節在貼圖上的像素位置）、pos（相對父零件關節的世界像素）、parent、z、rot、tint、
+##   parts[]               name、file、pivot（關節在貼圖上的像素位置）、pos（相對父零件關節的世界像素）、parent、z、rot、tint、glow（自己發光，不受場景的光；亮度用 tint）、
 ##                         aim（跟著瞄準方向轉，倍率）、recoil（開火時往後退的位移 [x, y]）、muzzle（零件座標的槍口 [x, y]）、
 ##                         eye（鏡頭或眼睛在貼圖上的像素位置，發現與出手前在這裡反光）
 ##   繞身體長軸翻滾（NE-659，翻身用；呼叫端每格給 roll 與 roll_twist）：
@@ -183,6 +183,8 @@ func _add_part(entry: Dictionary, dir: String, texture_scale: float) -> void:
 	sprite.scale = Vector2.ONE * texture_scale
 	var tint := float(entry.get("tint", 1.0))
 	sprite.self_modulate = Color(tint, tint, tint, 1.0)
+	if bool(entry.get("glow", false)):
+		sprite.material = LightKit.emissive_material()
 	_source_materials.append(sprite.material)
 	_source_tints.append(sprite.self_modulate)
 	_lighting_tints.append(sprite.self_modulate)
@@ -209,13 +211,13 @@ func _add_part(entry: Dictionary, dir: String, texture_scale: float) -> void:
 	var recoil: Variant = entry.get("recoil", [0.0, 0.0])
 	_by_name[part_name] = _parts.size()
 	_parts.append({
-		"name": part_name, "joint": joint, "sprite": sprite,
+		"name": part_name, "joint": joint, "sprite": sprite, "glow": bool(entry.get("glow", false)),
 		"rest_pos": joint.position, "rest_rot": joint.rotation,
 		"aim": float(entry.get("aim", 0.0)),
 		"recoil": Vector2(float(recoil[0]), float(recoil[1])) if typeof(recoil) == TYPE_ARRAY and (recoil as Array).size() >= 2 else Vector2.ZERO,
 		"muzzle": RigLibrary.vec2(entry.get("muzzle"), Vector2.ZERO) if entry.has("muzzle") else Vector2.INF,
 		"pos": Vector2.ZERO, "rot": 0.0, "scale": Vector2.ONE,
-		"whole": whole_texture, "whole_offset": -RigLibrary.vec2(whole.get("pivot")), "whole_pos": RigLibrary.vec2(whole.get("pos")), "still_offset": sprite.offset,
+		"whole": whole_texture, "whole_offset": -RigLibrary.vec2(whole.get("pivot")), "whole_pos": RigLibrary.vec2(whole.get("pos")), "still_offset": sprite.offset, "still_scale": sprite.scale,
 		"still": sprite.texture, "turn": turn, "turn_frames": maxi(1, int(entry.get("turn_frames", 1))),
 		"side": float(entry.get("side", 0.0)), "reach": float(entry.get("reach", 0.0)), "lead": float(entry.get("lead", 0.0)), "z": joint.z_index,
 	})
@@ -432,7 +434,7 @@ func animate(delta: float, new_state: StringName, velocity := Vector2.ZERO, face
 	advance_jolt(delta)
 	if _motion != null:
 		var def: Variant = _states.get(String(state), {})
-		_motion.apply(delta, velocity.x * float(face), def if def is Dictionary else {})
+		_motion.apply(delta, velocity.x * float(face), def if def is Dictionary else {}, state_time)
 	_update_flash(delta)
 
 
@@ -453,7 +455,7 @@ func _read_turn(spec: Dictionary, path: String) -> void:
 
 ## 還在轉身：有輪子的先煞住，轉完才開。
 func is_turning() -> bool:
-	return _turned < 1.0
+	return _turned < 1.0 or _motion != null and _motion.is_turning()
 
 
 ## 倒下、掉下來時不演轉身，直接轉完。
@@ -694,9 +696,9 @@ func eye_global() -> Vector2:
 	return _eye_sprite.to_global(_eye_sprite.offset + _eye) if _eye_sprite != null else Vector2.INF
 
 
-## 每一片圖和它的零件名稱（受擊外形用，NE-599）。
+## 每一片圖和它的零件名稱（受擊外形用，NE-599）；發光的那幾片是光，打不到。
 func body_items() -> Array:
-	return _parts.map(func(part: Dictionary) -> Array: return [part["sprite"], StringName(part["name"])])
+	return _parts.filter(func(part: Dictionary) -> bool: return not part["glow"]).map(func(part: Dictionary) -> Array: return [part["sprite"], StringName(part["name"])])
 
 
 ## 失去動力之後，身體由 CreatureWreck 直接擺（面向座標）。

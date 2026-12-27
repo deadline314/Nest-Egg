@@ -21,7 +21,6 @@ PARTS = {
     "searchlight_drone": [("body_s2.png", "body", "w", 30), ("thruster_s1.png", "thruster", "h", 12)],
     "repair_drone": [("body_s2.png", "body", "w", 24), ("arm_s3.png", "arm", "h", 22)],
     "bomber": [("body_s1.png", "body", "w", 18), ("leg_s1.png", "leg", "h", 14)],
-    "shock_hound": [("body_s2.png", "body", "w", 34), ("tail_s1.png", "tail", "w", 18)],
     "turret": [("base_s1.png", "base", "w", 24), ("turret_s3.png", "head", "w", 22), ("barrel_s1.png", "barrel", "w", 24)],
     "mimic": [("closed_s4.png", "closed", "w", 36), ("open_s1.png", "open", "w", 36)],
     # 觸手與蠕行類（ChainCreature、WormCreature）
