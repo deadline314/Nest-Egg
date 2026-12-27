@@ -21,7 +21,7 @@ extends RefCounted
 ##   behind    [從, 到]（選用）：這段進度武器從身體後面經過，畫在身體後面。
 ##   butt      true＝打人的是桿尾（選用）：刀光畫在桿尾那一頭，打中也不把刃尖停在他身上。
 ##   grip      hands 1＝單手、2＝雙手；選用 shaft_side -1＝桿尾、1＝前手前方，避免不相連握區換邊；
-##             選用 free [從, 到]＝這段進度後手放開桿子、單手帶著武器走（兩頭各留一小段放開與抓回）；再寫 catch -1 或 1＝抓回來握到那一側（換手）。
+##             選用 free [從, 到]＝這段進度後手放開桿子、單手帶著武器走（兩頭各留一小段放開與抓回）；再寫 catch -1 或 1＝抓回來握到那一側（換手）；選用 apart＝後手固定離前手幾像素。
 ##   feedback  命中回饋：reaction 敵人的反應輕重（light／heavy，要和 stagger 一致）、low 低頻的悶擊聲、high 高頻的切割或撞擊聲。
 ##
 ## 動作進度（角色姿勢與 path 的 t）：前搖 0～0.4、出招 0.4～0.7、收招 0.7～1（跟隨段在收招的最前面）。
@@ -274,6 +274,12 @@ static func shaft_side(def: Dictionary, progress := 0.0) -> int:
 	return int(value) if _number(value) and float(value) in [-1.0, 1.0] else 0
 
 
+## 後手離前手多遠（桿上幾像素，帶著在哪一側的正負號）；沒寫是 0，照手搆得到的地方挑。
+static func apart(def: Dictionary) -> float:
+	var grip: Variant = def.get("grip")
+	return float(grip["apart"]) * shaft_side(def) if grip is Dictionary and (grip as Dictionary).has("apart") else 0.0
+
+
 static func reaction(def: Dictionary) -> String:
 	var feedback: Variant = def.get("feedback")
 	if feedback is Dictionary and (feedback as Dictionary).get("reaction") is String:
@@ -327,10 +333,12 @@ static func problems(raw: Dictionary, source: String) -> PackedStringArray:
 			errors.append(source + "/grip/hands must be 1 or 2")
 		else:
 			for key: Variant in grip:
-				if key not in ["hands", "shaft_side", "free", "catch"]:
+				if key not in ["hands", "shaft_side", "free", "catch", "apart"]:
 					errors.append(source + "/grip has unknown fields")
 			if grip.has("shaft_side") and (int(grip.hands) != 2 or not _number(grip.shaft_side) or float(grip.shaft_side) not in [-1.0, 1.0]):
 				errors.append(source + "/grip/shaft_side must be -1 (tail) or 1 (front) on a two-handed move")
+			if grip.has("apart") and (not grip.has("shaft_side") or not _number(grip.apart) or float(grip.apart) < 5.0 or float(grip.apart) > 40.0):
+				errors.append(source + "/grip/apart must be 5-40 on a move with shaft_side")
 			if grip.has("catch") and (not grip.has("free") or not _number(grip.catch) or float(grip.catch) not in [-1.0, 1.0]):
 				errors.append(source + "/grip/catch must be -1 (tail) or 1 (front) on a move with free")
 			if grip.has("free"):

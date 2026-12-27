@@ -2084,6 +2084,11 @@ func has_flight() -> bool:
 
 
 ## 剛翻面的那一格；人形不另外處理（NPC 會把腳踏過去）。
+## 站著的兩隻腳中點比骨盆偏前多少的兩倍：轉半圈、前後腳互換時用來對準腳原本踩的地方。
+func feet_offset() -> float:
+	return _idle_foot_x[0] + _idle_foot_x[1] - 2.0 * _rig.rest(&"hip").x
+
+
 func _on_turned() -> void:
 	pass
 

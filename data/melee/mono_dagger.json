@@ -26,7 +26,7 @@
  "guard": {
   "pose": "mono_dagger_guard",
   "move": 0.95,
-  "push": 1.0,
+  "push": 0.3,
   "aim": 0.3,
   "times": [
    0.05,
@@ -39,6 +39,10 @@
    -6
   ],
   "brace": true,
+  "meet": [
+   0.55,
+   1.0
+  ],
   "screen": 13.0,
   "grip": {
    "hands": 2
@@ -53,51 +57,51 @@
    },
    {
     "t": 0.2,
-    "angle": -0.45,
-    "reach": 10.3,
-    "tilt": 1.2,
+    "angle": 0.22,
+    "reach": 10.6,
+    "tilt": -1.27,
     "stop": true
    },
    {
     "t": 0.26,
-    "angle": -0.55,
-    "reach": 9,
-    "tilt": 1.45,
+    "angle": 0.2,
+    "reach": 10.2,
+    "tilt": -1.4,
     "stop": true
    },
    {
     "t": 0.4,
-    "angle": -0.45,
-    "reach": 10.3,
-    "tilt": 1.2,
+    "angle": 0.22,
+    "reach": 10.6,
+    "tilt": -1.27,
     "stop": true
    },
    {
     "t": 0.46,
-    "angle": -0.65,
-    "reach": 9.2,
-    "tilt": 1.5,
+    "angle": 0.2,
+    "reach": 10.8,
+    "tilt": -1.3,
     "stop": true
    },
    {
     "t": 0.53,
-    "angle": -0.1,
-    "reach": 13,
-    "tilt": 0.0,
+    "angle": 0.0,
+    "reach": 11.6,
+    "tilt": -0.1,
     "stop": true
    },
    {
     "t": 0.6,
-    "angle": -0.2,
-    "reach": 12.8,
-    "tilt": -0.25,
+    "angle": -0.05,
+    "reach": 11.4,
+    "tilt": -0.15,
     "stop": true
    },
    {
     "t": 0.7,
-    "angle": -0.45,
-    "reach": 10.3,
-    "tilt": 1.2,
+    "angle": 0.22,
+    "reach": 10.6,
+    "tilt": -1.27,
     "stop": true
    },
    {
@@ -120,51 +124,58 @@
     },
     {
      "t": 0.2,
-     "angle": -0.45,
-     "reach": 10.3,
-     "tilt": 1.2,
+     "angle": 0.22,
+     "reach": 10.6,
+     "tilt": -1.27,
      "stop": true
     },
     {
      "t": 0.26,
-     "angle": -0.55,
-     "reach": 9,
-     "tilt": 1.45,
+     "angle": 0.2,
+     "reach": 9.8,
+     "tilt": -1.4,
      "stop": true
     },
     {
      "t": 0.4,
-     "angle": -0.45,
-     "reach": 10.3,
-     "tilt": 1.2,
+     "angle": 0.22,
+     "reach": 10.6,
+     "tilt": -1.27,
      "stop": true
     },
     {
-     "t": 0.47,
-     "angle": -0.15,
-     "reach": 12.2,
-     "tilt": 0.35,
+     "t": 0.48,
+     "angle": 0.5,
+     "reach": 9.8,
+     "tilt": -1.1,
      "stop": true
     },
     {
      "t": 0.56,
-     "angle": 0.6,
-     "reach": 9.5,
-     "tilt": 0.8,
+     "angle": 0.3,
+     "reach": 10.4,
+     "tilt": -0.55,
+     "stop": true
+    },
+    {
+     "t": 0.6,
+     "angle": 0.02,
+     "reach": 12.2,
+     "tilt": -0.14,
      "stop": true
     },
     {
      "t": 0.66,
-     "angle": -0.4,
-     "reach": 10,
-     "tilt": 1.2,
+     "angle": 0.02,
+     "reach": 12.2,
+     "tilt": -0.14,
      "stop": true
     },
     {
      "t": 0.7,
-     "angle": -0.45,
-     "reach": 10.3,
-     "tilt": 1.2,
+     "angle": 0.22,
+     "reach": 10.6,
+     "tilt": -1.27,
      "stop": true
     },
     {
@@ -193,35 +204,56 @@
      "stop": true
     },
     {
-     "t": 0.49,
-     "hip": -1.5,
-     "chest": -1.9,
-     "head": -2.3,
+     "t": 0.46,
+     "hip": -0.9,
+     "chest": -1.2,
+     "head": -1.6,
      "weapon": 0
     },
     {
-     "t": 0.57,
-     "hip": -4.0,
-     "chest": -4.4,
-     "head": -4.8,
+     "t": 0.51,
+     "hip": -2.2,
+     "chest": -2.5,
+     "head": -2.8,
      "weapon": 0
     },
     {
-     "t": 0.66,
-     "hip": -6.283,
-     "chest": -6.283,
-     "head": -6.283,
+     "t": 0.5595,
+     "hip": -3.142,
+     "chest": -3.142,
+     "head": -3.142,
+     "weapon": 0,
+     "stop": true
+    },
+    {
+     "t": 0.56,
+     "hip": 0,
+     "chest": 0,
+     "head": 0,
      "weapon": 0,
      "stop": true
     },
     {
      "t": 1,
-     "hip": -6.283,
-     "chest": -6.283,
-     "head": -6.283,
+     "hip": 0,
+     "chest": 0,
+     "head": 0,
      "weapon": 0,
      "stop": true
     }
+   ],
+   "turn": 0.56,
+   "times": [
+    0.05,
+    0.16,
+    0.5,
+    0.14
+   ]
+  },
+  "dig": {
+   "counter": [
+    -7,
+    -7
    ]
   }
  },

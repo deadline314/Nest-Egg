@@ -1478,6 +1478,9 @@ func _test_guard_with_weapon() -> void:
 			# 真的飛一發過來：停在武器上，不是飛到身上才消失；離身體還有一段時，完美格擋照飛到身上的時間算。
 			await physics_frames(50)
 			var middle := blade.guard_from().lerp(blade.guard_to(), 0.7)
+			var brow := player.global_position.y - 36.0
+			if middle.y < brow:  # 長桿的上半截高過頭，那裡的子彈本來就打不到人
+				middle = blade.guard_from().lerp(blade.guard_to(), inverse_lerp(blade.guard_from().y, blade.guard_to().y, brow))
 			var shot := ProjectilePool.spawn(load("res://data/projectiles/grunt_shot.tres") as ProjectileSpec, middle + Vector2(face * 40.0, 0.0), Vector2(-face, 0.0), Combat.Team.ENEMY)
 			energy = player.guard
 			for i in 40:
@@ -1594,45 +1597,77 @@ func _test_glaive_guard() -> void:
 		PadInput.press(&"block")
 		await physics_frames(4)
 		check(player.melee.guard.part == MeleeGuard.Part.HOLD, "戰戟朝%s 三格內架好" % side)
-		var turned := 0.0
-		var fastest := 0.0
+		await physics_frames(12)
 		var apart := 0.0
-		var last := held.angle()
+		var swung := 0.0
+		var first := held.angle()
 		for i in 60:
 			await physics_frames(1)
-			var step: float = angle_difference(last, held.angle())
-			turned += step
-			fastest = maxf(fastest, absf(step))
-			last = held.angle()
+			swung = maxf(swung, absf(angle_difference(first, held.angle())))
 			var rear := visual.rig.bone(&"hand_back").global_transform * visual.rig.shaft_grip_offset(&"hand_back")
 			apart = maxf(apart, absf((rear - held.hold().origin).dot(held.blade_direction().orthogonal())))
-		check(turned > TAU * 2.0 and turned < TAU * 3.5 and fastest < 0.6, "戰戟朝%s 一秒往前轉 %.1f 圈，不跳格" % [side, turned / TAU])
-		check(apart < 1.0, "戰戟朝%s 轉的時候後手在桿子上（離 %.2f 像素）" % [side, apart])
-		check((held.guard_from().x - player.global_position.x) * face > 15.0 and absf(held.guard_from().y - held.guard_to().y) > 40.0, "戰戟朝%s 擋的是整面圓，不是桿子那一條" % side)
+		check(swung < 0.1, "戰戟朝%s 架著不轉（最多偏 %.2f 弧度）" % [side, swung])
+		check(apart < 1.0, "戰戟朝%s 後手在桿子上（離 %.2f 像素）" % [side, apart])
+		var spread := visual.rig.bone(&"hand_front").global_position.distance_to(visual.rig.bone(&"hand_back").global_position)
+		check(spread > 11.0, "戰戟朝%s 兩手相距約一個肩寬（%.1f 像素）" % [side, spread])
+		var across := held.blade_direction()
+		check(across.y < -0.6 and across.x * face > 0.2, "戰戟朝%s 斜橫在身前" % side)
 		PadInput.release(&"block")
 		await physics_frames(50)
-		check(held.wheel == 0.0 and visual._wheel == 0.0, "戰戟朝%s 放開就停" % side)
+		var foe := await _blow_meets(player, face, "戰戟朝%s" % side)
+		var hands: float = (held.hold().origin.x - player.global_position.x) * face
+		var out: float = hands
+		PadInput.release(&"block")
+		await physics_frames(50)
+		foe.fsm.transition(&"patrol")
+		await _wait_until(func() -> bool: return foe.fsm.is_in(&"windup") and foe._telegraph_left < 0.06, 300)
 		PadInput.press(&"block")
-		await physics_frames(5)
-		var hit := DamageInfo.create(1, Combat.Team.ENEMY, &"glaive_guard", Vector2(-face * 100.0, 0.0))
-		hit.origin = player.global_position + Vector2(face * 40.0, -24.0)
-		player.hurtbox.receive(hit)
-		var stamped := INF
-		var dusted := false
-		var pointed := 0
-		for i in 240:
+		await _wait_until(func() -> bool: return player.melee.guard.part == MeleeGuard.Part.COUNTER, 30)
+		var before := foe.global_position.x
+		for i in 40:
 			await physics_frames(1)
-			if player.melee.guard.part != MeleeGuard.Part.COUNTER:
-				if stamped < INF:
-					break
-				continue
-			dusted = dusted or visual._stamped
-			stamped = minf(stamped, absf(held.butt_point().y - player.global_position.y))
-			pointed += 1 if absf(held.blade_direction().y) < 0.2 and held.blade_direction().x * face > 0.9 and (held.drawn_tip().x - player.global_position.x) * face > 50.0 else 0
-		check(dusted and stamped < 3.0, "戰戟朝%s 完美格擋時桿尾踩到地、揚起塵土（離地 %.1f 像素）" % [side, stamped])
-		check(pointed >= 3, "戰戟朝%s 完美格擋時戟頭往前指（%d 格）" % [side, pointed])
+			out = maxf(out, (held.hold().origin.x - player.global_position.x) * face)
+		check(out - hands > 3.0, "戰戟朝%s 完美格擋時兩手往前推（多伸 %.1f 像素）" % [side, out - hands])
+		check((foe.global_position.x - before) * face > 12.0, "戰戟朝%s 完美格擋把人推開 %.0f 像素" % [side, (foe.global_position.x - before) * face])
 		PadInput.release(&"block")
 		await end_level(level)
+
+
+## 等到條件成立，最多等幾格。
+func _wait_until(done: Callable, limit: int) -> void:
+	for i in limit:
+		if done.call():
+			return
+		await physics_frames(1)
+
+
+## 押運手真的打過來，她架著：武器碰在一起、停在那裡，棍子不穿過身體。回傳打人的那一個。
+func _blow_meets(player: Player, face: int, label: String) -> StrikeEnemy:
+	var foe := spawn("res://data/enemies/ch2_escort.tres", 10.0) as StrikeEnemy
+	foe.position = Vector2(player.global_position.x + 64.0 * face, FLOOR_Y)
+	foe.data = foe.data.duplicate()
+	foe.data.behavior_params = foe.data.behavior_params.duplicate()
+	foe.data.behavior_params.erase("cart")
+	foe.data.attack_cooldown = 0.5
+	foe.health.setup(999, 0.0)
+	foe.spec.merge({"start_range": 38.0, "advance": 0.0}, true)
+	PadInput.press(&"block")
+	await _wait_until(func() -> bool: return player.melee.guard.part == MeleeGuard.Part.STRUCK, 300)
+	var held := player._visual.melee_held()
+	var gap := 0.0
+	var deep := INF
+	var frames := 0
+	await physics_frames(6)  # 打低的要先把刀尖翻下去：第五格到位，多留一格
+	while foe.is_blow_held() and frames < 7:
+		var line := foe.incoming_weapon()
+		var near := Geometry2D.get_closest_points_between_segments(held.hold().origin, held.drawn_tip(), line[0], line[1])
+		gap = maxf(gap, near[0].distance_to(near[1]))
+		deep = minf(deep, (line[1].x - player._visual.rig.bone(&"arm_front_upper").global_position.x) * face)
+		frames += 1
+		await physics_frames(1)
+	check(frames >= 6 and gap < 3.0, "%s 兩件武器碰在一起停著（%d 格，最多離 %.1f 像素）" % [label, frames, gap])
+	check(deep > 0.0, "%s 棍子沒有穿過身體（尖端在肩膀前 %.1f 像素）" % [label, deep])
+	return foe
 
 
 ## 匕首第四下（NE-653）：站不穩的人滑得到他背後、轉過身再刺；站穩的人、頭目、背後是牆的都滑不過去，改成往前刺。
@@ -1698,7 +1733,7 @@ func _test_dagger_guard() -> void:
 		await physics_frames(4)
 		check(player.melee.guard.part == MeleeGuard.Part.HOLD, "匕首朝%s 三格內架好" % side)
 		await physics_frames(12)
-		check(held.blade_direction().y > 0.6 and visual.rig.bone(&"hip").global_position.y - stood > 3.0, "匕首朝%s 反手握、重心壓低" % side)
+		check(held.blade_direction().y < -0.6 and visual.rig.bone(&"hip").global_position.y - stood > 3.0, "匕首朝%s 刀立在身前、重心壓低" % side)
 		var apart := visual.rig.bone(&"hand_back").global_position.distance_to(visual.rig.bone(&"hand_front").global_position)
 		check(apart < 6.0, "匕首朝%s 另一隻手扣在握刀的手腕（離 %.1f 像素）" % [side, apart])
 		PadInput.release(&"block")
@@ -1709,8 +1744,32 @@ func _test_dagger_guard() -> void:
 		hit.attacker = weakref(enemy)
 		hit.origin = enemy.global_position + Vector2(0.0, -24.0)
 		player.hurtbox.receive(hit)
-		await physics_frames(60)
-		check((player.global_position.x - enemy.global_position.x) * face > 15.0 and player.facing == face, "匕首朝%s 完美格擋後在對方背後，背對背" % side)
+		var was := Vector2.ZERO
+		for i in 60:
+			was = visual.rig.bone(&"hip").global_position
+			await physics_frames(1)
+			if player.facing == -face:
+				break
+		var jump := visual.rig.bone(&"hip").global_position.distance_to(was)
+		check(jump < 2.5, "匕首朝%s 轉身那一格身體不跳（%.1f 像素）" % [side, jump])
+		await physics_frames(5)
+		check(held.blade_direction().x * -face > 0.9, "匕首朝%s 轉過來後刀指著他" % side)
+		await physics_frames(40)
+		check((player.global_position.x - enemy.global_position.x) * face > 15.0 and player.facing == -face, "匕首朝%s 完美格擋後在對方背後，面對他的背" % side)
+		PadInput.release(&"block")
+		await end_level(level)
+	var strikes: Dictionary = RigLibrary.load_json(HumanoidAnimator.ACTIONS_PATH)["actions"]
+	var keys: Array = strikes["ch2_escort.windup"]["keys"].slice(-2) + strikes["ch2_escort.strike"]["keys"]
+	for blow: float in [-0.3, 0.0, 0.45]:
+		await open_level(10.0)
+		var player := _arm("melee_dagger")
+		_aim(player, Vector2.RIGHT)
+		await physics_frames(12)
+		for key: Dictionary in keys:
+			key["bones"]["arm_front_upper"] = float(key["bones"]["arm_front_upper"]) + blow
+		await _blow_meets(player, 1, "匕首接%s的一棍" % {-0.3: "打高", 0.0: "平打", 0.45: "打低"}[blow])
+		for key: Dictionary in keys:
+			key["bones"]["arm_front_upper"] = float(key["bones"]["arm_front_upper"]) - blow
 		PadInput.release(&"block")
 		await end_level(level)
 

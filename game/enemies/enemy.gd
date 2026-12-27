@@ -204,6 +204,9 @@ var _vfx_state: StringName = &""
 var _gravity: float = 900.0
 var _flash_left := 0.0
 var _stun_left := 0.0
+## 打出去的武器被架住（NE-654）：還要停幾秒、放開時往後退多快。
+var _blow_left := 0.0
+var _blow_push := 0.0
 ## 被叫停（hush_for）：站直等著，不是暈眩；離玩家太近的往自己那一側退開。
 var _hushed := false
 ## 被鞭子捲住（WhipCatch）：槍口垂下來，不再指著人。
@@ -855,6 +858,11 @@ func _update_rig_action() -> void:
 		_rig_input.action = reaction.pose
 		_rig_input.action_t = reaction.pose_progress()
 		return
+	if _blow_left > 0.0:
+		_rig_input.action = StringName(str(data.rig_actions.get("strike", "")))
+		_rig_input.action_t = 0.0
+		_rig_input.staggered = false
+		return
 	_rig_input.action = action
 	if action == &"":
 		_rig_input.action_t = 0.0
@@ -1084,6 +1092,11 @@ func _physics_process(delta: float) -> void:
 		_status.tick(delta)
 		if _dying:
 			return
+	if _blow_left > 0.0:
+		_blow_left -= delta
+		velocity.x = 0.0 if _blow_left > 0.0 else _blow_push
+		if _blow_left <= 0.0:
+			_blow_released()
 	if _stop_due > 0.0 and _stun_left <= 0.0 and not _flight.active:
 		_stop_wait -= delta
 		if _stop_wait <= 0.0 and _flinch_left <= 0.0:
@@ -1104,7 +1117,7 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0.0, 600.0 * delta)
 		if not data.uses_gravity:
 			velocity = velocity.move_toward(Vector2.ZERO, 600.0 * delta)
-	else:
+	elif _blow_left <= 0.0:
 		_telegraph_left = maxf(0.0, _telegraph_left - delta)
 		if rig != null and rig.animator != null and rig.animator.is_gun_knocked():
 			rig.refresh_weapon_aim(_rig_input)  # 槍被打開只是畫面：瞄準與開火照沒被打開的槍口算
@@ -1397,6 +1410,28 @@ func _giving_way() -> float:
 	if is_on_floor() and not _ground_under(_give_way * (EDGE_ROOM + 6.0)):
 		return 0.0   # 平台不夠寬：退到邊上就好
 	return _give_way * maxf(60.0, data.move_speed)
+
+
+## 正要打過來的武器：[手, 尖端]（世界座標）；沒有在打、或手上沒有會被架住的東西，就是空的。
+func incoming_weapon() -> PackedVector2Array:
+	return PackedVector2Array()
+
+
+## 這一擊被武器架住：停在碰到的那個姿勢，放開時用 push 的速度退開。
+func hold_blow(seconds: float, push: float) -> void:
+	if incoming_weapon().is_empty():
+		return
+	_blow_left = seconds
+	_blow_push = push
+
+
+func is_blow_held() -> bool:
+	return _blow_left > 0.0 and not _dying
+
+
+## 架住的武器放開了：這一擊不再打下去。
+func _blow_released() -> void:
+	pass
 
 
 ## 讓敵人暈眩（停止 AI）。

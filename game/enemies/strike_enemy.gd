@@ -111,6 +111,17 @@ func _recover_tick(delta: float) -> void:
 		fsm.transition(&"patrol")
 
 
+func incoming_weapon() -> PackedVector2Array:
+	if not (_blow_left > 0.0 or fsm.is_in(&"windup") or fsm.is_in(&"strike")):
+		return PackedVector2Array()
+	return PackedVector2Array([to_global(_hand_point()), to_global(_weapon_tip())])
+
+
+func _blow_released() -> void:
+	if fsm.is_in(&"strike"):
+		fsm.transition(&"recover")
+
+
 # ---------------------------------------------------------------------------
 # 判定
 # ---------------------------------------------------------------------------

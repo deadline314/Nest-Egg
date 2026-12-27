@@ -17,6 +17,12 @@ const TAP_GUARD_TEXT: Dictionary[String, String] = {
 	"en": "Tap {block} just before a hit lands. This weapon can't hold a guard.",
 	"ja": "攻撃が当たる直前に {block} を押す。この武器は構え続けられない。",
 }
+## 對方的武器被架住時停幾秒（NE-654）：擋住、完美格擋。
+const BLOCK_HELD := 0.22
+const PARRY_HELD := 0.15
+const BLOCK_SHOVE := 110.0
+const PARRY_ROOM := 11.0  ## 完美格擋時她整個人往前頂，多留幾像素
+const BLOW_FOLLOW := 3.0  ## 架著的時候他一格最多跟幾像素
 ## 完美格擋之後滑到對方背後花幾秒。
 const GUARD_SLIP := 0.24
 const GUARD_TIMING_TEXT: Dictionary[String, String] = {
@@ -98,6 +104,7 @@ var _body: CollisionShape2D
 var _body_low := false
 var _headroom := PhysicsShapeQueryParameters2D.new()
 var is_blocking := false
+var _held_blow: Enemy = null  ## 正被架住的那一個人
 var _cover_early := 0.0  ## 子彈碰到武器時，離飛到身上還差幾秒
 var _noncombat_room := false
 ## 手上推著重物時走路與起步都變慢（NE-588 的推車）；1 是平常。
@@ -1580,7 +1587,17 @@ func _update_blocking() -> void:
 	hurtbox.reflect_direction = aim_dir
 
 
+## 架住他打過來的武器：當格退到剛好碰到的距離，之後架著的時候一直頂在那裡。
+func _catch_blow(enemy: Enemy, seconds: float, room: float, push: float) -> void:
+	enemy.hold_blow(seconds, push)
+	if enemy.is_blow_held():
+		_held_blow = enemy
+		enemy.move_and_collide(Vector2(maxf(0.0, _visual.blow_gap(enemy) + room) * facing, 0.0))
+
+
 func _tick_guard(delta: float) -> void:
+	if is_instance_valid(_held_blow) and _held_blow.is_blow_held() and not slip.is_active():
+		_held_blow.move_and_collide(Vector2(clampf(_visual.blow_gap(_held_blow), -BLOW_FOLLOW, BLOW_FOLLOW) * facing, 0.0))
 	_guard_lockout_left = maxf(0.0, _guard_lockout_left - delta)
 	_since_block_release += delta
 	_tap_rest_left = maxf(0.0, _tap_rest_left - delta)
@@ -1695,6 +1712,7 @@ func _on_parry(info: DamageInfo, at: Vector2, approach := Vector2.ZERO) -> void:
 	if not info.is_projectile:
 		var enemy := info.get_attacker() as Enemy
 		if enemy != null:
+			var met := melee.guard_move().has("meet") and _visual.guards_with_weapon() and not enemy.incoming_weapon().is_empty()
 			enemy.stun(tuning.parry_stun)
 			enemy.velocity.x = signf(enemy.global_position.x - global_position.x) * 160.0
 			var pull := float(melee.guard_move().get("pull", 0.0))
@@ -1705,7 +1723,9 @@ func _on_parry(info: DamageInfo, at: Vector2, approach := Vector2.ZERO) -> void:
 				enemy.velocity.x = 0.0
 				slip.start(enemy, GUARD_SLIP)
 			var thrust := float(melee.guard_move().get("launch", 0.0)) if _visual.guards_with_weapon() else 0.0
-			if thrust > 0.0:
+			if met:  # 先架住，再放開；推得出去的一放開就往後退
+				_catch_blow(enemy, PARRY_HELD, PARRY_ROOM, 0.0 if slip.is_active() else facing * maxf(160.0, thrust))
+			elif thrust > 0.0:
 				var launch := LaunchData.new()
 				launch.speed = thrust
 				launch.lift = thrust * 0.3
@@ -1732,6 +1752,9 @@ func _on_block(info: DamageInfo, at: Vector2, approach := Vector2.ZERO) -> void:
 		_guard_break(at)
 		_emit_guard()
 		return
+	var enemy := info.get_attacker() as Enemy if not info.is_projectile else null
+	if enemy != null and melee.guard_move().has("meet") and _visual.guards_with_weapon():
+		_catch_blow(enemy, BLOCK_HELD, 0.0, facing * BLOCK_SHOVE)
 	Feel.play(&"player_block", {"dir": Vector2(-aim_dir.x, 0.0), "origin": at})
 	Fx.impact(at, aim_dir, Palette.WHITE, 6)
 	PlayerFx.block(at, -approach if approach.length_squared() > 0.0001 else info.origin - at)

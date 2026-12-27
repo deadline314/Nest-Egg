@@ -27,22 +27,27 @@
  "guard": {
   "pose": "ion_glaive_block",
   "move": 0.85,
-  "push": 0.7,
+  "push": 0.3,
   "aim": 0.35,
   "times": [
    0.05,
-   0.2,
-   0.52,
+   0.34,
+   0.46,
    0.2
   ],
-  "wheel": 2.6,
+  "launch": 230,
+  "meet": [
+   0.12,
+   0.2
+  ],
   "stance": [
-   6,
-   -5
+   7,
+   -7
   ],
   "grip": {
    "hands": 2,
-   "shaft_side": 1
+   "shaft_side": -1,
+   "apart": 14
   },
   "path": [
    {
@@ -55,66 +60,66 @@
    },
    {
     "t": 0.2,
-    "angle": 0.1,
-    "reach": 12.8,
-    "tilt": -1.67,
-    "slide": 17.5,
+    "angle": 0.0,
+    "reach": 11.4,
+    "tilt": -1.08,
+    "slide": 15,
     "stop": true
    },
    {
-    "t": 0.26,
-    "angle": 0.2,
-    "reach": 9.5,
-    "tilt": -1.77,
-    "slide": 17.5,
+    "t": 0.24,
+    "angle": 0.1,
+    "reach": 9.4,
+    "tilt": -1.24,
+    "slide": 15,
+    "stop": true
+   },
+   {
+    "t": 0.32,
+    "angle": 0.1,
+    "reach": 9.6,
+    "tilt": -1.24,
+    "slide": 15,
+    "stop": true
+   },
+   {
+    "t": 0.36,
+    "angle": -0.03,
+    "reach": 12.6,
+    "tilt": -0.99,
+    "slide": 15,
     "stop": true
    },
    {
     "t": 0.4,
-    "angle": 0.1,
-    "reach": 12.8,
-    "tilt": -1.67,
-    "slide": 17.5,
+    "angle": 0.0,
+    "reach": 11.4,
+    "tilt": -1.08,
+    "slide": 15,
     "stop": true
    },
    {
     "t": 0.47,
-    "angle": 0.3,
-    "reach": 13.4,
-    "tilt": -1.85,
-    "slide": 17,
+    "angle": -0.1,
+    "reach": 13.9,
+    "tilt": -0.9,
+    "slide": 15,
     "stop": true
    },
    {
-    "t": 0.53,
-    "angle": 0.3,
-    "reach": 13.4,
-    "tilt": -1.85,
-    "slide": 17,
-    "stop": true
-   },
-   {
-    "t": 0.59,
-    "angle": 0.45,
-    "reach": 9.8,
-    "tilt": -0.43,
-    "slide": 0,
-    "stop": true
-   },
-   {
-    "t": 0.645,
-    "angle": 0.47,
-    "reach": 9.6,
-    "tilt": -0.45,
-    "slide": 0,
+    "t": 0.62,
+    "angle": -0.1,
+    "reach": 13.8,
+    "tilt": -0.9,
+    "slide": 15,
     "stop": true
    },
    {
     "t": 0.7,
-    "angle": 0.1,
-    "reach": 12.8,
-    "tilt": -1.67,
-    "slide": 17.5,
+    "angle": 0.0,
+    "reach": 11.4,
+    "tilt": -1.08,
+    "slide": 15,
     "stop": true
    },
    {
@@ -125,7 +130,17 @@
     "slide": 0,
     "stop": true
    }
-  ]
+  ],
+  "dig": {
+   "struck": [
+    0,
+    -7
+   ],
+   "counter": [
+    7,
+    6
+   ]
+  }
  },
  "attacks": {
   "thrust": {

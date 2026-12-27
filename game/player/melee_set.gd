@@ -305,7 +305,7 @@ static func definition_problems(raw: Variant, source: String) -> PackedStringArr
 ## 停在 hold_at 的動作進度）、repeat（重複，按著就一直出這一招）或 grab（捲住，按著繃緊、放開或滿 max 秒就接
 ## release 那一招，沒捲到就收回來）；hint 是一句說明。
 ## 格擋數字的上限（下限都是 0）：移動與震退的倍率、跟著準星轉幾成、頂飛的速度、錘頭被推出去幾像素。
-const GUARD_LIMITS := {"move": 1.5, "push": 3.0, "aim": 1.5, "launch": 600.0, "ram": 14.0, "tap": 1.0, "counter": 3.0, "pull": 400.0, "wheel": 5.0, "screen": 24.0}
+const GUARD_LIMITS := {"move": 1.5, "push": 3.0, "aim": 1.5, "launch": 600.0, "ram": 14.0, "tap": 1.0, "counter": 3.0, "pull": 400.0, "screen": 24.0}
 const HOLD_MODES: PackedStringArray = ["charge", "sustain", "repeat", "grab"]
 const HOLD_MAX_SECONDS := 3.0
 
@@ -561,18 +561,22 @@ func validate() -> PackedStringArray:
 ## 格擋動作：path、grip 與招式同格式；move 移動倍率、push 被震退的倍率、aim 跟著準星上下轉幾成、times 每一段幾秒、
 ## stance 站定時兩隻腳往前後多踩幾像素、launch 完美格擋把面前的人頂飛的速度、ram 那時錘頭被活塞推出去幾像素、
 ## tap 只能按一下（甩空後幾秒不能再擋）、counter 丟回去的傷害是一般反彈的幾倍、pull 把近戰的人扯倒的速度、
-## wheel 架著的時候武器繞著握把每秒轉幾圈，完美格擋時停住、桿尾踩地、
+## meet 去接對方打過來的武器（高低跟著變，碰到就架住）：[碰在握把到刃尖的哪裡, 轉成跟它垂直幾成]、
+## dig 站定之外再踩出去幾像素：{struck 被打那一下, counter 反擊}，各是 [前腳, 後腳]、slip.turn 反擊到這個進度時已經在他背後、轉過來面對他、
 ## snag 捲到人時反擊改用的 pose 與 path（分段的時間與三個交接的姿勢都和原本一樣）。
 static func _guard_problems(raw: Variant, source: String) -> PackedStringArray:
 	if not raw is Dictionary or not (raw as Dictionary).get("path") is Array or not (raw as Dictionary).get("pose") is String:
 		return PackedStringArray([source + " needs a path and a pose"])
 	var def: Dictionary = raw
 	for key: Variant in def:
-		if key not in ["pose", "path", "grip", "move", "push", "aim", "times", "stance", "launch", "ram", "tap", "counter", "pull", "snag", "wheel", "slip", "brace", "screen"]:
+		if key not in ["pose", "path", "grip", "move", "push", "aim", "times", "stance", "launch", "ram", "tap", "counter", "pull", "snag", "slip", "brace", "screen", "meet", "dig"]:
 			return PackedStringArray(["%s/%s unknown field" % [source, key]])
 	var errors := MeleeMove.problems(def, source)
 	if def.has("brace") and not def["brace"] is bool:
 		errors.append(source + "/brace must be boolean")
+	var meet: Variant = def.get("meet", [0, 0])
+	if not meet is Array or (meet as Array).size() != 2 or (meet as Array).any(func(value: Variant) -> bool: return not _number(value) or float(value) < 0.0 or float(value) > 1.0):
+		errors.append(source + "/meet must be two numbers between 0 and 1")
 	for field: String in ["snag", "slip"]:
 		var other: Variant = def.get(field, {"pose": "", "path": []})
 		if not other is Dictionary or not (other as Dictionary).get("pose") is String or not (other as Dictionary).get("path") is Array:
@@ -585,6 +589,16 @@ static func _guard_problems(raw: Variant, source: String) -> PackedStringArray:
 	var stance: Variant = def.get("stance", [0, 0])
 	if not stance is Array or (stance as Array).size() != 2 or (stance as Array).any(func(value: Variant) -> bool: return not _number(value) or absf(float(value)) > PlayerVisual.MELEE_FEET_LIMIT):
 		errors.append("%s/stance must be two offsets within ±%d" % [source, int(PlayerVisual.MELEE_FEET_LIMIT)])
+	var dig: Variant = def.get("dig", {})
+	if not dig is Dictionary:
+		errors.append(source + "/dig must be an object")
+	else:
+		for part: Variant in dig:
+			var feet: Variant = dig[part]
+			if part not in ["struck", "counter"] or not feet is Array or (feet as Array).size() != 2 or (feet as Array).any(func(value: Variant) -> bool: return not _number(value) or absf(float(value)) > PlayerVisual.MELEE_FEET_LIMIT):
+				errors.append("%s/dig/%s must be struck or counter with two offsets within ±%d" % [source, part, int(PlayerVisual.MELEE_FEET_LIMIT)])
+	if def.get("slip") is Dictionary and def["slip"].has("turn") and (not _number(def["slip"]["turn"]) or float(def["slip"]["turn"]) <= MeleeGuard.STRUCK or float(def["slip"]["turn"]) >= MeleeGuard.COUNTER):
+		errors.append(source + "/slip/turn must be between %s and %s" % [MeleeGuard.STRUCK, MeleeGuard.COUNTER])
 	var times: Variant = def.get("times", MeleeGuard.TIMES)
 	if not times is Array or (times as Array).size() != MeleeGuard.TIMES.size() or (times as Array).any(func(value: Variant) -> bool: return not _number(value) or float(value) < 0.02 or float(value) > 1.0):
 		errors.append(source + "/times must be four durations between 0.02 and 1 second")

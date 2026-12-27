@@ -101,19 +101,29 @@ const GUARD_SHAKE_RATE := 9.0
 const GUARD_EFFORT_FADE := 1.4
 const GUARD_STEP_SPEED := 150.0
 const GUARD_STEP_LIFT := 2.0
+const DIG_UNTIL := 0.7  ## 被打或反擊時多踩出去的腳，這一段演到這裡才收回來
 const GUARD_RAM_OUT := 0.12
 const GUARD_RAM_BACK := 0.4
 const GUARD_STEAM := 4
-## 轉成一面圓的格擋（guard.wheel）：放開或反擊時用每秒幾圈的速度轉回原本的指向；手腕跟著來回扭多少；後手離前手多遠。
-const WHEEL_STOP := 7.0
-const WHEEL_WRIST := Vector2(-0.45, 0.55)
-const WHEEL_HANDS := 2.6
+## 用刀身接對方的武器：肩膀前面幾像素處相碰、碰在對方武器的哪一段、
+## 多近開始去接（骨架像素）、跟上的速度、手伸得到的範圍、完美格擋時跟到動作的哪裡為止。
+const MEET_AHEAD := 14.0
+const MEET_SPAN := Vector2(0.45, 0.85)
+const MEET_NEAR := Vector2(26.0, 64.0)
+const MEET_RANGE := 70.0
+const MEET_FOLLOW := 75.0
+const MEET_IN := 20.0
+const MEET_REACH := Vector2(5.0, 13.4)
+const MEET_UNTIL := 0.42
+const MEET_RISE := Vector2(12.0, 3.0)  ## 手比原本的架勢最多高多少、低多少；刀身會跟著轉的再多低一點
+const MEET_LOWER := 6.0
+const MEET_FLIP := 1.5  ## 刀尖朝下接要近這麼多才翻過去，翻回來也是
+const MEET_SETTLED := 0.2  ## 架好這麼久才翻，剛按下去時人還沒蹲低，看起來每一下都偏低
+const MEET_UPRIGHT := -1.05  ## 平常刀立著接，往前斜一點
+const GUARD_SLACK := 1.0
+const MEET_CLEAR := 10.0  ## 架著的時候，對方武器的尖端停在肩膀前面這麼遠
 ## 另一隻手扣住握刀的手腕：從手腕往手肘幾成的地方。
 const BRACE_AT := 0.12
-## 兩隻手移到握把旁邊、離開握把各要多快（每秒）：手腕的角度跟著慢慢轉，一格就換過去的話手會離開桿子。
-const WHEEL_HUB := Vector2(25.0, 9.0)
-## 桿尾離地多近算踩到。
-const WHEEL_STAMP := 4.0
 ## 連段打完收腳：前腳先收、後腳再跟上，各走幾秒、後腳晚幾秒、抬多高（骨架像素）。
 const FEET_HOME := Vector2(0.13, 0.1)
 const FEET_HOME_LIFT := 2.6
@@ -208,9 +218,11 @@ var _guarded := false
 var _guard_clock := 0.0
 var _guard_breath := 0.0
 var _guard_effort := 0.0
-var _wheel := 0.0
-var _hub := 0.0
-var _stamped := false
+## 刀身去接對方武器的程度（0～1），以及握把（相對肩膀，骨架座標）與刀身要在的地方。
+var _met := 0.0
+var _turned_back := false
+var _met_grip := Vector2.ZERO
+var _met_blade := 0.0
 var _skid_x := NAN
 var _ram_vented := false
 var _guard_link: Dictionary = {}
@@ -696,6 +708,7 @@ func _update_melee_pose(delta: float) -> void:
 	if _update_carry_pose():
 		return
 	player.melee.guard.tick(delta, player.is_blocking and shows_melee_weapon(), player.melee.is_active() or _input.staggered or _input.dead, player.melee.guard_move())
+	_turn_to_his_back()
 	if player.melee.guard.is_shown():
 		_flow.pick_guard(player.melee.guard, _input.melee_path_w)
 		_guard_link = {}
@@ -708,9 +721,6 @@ func _update_melee_pose(delta: float) -> void:
 	var pose := player.melee_pose() if player.holds_melee_weapon() else ""
 	if _guarded:
 		_guard_link = player.melee.attack if player.melee.is_active() else {}
-		if _wheel > 0.0 and not _guard_link.is_empty():
-			_flow.take_turn(_wheel, TAU * float(player.melee.guard.move.get("wheel", 0.0)))
-			_wheel = 0.0
 		_guarded = false
 	if pose.is_empty():
 		_input.action = &""
@@ -735,6 +745,11 @@ func second_grip(shoulder: Vector2) -> Vector2:
 	# A move may author which side of the front hand the rear hand occupies.
 	# The two shaft intervals are disconnected; nearest-distance selection cannot slide between them.
 	var shaft_side := MeleeMove.shaft_side(player.melee.attack, player.melee_pose_progress()) if player.melee.is_active() else MeleeMove.shaft_side(player.melee.guard.move)
+	var apart := MeleeMove.apart(player.melee.guard.move) if player.melee.guard.is_shown() else 0.0
+	if apart != 0.0:
+		var spread := _melee_held.second_grip_at(apart)
+		if shoulder.distance_to(spread) <= reach * HumanoidAnimator.SECOND_HAND_REACH and shoulder.distance_to(spread) >= reach * HumanoidAnimator.SECOND_HAND_MIN:
+			return spread
 	# 上一格握著的那一點只要手還搆得到就不換（NE-489）：搆不到才沿桿滑，手不會無故在桿上跳。
 	var kept := _melee_held.remembered_second_grip(shaft_side)
 	if kept.is_finite():
@@ -767,10 +782,9 @@ func _update_melee_path(delta: float) -> PackedFloat32Array:
 			_flow.watch(path, delta)
 		if player.melee.guard.is_shown():
 			path[0] += _guard_pitch() * float(player.melee.guard.move.get("aim", 0.0))
-	_turn_wheel(delta)
-	if _wheel > 0.0 and not path.is_empty():
-		path[1] += sin(_wheel)
-		path[2] += _wheel
+			_meet_blow(path, delta)
+		else:
+			_met = 0.0
 	_input.melee_clip_weight = -1.0
 	if path.is_empty():
 		if _input.melee_ready.is_finite() and _input.melee_path_w > 0.0:
@@ -797,13 +811,99 @@ func _update_melee_path(delta: float) -> PackedFloat32Array:
 		_melee_held.turn = _flow.weapon_turn if _input.melee_flow else 0.0
 		# 手握著的角度照畫面上看到的：武器比胸口多轉了半圈，拳頭也要翻過去。
 		var flat := path[0] + path[2]
-		if _hub > 0.0:
-			flat = lerp_angle(flat, WHEEL_WRIST.x + WHEEL_WRIST.y * sin(_wheel), smoothstep(0.0, 1.0, _hub))
 		_input.melee_path_weapon = flat if _melee_held.turn == 0.0 else Vector2(cos(flat) * cos(_melee_held.turn), sin(flat)).angle()
 	_input.melee_body = player.melee.body_now() if player.holds_melee_weapon() and _input.action != &"" else Vector3.ZERO
 	if player.melee.guard.is_shown():
 		_input.melee_body = _guard_strain(delta)
 	return path
+
+
+## 用刀身去接打過來的武器（NE-654）：刀橫在它來的方向上，碰在刀身中段，高低跟著變；手搆不到的部分就照原本的架勢。
+func _meet_blow(path: PackedFloat32Array, delta: float) -> void:
+	var guard := player.melee.guard
+	var line := PackedVector2Array()
+	var meet: Array = guard.move.get("meet", [])
+	if not meet.is_empty() and guard.part != MeleeGuard.Part.LOWER and not (guard.part == MeleeGuard.Part.COUNTER and guard.progress > MEET_UNTIL):
+		line = _blow_coming()
+	var near := 0.0
+	if not line.is_empty():
+		var shoulder := rig.animator.bone_pos(&"arm_front_upper")
+		var hand := rig.to_local(line[0]) - shoulder
+		var tip := rig.to_local(line[1]) - shoulder
+		var along := clampf(inverse_lerp(hand.x, tip.x, MEET_AHEAD), MEET_SPAN.x, MEET_SPAN.y) if absf(tip.x - hand.x) > 0.5 else MEET_SPAN.y
+		var at := hand.lerp(tip, along)
+		near = 1.0 - smoothstep(MEET_NEAR.x, MEET_NEAR.y, at.length())
+		var across := (tip - hand).angle() + PI * 0.5
+		if cos(across - MEET_UPRIGHT) < 0.0:
+			across += PI
+		across = lerp_angle(path[0] + path[2], across, float(meet[1]))
+		var length := _melee_held.reach_of_blade() * float(meet[0]) / absf(rig.global_transform.get_scale().x)
+		var stance := Vector2.from_angle(path[0]) * path[1]
+		if float(meet[1]) >= 1.0 and guard.part != MeleeGuard.Part.COUNTER and player._block_time > MEET_SETTLED:  # 打得低時手不用追下去，刀尖翻朝下接；翻過去要近得夠多才翻，不會來回跳
+			var over := at + Vector2.from_angle(across) * length
+			var margin := -MEET_FLIP if _met > 0.0 and cos(_met_blade - across) < 0.0 else MEET_FLIP
+			if over.distance_to(stance) + margin < (at - Vector2.from_angle(across) * length).distance_to(stance):
+				across += PI
+		var grip := at - Vector2.from_angle(across) * length
+		var follow := 1.0 - exp(-delta * MEET_FOLLOW)
+		_met_grip = grip if _met <= 0.0 else _met_grip.lerp(grip, follow)
+		_met_blade = across if _met <= 0.0 else lerp_angle(_met_blade, across, follow)
+	_met = move_toward(_met, near, delta * MEET_IN)
+	if _met <= 0.0:
+		return
+	var w := smoothstep(0.0, 1.0, _met)
+	var usual := Vector2.from_angle(path[0]) * path[1]
+	var blade := lerp_angle(path[0] + path[2], _met_blade, w)
+	var goal := usual.lerp(Vector2(_met_grip.x, clampf(_met_grip.y, usual.y - MEET_RISE.x, usual.y + MEET_RISE.y + MEET_LOWER * float(meet[1]))), w)
+	path[0] = goal.angle()
+	path[1] = clampf(goal.length(), MEET_REACH.x, MEET_REACH.y)
+	path[2] = wrapf(blade - path[0], -PI, PI)
+
+
+## 完美格擋滑到他背後（NE-654）：人已經轉了半圈，這一格起真的面向他；腳留在原地，前腳變後腳。
+func _turn_to_his_back() -> void:
+	var guard := player.melee.guard
+	if guard.part != MeleeGuard.Part.COUNTER or not guard.move.has("turn"):
+		_turned_back = false
+	elif not _turned_back and guard.progress >= float(guard.move["turn"]):
+		_turned_back = true
+		player.rest_aim(Vector2(-player.facing, 0.0))
+		_input.facing = player.facing
+		_input.aim_dir = player.aim_dir
+		rig.animator.snap_to_action()  # 重心也跟著鏡射過去，慢慢追的話身體會歪一下
+		var offset := rig.animator.feet_offset()
+		_feet_now = Vector2(-_feet_now.y - offset, -_feet_now.x - offset)
+
+
+## 正在用刀身接武器的程度：0～1。
+func meeting() -> float:
+	return _met
+
+
+## 他的武器離剛好碰到的位置差幾像素：正的是伸得太深、會穿過身體，負的是還搆不到。
+func blow_gap(enemy: Enemy) -> float:
+	var line := enemy.incoming_weapon()
+	if line.is_empty():
+		return 0.0
+	var deep := MEET_CLEAR - (rig.to_local(line[1]) - rig.animator.bone_pos(&"arm_front_upper")).x
+	return deep * absf(rig.global_transform.get_scale().x)
+
+
+## 面前最近、正要打過來的那一件武器：[手, 尖端]。
+func _blow_coming() -> PackedVector2Array:
+	var best := MEET_RANGE
+	var line := PackedVector2Array()
+	for node in get_tree().get_nodes_in_group(&"enemies"):
+		var enemy := node as Enemy
+		if enemy == null or enemy.is_dying():
+			continue
+		var gap := (enemy.global_position.x - player.global_position.x) * player.facing
+		if gap > 0.0 and gap < best and absf(enemy.global_position.y - player.global_position.y) < MEET_RANGE * 0.5:
+			var its := enemy.incoming_weapon()
+			if not its.is_empty():
+				best = gap
+				line = its
+	return line
 
 
 ## 架著的時候不是定住的（NE-654）：慢慢呼吸，剛擋下一擊時全身用力在抖，幾下之後穩住。(骨盆前後, 骨盆上下, 胸口轉角)
@@ -817,50 +917,18 @@ func _guard_strain(delta: float) -> Vector3:
 	return Vector3(shake * 0.6, breath * 0.6, breath * 0.02 + shake * 0.012)
 
 
-## 架著的武器轉成一面圓：一直往前翻，剛擋下一擊時慢一點；放開、反擊、換成出招就快快轉完這一圈停住。
-func _turn_wheel(delta: float) -> void:
-	var guard := player.melee.guard
-	if _wheels():
-		_wheel = fposmod(_wheel + TAU * float(guard.move["wheel"]) * delta * (0.6 if guard.part == MeleeGuard.Part.STRUCK else 1.0), TAU)
-	elif _wheel > 0.0:
-		_wheel += TAU * WHEEL_STOP * delta
-		if _wheel >= TAU:
-			_wheel = 0.0
-	_hub = move_toward(_hub, 1.0, delta * WHEEL_HUB.x) if _hands_at_hub() else move_toward(_hub, 0.0, delta * WHEEL_HUB.y)
-	_melee_held.wheel = move_toward(_melee_held.wheel, 1.0 if _wheels() else 0.0, delta * 10.0)
-	if guard.part != MeleeGuard.Part.COUNTER or not guard.move.has("wheel"):
-		_stamped = false
-	elif not _stamped and _wheel <= 0.0 and player.is_on_floor() and absf(_melee_held.butt_point().y - player.global_position.y) < WHEEL_STAMP:
-		_stamped = true
-		Fx.dust(_melee_held.butt_point(), 5, 40.0)
-		Sfx.play(&"land_metal", -4.0)
-
-
-func _wheels() -> bool:
-	var guard := player.melee.guard
-	return guard.is_shown() and guard.move.has("wheel") and guard.part in [MeleeGuard.Part.RAISE, MeleeGuard.Part.HOLD, MeleeGuard.Part.STRUCK]
-
-
-## 還在轉（包括放開後轉完最後那一圈）的時候，兩隻手都留在握把旁邊。
-func _hands_at_hub() -> bool:
-	return _wheels() or _wheel > 0.0
-
-
-## 後手這一格握在哪裡：轉圓的時候兩隻手在握把旁邊交替，其他時候握在桿上原本那一點。
+## 後手這一格握在哪裡：握在桿上原本那一點，或扣住握刀的手腕。
 func _second_grip_now(usual: Vector2) -> Vector2:
 	if player.melee.guard.move.get("brace", false):
 		return rig.bone(&"hand_front").global_position.lerp(rig.bone(&"arm_front_lower").global_position, BRACE_AT)
-	if _hub <= 0.0:
-		return usual
-	var shaft := _melee_held.hold()
-	return usual.lerp(shaft.origin - shaft.x * WHEEL_HANDS, smoothstep(0.0, 1.0, _hub))
+	return usual
 
 
 ## 後手的拳頭朝哪裡（骨架座標）：握著桿子就照桿子，扣著手腕就照前臂。
 func _second_angle() -> float:
 	if player.melee.guard.move.get("brace", false):
 		return rig.to_local(rig.bone(&"arm_front_lower").global_position).angle_to_point(rig.to_local(rig.bone(&"hand_front").global_position))
-	return _input.melee_path_weapon if _hub > 0.0 else _melee_held.angle()
+	return _melee_held.angle()
 
 
 ## 完美格擋時錘頭被活塞推出去幾像素：兩格打到底，停一下，慢慢收回來；開始收的那一刻排氣。
@@ -888,6 +956,11 @@ func _update_guard_feet(delta: float) -> void:
 	_feet_home = -1.0
 	var stance: Array = guard.move["stance"]
 	var target := Vector2(stance[0], stance[1]) if not walking and guard.part != MeleeGuard.Part.LOWER else Vector2.ZERO
+	if pushed and not _turned_back and guard.move.has("dig"):
+		var dig: Array = guard.move["dig"].get("struck" if guard.part == MeleeGuard.Part.STRUCK else "counter", [0, 0])
+		var through := inverse_lerp(MeleeGuard.RAISED, MeleeGuard.STRUCK, guard.progress) if guard.part == MeleeGuard.Part.STRUCK else inverse_lerp(MeleeGuard.STRUCK, MeleeGuard.COUNTER, guard.progress)
+		if through < DIG_UNTIL:
+			target += Vector2(dig[0], dig[1])
 	var left := (target - _feet_now).abs()
 	_feet_now = _feet_now.move_toward(target, delta * GUARD_STEP_SPEED)
 	_feet_lift = Vector2(minf(left.x * 0.5, GUARD_STEP_LIFT), minf(left.y * 0.5, GUARD_STEP_LIFT))
@@ -1169,8 +1242,7 @@ func _physics_process(delta: float) -> void:
 		var shoulder := rig.bone(&"arm_back_upper").global_position if rig.has_bone(&"arm_back_upper") else _melee_held.second_grip()
 		var grip := _second_grip_now(second_grip(shoulder) if player.melee.two_handed_now() else _melee_held.second_grip())
 		if rig.place_second_hand(grip, _second_angle()):
-			if _hub <= 0.0:
-				_melee_held.remember_second_grip(grip)
+			_melee_held.remember_second_grip(grip)
 			_hold_second_pose()
 	elif second_hold < 1.0 and _input.melee_grip and not _input.shield_forward:
 		_reach_for_shaft(second_hold)
@@ -1658,6 +1730,9 @@ func _guard_forearm(wrist: Vector2) -> Vector2:
 func guard_impact_world(at: Vector2, shot := Vector2.INF, incoming := Vector2.ZERO) -> Vector2:
 	if guards_with_weapon():
 		var butt := _melee_held.guard_from()
+		var blow := _blow_coming() if _met > 0.0 and not shot.is_finite() else PackedVector2Array()
+		if not blow.is_empty():  # 火花在兩件武器碰到的地方
+			return Geometry2D.get_closest_points_between_segments(_melee_held.hold().origin, _melee_held.drawn_tip(), blow[0], blow[1])[0]
 		if shot.is_finite():
 			return Geometry2D.get_closest_points_between_segments(butt, _melee_held.guard_to(), shot, shot + incoming.normalized() * GUARD_PATH)[0]
 		return Geometry2D.get_closest_point_to_segment(at, butt, _melee_held.guard_to())
@@ -1677,7 +1752,8 @@ func guard_weapon_crossing(from: Vector2, to: Vector2) -> Vector2:
 		var back := (top + low) * 0.5 - from
 		if back.dot(player.aim_dir) >= 0.0 and absf(back.cross(player.aim_dir)) <= top.distance_to(low) * 0.5:
 			return from
-	var at: Variant = Geometry2D.segment_intersects_segment(from, to, top, low)
+	var slack := (to - from).normalized() * GUARD_SLACK  # 架著會呼吸：武器往前晃的那一格可能剛好越過子彈
+	var at: Variant = Geometry2D.segment_intersects_segment(from - slack, to, top, low)
 	return at if at is Vector2 else Vector2.INF
 
 

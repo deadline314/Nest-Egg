@@ -22,11 +22,6 @@ const FLOOR_MARGIN := 1.5
 const SWING_SINK := 2.0
 ## 躍起再扎下來的招式：看得到的刃尖要插進地裡這麼多（打得到的長度比圖長一成多，另外補回來）。
 const PLANT_SINK := 8.0
-## 轉成一面圓時擋子彈的那條線：離握把多前面、上下各多高（刃尖半徑的倍數）。
-const WHEEL_FACE := Vector2(0.6, 0.7)
-## 殘影的每一圈：[半徑（刃尖半徑的倍數，負的＝桿尾那一頭）, 拖多長（弧度）, 線寬, 濃淡]。
-const WHEEL_RINGS := [[1.0, 2.6, 2.0, 0.8], [0.82, 2.0, 1.2, 0.4], [0.58, 1.4, 1.0, 0.25], [-1.0, 1.8, 1.3, 0.4], [-0.66, 1.2, 1.0, 0.2]]
-const WHEEL_POINTS := 18
 ## 彈簧每一小步最多走多少相位（弧度）。
 const SPRING_STEP := 0.25
 ## 進出招式時「拿法」與「跟著前臂」之間的過渡速度（每秒）。
@@ -83,6 +78,7 @@ const SLIDE_SPEED := 260.0
 const GUARD_TURN := 42.0  ## 舉起來格擋時最多轉多快（弧度／秒）：從垂著的姿勢架起來也要看得到刀經過的路，不能跳過去。
 ## 雙手招式時後手離前手至少多遠（世界像素，一個拳頭）。
 const SECOND_MIN := 5.0
+const SECOND_SLIDE := 2.5
 ## 後手握在桿尾那一段時，離桿的末端至少留多少（世界像素）。
 const SECOND_TAIL_MARGIN := 2.0
 ## 握把很短的武器（長刀）做雙手招式時，後手疊在前手後面這麼遠（世界像素）。
@@ -106,8 +102,6 @@ var slide := 0.0
 var ram := 0.0
 var _contact_sweep = preload("res://core/melee_contact_sweep.gd").new()
 
-## 轉成一面圓的殘影多明顯（0～1）；大於 0 時擋子彈的是整面圓的前緣，不是桿子這一格的位置。
-var wheel := 0.0
 ## 武器正從身體後面經過（招式的 behind）。
 var behind := false
 var _visual: PlayerVisual
@@ -151,8 +145,6 @@ var _ram_rod: Sprite2D
 var _ram_head: Sprite2D
 ## 刺中之後插在誰身上（NE-677）；伸進身體的那一截另外用一張圖畫，排在那個人後面。
 var _bite := MeleeBite.new()
-var _ring := PackedVector2Array()
-var _ring_tint := PackedColorArray()
 var _buried: ReflectiveBase
 var _buried_glow: Emission
 var _split := false
@@ -202,8 +194,6 @@ class Emission extends Node2D:
 
 
 func setup(visual: PlayerVisual) -> void:
-	_ring.resize(WHEEL_POINTS)
-	_ring_tint.resize(WHEEL_POINTS)
 	_visual = visual
 	LightKit.mark_emissive(self)
 	_base_sprite = _add_base("ReflectiveBase")
@@ -609,6 +599,12 @@ func remembered_second_grip(shaft_side := 0) -> Vector2:
 	return _origin + _direction * _second_along * _shortened
 
 
+## 後手沿著桿子滑到離前手 along 的地方，一格最多滑 SECOND_SLIDE。
+func second_grip_at(along: float) -> Vector2:
+	var from := _second_along if is_finite(_second_along) and signf(_second_along) == signf(along) else signf(along) * SECOND_MIN
+	return _origin + _direction * move_toward(from, along, SECOND_SLIDE) * _shortened
+
+
 func remember_second_grip(point: Vector2) -> void:
 	_second_along = (point - _origin).dot(_direction) / _shortened
 
@@ -632,7 +628,12 @@ func striking_end(def: Dictionary) -> Vector2:
 
 ## 畫面上看到的刃尖（世界座標）。tip_point 是算打得到多遠用的，比圖長一成多；火花、擋子彈要貼著看得到的刀身。
 func drawn_tip() -> Vector2:
-	return _origin + _direction * minf(_tip * _shortened, _shown_tip)
+	return _origin + _direction * reach_of_blade()
+
+
+## 握把到看得到的刃尖有多長（世界像素）。
+func reach_of_blade() -> float:
+	return minf(_tip * _shortened, _shown_tip)
 
 
 ## 架著的時候擋得到子彈的那一段（世界座標）：整支武器從柄尾到刃尖；鞭子是身前鞭梢掃過的那一條線；
@@ -641,8 +642,6 @@ func guard_from() -> Vector2:
 	var screen := float(_visual.player.melee.guard.move.get("screen", 0.0))
 	if screen > 0.0:
 		return _origin + Vector2(0.0, -screen)
-	if wheel > 0.0:
-		return _origin + Vector2(_facing * _tip * WHEEL_FACE.x, -_tip * WHEEL_FACE.y)
 	if _shields_with_head():
 		return drawn_tip() + _direction.orthogonal() * _half_width
 	return drawn_tip() + _catch_line(-1.0) if _is_whip() else butt_point()
@@ -652,8 +651,6 @@ func guard_to() -> Vector2:
 	var screen := float(_visual.player.melee.guard.move.get("screen", 0.0))
 	if screen > 0.0:
 		return _origin + Vector2(0.0, screen)
-	if wheel > 0.0:
-		return _origin + Vector2(_facing * _tip * WHEEL_FACE.x, _tip * WHEEL_FACE.y)
 	if _shields_with_head():
 		return drawn_tip() - _direction.orthogonal() * _half_width
 	return drawn_tip() + _catch_line(1.0) if _is_whip() else drawn_tip()
@@ -843,7 +840,7 @@ func _follow(target: float, delta: float) -> void:
 		var error := angle_difference(_angle, target)
 		_speed += (omega * omega * error - 2.0 * float(_spec["damp"]) * omega * _speed) * step
 		_angle = wrapf(_angle + _speed * step, -PI, PI)
-	var limit := float(_spec["lag"])
+	var limit := float(_spec["lag"]) * (1.0 - 0.9 * _visual.meeting())  # 接武器的那幾格要馬上到位
 	var behind := angle_difference(target, _angle)
 	if absf(behind) > limit:
 		_angle = wrapf(target + signf(behind) * limit, -PI, PI)
@@ -883,27 +880,8 @@ func _notification(what: int) -> void:
 		queue_redraw()
 
 
-## 轉圓的殘影：刃尖與桿尾各拖一段弧，裡面幾圈越來越淡，看得到後面的人。
-func _draw_wheel(inverse: Transform2D) -> void:
-	draw_set_transform_matrix(inverse)
-	var ahead := _direction.angle()
-	for ring: Array in WHEEL_RINGS:
-		var tail: bool = ring[0] < 0.0
-		var radius: float = absf(ring[0]) * (_butt if tail else _tip)
-		for i in WHEEL_POINTS:
-			var back := float(i) / (WHEEL_POINTS - 1)
-			_ring[i] = _origin + Vector2.from_angle(ahead + (PI if tail else 0.0) - _facing * back * float(ring[1])) * radius
-			_ring_tint[i] = Color(_weapon.color, float(ring[3]) * wheel * (1.0 - back) * (1.0 - back))
-		draw_polyline_colors(_ring, _ring_tint, ring[2])
-	draw_set_transform_matrix(Transform2D.IDENTITY)
-
-
-## 這裡只畫軟鞭（握把是圖，鞭身自己畫）與轉圓的殘影；其他武器的光在 Emission，刀身在 ReflectiveBase。
+## 這裡只畫軟鞭（握把是圖，鞭身自己畫）；其他武器的光在 Emission，刀身在 ReflectiveBase。
 func _draw() -> void:
-	if _shown and _weapon != null and wheel > 0.0:
-		var to_here := global_transform.affine_inverse()
-		to_here.origin += to_here.basis_xform(_visual.drawn_offset())
-		_draw_wheel(to_here)
 	if not _shown or _weapon == null or not _draws_whip():
 		return
 	var inverse := global_transform.affine_inverse()

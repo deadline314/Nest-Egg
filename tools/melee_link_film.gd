@@ -2,7 +2,7 @@ extends ScenarioBase
 ## 近戰連段的連續畫面（NE-237），要 Forward+ 原生視窗：
 ##   godot --path . res://tools/melee_link_film.tscn --fixed-fps 60 -- --out=<絕對資料夾> --weapon=blade [--combo]（只拍一套連段就結束）
 ##   --catch：只拍鞭子按住捲住、放開拉（NE-653）：瞄頭、手、腳各一次，再對太重的人與地上的鐵管各一次。
-##   --guard：只拍格擋（NE-654）：架著挨押運手一棍 → 放開 → 下一棍完美格擋。他自己走近、自己揮，工具只按格擋。
+##   --guard：只拍格擋（NE-654）：架著挨押運手高、中、低三棍 → 放開 → 下一棍完美格擋、接反擊。他自己走近、自己揮，工具只按格擋。
 ## 一段實際操作（真的按鍵事件，不直接改招式）：連段打完 → 閃避 → 閃避接攻擊再接連段 → 起跳空中招 → 命中後換槍開火。
 ## 每個物理步存一張 <武器>/f0000.jpg；每一格在做什麼（招式、階段、人在不在地上）寫進 <武器>/steps.json。
 
@@ -15,6 +15,8 @@ const CROP := Rect2i(20, 150, 960, 720)
 ## 人身後墊一塊素色底：場地背景很暗，深色衣服會看不出身體怎麼動。
 const BACKDROP := Color(0.62, 0.68, 0.74)
 const START_TILE := 26.0
+const GUARD_BLOWS: Array[float] = [-0.3, 0.0, 0.45]
+const COUNTER_AFTER := 46
 
 var _weapon_id := "blade"
 var _combo_only := false
@@ -202,6 +204,8 @@ func _run_catches() -> void:
 
 
 func _run_guard() -> void:
+	var actions: Dictionary = RigLibrary.load_json(HumanoidAnimator.ACTIONS_PATH)["actions"]
+	var swing: Array = actions["ch2_escort.windup"]["keys"].slice(-2) + actions["ch2_escort.strike"]["keys"]
 	var tap := player.melee.guard_move().has("tap")
 	if tap:
 		await _film_catch()
@@ -209,7 +213,7 @@ func _run_guard() -> void:
 	foe.data = foe.data.duplicate()
 	foe.data.behavior_params = foe.data.behavior_params.duplicate()
 	foe.data.behavior_params.erase("cart")
-	foe.data.attack_cooldown = 0.5
+	foe.data.attack_cooldown = 0.05
 	foe.health.setup(999, 0.0)
 	(foe as StrikeEnemy).spec.merge({"start_range": FOE_REACH, "advance": 0.0}, true)
 	if not tap:
@@ -217,17 +221,32 @@ func _run_guard() -> void:
 		_hold_camera()
 		await _film(12)
 		Input.action_press(&"block")
-		await _film_until(func() -> bool: return player.melee.guard.part == MeleeGuard.Part.STRUCK, 200)
-		await _film(45)
+		for blow: float in GUARD_BLOWS:
+			_lean(foe, swing, blow)
+			await _film_until(func() -> bool: return player.melee.guard.part == MeleeGuard.Part.STRUCK, 200)
+			await _film(32)
+			_lean(foe, swing, -blow)
 		Input.action_release(&"block")
 	await _film_until(func() -> bool: return foe.fsm.is_in(&"windup") and foe._telegraph_left < PARRY_LEAD, 300)
 	Input.action_press(&"block")
-	await _film(80)
+	await _film(COUNTER_AFTER)
 	Input.action_release(&"block")
-	await _film(25)
+	for i in 2:
+		Input.action_press(&"melee")
+		await _film(4)
+		Input.action_release(&"melee")
+		await _film(14)
+	await _film(50)
 	_save_steps()
 	await finish()
 	get_tree().quit(0)
+
+
+## 押運手這一棍打得多高：正的打低、負的打高。
+func _lean(foe: Enemy, swing: Array, by: float) -> void:
+	foe.rig.animator._action_tracks.clear()
+	for key: Dictionary in swing:
+		key["bones"]["arm_front_upper"] = float(key["bones"]["arm_front_upper"]) + by
 
 
 ## 鞭子：先甩空一次，再捲住槍手真的打過來的一發丟回去。
@@ -316,5 +335,6 @@ func _film(count: int) -> void:
 
 ## 這一格在做什麼，和畫面一起存。
 func _note() -> Dictionary:
-	return {"f": _frame, "pose": player.melee_pose(), "phase": player.melee.phase, "p": snappedf(player.melee_pose_progress(), 0.01),
-			"floor": player.is_on_floor(), "state": player.state, "landed": player.melee.landed}
+	return {"f": _frame, "pose": player.melee_pose(), "phase": player.melee.phase, "p": snappedf(player.melee_pose_progress(), 0.01), "guard": player.melee.guard.part,
+			"floor": player.is_on_floor(), "state": player.state, "landed": player.melee.landed,
+			"x": snappedf(player.global_position.x, 0.1), "feet": [snappedf(player._visual._input.melee_feet.x, 0.1), snappedf(player._visual._input.melee_feet.z, 0.1)]}
