@@ -38,6 +38,20 @@ func run() -> void:
 	await _test_crash()
 	await _test_glance()
 	AreaFilm.enabled = false
+	await _test_from_booth()
+
+
+## 死掉以後從電話亭重來：短片留在地圖上的東西（會抓人的手臂）要照樣在，不然那一區的玩法就不見了。
+func _test_from_booth() -> void:
+	var data := load(FACTORY) as LevelData
+	GameState.start_new_run(GameState.difficulties[1])
+	GameState.set_flag(StringName(AreaFilm.SEEN % data.id))
+	GameState.current_level_path = data.resource_path
+	GameState.set_checkpoint(LevelBuilder.parse(data).checkpoints[0], {})
+	var level := await spawn_level(data)
+	await frames(4)
+	check(level._from_checkpoint and level.has_node(^"FactoryArms"), "starting again at a booth, the arms are there")
+	await end_level(level)
 
 
 ## 慢的機器一次會走好幾個物理格才畫一次；跟著畫面走的東西（手上的傘、肩上的人）只在剛畫完那一格量。

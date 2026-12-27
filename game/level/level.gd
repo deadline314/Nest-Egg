@@ -575,6 +575,7 @@ func _begin_intro() -> void:
 	if not _resume.is_empty() and _announces_location():
 		_show_location()
 	if _from_checkpoint:
+		AreaFilm.leave_traces(self)  # 從電話亭重來也一樣要有會抓人的手臂、會摔死的步道
 		if _by_phone and _announces_location():
 			_show_location()
 		return
