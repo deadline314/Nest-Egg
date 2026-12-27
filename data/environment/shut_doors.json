@@ -19,12 +19,61 @@
     0.83
    ],
    "side": 1
+  },
+  "common__closed_shutter": {
+   "frame": "res://art/environment/scene_props/common/common__closed_shutter_frame.png",
+   "curtain": "res://art/environment/scene_props/common/common__closed_shutter_curtain.png",
+   "inside": "res://art/environment/scene_props/door_parts/door_parts__store_view.png",
+   "opening": [
+    0.1136,
+    0.1554,
+    0.8864,
+    0.9797
+   ],
+   "lock_at": [
+    0.5,
+    0.93
+   ],
+   "grip": [
+    0.5,
+    0.95
+   ],
+   "side": 1,
+   "spill": 0.45
   }
  },
  "places": {
   "ch1_booth_alley@8": {
    "lock": "padlock",
    "credits": 60
+  },
+  "ch6_ward_reception@2": {
+   "inside": {
+    "zh": "夜裡不開放探訪。",
+    "en": "There are no visits at night.",
+    "ja": "夜は面会できない。"
+   }
+  },
+  "ch6_ward_reception@31": {
+   "inside": {
+    "zh": "夜裡不開放探訪。",
+    "en": "There are no visits at night.",
+    "ja": "夜は面会できない。"
+   }
+  },
+  "ch6_ward_reception@42": {
+   "inside": {
+    "zh": "夜裡不開放探訪。",
+    "en": "There are no visits at night.",
+    "ja": "夜は面会できない。"
+   }
+  },
+  "ch6_ward_reception@48": {
+   "inside": {
+    "zh": "夜裡不開放探訪。",
+    "en": "There are no visits at night.",
+    "ja": "夜は面会できない。"
+   }
   }
  },
  "text": {

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="LevelData" load_steps=15 format=3]
+[gd_resource type="Resource" script_class="LevelData" load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://data/scripts/level_data.gd" id="1_level_data"]
 [ext_resource type="Resource" path="res://data/npcs/ch6_bed_phone.tres" id="2_ch6_bed_phone"]
@@ -21,42 +21,6 @@ height = 63
 style = "hidden"
 
 [sub_resource type="Resource" id="Resource_1"]
-script = ExtResource("5_portal_data")
-id = &"night_entry"
-locked_text = "夜裡不開放探訪。"
-localized_locked_text = Dictionary[String, String]({"en": "There are no visits at night.", "ja": "夜は面会できない。"})
-width = 32
-height = 68
-style = "door"
-
-[sub_resource type="Resource" id="Resource_2"]
-script = ExtResource("5_portal_data")
-id = &"night_ward"
-locked_text = "夜裡不開放探訪。"
-localized_locked_text = Dictionary[String, String]({"en": "There are no visits at night.", "ja": "夜は面会できない。"})
-width = 32
-height = 68
-style = "door"
-
-[sub_resource type="Resource" id="Resource_3"]
-script = ExtResource("5_portal_data")
-id = &"night_staff"
-locked_text = "夜裡不開放探訪。"
-localized_locked_text = Dictionary[String, String]({"en": "There are no visits at night.", "ja": "夜は面会できない。"})
-width = 32
-height = 68
-style = "door"
-
-[sub_resource type="Resource" id="Resource_4"]
-script = ExtResource("5_portal_data")
-id = &"night_lounge"
-locked_text = "夜裡不開放探訪。"
-localized_locked_text = Dictionary[String, String]({"en": "There are no visits at night.", "ja": "夜は面会できない。"})
-width = 32
-height = 68
-style = "door"
-
-[sub_resource type="Resource" id="Resource_5"]
 script = ExtResource("6_lighting_zone")
 start_tile = 0
 blend_tiles = 12
@@ -73,11 +37,7 @@ legend = Dictionary[String, Resource]({
 "⎔": ExtResource("2_ch6_bed_phone"),
 "⎕": ExtResource("3_ch6_bed_caregiver"),
 "⎖": ExtResource("4_ch6_ward_register"),
-"⎗": SubResource("Resource_0"),
-"⎙": SubResource("Resource_1"),
-"⎚": SubResource("Resource_2"),
-"⎛": SubResource("Resource_3"),
-"⎜": SubResource("Resource_4")
+"⎗": SubResource("Resource_0")
 })
 hints = PackedStringArray()
 chapter = &"ch6_unmooring"
@@ -85,7 +45,7 @@ persistent_world = true
 show_chapter_card = false
 environment = ExtResource("8_ch6_ward_reception")
 layout_path = "res://data/levels/ch6_ward_reception_map.json"
-lighting_zones = Array[ExtResource("6_lighting_zone")]([SubResource("Resource_5")])
+lighting_zones = Array[ExtResource("6_lighting_zone")]([SubResource("Resource_1")])
 story_triggers = PackedStringArray()
 scenery_reacts = true
 death_credit_cap = 250

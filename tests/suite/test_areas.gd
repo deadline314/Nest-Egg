@@ -9,7 +9,6 @@ const MAP_A := "res://tests/fixtures/areas/area_map_a.json"
 const TILE := 16.0
 
 var _requested := ""
-var _toasts: Array[String] = []
 
 
 func run() -> void:
@@ -41,10 +40,6 @@ func _load_area(path: String) -> LevelData:
 func _watch(level: Level) -> void:
 	_requested = ""
 	level.area_requested.connect(func(path: String) -> void: _requested = path)
-
-
-func _on_toast(text: String) -> void:
-	_toasts.append(text)
 
 
 func _portal(level: Level, id: StringName) -> Portal:
@@ -325,17 +320,14 @@ func _test_checkpoint_area() -> void:
 func _test_locked_and_flagged_doors() -> void:
 	var level := await start_level(_load_area(AREA_B))
 	_watch(level)
-	_toasts.clear()
-	EventBus.toast_requested.connect(_on_toast)
 	var locked := _portal(level, &"b_locked")
 	check(locked.try_use() == false and _requested == "", "a door without a target never opens")
-	check(_toasts.has("鎖住的測試門。"), "a locked door shows its text (%s)" % [_toasts])
+	check(locked._prompt.text == "鎖住的測試門。", "a locked door shows its text at the door (%s)" % locked._prompt.text)
 	var flagged := _portal(level, &"b_flag")
 	check(not flagged.is_open() and flagged.try_use() == false, "a door that needs a flag stays closed without it")
 	GameState.set_flag(&"test_area_flag")
 	check(flagged.is_open(), "the flag opens the door")
 	check(flagged.try_use() and _requested == AREA_A, "an open door asks for its target area (%s)" % _requested)
-	EventBus.toast_requested.disconnect(_on_toast)
 	await end_level(level)
 
 

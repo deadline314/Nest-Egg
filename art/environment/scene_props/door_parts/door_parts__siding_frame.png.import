@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cch37vhpwxl"
-path="res://.godot/imported/door_parts__service_in_frame.png-b55c3a6f6883534f97c51cc6d7fb34c8.ctex"
+uid="uid://dxb5g06xh5nc6"
+path="res://.godot/imported/door_parts__siding_frame.png-0361214565da75d1cabf7dbe31923f98.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/environment/scene_props/door_parts/door_parts__service_in_frame.png"
-dest_files=["res://.godot/imported/door_parts__service_in_frame.png-b55c3a6f6883534f97c51cc6d7fb34c8.ctex"]
+source_file="res://art/environment/scene_props/door_parts/door_parts__siding_frame.png"
+dest_files=["res://.godot/imported/door_parts__siding_frame.png-0361214565da75d1cabf7dbe31923f98.ctex"]
 
 [params]
 

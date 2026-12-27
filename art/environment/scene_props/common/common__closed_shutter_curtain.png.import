@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dvexcigo86vhi"
-path="res://.godot/imported/door_seal.png-71b82f08447af0cf1bcce985ca7b0117.ctex"
+uid="uid://6apkxc2xg4u"
+path="res://.godot/imported/common__closed_shutter_curtain.png-554d3ed656964d6d08105698b134ba41.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/environment/fixtures/door_seal.png"
-dest_files=["res://.godot/imported/door_seal.png-71b82f08447af0cf1bcce985ca7b0117.ctex"]
+source_file="res://art/environment/scene_props/common/common__closed_shutter_curtain.png"
+dest_files=["res://.godot/imported/common__closed_shutter_curtain.png-554d3ed656964d6d08105698b134ba41.ctex"]
 
 [params]
 
@@ -36,5 +36,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=244
 detect_3d/compress_to=1

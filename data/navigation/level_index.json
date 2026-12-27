@@ -24,7 +24,7 @@
 			"height": 24.0,
 			"id": "ch1_lounge",
 			"layout_path": "res://data/levels/ch1_lounge_map.json",
-			"sha256": "72f909b440249370b710b881526a87e46f163944f2867ad564dfc11c0bd0a78e",
+			"sha256": "b9ecc35e9ea25da0f0e01e2b67b55ad8a43ecc84bc6fcba5333e9b8dd81e9620",
 			"tile_size": 16.0
 		},
 		{
@@ -87,7 +87,7 @@
 			"height": 56.0,
 			"id": "ch1_street",
 			"layout_path": "res://data/levels/ch1_street_map.json",
-			"sha256": "435de4608c7902246640ac7ce2b9e1c4cffd0196cb5dce5cb592299c1b03bbf1",
+			"sha256": "c49158d3b4809070fa56624b5f2cba40a7073a357cf5caf298e526fd54b63fe2",
 			"tile_size": 16.0
 		},
 		{
@@ -96,7 +96,7 @@
 			"height": 56.0,
 			"id": "ch1_vault",
 			"layout_path": "res://data/levels/ch1_vault_map.json",
-			"sha256": "797f835b53b3dfc4eb8e43c5d135e26b240396da49fa93060f987679c44ad086",
+			"sha256": "70671bc1696dcf4cb2d587c06349497c089bc4d3c5f91fabef77d3bb54f36956",
 			"tile_size": 16.0
 		},
 		{
@@ -105,7 +105,7 @@
 			"height": 56.0,
 			"id": "ch1_warehouse",
 			"layout_path": "res://data/levels/ch1_warehouse_map.json",
-			"sha256": "5a6ecd66fa156175bef55037b024b5faaaae179ccbc25cd2bbb01ae4ee67a825",
+			"sha256": "ce2e8823f061d3233e3858ebb92cae544f23a7a39330c1c31d85a24aac8ed325",
 			"tile_size": 16.0
 		},
 		{
@@ -222,7 +222,7 @@
 			"height": 24.0,
 			"id": "ch3_glass_edge",
 			"layout_path": "res://data/levels/ch3_glass_edge_map.json",
-			"sha256": "5ab38c6c1bdc79e67a991933652942b579475138b4d8e2f3990b80500e6965cf",
+			"sha256": "4312bde4827a0bba19ba08afae9bc186bb7339d94bb9ae7d51d4533c9f5187b2",
 			"tile_size": 16.0
 		},
 		{
@@ -240,7 +240,7 @@
 			"height": 24.0,
 			"id": "ch3_office_hall",
 			"layout_path": "res://data/levels/ch3_office_hall_map.json",
-			"sha256": "8075cb63cd946cf9f0044f061890a4043288eca06cfba9da41cba2b5cf20f46d",
+			"sha256": "1eee62dd5242508f3bdb32a7f893326ce73334e3c9f8113d0fa02e3446ded9c2",
 			"tile_size": 16.0
 		},
 		{
@@ -555,7 +555,7 @@
 			"height": 24.0,
 			"id": "ch6_ward_reception",
 			"layout_path": "res://data/levels/ch6_ward_reception_map.json",
-			"sha256": "fcf6f933e6c55385c2f87d135e86f7c3645ec639bb106c243b18e3d7246c2ba5",
+			"sha256": "6cc9991762c6713f0dff4fe33ffb8d23808679d62909ad6b1b45c6c35ba0e2e4",
 			"tile_size": 16.0
 		},
 		{

@@ -40,15 +40,6 @@
    "prompt": "Paint this rough layout as a finished game picture, keep every position, size and proportion exactly: one small upright steel bracket for a door bar, a thick dark plate with a raised U-shaped strap across its middle, one big bolt head above and one below, scratched, a little rust under the bolts."
   },
   {
-   "id": "door_seal",
-   "seed": 1,
-   "size": [
-    8,
-    9
-   ],
-   "prompt": "Paint this rough layout as a finished game picture, keep every position, size and proportion exactly: two old brown paper sealing strips glued across each other like an X. The ends are torn and curl up, the paper is creased, stained and dirty. Where they cross there is one plain round red wax-red ink spot, a solid flat red disc with a worn rim. Nothing is printed or written on the paper."
-  },
-  {
    "id": "gate_latch_bar",
    "seed": 1,
    "size": [

@@ -48,9 +48,7 @@ func _write() -> void:
 	if not await _travel_to(NIGHT_WARD, TO_WARD):
 		return
 	_check_bed(not _keep)
-	for id: StringName in [&"night_ward", &"night_staff", &"night_lounge", &"night_entry"]:
-		var door := _level._portals[id] as Portal
-		_check(not door.is_open() and door.data.locked_text_for("zh") == "夜裡不開放探訪。", "%s stays shut at night" % id)
+	_check(_level.find_children("*", "ShutDoor", true, false).size() == 4, "the ward's four doors are shut at night")
 	await _snap(CAREGIVER, "ward")
 	await _bed_shot("before")
 	await _service(BED_PHONE)

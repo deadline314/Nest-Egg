@@ -12,8 +12,6 @@ signal used(portal: Portal)
 signal door_moved(opening: bool)
 
 ## 街口路牌的大小（世界像素），和反光漆在暗處留多少亮度。
-const EXIT_SIGN_SIZE := Vector2(17.0, 30.0)
-const EXIT_PAINT_GLOW := 0.3
 const LOCAL_REPLAY_GROUP := &"local_replay_active"
 const PROMPT_LOCKED_RADIUS := 56.0
 const LOCKED_TOAST_COOLDOWN := 1.2
@@ -48,6 +46,10 @@ const RATTLE_TIME := 0.35
 const DOOR_KIND := {"wood": &"wood", "office": &"glass"}
 const RATTLE_PX := 1.2
 const RATTLE_NOISE := 0.35
+const ANSWER_SECONDS := 2.2
+## 街口地燈的大小（世界像素）與外殼顏色。
+const KERB_LAMP := Vector2(13.0, 2.2)
+const KERB_STEEL := Color("23272d")
 ## 把手在門板圖上的哪裡（比例；沒寫 handle 的門用這個，門軸在右邊的左右相反）。
 const HANDLE := Vector2(0.8, 0.476)
 const LIT_ROOM := 4.0
@@ -74,8 +76,7 @@ var _player_in_range := false
 var _shut := false
 ## false＝剛從這裡出現，玩家離開前不觸發。
 var _armed := true
-## 街口路牌的箭頭指哪裡：-1 左、1 右、0 往裡面走（離地圖兩側都遠的巷子）。由關卡依位置決定。
-var heading := 0
+var _kerb_light: PointLight2D
 var _time := 0.0
 var _toast_left := 0.0
 var _rattle_left := 0.0
@@ -168,7 +169,7 @@ func _ready() -> void:
 		_build_door()
 		_prompt.offset.y = minf(_prompt.offset.y, _frame.position.y - 6.0)
 	elif data.style == "road":
-		_build_exit_sign()
+		_build_kerb_lamp()
 	elif data.style != "hidden":
 		_art = FixtureArt.attach(self, &"door_steel", frame_top_left, Vector2(data.width, data.height))
 	if data.style != "road":
@@ -187,20 +188,30 @@ func _ready() -> void:
 		add_child(light)
 
 
-## 街口沒有門框，立一塊小路牌（BG-148）：箭頭指向離開的方向。反光漆在暗處留一點亮度，被槍燈照到才真的亮。
-func _build_exit_sign() -> void:
-	var id := &"exit_sign_ahead" if heading == 0 else &"exit_sign_side"
-	var top_left := Vector2(-EXIT_SIGN_SIZE.x * 0.5, -EXIT_SIGN_SIZE.y)
-	_art = FixtureArt.attach(self, id, top_left, EXIT_SIGN_SIZE)
-	_art_origin = top_left
-	var paint := FixtureArt.attach(self, StringName(String(id) + "_paint"), top_left, EXIT_SIGN_SIZE)
-	if _art != null:
-		_art.flip_h = heading < 0
-	_react(Rect2(top_left, Vector2(EXIT_SIGN_SIZE.x, EXIT_SIGN_SIZE.x)), &"metal", _art, [_art, paint])
-	if paint != null:
-		paint.flip_h = heading < 0
-		paint.modulate.a = EXIT_PAINT_GLOW
-		LightKit.mark_emissive(paint)
+## 街口沒有門框：地上嵌一盞小燈，走得過去才亮（BG-165）。
+func _build_kerb_lamp() -> void:
+	_kerb_light = LightKit.create_point_light(Palette.NEON_YELLOW, 44.0, 0.55, false)
+	_kerb_light.position = Vector2(0.0, -5.0)
+	_kerb_light.visible = is_open()
+	add_child(_kerb_light)
+
+
+func _draw_kerb_lamp() -> void:
+	draw_rect(Rect2(-KERB_LAMP.x * 0.5, -KERB_LAMP.y, KERB_LAMP.x, KERB_LAMP.y), KERB_STEEL)
+	draw_line(Vector2(-KERB_LAMP.x * 0.5, -KERB_LAMP.y), Vector2(KERB_LAMP.x * 0.5, -KERB_LAMP.y), KERB_STEEL.lightened(0.18), 0.5)
+	var half := KERB_LAMP.x * 0.36
+	var lens := Rect2(-half, -KERB_LAMP.y + 0.6, half * 2.0, 1.0)
+	if not is_open():
+		draw_rect(lens, Color(0.16, 0.16, 0.18))
+		return
+	draw_rect(lens, LightKit.glow(open_color, minf(1.4, mark_glow)))
+	# 往上的一小片光：中間亮，往兩邊和往上淡掉。
+	var gone := Color(open_color, 0.0)
+	var near := Color(open_color, 0.24)
+	var foot: Array[float] = [-half * 1.6, -half * 0.7, half * 0.7, half * 1.6]
+	for k in 3:
+		draw_polygon(PackedVector2Array([Vector2(foot[k], -KERB_LAMP.y), Vector2(foot[k + 1], -KERB_LAMP.y), Vector2(foot[k + 1] * 1.4, -22.0), Vector2(foot[k] * 1.4, -22.0)]),
+			PackedColorArray([gone if k == 0 else near, gone if k == 2 else near, gone, gone]))
 
 
 ## 玩家從這個出入口出現：離開一次之前不觸發。
@@ -260,7 +271,10 @@ func try_use() -> bool:
 				Story.play(refusal_scene, false)
 			elif not reason.is_empty():
 				_toast_left = LOCKED_TOAST_COOLDOWN
-				EventBus.toast_requested.emit(reason)
+				if data.mode == PortalData.Mode.INTERACT:
+					_prompt.answer(reason, ANSWER_SECONDS)
+				else:
+					EventBus.toast_requested.emit(reason)
 		if data.mode == PortalData.Mode.INTERACT and _rattle_left <= 0.0:
 			# 門把轉不動：門框晃一下、喀一聲，附近的人轉頭看
 			_rattle_left = 0.0 if is_instance_valid(_act) else RATTLE_TIME
@@ -397,6 +411,8 @@ func _physics_process(delta: float) -> void:
 		var player := get_tree().get_first_node_in_group(&"player") as Player
 		if player != null and not player.is_dead():
 			_use_by_hand(player)
+	if _kerb_light != null:
+		_kerb_light.visible = is_open()
 	if data != null and RenderLoad.in_view(self, float(data.width + data.height)):
 		queue_redraw()
 
@@ -681,7 +697,7 @@ func state_marks() -> Dictionary:
 	var state := door_state()
 	return {"lamp_lit": state != STATE_STORY, "lamp_red": state == STATE_LOCKED, "arrow": state == STATE_OPEN,
 		"lamp_leak": state == STATE_OPEN and _shown_open() < 0.01 and (_look.is_empty() or _look["leaf"] != null),
-		"bar": state == STATE_LOCKED and _door_target < 0.5, "seal": state == STATE_STORY and _door_target < 0.5}
+		"bar": state == STATE_LOCKED and _door_target < 0.5}
 
 
 ## 門框上的狀態燈與箭頭（自發光）。
@@ -737,7 +753,7 @@ func _draw() -> void:
 	var shake := _rattle_offset()
 	if shake != 0.0:
 		draw_set_transform(Vector2(shake, 0.0))
-	if _art != null and data.style != "road":
+	if _art != null:
 		# 門與梯子的貼圖是子節點，跟著框一起晃
 		_art.position = _art_origin + Vector2(shake, 0.0)
 	match data.style:
@@ -759,7 +775,7 @@ func _draw() -> void:
 		"hidden":
 			pass  # 門就是擺設本身，只留互動範圍與提示
 		"road":
-			pass  # 街口只有一塊小路牌（子節點）
+			_draw_kerb_lamp()
 		_:
 			if _shaft != null:
 				return
@@ -790,18 +806,14 @@ class _DoorShadow:
 			draw_rect(Rect2(rect.position + Vector2(-grow, -grow * 0.5), rect.size + Vector2(grow * 2.0, grow * 0.5)), Color(0, 0, 0, 0.16))
 
 
-## 門板前面的東西（受光，和門板一起被燈照）：鎖住時的橫閂與托架、劇情還沒到時的封條。
+## 門板前面的東西（受光，和門板一起被燈照）：鎖住時的橫閂與托架。
 class _DoorDecor:
 	extends Node2D
 
 	const STEEL := Color("5b6470")
 	const STEEL_DARK := Color("272c33")
-	## 舊牛皮紙色：暗的鋼門上比門板亮，亮的毛玻璃門上比門板暗，兩邊都分得出來。
-	const PAPER := Color("a8916a")
-	const STAMP := Color("9c2f2a")
-	## 托架與封條的大小（世界像素）。
+	## 托架的大小（世界像素）。
 	const BRACKET := Vector2(3.04, 6.4)
-	const SEAL := Vector2(8.0, 9.0)
 
 	var owner_portal: Portal
 
@@ -819,16 +831,6 @@ class _DoorDecor:
 				draw_texture_rect(bracket, Rect2(opening.end.x, y - BRACKET.y * 0.5, -BRACKET.x, BRACKET.y), false)
 			if bracket == null or not FixtureArt.draw_bar(self, &"door_bar", Rect2(opening.position.x - 2.2, y - 1.6, opening.size.x + 4.4, 3.2), 2.0):
 				_draw_plain_bar(opening, y)
-		if marks["seal"]:
-			# 封條：兩條交叉貼在門板與門框之間的紙條，交叉處一個紅色印章（沒有字）。
-			var hinge: int = owner_portal._look.get("hinge", -1)
-			var edge := opening.position.x if hinge > 0 else opening.end.x
-			var center := Vector2(edge, opening.position.y + opening.size.y * 0.48)
-			var seal := FixtureArt.texture(&"door_seal")
-			if seal != null:
-				draw_texture_rect(seal, Rect2(center - SEAL * 0.5, SEAL), false)
-			else:
-				_draw_plain_seal(center)
 
 	## 圖讀不到時的簡單畫法。
 	func _draw_plain_bar(opening: Rect2, y: float) -> void:
@@ -837,11 +839,6 @@ class _DoorDecor:
 		draw_rect(bar, STEEL)
 		for x in [opening.position.x - 2.5, opening.end.x - 0.5]:
 			draw_rect(Rect2(x, y - 3.2, 3.0, 6.4), STEEL_DARK)
-
-	func _draw_plain_seal(center: Vector2) -> void:
-		for tilt in [-1.0, 1.0]:
-			draw_line(center + Vector2(-3.2, -3.6 * tilt), center + Vector2(3.2, 3.6 * tilt), PAPER, 1.9)
-		draw_circle(center, 0.9, STAMP)
 
 
 ## 門洞裡面（自發光，不受外面的燈影響）：門框圖的門洞是平的黑，這裡畫出往內漸暗的空間：天花板、兩側內牆、地板往裡延伸一段、最裡面的牆；

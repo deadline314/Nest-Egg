@@ -166,8 +166,6 @@ PORTALS = {
               requires='ch3_janus_aftercare_done', locked='門禁工作架還擋著邊緣電梯，先讓守門人停下來。'),
     # 玻璃邊緣
     'Ⅸ': dict(id='edge_lift', to=AREA('gate_hall'), target='gate_lift', mode=0, prompt='{interact} 搭邊緣電梯下去', style='door', w=32, h=56),
-    'ⅳ': dict(id='edge_homes', to='', target='', mode=0, prompt='{interact} 住宅內區', style='door',
-              locked='進住宅內區要正式參觀證。'),
     'ⅴ': dict(id='edge_show', to=AREA('showroom'), target='show_edge', mode=0, prompt='{interact} 進晴岸展示接待', style='door'),
     'ⅵ': dict(id='edge_hall', to=AREA('office_hall'), target='hall_edge', mode=0, prompt='{interact} 走候梯迴廊', style='door'),
     # 晴岸樣品房
@@ -177,8 +175,6 @@ PORTALS = {
     # 天穹辦公接待廊
     'Ⅺ': dict(id='hall_show', to=AREA('showroom'), target='show_hall', mode=0, prompt='{interact} 回樣品房', style='door'),
     'Ⅻ': dict(id='hall_edge', to=AREA('glass_edge'), target='edge_hall', mode=0, prompt='{interact} 沿候梯迴廊回玻璃邊緣', style='door'),
-    'ⅷ': dict(id='hall_office', to='', target='', mode=0, prompt='{interact} 辦公內門', style='door',
-              locked='進辦公區要有職員證。'),
 }
 
 THEMES = {
@@ -490,7 +486,7 @@ def build_glass_edge():
     a.prop('sunlit_district__viewing_frame', 29, dx=12)     # 觀景框（BG-45）
     a.prop('sunlit_district__street_tree_planter', 24)
     a.prop('sunlit_district__flower_planters', 36)
-    a.stand(44 + WALK, 'ⅳ')
+    a.prop('common__closed_shutter', 43 + WALK, dx=2)      # 住宅內區：從裡面鎖住的鐵捲門（BG-165）
     a.prop('sunlit_district__white_bench', 51 + WALK, dx=7)
     a.prop('sunlit_district__street_clock', 42 + WALK)
     a.stand(60 + WALK, 'ⅴ')
@@ -587,7 +583,7 @@ def build_office_hall():
     # 等候臺是走廊長凳；辦公內門旁是會議室的玻璃牆，直接裁自過場那張畫（BG-150）；牆上是巨幅畫像與燈條。
     a.prop('tianqiong_corridor__portrait_frame', 21, y=12, support='wall')
     a.prop('tianqiong_corridor__sleek_bench', 26, y=FLOOR_ROW)
-    a.stand(36, 'ⅷ')
+    a.prop('common__closed_shutter', 35, dx=2, y=FLOOR_ROW)   # 辦公區下班拉下來的鐵捲門（BG-165）
     a.prop('tianqiong_corridor__frosted_partition', 38, y=FLOOR_ROW)
     # 牆面燈條拿掉（NE-462）：橫跨柱子、亮成一條過曝的白線；這一廊的天花燈已經夠亮。
     a.prop('tianqiong_corridor__cloud_sculpture', 46, y=FLOOR_ROW)

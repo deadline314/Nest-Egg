@@ -87,7 +87,7 @@ func _ready() -> void:
 	_prompt.interaction_owner = self
 	add_child(_prompt)
 	# 巷子裡的光從斜上方落在捲筒箱和門框上緣：暗處也看得出這裡是一道捲門。
-	var spill := LightKit.create_point_light(SPILL, size.x * 0.75, SPILL_ENERGY, false)
+	var spill := LightKit.create_point_light(SPILL, size.x * 0.75, float(_look.get("spill", SPILL_ENERGY)), false)
 	spill.position = Vector2(size.x * 0.2, -size.y - 7.0)
 	add_child(spill)
 	Story.framing.register_target(self)

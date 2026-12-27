@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c2l58anwdagqp"
-path="res://.godot/imported/exit_sign_ahead.png-de79860d02ed871f84d13d1061a305f9.ctex"
+uid="uid://dd086mdrvbufk"
+path="res://.godot/imported/common__closed_shutter_frame_n.png-b34bf9dd97ba15d47b2026cba3f81e93.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/environment/fixtures/exit_sign_ahead.png"
-dest_files=["res://.godot/imported/exit_sign_ahead.png-de79860d02ed871f84d13d1061a305f9.ctex"]
+source_file="res://art/environment/scene_props/common/common__closed_shutter_frame_n.png"
+dest_files=["res://.godot/imported/common__closed_shutter_frame_n.png-b34bf9dd97ba15d47b2026cba3f81e93.ctex"]
 
 [params]
 
@@ -36,5 +36,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=296
 detect_3d/compress_to=1

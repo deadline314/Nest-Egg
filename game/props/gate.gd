@@ -118,7 +118,9 @@ func _ready() -> void:
 		_prompt.reach_check = _latch_prompt_in_reach
 		_prompt.interaction_owner = self
 		Story.framing.register_target(self)
-	set_physics_process(data.is_latch_door())
+	elif _prompt != null and not data.arena_gate:
+		_prompt.reach_check = _try_in_reach
+	set_physics_process(data.is_latch_door() or _can_be_tried())
 	if data.arena_gate:
 		# 競技場閘門：重生與重新進場時一定是打開的，不存進世界狀態。
 		_set_open(true, true)
@@ -190,7 +192,31 @@ func _latch_prompt_in_reach() -> bool:
 	return absf(at.x) <= LATCH_PROMPT_RANGE.x and absf(at.y) <= LATCH_PROMPT_RANGE.y
 
 
+## 由開關、電力或劇情打開的門（BG-165）：有說明的都可以推推看。
+func _can_be_tried() -> bool:
+	return _prompt != null and not data.arena_gate and not data.is_latch_door()
+
+
+func _try_in_reach() -> bool:
+	return not is_open and _latch_prompt_in_reach()
+
+
+## 推不動：門簾晃一下、喀一聲，說明輕晃。
+func _try_by_hand() -> void:
+	var player := _player_ref.get_player(get_tree())
+	if is_open or player == null or not Input.is_action_just_pressed(&"interact") or get_tree().paused \
+			or not _latch_prompt_in_reach() or Story.framing.interaction_prompt_target() != null:
+		return
+	var away := Vector2(signf(global_position.x - player.global_position.x), 0.0)
+	_struck.react(global_position + Vector2(0.0, -30.0), away)
+	Sfx.play(&"shutter_slip", -7.0, 0.06)
+	_prompt.reject()
+
+
 func _physics_process(_delta: float) -> void:
+	if data != null and _can_be_tried():
+		_try_by_hand()
+		return
 	if is_open or data == null or not data.is_latch_door() or _prompt == null:
 		set_physics_process(false)
 		return

@@ -75,8 +75,8 @@
     "ch1_pawnshop.pawn_front": "wood",
     "ch1_handoff.handoff_lounge": "office",
     "ch1_lounge.lounge_handoff": "office",
-    "ch1_vault.vault_street": "stairs_up",
-    "ch1_vault.wh_upper": "service_in",
+    "ch1_vault.vault_street": "siding_stairs",
+    "ch1_vault.wh_upper": "siding",
     "ch1_handoff.handoff_arrival": "service",
     "ch2_harbor_street.street_home": "wood",
     "ch2_pawnshop.pawn_front": "wood",
@@ -84,8 +84,8 @@
     "ch2_ali_home.home_roof": "window_out",
     "ch2_market.market_banyan": "wood_slide",
     "ch2_loading.loading_banyan": "wood_slide",
-    "ch2_market.market_stairs": "stairs_up",
-    "ch2_ali_home.home_stairs": "stairs_down",
+    "ch2_market.market_stairs": "home_out",
+    "ch2_ali_home.home_stairs": "home_in",
     "ch2_market.market_sc1": "bridge_ladder",
     "ch2_loading.loading_ledger": "steel",
     "ch2_ledger_front.front_loading": "steel",
@@ -136,7 +136,11 @@
     "ch6_ali_homefront.porch_market": "wood",
     "ch6_rain_chase_alley.rain_public_porch": "wood",
     "ch6_ali_homefront.porch_public_rain": "wood",
-    "ch6_recording_booth.recording_relay": "studio"
+    "ch6_recording_booth.recording_relay": "studio",
+    "ch1_vault.vault_prev": "siding",
+    "ch1_warehouse.wh_vault": "siding",
+    "ch1_warehouse.wh_street": "siding",
+    "ch1_lounge.lounge_exit": "home"
   },
   "looks": {
     "steel": {
@@ -480,31 +484,6 @@
         "locked": "door_locked"
       }
     },
-    "service_in": {
-      "frame": "res://art/environment/scene_props/door_parts/door_parts__service_in_frame.png",
-      "leaf": "res://art/environment/scene_props/door_parts/door_parts__service_leaf.png",
-      "opening": [
-        0.1648,
-        0.1147,
-        0.7994,
-        0.9503
-      ],
-      "lamp": [
-        0.5,
-        0.095
-      ],
-      "size": [
-        36.4,
-        72.4
-      ],
-      "motion": "swing",
-      "hinge": "left",
-      "sounds": {
-        "open": "door_steel_open",
-        "close": "door_steel_close",
-        "locked": "door_locked"
-      }
-    },
     "floor_hatch": {
       "frame": "res://art/environment/scene_props/door_parts/door_parts__floor_hatch.png",
       "shaft": "down",
@@ -684,6 +663,146 @@
         0.3981,
         0.6374,
         0.9491
+      ]
+    },
+    "siding": {
+      "frame": "res://art/environment/scene_props/door_parts/door_parts__siding_frame.png",
+      "leaf": "res://art/environment/scene_props/door_parts/door_parts__siding_leaf.png",
+      "opening": [
+        0.1648,
+        0.1147,
+        0.7994,
+        0.9503
+      ],
+      "lamp": [
+        0.5,
+        0.095
+      ],
+      "size": [
+        36.4,
+        72.4
+      ],
+      "motion": "swing",
+      "hinge": "left",
+      "sounds": {
+        "open": "door_steel_open",
+        "close": "door_steel_close",
+        "locked": "door_locked"
+      }
+    },
+    "siding_stairs": {
+      "frame": "res://art/environment/scene_props/door_parts/door_parts__siding_frame.png",
+      "leaf": "res://art/environment/scene_props/door_parts/door_parts__siding_leaf.png",
+      "opening": [
+        0.1648,
+        0.1147,
+        0.7994,
+        0.9503
+      ],
+      "lamp": [
+        0.5,
+        0.095
+      ],
+      "size": [
+        36.4,
+        72.4
+      ],
+      "motion": "swing",
+      "hinge": "left",
+      "sounds": {
+        "open": "door_steel_open",
+        "close": "door_steel_close",
+        "locked": "door_locked"
+      },
+      "inside": "res://art/environment/scene_props/door_parts/door_parts__stairs_up.png"
+    },
+    "home_in": {
+      "frame": "res://art/environment/scene_props/door_parts/door_parts__home_in_frame.png",
+      "leaf": "res://art/environment/scene_props/door_parts/door_parts__home_leaf.png",
+      "inside": "res://art/environment/scene_props/door_parts/door_parts__stairs_down.png",
+      "opening": [
+        0.1868,
+        0.1658,
+        0.8022,
+        0.9558
+      ],
+      "lamp": [
+        0.5,
+        0.095
+      ],
+      "size": [
+        36.4,
+        72.4
+      ],
+      "motion": "swing",
+      "hinge": "left",
+      "sounds": {
+        "open": "door_wood_open",
+        "close": "door_wood_close",
+        "locked": "door_locked"
+      },
+      "handle": [
+        0.9,
+        0.45
+      ]
+    },
+    "home_out": {
+      "frame": "res://art/environment/scene_props/door_parts/door_parts__home_out_frame.png",
+      "leaf": "res://art/environment/scene_props/door_parts/door_parts__home_leaf.png",
+      "inside": "res://art/environment/scene_props/door_parts/door_parts__stairs_up.png",
+      "opening": [
+        0.1868,
+        0.1658,
+        0.8022,
+        0.9558
+      ],
+      "lamp": [
+        0.5,
+        0.095
+      ],
+      "size": [
+        36.4,
+        72.4
+      ],
+      "motion": "swing",
+      "hinge": "left",
+      "sounds": {
+        "open": "door_wood_open",
+        "close": "door_wood_close",
+        "locked": "door_locked"
+      },
+      "handle": [
+        0.9,
+        0.45
+      ]
+    },
+    "home": {
+      "frame": "res://art/environment/scene_props/door_parts/door_parts__home_out_frame.png",
+      "leaf": "res://art/environment/scene_props/door_parts/door_parts__home_leaf.png",
+      "opening": [
+        0.1868,
+        0.1658,
+        0.8022,
+        0.9558
+      ],
+      "lamp": [
+        0.5,
+        0.095
+      ],
+      "size": [
+        36.4,
+        72.4
+      ],
+      "motion": "swing",
+      "hinge": "left",
+      "sounds": {
+        "open": "door_wood_open",
+        "close": "door_wood_close",
+        "locked": "door_locked"
+      },
+      "handle": [
+        0.9,
+        0.45
       ]
     }
   },

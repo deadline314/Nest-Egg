@@ -126,16 +126,15 @@ PORTALS = {
     # 街道
     'h': dict(id='street_home', to=AREA('pawnshop'), target='pawn_front', mode=0, prompt='{interact} 回當舖', style='door', w=38, h=68),
     'j': dict(id='street_booth', to=AREA('booth_alley'), target='booth_street', mode=0, prompt='{interact} 電話亭巷', style='road', w=28, h=44),
-    'm': dict(id='street_market', to='', target='', mode=0, prompt='{interact} 市集', locked='收帳人把路封了。', style='road', w=28, h=44),
     'N': dict(id='street_warehouse', to=AREA('warehouse'), target='wh_street', mode=0, prompt='{interact} 碼頭倉庫', style='door', w=32, h=68,
               requires='ch1_heard_brief', locked='先去屋頂找鷺。'),
     # 電話亭巷
     'J': dict(id='booth_street', to=AREA('street'), target='street_booth', mode=1, prompt='', style='road', w=20, h=44),
     # 倉庫
     'O': dict(id='wh_street', to=AREA('street'), target='street_warehouse', mode=0, prompt='{interact} 回街道', style='door', w=28, h=48),
-    'U': dict(id='wh_vault', to=AREA('vault'), target='vault_prev', mode=1, prompt='', style='road', w=20, h=44),
+    'U': dict(id='wh_vault', to=AREA('vault'), target='vault_prev', mode=0, prompt='{interact} 去倉庫深處', style='door', w=32, h=68),
     # 倉庫深處（保險庫與上層走道）
-    'M': dict(id='vault_prev', to=AREA('warehouse'), target='wh_vault', mode=1, prompt='', style='road', w=20, h=44),
+    'M': dict(id='vault_prev', to=AREA('warehouse'), target='wh_vault', mode=0, prompt='{interact} 回倉庫', style='door', w=32, h=68),
     'L': dict(id='wh_upper', to=AREA('handoff'), target='handoff_arrival', mode=0, prompt='{interact} 走上層通道去館外交接櫃', style='door',
               requires='ledger_disk_obtained', locked='盤還在保險箱裡。'),
     # 復原館外的交接櫃
@@ -144,7 +143,7 @@ PORTALS = {
               requires='ch1_handoff_done', locked='先去藍燈的櫃子交盤。'),
     # 復原館
     '↩': dict(id='lounge_handoff', to=AREA('handoff'), target='handoff_lounge', mode=0, prompt='{interact} 回館外交接櫃', style='door', w=24, h=72),
-    'G': dict(id='lounge_exit', to=AREA('stall'), target='', mode=1, prompt='', style='road', w=20, h=44,
+    'G': dict(id='lounge_exit', to=AREA('stall'), target='', mode=0, prompt='{interact} 去麵攤', style='door', w=32, h=68,
               requires='ch1_lounge_evening_done', locked='阿梨還有話跟你說。'),
     # 宵夜麵攤
     'Z': dict(id='stall_home', to=AREA('pawnshop_dawn'), target='pawn_front', mode=0, prompt='{interact} 回當舖', style='door', preview='ch1_c14_home',
@@ -933,7 +932,6 @@ def _build_street_v1():
                 start_text='前面有收帳人在搜人。', start_scene='ch1_k_blockade')
     a.stand(185, 'o')
     a.stand(184, 'c')
-    a.stand(186, 'm')
     # 碼頭路（x=183～207）：裂縫牆的秘密房與倉庫的門。第二版版面（ch1_layout_v2.json）把秘密房挖進路障高台的東側牆面
     # （x=176～181、第 49～51 列），裂縫牆在高台牆面 x=182，信用點在房裡 x=179（NE-458）。
     a.block(187, 199, 16, 19)

@@ -4340,6 +4340,21 @@
       1.0
     ]
   },
+  "common__closed_shutter": {
+    "spans": [
+      [
+        0.04545,
+        0.95739
+      ]
+    ],
+    "bottom_margin": 0.0,
+    "bounds": [
+      0.0,
+      0.01351351,
+      1.0,
+      1.0
+    ]
+  },
   "common__conduit_cut": {
     "spans": [
       [

@@ -94,7 +94,7 @@ func _test_fixture_states() -> void:
 		check(FixtureArt.missing_parts(FixtureArt.body_parts(id)).is_empty(), "all destructible states are packaged: %s" % id)
 	for kind: int in FixtureArt.MECHANISM_PARTS:
 		check(FixtureArt.missing_parts(FixtureArt.MECHANISM_PARTS[kind]).is_empty(), "all mechanism parts are packaged: %s" % kind)
-	check(FixtureArt.missing_parts(FixtureArt.DOOR_PARTS).is_empty(), "the bar, brackets and seal of a locked door are packaged")
+	check(FixtureArt.missing_parts(FixtureArt.DOOR_PARTS).is_empty(), "the bar and brackets of a locked door are packaged")
 	for look: int in ThrowableData.Look.values():
 		if look != ThrowableData.Look.OWN:
 			var body := FixtureArt.throwable_body(look)
@@ -2431,15 +2431,13 @@ func _test_doors() -> void:
 		var entry: Variant = family_exit.legend[key]
 		if entry is PortalData and (entry as PortalData).id == &"office_family":
 			family_look = (entry as PortalData).look
-	check(Level.exit_heading(3, 124) == -1 and Level.exit_heading(120, 124) == 1 and Level.exit_heading(34, 208) == 0, "a street exit sign points to the side it leaves by, or inwards when it is far from both sides")
 	var road := PortalData.new()
 	road.id = &"bg148_road"
 	road.style = "road"
 	var street := Portal.new()
 	street.configure(road, Vector2i(10, 10))
-	street.heading = -1
 	level.add_child(street)
-	check(street._art != null and street._art.flip_h and street._art.texture == FixtureArt.texture(&"exit_sign_side"), "a street exit has a real sign that points left")
+	check(street._art == null and street._kerb_light != null and not street._kerb_light.visible, "a street exit has a lamp in the ground instead of a sign, dark while it leads nowhere")
 	street.queue_free()
 	check(family_look == &"old_iron", "the ledger office's family exit is the S13 stage's old iron door (%s)" % family_look)
 	var doors := {}

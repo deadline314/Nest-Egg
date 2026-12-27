@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b6dldah1lqreu"
-path="res://.godot/imported/exit_sign_side.png-9540f1eb8b25d81c1bc5474e3eaf146b.ctex"
+uid="uid://c2nn426rusn52"
+path="res://.godot/imported/door_parts__home_in_frame_n.png-b06fc3d82d4dec5a682a51a47d8d7bf6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/environment/fixtures/exit_sign_side.png"
-dest_files=["res://.godot/imported/exit_sign_side.png-9540f1eb8b25d81c1bc5474e3eaf146b.ctex"]
+source_file="res://art/environment/scene_props/door_parts/door_parts__home_in_frame_n.png"
+dest_files=["res://.godot/imported/door_parts__home_in_frame_n.png-b06fc3d82d4dec5a682a51a47d8d7bf6.ctex"]
 
 [params]
 
@@ -36,5 +36,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=362
 detect_3d/compress_to=1

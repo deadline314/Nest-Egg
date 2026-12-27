@@ -806,11 +806,6 @@ func _test_combat_keeps_door_interaction() -> void:
 	var level := await start_level(load("res://data/levels/ch1_pawnshop.tres") as LevelData)
 	var door := level._portals.get(&"pawn_basement") as Portal
 	var label := _fare_label_beside_door(level, door)
-	var messages: Array[String] = []
-	var capture := func(message: String) -> void:
-		if message == door.data.locked_text:
-			messages.append(message)
-	EventBus.toast_requested.connect(capture)
 	level.player.global_position = door.global_position + Vector2(19, 0)
 	await frames(6)
 	var threat := level._create_enemy(load("res://data/enemies/grunt.tres") as EnemyData)
@@ -821,9 +816,8 @@ func _test_combat_keeps_door_interaction() -> void:
 	check(threat.is_engaged() and door.interaction_available() and not label.interaction_available(), "combat removes only the fare label from the shared reach")
 	check(Story.framing.is_interaction_prompt_target(door) and not label._prompt_reach(), "the door keeps its prompt and the label explanation gives way to it")
 	await _press_interact()
-	check(messages.size() == 1 and not Story.is_cinematic_active() and label.talk_count == 0, "during combat the press goes to the door, not the label")
+	check(door._prompt.text == door.data.locked_text and not Story.is_cinematic_active() and label.talk_count == 0, "during combat the press goes to the door, not the label")
 	check(not label._prompt.is_rejecting(), "the label does not also refuse a press that the door took")
-	EventBus.toast_requested.disconnect(capture)
 	threat.queue_free()
 	Story.reset_active_presentation()
 	await end_level(level)
@@ -835,31 +829,26 @@ func _test_pawnshop_door_and_label() -> void:
 	var level := await start_level(load("res://data/levels/ch1_pawnshop.tres") as LevelData)
 	var door := level._portals.get(&"pawn_basement") as Portal
 	var label := _fare_label_beside_door(level, door)
-	var messages: Array[String] = []
-	var capture := func(message: String) -> void:
-		if message == door.data.locked_text:
-			messages.append(message)
-	EventBus.toast_requested.connect(capture)
 	level.player.global_position = door.global_position
 	await frames(6)
 	check(door.interaction_available() and label.interaction_available(), "basement and fare label overlap at the original door")
 	PadInput.press(&"interact")
 	await frames(3)
 	PadInput.release(&"interact")
-	check(messages.size() == 1 and not Story.is_cinematic_active() and not GameplayLock.is_locked(),
+	check(door._prompt.text == door.data.locked_text and not Story.is_cinematic_active() and not GameplayLock.is_locked(),
 			"a press at the basement shows only its locked reason")
 	Story.reset_active_presentation()
 	await frames(85)
-	messages.clear()
+	door._prompt.text = "先前的提示"
+	door._prompt._answer_left = 0.0
 	level.player.global_position = door.global_position + Vector2(19, 0)
 	await frames(6)
 	check(door.interaction_available() and label.interaction_available(), "the nearest label is still inside the door's reach")
 	PadInput.press(&"interact")
 	await frames(3)
 	PadInput.release(&"interact")
-	check(messages.is_empty() and Story.is_cinematic_active() and Story.current_presentation_context().get("source_id", "").contains("ch1_label_fare"),
+	check(door._prompt.text != door.data.locked_text and Story.is_cinematic_active() and Story.current_presentation_context().get("source_id", "").contains("ch1_label_fare"),
 			"a press nearer the fare label starts only its conversation")
-	EventBus.toast_requested.disconnect(capture)
 	Story.reset_active_presentation()
 	await _test_pawnshop_shop_and_ledger(level)
 	await end_level(level)

@@ -101,7 +101,7 @@
 		},
 		"res://data/levels/ch1_lounge.tres": {
 			"layout": "res://data/levels/ch1_lounge_map.json",
-			"level_sha256": "72f909b440249370b710b881526a87e46f163944f2867ad564dfc11c0bd0a78e",
+			"level_sha256": "b9ecc35e9ea25da0f0e01e2b67b55ad8a43ecc84bc6fcba5333e9b8dd81e9620",
 			"layout_sha256": "50984add29f9e6f1d6f64558a709c3f1dbfcecdb48c208bf311365f1fe4f70a4",
 			"paths": {
 				"res://art/environment/scene_props/revival_lounge/revival_lounge__booth_sofa.png": true,
@@ -701,8 +701,8 @@
 		},
 		"res://data/levels/ch1_street.tres": {
 			"layout": "res://data/levels/ch1_street_map.json",
-			"level_sha256": "435de4608c7902246640ac7ce2b9e1c4cffd0196cb5dce5cb592299c1b03bbf1",
-			"layout_sha256": "cd153be2f83e32f26caf034117a5fd97db4d64eb9b7d7fb1c9a560401ae2eb3b",
+			"level_sha256": "c49158d3b4809070fa56624b5f2cba40a7073a357cf5caf298e526fd54b63fe2",
+			"layout_sha256": "cdb685a2eb93224d0c995e2fbde467c52ab8eeb538166a134c7fe9e74a5bc23c",
 			"paths": {
 				"res://art/environment/scene_props/harbor_street/harbor_street__chained_stall.png": true,
 				"res://art/environment/scene_props/harbor_street/harbor_street__chained_stall_n.png": false,
@@ -898,7 +898,7 @@
 		},
 		"res://data/levels/ch1_vault.tres": {
 			"layout": "res://data/levels/ch1_vault_map.json",
-			"level_sha256": "797f835b53b3dfc4eb8e43c5d135e26b240396da49fa93060f987679c44ad086",
+			"level_sha256": "70671bc1696dcf4cb2d587c06349497c089bc4d3c5f91fabef77d3bb54f36956",
 			"layout_sha256": "5787f93abd9ce0043cd570ebc2d8b7159df45633fdf1a86373388d72aa7679db",
 			"paths": {
 				"res://art/environment/scene_props/dock_warehouse/dock_warehouse__open_container.png": true,
@@ -1057,7 +1057,7 @@
 		},
 		"res://data/levels/ch1_warehouse.tres": {
 			"layout": "res://data/levels/ch1_warehouse_map.json",
-			"level_sha256": "5a6ecd66fa156175bef55037b024b5faaaae179ccbc25cd2bbb01ae4ee67a825",
+			"level_sha256": "ce2e8823f061d3233e3858ebb92cae544f23a7a39330c1c31d85a24aac8ed325",
 			"layout_sha256": "f5b212921009d2b343b4923e7c757f6fc0b233f02ade68186b709af1d83134ec",
 			"paths": {
 				"res://art/environment/scene_props/dock_warehouse/dock_warehouse__watchdog_dock.png": true,
@@ -2262,8 +2262,8 @@
 		},
 		"res://data/levels/ch3_glass_edge.tres": {
 			"layout": "res://data/levels/ch3_glass_edge_map.json",
-			"level_sha256": "5ab38c6c1bdc79e67a991933652942b579475138b4d8e2f3990b80500e6965cf",
-			"layout_sha256": "9fc75ccfef7947b1459f70aa2019a87c6ca281132ba1b8e24e1cdcf3aa3b5d9e",
+			"level_sha256": "4312bde4827a0bba19ba08afae9bc186bb7339d94bb9ae7d51d4533c9f5187b2",
+			"layout_sha256": "d6849a8e8b46ec23e85cdd07cb756d31fee13945fb506141d118dfafd638b5e2",
 			"paths": {
 				"res://art/environment/props/sun_patch.png": true,
 				"res://art/environment/props/sun_patch_n.png": false,
@@ -2277,6 +2277,9 @@
 				"res://art/environment/scene_props/sunlit_district/sunlit_district__flower_planters.png": true,
 				"res://art/environment/scene_props/sunlit_district/sunlit_district__flower_planters_n.png": false,
 				"res://art/environment/scene_props/sunlit_district/sunlit_district__flower_planters_glow.png": false,
+				"res://art/environment/scene_props/common/common__closed_shutter.png": true,
+				"res://art/environment/scene_props/common/common__closed_shutter_n.png": false,
+				"res://art/environment/scene_props/common/common__closed_shutter_glow.png": false,
 				"res://art/environment/scene_props/sunlit_district/sunlit_district__white_bench.png": true,
 				"res://art/environment/scene_props/sunlit_district/sunlit_district__white_bench_n.png": false,
 				"res://art/environment/scene_props/sunlit_district/sunlit_district__white_bench_glow.png": false,
@@ -2372,8 +2375,8 @@
 		},
 		"res://data/levels/ch3_office_hall.tres": {
 			"layout": "res://data/levels/ch3_office_hall_map.json",
-			"level_sha256": "8075cb63cd946cf9f0044f061890a4043288eca06cfba9da41cba2b5cf20f46d",
-			"layout_sha256": "21eb766c16071169f73f14f3dfa926078148de62066e89ffab8e06d35b8f309e",
+			"level_sha256": "1eee62dd5242508f3bdb32a7f893326ce73334e3c9f8113d0fa02e3446ded9c2",
+			"layout_sha256": "52aa7ecd52857d6cf747eb7b98edc3acfac06dd5261dba72575eb9251748bc7a",
 			"paths": {
 				"res://art/environment/scene_props/tianqiong_corridor/tianqiong_corridor__petition_box.png": true,
 				"res://art/environment/scene_props/tianqiong_corridor/tianqiong_corridor__petition_box_n.png": false,
@@ -2384,6 +2387,9 @@
 				"res://art/environment/scene_props/tianqiong_corridor/tianqiong_corridor__sleek_bench.png": true,
 				"res://art/environment/scene_props/tianqiong_corridor/tianqiong_corridor__sleek_bench_n.png": false,
 				"res://art/environment/scene_props/tianqiong_corridor/tianqiong_corridor__sleek_bench_glow.png": false,
+				"res://art/environment/scene_props/common/common__closed_shutter.png": true,
+				"res://art/environment/scene_props/common/common__closed_shutter_n.png": false,
+				"res://art/environment/scene_props/common/common__closed_shutter_glow.png": false,
 				"res://art/environment/scene_props/tianqiong_corridor/tianqiong_corridor__frosted_partition.png": true,
 				"res://art/environment/scene_props/tianqiong_corridor/tianqiong_corridor__frosted_partition_n.png": false,
 				"res://art/environment/scene_props/tianqiong_corridor/tianqiong_corridor__frosted_partition_glow.png": false,
@@ -5021,9 +5027,12 @@
 		},
 		"res://data/levels/ch6_ward_reception.tres": {
 			"layout": "res://data/levels/ch6_ward_reception_map.json",
-			"level_sha256": "fcf6f933e6c55385c2f87d135e86f7c3645ec639bb106c243b18e3d7246c2ba5",
-			"layout_sha256": "30f96c6ba2d9f106145eb6048d23f37fe006e1337067c040359067eb75f2e403",
+			"level_sha256": "6cc9991762c6713f0dff4fe33ffb8d23808679d62909ad6b1b45c6c35ba0e2e4",
+			"layout_sha256": "d397c3904e79e333c61d866f361d76a2a4a514a947251672859f45c1a4e3d2ac",
 			"paths": {
+				"res://art/environment/scene_props/common/common__closed_shutter.png": true,
+				"res://art/environment/scene_props/common/common__closed_shutter_n.png": false,
+				"res://art/environment/scene_props/common/common__closed_shutter_glow.png": false,
 				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__phone_booth.png": true,
 				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__phone_booth_n.png": false,
 				"res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__phone_booth_glow.png": false,

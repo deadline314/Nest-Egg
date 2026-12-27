@@ -6,7 +6,6 @@
 旗標由 tools/story/ch6_lamp_bed.py 寫。
 """
 from ch6_pawnshop_night import COUNTER_DONE
-from portal_translations import LOCKS
 
 ROOM = "ward_reception"
 MOVED = "ch6_lamp_bed_moved"      # 已轉床：扣款和新床位一起寫入
@@ -19,9 +18,7 @@ OBJECTS = (
 )
 STATES = {"bed_caregiver": dict(speaker="caregiver", rig="nurse", loop="glance", facing=-1, kind=0)}
 THEME = ("facility_floor", ["facility_wall"], "ward_wall", 0.0, "sky_storm_steel", ["clinic", "mezzanine", "nursing_ward", "anchor_phone_booth"])
-CLOSED = "夜裡不開放探訪。"
-LOCKS[CLOSED] = ("There are no visits at night.", "夜は面会できない。")
-DOORS = (("⎚", "night_ward", 32), ("⎛", "night_staff", 43), ("⎜", "night_lounge", 49), ("⎙", "night_entry", 3))
+SHUT_DOORS = (3, 32, 43, 49)   # 夜裡拉下鐵捲門的門口（中間那一欄）；鎖住的那句話在 shut_doors.json
 
 
 def register(kit, prompts):
@@ -29,8 +26,6 @@ def register(kit, prompts):
     prompts[zh] = ("Go to Phone Booth Alley", "電話ボックス横丁へ行く")
     kit.PORTALS["⎗"] = dict(id="ward_alley", to="res://data/levels/ch5_phone_alley.tres", target="alley_ward", mode=0, style="hidden",
                             w=30, h=63, prompt=f"{{interact}} {zh}", requires="", locked="")
-    for glyph, ident, _ in DOORS:
-        kit.PORTALS[glyph] = dict(id=ident, to="", target="", mode=0, style="door", w=32, h=68, prompt="", requires="", locked=CLOSED)
 
 
 def register_alley(kit, prompts):
@@ -50,8 +45,8 @@ def reception(kit, ground):
     # 天花板第 38 欄那盞會抽到壞燈，兩扇病房門與閱覽桌之間一片黑（BG-140）：寫明燈管，桌子上方再一盞；夜裡，光量壓低。
     room.fixed_lamps({(38, 8): "tube_batten"}, glow=0.6, energy=0.8, existing=True, radius=0.65)
     room.fixed_lamps({(47, 8): "tube_batten"}, glow=0.5, energy=0.7, radius=0.65)
-    for glyph, _, col in DOORS:
-        room.stand(col, glyph)
+    for col in SHUT_DOORS:
+        room.prop("common__closed_shutter", col - 1, dx=2)
     room.stand(10, "P")
     room.stand(11, "⎗")
     room.prop("anchor_phone_booth__phone_booth", BOOTH_COL)

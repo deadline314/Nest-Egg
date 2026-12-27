@@ -14,10 +14,11 @@ target_level = "res://data/levels/ch1_stall.tres"
 requires_flag = &"ch1_lounge_evening_done"
 locked_text = "阿梨還有話跟你說。"
 localized_locked_text = Dictionary[String, String]({"en": "Pear has more to tell you.", "ja": "梨がまだ話したがっている。"})
-mode = 1
-width = 20
-height = 44
-style = "road"
+prompt = "{interact} 去麵攤"
+localized_prompts = Dictionary[String, String]({"en": "{interact} Go to the noodle stall", "ja": "{interact} 麺の屋台へ行く"})
+width = 32
+height = 68
+style = "door"
 
 [sub_resource type="Resource" id="Resource_1"]
 script = ExtResource("2_portal_data")

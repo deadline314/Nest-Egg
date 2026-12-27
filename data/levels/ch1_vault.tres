@@ -44,10 +44,11 @@ script = ExtResource("2_portal_data")
 id = &"vault_prev"
 target_level = "res://data/levels/ch1_warehouse.tres"
 target_portal = &"wh_vault"
-mode = 1
-width = 20
-height = 44
-style = "road"
+prompt = "{interact} 回倉庫"
+localized_prompts = Dictionary[String, String]({"en": "{interact} Go back to the warehouse", "ja": "{interact} 倉庫に戻る"})
+width = 32
+height = 68
+style = "door"
 
 [sub_resource type="Resource" id="Resource_2"]
 script = ExtResource("2_portal_data")

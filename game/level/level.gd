@@ -1533,13 +1533,6 @@ func _ceiling_height_above(cell: Vector2i, clearance: int, include_platforms := 
 	return float((cell.y - row) * _layout.tile_size)
 
 
-## 出口在地圖的哪一側：離邊緣 EXIT_EDGE 欄以內指向那一側，其餘是往裡面走的巷子（0）。
-static func exit_heading(column: int, columns: int) -> int:
-	if mini(column, columns - 1 - column) > EXIT_EDGE:
-		return 0
-	return -1 if column < columns - 1 - column else 1
-
-
 func _create_prop(spawn: Dictionary) -> Node2D:
 	var resource: Resource = spawn["resource"]
 	var cell: Vector2i = spawn["cell"]
@@ -1547,7 +1540,6 @@ func _create_prop(spawn: Dictionary) -> Node2D:
 		var portal := Portal.new()
 		portal.configure((resource as PortalData).current(), cell)
 		portal.area_id = String(data.id)
-		portal.heading = exit_heading(cell.x, _layout.width)
 		return portal
 	if resource is BreakableData:
 		for problem in (resource as BreakableData).validate():

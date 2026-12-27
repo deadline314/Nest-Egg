@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="LevelData" load_steps=41 format=3]
+[gd_resource type="Resource" script_class="LevelData" load_steps=40 format=3]
 
 [ext_resource type="Script" path="res://data/scripts/level_data.gd" id="1_level_data"]
 [ext_resource type="Resource" path="res://data/throwables/crate_small.tres" id="2_crate_small"]
@@ -70,17 +70,6 @@ style = "road"
 
 [sub_resource type="Resource" id="Resource_3"]
 script = ExtResource("5_portal_data")
-id = &"street_market"
-locked_text = "收帳人把路封了。"
-localized_locked_text = Dictionary[String, String]({"en": "The collectors have blocked the road.", "ja": "取り立て屋が道をふさいでいる。"})
-prompt = "{interact} 市集"
-localized_prompts = Dictionary[String, String]({"en": "{interact} Market", "ja": "{interact} 市場"})
-width = 28
-height = 44
-style = "road"
-
-[sub_resource type="Resource" id="Resource_4"]
-script = ExtResource("5_portal_data")
 id = &"street_roof"
 target_level = "res://data/levels/ch1_rooftop.tres"
 target_portal = &"roof_maintenance"
@@ -93,7 +82,7 @@ width = 24
 height = 56
 style = "hidden"
 
-[sub_resource type="Resource" id="Resource_5"]
+[sub_resource type="Resource" id="Resource_4"]
 script = ExtResource("5_portal_data")
 id = &"street_vault"
 target_level = "res://data/levels/ch1_vault.tres"
@@ -107,19 +96,19 @@ width = 24
 height = 56
 style = "hidden"
 
-[sub_resource type="Resource" id="Resource_6"]
+[sub_resource type="Resource" id="Resource_5"]
 script = ExtResource("27_lighting_zone")
 start_tile = 0
 blend_tiles = 12
 profile = ExtResource("28_street_market")
 
-[sub_resource type="Resource" id="Resource_7"]
+[sub_resource type="Resource" id="Resource_6"]
 script = ExtResource("27_lighting_zone")
 start_tile = 172
 blend_tiles = 4
 profile = ExtResource("29_street_market_creature")
 
-[sub_resource type="Resource" id="Resource_8"]
+[sub_resource type="Resource" id="Resource_7"]
 script = ExtResource("27_lighting_zone")
 start_tile = 181
 blend_tiles = 14
@@ -147,7 +136,6 @@ legend = Dictionary[String, Resource]({
 "i": ExtResource("12_med_injector"),
 "j": SubResource("Resource_2"),
 "k": ExtResource("13_collector_gunner"),
-"m": SubResource("Resource_3"),
 "o": ExtResource("14_doc_collection_notice"),
 "q": ExtResource("15_credits_large"),
 "u": ExtResource("16_melee_dagger"),
@@ -156,8 +144,8 @@ legend = Dictionary[String, Resource]({
 "γ": ExtResource("19_ch1_enc_street_blockade"),
 "σ": ExtResource("20_steam_valve"),
 "Ẋ": ExtResource("21_ch1_street_secret_wall"),
-"↟": SubResource("Resource_4"),
-"↠": SubResource("Resource_5"),
+"↟": SubResource("Resource_3"),
+"↠": SubResource("Resource_4"),
 "Ⓕ": ExtResource("22_ch1_street_flyer"),
 "Ⓖ": ExtResource("23_ch1_supper_guard"),
 "Ⓦ": ExtResource("24_ch1_street_worker"),
@@ -170,7 +158,7 @@ persistent_world = true
 show_chapter_card = false
 environment = ExtResource("31_ch1_street")
 layout_path = "res://data/levels/ch1_street_map.json"
-lighting_zones = Array[ExtResource("27_lighting_zone")]([SubResource("Resource_6"), SubResource("Resource_7"), SubResource("Resource_8")])
+lighting_zones = Array[ExtResource("27_lighting_zone")]([SubResource("Resource_5"), SubResource("Resource_6"), SubResource("Resource_7")])
 durable_channel_results = true
 channel_cleared_flags = Dictionary[StringName, StringName]({&"arena_street_blockade": &"ch1_street_route_open"})
 story_triggers = PackedStringArray("ch1_b_street_chatter", "ch1_g06_lamp", "ch1_o_blocked", "ch1_g06_tip_slide", "ch1_g06_tip_blade", "ch1_g06_tip_collector", "ch1_g06_clear")

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://lusaheq274e0"
-path="res://.godot/imported/exit_sign_side_paint.png-cbcca29c842760256011591e70879fe6.ctex"
+uid="uid://cfouc54vmpoqj"
+path="res://.godot/imported/door_parts__siding_leaf_n.png-9104279736f852b4f9133762f1c95bbe.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/environment/fixtures/exit_sign_side_paint.png"
-dest_files=["res://.godot/imported/exit_sign_side_paint.png-cbcca29c842760256011591e70879fe6.ctex"]
+source_file="res://art/environment/scene_props/door_parts/door_parts__siding_leaf_n.png"
+dest_files=["res://.godot/imported/door_parts__siding_leaf_n.png-9104279736f852b4f9133762f1c95bbe.ctex"]
 
 [params]
 
@@ -36,5 +36,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit=275
 detect_3d/compress_to=1

@@ -24,7 +24,7 @@ const MECHANISM_PARTS := {
 	MechanismData.Kind.GATE: [&"gate_rail", &"gate_rail_plain", &"gate_sill", &"gate_sill_plain", &"gate_latch_bar", &"gate_latch_bracket", &"gate_latch_keeper"],
 }
 ## 鎖住的門：橫閂、托架，劇情還沒到時的封條。
-const DOOR_PARTS: Array[StringName] = [&"door_bar", &"door_bar_bracket", &"door_seal"]
+const DOOR_PARTS: Array[StringName] = [&"door_bar", &"door_bar_bracket"]
 const RUBBLE_LIFETIME := 0.65
 
 static var _cache: Dictionary = {}
