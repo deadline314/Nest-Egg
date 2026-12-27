@@ -244,7 +244,8 @@ class ChapterOneLayoutTests(unittest.TestCase):
             for spawn in old['areas'][name]['spawns']:
                 x, y = spawn['old_cell']
                 nx, ny = area.legacy_layout['cells'].get(f'{x},{y}', [x, y + 32])
-                if spawn['id'].startswith('ch1_arena_'):
+                # 封住的市集路口不再是一扇永遠打不開的出入口（BG-165）
+                if spawn['id'].startswith('ch1_arena_') or spawn['id'] == 'street_market':
                     self.assertNotIn(spawn['glyph'], ''.join(area.grid.rows()))
                 else:
                     # 街道的暗牆改用 Ẋ（X 是倉庫深處的牆，兩區共用字元對照時會被當成同一件；BG-124）
