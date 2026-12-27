@@ -688,6 +688,10 @@ func _tick_timers(delta: float) -> void:
 
 ## 跟著人走時的速度上限（像素／秒），帶路的場景每格重設；鍵盤只有跑和停，不這樣就只能一直點按。
 var pace_limit := INF
+## 腳下是濕的斜坡：帶著她往下滑的速度，正的往右；每一格由那個地方重新給，沒給就不滑（待看 103）。
+var slide_speed := 0.0
+var is_sliding := false
+const SLIDE_STEER := 45.0
 
 
 func _process_normal(delta: float) -> void:
@@ -698,7 +702,8 @@ func _process_normal(delta: float) -> void:
 	_update_blocking()
 	var was_crouching := is_crouching
 	var cramped := _is_cramped()
-	is_crouching = on_floor and (down or cramped) and not is_blocking
+	is_sliding = slide_speed != 0.0 and on_floor
+	is_crouching = on_floor and (down or cramped or is_sliding) and not is_blocking
 	_fit_body(is_crouching or cramped)
 	if was_crouching != is_crouching:
 		_update_hurtbox_shape()
@@ -716,6 +721,9 @@ func _process_normal(delta: float) -> void:
 		target_speed *= guard_stats.block_speed_multiplier() * float(melee.guard_move().get("move", 1.0))
 	if not (is_crouching and on_floor):
 		target_speed += wind
+	if is_sliding:
+		target_speed = slide_speed + input_x * SLIDE_STEER
+	slide_speed = 0.0
 	var accel: float
 	if absf(target_speed) > 1.0:
 		accel = tuning.ground_acceleration if on_floor else tuning.air_acceleration

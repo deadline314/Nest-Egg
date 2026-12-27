@@ -2849,8 +2849,8 @@ func _test_midground_and_haze() -> void:
 	stairs.layout = LevelBuilder.parse(load("res://data/levels/ch5_basement_stair.tres") as LevelData)
 	var seams := 0
 	var steps_met := 0
-	for row: int in [20, 28]:
-		stairs._build_band(100, 165, row * 16.0, 16.0, Color.WHITE)
+	for row: int in [18, 24]:
+		stairs._build_band(58, 80, row * 16.0, 16.0, Color.WHITE)
 		for i in range(3, stairs._points.size() - 3, 6):
 			if not is_equal_approx(stairs._points[i].x, stairs._points[i + 3].x):
 				continue
@@ -2861,6 +2861,18 @@ func _test_midground_and_haze() -> void:
 			for y in range(int(higher) - 70, int(higher), 7):
 				seams += int(absf(_fog_at(stairs, i, y) - _fog_at(stairs, i + 3, y)) > 0.02)
 	check(steps_met > 5 and seams == 0, "ground mist on stairs has no upright edges (%d steps, %d seams)" % [steps_met, seams])
+	# 站在長斜坡中間：上坡那一端找不到地面，霧在那裡要淡到沒有，不是切成一條直邊。
+	var hills := 0
+	var cut := 0
+	for slope in stairs.layout.slopes:
+		if absf(slope.w - slope.y) < 128.0:
+			continue
+		var first := int(slope.x / 16.0) - 4
+		stairs._build_band(first, int(slope.z / 16.0) + 4, (slope.y + slope.w) * 0.5, 16.0, Color.WHITE)
+		if not stairs._points.is_empty() and stairs._points[0].x > first * 16.0:
+			hills += 1
+			cut += int(stairs._colors[1].a > 0.01)
+	check(hills > 0 and cut == 0, "ground mist fades out up a long slope (%d slopes, %d cut off)" % [hills, cut])
 	stairs.free()
 	# 鏡頭左緣剛過格線、兩邊地面高度不同時，會剩下不到 0.1 像素寬的色帶，引擎切不出三角形。
 	# 霧層要略過這一條；沒略過時輸出會多一行「Invalid polygon data」，測試腳本把它算成失敗。

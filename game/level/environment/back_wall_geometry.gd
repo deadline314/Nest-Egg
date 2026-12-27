@@ -91,6 +91,12 @@ func setup(layout: LevelLayout, seed_value: int, theme: EnvironmentTheme) -> voi
 		deep[col] = maxf(ground[col], _lowest_open_bottom(layout, col * PANEL_TILES, mini((col + 1) * PANEL_TILES, layout.width)))
 		facade_top[col] = ground[col] - rng.randf_range(4.0, 9.0) * tile if starts[col] == 1 or col == 0 else facade_top[col - 1]
 		facade_top[col] = minf(facade_top[col], ground[col] - 2.0 * tile)
+	# 地面有高低、底下另外補牆（below）的樓：樓層照最高的那一段地面排平，不跟著坡一格一格錯開。
+	var base := {}
+	for col in columns:
+		var house := theme.building_at(col * PANEL_TILES) if theme != null else null
+		if house != null and house.below >= 0 and outdoor[col] == 1:
+			base[house] = minf(base.get(house, INF), ground[col])
 	for col in columns:
 		var zone := theme.zone_at(col * PANEL_TILES) if theme != null else null
 		var left := col * panel
@@ -113,7 +119,8 @@ func setup(layout: LevelLayout, seed_value: int, theme: EnvironmentTheme) -> voi
 			if facade.open_air:
 				facade_top[col] = deep[col]   # 什麼都不畫，連預設的店面也不畫
 				continue
-			var y := ground[col] - facade.ground_height
+			var foot: float = base.get(building, ground[col])
+			var y := foot - facade.ground_height
 			var parts: Array[Dictionary] = []
 			parts.append({"rect": Rect2(left, y, panel, facade.ground_height), "path": FacadeData.pick(facade.ground, building.ground[at] if building != null else key + spread)})
 			if building != null:
@@ -137,7 +144,7 @@ func setup(layout: LevelLayout, seed_value: int, theme: EnvironmentTheme) -> voi
 				facade_top[col] = y
 			# 地面以下還有看得到的空間（屋頂的裂縫、下一層、平台底下）：同一棟樓往下多蓋幾層標準樓層，
 			# 從縫裡看到的是這棟樓的牆，不是遠景。實心地形會蓋住多畫的部分。
-			var below := ground[col]
+			var below := foot
 			var lower_floor := 0
 			var lower_height := facade.below_height if facade.below_height > 0.0 else facade.body_height
 			while below < deep[col] - 0.5:

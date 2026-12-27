@@ -144,8 +144,10 @@ func _lie(x: float, floor_y: float) -> float:
 	return minf(floor_y, layout.slope_height(x, floor_y)) if layout != null else floor_y
 
 
-## 這一段的霧到這裡要淡掉：隔壁往下掉很多，或是一道比霧矮的牆。
+## 這一段的霧到這裡要淡掉：隔壁往下掉很多、是一道比霧矮的牆，或斜坡還在往上走（比找地面的高度高，找不到）。
 func _thins_out(world_x: float, floor_y: float, from_y: float) -> bool:
+	if layout != null and layout.slope_height(world_x, floor_y) != INF:
+		return true
 	var rise := floor_y - _floor_at(world_x, from_y)
 	return _drops_off(world_x, floor_y, from_y) or (rise > LOW_STEP and rise < BAND_HEIGHT)
 
