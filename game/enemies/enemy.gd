@@ -2391,15 +2391,19 @@ func _projectile_speed_multiplier() -> float:
 	return GameState.difficulty.enemy_projectile_speed_multiplier
 
 
+func _kick_back(look: Dictionary) -> void:
+	_rig_input.recoil = maxf(1.0, float(look.get("kick", 1.0)))
+	_rig_input.recoil_rise = float(look.get("rise", 0.0))
+	_rig_input.recoil_strain = float(look.get("strain", 0.0))
+
+
 ## flash：槍口閃光的強度；連射很快的敵人（重裝機槍手）用小一點，閃光才不會疊成一團白（NE-470）。
 func _shoot(spec: ProjectileSpec, direction: Vector2, origin := Vector2.INF, flash := 1.0) -> void:
 	if spec == null:
 		return
 	var from := _muzzle() if origin == Vector2.INF else origin
 	var look := GunFx.look_for(spec)
-	_rig_input.recoil = maxf(1.0, float(look.get("kick", 1.0)))
-	_rig_input.recoil_rise = float(look.get("rise", 0.0))
-	_rig_input.recoil_strain = float(look.get("strain", 0.0))
+	_kick_back.call_deferred(look)  # 下一格槍才往後頂：子彈和火先從瞄準時的槍口出去，不會看起來從槍下面冒出來
 	if creature != null:
 		creature.kick()
 	if ProjectilePool.spawn(spec, from, direction, Combat.Team.ENEMY, _projectile_speed_multiplier()) != null:

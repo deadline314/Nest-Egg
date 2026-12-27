@@ -1471,6 +1471,11 @@ func drawn_muzzle() -> Vector2:
 	return _render_previous_muzzle.lerp(current, Engine.get_physics_interpolation_fraction())
 
 
+## 槍一格之內舉到定位：畫面上的槍口也從新的位置開始。
+func gun_raised() -> void:
+	_render_previous_muzzle = muzzle_position()
+
+
 ## Skip the presentation trail when gameplay relocates the player instantly.
 func teleport_to(destination: Vector2) -> void:
 	global_position = destination

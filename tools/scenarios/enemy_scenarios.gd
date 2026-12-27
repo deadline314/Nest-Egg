@@ -160,6 +160,8 @@ const SCENARIOS := {
 	"gun_balance": "res://tools/scenarios/gun_balance_scenario.gd",
 	"hit_spots": "res://tools/scenarios/hit_spots_scenario.gd",
 	"gun_walk": "res://tools/scenarios/gun_walk_scenario.gd",
+	"wound": "res://tools/scenarios/wound_scenario.gd",
+	"muzzle_gap": "res://tools/scenarios/muzzle_gap_scenario.gd",
 	"wall_shadow_walk": "res://tools/scenarios/wall_shadow_walk_scenario.gd",
 	"gun_moves": "res://tools/scenarios/gun_moves_scenario.gd",
 	"heavy_shot_compare": "res://tools/scenarios/heavy_shot_compare_scenario.gd",

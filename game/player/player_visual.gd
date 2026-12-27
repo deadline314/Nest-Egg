@@ -474,6 +474,7 @@ func reload_dip() -> float:
 
 func firing_muzzle() -> Vector2:
 	if rig != null and rig.is_valid() and not rig.weapon_def().is_empty() and player.aim_dir.is_finite() and not player.is_reloading():
+		var stowed := rig.animator.readiness.calm > 0.0 or _input.gun_lower > 0.0
 		_sync_aim_pose(player.aim_dir)
 		# Publish the aimed muzzle before the first shot after releasing guard.
 		_input.gun_lower = 0.0
@@ -484,6 +485,9 @@ func firing_muzzle() -> Vector2:
 			# 近戰接開槍（NE-237）：招式姿勢還在淡出時手臂不歸瞄準管，第一發會打在沒舉起來的槍上。
 			rig.animator.drop_action()
 		rig.refresh_weapon_aim(_input)
+		if stowed:  # 槍這一格才舉起來：不從收著的位置內插過來，不然第一格只看得到火和煙、看不到槍（NE-699）
+			rig.reset_physics_interpolation()
+			player.gun_raised()
 	return muzzle_global()
 
 

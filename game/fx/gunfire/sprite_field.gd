@@ -4,6 +4,8 @@ extends Node2D
 ## 不生成節點、不逐格配置。與 ParticleField 的分工：那邊是大量的柔光小點，這邊是數量少、有形狀的貼圖。
 ## 每一格至少會被畫出一次：剛生成的那一格不扣時間，掉格時也看得到槍口火焰。
 
+## 槍口火的根部往槍管裡退幾像素：槍口最外面那一圈是黑的，剛好停在邊上會像隔著一條縫（NE-699）。
+const FLAME_ROOT := 2.6
 const BOUNCE := 0.34
 const SLIDE := 0.45
 ## 落地後慢到這個速度就停住。
@@ -207,8 +209,10 @@ func _draw() -> void:
 			continue
 		var size := _size0[i].lerp(_size1[i], 1.0 - (1.0 - age) * (1.0 - age))
 		var index := _index[i]
+		var root := 0.0
 		if _follow[i].is_valid():
 			_pos[i] = _follow[i].call()
+			root = FLAME_ROOT
 		var upright := size.y >= 0.0
 		var at := _pos[i]
 		var puff := _grounded[i] == 1 and _floor[i] < INF
@@ -216,7 +220,7 @@ func _draw() -> void:
 			at.y = minf(at.y, _floor[i] - size.x * (PUFF_BOTTOM + PUFF_TILT * absf(sin(_rot[i]))))
 		draw_set_transform(at, _rot[i], Vector2(1.0, 1.0 if upright else -1.0))
 		size.y = absf(size.y)
-		var corner := -GunfireAtlas.anchor(index) * size
+		var corner := -GunfireAtlas.anchor(index) * size - Vector2(root, 0.0)
 		if _grounded[i] == 1 and not puff:
 			corner.y = -size.y if upright else 0.0
 		draw_texture_rect_region(_texture, Rect2(corner, size), GunfireAtlas.region(index), color)
