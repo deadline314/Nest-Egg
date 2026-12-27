@@ -5,6 +5,7 @@ extends Enemy
 ## 察覺（NE-470）：要先看到玩家才會開砲（蒸汽、射暗的燈、誘餌收音機、牆都算數）；看到之後的幾秒內，
 ##       玩家躲到掩體後面牠還是會越過掩體拋過去，逼玩家換位置。沒看過玩家就不開砲，也不會後退。
 
+const LOWERING := 0.3
 const RETREAT_TIME := 0.7
 ## 看到玩家之後記得多久（秒）：這段時間內玩家躲到掩體後也照樣拋射。
 const AWARE_TIME := 4.0
@@ -14,6 +15,7 @@ const SIGHT_HEIGHT := 200.0
 var _landing := Vector2.ZERO
 ## 落點正下方的地面：玩家在空中時預警也要畫在地上。
 var _landing_floor := Vector2.ZERO
+var _raised_left := 0.0  ## 開完砲發射器還要舉多久（秒），最後 LOWERING 秒慢慢放下
 var _marker_left := 0.0
 var _cooldown := 0.8
 var _aware_left := 0.0
@@ -38,14 +40,16 @@ func _on_hit(info: DamageInfo) -> void:
 
 func _physics_process(delta: float) -> void:
 	_marker_left = maxf(0.0, _marker_left - delta)
+	_raised_left = maxf(0.0, _raised_left - delta)
 	super._physics_process(delta)
 
 
-## 開砲前把發射器往上舉成拋射角度。
+## 開砲前把發射器往上舉成拋射角度；開完砲還舉著一下再放下來，火和榴彈才是從槍口出去的。
 func _rig_aim() -> Vector2:
+	var raised := Vector2(facing * 0.6, -0.8).normalized()
 	if fsm.is_in(&"aim"):
-		return Vector2(facing * 0.6, -0.8).normalized()
-	return Vector2(facing, 0.15).normalized()
+		return raised
+	return Vector2(facing, 0.15).normalized().slerp(raised, smoothstep(0.0, LOWERING, _raised_left))
 
 
 func _min_range() -> float:
@@ -112,7 +116,10 @@ func _fire_lob() -> void:
 	var launch := Vector2(offset.x / flight, (offset.y - 0.5 * spec.gravity * flight * flight) / flight)
 	ProjectilePool.spawn(spec, origin, launch, Combat.Team.ENEMY, launch.length() / maxf(1.0, spec.speed))
 	_rig_input.recoil = 1.0
+	_raised_left = LOWERING + 0.2
 	Fx.flash_light(origin, Palette.WARNING, 50.0, 1.2, 0.1)
+	var barrel := rig.weapon_root().global_transform.x if rig != null and rig.weapon_root() != null else launch  # 火順著槍管噴，榴彈才是往上拋
+	GunFx.fire(GunFx.look_for(spec), origin, barrel.normalized(), spec.color, ENEMY_FLASH, -1.0, -1, _muzzle)
 	Fx.dust(global_position, 3, 30.0)
 	Sfx.play(&"shot_cannon", -12.0)
 

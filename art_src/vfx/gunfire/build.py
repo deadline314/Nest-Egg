@@ -226,15 +226,15 @@ BURSTS = {
     "flash_rifle": {"jet": 0.62, "spread": 0.2, "sides": [(1.12, 0.5, 0.27), (0.7, 0.26, 0.16)], "count": 8, "tones": "fire", "size": (104, 104), "calm": 0.6, "rags": 3, "sure": True},
     # The smg: one short jet that leans another way every shot.
     "flash_small": {"jet": 0.9, "spread": 0.22, "sides": [(0.95, 0.34, 0.2)], "count": 8, "tones": "fire", "size": (96, 80), "lean": 0.42, "rags": 2},
-    "flash_shotgun": {"jet": 0.94, "spread": 0.3, "sides": [(0.5, 0.7, 0.16)], "count": 6},
-    # The shotgun's three muzzles (NE-641) are cut in flat steps like the rolling fire: name them with "tones".
+    "flash_shotgun": {"jet": 0.94, "spread": 0.3, "sides": [(0.5, 0.7, 0.16)], "count": 6, "tones": "fire", "rags": 3},
+    # The shotgun's three muzzles (NE-641).
     "flash_breath": {"jet": 0.72, "spread": 0.5, "sides": [(0.62, 0.7, 0.24), (1.1, 0.42, 0.2)], "count": 5, "tones": "fire"},
     "flash_choke": {"jet": 0.97, "spread": 0.1, "sides": [(0.13, 0.5, 0.05)], "count": 5, "tones": "fire", "size": (208, 48), "calm": 0.32},
     "flash_arc": {"jet": 0.62, "spread": 0.2, "sides": [(0.42, 0.55, 0.1)], "count": 5, "tones": "cold"},
     # The pistol: a short round ball with a few torn tongues.
     "flash_pistol": {"jet": 0.92, "spread": 0.5, "sides": [(0.8, 0.62, 0.3), (1.4, 0.4, 0.26)], "count": 6, "tones": "fire", "size": (96, 88), "rags": 2},
     # The railgun: a thin torn arc of gas along the barrel and two short vents, no star at the muzzle (it read as an arrowhead).
-    "flash_rail": {"jet": 0.98, "spread": 0.07, "sides": [(1.25, 0.2, 0.12), (0.2, 0.5, 0.05)], "count": 5, "tones": "cold", "size": (208, 64), "calm": 0.4},
+    "flash_rail": {"jet": 0.98, "spread": 0.07, "sides": [(1.25, 0.2, 0.12), (0.2, 0.5, 0.05)], "count": 5, "tones": "rail", "size": (208, 64), "calm": 0.4},
     # Not a muzzle: metal struck so hard that it glows, torn to all sides.
     "hot_spot": {"jet": 1.0, "spread": 0.3, "sides": [(0.95, 0.95, 0.24), (2.35, 0.7, 0.28)], "count": 4, "tones": "hot", "size": (72, 72), "rags": 1, "centre": True, "sure": True, "calm": 0.8},
 }
@@ -242,12 +242,13 @@ BURSTS = {
 TONES = {
     "fire": ((0.05, (0.33, 0.06, 0.03)), (0.15, (0.80, 0.21, 0.05)), (0.32, (1.0, 0.48, 0.11)), (0.56, (1.0, 0.80, 0.42))),
     "hot": ((0.05, (0.62, 0.13, 0.03)), (0.16, (1.0, 0.45, 0.10)), (0.34, (1.0, 0.86, 0.62))),
+    "rail": ((0.05, (0.33, 0.06, 0.03)), (0.14, (0.86, 0.27, 0.06)), (0.28, (1.0, 0.58, 0.17)), (0.50, (1.0, 0.84, 0.50)), (0.72, (0.62, 0.80, 1.0))),
     "cold": ((0.05, (0.30, 0.08, 0.05)), (0.14, (0.86, 0.34, 0.12)), (0.30, (0.62, 0.74, 0.92)), (0.55, (0.88, 0.95, 1.0))),
 }
 
 
 def burst(name: str, seed: int) -> tuple[Image.Image, tuple[float, float]]:
-    """One muzzle flash: burning gas, white where it is densest, pale yellow around, only a breath of orange at the torn rim.
+    """One muzzle flash: burning gas cut in flat steps (TONES), brightest where it is densest.
     A forward jet and a few side jets of random length, so that no two shots look alike. The anchor is the middle of the muzzle."""
     spec = BURSTS[name]
     rng = np.random.default_rng(seed)
@@ -277,23 +278,15 @@ def burst(name: str, seed: int) -> tuple[Image.Image, tuple[float, float]]:
     grain = noise(w * ss, h * ss, 5, 3, seed * 7 + 5)
     density = density + (grain - 0.55) * 0.5 * smooth(r, 0.05, 0.5) * smooth(density, -0.12, 0.05)
     heat = np.clip(density, 0, 1)
-    if "tones" in spec:
-        heat *= np.clip((x * w - 6) / 3, 0, 1) * edge_fade(heat.shape, 14)
-        blobs, count = ndimage.label(heat > 0.05)  # keep the flame and the few big torn pieces; the rest would be specks
-        sizes = ndimage.sum_labels(np.ones_like(heat), blobs, np.arange(count + 1))
-        heat *= np.isin(blobs, [k for k in np.argsort(-sizes[1:])[:spec.get("rags", 5)] + 1 if sizes[k] > 260])
-        rgb = np.zeros((*heat.shape, 3), np.float32)
-        for start, colour in TONES[spec["tones"]]:
-            step = smooth(heat, start, start + 0.02)[..., None]
-            rgb = rgb * (1 - step) + np.array(colour) * step
-        return shrink(premultiplied(rgb, smooth(heat, 0.05, 0.07) * 0.9), (w, h)), (ax, 0.5)
+    heat *= np.clip((x * w - 6) / 3, 0, 1) * edge_fade(heat.shape, 14)
+    blobs, count = ndimage.label(heat > 0.05)  # keep the flame and the few big torn pieces; the rest would be specks
+    sizes = ndimage.sum_labels(np.ones_like(heat), blobs, np.arange(count + 1))
+    heat *= np.isin(blobs, [k for k in np.argsort(-sizes[1:])[:spec.get("rags", 5)] + 1 if sizes[k] > 260])
     rgb = np.zeros((*heat.shape, 3), np.float32)
-    for lo, hi, colour in ((0.0, 0.2, (0.42, 0.13, 0.03)), (0.1, 0.42, (0.46, 0.4, 0.17)), (0.3, 0.72, (0.16, 0.46, 0.7))):
-        rgb += smooth(heat, lo, hi)[..., None] * np.array(colour)
-    rgb = np.clip(rgb, 0, 1) * smooth(heat, 0.0, 0.2)[..., None]
-    rgb *= (np.clip((x * w - 6) / 3, 0, 1) * edge_fade(heat.shape, 14))[..., None]
-    light = rgb.max(axis=2)
-    return shrink(premultiplied(rgb, light * 0.4), (w, h)), (ax, 0.5)
+    for start, colour in TONES[spec["tones"]]:
+        step = smooth(heat, start, start + 0.02)[..., None]
+        rgb = rgb * (1 - step) + np.array(colour) * step
+    return shrink(premultiplied(rgb, smooth(heat, 0.05, 0.07) * 0.9), (w, h)), (ax, 0.5)
 
 
 def cut_cloud(image: Image.Image, cut: dict, scale: float) -> tuple[Image.Image, Image.Image]:
