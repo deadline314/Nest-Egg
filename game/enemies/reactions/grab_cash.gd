@@ -3,12 +3,12 @@ extends PartReaction
 ## 由 spill_cash 叫起來。設定：pose（動作名稱的前綴）、cash（掉在地上的那幾堆）、fetch（去不去撿）。
 
 const GLANCE_SECONDS := 0.7
-const GRAB_SECONDS := 0.9
+const GRAB_SECONDS := 1.15
 const GRAB_AT := 0.5
 const RUN := 92.0
 const GIVE_UP := 2.4
-## 彎腰時手落在腳前方幾像素；停下來的誤差。
-const HAND_AHEAD := 12.0
+## 跪下時手落在腳前方幾像素；停下來的誤差。
+const HAND_AHEAD := 15.0
 const STOP_SLACK := 3.0
 const BACK_OFF := 45.0
 
