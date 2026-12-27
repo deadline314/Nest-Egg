@@ -148,6 +148,8 @@ static func leave_traces(level: Level) -> void:
 		StreetCrash.install(level, loaded["crash"])
 	if loaded.has("pump"):
 		PumpSump.install(level, loaded["pump"])
+	if loaded.has("skywalk"):
+		SkyWalk.install(level, loaded["skywalk"])
 	if loaded.has("flood") and seen(level.data.id) and not level.has_node(^"FilmFlood"):
 		var flood := FilmFlood.create(loaded["flood"])
 		level.add_child(flood)
@@ -263,6 +265,10 @@ static func problem_in(raw: Variant) -> String:
 			return wrong
 	if raw.has("pump"):
 		var wrong := PumpSump.problem_in(raw["pump"])
+		if wrong != "":
+			return wrong
+	if raw.has("skywalk"):
+		var wrong := SkyWalk.problem_in(raw["skywalk"])
 		if wrong != "":
 			return wrong
 	if raw.has("lift"):
@@ -381,6 +387,8 @@ func _ready() -> void:
 		_crash = StreetCrash.install(_level, spec["crash"])
 	if spec.has("pump"):
 		_pump = PumpSump.install(_level, spec["pump"])
+	if spec.has("skywalk"):
+		SkyWalk.install(_level, spec["skywalk"])
 	if spec.has("lift"):
 		_lift = FilmLift.attach(_level, spec["lift"], _level.portal(StringName(spec["portal"])))
 	for track: String in TRACKS:

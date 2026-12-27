@@ -813,6 +813,8 @@ func _spawn_static_entities() -> void:
 		checkpoint.travel_requested.connect(_on_phone_travel)
 		checkpoint.modulate = _fixture_tint()
 		_entities.add_child(checkpoint)
+		if data.load_layout_value("fixture_tint") != null:
+			checkpoint.catch_sun()
 	for pos in _layout.health_pickups:
 		var key := "health@%d,%d" % [int(pos.x), int(pos.y)]
 		if _area.get("consumed", {}).has(key):

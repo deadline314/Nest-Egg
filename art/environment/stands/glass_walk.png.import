@@ -2,27 +2,26 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dnysugfj46oal"
-path.bptc="res://.godot/imported/960_213_n.webp-977afe57e24974869b79f0600e9733d3.bptc.ctex"
+uid="uid://2r46knhaqaw1"
+path="res://.godot/imported/glass_walk.png-93215da30e7fb0a72d31340050d6e4ae.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/environment/walls/ch3_glass_edge/960_213_n.webp"
-dest_files=["res://.godot/imported/960_213_n.webp-977afe57e24974869b79f0600e9733d3.bptc.ctex"]
+source_file="res://art/environment/stands/glass_walk.png"
+dest_files=["res://.godot/imported/glass_walk.png-93215da30e7fb0a72d31340050d6e4ae.ctex"]
 
 [params]
 
-compress/mode=2
-compress/high_quality=true
+compress/mode=0
+compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=1
+compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=false
 mipmaps/limit=-1

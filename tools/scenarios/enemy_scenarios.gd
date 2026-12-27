@@ -177,6 +177,7 @@ const SCENARIOS := {
 	"field_fights": "res://tools/scenarios/field_fights_scenario.gd",
 	"live_sump": "res://tools/scenarios/live_sump_scenario.gd",
 	"factory_arms": "res://tools/scenarios/factory_arms_scenario.gd",
+	"glass_edge_walk": "res://tools/scenarios/glass_edge_walk_scenario.gd",
 	"boss_fights": "res://tools/scenarios/boss_fights_scenario.gd",
 	"broken_legs": "res://tools/scenarios/broken_legs_scenario.gd",
 	"body_light": "res://tools/scenarios/body_light_scenario.gd",

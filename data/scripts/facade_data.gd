@@ -29,6 +29,8 @@ const CAP_HEIGHT := 8.0
 @export var cap_height := CAP_HEIGHT
 ## 棟與棟之間的矮牆：不是樓、沒有門，故意比主角矮，上面才露得出天際線（一樓要放得下門的檢查不管它）。
 @export var low_wall := false
+## 這一段沒有樓，直接看到天空（玻璃邊緣的吊掛步道）；不用貼圖。
+@export var open_air := false
 ## 隔一條街的樓（BG-124，例如屋頂女兒牆後面）：一樓沉在牆後看不到，只露出上面幾層、照原本的小尺寸。
 ## 不是主角用得到大小的樓（一樓要放得下門的檢查不管它），窗光照一般立面的方式閃，不當成一戶一戶。
 @export var distant := false
@@ -45,6 +47,8 @@ func validate() -> PackedStringArray:
 	var problems := PackedStringArray()
 	if id == &"":
 		problems.append("立面缺少 id")
+	if open_air:
+		return problems
 	if ground.is_empty() or body.is_empty() or cap.is_empty():
 		problems.append("立面 %s 的 ground／body／cap 都至少要有一張" % id)
 	if minf(ground_height, minf(body_height, cap_height)) <= 0.0:

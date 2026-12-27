@@ -74,6 +74,24 @@
 			"look": "sunlit_glass"
 		},
 		{
+			"level": "res://data/levels/ch3_glass_edge.tres",
+			"cell": [57, 19],
+			"look": "sunlit_glass",
+			"spot": {"zh": "第一座橋墩", "ja": "一つ目の橋脚", "en": "first pier"}
+		},
+		{
+			"level": "res://data/levels/ch3_glass_edge.tres",
+			"cell": [78, 19],
+			"look": "sunlit_glass",
+			"spot": {"zh": "第二座橋墩", "ja": "二つ目の橋脚", "en": "second pier"}
+		},
+		{
+			"level": "res://data/levels/ch3_glass_edge.tres",
+			"cell": [101, 19],
+			"look": "sunlit_glass",
+			"spot": {"zh": "步道另一頭", "ja": "歩道の反対側", "en": "far end of the walkway"}
+		},
+		{
 			"level": "res://data/levels/ch3_mezzanine.tres",
 			"cell": [22, 35],
 			"look": "plaza_triple"

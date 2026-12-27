@@ -240,7 +240,8 @@
    "hold": "posts",
    "rise": 26
   },
-  "roof_edge": {
+  "glass_walk": {"name": "玻璃橋面", "cut": [12, 24, 12], "height": 12, "hold": "hang", "rise": 2},
+    "roof_edge": {
    "name": "屋頂",
    "cut": [
     4,

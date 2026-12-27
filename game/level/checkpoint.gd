@@ -15,6 +15,7 @@ signal said(text: String)
 signal travel_requested(place: Dictionary)
 
 ## 互動範圍（玩家腳底往上），與提示文字出現的範圍一致。
+const SUN_RIM := preload("res://game/level/environment/sun_rim.gdshader")
 const REACH := Vector2(52.0, 48.0)
 const PROMPT_FIRST := "{interact} 撥號備份"
 const PROMPT_AGAIN := "{interact} 再撥一次（補滿彈藥）"
@@ -105,6 +106,8 @@ var _confirm_t := -1.0
 var _confirm_len := CONFIRM_FIRST
 ## 亭子字幕剩下的秒數（0＝顯示平常的撥號提示）。
 var _caption_left := 0.0
+## 走近就自動備份，不用停下來撥號（NE-708，掉下去就死的地方）。
+var on_the_way := false
 
 
 func _ready() -> void:
@@ -271,6 +274,8 @@ func caption_text() -> String:
 
 
 func _physics_process(_delta: float) -> void:
+	if on_the_way and not activated and interaction_available():
+		_complete_call(_player_ref.get_ref() as Player)
 	# Use the same interaction tick as dropping objects, so one press has one target.
 	if Input.is_action_just_pressed(&"interact") and can_dial():
 		start_call(_player_ref.get_ref() as Player if _player_ref != null else null)
@@ -505,6 +510,13 @@ func _build_picture() -> void:
 	roof.width = 24.0
 	roof.position.y = -float(_look["height"])
 	add_child(roof)
+
+
+## 夕陽從左上方照過來的亮邊（NE-708）：這一關的光夠斜才有。
+func catch_sun() -> void:
+	var rim := ShaderMaterial.new()
+	rim.shader = SUN_RIM
+	_picture("booth").material = rim
 
 
 func _picture(piece: String) -> Sprite2D:

@@ -182,7 +182,36 @@ def roof_edge(size: tuple[int, int]) -> Image.Image:
     return cut(keyed("balcony"), (60, DECK, 60 + size[0] / PX * 9, DECK + 66), size[0] / PX, size[1] / PX)
 
 
-CUTTERS = {"steel_stair": stair_tile(32), "steel_landing": stair_tile(16), "roof_edge": roof_edge, "freezer": freezer, "rice_sacks": rice_sacks, "bike_shed": bike_shed, "wood_floor": wood_floor, "hoist_beam": hoist_beam, "range_hood": range_hood,
+def glass_walk(size: tuple[int, int]) -> Image.Image:
+    """吊掛步道的一片玻璃橋面（NE-708）：兩端是扯斷的鋼樑和裂開的玻璃，中間是厚玻璃配橫樑；最上面一條受光的亮邊看得出能踩。"""
+    sheet = Image.new("RGBA", size)
+    draw = ImageDraw.Draw(sheet)
+    w, h = size[0] / PX, size[1] / PX
+    glass, glass_deep, edge, steel, steel_lit = (126, 168, 178, 150), (58, 92, 106, 176), (255, 226, 186, 255), (64, 70, 78, 255), (150, 146, 140, 255)
+
+    def poly(points, fill, line=0.5):
+        points = [(x * PX, y * PX) for x, y in points]
+        draw.polygon(points, fill=fill)
+        if line:
+            draw.line(points + points[:1], fill=INK + (255,), width=round(line * PX), joint="curve")
+
+    left, right = 2.6, w - 2.8
+    poly([(left + 1.2, 2), (right - 0.4, 2), (right + 1.0, 4.4), (right - 0.8, 6.6), (left - 0.6, 6.6), (left - 1.6, 4.8)], glass)
+    poly([(left - 0.6, 5.0), (right - 0.2, 5.0), (right - 0.8, 6.6), (left - 0.6, 6.6)], glass_deep, 0)
+    for x in np.arange(6.0, w - 4.0, 12.0):   # 玻璃裡斜斜的反光
+        poly([(x, 2.6), (x + 3.0, 2.6), (x + 1.2, 6.2), (x - 1.8, 6.2)], (226, 232, 226, 70), 0)
+    poly([(left - 2.4, 7.0), (right + 2.8, 7.0), (right + 1.4, 8.6), (right + 2.2, 10.4), (left - 1.4, 10.4), (left - 2.8, 9.0)], steel)
+    poly([(left - 1.6, 7.3), (right + 1.8, 7.3), (right + 1.4, 8.2), (left - 1.9, 8.2)], steel_lit, 0)
+    for x in np.arange(left + 2.0, right, 12.0):
+        poly([(x, 6.2), (x + 2.0, 6.2), (x + 2.0, 11.4), (x, 11.4)], steel, 0.4)
+    draw.line([((left + 1.2) * PX, 2 * PX), ((right - 0.4) * PX, 2 * PX)], fill=edge, width=round(1.1 * PX))
+    for x, way in ((left + 0.4, 1), (right - 0.2, -1)):   # 裂口的紋路
+        draw.line([(x * PX, 4.2 * PX), ((x + way * 3.0) * PX, 3.2 * PX), ((x + way * 4.2) * PX, 5.2 * PX)], fill=(236, 240, 236, 190), width=3)
+        draw.line([((x + way * 3.0) * PX, 3.2 * PX), ((x + way * 6.4) * PX, 2.6 * PX)], fill=(236, 240, 236, 150), width=3)
+    return sheet
+
+
+CUTTERS = {"glass_walk": glass_walk, "steel_stair": stair_tile(32), "steel_landing": stair_tile(16), "roof_edge": roof_edge, "freezer": freezer, "rice_sacks": rice_sacks, "bike_shed": bike_shed, "wood_floor": wood_floor, "hoist_beam": hoist_beam, "range_hood": range_hood,
            "ac_two": whole("ac_two", (88, 90, 688, 1026)), "door_canopy": whole("door_canopy", (52, 123, 1295, 483)),
            "switch_box": whole("switch_box", (136, 169, 824, 974)), "retaining_wall": whole("retaining_wall", (12, 415, 890, 817)),
            "balcony": balcony, "escape": escape, "tarp": tarp, "pipe_rack": pipe_rack,

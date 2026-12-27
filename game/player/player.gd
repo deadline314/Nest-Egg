@@ -137,6 +137,10 @@ var guard := 100.0
 var mounted_vehicle: Vehicle
 ## 低於此高度視為掉入深淵（由關卡設定）。
 var fall_limit_y := INF
+## 掉下去就沒命的地方（玻璃邊緣，NE-708）；平常只扣血、回到剛才站的地方。
+var deadly_fall := false
+## 風把人往哪邊推（像素／秒，NE-708）；站著蹲低就吹不動。
+var wind := 0.0
 
 var _visual: PlayerVisual
 ## 自己那盞光調整到目標能量的速度（每秒）。
@@ -710,6 +714,8 @@ func _process_normal(delta: float) -> void:
 		target_speed *= tuning.crouch_speed_multiplier
 	elif is_blocking:
 		target_speed *= guard_stats.block_speed_multiplier() * float(melee.guard_move().get("move", 1.0))
+	if not (is_crouching and on_floor):
+		target_speed += wind
 	var accel: float
 	if absf(target_speed) > 1.0:
 		accel = tuning.ground_acceleration if on_floor else tuning.air_acceleration
@@ -1476,6 +1482,9 @@ func _handle_pit() -> void:
 	var info := DamageInfo.create(tuning.pit_damage, Combat.Team.ENEMY, &"pit")
 	info.ignore_invulnerability = true
 	info.origin = global_position
+	if deadly_fall:
+		health.kill(info)
+		return
 	health.take_damage(info)
 	if state != State.DEAD:
 		teleport_to(_last_safe_position)

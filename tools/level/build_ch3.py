@@ -460,9 +460,27 @@ def build_gate_hall():
     return a
 
 
+# 玻璃邊緣中段的吊掛步道（NE-708）：第 40～99 欄底下是雲，掉下去就死。後面的門都往右移這麼多欄。
+WALK = 60
+SKYWALK_PIERS = ((56, 61), (77, 82))
+# 每一片玻璃橋面 (起、迄、列)：第一段沒有風，第二段頂著風走，第三段風向會換。
+SKYWALK_DECKS = ((43, 46, 20), (50, 52, 20), (65, 67, 19), (71, 73, 20), (86, 88, 19), (92, 95, 20))
+
+
+def _skywalk(a):
+    """玻璃帷幕樓之間的吊掛步道：兩座橋墩、三段斷掉的玻璃橋面，鋼索吊在橋墩的桅杆上。每段兩頭都有電話亭，走近就自動備份。"""
+    a.grid.fill(40, 39 + WALK, 20, 23, '.')
+    for x0, x1 in SKYWALK_PIERS:
+        a.grid.fill(x0, x1, 20, 23, '#')
+    for x0, x1, y in SKYWALK_DECKS:
+        a.platform(x0, x1, y, 'glass_walk', '吊在桅杆上的玻璃橋面，中間斷了幾片')
+    for x in (57, 78, 41 + WALK):
+        a.stand(x, 'C')
+
+
 def build_glass_edge():
     """S1 玻璃邊緣：第一次看見陽光（C13）、地上的光斑、觀景框的白傘遠景（C14）、住宅內區的門（關著）、展示接待與候梯迴廊。"""
-    a = Area('glass_edge', '玻璃邊緣', 72, 20)
+    a = Area('glass_edge', '玻璃邊緣', 72 + WALK, 20)
     a.stand(3, 'Ⅸ')
     a.stand(6, 'P')
     a.stand(12, 'C')
@@ -472,12 +490,13 @@ def build_glass_edge():
     a.prop('sunlit_district__viewing_frame', 29, dx=12)     # 觀景框（BG-45）
     a.prop('sunlit_district__street_tree_planter', 24)
     a.prop('sunlit_district__flower_planters', 36)
-    a.stand(44, 'ⅳ')
-    a.prop('sunlit_district__white_bench', 51, dx=7)
-    a.prop('sunlit_district__street_clock', 42)
-    a.stand(60, 'ⅴ')
-    a.stand(68, 'ⅵ')
-    for x in (16, 40, 66):
+    a.stand(44 + WALK, 'ⅳ')
+    a.prop('sunlit_district__white_bench', 51 + WALK, dx=7)
+    a.prop('sunlit_district__street_clock', 42 + WALK)
+    a.stand(60 + WALK, 'ⅴ')
+    a.stand(68 + WALK, 'ⅵ')
+    _skywalk(a)
+    for x in (16, 38, 66 + WALK):
         a.lamp(x, 7)
     a.zone(0, 'sunlit_edge')
     # 主光（BG-67）：立面上方偏左的午後太陽，光柱往右下斜照到地上的光斑一帶。其他區段照這份當樣板。
@@ -491,11 +510,14 @@ def build_glass_edge():
         # 地面剖面（BG-72）：走道下方往下變暗，看得到橋面樑、基樁與管線。
         'ground_section': {'start': 14, 'fade': 0.7, 'piles': [56, 104], 'pipes': 0.5},
         # 中景（BG-69、BG-71）：靠牆的回收桶、行道樹花台、咖啡棚、販賣機、貨箱、管線、油桶（深色為主），由 Midground 依規則排位置。
-        'midground': {'pieces': ['sunlit_district__street_tree_planter', 'sunlit_district__cafe_awning_set', 'vending_machine'], 'at': [['sunlit_district__cafe_awning_set', 46.3], ['vending_machine', 56.4], ['sunlit_district__street_tree_planter', 62.6]], 'spacing': [50, 120], 'from': 2, 'to': 70},
-        'near_foreground': [{'anchor': 'bottom', 'base': ['planter_edge'], 'pieces': ['rose_bush', 'planters'], 'rise': 14, 'spacing': [30, 120], 'scale': [0.6, 1.15], 'from': 0, 'to': 72}, {'anchor': 'top', 'pieces': ['foliage'], 'above': 175, 'spacing': [40, 120], 'from': 4, 'to': 22}, {'anchor': 'top', 'pieces': ['lanterns'], 'above': 175, 'spacing': [110, 260], 'from': 24, 'to': 72}]}
+        'midground': {'pieces': ['sunlit_district__street_tree_planter', 'sunlit_district__cafe_awning_set', 'vending_machine'], 'at': [['sunlit_district__cafe_awning_set', 46.3 + WALK], ['vending_machine', 56.4 + WALK], ['sunlit_district__street_tree_planter', 62.6 + WALK]], 'spacing': [50, 120], 'from': 2, 'to': 70 + WALK},
+        'near_foreground': [
+            *({'anchor': 'bottom', 'base': ['planter_edge'], 'pieces': ['rose_bush', 'planters'], 'rise': 14, 'spacing': [30, 120], 'scale': [0.6, 1.15], 'from': x0, 'to': x1} for x0, x1 in ((0, 39), (40 + WALK, 72 + WALK))),
+            {'anchor': 'top', 'pieces': ['foliage'], 'above': 175, 'spacing': [40, 120], 'from': 4, 'to': 22},
+            *({'anchor': 'top', 'pieces': ['lanterns'], 'above': 175, 'spacing': [110, 260], 'from': x0, 'to': x1} for x0, x1 in ((24, 38), (42 + WALK, 72 + WALK)))]}
     # 四扇玻璃門開在正常大小的玻璃帷幕樓上（BG-143）：邊緣電梯、住宅內區、展示接待與候梯迴廊各在自己的樓裡，中間照舊露出遠處的樓。
     # 第 16～40 欄只有一道到腰的矮牆（BG-124）：第一次看見陽光的地方，後面是整片天空與天際線。
-    a.buildings = [(0, 'street_glass', '0110', [], '0100'), (16, 'street_parapet', '000000', [], '000000'), (40, 'street_glass', '1010', [], '0100'), (56, 'street_glass', '1010', [], '0100')]
+    a.buildings = [(0, 'street_glass', '0110', [], '0100'), (16, 'street_parapet', '000000', [], '000000'), (40, 'street_open', '0' * (WALK // 4), [], '0' * (WALK // 4)), (40 + WALK, 'street_glass', '1010', [], '0100'), (56 + WALK, 'street_glass', '1010', [], '0100')]
     a.features = {'landmark': '地上的光斑（x=20）與觀景框（x=30）', 'secret': '觀景框的塔頂花園遠景（可選）'}
     return a
 

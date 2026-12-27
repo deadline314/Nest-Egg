@@ -110,6 +110,9 @@ func setup(layout: LevelLayout, seed_value: int, theme: EnvironmentTheme) -> voi
 			var at := building.index_at(col * PANEL_TILES) if building != null else -1
 			if building != null:
 				facade = building.facade
+			if facade.open_air:
+				facade_top[col] = deep[col]   # 什麼都不畫，連預設的店面也不畫
+				continue
 			var y := ground[col] - facade.ground_height
 			var parts: Array[Dictionary] = []
 			parts.append({"rect": Rect2(left, y, panel, facade.ground_height), "path": FacadeData.pick(facade.ground, building.ground[at] if building != null else key + spread)})

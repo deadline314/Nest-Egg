@@ -27,6 +27,8 @@ func validate() -> PackedStringArray:
 		return PackedStringArray(["%s沒有指定立面" % label])
 	if from_tile % BackWallGeometry.PANEL_TILES != 0 or ground.is_empty():
 		problems.append("%s要從 %d 的倍數欄開始，而且至少一個模組寬" % [label, BackWallGeometry.PANEL_TILES])
+	if facade.open_air:
+		return problems
 	_check_row(problems, "%s的一樓" % label, ground, facade.ground.size())
 	_check_row(problems, "%s的屋簷" % label, cap, facade.cap.size())
 	for i in floors.size():

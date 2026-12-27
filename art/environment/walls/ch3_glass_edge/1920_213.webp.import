@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://05i3adgiw0bf"
-path.bptc="res://.godot/imported/960_213.webp-20e003b8a04e0c2fb65910eb6d2c73cd.bptc.ctex"
+path.bptc="res://.godot/imported/1920_213.webp-3f46573fd3f35368a814f71c021c8679.bptc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://art/environment/walls/ch3_glass_edge/960_213.webp"
-dest_files=["res://.godot/imported/960_213.webp-20e003b8a04e0c2fb65910eb6d2c73cd.bptc.ctex"]
+source_file="res://art/environment/walls/ch3_glass_edge/1920_213.webp"
+dest_files=["res://.godot/imported/1920_213.webp-3f46573fd3f35368a814f71c021c8679.bptc.ctex"]
 
 [params]
 

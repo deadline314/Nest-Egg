@@ -143,7 +143,7 @@ func _test_facades() -> void:
 				check(size.x >= FacadeData.MODULE_WIDTH * 4.0 and size.x <= 1024.0, "立面 %s %s模組寬度至少 4 倍解析度且不超過 1024（%s）" % [f.id, group[2], size])
 				check(absf(size.x / size.y - FacadeData.MODULE_WIDTH / float(group[1])) < 0.03, "立面 %s %s模組長寬比是 %d:%d（%s）" % [f.id, group[2], int(FacadeData.MODULE_WIDTH), int(group[1]), path.get_file()])
 		# 主角用得到大小的樓（BG-124）可以整棟沒開燈（停業的店、圍牆）；寫了 lights 的一樓一定看得到那盞燈。
-		if is_equal_approx(f.body_height, FacadeData.BODY_HEIGHT):
+		if is_equal_approx(f.body_height, FacadeData.BODY_HEIGHT) and not f.open_air:
 			check(Array(f.body).any(func(path: String) -> bool: return ResourceLoader.exists(FacadeData.glow_path(path))), "立面 %s 有自發光層" % f.id)
 		for lit: String in f.lights:
 			var lamp := f.lights[lit]
@@ -2776,7 +2776,8 @@ func _test_near_foreground() -> void:
 	for entry in glass:
 		if entry.get("id") == "planter_edge":
 			planter_length += (entry["rect"] as Rect2).size.x
-	check(planter_length > glass_layout.pixel_size().x * 0.6, "the sunlit edge has one continuous planter edge tying its bushes together (%.0f px)" % planter_length)
+	var open_air: Array = AreaFilm.read(AreaFilm.DIR + "/ch3_glass_edge.json")["skywalk"]["span"]  # 步道底下是雲，沒有花台（NE-708）
+	check(planter_length > (glass_layout.pixel_size().x - (float(open_air[1]) - float(open_air[0])) * glass_layout.tile_size) * 0.6, "the sunlit edge has one continuous planter edge tying its bushes together (%.0f px)" % planter_length)
 	check(WorldLayers.NEAR_FOREGROUND > WorldLayers.CHARACTERS_TOP and WorldLayers.NEAR_FOREGROUND < WorldLayers.PROJECTILES and WorldLayers.NEAR_FOREGROUND < WorldLayers.WORLD_PROMPTS, "the near foreground is in front of characters but behind bullets and prompts")
 
 	var previous_motion := Settings.get_reduce_ui_motion()
