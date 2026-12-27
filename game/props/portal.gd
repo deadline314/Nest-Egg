@@ -453,8 +453,7 @@ func _build_door() -> void:
 		_react(_frame, &"metal", null, [_art])
 		_place_leaf()
 		return
-	var boxy: bool = _look["size"] == Vector2.ZERO   # 窗、電梯、檢修口的外形不是整塊長方形：描邊和影子會變成浮著的方框
-	if boxy:
+	if _look["size"] == Vector2.ZERO:   # 窗、電梯、檢修口的外形不是整塊長方形：影子會變成浮著的方框
 		var shadow := _DoorShadow.new()
 		shadow.rect = Rect2(top_left, size)
 		shadow.show_behind_parent = true
@@ -470,11 +469,6 @@ func _build_door() -> void:
 	_decor = _DoorDecor.new()
 	_decor.owner_portal = self
 	add_child(_decor)
-	if boxy:
-		var rim := _DoorRim.new()
-		rim.rect = Rect2(top_left, size)
-		LightKit.mark_emissive(rim)
-		add_child(rim)
 	_place_leaf()
 	_react(_opening, DOOR_KIND.get(str(_look["id"]), &"metal"), _leaf, [_leaf])
 
@@ -848,21 +842,6 @@ class _DoorDecor:
 		for tilt in [-1.0, 1.0]:
 			draw_line(center + Vector2(-3.2, -3.6 * tilt), center + Vector2(3.2, 3.6 * tilt), PAPER, 1.9)
 		draw_circle(center, 0.9, STAMP)
-
-
-## 門框的受光邊（自發光）：外緣一圈很淡的冷白線，左上（迎光）較亮、右邊較淡，暗處或深色背景前也看得出門框的輪廓。
-class _DoorRim:
-	extends Node2D
-
-	const RIM := Color(0.78, 0.86, 1.0, 0.4)
-
-	var rect := Rect2()
-
-	func _draw() -> void:
-		var r := rect
-		draw_line(r.position + Vector2(0.4, 1.0), Vector2(r.position.x + 0.4, r.end.y - 1.0), RIM, 0.6)
-		draw_line(r.position + Vector2(1.0, 0.4), Vector2(r.end.x - 1.0, r.position.y + 0.4), RIM, 0.6)
-		draw_line(Vector2(r.end.x - 0.4, r.position.y + 1.0), Vector2(r.end.x - 0.4, r.end.y - 1.0), Color(RIM, 0.22), 0.5)
 
 
 ## 門洞裡面（自發光，不受外面的燈影響）：門框圖的門洞是平的黑，這裡畫出往內漸暗的空間：天花板、兩側內牆、地板往裡延伸一段、最裡面的牆；
