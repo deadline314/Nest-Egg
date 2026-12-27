@@ -1758,6 +1758,23 @@ func _guard_break(at := Vector2.INF) -> void:
 	EventBus.toast_requested.emit(StoryLocale.optional_text(GUARD_BROKEN_TEXT, Story.language, "破防！"))
 
 
+## 被吊在半空：一手抓著上面、槍垂著、腳亂踢（NE-707）。
+var hanging := false
+
+
+## 有東西抓住她（NE-707 的機器手臂）：手上的動作停掉，這幾秒什麼都不能做；0＝馬上放開。
+func stagger(seconds: float) -> void:
+	if state not in [State.NORMAL, State.DASH, State.STAGGERED]:
+		return
+	if state != State.STAGGERED and seconds > 0.0:
+		_interrupt_melee()
+		charged.cancel()
+		carry.drop()
+		is_blocking = false
+	state = State.STAGGERED if seconds > 0.0 else State.NORMAL
+	_stagger_left = seconds
+
+
 func _emit_guard() -> void:
 	EventBus.player_guard_changed.emit(guard, guard_max(), _guard_lockout_left > 0.0)
 

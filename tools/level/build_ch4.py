@@ -226,6 +226,7 @@ def _configure():
     kit.RES.update({
         "⦿": "res://data/enemies/atropos.tres",
         "b": "res://data/enemies/slasher.tres",
+        "g": "res://data/enemies/sweeper.tres",
         "d": "res://data/enemies/searchlight_drone.tres",
         # 天穹清理隊（NE-470 整理好的舊關卡敵人；字元只在這裡用，舊示範關卡的 v、Z 在第一章另有意思）。
         "Щ": "res://data/enemies/heavy_gunner.tres",
@@ -240,7 +241,7 @@ def _configure():
         "⧈": "res://data/props/ch4_work_test_cover.tres",
         "▧": "res://data/props/ch4_arena_cover.tres",
     })
-    kit.ENEMY_NAMES.update({"b": "切割者", "d": "探照無人機", "Щ": "重裝機槍手", "Ф": "狙擊手", "Ѫ": "鎮暴員", "Ѧ": "擲彈兵"})
+    kit.ENEMY_NAMES.update({"b": "切割者", "g": "清掃兵", "d": "探照無人機", "Щ": "重裝機槍手", "Ф": "狙擊手", "Ѫ": "鎮暴員", "Ѧ": "擲彈兵"})
     kit.THEMES = THEMES
     kit.STORY = {"pawnshop": {"intro": "ch4_t_note_open", "home_meals": {"ch4_kept_plate_finished": True}}}   # CH4-1 留言條（ST-70）
     kit.placement_id = lambda ident: "ch1_pawnshop" if ident == "pawnshop" else f"ch4_{ident}"
@@ -407,6 +408,12 @@ def _factory_loading():
     # 清掃示範是教玩家認清掃線的時刻（劇本第四章 137 行），所以示範完成之前牠不在；完成之後玩家第一次走近，
     # 牠從上層貨門走出來站上砲位。讀檔或死亡重來時示範已經看過，就直接在砲位上。
     area.encounter("高架砲位", 18, 58, [(45, "Ѧ", 13)])
+    # 還會抓人的機器手臂（NE-707，手臂本身在 data/area_films/ch4_factory_loading.json 的 hunters）：第一次走進來，
+    # 高架走道上的兩個清掃兵就在燈底下走，先被抓去沖壓機的是他們。東段那一支照的是往試車台的路。
+    area.encounter("走道巡查", 29, 43, [(32, "g", 13), (40, "g", 13)])
+    # 東段手臂的油管打破之後垂在第 66～69 欄，踩著它才上得去這截剩下的維修走道（NE-707）。
+    area.platform(73, 75, 12)
+    area.stand(74, "q", row=11)
     area.map_extra = {"staged_enemies": [{"cell": [45, 13], "flag": "ch4_demo_cover_cleared", "door": [44, 13]}]}
     area.stand(25, "▧")
     area.stand(53, "▧")

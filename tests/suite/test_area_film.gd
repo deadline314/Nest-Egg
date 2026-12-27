@@ -429,13 +429,19 @@ func _test_arms() -> void:
 	check(in_order, "the lamps come on from the door inwards")
 	check(watching, "and then every head is turned to her")
 	check(arms._lamps.all(func(lamp: Lamp) -> bool: return lamp.dimmer == 1.0) and not arms._beam.visible, "afterwards the lights stay on and nobody scans her")
-	var arm: Dictionary = arms._arms.filter(func(each: Dictionary) -> bool: return each["at"].x > level.player.global_position.x + 60.0)[0]
+	# 演完只剩會抓人的那兩支會動（NE-707）：看不見的地方少掉一半，留下的關燈、不跟著她轉頭。
+	level.player.global_position.x = 41.0 * 16.0
+	_idle(arms, 240)
+	arms._clear_spares()
+	var left := arms._arms.filter(func(each: Dictionary) -> bool: return not each["gone"])
+	check(left.size() < arms._arms.size() and left.all(func(each: Dictionary) -> bool: return each["eye"] == 0.0), "afterwards there are fewer arms, all with their lights off (%d of %d)" % [left.size(), arms._arms.size()])
+	var arm: Dictionary = left.filter(func(each: Dictionary) -> bool: return each["at"].x > level.player.global_position.x + 60.0)[0]
 	level.player.global_position.x = arm["at"].x - 90.0
 	_idle(arms, 60)
 	var before := float(arm["pose"].z)
 	level.player.global_position.x = arm["at"].x + 90.0
 	_idle(arms, 60)
-	check(before < -0.3 and float(arm["pose"].z) > 0.3, "walking past, the head follows her (%.2f, %.2f)" % [before, arm["pose"].z])
+	check(absf(before - float(arm["pose"].z)) < 0.2, "walking past, the head stays where it is (%.2f, %.2f)" % [before, arm["pose"].z])
 	var calm: Vector3 = arm["pose"]
 	EventBus.player_shot.emit(level.player.global_position)
 	_idle(arms, 6)

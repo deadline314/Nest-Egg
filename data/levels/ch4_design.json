@@ -80,6 +80,18 @@
       "擲彈兵"
      ],
      "reinforcements": []
+    },
+    {
+     "name": "走道巡查",
+     "lock": false,
+     "wave_zone": false,
+     "x0": 29,
+     "x1": 43,
+     "members": [
+      "清掃兵",
+      "清掃兵"
+     ],
+     "reinforcements": []
     }
    ]
   },

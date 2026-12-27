@@ -588,6 +588,7 @@ static func _validate_capability_targets(raw: Variant, data: LevelData, layout: 
 
 static func _check_reachability(data: LevelData, layout: LevelLayout, issues: Array[Dictionary]) -> void:
 	var extra := _mechanism_platforms(layout)
+	extra.append_array(FactoryHunter.steps_in(data.id))
 	var seen := reachable_cells(layout, extra)
 	if seen.is_empty():
 		_add(issues, ERROR, "start_unreachable", data.id, "主角起點落不到任何地面")

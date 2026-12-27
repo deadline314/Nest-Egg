@@ -19,11 +19,14 @@ const SLAM_SOUND := &"melee_maul_hit_heavy"
 const LAND_SOUND := &"land"
 const SLAM_MARK := {"cell": "rupture", "size": 40.0}  # 牆上凹裂的痕跡，跟彈痕一樣慢慢淡掉
 const FLY_POSE_TIME := 0.45
+const HANG_POSE_TIME := 0.62
 const WALL_POSE_TIME := 0.42  # 貼上牆、頭與手腳甩上去、整個人鬆掉往下滑
 const DUST := Color(0.62, 0.6, 0.57, 0.5)
 const CHIPS := Color(1.0, 0.96, 0.9)
 
 var active := false
+## 被機器手臂夾著提在半空（NE-707）：不是在飛，只是姿勢一樣。
+var held := false
 ## 起飛的地方：掉出地圖的人，身上的錢與補給留在這裡。
 var origin := Vector2.ZERO
 
@@ -72,6 +75,8 @@ func begin(launch: LaunchData, direction: Vector2, power := 1.0) -> void:
 ## 身體的姿勢（art/rigs/action_poses.json）：飛的時候受力的地方帶頭、頭與手腳拖在後面，撞牆時背先貼上去再滑下來，
 ## 著地之後跪著；沒有就是空的。
 func pose() -> StringName:
+	if held and not _body.is_dying():
+		return &"thrown.hang"
 	if _pose == &"" or _body.is_dying():
 		return &""
 	if not active or _landed:
@@ -82,6 +87,8 @@ func pose() -> StringName:
 
 
 func pose_progress() -> float:
+	if held:   # 兩手抓著爪子亂踢
+		return fposmod(Engine.get_physics_frames() / 60.0 / HANG_POSE_TIME, 1.0)
 	if active and _landed:
 		return 0.0
 	return clampf(_pose_time / ((WALL_POSE_TIME if _slammed else FLY_POSE_TIME) if active else maxf(0.1, _launch.down_time)), 0.0, 1.0)

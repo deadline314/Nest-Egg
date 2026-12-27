@@ -5,6 +5,7 @@ extends Node2D
 ## 本節點不翻轉（骨架自己處理面向），疊加特效以世界方向繪製。
 
 ## 進戰與收戰（NE-584）：看到多遠的敵人就待戰（像素）、交手中的敵人放寬到多遠、高低差多少以內算、沒事之後再維持幾秒、多久找一次。
+const HANG_SECONDS := 0.9  ## 被吊著時踢一輪腳幾秒（NE-707）
 const THREAT_RANGE := 230.0
 const ENGAGED_RANGE := 340.0
 const THREAT_HEIGHT := 72.0
@@ -687,6 +688,10 @@ func _update_melee_pose(delta: float) -> void:
 	if player.being_lowered:   # 手扶著他，腿垂著，腳尖先碰地
 		_input.action = &"rin.set_down"
 		_input.action_t = 1.0
+		return
+	if player.hanging:
+		_input.action = &"rin.arm_hang"
+		_input.action_t = fposmod(Engine.get_physics_frames() / 60.0 / HANG_SECONDS, 1.0)
 		return
 	if _update_carry_pose():
 		return

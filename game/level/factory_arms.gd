@@ -3,7 +3,7 @@ extends Node2D
 ## 舊廠天花板上的機械臂（NE-638）：前後兩排掛在天花板的軌道上，平常收著，檢驗頭跟著走過去的人轉，聽到槍聲會縮一下。
 ## 進場短片照秒數推它（show_at）：先全部垂著，燈亮到哪裡就醒到哪裡，然後一起轉頭掃描她，掃完一起低頭。
 ## 資料：{span [欄, 欄] 從哪裡掛到哪裡, step 隔幾欄一支, rail 軌道在第幾列, ceiling 天花板在第幾列（軌道從那裡吊下來）, wake [秒, 秒] 燈從左亮到右, look 一起轉頭,
-##   scan [秒, 秒] 掃描, bow 一起低頭, near [秒, 秒] 離她最近的一支湊過來看}
+##   scan [秒, 秒] 掃描, bow 一起低頭, near [秒, 秒] 離她最近的一支湊過來看, hunters 還會抓人的那幾支（FactoryHunter）}
 
 const ART := "res://art/environment/scene_props/film/factory_arm.png"
 const TILE := 16.0
@@ -37,6 +37,9 @@ const IDLE_EYE := Color(1.0, 0.62, 0.24)
 const SCAN_EYE := Color(0.78, 0.95, 1.0)
 const LAMP_FADE := 0.7
 const BEAMS := 5
+const REST_TINT := Color(0.44, 0.45, 0.5)            ## 有會抓人的手臂時，其他的停著、關燈、暗下來
+const AWAY := 470.0                                 ## 短片演完，多的手臂在畫面外直接拿掉
+const HOIST := Vector2(-70.0, 46.0)                 ## 在畫面裡的收進天花板：收到多高、每秒多快
 const FACE := 34.0                                  ## 她的臉離腳底多高
 
 var _spec: Dictionary
@@ -45,6 +48,8 @@ var _bays: Array[Dictionary] = []
 var _lamps: Array[Lamp] = []
 var _texture: Texture2D
 var _filming := false
+## 這一關還有會抓人的手臂：其他的是擺設。
+var _retired := false
 var _time := 0.0
 var _beam: Node2D
 var _light: PointLight2D
@@ -59,6 +64,10 @@ static func problem_in(raw: Variant) -> String:
 	for key: String in ["step", "rail", "ceiling", "look", "bow"]:
 		if not raw.get(key) is float or float(raw[key]) <= 0.0:
 			return "arms 要有 %s（大於 0 的數字）" % key
+	for i in (raw.get("hunters", []) as Array).size():
+		var wrong := FactoryHunter.problem_in(raw["hunters"][i])
+		if wrong != "":
+			return "arms 的 hunters 第 %d 支 %s" % [i + 1, wrong]
 	return ""
 
 
@@ -81,6 +90,7 @@ func _ready() -> void:
 	z_index = WorldLayers.PROPS   # 比窗和柱子晚加進關卡，所以在它們前面
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	_texture = LitTextures.load_texture(ART)
+	_retired = not (_spec.get("hunters", []) as Array).is_empty()
 	var top := float(_spec["rail"]) * TILE
 	for row: float in [FAR_SIZE, NEAR_SIZE]:   # 後排整排先畫，燈才不會透過前排亮出來
 		var arms: Array[Dictionary] = []
@@ -89,7 +99,7 @@ func _ready() -> void:
 			var at := Vector2(x * TILE, top + (6.0 if row == FAR_SIZE else 0.0))
 			x += float(_spec["step"])
 			if row == FAR_SIZE or not _lamps.any(func(lamp: Lamp) -> bool: return absf(lamp.position.x - at.x) < LAMP_GAP):
-				arms.append({"at": at, "size": row, "home": at.x, "calm": TUCKED if _walkway_below(at) else LOOSE, "pose": TUCKED, "speed": Vector3.ZERO, "eye": 0.35, "own": sin(at.x * 7.3) * 0.5 + 0.5})
+				arms.append({"at": at, "size": row, "home": at.x, "calm": TUCKED if _walkway_below(at) else LOOSE, "pose": TUCKED, "speed": Vector3.ZERO, "eye": 0.35, "own": sin(at.x * 7.3) * 0.5 + 0.5, "spare": _retired and arms.size() % 2 == 1, "gone": false, "top": at.y, "tint": REST_TINT if _retired else Color.WHITE})
 		_arms.append_array(arms)
 		var first := _bays.size()
 		for i in range(0, arms.size(), BAY):
@@ -104,8 +114,16 @@ func _ready() -> void:
 	add_child(_beam)
 	_light = LightKit.create_point_light(SCAN_EYE, 90.0, 0.0, false, false)
 	add_child(_light)
+	for spec: Dictionary in _spec.get("hunters", []):
+		var hunter := FactoryHunter.new()
+		hunter.setup(get_parent() as Level, spec, float(_spec["rail"]))
+		add_child(hunter)
 	EventBus.player_shot.connect(_flinch)
 	rest()
+
+
+func is_filming() -> bool:
+	return _filming
 
 
 func _walkway_below(at: Vector2) -> bool:
@@ -145,6 +163,14 @@ func rest() -> void:
 			lamp.dimmer = 1.0
 	_light.energy = 0.0
 	_beam.visible = false
+	_clear_spares()
+
+
+## 多的手臂只在短片裡：看不到的直接拿掉，看得到的慢慢收進天花板。
+func _clear_spares() -> void:
+	var player := _player()
+	for arm in _arms:
+		arm["gone"] = arm["gone"] or arm["spare"] and (player == null or absf(arm["home"] - player.global_position.x) > AWAY)
 
 
 func show_at(time: float, delta: float) -> void:
@@ -153,6 +179,9 @@ func show_at(time: float, delta: float) -> void:
 		_beam.visible = true
 		for arm in _arms:
 			arm["pose"] = LIMP * (0.6 + float(arm["own"]) * 0.8)
+			arm["gone"] = false
+			arm["at"].y = arm["top"]
+			arm["tint"] = Color.WHITE
 	_time = time
 	for lamp in _lamps:
 		lamp.dimmer = smoothstep(0.0, LAMP_FADE, time - _wakes(lamp.position.x))
@@ -192,6 +221,12 @@ func _physics_process(delta: float) -> void:
 func _move(bay: Dictionary, delta: float) -> void:
 	var player := _player()
 	var step := minf(delta, 1.0 / 30.0)
+	if _retired and not _filming:
+		_clear_spares()
+		for arm: Dictionary in bay["arms"]:
+			if arm["spare"] and not arm["gone"]:
+				arm["at"].y = move_toward(arm["at"].y, HOIST.x, HOIST.y * step)
+				arm["gone"] = arm["at"].y == HOIST.x
 	for arm: Dictionary in bay["arms"]:
 		var rail_x: float = arm["home"]
 		if _filming and player != null and _time > float(_spec["near"][0]) and _time < float(_spec["near"][1]) and arm == _closest(player.global_position.x):
@@ -210,6 +245,10 @@ func _move(bay: Dictionary, delta: float) -> void:
 
 func _idle_pose(arm: Dictionary, player: Node2D) -> Vector3:
 	var pose: Vector3 = arm["calm"] + Vector3(0.1, -0.12, 0.0) * float(arm["own"])
+	if _retired:
+		arm["eye"] = move_toward(arm["eye"], 0.0, 0.02)
+		arm["tint"] = (arm["tint"] as Color).lerp(REST_TINT, 0.03)
+		return pose
 	arm["eye"] = move_toward(arm["eye"], 0.35, 0.02)
 	if player != null and absf(player.global_position.x - arm["at"].x) < REACH:
 		pose.z = _aim(arm, player.global_position - Vector2(0.0, FACE), 1.3)
@@ -298,8 +337,10 @@ func _draw_bay(bay: Dictionary) -> void:
 	else:
 		on.draw_rect(Rect2(left, top - 1.0, wide, 4.0), Color(0.16, 0.17, 0.19))
 		on.draw_rect(Rect2(left, top + 2.0, wide, 1.0), Color(0.38, 0.4, 0.42))
-	var tint := FAR_TINT if far else Color.WHITE
 	for arm: Dictionary in bay["arms"]:
+		if arm["gone"]:
+			continue
+		var tint: Color = arm["tint"] * (FAR_TINT if far else Color.WHITE)
 		var pose: Vector3 = arm["pose"]
 		_part(on, "upper", arm["at"] + Vector2(0.0, 9.0 * arm["size"]), pose.x, arm["size"], tint)
 		_part(on, "slide", arm["at"] + Vector2(0.0, 9.0 * arm["size"]), 0.0, arm["size"], tint)
@@ -321,7 +362,7 @@ func _draw_eyes(bay: Dictionary) -> void:
 	var on: Node2D = bay["eyes"]
 	for arm: Dictionary in bay["arms"]:
 		var eye := float(arm["eye"])
-		if eye <= 0.0:
+		if eye <= 0.0 or arm["gone"]:
 			continue
 		var color := IDLE_EYE.lerp(SCAN_EYE, smoothstep(0.7, 1.0, eye))
 		var dim := 0.55 if arm["size"] == FAR_SIZE else 1.0

@@ -1659,6 +1659,15 @@ func thrown(launch: LaunchData, way: float) -> void:
 	_take_launch(info)
 
 
+## 被機器手臂夾著（NE-707）：每個物理格叫一次，手腳垂著、什麼都不能做；位置由夾著的那一支擺。
+func hang(on: bool) -> void:
+	if _flight.held != on:
+		_flight.held = on
+		_set_flying(on)
+	if on and not _dying:
+		stun(0.3)
+
+
 ## 轟不飛的人後退一步，正在準備的動作被打斷；間隔內再中只有傷害。
 func _shove_back(info: DamageInfo) -> void:
 	if _shove_left > 0.0 or _dying or health.current <= 0:

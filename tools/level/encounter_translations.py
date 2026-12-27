@@ -9,6 +9,7 @@ TEXTS = {
     "遭遇：保險箱守衛": ("Encounter: Safe Guards", "戦闘：金庫の見張り"),
     "有人守著保險箱。": ("Someone's guarding the safe.", "金庫に見張りがいる。"),
     "遭遇：上層走道": ("Encounter: Upper Walkway", "戦闘：上の通路"),
+    "遭遇：走道巡查": ("Encounter: Walkway Patrol", "戦闘：通路の巡回"),
     "走道有守衛。": ("There are guards on the walkway.", "通路に見張りがいる。"),
 }
 
