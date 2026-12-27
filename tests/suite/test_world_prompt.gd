@@ -98,6 +98,23 @@ func _test_shown_once() -> void:
 	check(prompt.display_alpha() >= 0.99 and not HudRules.taught(WorldPrompt.teach_id(words)), "the first time the hint is shown, a glance does not count")
 	prompt._process(HudRules.timing("board_taught_seconds"))
 	check(HudRules.taught(WorldPrompt.teach_id(words)) and prompt.display_alpha() > 0.0, "reading it to the end is remembered without cutting it off")
+	for i in 3:
+		prompt._process(HudRules.timing("board_taught_seconds"))
+	check(prompt.display_alpha() <= 0.0, "a hint that has been read goes away even if she stays beside it")
+	HudRules.forget_taught(WorldPrompt.teach_id(words))
+	prompt.reach_check = func() -> bool: return false
+	prompt._process(1.0)
+	prompt.reach_check = func() -> bool: return true
+	prompt._process(1.0)
+	check(prompt.display_alpha() > 0.0, "an unread hint is offered again")
+	HudRules.combat_override = 1
+	prompt._process(1.0)
+	check(prompt.display_alpha() <= 0.0, "a one-time hint leaves the screen when a fight starts")
+	HudRules.combat_override = 0
+	prompt._process(1.0)
+	check(prompt.display_alpha() > 0.0, "an unread hint comes back after the fight")
+	HudRules.combat_override = -1
+	HudRules.mark_taught(WorldPrompt.teach_id(words))
 	prompt.reach_check = func() -> bool: return false
 	prompt._process(1.0)
 	prompt.reach_check = func() -> bool: return true

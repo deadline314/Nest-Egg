@@ -66,6 +66,8 @@ var enabled := true:
 		enabled = value
 ## 同一句話每位玩家只看一次（NE-625）：填這句話的中文原文，讀完或自己做到之後不再出現；空白＝每次都出現。
 var once := ""
+## 只看一次的提示在畫面上最多留幾倍的「讀完」時間：一直待在旁邊也會收掉。
+const ONCE_STAY := 2.0
 var _read := 0.0
 ## 這個提示是不是「在講話」的文字（教學看板）：是的話要和氣泡輪流，只在拿到發言時展開（TextTraffic，NE-491）。
 ## 平常是按鍵提示；沒有寫按鍵、也不屬於互動對象的，就是物件的小提示（kind），有更重要的字時先不出。
@@ -381,6 +383,11 @@ func _already_known() -> bool:
 	return not once.is_empty() and _alpha <= 0.0 and HudRules.taught(teach_id(once))
 
 
+## 只看一次的提示：讀完就收、打起來就收（NE-706）；打鬥中才用得到的動作（KEY_MOVE）不算。
+func _said_enough() -> bool:
+	return not once.is_empty() and voice != TextTraffic.Voice.KEY_MOVE and (HudRules.in_combat() or _read >= HudRules.timing("board_taught_seconds") * ONCE_STAY)
+
+
 ## 教過的記號：用中文原文（不分語言）當作「同一件事」。
 static func teach_id(source: String) -> String:
 	return "board/%d" % hash(source)
@@ -423,7 +430,9 @@ func _player_near(blocked := _presentation_blocked()) -> bool:
 		return false
 	var in_reach: bool = reach_check.call() if reach_check.is_valid() \
 			else player != null and player.global_position.distance_to(global_position - offset) <= radius
-	var wants := in_reach and (not is_instance_valid(interaction_owner) or Story.framing.is_interaction_prompt_target(interaction_owner))
+	if not in_reach and _alpha <= 0.0:
+		_read = 0.0
+	var wants := in_reach and not _said_enough() and (not is_instance_valid(interaction_owner) or Story.framing.is_interaction_prompt_target(interaction_owner))
 	var lane := kind()
 	if not wants:
 		PromptLayout.release_interaction(self)

@@ -98,6 +98,8 @@ var occupied := false:
 var _shadow: ContactShadow
 ## 提示目前是否換成「戰鬥中不能交談」（NE-432）；只用來在切換時改一次提示，互動本身每次都即時判斷。
 var _combat_prompt_shown := false
+## 「打完再來聊」還要在畫面上留幾秒：說完就收，按了互動鍵才再說一次，不在戰鬥中一直掛著（NE-706）。
+var _combat_prompt_left := 0.0
 
 
 func configure(p_data: NpcData, p_cell: Vector2i) -> void:
@@ -654,6 +656,7 @@ var acting := false
 func _physics_process(delta: float) -> void:
 	_time += delta
 	_cooldown = maxf(0.0, _cooldown - delta)
+	_combat_prompt_left -= delta
 	_refresh_combat_prompt()
 	if _entering != 0.0 or is_strolling():
 		return
@@ -684,7 +687,7 @@ func _physics_process(delta: float) -> void:
 			_talk()
 		elif _speaks_first():
 			_talk()
-		elif _combat_prompt_shown and not get_tree().paused and Input.is_action_just_pressed(&"interact") and _prompt_reach():
+		elif _combat_prompt_shown and not get_tree().paused and Input.is_action_just_pressed(&"interact") and _can_explain():
 			_refuse()
 	var marks := _marks_visible()
 	if marks != _marks_shown or (marks and (_shows_object_marker() or (_shows_first_talk_cue() and not Settings.get_reduce_ui_motion()))):
@@ -744,12 +747,17 @@ func in_combat_nearby() -> bool:
 func _prompt_reach() -> bool:
 	if not _prompt_available():
 		return false
-	return not _combat_prompt_shown or not HudRules.boss_fight and Story.framing.interaction_prompt_target() == null
+	return not _combat_prompt_shown or _combat_prompt_left > 0.0 and _can_explain()
+
+
+func _can_explain() -> bool:
+	return _prompt_available() and not HudRules.boss_fight and Story.framing.interaction_prompt_target() == null
 
 
 ## 戰鬥中按了互動鍵：一聲短的拒絕音，說明輕晃一下，讓玩家不用讀字也知道「現在不行」。
 func _refuse() -> void:
 	UiCue.fire(&"ui_denied")
+	_combat_prompt_left = HudRules.timing("board_taught_seconds")
 	_prompt.reject()
 
 
@@ -758,6 +766,7 @@ func _refresh_combat_prompt() -> void:
 	if blocked == _combat_prompt_shown or not is_instance_valid(_prompt):
 		return
 	_combat_prompt_shown = blocked
+	_combat_prompt_left = HudRules.timing("board_taught_seconds")
 	_prompt.text = NpcData.combat_prompt_text(Story.language) if blocked else data.prompt_text(Story.language)
 	# 說明不是邀請：不綁互動對象，才不會因為「這個人物不能互動」而被收起來。
 	_prompt.interaction_owner = null if blocked else self
