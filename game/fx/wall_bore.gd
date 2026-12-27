@@ -17,15 +17,15 @@ const WHITE_HOT := Color(1.45, 0.95, 0.5)
 const VOID := Color(0.012, 0.012, 0.016)
 const LINE := Color(0.05, 0.05, 0.07)
 const STEEL := Color(0.4, 0.42, 0.46)
-## 翻開的鐵片，由後往前畫；x 離開鐵皮、y 沿著牆。root 連在洞口的邊上（在鐵皮裡面，沒有縫）、crease 折線、torn 撕開的邊（從折線的內側繞到外側）。
-const FLAPS: Array[Dictionary] = [
-	{"root": [Vector2(-1.6, -11.6), Vector2(-4.6, -6.4)], "crease": [Vector2(3.0, -11.4), Vector2(5.6, -5.2)],
-		"torn": [Vector2(8.4, -7.4), Vector2(7.0, -9.6), Vector2(8.2, -12.0), Vector2(5.6, -12.2), Vector2(5.2, -15.4), Vector2(2.6, -13.2)]},
-	{"root": [Vector2(-1.6, 11.4), Vector2(-4.8, 5.8)], "crease": [Vector2(4.0, 10.4), Vector2(6.4, 4.4)],
-		"torn": [Vector2(9.6, 5.6), Vector2(8.4, 8.0), Vector2(10.2, 10.4), Vector2(6.8, 10.8), Vector2(6.6, 13.8), Vector2(3.6, 12.0)]},
-	{"root": [Vector2(-5.6, -3.2), Vector2(-5.6, 1.6)], "crease": [Vector2(4.6, -5.0), Vector2(5.0, 0.6)],
-		"torn": [Vector2(7.4, 1.0), Vector2(8.2, -0.8), Vector2(11.0, -1.6), Vector2(8.6, -3.2), Vector2(9.4, -5.8), Vector2(6.4, -5.6)]},
+## 撐破翻出來的鐵皮，由後往前畫；x 離開鐵皮、y 沿著牆。root 是連在洞口邊上的兩端（寬的那一頭），long 多長，lean 一開始往上下偏多少，
+## curl 到尖端總共捲幾弧度（越靠尖端捲得越急）。每一片都是根部寬、尖端尖的三角瓣，大小不一。
+const PETALS: Array[Dictionary] = [
+	{"root": [Vector2(-1.2, 1.4), Vector2(-1.2, 6.0)], "long": 5.0, "lean": 0.2, "curl": 0.8},
+	{"root": [Vector2(0.4, -12.0), Vector2(-1.6, -3.4)], "long": 13.5, "lean": -0.45, "curl": -1.35},
+	{"root": [Vector2(-1.6, 4.0), Vector2(0.4, 11.0)], "long": 10.5, "lean": 0.5, "curl": 1.25},
 ]
+const PETAL_STEPS := 10
+const ROLL := 3  ## 從第幾段開始翻邊，看得到沒上漆的裡面
 
 var _holes: Array[Dictionary] = []
 var _from := Vector2.ZERO
@@ -163,7 +163,7 @@ func _draw_entry(hole: Dictionary, fade: float) -> void:
 	_hot_line(lip.slice(3, 7), float(hole["age"]), fade)
 
 
-## 穿出去：鐵皮撕成幾片往外翻，越靠邊翻得越開，看得到捲起來的側影；根部是黑的洞。
+## 穿出去：鐵皮從中間撐破，一瓣一瓣往外捲；瓣和瓣中間是破洞，看得到貨櫃裡面。
 func _draw_exit(hole: Dictionary, fade: float) -> void:
 	var rough: PackedFloat32Array = hole["rough"]
 	var paint := Color(hole["paint"] as Color) * GunFx.ambient_shade()
@@ -171,39 +171,51 @@ func _draw_exit(hole: Dictionary, fade: float) -> void:
 	var age: float = hole["age"]
 	_draw_ridge(hole, 14.0, fade)
 	_draw_ridge(hole, 21.0, fade)
-	_fill(_blot(rough, 6.5, 9.0), Color(Color(0.03, 0.02, 0.02).lerp(EMBER, 0.7 * clampf(1.0 - age / STAIN_COOL, 0.0, 1.0)), 0.6 * fade))
-	_fill(_blot(rough, 4.4, 9.6), Color(VOID, fade))
+	_fill(_blot(rough, 9.0, 11.4), Color(Color(0.03, 0.02, 0.02).lerp(EMBER, 0.7 * clampf(1.0 - age / STAIN_COOL, 0.0, 1.0)), 0.6 * fade))
+	_fill(_blot(rough, 7.6, 10.6), Color(steel * 0.75, fade))  # 鐵皮的厚度
+	_fill(_blot(rough, 6.8, 9.8), Color(VOID, fade))
+	for rib: Array in [[-5.0, 5.4], [-2.6, 8.0]]:  # 對面那片浪板，暗暗的兩條
+		_fill([Vector2(rib[0], -rib[1]), Vector2(rib[0] + 0.9, -rib[1]), Vector2(rib[0] + 0.9, rib[1]), Vector2(rib[0], rib[1])], Color(paint * 0.2, fade))
 	var turned := 1.0 if rough[23] > 0.0 else -1.0  # 同一組鐵片上下翻，兩個洞才不會一樣
-	for i in FLAPS.size():
-		_draw_flap(FLAPS[i], turned, rough, i * 7, paint, steel, clampf(0.85 - age / STAIN_COOL, 0.0, 1.0), fade)
+	for i in PETALS.size():
+		_draw_petal(PETALS[i], turned, rough, i * 5, paint, steel, clampf(0.85 - age / STAIN_COOL, 0.0, 1.0), fade)
 
 
-## 一片翻開的鐵：折線以內還是貨櫃外面那一面的漆，折過去才看到裡面的暗灰；剛撕開的邊是燙的。
-func _draw_flap(flap: Dictionary, turned: float, rough: PackedFloat32Array, pick: int, paint: Color, steel: Color, hot: float, fade: float) -> void:
-	var size := 1.0 + rough[pick % 24] * 0.08
-	var root: PackedVector2Array = []
-	for point: Vector2 in flap["root"]:
-		root.append(Vector2(point.x, point.y * turned))
-	var crease: PackedVector2Array = []
-	for i in 2:
-		crease.append(_shaken(flap["crease"][i], turned, rough, pick + i * 2, 0.5) * size)
-	var torn: PackedVector2Array = [crease[1]]
-	for i in 6:
-		torn.append(_shaken(flap["torn"][i], turned, rough, pick + 5 + i * 2, 0.8) * size)
-	torn.append(crease[0])
-	var up := root[0].y < 0.0
-	draw_polyline(PackedVector2Array([root[1]]) + torn + PackedVector2Array([root[0]]), Color(LINE, fade), 1.2)  # 根部不描邊，才是同一張鐵皮
-	_fill([root[0], root[1], crease[1], crease[0]], Color(paint * (1.45 if up else 1.05), fade))
-	_fill(torn, Color(steel * (0.62 if up else 0.48), fade))
-	draw_line(crease[0], crease[1], Color(paint * (2.2 if up else 1.6), fade), 0.5)
+## 一瓣鐵皮：從洞口邊上一整段長出來，越往外越窄、捲得越急，最後收成一個尖；往外翻的那一邊露出沒上漆的裡面，剛撕開的那一邊是燙的。
+func _draw_petal(petal: Dictionary, turned: float, rough: PackedFloat32Array, pick: int, paint: Color, steel: Color, hot: float, fade: float) -> void:
+	var a: Vector2 = petal["root"][0] * Vector2(1.0, turned)
+	var b: Vector2 = petal["root"][1] * Vector2(1.0, turned)
+	var step := float(petal["long"]) * (1.0 + 0.2 * rough[pick]) / PETAL_STEPS
+	var curl := float(petal["curl"]) * turned * (1.0 + 0.2 * rough[pick + 1])
+	var half := a.distance_to(b) * 0.5
+	var side := turned  # a 在上面還是下面
+	var at := (a + b) * 0.5
+	var one := PackedVector2Array([a])
+	var other := PackedVector2Array([b])
+	for i in range(1, PETAL_STEPS + 1):
+		var t := float(i) / PETAL_STEPS
+		var way := Vector2.from_angle(float(petal["lean"]) * turned + curl * pow(t, 1.8))
+		at += way * step
+		var out := Vector2(way.y, -way.x) * side * half * pow(1.0 - t, 1.15)
+		one.append(at + out * (1.0 + 0.22 * rough[(pick + i * 5) % 24]))
+		other.append(at - out * (1.0 + 0.22 * rough[(pick + i * 7 + 9) % 24]))
+	var up := curl < 0.0  # 往上捲的朝著光
+	var rim := other.duplicate()
+	rim.reverse()
+	draw_polyline(one + rim, Color(LINE, fade), 1.1)  # 根部不描邊，才是同一張鐵皮
+	for i in PETAL_STEPS:
+		var t := (i + 0.5) / PETAL_STEPS
+		_fill([one[i], one[i + 1], other[i + 1], other[i]], Color(paint * (1.1 + 0.5 * sin(t * 3.0) if up else 0.95 - 0.4 * t), fade))
+	var rolled := one if up == (side > 0.0) else other
+	var torn := other if up == (side > 0.0) else one
+	var lip := PackedVector2Array()
+	for i in range(ROLL, PETAL_STEPS + 1):
+		lip.append(rolled[i].lerp(torn[i], minf(0.62, 0.12 + 0.55 * (float(i) / PETAL_STEPS - 0.3) / 0.7)))
+	for i in lip.size() - 1:
+		_fill([rolled[ROLL + i], rolled[ROLL + i + 1], lip[i + 1], lip[i]], Color(steel * (0.62 if up else 0.4), fade))
+	draw_polyline(lip, Color(paint * (2.0 if up else 1.4), fade), 0.35)
 	if hot > 0.0:
-		for i in range(1, 6):
-			if rough[(pick + i * 3) % 24] > -0.15:  # 只有幾段撕口是燙的
-				draw_line(torn[i], torn[i + 1], Color(_heated(EMBER, hot), minf(1.0, hot * 3.0) * fade), 0.3 + 0.4 * hot)
-
-
-static func _shaken(point: Vector2, turned: float, rough: PackedFloat32Array, pick: int, much: float) -> Vector2:
-	return Vector2(point.x + rough[pick % 24] * much, (point.y + rough[(pick + 1) % 24] * much) * turned)
+		draw_polyline(torn.slice(ROLL + 1), Color(_heated(EMBER, hot), minf(1.0, hot * 3.0) * fade), 0.3 + 0.3 * hot)
 
 
 ## 側面的浪板被震得鼓起來的一條稜：繞著破口彎，亮的一邊朝破口。
