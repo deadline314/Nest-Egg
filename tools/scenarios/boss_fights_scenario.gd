@@ -40,6 +40,10 @@ func run() -> void:
 	for node in get_tree().get_nodes_in_group(&"enemies"):
 		if (node as Enemy).data.id == fight["boss"]:
 			_foe = node
+	if _foe == null and not level._layout.boss_spawn.is_empty():  # 走進場地才會出現的頭目
+		var at: Vector2 = level._layout.boss_spawn["position"]
+		_foe = spawn_enemy("res://data/enemies/%s.tres" % fight["boss"], at.x / TILE, at.y)
+		await settle(4)
 	if _foe == null:
 		push_error("[BossFights] %s 裡找不到 %s" % [fight["level"], fight["boss"]])
 		failures += 1
