@@ -657,6 +657,7 @@
   "common__conduit_cut": "wall_decor",
   "common__stairwell_hut_shut": "structure",
   "broadcast_roof__care_door": "structure",
+  "common__closed_shutter": "shutter",
   "common__house_entry": "stoop",
   "common__house_entry_broken": "stoop",
   "common__door_intercom": "wall_decor",

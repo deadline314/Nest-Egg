@@ -220,7 +220,7 @@ func _test_portals() -> void:
 					if (other["resource"] as PortalData).id == portal.target_portal:
 						found = true
 				check(found, "%s: portal %s arrives at an existing portal (%s in %s)" % [id, portal.id, portal.target_portal, target_id])
-	check(locked == 3, "three locked doors: the basement, the market road and the flooded back alley (%d)" % locked)
+	check(locked == 2, "two locked doors: the basement and the flooded back alley (%d)" % locked)
 	# 從新遊戲的屋頂出發，沿著出入口走得到每一個區域。
 	var seen: Dictionary[String, bool] = {"opening_roof": true}
 	var queue: Array[String] = ["opening_roof"]

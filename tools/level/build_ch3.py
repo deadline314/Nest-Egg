@@ -486,9 +486,9 @@ def build_glass_edge():
     a.prop('sunlit_district__viewing_frame', 29, dx=12)     # 觀景框（BG-45）
     a.prop('sunlit_district__street_tree_planter', 24)
     a.prop('sunlit_district__flower_planters', 36)
-    a.prop('common__closed_shutter', 43 + WALK, dx=2)      # 住宅內區：從裡面鎖住的鐵捲門（BG-165）
+    a.prop('common__closed_shutter', 42 + WALK, dx=7)      # 住宅內區：從裡面鎖住的鐵捲門（BG-165）
     a.prop('sunlit_district__white_bench', 51 + WALK, dx=7)
-    a.prop('sunlit_district__street_clock', 42 + WALK)
+    a.prop('sunlit_district__street_clock', 41 + WALK, dx=4)
     a.stand(60 + WALK, 'ⅴ')
     a.stand(68 + WALK, 'ⅵ')
     _skywalk(a)
@@ -519,7 +519,7 @@ def build_glass_edge():
         # 地面剖面（BG-72）：走道下方往下變暗，看得到橋面樑、基樁與管線。
         'ground_section': {'start': 14, 'fade': 0.7, 'piles': [56, 104], 'pipes': 0.5},
         # 中景（BG-69、BG-71）：靠牆的回收桶、行道樹花台、咖啡棚、販賣機、貨箱、管線、油桶（深色為主），由 Midground 依規則排位置。
-        'midground': {'pieces': ['sunlit_district__street_tree_planter', 'sunlit_district__cafe_awning_set', 'vending_machine'], 'at': [['sunlit_district__cafe_awning_set', 46.3 + WALK], ['vending_machine', 56.4 + WALK], ['sunlit_district__street_tree_planter', 62.6 + WALK]], 'spacing': [50, 120], 'from': 2, 'to': 70 + WALK},
+        'midground': {'pieces': ['sunlit_district__street_tree_planter', 'sunlit_district__cafe_awning_set', 'vending_machine'], 'at': [['sunlit_district__cafe_awning_set', 46.45 + WALK], ['vending_machine', 56.4 + WALK], ['sunlit_district__street_tree_planter', 62.6 + WALK]], 'spacing': [50, 120], 'from': 2, 'to': 70 + WALK},
         'near_foreground': [
             *({'anchor': 'bottom', 'base': ['planter_edge'], 'pieces': ['rose_bush', 'planters'], 'rise': 14, 'spacing': [30, 120], 'scale': [0.6, 1.15], 'from': x0, 'to': x1} for x0, x1 in ((0, 39), (40 + WALK, 72 + WALK))),
             {'anchor': 'top', 'pieces': ['foliage'], 'above': 175, 'spacing': [40, 120], 'from': 4, 'to': 22},

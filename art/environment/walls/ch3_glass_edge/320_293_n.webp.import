@@ -2,26 +2,27 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b4dwu1akapsk"
-path="res://.godot/imported/door_parts__service_frame_n.png-ad72706b2c24a79ea4bfe091be3ca8d0.ctex"
+uid="uid://e5y1idm2v4jn"
+path.bptc="res://.godot/imported/320_293_n.webp-7f5ad8f0ff3c41d80741a002a6c9e512.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
-source_file="res://art/environment/scene_props/door_parts/door_parts__service_frame_n.png"
-dest_files=["res://.godot/imported/door_parts__service_frame_n.png-ad72706b2c24a79ea4bfe091be3ca8d0.ctex"]
+source_file="res://art/environment/walls/ch3_glass_edge/320_293_n.webp"
+dest_files=["res://.godot/imported/320_293_n.webp-7f5ad8f0ff3c41d80741a002a6c9e512.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=false
 mipmaps/limit=-1
@@ -36,5 +37,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=362
+process/size_limit=0
 detect_3d/compress_to=1

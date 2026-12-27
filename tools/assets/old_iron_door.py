@@ -183,13 +183,3 @@ if __name__ == "__main__":
     whole.save(PARTS / "door_parts__old_wood_frame.png", optimize=True)
     normals("wood", "old_wood")
     opening("old_wood", frame, whole, (0.1437, 0.1118, 0.8438, 0.9529))
-    # 復原館外通倉庫上層的灰鐵門
-    frame = repainted(Image.open(PARTS / "door_parts__steel_frame.png"), (0.98, 1.0, 1.0), 0.25)
-    leaf = calm(repainted(Image.open(PARTS / "door_parts__steel_leaf.png"), (1.0, 1.0, 0.92), 0.12), 0.42)
-    weathered(leaf, 0.42, 0.93).save(PARTS / "door_parts__service_leaf.png", optimize=True)
-    worn = weathered(frame, 0.2, 0.95)
-    whole = set_in_wall(worn, (0.25, 0.255, 0.265))
-    whole.save(PARTS / "door_parts__service_frame.png", optimize=True)
-    flat_around(Image.open(PARTS / "door_parts__steel_frame_n.png")).save(PARTS / "door_parts__service_frame_n.png", optimize=True)
-    opening("service", frame, whole, (0.1187, 0.0574, 0.8406, 0.9471))
-    Image.open(PARTS / "door_parts__steel_leaf_n.png").save(PARTS / "door_parts__service_leaf_n.png", optimize=True)

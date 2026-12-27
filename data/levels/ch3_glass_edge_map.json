@@ -84,9 +84,9 @@
     {"id": "sunlit_district__viewing_frame", "x": 29, "dx": 12, "ground": true},
     {"id": "sunlit_district__street_tree_planter", "x": 24, "ground": true},
     {"id": "sunlit_district__flower_planters", "x": 36, "ground": true},
-    {"id": "common__closed_shutter", "x": 103, "dx": 2, "ground": true},
+    {"id": "common__closed_shutter", "x": 102, "dx": 7, "ground": true},
     {"id": "sunlit_district__white_bench", "x": 111, "dx": 7, "ground": true},
-    {"id": "sunlit_district__street_clock", "x": 102, "ground": true}
+    {"id": "sunlit_district__street_clock", "x": 101, "dx": 4, "ground": true}
   ],
   "stands": [
     {"x0": 43, "x1": 46, "y": 20, "kind": "glass_walk", "why": "吊在桅杆上的玻璃橋面，中間斷了幾片"},
@@ -99,6 +99,6 @@
   "ground_section": {"start": 14, "fade": 0.7, "piles": [56, 104], "pipes": 0.5},
   "fixture_tint": [1.0, 0.76, 0.55],
   "key_light": {"x": 17, "y": 12, "color": [1.0, 0.68, 0.4], "energy": 0.8, "light_radius": 700, "halo_radius": 320, "halo_alpha": 0.16, "front_wash": 0.08, "shafts": {"count": 6, "angle": 34, "length": 360, "width": 30, "spread": 300}, "occlusion": [0.12, 0.88], "period": 48},
-  "midground": {"pieces": ["sunlit_district__street_tree_planter", "sunlit_district__cafe_awning_set", "vending_machine"], "at": [["sunlit_district__cafe_awning_set", 106.3], ["vending_machine", 116.4], ["sunlit_district__street_tree_planter", 122.6]], "spacing": [50, 120], "from": 2, "to": 130},
+  "midground": {"pieces": ["sunlit_district__street_tree_planter", "sunlit_district__cafe_awning_set", "vending_machine"], "at": [["sunlit_district__cafe_awning_set", 106.45], ["vending_machine", 116.4], ["sunlit_district__street_tree_planter", 122.6]], "spacing": [50, 120], "from": 2, "to": 130},
   "near_foreground": [{"anchor": "bottom", "base": ["planter_edge"], "pieces": ["rose_bush", "planters"], "rise": 14, "spacing": [30, 120], "scale": [0.6, 1.15], "from": 0, "to": 39}, {"anchor": "bottom", "base": ["planter_edge"], "pieces": ["rose_bush", "planters"], "rise": 14, "spacing": [30, 120], "scale": [0.6, 1.15], "from": 100, "to": 132}, {"anchor": "top", "pieces": ["foliage"], "above": 175, "spacing": [40, 120], "from": 4, "to": 22}, {"anchor": "top", "pieces": ["lanterns"], "above": 175, "spacing": [110, 260], "from": 24, "to": 38}, {"anchor": "top", "pieces": ["lanterns"], "above": 175, "spacing": [110, 260], "from": 102, "to": 132}]
 }

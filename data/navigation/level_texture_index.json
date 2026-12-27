@@ -2263,7 +2263,7 @@
 		"res://data/levels/ch3_glass_edge.tres": {
 			"layout": "res://data/levels/ch3_glass_edge_map.json",
 			"level_sha256": "4312bde4827a0bba19ba08afae9bc186bb7339d94bb9ae7d51d4533c9f5187b2",
-			"layout_sha256": "d6849a8e8b46ec23e85cdd07cb756d31fee13945fb506141d118dfafd638b5e2",
+			"layout_sha256": "af18e444ab22ab8c53a1403da26b8f4fc966c61ab26de6df31d12baf3e823348",
 			"paths": {
 				"res://art/environment/props/sun_patch.png": true,
 				"res://art/environment/props/sun_patch_n.png": false,

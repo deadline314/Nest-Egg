@@ -1,7 +1,7 @@
 """跟著牆做的門（BG-165）：倉庫的門板就是那面牆的橫板包上角鐵；阿梨家的後門是舊木門；夜裡拉下來的鐵捲門。
 
 用法：python tools/assets/wall_doors.py
-先跑過 old_iron_door.py（要用它的灰鐵門板和舊木門）。跑完印出 door_looks.json、shut_doors.json 要填的門洞。
+跑完印出 door_looks.json、shut_doors.json 要填的門洞。
 """
 from pathlib import Path
 
@@ -15,14 +15,14 @@ ART = PARTS.parents[1]
 COMMON = PARTS.parent / "common"
 SIDING = ART / "materials/hangar_wall_body.png"
 SIDING_SCALE = 8.42 / 4.0     # 門的圖每世界像素 8.42 點，牆的圖 4 點
-WINDOW = (54, 66, 152, 170)   # 灰鐵門板上的小窗、把手（貼圖點）
+WINDOW = (54, 66, 152, 170)   # 鐵門板上的小窗、把手（貼圖點）
 HANDLE = (168, 196, 220, 272)
 SHUTTER = (352, 592)          # 鐵捲門：44 x 74 世界像素
 HOLE = (40, 92, 312, 580)
 
 
 def siding_leaf():
-    base = Image.open(PARTS / "door_parts__service_leaf.png").convert("RGBA")
+    base = calm(repainted(Image.open(PARTS / "door_parts__steel_leaf.png").convert("RGBA"), (1.0, 1.0, 0.92), 0.12), 0.42)
     wall = Image.open(SIDING).convert("RGB")
     wall = wall.resize([round(v * SIDING_SCALE) for v in wall.size], Image.LANCZOS)
     leaf = wall.crop((90, 30, 90 + base.width, 30 + base.height)).convert("RGBA")

@@ -2368,7 +2368,7 @@ func _test_exit_looks() -> void:
 			continue   # 另一頭是畫在牆上或擺設裡的出入口
 		var a := DoorLooks.for_exit(key.get_slice(".", 0), here.id)
 		var b := DoorLooks.for_exit(there_key.get_slice(".", 0), there.id)
-		# 門裡面那一側可以有自己的門框（service_in），門板要是同一片。
+		# 門裡面那一側可以有自己的門框（home_stairs_in），門板要是同一片。
 		var same_frame: bool = a["frame"] == b["frame"] or String(a["id"]).trim_suffix("_in") == String(b["id"]).trim_suffix("_in")
 		check(same_frame and a["leaf"] == b["leaf"], "%s and %s are the two sides of one thing: %s, %s" % [key, there_key, a["id"], b["id"]])
 
