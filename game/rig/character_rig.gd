@@ -665,6 +665,21 @@ func place_hand(which: StringName, world_target: Vector2, world_angle: float, we
 	return placed
 
 
+## 手腕離肩膀最遠多少（世界像素）；place_hand 的目標超過這裡就會被拒絕。
+func arm_length(which: StringName) -> float:
+	if not _valid or _skeleton == null:
+		return 0.0
+	return (rest(StringName("arm_%s_lower" % which)).length() + rest(StringName("hand_%s" % which)).length()) * absf(_skeleton.global_scale.y)
+
+
+## 世界座標的腳（腳踝）：踩在梯子的橫桿上。toe_down 是腳尖往下幾弧度。
+func place_foot(which: StringName, world_target: Vector2, toe_down := 0.0) -> void:
+	if not _valid or animator == null or _skeleton == null or not world_target.is_finite():
+		return
+	animator.reach_leg(&"leg_front_upper" if which == &"front" else &"leg_back_upper", _skeleton.to_local(world_target), toe_down)
+	refresh_limbs()
+
+
 ## 看著手上的事：上身往前傾一點、頭再低一點（弧度）。先傾再 place_hand，手才會放在傾過的肩膀搆得到的地方。
 func bow(chest: float, head: float, sink := 0.0) -> void:
 	if not _valid or animator == null or not is_finite(chest) or not is_finite(head) or not is_finite(sink):

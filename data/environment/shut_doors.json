@@ -1,0 +1,47 @@
+{
+ "looks": {
+  "anchor_phone_booth__shutter_graffiti": {
+   "frame": "res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__shutter_frame.png",
+   "curtain": "res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__shutter_curtain.png",
+   "inside": "res://art/environment/scene_props/door_parts/door_parts__store_view.png",
+   "opening": [
+    0.205,
+    0.1566,
+    0.8041,
+    0.9571
+   ],
+   "lock_at": [
+    0.5,
+    0.905
+   ],
+   "grip": [
+    0.62,
+    0.83
+   ],
+   "side": 1
+  }
+ },
+ "places": {
+  "ch1_booth_alley@8": {
+   "lock": "padlock",
+   "credits": 60
+  }
+ },
+ "text": {
+  "prompt": {
+   "zh": "{interact} 開門",
+   "en": "{interact} Open the door",
+   "ja": "{interact} ドアを開ける"
+  },
+  "padlock": {
+   "zh": "掛鎖。用槍打得斷。",
+   "en": "Padlocked. A shot will break it.",
+   "ja": "南京錠。銃で壊せる。"
+  },
+  "inside": {
+   "zh": "從裡面鎖住了。",
+   "en": "Locked from the inside.",
+   "ja": "内側から鍵がかかっている。"
+  }
+ }
+}

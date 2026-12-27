@@ -28,9 +28,9 @@ target_level = "res://data/levels/ch1_vault.tres"
 target_portal = &"wh_upper"
 prompt = "{interact} 回倉庫上層"
 localized_prompts = Dictionary[String, String]({"en": "{interact} Go back to the upper warehouse", "ja": "{interact} 倉庫の上の段に戻る"})
-width = 24
-height = 44
-style = "road"
+width = 32
+height = 68
+style = "door"
 
 [sub_resource type="Resource" id="Resource_2"]
 script = ExtResource("4_lighting_zone")

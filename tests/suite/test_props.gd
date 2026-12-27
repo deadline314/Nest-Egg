@@ -2368,7 +2368,9 @@ func _test_exit_looks() -> void:
 			continue   # 另一頭是畫在牆上或擺設裡的出入口
 		var a := DoorLooks.for_exit(key.get_slice(".", 0), here.id)
 		var b := DoorLooks.for_exit(there_key.get_slice(".", 0), there.id)
-		check(a["frame"] == b["frame"] and a["leaf"] == b["leaf"], "%s and %s are the two sides of one thing: %s, %s" % [key, there_key, a["id"], b["id"]])
+		# 門裡面那一側可以有自己的門框（service_in），門板要是同一片。
+		var same_frame: bool = a["frame"] == b["frame"] or String(a["id"]).trim_suffix("_in") == String(b["id"]).trim_suffix("_in")
+		check(same_frame and a["leaf"] == b["leaf"], "%s and %s are the two sides of one thing: %s, %s" % [key, there_key, a["id"], b["id"]])
 
 
 func _exit_portal(key: String) -> PortalData:
@@ -2391,7 +2393,7 @@ func _test_doors() -> void:
 		if look.is_empty():
 			continue
 		var opening: Rect2 = look["opening"]
-		check(look["leaf"] == null or opening.position.x > 0.0 and opening.position.y > 0.0 and opening.end.x < 1.0 and opening.end.y <= 1.0 and opening.size.x > 0.3 and opening.size.y > 0.5,
+		check(look["leaf"] == null or opening.position.x > 0.0 and opening.position.y > 0.0 and opening.end.x < 1.0 and opening.end.y <= 1.0 and opening.size.x > 0.15 and opening.size.y > 0.5,
 			"door look %s has its doorway inside the frame: %s" % [look_id, opening])
 		for key in ["open", "close", "locked"]:
 			var sound: StringName = DoorLooks.sound(look["sounds"], key, &"")

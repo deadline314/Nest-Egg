@@ -4,8 +4,8 @@
 
 [resource]
 script = ExtResource("1_prop")
-id = &"door_parts__shaft_view"
-display_name = "豎井裡的爬梯"
-texture = "res://art/environment/scene_props/door_parts/door_parts__shaft_view.png"
-size = Vector2(30, 48)
+id = &"door_parts__floor_hatch"
+display_name = "地上的機械艙蓋"
+texture = "res://art/environment/scene_props/door_parts/door_parts__floor_hatch.png"
+size = Vector2(42, 8.8)
 category = &"scene"

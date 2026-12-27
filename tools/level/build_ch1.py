@@ -139,7 +139,7 @@ PORTALS = {
     'L': dict(id='wh_upper', to=AREA('handoff'), target='handoff_arrival', mode=0, prompt='{interact} 走上層通道去館外交接櫃', style='door',
               requires='ledger_disk_obtained', locked='盤還在保險箱裡。'),
     # 復原館外的交接櫃
-    '↳': dict(id='handoff_arrival', to=AREA('vault'), target='wh_upper', mode=0, prompt='{interact} 回倉庫上層', style='road', w=24, h=44),
+    '↳': dict(id='handoff_arrival', to=AREA('vault'), target='wh_upper', mode=0, prompt='{interact} 回倉庫上層', style='door', w=32, h=68),
     '↦': dict(id='handoff_lounge', to=AREA('lounge'), target='lounge_handoff', mode=0, prompt='{interact} 進復原館', style='door', w=28, h=72,
               requires='ch1_handoff_done', locked='先去藍燈的櫃子交盤。'),
     # 復原館

@@ -54,6 +54,7 @@ localized_names = Dictionary[String, String]({
 "en": "Phone Booth Alley",
 "ja": "電話ボックス横丁"
 })
+tile_size = 16
 height = 24
 legend = Dictionary[String, Resource]({
 "J": SubResource("Resource_5fxaw"),
@@ -61,11 +62,60 @@ legend = Dictionary[String, Resource]({
 "p": SubResource("Resource_enijh"),
 "ⓥ": SubResource("Resource_fqxrv")
 })
+decor = Dictionary[String, String]({})
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch1_kasa"
+next_level = ""
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray()
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray("{interact} 在電話亭備份")
 layout_path = "res://data/levels/ch1_booth_alley_map.json"
 
@@ -98,7 +148,8 @@ localized_prompts = Dictionary[String, String]({
 "en": "{interact} Go back to the upper warehouse",
 "ja": "{interact} 倉庫の上の段に戻る"
 })
-style = "road"
+width = 32
+height = 68
 
 [sub_resource type="Resource" id="Resource_p6gj0"]
 script = ExtResource("7_04qia")
@@ -112,17 +163,67 @@ localized_names = Dictionary[String, String]({
 "en": "Restoration Hall Handoff Locker",
 "ja": "復元館の外の受け渡しロッカー"
 })
+tile_size = 16
 height = 24
 legend = Dictionary[String, Resource]({
 "↦": SubResource("Resource_rr1u8"),
 "↳": SubResource("Resource_xqojo"),
 "⌑": SubResource("Resource_p6gj0")
 })
+decor = Dictionary[String, String]({})
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch1_kasa"
+next_level = ""
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray("ch1_b_handoff", "ch1_g11_handoff_walk")
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray()
 layout_path = "res://data/levels/ch1_handoff_map.json"
 
@@ -165,17 +266,67 @@ localized_names = Dictionary[String, String]({
 "en": "Restoration Hall",
 "ja": "復元館"
 })
+tile_size = 16
 height = 24
 legend = Dictionary[String, Resource]({
 "G": SubResource("Resource_hfrqh"),
 "Y": SubResource("Resource_u4q3t"),
 "↩": SubResource("Resource_r3n6p")
 })
+decor = Dictionary[String, String]({})
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch1_kasa"
+next_level = ""
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray("ch1_b_lounge")
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray()
 layout_path = "res://data/levels/ch1_lounge_map.json"
 
@@ -216,6 +367,7 @@ localized_names = Dictionary[String, String]({
 "en": "Harbor Rooftops",
 "ja": "港の屋上"
 })
+tile_size = 16
 height = 48
 legend = Dictionary[String, Resource]({
 "c": SubResource("Resource_0yc65"),
@@ -223,11 +375,60 @@ legend = Dictionary[String, Resource]({
 "⇲": SubResource("Resource_dhek0"),
 "♬": SubResource("Resource_aqcuc")
 })
+decor = Dictionary[String, String]({})
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch1_kasa"
+next_level = ""
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray("ch1_o_gap", "ch1_o_lamp", "ch1_p01_announce")
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray()
 layout_path = "res://data/levels/ch1_opening_roof_map.json"
 
@@ -380,6 +581,7 @@ localized_names = Dictionary[String, String]({
 "en": "Pawnshop",
 "ja": "質屋"
 })
+tile_size = 16
 height = 24
 legend = Dictionary[String, Resource]({
 "F": SubResource("Resource_1us7s"),
@@ -399,11 +601,60 @@ legend = Dictionary[String, Resource]({
 "ⓡ": SubResource("Resource_v5mju"),
 "ⓦ": SubResource("Resource_8uwcm")
 })
+decor = Dictionary[String, String]({})
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch1_kasa"
+next_level = ""
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray("ch1_b_dinner")
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray()
 layout_path = "res://data/levels/ch1_pawnshop_map.json"
 
@@ -556,6 +807,7 @@ localized_names = Dictionary[String, String]({
 "en": "Pawnshop (Dawn)",
 "ja": "質屋(夜明け)"
 })
+tile_size = 16
 height = 24
 legend = Dictionary[String, Resource]({
 "F": SubResource("Resource_mvaki"),
@@ -575,12 +827,60 @@ legend = Dictionary[String, Resource]({
 "ⓡ": SubResource("Resource_07jli"),
 "ⓦ": SubResource("Resource_a107j")
 })
+decor = Dictionary[String, String]({})
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch1_kasa"
 next_level = "res://data/levels/ch2_pawnshop.tres"
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray("ch1_b_dinner")
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray()
 layout_path = "res://data/levels/ch1_pawnshop_map.json"
 
@@ -633,6 +933,7 @@ localized_names = Dictionary[String, String]({
 "en": "Nest Egg Pawnshop (Trying the Gear)",
 "ja": "巣卵質店(品物の試し)"
 })
+tile_size = 16
 height = 24
 legend = Dictionary[String, Resource]({
 "⇥": SubResource("Resource_0306w"),
@@ -651,11 +952,60 @@ legend = Dictionary[String, Resource]({
 "◉": SubResource("Resource_iuc05"),
 "◎": SubResource("Resource_iuc05")
 })
+decor = Dictionary[String, String]({})
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch1_kasa"
+next_level = ""
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray()
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray()
 layout_path = "res://data/levels/ch1_prologue_map.json"
 
@@ -707,6 +1057,7 @@ localized_names = Dictionary[String, String]({
 "en": "Rooftop",
 "ja": "屋上"
 })
+tile_size = 16
 height = 56
 legend = Dictionary[String, Resource]({
 "E": SubResource("Resource_wjlbf"),
@@ -715,11 +1066,60 @@ legend = Dictionary[String, Resource]({
 "↧": SubResource("Resource_n2m82"),
 "┅": SubResource("Resource_p3xvx")
 })
+decor = Dictionary[String, String]({})
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch1_kasa"
+next_level = ""
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray("ch1_b_roof")
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray()
 layout_path = "res://data/levels/ch1_rooftop_map.json"
 
@@ -763,6 +1163,7 @@ localized_names = Dictionary[String, String]({
 "en": "Late-Night Noodle Stall",
 "ja": "夜食の麺屋台"
 })
+tile_size = 16
 height = 24
 legend = Dictionary[String, Resource]({
 "Q": SubResource("Resource_us4va"),
@@ -770,11 +1171,60 @@ legend = Dictionary[String, Resource]({
 "q": SubResource("Resource_mq7hj"),
 "♥": SubResource("Resource_yaeji")
 })
+decor = Dictionary[String, String]({})
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch1_kasa"
+next_level = ""
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray()
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray()
 layout_path = "res://data/levels/ch1_stall_map.json"
 
@@ -880,10 +1330,50 @@ id = &"credits_large"
 script = ExtResource("13_rr1u8")
 id = &"melee_dagger"
 display_name = "單分子匕首"
+color = Color(1, 1, 1, 1)
+fire_interval = 0.15
+magazine_size = 0
+max_reserve = -1
+reload_time = 1.2
+ammo_per_shot = 1
+pellets = 1
+spread_degrees = 0.0
+random_spread_degrees = 0.0
+is_energy = false
+description = ""
 localized_names = Dictionary[String, String]({
 "en": "Monomolecular Dagger",
 "ja": "単分子ダガー"
 })
+localized_descriptions = Dictionary[String, String]({})
+special = ""
+localized_specials = Dictionary[String, String]({})
+melee_profile = ""
+melee_shape = "blade"
+melee_length = 18.0
+light_range = 0.0
+light_cone_degrees = 40.0
+light_energy = 1.0
+light_color = Color(1, 0.95, 0.85, 1)
+light_jitter = 0.0
+light_sight = false
+light_dims_until_ready = false
+fire_sound = &"shot_rifle"
+screen_shake = 0.0
+camera_kick = 1.5
+recoil = 0.0
+muzzle_light_energy = 1.2
+muzzle_flare_size = 15.0
+muzzle_spark_count = 3
+muzzle_light_radius = 56.0
+muzzle_fx_interval = 0.0
+screen_shake_time = 0.08
+ejects_casing = true
+bloom_per_shot = 0.15
+short_name = ""
+localized_short_names = Dictionary[String, String]({})
+ammo_icon = &""
+visual_id = "rifle"
 
 [sub_resource type="Resource" id="Resource_3nxth"]
 script = ExtResource("16_fvipl")
@@ -981,6 +1471,7 @@ localized_names = Dictionary[String, String]({
 "en": "Harbor Street",
 "ja": "港の通り"
 })
+tile_size = 16
 height = 56
 legend = Dictionary[String, Resource]({
 "%": SubResource("Resource_625dt"),
@@ -1014,11 +1505,60 @@ legend = Dictionary[String, Resource]({
 "♨": SubResource("Resource_625dt"),
 "⛒": SubResource("Resource_x6ei6")
 })
+decor = Dictionary[String, String]({})
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch1_kasa"
+next_level = ""
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray("ch1_b_street_chatter", "ch1_g06_lamp", "ch1_o_blocked", "ch1_g06_tip_slide", "ch1_g06_tip_blade", "ch1_g06_tip_collector", "ch1_g06_clear")
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray("{melee} 終結頭上有青色菱形的敵人")
 layout_path = "res://data/levels/ch1_street_map.json"
 
@@ -1167,6 +1707,7 @@ localized_names = Dictionary[String, String]({
 "en": "Back of the Warehouse",
 "ja": "倉庫の奥"
 })
+tile_size = 16
 height = 56
 legend = Dictionary[String, Resource]({
 "L": SubResource("Resource_4b4ke"),
@@ -1190,11 +1731,60 @@ legend = Dictionary[String, Resource]({
 "⊷": SubResource("Resource_nehd2"),
 "⚘": SubResource("Resource_dgefn")
 })
+decor = Dictionary[String, String]({})
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch1_kasa"
+next_level = ""
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray("ch1_g10_disk")
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray()
 layout_path = "res://data/levels/ch1_vault_map.json"
 
@@ -1357,6 +1947,7 @@ localized_names = Dictionary[String, String]({
 "en": "Dock Warehouse",
 "ja": "埠頭の倉庫"
 })
+tile_size = 16
 height = 56
 legend = Dictionary[String, Resource]({
 "%": SubResource("Resource_wfakn"),
@@ -1385,11 +1976,60 @@ legend = Dictionary[String, Resource]({
 "ⓟ": SubResource("Resource_6ewqy"),
 "⛉": SubResource("Resource_a7ann")
 })
+decor = Dictionary[String, String]({})
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch1_kasa"
+next_level = ""
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray("ch1_g07_dog", "ch1_g10_pit", "ch1_g10_pit2", "ch1_g10_cross")
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray()
 layout_path = "res://data/levels/ch1_warehouse_map.json"
 
@@ -1431,17 +2071,67 @@ localized_names = Dictionary[String, String]({
 "en": "Pear's Little Kitchen",
 "ja": "梨の小さな台所"
 })
+tile_size = 16
 height = 24
 legend = Dictionary[String, Resource]({
 "Ⅸ": SubResource("Resource_noa1w"),
 "⇥": SubResource("Resource_naubm"),
 "Ⓐ": SubResource("Resource_u7nir")
 })
+decor = Dictionary[String, String]({})
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch2_heron"
+next_level = ""
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray()
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray()
 layout_path = "res://data/levels/ch2_ali_home_map.json"
 
@@ -1507,6 +2197,7 @@ localized_names = Dictionary[String, String]({
 "en": "Harbor Street (Day)",
 "ja": "港の通り(昼)"
 })
+tile_size = 16
 height = 40
 legend = Dictionary[String, Resource]({
 "c": SubResource("Resource_u24gy"),
@@ -1517,11 +2208,60 @@ legend = Dictionary[String, Resource]({
 "Ⓙ": SubResource("Resource_3on4n"),
 "Ⓚ": SubResource("Resource_s7cmo")
 })
+decor = Dictionary[String, String]({})
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch2_heron"
+next_level = ""
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray("ch2_b_street_morning")
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray("可以站上雨棚。")
 layout_path = "res://data/levels/ch2_harbor_street_map.json"
 
@@ -1600,6 +2340,7 @@ localized_names = Dictionary[String, String]({
 "en": "North Building, Second-Floor Entry",
 "ja": "北棟二階の控え室"
 })
+tile_size = 16
 height = 24
 legend = Dictionary[String, Resource]({
 "X": SubResource("Resource_3jmxt"),
@@ -1613,11 +2354,60 @@ legend = Dictionary[String, Resource]({
 "⚑": SubResource("Resource_fqhxq"),
 "⚒": SubResource("Resource_sruuw")
 })
+decor = Dictionary[String, String]({})
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch2_heron"
+next_level = ""
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray("ch2_b_yong_guards_debt", "ch2_b_yong_guards_plate")
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray()
 layout_path = "res://data/levels/ch2_ledger_front_map.json"
 
@@ -1671,6 +2461,7 @@ localized_names = Dictionary[String, String]({
 "en": "Upstairs Ledger Office",
 "ja": "二階の帳場"
 })
+tile_size = 16
 height = 24
 legend = Dictionary[String, Resource]({
 "ⅲ": SubResource("Resource_waigc"),
@@ -1679,11 +2470,60 @@ legend = Dictionary[String, Resource]({
 "ⓟ": SubResource("Resource_h3coc"),
 "♚": SubResource("Resource_7mhxi")
 })
+decor = Dictionary[String, String]({})
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch2_heron"
+next_level = ""
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray()
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray()
 layout_path = "res://data/levels/ch2_ledger_office_map.json"
 
@@ -1811,6 +2651,7 @@ localized_names = Dictionary[String, String]({
 "en": "Behind the Awnings and Loading Bay",
 "ja": "ひさしの裏と荷さばき場"
 })
+tile_size = 16
 height = 40
 legend = Dictionary[String, Resource]({
 "!": SubResource("Resource_wg1sw"),
@@ -1829,11 +2670,60 @@ legend = Dictionary[String, Resource]({
 "⦀": SubResource("Resource_wg1sw"),
 "㊌": SubResource("Resource_82qc3")
 })
+decor = Dictionary[String, String]({})
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch2_heron"
+next_level = ""
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray("ch2_s09_wire", "ch2_s09_hawker")
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray()
 layout_path = "res://data/levels/ch2_loading_map.json"
 
@@ -1893,6 +2783,7 @@ localized_names = Dictionary[String, String]({
 "en": "Outside Restoration Hall",
 "ja": "復元館の外"
 })
+tile_size = 16
 height = 24
 legend = Dictionary[String, Resource]({
 "ⅴ": SubResource("Resource_cs2lu"),
@@ -1902,11 +2793,60 @@ legend = Dictionary[String, Resource]({
 "ⓣ": SubResource("Resource_4w85e"),
 "♡": SubResource("Resource_3elco")
 })
+decor = Dictionary[String, String]({})
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch2_heron"
+next_level = ""
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray()
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray()
 layout_path = "res://data/levels/ch2_lounge_front_map.json"
 
@@ -2080,6 +3020,7 @@ localized_names = Dictionary[String, String]({
 "en": "Public Stalls",
 "ja": "市場の屋台通り"
 })
+tile_size = 16
 height = 40
 legend = Dictionary[String, Resource]({
 "c": SubResource("Resource_j1q5s"),
@@ -2098,11 +3039,60 @@ legend = Dictionary[String, Resource]({
 "ⓗ": SubResource("Resource_vv8mc"),
 "㊋": SubResource("Resource_k4xct")
 })
+decor = Dictionary[String, String]({})
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch2_heron"
+next_level = ""
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray()
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray("可以在雨棚上行走。")
 layout_path = "res://data/levels/ch2_market_map.json"
 
@@ -2209,6 +3199,7 @@ localized_names = Dictionary[String, String]({
 "en": "Market Entrance",
 "ja": "市場の入口"
 })
+tile_size = 16
 height = 40
 legend = Dictionary[String, Resource]({
 "%": SubResource("Resource_7580k"),
@@ -2226,11 +3217,60 @@ legend = Dictionary[String, Resource]({
 "☏": SubResource("Resource_7580k"),
 "♞": SubResource("Resource_7580k")
 })
+decor = Dictionary[String, String]({})
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch2_heron"
+next_level = ""
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray("ch2_b_caller_seen", "ch2_b_booth_b3")
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray()
 layout_path = "res://data/levels/ch2_market_gate_map.json"
 
@@ -2321,6 +3361,7 @@ localized_names = Dictionary[String, String]({
 "en": "Pawnshop (Morning)",
 "ja": "質屋(朝)"
 })
+tile_size = 16
 height = 24
 legend = Dictionary[String, Resource]({
 "F": SubResource("Resource_653er"),
@@ -2332,11 +3373,60 @@ legend = Dictionary[String, Resource]({
 "⚖": SubResource("Resource_s801f"),
 "㊍": SubResource("Resource_jgsxu")
 })
+decor = Dictionary[String, String]({})
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch2_heron"
+next_level = ""
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray()
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray()
 layout_path = "res://data/levels/ch2_pawnshop_map.json"
 
@@ -2366,18 +3456,67 @@ localized_names = Dictionary[String, String]({
 "en": "Rooftop Tea Table",
 "ja": "屋上のお茶の席"
 })
+tile_size = 16
 height = 24
 legend = Dictionary[String, Resource]({
 "T": SubResource("Resource_h3mfd"),
 "⑨": SubResource("Resource_rkbuq"),
 "ⓔ": SubResource("Resource_kkaku")
 })
+decor = Dictionary[String, String]({})
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch2_heron"
 next_level = "res://data/levels/ch3_pawnshop.tres"
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray()
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray()
 layout_path = "res://data/levels/ch2_rooftop_map.json"
 
@@ -2483,6 +3622,7 @@ localized_names = Dictionary[String, String]({
 "en": "Mezzanine Clinic",
 "ja": "中層の診療所"
 })
+tile_size = 16
 height = 24
 legend = Dictionary[String, Resource]({
 "m": SubResource("Resource_6u3o5"),
@@ -2500,11 +3640,60 @@ legend = Dictionary[String, Resource]({
 "⚒": SubResource("Resource_h0aor"),
 "⚓": SubResource("Resource_nd77v")
 })
+decor = Dictionary[String, String]({})
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch3_clearwater"
+next_level = ""
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray("ch3_608_overheard_noon")
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray()
 layout_path = "res://data/levels/ch3_clinic_map.json"
 
@@ -2581,6 +3770,7 @@ localized_names = Dictionary[String, String]({
 "en": "Entrance Hall",
 "ja": "入口のホール"
 })
+tile_size = 16
 height = 24
 legend = Dictionary[String, Resource]({
 "Ю": SubResource("Resource_fa4dp"),
@@ -2591,11 +3781,60 @@ legend = Dictionary[String, Resource]({
 "ⓙ": SubResource("Resource_0focs"),
 "⚔": SubResource("Resource_p0acn")
 })
+decor = Dictionary[String, String]({})
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch3_clearwater"
+next_level = ""
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray()
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray()
 layout_path = "res://data/levels/ch3_gate_hall_map.json"
 
@@ -2670,6 +3909,7 @@ localized_names = Dictionary[String, String]({
 "en": "Glass Edge",
 "ja": "ガラスの縁"
 })
+tile_size = 16
 height = 24
 legend = Dictionary[String, Resource]({
 "Ⅸ": SubResource("Resource_3ti5o"),
@@ -2679,11 +3919,60 @@ legend = Dictionary[String, Resource]({
 "Ⓟ": SubResource("Resource_mrs8o"),
 "Ⓠ": SubResource("Resource_0kdak")
 })
+decor = Dictionary[String, String]({})
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch3_clearwater"
+next_level = ""
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray()
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray()
 layout_path = "res://data/levels/ch3_glass_edge_map.json"
 
@@ -2837,6 +4126,7 @@ localized_names = Dictionary[String, String]({
 "en": "Mezzanine Passage",
 "ja": "中層の通路"
 })
+tile_size = 16
 height = 40
 legend = Dictionary[String, Resource]({
 "c": SubResource("Resource_e1qgv"),
@@ -2856,11 +4146,60 @@ legend = Dictionary[String, Resource]({
 "⧈": SubResource("Resource_384wq"),
 "⧉": SubResource("Resource_obhqy")
 })
+decor = Dictionary[String, String]({})
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch3_clearwater"
+next_level = ""
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray()
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray("豎井還關著，先接通貨梯。")
 layout_path = "res://data/levels/ch3_mezzanine_map.json"
 
@@ -2945,6 +4284,7 @@ localized_names = Dictionary[String, String]({
 "en": "Skydome Reception Hallway",
 "ja": "天穹の受付廊下"
 })
+tile_size = 16
 height = 24
 legend = Dictionary[String, Resource]({
 "q": SubResource("Resource_2hkrv"),
@@ -2956,11 +4296,60 @@ legend = Dictionary[String, Resource]({
 "Ⓦ": SubResource("Resource_5apuw"),
 "ⓧ": SubResource("Resource_lrjm1")
 })
+decor = Dictionary[String, String]({})
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch3_clearwater"
+next_level = ""
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray()
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray()
 layout_path = "res://data/levels/ch3_office_hall_map.json"
 
@@ -3037,6 +4426,7 @@ localized_names = Dictionary[String, String]({
 "en": "Pawnshop (Sunday)",
 "ja": "質屋(日曜)"
 })
+tile_size = 16
 height = 24
 legend = Dictionary[String, Resource]({
 "F": SubResource("Resource_3cupv"),
@@ -3048,12 +4438,60 @@ legend = Dictionary[String, Resource]({
 "ⓞ": SubResource("Resource_yftj7"),
 "㊍": SubResource("Resource_q572w")
 })
+decor = Dictionary[String, String]({})
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch3_clearwater"
 next_level = "res://data/levels/ch4_pawnshop.tres"
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray()
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray()
 layout_path = "res://data/levels/ch3_pawnshop_map.json"
 
@@ -3171,6 +4609,7 @@ localized_names = Dictionary[String, String]({
 "en": "Plaza Freight Elevator",
 "ja": "広場の貨物エレベーター"
 })
+tile_size = 16
 height = 40
 legend = Dictionary[String, Resource]({
 "L": SubResource("Resource_rqwqw"),
@@ -3186,11 +4625,60 @@ legend = Dictionary[String, Resource]({
 "Ⓧ": SubResource("Resource_3yq2a"),
 "ⓢ": SubResource("Resource_dumfg")
 })
+decor = Dictionary[String, String]({})
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch3_clearwater"
+next_level = ""
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray()
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray("維修盒還泡在水裡。", "往上走是貨梯和泵室。")
 layout_path = "res://data/levels/ch3_plaza_map.json"
 
@@ -3306,6 +4794,7 @@ localized_names = Dictionary[String, String]({
 "en": "Sump and Pump Room",
 "ja": "排水槽とポンプ室"
 })
+tile_size = 16
 height = 42
 legend = Dictionary[String, Resource]({
 "c": SubResource("Resource_gx2ex"),
@@ -3324,11 +4813,60 @@ legend = Dictionary[String, Resource]({
 "☘": SubResource("Resource_2oi6r"),
 "⥤": SubResource("Resource_7065b")
 })
+decor = Dictionary[String, String]({})
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch3_clearwater"
+next_level = ""
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray("ch3_b_c02_upper_route")
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray()
 layout_path = "res://data/levels/ch3_pump_map.json"
 
@@ -3403,6 +4941,7 @@ localized_names = Dictionary[String, String]({
 "en": "Far Shore Model Apartments",
 "ja": "晴岸のモデルルーム"
 })
+tile_size = 16
 height = 24
 legend = Dictionary[String, Resource]({
 "Ⅹ": SubResource("Resource_eaxtd"),
@@ -3413,11 +4952,60 @@ legend = Dictionary[String, Resource]({
 "Ⓤ": SubResource("Resource_bg1jp"),
 "ⓛ": SubResource("Resource_xlqf3")
 })
+decor = Dictionary[String, String]({})
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch3_clearwater"
+next_level = ""
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray()
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray()
 layout_path = "res://data/levels/ch3_showroom_map.json"
 
@@ -3495,6 +5083,7 @@ localized_names = Dictionary[String, String]({
 "en": "Old Factory Outer Hallway",
 "ja": "旧工場の外廊下"
 })
+tile_size = 16
 height = 24
 legend = Dictionary[String, Resource]({
 "Щ": SubResource("Resource_mhoom"),
@@ -3506,11 +5095,60 @@ legend = Dictionary[String, Resource]({
 "▧": SubResource("Resource_2y0bm"),
 "⟿": SubResource("Resource_ereca")
 })
+decor = Dictionary[String, String]({})
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch4_hollow"
+next_level = ""
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray()
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray()
 layout_path = "res://data/levels/ch4_factory_approach_map.json"
 
@@ -3564,6 +5202,7 @@ localized_names = Dictionary[String, String]({
 "en": "Sweep Work Corridor",
 "ja": "清掃の作業通路"
 })
+tile_size = 16
 height = 24
 legend = Dictionary[String, Resource]({
 "↥": SubResource("Resource_ybp87"),
@@ -3572,11 +5211,60 @@ legend = Dictionary[String, Resource]({
 "ⓩ": SubResource("Resource_mdgvc"),
 "⦿": SubResource("Resource_hiqu1")
 })
+decor = Dictionary[String, String]({})
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch4_hollow"
+next_level = ""
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray()
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray()
 layout_path = "res://data/levels/ch4_factory_cleaning_map.json"
 
@@ -3688,6 +5376,7 @@ localized_names = Dictionary[String, String]({
 "en": "Old Factory Loading Bay",
 "ja": "旧工場の荷さばき場"
 })
+tile_size = 16
 height = 24
 legend = Dictionary[String, Resource]({
 "b": SubResource("Resource_vpyr5"),
@@ -3704,11 +5393,60 @@ legend = Dictionary[String, Resource]({
 "⚑": SubResource("Resource_6ndbq"),
 "⤒": SubResource("Resource_7j1q4")
 })
+decor = Dictionary[String, String]({})
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch4_hollow"
+next_level = ""
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray()
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray()
 layout_path = "res://data/levels/ch4_factory_loading_map.json"
 
@@ -3777,6 +5515,7 @@ localized_names = Dictionary[String, String]({
 "en": "Original Ledger Office",
 "ja": "原簿の事務室"
 })
+tile_size = 16
 height = 24
 legend = Dictionary[String, Resource]({
 "↧": SubResource("Resource_g1dhs"),
@@ -3785,11 +5524,60 @@ legend = Dictionary[String, Resource]({
 "ⓛ": SubResource("Resource_ttc74"),
 "⟰": SubResource("Resource_3fgq8")
 })
+decor = Dictionary[String, String]({})
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch4_hollow"
+next_level = ""
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray()
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray()
 layout_path = "res://data/levels/ch4_factory_office_map.json"
 
@@ -3834,6 +5622,7 @@ localized_names = Dictionary[String, String]({
 "en": "Factory Wiring Corridor",
 "ja": "工場の配線通路"
 })
+tile_size = 16
 height = 24
 legend = Dictionary[String, Resource]({
 "b": SubResource("Resource_83kxt"),
@@ -3847,11 +5636,60 @@ legend = Dictionary[String, Resource]({
 "↟": SubResource("Resource_3o8xu"),
 "⚘": SubResource("Resource_kw18f")
 })
+decor = Dictionary[String, String]({})
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch4_hollow"
+next_level = ""
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray()
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray()
 layout_path = "res://data/levels/ch4_factory_relay_map.json"
 
@@ -3904,6 +5742,7 @@ localized_names = Dictionary[String, String]({
 "en": "Factory Stairs and Roof",
 "ja": "工場の帰り階段と屋上"
 })
+tile_size = 16
 height = 24
 legend = Dictionary[String, Resource]({
 "q": SubResource("Resource_7bivd"),
@@ -3912,11 +5751,60 @@ legend = Dictionary[String, Resource]({
 "♣": SubResource("Resource_cgb4g"),
 "⟱": SubResource("Resource_kboht")
 })
+decor = Dictionary[String, String]({})
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch4_hollow"
+next_level = ""
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray()
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray()
 layout_path = "res://data/levels/ch4_factory_roof_map.json"
 
@@ -4010,6 +5898,7 @@ localized_names = Dictionary[String, String]({
 "en": "Sweep Line Safe Platform",
 "ja": "清掃ラインの安全台"
 })
+tile_size = 16
 height = 24
 legend = Dictionary[String, Resource]({
 "↡": SubResource("Resource_yxhhi"),
@@ -4020,11 +5909,60 @@ legend = Dictionary[String, Resource]({
 "⚒": SubResource("Resource_kx5e2"),
 "⤓": SubResource("Resource_th7pn")
 })
+decor = Dictionary[String, String]({})
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch4_hollow"
+next_level = ""
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray()
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray()
 layout_path = "res://data/levels/ch4_factory_safety_map.json"
 
@@ -4088,6 +6026,7 @@ localized_names = Dictionary[String, String]({
 "en": "Sweep Work Lane",
 "ja": "清掃の作業レーン"
 })
+tile_size = 16
 height = 24
 legend = Dictionary[String, Resource]({
 "↤": SubResource("Resource_kk4gx"),
@@ -4097,11 +6036,60 @@ legend = Dictionary[String, Resource]({
 "⭗": SubResource("Resource_so4ah"),
 "⭙": SubResource("Resource_vsrld")
 })
+decor = Dictionary[String, String]({})
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch4_hollow"
+next_level = ""
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray()
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray()
 layout_path = "res://data/levels/ch4_factory_work_map.json"
 
@@ -4191,6 +6179,7 @@ localized_names = Dictionary[String, String]({
 "en": "Care Ward",
 "ja": "療養病棟"
 })
+tile_size = 16
 height = 24
 legend = Dictionary[String, Resource]({
 "q": SubResource("Resource_8uf6y"),
@@ -4205,11 +6194,60 @@ legend = Dictionary[String, Resource]({
 "ⓥ": SubResource("Resource_5uyew"),
 "♠": SubResource("Resource_bykho")
 })
+decor = Dictionary[String, String]({})
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch4_hollow"
+next_level = ""
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray()
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray()
 layout_path = "res://data/levels/ch4_nursing_ward_map.json"
 
@@ -4279,6 +6317,7 @@ localized_names = Dictionary[String, String]({
 "en": "Pawnshop (Day of the Visit)",
 "ja": "質屋(約束の日)"
 })
+tile_size = 16
 height = 24
 legend = Dictionary[String, Resource]({
 "V": SubResource("Resource_gx3f5"),
@@ -4288,11 +6327,60 @@ legend = Dictionary[String, Resource]({
 "⟹": SubResource("Resource_j7u83"),
 "㊍": SubResource("Resource_exjrk")
 })
+decor = Dictionary[String, String]({})
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch4_hollow"
+next_level = ""
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray()
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray()
 layout_path = "res://data/levels/ch4_pawnshop_map.json"
 
@@ -4348,6 +6436,7 @@ localized_names = Dictionary[String, String]({
 "en": "Restoration Hall Shift Entrance",
 "ja": "復元館の交代口"
 })
+tile_size = 16
 height = 24
 legend = Dictionary[String, Resource]({
 "Ⅷ": SubResource("Resource_75j1h"),
@@ -4356,11 +6445,60 @@ legend = Dictionary[String, Resource]({
 "♫": SubResource("Resource_kvvyb"),
 "⚐": SubResource("Resource_ire5t")
 })
+decor = Dictionary[String, String]({})
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch4_hollow"
+next_level = ""
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray()
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray()
 layout_path = "res://data/levels/ch4_revival_lounge_map.json"
 
@@ -4389,16 +6527,66 @@ localized_names = Dictionary[String, String]({
 "en": "Bed by the Side Window",
 "ja": "横の窓のベッド"
 })
+tile_size = 16
 height = 24
 legend = Dictionary[String, Resource]({
 "⇠": SubResource("Resource_68n1d"),
 "ⓠ": SubResource("Resource_14w0c")
 })
+decor = Dictionary[String, String]({})
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch4_hollow"
+next_level = ""
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray()
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray()
 layout_path = "res://data/levels/ch4_ward_lamp_bay_map.json"
 
@@ -4488,6 +6676,7 @@ localized_names = Dictionary[String, String]({
 "en": "Ward Front Desk",
 "ja": "病棟の外の受付"
 })
+tile_size = 16
 height = 24
 legend = Dictionary[String, Resource]({
 "Ⅱ": SubResource("Resource_4nomo"),
@@ -4497,11 +6686,60 @@ legend = Dictionary[String, Resource]({
 "ⓔ": SubResource("Resource_oc1ty"),
 "♪": SubResource("Resource_k55fv")
 })
+decor = Dictionary[String, String]({})
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch4_hollow"
+next_level = ""
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray()
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray()
 layout_path = "res://data/levels/ch4_ward_reception_map.json"
 
@@ -4583,6 +6821,7 @@ localized_names = Dictionary[String, String]({
 "en": "Alley Behind the Pawnshop",
 "ja": "質屋の裏路地"
 })
+tile_size = 16
 height = 24
 legend = Dictionary[String, Resource]({
 "⇄": SubResource("Resource_2bput"),
@@ -4590,11 +6829,60 @@ legend = Dictionary[String, Resource]({
 "◈": SubResource("Resource_dx0v4"),
 "⤋": SubResource("Resource_yll3f")
 })
+decor = Dictionary[String, String]({})
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch5_paymaster"
+next_level = ""
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray()
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray()
 layout_path = "res://data/levels/ch5_back_alley_map.json"
 
@@ -4666,6 +6954,7 @@ localized_names = Dictionary[String, String]({
 "en": "Basement Records Room",
 "ja": "地下の資料室"
 })
+tile_size = 16
 height = 24
 legend = Dictionary[String, Resource]({
 "Ⅵ": SubResource("Resource_3yltg"),
@@ -4678,11 +6967,60 @@ legend = Dictionary[String, Resource]({
 "♜": SubResource("Resource_gf12p"),
 "♮": SubResource("Resource_uvhu2")
 })
+decor = Dictionary[String, String]({})
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch5_paymaster"
+next_level = ""
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray()
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray()
 layout_path = "res://data/levels/ch5_basement_archive_map.json"
 
@@ -4732,6 +7070,7 @@ localized_names = Dictionary[String, String]({
 "en": "Alley Down to the Basement",
 "ja": "地下室へ下る路地"
 })
+tile_size = 16
 height = 42
 legend = Dictionary[String, Resource]({
 "‼": SubResource("Resource_1ut6a"),
@@ -4739,11 +7078,60 @@ legend = Dictionary[String, Resource]({
 "♧": SubResource("Resource_fpdij"),
 "⤊": SubResource("Resource_j3y0t")
 })
+decor = Dictionary[String, String]({})
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch5_paymaster"
+next_level = ""
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray()
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray()
 layout_path = "res://data/levels/ch5_basement_stair_map.json"
 
@@ -4791,17 +7179,67 @@ localized_names = Dictionary[String, String]({
 "en": "Gray Road Shift Hallway",
 "ja": "灰の道・交代の廊下"
 })
+tile_size = 16
 height = 24
 legend = Dictionary[String, Resource]({
 "Ⅶ": SubResource("Resource_gdcf0"),
 "Ⅹ": SubResource("Resource_vhy7s"),
 "⊞": SubResource("Resource_sedkn")
 })
+decor = Dictionary[String, String]({})
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch5_paymaster"
+next_level = ""
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray()
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray()
 layout_path = "res://data/levels/ch5_gray_path_map.json"
 
@@ -4892,6 +7330,7 @@ localized_names = Dictionary[String, String]({
 "en": "Harbor Street",
 "ja": "港の通り"
 })
+tile_size = 16
 height = 24
 legend = Dictionary[String, Resource]({
 "Ⅱ": SubResource("Resource_g7e5p"),
@@ -4899,11 +7338,60 @@ legend = Dictionary[String, Resource]({
 "Ⅷ": SubResource("Resource_dwee3"),
 "⇲": SubResource("Resource_c7p32")
 })
+decor = Dictionary[String, String]({})
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch5_paymaster"
+next_level = ""
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray()
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray()
 layout_path = "res://data/levels/ch5_harbor_street_map.json"
 
@@ -4969,6 +7457,7 @@ localized_names = Dictionary[String, String]({
 "en": "Pawnshop (Checking the Shelves)",
 "ja": "質屋(棚の確認)"
 })
+tile_size = 16
 height = 24
 legend = Dictionary[String, Resource]({
 "Ⅰ": SubResource("Resource_n8hlh"),
@@ -4978,11 +7467,60 @@ legend = Dictionary[String, Resource]({
 "♢": SubResource("Resource_ydadk"),
 "⟲": SubResource("Resource_njp0y")
 })
+decor = Dictionary[String, String]({})
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch5_paymaster"
+next_level = ""
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray()
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray()
 layout_path = "res://data/levels/ch5_pawnshop_map.json"
 
@@ -5080,6 +7618,7 @@ localized_names = Dictionary[String, String]({
 "en": "Phone Booth Alley",
 "ja": "電話ボックス横丁"
 })
+tile_size = 16
 height = 24
 legend = Dictionary[String, Resource]({
 "Ⅸ": SubResource("Resource_dfia7"),
@@ -5089,11 +7628,60 @@ legend = Dictionary[String, Resource]({
 "⎘": SubResource("Resource_q8li6"),
 "☎": SubResource("Resource_5l67c")
 })
+decor = Dictionary[String, String]({})
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch5_paymaster"
+next_level = ""
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray()
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray()
 layout_path = "res://data/levels/ch5_phone_alley_map.json"
 
@@ -5122,16 +7710,66 @@ localized_names = Dictionary[String, String]({
 "en": "Restoration Hall",
 "ja": "復元館"
 })
+tile_size = 16
 height = 24
 legend = Dictionary[String, Resource]({
 "Ⅳ": SubResource("Resource_5vnvx"),
 "ⓟ": SubResource("Resource_n3gsg")
 })
+decor = Dictionary[String, String]({})
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch5_paymaster"
+next_level = ""
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray()
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray()
 layout_path = "res://data/levels/ch5_revival_lounge_map.json"
 
@@ -5199,6 +7837,7 @@ localized_names = Dictionary[String, String]({
 "en": "Pear's Front Porch",
 "ja": "梨の家の玄関先"
 })
+tile_size = 16
 height = 24
 legend = Dictionary[String, Resource]({
 "ⅺ": SubResource("Resource_hp311"),
@@ -5206,11 +7845,60 @@ legend = Dictionary[String, Resource]({
 "◇": SubResource("Resource_cus3j"),
 "◈": SubResource("Resource_xcoe7")
 })
+decor = Dictionary[String, String]({})
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch6_unmooring"
+next_level = ""
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray()
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray()
 layout_path = "res://data/levels/ch6_ali_homefront_map.json"
 
@@ -5364,6 +8052,7 @@ localized_names = Dictionary[String, String]({
 "en": "Broadcast Station Yard",
 "ja": "放送局の前庭"
 })
+tile_size = 16
 height = 24
 legend = Dictionary[String, Resource]({
 "ⅴ": SubResource("Resource_di4bl"),
@@ -5382,11 +8071,60 @@ legend = Dictionary[String, Resource]({
 "⚑": SubResource("Resource_2gw5r"),
 "⤈": SubResource("Resource_aa6rr")
 })
+decor = Dictionary[String, String]({})
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch6_unmooring"
+next_level = ""
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray()
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray()
 layout_path = "res://data/levels/ch6_broadcast_outside_map.json"
 
@@ -5429,17 +8167,67 @@ localized_names = Dictionary[String, String]({
 "en": "Broadcast Station Overpass",
 "ja": "放送局の高架通路"
 })
+tile_size = 16
 height = 24
 legend = Dictionary[String, Resource]({
 "ⅲ": SubResource("Resource_10drd"),
 "ⅳ": SubResource("Resource_qkywq"),
 "ⓐ": SubResource("Resource_gxag8")
 })
+decor = Dictionary[String, String]({})
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch6_unmooring"
+next_level = ""
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray()
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray()
 layout_path = "res://data/levels/ch6_broadcast_overpass_map.json"
 
@@ -5491,6 +8279,7 @@ localized_names = Dictionary[String, String]({
 "en": "Broadcast Station Roof",
 "ja": "放送局の屋上"
 })
+tile_size = 16
 height = 24
 legend = Dictionary[String, Resource]({
 "⇓": SubResource("Resource_toiy6"),
@@ -5498,11 +8287,60 @@ legend = Dictionary[String, Resource]({
 "⏏": SubResource("Resource_r6ali"),
 "⤉": SubResource("Resource_diixr")
 })
+decor = Dictionary[String, String]({})
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch6_unmooring"
+next_level = ""
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray()
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray()
 layout_path = "res://data/levels/ch6_broadcast_roof_map.json"
 
@@ -5600,6 +8438,7 @@ localized_names = Dictionary[String, String]({
 "en": "Harbor Plaza (Before the Broadcast)",
 "ja": "港の広場(放送前)"
 })
+tile_size = 16
 height = 24
 legend = Dictionary[String, Resource]({
 "ⅰ": SubResource("Resource_0twtj"),
@@ -5614,11 +8453,60 @@ legend = Dictionary[String, Resource]({
 "㈣": SubResource("Resource_jfbek"),
 "㈤": SubResource("Resource_o35bd")
 })
+decor = Dictionary[String, String]({})
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch6_unmooring"
+next_level = ""
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray("ch6_dispatch_b10_delivery")
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray()
 layout_path = "res://data/levels/ch6_harbor_plaza_map.json"
 
@@ -5701,6 +8589,7 @@ localized_names = Dictionary[String, String]({
 "en": "Pawnshop (Rainy Night)",
 "ja": "質屋(雨の夜)"
 })
+tile_size = 16
 height = 24
 legend = Dictionary[String, Resource]({
 "⍈": SubResource("Resource_bf5x5"),
@@ -5715,11 +8604,60 @@ legend = Dictionary[String, Resource]({
 "㊋": SubResource("Resource_xx5my"),
 "㊌": SubResource("Resource_yffmn")
 })
+decor = Dictionary[String, String]({})
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch6_unmooring"
+next_level = ""
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray()
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray()
 layout_path = "res://data/levels/ch6_pawnshop_map.json"
 
@@ -5760,6 +8698,7 @@ localized_names = Dictionary[String, String]({
 "en": "Pawnshop Bathroom",
 "ja": "質屋の浴室"
 })
+tile_size = 16
 height = 24
 legend = Dictionary[String, Resource]({
 "⍇": SubResource("Resource_sa2ek"),
@@ -5768,11 +8707,60 @@ legend = Dictionary[String, Resource]({
 "㊅": SubResource("Resource_oakbs"),
 "㊆": SubResource("Resource_wc0eg")
 })
+decor = Dictionary[String, String]({})
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch6_unmooring"
+next_level = ""
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray()
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray()
 layout_path = "res://data/levels/ch6_pawnshop_bath_map.json"
 
@@ -5857,6 +8845,7 @@ localized_names = Dictionary[String, String]({
 "en": "Street Beside the Market",
 "ja": "市場の外の通りと軒下"
 })
+tile_size = 16
 height = 24
 legend = Dictionary[String, Resource]({
 "ⅸ": SubResource("Resource_l6pdj"),
@@ -5866,11 +8855,60 @@ legend = Dictionary[String, Resource]({
 "ⓥ": SubResource("Resource_yatp1"),
 "◆": SubResource("Resource_skem6")
 })
+decor = Dictionary[String, String]({})
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch6_unmooring"
+next_level = ""
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray()
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray()
 layout_path = "res://data/levels/ch6_rain_chase_alley_map.json"
 
@@ -5923,6 +8961,7 @@ localized_names = Dictionary[String, String]({
 "en": "Recording Booth",
 "ja": "放送局の録音室"
 })
+tile_size = 16
 height = 24
 legend = Dictionary[String, Resource]({
 "ⅶ": SubResource("Resource_tvaet"),
@@ -5934,11 +8973,60 @@ legend = Dictionary[String, Resource]({
 "⚒": SubResource("Resource_w73gu"),
 "⚓": SubResource("Resource_0udro")
 })
+decor = Dictionary[String, String]({})
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch6_unmooring"
+next_level = ""
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray()
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray()
 layout_path = "res://data/levels/ch6_recording_booth_map.json"
 
@@ -6020,6 +9108,7 @@ localized_names = Dictionary[String, String]({
 "en": "Ward Front Desk (Night)",
 "ja": "病棟の外の受付(夜)"
 })
+tile_size = 16
 height = 24
 legend = Dictionary[String, Resource]({
 "⎔": SubResource("Resource_k1vd4"),
@@ -6031,11 +9120,60 @@ legend = Dictionary[String, Resource]({
 "⎛": SubResource("Resource_aa08h"),
 "⎜": SubResource("Resource_82a65")
 })
+decor = Dictionary[String, String]({})
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"ch6_unmooring"
+next_level = ""
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray()
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray()
 layout_path = "res://data/levels/ch6_ward_reception_map.json"
 
@@ -6053,100 +9191,540 @@ id = &"ah_po"
 script = ExtResource("13_rr1u8")
 id = &"melee_dagger"
 display_name = "單分子匕首"
+color = Color(1, 1, 1, 1)
+fire_interval = 0.15
+magazine_size = 0
+max_reserve = -1
+reload_time = 1.2
+ammo_per_shot = 1
+pellets = 1
+spread_degrees = 0.0
+random_spread_degrees = 0.0
+is_energy = false
+description = ""
 localized_names = Dictionary[String, String]({
 "en": "Monomolecular Dagger",
 "ja": "単分子ダガー"
 })
+localized_descriptions = Dictionary[String, String]({})
+special = ""
+localized_specials = Dictionary[String, String]({})
+melee_profile = ""
+melee_shape = "blade"
+melee_length = 18.0
+light_range = 0.0
+light_cone_degrees = 40.0
+light_energy = 1.0
+light_color = Color(1, 0.95, 0.85, 1)
+light_jitter = 0.0
+light_sight = false
+light_dims_until_ready = false
+fire_sound = &"shot_rifle"
+screen_shake = 0.0
+camera_kick = 1.5
+recoil = 0.0
+muzzle_light_energy = 1.2
+muzzle_flare_size = 15.0
+muzzle_spark_count = 3
+muzzle_light_radius = 56.0
+muzzle_fx_interval = 0.0
+screen_shake_time = 0.08
+ejects_casing = true
+bloom_per_shot = 0.15
+short_name = ""
+localized_short_names = Dictionary[String, String]({})
+ammo_icon = &""
+visual_id = "rifle"
 
 [sub_resource type="Resource" id="Resource_6jmf0"]
 script = ExtResource("13_rr1u8")
 id = &"melee_blade"
 display_name = "熱能長刀"
+color = Color(1, 1, 1, 1)
+fire_interval = 0.15
+magazine_size = 0
+max_reserve = -1
+reload_time = 1.2
+ammo_per_shot = 1
+pellets = 1
+spread_degrees = 0.0
+random_spread_degrees = 0.0
+is_energy = false
+description = ""
 localized_names = Dictionary[String, String]({
 "en": "Thermal Blade",
 "ja": "熱刃"
 })
+localized_descriptions = Dictionary[String, String]({})
+special = ""
+localized_specials = Dictionary[String, String]({})
+melee_profile = ""
+melee_shape = "blade"
+melee_length = 18.0
+light_range = 0.0
+light_cone_degrees = 40.0
+light_energy = 1.0
+light_color = Color(1, 0.95, 0.85, 1)
+light_jitter = 0.0
+light_sight = false
+light_dims_until_ready = false
+fire_sound = &"shot_rifle"
+screen_shake = 0.0
+camera_kick = 1.5
+recoil = 0.0
+muzzle_light_energy = 1.2
+muzzle_flare_size = 15.0
+muzzle_spark_count = 3
+muzzle_light_radius = 56.0
+muzzle_fx_interval = 0.0
+screen_shake_time = 0.08
+ejects_casing = true
+bloom_per_shot = 0.15
+short_name = ""
+localized_short_names = Dictionary[String, String]({})
+ammo_icon = &""
+visual_id = "rifle"
 
 [sub_resource type="Resource" id="Resource_u320c"]
 script = ExtResource("13_rr1u8")
 id = &"melee_maul"
 display_name = "液壓錘"
+color = Color(1, 1, 1, 1)
+fire_interval = 0.15
+magazine_size = 0
+max_reserve = -1
+reload_time = 1.2
+ammo_per_shot = 1
+pellets = 1
+spread_degrees = 0.0
+random_spread_degrees = 0.0
+is_energy = false
+description = ""
 localized_names = Dictionary[String, String]({
 "en": "Hydraulic Maul",
 "ja": "油圧ハンマー"
 })
+localized_descriptions = Dictionary[String, String]({})
+special = ""
+localized_specials = Dictionary[String, String]({})
+melee_profile = ""
+melee_shape = "blade"
+melee_length = 18.0
+light_range = 0.0
+light_cone_degrees = 40.0
+light_energy = 1.0
+light_color = Color(1, 0.95, 0.85, 1)
+light_jitter = 0.0
+light_sight = false
+light_dims_until_ready = false
+fire_sound = &"shot_rifle"
+screen_shake = 0.0
+camera_kick = 1.5
+recoil = 0.0
+muzzle_light_energy = 1.2
+muzzle_flare_size = 15.0
+muzzle_spark_count = 3
+muzzle_light_radius = 56.0
+muzzle_fx_interval = 0.0
+screen_shake_time = 0.08
+ejects_casing = true
+bloom_per_shot = 0.15
+short_name = ""
+localized_short_names = Dictionary[String, String]({})
+ammo_icon = &""
+visual_id = "rifle"
 
 [sub_resource type="Resource" id="Resource_4cb0t"]
 script = ExtResource("13_rr1u8")
 id = &"melee_glaive"
 display_name = "離子戰戟"
+color = Color(1, 1, 1, 1)
+fire_interval = 0.15
+magazine_size = 0
+max_reserve = -1
+reload_time = 1.2
+ammo_per_shot = 1
+pellets = 1
+spread_degrees = 0.0
+random_spread_degrees = 0.0
+is_energy = false
+description = ""
 localized_names = Dictionary[String, String]({
 "en": "Ion Glaive",
 "ja": "イオングレイブ"
 })
+localized_descriptions = Dictionary[String, String]({})
+special = ""
+localized_specials = Dictionary[String, String]({})
+melee_profile = ""
+melee_shape = "blade"
+melee_length = 18.0
+light_range = 0.0
+light_cone_degrees = 40.0
+light_energy = 1.0
+light_color = Color(1, 0.95, 0.85, 1)
+light_jitter = 0.0
+light_sight = false
+light_dims_until_ready = false
+fire_sound = &"shot_rifle"
+screen_shake = 0.0
+camera_kick = 1.5
+recoil = 0.0
+muzzle_light_energy = 1.2
+muzzle_flare_size = 15.0
+muzzle_spark_count = 3
+muzzle_light_radius = 56.0
+muzzle_fx_interval = 0.0
+screen_shake_time = 0.08
+ejects_casing = true
+bloom_per_shot = 0.15
+short_name = ""
+localized_short_names = Dictionary[String, String]({})
+ammo_icon = &""
+visual_id = "rifle"
 
 [sub_resource type="Resource" id="Resource_hji2n"]
 script = ExtResource("13_rr1u8")
 id = &"melee_whip"
 display_name = "單分子鞭"
+color = Color(1, 1, 1, 1)
+fire_interval = 0.15
+magazine_size = 0
+max_reserve = -1
+reload_time = 1.2
+ammo_per_shot = 1
+pellets = 1
+spread_degrees = 0.0
+random_spread_degrees = 0.0
+is_energy = false
+description = ""
 localized_names = Dictionary[String, String]({
 "en": "Monomolecular Whip",
 "ja": "単分子ウィップ"
 })
+localized_descriptions = Dictionary[String, String]({})
+special = ""
+localized_specials = Dictionary[String, String]({})
+melee_profile = ""
+melee_shape = "blade"
+melee_length = 18.0
+light_range = 0.0
+light_cone_degrees = 40.0
+light_energy = 1.0
+light_color = Color(1, 0.95, 0.85, 1)
+light_jitter = 0.0
+light_sight = false
+light_dims_until_ready = false
+fire_sound = &"shot_rifle"
+screen_shake = 0.0
+camera_kick = 1.5
+recoil = 0.0
+muzzle_light_energy = 1.2
+muzzle_flare_size = 15.0
+muzzle_spark_count = 3
+muzzle_light_radius = 56.0
+muzzle_fx_interval = 0.0
+screen_shake_time = 0.08
+ejects_casing = true
+bloom_per_shot = 0.15
+short_name = ""
+localized_short_names = Dictionary[String, String]({})
+ammo_icon = &""
+visual_id = "rifle"
 
 [sub_resource type="Resource" id="Resource_7m6yn"]
 script = ExtResource("13_rr1u8")
 id = &"launcher"
 display_name = "震爆榴彈發射器"
+color = Color(1, 1, 1, 1)
+fire_interval = 0.15
+magazine_size = 0
+max_reserve = -1
+reload_time = 1.2
+ammo_per_shot = 1
+pellets = 1
+spread_degrees = 0.0
+random_spread_degrees = 0.0
+is_energy = false
+description = ""
 localized_names = Dictionary[String, String]({
 "en": "Shock Grenade Launcher",
 "ja": "ショックグレネードランチャー"
 })
+localized_descriptions = Dictionary[String, String]({})
+special = ""
+localized_specials = Dictionary[String, String]({})
+melee_profile = ""
+melee_shape = "blade"
+melee_length = 18.0
+light_range = 0.0
+light_cone_degrees = 40.0
+light_energy = 1.0
+light_color = Color(1, 0.95, 0.85, 1)
+light_jitter = 0.0
+light_sight = false
+light_dims_until_ready = false
+fire_sound = &"shot_rifle"
+screen_shake = 0.0
+camera_kick = 1.5
+recoil = 0.0
+muzzle_light_energy = 1.2
+muzzle_flare_size = 15.0
+muzzle_spark_count = 3
+muzzle_light_radius = 56.0
+muzzle_fx_interval = 0.0
+screen_shake_time = 0.08
+ejects_casing = true
+bloom_per_shot = 0.15
+short_name = ""
+localized_short_names = Dictionary[String, String]({})
+ammo_icon = &""
+visual_id = "rifle"
 
 [sub_resource type="Resource" id="Resource_mslhe"]
 script = ExtResource("13_rr1u8")
 id = &"laser"
 display_name = "維修切割光束"
+color = Color(1, 1, 1, 1)
+fire_interval = 0.15
+magazine_size = 0
+max_reserve = -1
+reload_time = 1.2
+ammo_per_shot = 1
+pellets = 1
+spread_degrees = 0.0
+random_spread_degrees = 0.0
+is_energy = false
+description = ""
 localized_names = Dictionary[String, String]({
 "en": "Maintenance Cutting Beam",
 "ja": "整備用切断ビーム"
 })
+localized_descriptions = Dictionary[String, String]({})
+special = ""
+localized_specials = Dictionary[String, String]({})
+melee_profile = ""
+melee_shape = "blade"
+melee_length = 18.0
+light_range = 0.0
+light_cone_degrees = 40.0
+light_energy = 1.0
+light_color = Color(1, 0.95, 0.85, 1)
+light_jitter = 0.0
+light_sight = false
+light_dims_until_ready = false
+fire_sound = &"shot_rifle"
+screen_shake = 0.0
+camera_kick = 1.5
+recoil = 0.0
+muzzle_light_energy = 1.2
+muzzle_flare_size = 15.0
+muzzle_spark_count = 3
+muzzle_light_radius = 56.0
+muzzle_fx_interval = 0.0
+screen_shake_time = 0.08
+ejects_casing = true
+bloom_per_shot = 0.15
+short_name = ""
+localized_short_names = Dictionary[String, String]({})
+ammo_icon = &""
+visual_id = "rifle"
 
 [sub_resource type="Resource" id="Resource_nyirt"]
 script = ExtResource("13_rr1u8")
 id = &"rifle"
 display_name = "K-7 守衛步槍"
+color = Color(1, 1, 1, 1)
+fire_interval = 0.15
+magazine_size = 0
+max_reserve = -1
+reload_time = 1.2
+ammo_per_shot = 1
+pellets = 1
+spread_degrees = 0.0
+random_spread_degrees = 0.0
+is_energy = false
+description = ""
 localized_names = Dictionary[String, String]({
 "en": "K-7 Guard Rifle",
 "ja": "K-7 警備ライフル"
 })
+localized_descriptions = Dictionary[String, String]({})
+special = ""
+localized_specials = Dictionary[String, String]({})
+melee_profile = ""
+melee_shape = "blade"
+melee_length = 18.0
+light_range = 0.0
+light_cone_degrees = 40.0
+light_energy = 1.0
+light_color = Color(1, 0.95, 0.85, 1)
+light_jitter = 0.0
+light_sight = false
+light_dims_until_ready = false
+fire_sound = &"shot_rifle"
+screen_shake = 0.0
+camera_kick = 1.5
+recoil = 0.0
+muzzle_light_energy = 1.2
+muzzle_flare_size = 15.0
+muzzle_spark_count = 3
+muzzle_light_radius = 56.0
+muzzle_fx_interval = 0.0
+screen_shake_time = 0.08
+ejects_casing = true
+bloom_per_shot = 0.15
+short_name = ""
+localized_short_names = Dictionary[String, String]({})
+ammo_icon = &""
+visual_id = "rifle"
 
 [sub_resource type="Resource" id="Resource_kcu67"]
 script = ExtResource("13_rr1u8")
 id = &"spread"
 display_name = "碎骨霰彈槍"
+color = Color(1, 1, 1, 1)
+fire_interval = 0.15
+magazine_size = 0
+max_reserve = -1
+reload_time = 1.2
+ammo_per_shot = 1
+pellets = 1
+spread_degrees = 0.0
+random_spread_degrees = 0.0
+is_energy = false
+description = ""
 localized_names = Dictionary[String, String]({
 "en": "Bonebreaker Shotgun",
 "ja": "ボーンブレイカー"
 })
+localized_descriptions = Dictionary[String, String]({})
+special = ""
+localized_specials = Dictionary[String, String]({})
+melee_profile = ""
+melee_shape = "blade"
+melee_length = 18.0
+light_range = 0.0
+light_cone_degrees = 40.0
+light_energy = 1.0
+light_color = Color(1, 0.95, 0.85, 1)
+light_jitter = 0.0
+light_sight = false
+light_dims_until_ready = false
+fire_sound = &"shot_rifle"
+screen_shake = 0.0
+camera_kick = 1.5
+recoil = 0.0
+muzzle_light_energy = 1.2
+muzzle_flare_size = 15.0
+muzzle_spark_count = 3
+muzzle_light_radius = 56.0
+muzzle_fx_interval = 0.0
+screen_shake_time = 0.08
+ejects_casing = true
+bloom_per_shot = 0.15
+short_name = ""
+localized_short_names = Dictionary[String, String]({})
+ammo_icon = &""
+visual_id = "rifle"
 
 [sub_resource type="Resource" id="Resource_k5fqm"]
 script = ExtResource("13_rr1u8")
 id = &"smg"
 display_name = "蜂鳴衝鋒槍"
+color = Color(1, 1, 1, 1)
+fire_interval = 0.15
+magazine_size = 0
+max_reserve = -1
+reload_time = 1.2
+ammo_per_shot = 1
+pellets = 1
+spread_degrees = 0.0
+random_spread_degrees = 0.0
+is_energy = false
+description = ""
 localized_names = Dictionary[String, String]({
 "en": "Buzz SMG",
 "ja": "バズ SMG"
 })
+localized_descriptions = Dictionary[String, String]({})
+special = ""
+localized_specials = Dictionary[String, String]({})
+melee_profile = ""
+melee_shape = "blade"
+melee_length = 18.0
+light_range = 0.0
+light_cone_degrees = 40.0
+light_energy = 1.0
+light_color = Color(1, 0.95, 0.85, 1)
+light_jitter = 0.0
+light_sight = false
+light_dims_until_ready = false
+fire_sound = &"shot_rifle"
+screen_shake = 0.0
+camera_kick = 1.5
+recoil = 0.0
+muzzle_light_energy = 1.2
+muzzle_flare_size = 15.0
+muzzle_spark_count = 3
+muzzle_light_radius = 56.0
+muzzle_fx_interval = 0.0
+screen_shake_time = 0.08
+ejects_casing = true
+bloom_per_shot = 0.15
+short_name = ""
+localized_short_names = Dictionary[String, String]({})
+ammo_icon = &""
+visual_id = "rifle"
 
 [sub_resource type="Resource" id="Resource_6q23a"]
 script = ExtResource("13_rr1u8")
 id = &"railgun"
 display_name = "清理隊磁軌槍"
+color = Color(1, 1, 1, 1)
+fire_interval = 0.15
+magazine_size = 0
+max_reserve = -1
+reload_time = 1.2
+ammo_per_shot = 1
+pellets = 1
+spread_degrees = 0.0
+random_spread_degrees = 0.0
+is_energy = false
+description = ""
 localized_names = Dictionary[String, String]({
 "en": "Cleanup Crew Railgun",
 "ja": "清掃隊のレールガン"
 })
+localized_descriptions = Dictionary[String, String]({})
+special = ""
+localized_specials = Dictionary[String, String]({})
+melee_profile = ""
+melee_shape = "blade"
+melee_length = 18.0
+light_range = 0.0
+light_cone_degrees = 40.0
+light_energy = 1.0
+light_color = Color(1, 0.95, 0.85, 1)
+light_jitter = 0.0
+light_sight = false
+light_dims_until_ready = false
+fire_sound = &"shot_rifle"
+screen_shake = 0.0
+camera_kick = 1.5
+recoil = 0.0
+muzzle_light_energy = 1.2
+muzzle_flare_size = 15.0
+muzzle_spark_count = 3
+muzzle_light_radius = 56.0
+muzzle_fx_interval = 0.0
+screen_shake_time = 0.08
+ejects_casing = true
+bloom_per_shot = 0.15
+short_name = ""
+localized_short_names = Dictionary[String, String]({})
+ammo_icon = &""
+visual_id = "rifle"
 
 [sub_resource type="Resource" id="Resource_sbeew"]
 script = ExtResource("4_kb2ry")
@@ -6210,6 +9788,7 @@ localized_names = Dictionary[String, String]({
 "en": "Lower Docks",
 "ja": "下層港区"
 })
+tile_size = 16
 height = 24
 legend = Dictionary[String, Resource]({
 "A": SubResource("Resource_q1wy0"),
@@ -6253,9 +9832,57 @@ decor = Dictionary[String, String]({
 })
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
+chapter = &"chapter_01"
 next_level = "res://data/levels/level_02.tres"
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray("radio_start", "radio_roof", "radio_market", "radio_market_mei", "radio_shield", "radio_forecast", "radio_mech", "radio_facility", "cut_c8_arm_noise", "radio_last")
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray("移動 {move_left}/{move_right}，跳躍 {jump}（按久跳更高）", "滑鼠瞄準，{shoot} 射擊；{weapon_next} 或 1～4 換武器", "按住 {block} 舉盾；子彈到的瞬間舉盾＝完美反彈", "{move_down}＋{jump} 從平台落下；{dash} 衝刺時無敵", "監視蜂在頭頂：往斜上方瞄準射擊", "敵人頭上出現青色菱形：按 {melee} 終結，回補彈藥", "鎮暴員正面擋子彈：跳過或衝刺穿越，打背後", "按 {interact} 搭乘機甲：爆炸彈頭無視盾牌", "打爆自爆蟲，爆炸會波及牠的同伴")
 layout_path = "res://data/levels/level_01_map.json"
 
@@ -6301,10 +9928,50 @@ display_name = "升降井維護備忘"
 script = ExtResource("13_rr1u8")
 id = &"laser"
 display_name = "維修切割光束"
+color = Color(1, 1, 1, 1)
+fire_interval = 0.15
+magazine_size = 0
+max_reserve = -1
+reload_time = 1.2
+ammo_per_shot = 1
+pellets = 1
+spread_degrees = 0.0
+random_spread_degrees = 0.0
+is_energy = false
+description = ""
 localized_names = Dictionary[String, String]({
 "en": "Maintenance Cutting Beam",
 "ja": "整備用切断ビーム"
 })
+localized_descriptions = Dictionary[String, String]({})
+special = ""
+localized_specials = Dictionary[String, String]({})
+melee_profile = ""
+melee_shape = "blade"
+melee_length = 18.0
+light_range = 0.0
+light_cone_degrees = 40.0
+light_energy = 1.0
+light_color = Color(1, 0.95, 0.85, 1)
+light_jitter = 0.0
+light_sight = false
+light_dims_until_ready = false
+fire_sound = &"shot_rifle"
+screen_shake = 0.0
+camera_kick = 1.5
+recoil = 0.0
+muzzle_light_energy = 1.2
+muzzle_flare_size = 15.0
+muzzle_spark_count = 3
+muzzle_light_radius = 56.0
+muzzle_fx_interval = 0.0
+screen_shake_time = 0.08
+ejects_casing = true
+bloom_per_shot = 0.15
+short_name = ""
+localized_short_names = Dictionary[String, String]({})
+ammo_icon = &""
+visual_id = "rifle"
 
 [sub_resource type="Resource" id="Resource_88slo"]
 script = ExtResource("5_4mrjh")
@@ -6325,28 +9992,148 @@ display_name = "夾層區居民通知"
 script = ExtResource("13_rr1u8")
 id = &"spread"
 display_name = "碎骨霰彈槍"
+color = Color(1, 1, 1, 1)
+fire_interval = 0.15
+magazine_size = 0
+max_reserve = -1
+reload_time = 1.2
+ammo_per_shot = 1
+pellets = 1
+spread_degrees = 0.0
+random_spread_degrees = 0.0
+is_energy = false
+description = ""
 localized_names = Dictionary[String, String]({
 "en": "Bonebreaker Shotgun",
 "ja": "ボーンブレイカー"
 })
+localized_descriptions = Dictionary[String, String]({})
+special = ""
+localized_specials = Dictionary[String, String]({})
+melee_profile = ""
+melee_shape = "blade"
+melee_length = 18.0
+light_range = 0.0
+light_cone_degrees = 40.0
+light_energy = 1.0
+light_color = Color(1, 0.95, 0.85, 1)
+light_jitter = 0.0
+light_sight = false
+light_dims_until_ready = false
+fire_sound = &"shot_rifle"
+screen_shake = 0.0
+camera_kick = 1.5
+recoil = 0.0
+muzzle_light_energy = 1.2
+muzzle_flare_size = 15.0
+muzzle_spark_count = 3
+muzzle_light_radius = 56.0
+muzzle_fx_interval = 0.0
+screen_shake_time = 0.08
+ejects_casing = true
+bloom_per_shot = 0.15
+short_name = ""
+localized_short_names = Dictionary[String, String]({})
+ammo_icon = &""
+visual_id = "rifle"
 
 [sub_resource type="Resource" id="Resource_7iwgy"]
 script = ExtResource("13_rr1u8")
 id = &"rifle"
 display_name = "K-7 守衛步槍"
+color = Color(1, 1, 1, 1)
+fire_interval = 0.15
+magazine_size = 0
+max_reserve = -1
+reload_time = 1.2
+ammo_per_shot = 1
+pellets = 1
+spread_degrees = 0.0
+random_spread_degrees = 0.0
+is_energy = false
+description = ""
 localized_names = Dictionary[String, String]({
 "en": "K-7 Guard Rifle",
 "ja": "K-7 警備ライフル"
 })
+localized_descriptions = Dictionary[String, String]({})
+special = ""
+localized_specials = Dictionary[String, String]({})
+melee_profile = ""
+melee_shape = "blade"
+melee_length = 18.0
+light_range = 0.0
+light_cone_degrees = 40.0
+light_energy = 1.0
+light_color = Color(1, 0.95, 0.85, 1)
+light_jitter = 0.0
+light_sight = false
+light_dims_until_ready = false
+fire_sound = &"shot_rifle"
+screen_shake = 0.0
+camera_kick = 1.5
+recoil = 0.0
+muzzle_light_energy = 1.2
+muzzle_flare_size = 15.0
+muzzle_spark_count = 3
+muzzle_light_radius = 56.0
+muzzle_fx_interval = 0.0
+screen_shake_time = 0.08
+ejects_casing = true
+bloom_per_shot = 0.15
+short_name = ""
+localized_short_names = Dictionary[String, String]({})
+ammo_icon = &""
+visual_id = "rifle"
 
 [sub_resource type="Resource" id="Resource_jy2c2"]
 script = ExtResource("13_rr1u8")
 id = &"smg"
 display_name = "蜂鳴衝鋒槍"
+color = Color(1, 1, 1, 1)
+fire_interval = 0.15
+magazine_size = 0
+max_reserve = -1
+reload_time = 1.2
+ammo_per_shot = 1
+pellets = 1
+spread_degrees = 0.0
+random_spread_degrees = 0.0
+is_energy = false
+description = ""
 localized_names = Dictionary[String, String]({
 "en": "Buzz SMG",
 "ja": "バズ SMG"
 })
+localized_descriptions = Dictionary[String, String]({})
+special = ""
+localized_specials = Dictionary[String, String]({})
+melee_profile = ""
+melee_shape = "blade"
+melee_length = 18.0
+light_range = 0.0
+light_cone_degrees = 40.0
+light_energy = 1.0
+light_color = Color(1, 0.95, 0.85, 1)
+light_jitter = 0.0
+light_sight = false
+light_dims_until_ready = false
+fire_sound = &"shot_rifle"
+screen_shake = 0.0
+camera_kick = 1.5
+recoil = 0.0
+muzzle_light_energy = 1.2
+muzzle_flare_size = 15.0
+muzzle_spark_count = 3
+muzzle_light_radius = 56.0
+muzzle_fx_interval = 0.0
+screen_shake_time = 0.08
+ejects_casing = true
+bloom_per_shot = 0.15
+short_name = ""
+localized_short_names = Dictionary[String, String]({})
+ammo_icon = &""
+visual_id = "rifle"
 
 [sub_resource type="Resource" id="Resource_awwr2"]
 script = ExtResource("5_4mrjh")
@@ -6527,6 +10314,7 @@ localized_names = Dictionary[String, String]({
 "en": "Lift Shaft and Mezzanine",
 "ja": "昇降路と中層区"
 })
+tile_size = 16
 height = 24
 legend = Dictionary[String, Resource]({
 "+": SubResource("Resource_gcudv"),
@@ -6588,8 +10376,56 @@ decor = Dictionary[String, String]({
 sign_texts = PackedStringArray("拉麵", "薬", "酒場", "義体", "電腦")
 billboard_ads = PackedStringArray("天穹集團|讓天空屬於每個人")
 chapter = &"chapter_02"
+next_level = ""
+intro_scene = &""
+boss_scene = &""
+lock_boss_arena = false
+outro_scene = &""
+channel_scenes = Dictionary[StringName, StringName]({})
+durable_channel_results = false
+channel_done_flags = Dictionary[StringName, StringName]({})
+channel_done_extra_flags = Dictionary[StringName, PackedStringArray]({})
+channel_cleared_flags = Dictionary[StringName, StringName]({})
+channel_cleared_extra_flags = Dictionary[StringName, PackedStringArray]({})
+skip_portal = &""
 skip_flags = PackedStringArray()
+skip_label = ""
+skip_note = ""
+skip_label_i18n = Dictionary[String, String]({})
+skip_note_i18n = Dictionary[String, String]({})
 story_triggers = PackedStringArray("c2_radio_start", "c2_radio_barrel", "c2_radio_k1", "cut_c5_memory", "c2_reclaimer_glass", "c2_radio_cloak", "c2_radio_wall", "c2_radio_corridor", "cut_c9_alarm", "c2_curtain", "c2_radio_power", "c2_radio_medic", "c2_radio_k2", "c2_radio_captain", "c2_radio_last")
+story_health_rewards = Dictionary[StringName, int]({})
+home_meals = Dictionary[StringName, bool]({})
+cinematic_entries = Array[ExtResource("2_jec1y")]([])
+jacket_off_flag = &""
+jacket_taken_flag = &""
+persistent_world = false
+safe_resume_level = ""
+show_chapter_card = true
+announce_area = true
+after_intro_portal = &""
+complete_after_intro = false
+complete_on_flag = &""
+chapter_card_flag = &""
+death_credit_penalty = 0.05
+death_credit_cap = 0
+death_boss_recovery = 0.3
+attack_caps = {}
+haul = ""
+lamp_search = ""
+meal_round = ""
+collector_round = ""
+unarmed = false
+unarmed_after = &""
+unarmed_to = 0.0
+rain = true
+shootable_lamps = false
+scenery_reacts = false
+puzzle_rooms = Array[ExtResource("12_5fxaw")]([])
+restrained_view_columns = Vector2i(0, 0)
+fog_color = Color(0.55, 0.45, 0.85, 1)
+lighting_zones = Array[ExtResource("10_enijh")]([])
+lighting_events = Array[ExtResource("9_tctf5")]([])
 hints = PackedStringArray("升降井口：先沿著這裡走，電梯會把你帶到更高的地方", "敵人身邊的油桶：先打爆它", "站在燈下，迷彩獵手就會現形；隱形時留意閃爍的空氣", "有路卻看不見？往有燈的地方走，燈照到的地方路才會浮現")
 layout_path = "res://data/levels/level_02_map.json"
 
@@ -6708,7 +10544,7 @@ digests = Dictionary[String, String]({
 "res://data/enemies/watchdog.tres": "5ca6828f9c21dc2cdc3ef4f6ec3ba6f12fba201869a59e1d3afa7f119421aa08",
 "res://data/enemies/yong.tres": "7f01b11e07720be3e5e96e64fae480457dfd3e2cb5d31c30131cc160eaa42828",
 "res://data/levels/ch1_booth_alley.tres": "9ee34cc51fcfe36b982ed7c041be2bf8811cdacaf853dc244f8a4155e03ab9e4",
-"res://data/levels/ch1_handoff.tres": "e29263f51932742405584e048e6df4c5b7e911f7e6b050f91f2a0c2cb7c4a777",
+"res://data/levels/ch1_handoff.tres": "5f06b387510a7749ade14f32d6c589d591762ca18c07f7dff088b6af26f9cc21",
 "res://data/levels/ch1_lounge.tres": "72f909b440249370b710b881526a87e46f163944f2867ad564dfc11c0bd0a78e",
 "res://data/levels/ch1_opening_roof.tres": "f8db835fc9f51062723c439532de0064c343d95f6b3a0b19749e69bcad9ea03c",
 "res://data/levels/ch1_pawnshop.tres": "59fdc32cdfe026d5265e536381864371b3c165aed21f9d4d6a93ebc187f8cf3d",

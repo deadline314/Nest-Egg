@@ -103,6 +103,8 @@ var _leader_spans: Array[Vector2] = []
 ## keycaps 模式的排版（文字或綁定改變時重算）：每段 {text, x, cap}，x 是相對文字框左緣的起點。
 var _segments: Array[Dictionary] = []
 var _reject_left := 0.0
+var _answer_left := 0.0
+var _asking := ""
 var _rest_left := 0.0
 static var _token_regex: RegEx
 
@@ -314,6 +316,17 @@ func reject() -> void:
 	queue_redraw()
 
 
+## 按了以後的回答（門被什麼鎖住）：同一個位置換成這一句，過幾秒換回平常的提示。
+func answer(line: String, seconds: float) -> void:
+	if line.is_empty():
+		return
+	if _answer_left <= 0.0:
+		_asking = text
+	_answer_left = seconds
+	text = line
+	reject()
+
+
 func is_rejecting() -> bool:
 	return _reject_left > 0.0
 
@@ -335,6 +348,10 @@ func _process(delta: float) -> void:
 	if _reject_left > 0.0:
 		_reject_left = maxf(0.0, _reject_left - delta)
 		queue_redraw()
+	if _answer_left > 0.0:
+		_answer_left -= delta
+		if _answer_left <= 0.0:
+			text = _asking
 	var unit := WorldText.fit(self)
 	if not is_equal_approx(unit, _unit):
 		_unit = unit
@@ -428,6 +445,8 @@ func _player_near(blocked := _presentation_blocked()) -> bool:
 	# 站著看頭目登場時不能操作，也不提示操作。
 	if player != null and player.has_method(&"is_watching") and player.call(&"is_watching"):
 		return false
+	if _answer_left > 0.0:
+		return PromptLayout.claim_interaction(self, -1.0) and TextTraffic.claim(self, kind())
 	# 手上舉著東西時只教怎麼丟；地上東西的說明等手空了再出（NE-612）。
 	if text_kind == &"pickup" and (HudRules.boss_fight or player is Player and (player as Player).carry.held != null):
 		return false

@@ -1,6 +1,6 @@
 """畫舊鐵門（二樓帳房的家屬出口，地圖和過場 S13 是同一扇）：倉庫那扇鐵門的底圖，加上掉漆和上下的鏽；門框嵌進磚牆，上面一根水泥過梁。
 
-同一種嵌法也用在榕伯的木拉門（公眾攤道和裝卸間兩頭）。
+同一種嵌法也用在榕伯的木拉門（公眾攤道和裝卸間兩頭），和倉庫上層通外面的灰鐵門（service：外面是水泥過梁，裡面是跟柱子同一種的鋼樑）。
 
 用法：python tools/assets/old_iron_door.py
 """
@@ -68,8 +68,16 @@ def weathered(image, ends, spots):
     return Image.fromarray((np.clip(out, 0, 1) * 255).astype(np.uint8), "RGBA")
 
 
-def set_in_wall(frame):
-    """門框往牆裡退：上面一根水泥過梁，框和磚之間一圈陰影；磚就是牆上原本的磚。"""
+def repainted(image, tint, keep):
+    """換一種漆：保留明暗，顏色往 tint 靠，keep 是原本的顏色留幾成。"""
+    art = np.asarray(image.convert("RGBA")).astype(float) / 255.0
+    light = (art[..., :3] @ [0.3, 0.59, 0.11])[..., None]
+    art[..., :3] = np.clip(art[..., :3] * keep + light * np.array(tint) * (1 - keep), 0, 1)
+    return Image.fromarray((art * 255).astype(np.uint8), "RGBA")
+
+
+def set_in_wall(frame, beam=(0.2, 0.195, 0.2)):
+    """門框往牆裡退：上面一根過梁（預設水泥），框和磚之間一圈陰影；磚就是牆上原本的磚。"""
     left, top, right, bottom = MARGIN
     width, height = frame.width + left + right, frame.height + top + bottom
     out = np.zeros((height, width, 4))
@@ -86,7 +94,7 @@ def set_in_wall(frame):
         out[y0:y1, x0:x1, :3][keep] = shade[keep]
         out[y0:y1, x0:x1, 3][keep] = 1
 
-    block(4, 4, width - 4, top + 4, np.array([0.2, 0.195, 0.2]), 5)
+    block(4, 4, width - 4, top + 4, np.array(beam), 5)
     # 過梁下緣、牆往門框投的陰影
     image = Image.fromarray((out * 255).astype(np.uint8), "RGBA")
     shade = Image.new("RGBA", image.size, (0, 0, 0, 0))
@@ -175,3 +183,14 @@ if __name__ == "__main__":
     whole.save(PARTS / "door_parts__old_wood_frame.png", optimize=True)
     normals("wood", "old_wood")
     opening("old_wood", frame, whole, (0.1437, 0.1118, 0.8438, 0.9529))
+    # 倉庫上層通外面的灰鐵門：兩頭是同一扇門板，過梁各跟自己那面牆
+    frame = repainted(Image.open(PARTS / "door_parts__steel_frame.png"), (0.98, 1.0, 1.0), 0.25)
+    leaf = calm(repainted(Image.open(PARTS / "door_parts__steel_leaf.png"), (1.0, 1.0, 0.92), 0.12), 0.42)
+    weathered(leaf, 0.42, 0.93).save(PARTS / "door_parts__service_leaf.png", optimize=True)
+    worn = weathered(frame, 0.2, 0.95)
+    for name, beam in (("service", (0.25, 0.255, 0.265)), ("service_in", (0.1, 0.125, 0.145))):
+        whole = set_in_wall(worn, beam)
+        whole.save(PARTS / f"door_parts__{name}_frame.png", optimize=True)
+        flat_around(Image.open(PARTS / "door_parts__steel_frame_n.png")).save(PARTS / f"door_parts__{name}_frame_n.png", optimize=True)
+        opening(name, frame, whole, (0.1187, 0.0574, 0.8406, 0.9471))
+    Image.open(PARTS / "door_parts__steel_leaf_n.png").save(PARTS / "door_parts__service_leaf_n.png", optimize=True)

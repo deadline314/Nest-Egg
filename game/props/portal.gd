@@ -48,6 +48,14 @@ const RATTLE_TIME := 0.35
 const DOOR_KIND := {"wood": &"wood", "office": &"glass"}
 const RATTLE_PX := 1.2
 const RATTLE_NOISE := 0.35
+## 把手在門板圖上的哪裡（比例；沒寫 handle 的門用這個，門軸在右邊的左右相反）。
+const HANDLE := Vector2(0.8, 0.476)
+const LIT_ROOM := 4.0
+## 手扶在門上最低離地多高。
+const GRIP_HEIGHT := 35.0
+const HAND_OPEN_TIME := 0.62
+## 從另一頭進來：門開著多久才在身後關上。
+const ARRIVE_CLOSE := 0.5
 
 ## 門可以進的時候狀態燈的顏色與亮度；照成過場底圖時會換（底圖存不下超過 1 的亮度，太亮會變成白的）。
 var open_color := Palette.NEON_YELLOW
@@ -93,6 +101,12 @@ var _rest := 0.0
 var _leaf_pair: Sprite2D
 var _door_open := 0.0
 var _door_target := 0.0
+## 凜正在用手開這扇門（DoorAct）；鎖著的門被拉扯的力道 -1～1。
+var _act: DoorAct
+var _pull := 0.0
+## 要爬的出入口：地上的艙蓋、牆上的爬梯（DoorLooks 的 shaft）、窗戶。
+var _shaft: ServiceShaft
+var _window: WindowClimb
 
 
 func configure(p_data: PortalData, p_cell: Vector2i) -> void:
@@ -226,7 +240,7 @@ func preview_available() -> bool:
 
 
 func interaction_available() -> bool:
-	return _armed and _player_in_range and data.mode == PortalData.Mode.INTERACT and (is_open() or not data.hidden_until_open)
+	return not is_instance_valid(_act) and _armed and _player_in_range and data.mode == PortalData.Mode.INTERACT and (is_open() or not data.hidden_until_open)
 
 
 func _on_mechanism_toggled(channel: StringName, active: bool) -> void:
@@ -249,7 +263,7 @@ func try_use() -> bool:
 				EventBus.toast_requested.emit(reason)
 		if data.mode == PortalData.Mode.INTERACT and _rattle_left <= 0.0:
 			# 門把轉不動：門框晃一下、喀一聲，附近的人轉頭看
-			_rattle_left = RATTLE_TIME
+			_rattle_left = 0.0 if is_instance_valid(_act) else RATTLE_TIME
 			Sfx.play(DoorLooks.sound(_look.get("sounds", {}), "locked", &"switch"), -8.0, 0.08)
 			EventBus.world_noise.emit(global_position + Vector2(0.0, -data.height * 0.5), RATTLE_NOISE)
 		return false
@@ -265,6 +279,76 @@ func try_use() -> bool:
 	open_door()
 	used.emit(self)
 	return true
+
+
+## 她伸手開門；做不到的時候（在空中、手上有東西）和沒有門板的出入口直接用。
+func _use_by_hand(player: Player) -> void:
+	var door: Node2D = _shaft if _shaft != null else (_window if _window != null else (self if _leaf != null else null))
+	if door == null or not data.local_replay.is_empty() or not DoorAct.can_act(player):
+		try_use()
+		return
+	_act = DoorAct.start(door, player, is_open(), try_use, door != self or _shown_open() < 0.5)
+
+
+## 玩家從另一頭過來：門開著，走出來以後在身後關上。
+func arrive(player: Player) -> void:
+	disarm()
+	if _shaft != null and is_open():
+		_act = _shaft.arrive(player)
+	elif _window != null and is_open():
+		_act = _window.arrive(player)
+	elif _leaf != null:
+		open_door(true)
+		get_tree().create_timer(ARRIVE_CLOSE, false).timeout.connect(close_door)
+
+
+# --- DoorAct 問的 ---------------------------------------------------------
+
+func act_grip() -> Vector2:
+	if (_look["button"] as Vector2).is_finite():
+		return to_global(_frame.position + (_look["button"] as Vector2) * _frame.size)
+	var handle: Vector2 = _look["handle"] if (_look["handle"] as Vector2).is_finite() else (HANDLE if int(_look.get("hinge", -1)) < 0 else Vector2(1.0 - HANDLE.x, HANDLE.y))
+	# 有的門把畫得比垂下來的手還低：改扶同一邊的門緣，不為了它蹲下去。
+	handle.y = minf(handle.y, (-GRIP_HEIGHT - _opening.position.y) / _opening.size.y)
+	if _look.get("motion") == "slide":
+		return to_global(_opening.position + handle * _opening.size + Vector2(int(_look["hinge"]) * _opening.size.x * _shown_open() + _pull * RATTLE_PX, 0.0))
+	var quad := swing_quad()
+	return to_global(quad[0].lerp(quad[1], handle.x).lerp(quad[3].lerp(quad[2], handle.x), handle.y) + Vector2(_pull * RATTLE_PX, 0.0))
+
+
+## 站在門會打開的那一側。
+func act_side() -> int:
+	return -int(_look.get("hinge", -1))
+
+
+func act_seconds() -> float:
+	return HAND_OPEN_TIME
+
+
+func act_work(t: float) -> void:
+	if t > 0.0:
+		_move_door(1.0, false)
+	_door_open = t
+	_place_leaf()
+
+
+func act_pull(amount: float) -> void:
+	_pull = amount
+	_place_leaf()
+
+
+func act_through() -> Vector2:
+	return Vector2(0.4, to_global(_opening.get_center()).x)
+
+
+func act_lit() -> bool:
+	return _look.get("inside") != null or is_instance_valid(_inside) and _inside.bright > 1.0
+
+
+func act_cancel() -> void:
+	_pull = 0.0
+	close_door()
+	_place_leaf()
 
 
 func _open_local_replay() -> void:
@@ -295,6 +379,8 @@ func _on_local_replay_closed() -> void:
 ## 門板的動畫是純外觀，跟著畫面更新走（不靠物理影格）。
 func _process(delta: float) -> void:
 	var rest: float = _rest_target()
+	if is_instance_valid(_act):
+		return   # 門板跟著她的手走
 	if not is_equal_approx(_door_open, _door_target) or not is_equal_approx(_rest, rest):
 		_door_open = move_toward(_door_open, _door_target, delta / DOOR_TIME)
 		_rest = move_toward(_rest, rest, delta / DOOR_TIME)
@@ -310,7 +396,7 @@ func _physics_process(delta: float) -> void:
 			and Story.framing.is_interaction_target(self):
 		var player := get_tree().get_first_node_in_group(&"player") as Player
 		if player != null and not player.is_dead():
-			try_use()
+			_use_by_hand(player)
 	if data != null and RenderLoad.in_view(self, float(data.width + data.height)):
 		queue_redraw()
 
@@ -351,6 +437,11 @@ func _build_door() -> void:
 	if _look.is_empty():
 		_art = FixtureArt.attach(self, &"door_steel", _frame.position, _frame.size)
 		return
+	if _look["shaft"] != "":
+		_shaft = ServiceShaft.create(self, _look)
+		_frame = _shaft.frame()
+		add_child(_shaft)
+		return
 	if _look["size"] != Vector2.ZERO:
 		_frame = Rect2(Vector2(-_look["size"].x * 0.5, -_look["size"].y - _look["lift"]), _look["size"])
 	var top_left := _frame.position
@@ -371,27 +462,11 @@ func _build_door() -> void:
 	_art = _sprite(_look["frame"], Rect2(top_left, size), "DoorFrame")
 	var opening: Rect2 = _look["opening"]
 	_opening = Rect2(top_left + opening.position * size, opening.size * size)
-	if _look["inside"] != null:
-		# 樓梯、井道、廚房、巷子深處：門洞裡看得到的畫面，自己帶光。
-		LightKit.mark_emissive(_sprite(_look["inside"], _opening, "DoorInside"))
-	else:
-		# 門洞裡面（門框圖的門洞是平的黑）：往內漸暗的牆、往裡延伸的地板、另一側漏出目的地區域的光色。
-		_inside = _DoorInside.new()
-		_inside.owner_portal = self
-		# 只漏「一點」那一區的光：往灰色收一半，飽和的霓虹色才不會把門洞塗成一片色塊。
-		_inside.tint = _destination_tint().lerp(Color(0.78, 0.78, 0.8), 0.5)
-		_inside.show_behind_parent = true
-		LightKit.mark_emissive(_inside)
-		add_child(_inside)
-	_leaf = _sprite(_look["leaf"], _opening, "DoorLeaf")
-	if _look["motion"] == "part":
-		_leaf_pair = _sprite(_look["leaf"], _opening, "DoorLeafPair")
-	_rest = _rest_target()
-	if _look["motion"] in ["swing", "out"]:
-		_swing = _SwingLeaf.new()
-		_swing.owner_portal = self
-		_swing.show_behind_parent = true
-		add_child(_swing)
+	_show_inside()
+	_hang_leaf(null)
+	if _look["motion"] == "out":
+		_window = WindowClimb.create(self)
+		add_child(_window)
 	_decor = _DoorDecor.new()
 	_decor.owner_portal = self
 	add_child(_decor)
@@ -402,6 +477,60 @@ func _build_door() -> void:
 		add_child(rim)
 	_place_leaf()
 	_react(_opening, DOOR_KIND.get(str(_look["id"]), &"metal"), _leaf, [_leaf])
+
+
+func _show_inside() -> void:
+	if _look["inside"] != null:
+		# 樓梯、井道、廚房、巷子深處：門洞裡看得到的畫面，自己帶光。
+		LightKit.mark_emissive(_sprite(_look["inside"], _opening, "DoorInside"))
+	else:
+		# 門洞裡面（門框圖的門洞是平的黑）：往內漸暗的牆、往裡延伸的地板、另一側漏出目的地區域的光色。
+		_inside = _DoorInside.new()
+		_inside.owner_portal = self
+		# 只漏「一點」那一區的光：往灰色收一半，飽和的霓虹色才不會把門洞塗成一片色塊。
+		_inside.tint = _destination_tint().lerp(Color(0.78, 0.78, 0.8), 0.5)
+		if _look["lit"] != Color.BLACK:
+			_inside.tint = _look["lit"]
+			_inside.bright = LIT_ROOM
+		_inside.show_behind_parent = true
+		LightKit.mark_emissive(_inside)
+		add_child(_inside)
+
+
+## 會動的門板。material 是門畫在擺設上時擺設自己的材質，門板才和它同一個顏色。
+func _hang_leaf(skin: Material) -> void:
+	_leaf = _sprite(_look["leaf"], _opening, "DoorLeaf")
+	_leaf.material = skin
+	if _look["motion"] == "part":
+		_leaf_pair = _sprite(_look["leaf"], _opening, "DoorLeafPair")
+	_rest = _rest_target()
+	if _look["motion"] in ["swing", "out"]:
+		_swing = _SwingLeaf.new()
+		_swing.owner_portal = self
+		_swing.material = skin
+		_swing.show_behind_parent = true
+		add_child(_swing)
+
+
+## 門就畫在場景擺設上（屋頂樓梯間、貨梯、播音室）：從那張圖切出門板來動。鏡像擺的不處理，照舊只有互動範圍。
+func fit_prop(prop: PropNode) -> void:
+	if not _look.is_empty() or prop.flip or prop.data == null or prop._sprite == null:
+		return
+	_look = DoorLooks.on_prop(prop.data.id)
+	if _look.is_empty() or _look["leaf"] == null:
+		_look = {}
+		return
+	_look["leaf"] = prop._sprite.texture
+	_frame = Rect2(prop.global_position - global_position, prop.data.size)
+	var opening: Rect2 = _look["opening"]
+	_opening = Rect2(_frame.position + opening.position * _frame.size, opening.size * _frame.size)
+	_look["leaf_region"] = Rect2(opening.position * prop._sprite.texture.get_size(), opening.size * prop._sprite.texture.get_size())
+	_show_inside()
+	_hang_leaf(prop._sprite.material)
+	for part: CanvasItem in [_leaf, _swing]:
+		if part != null:
+			part.self_modulate = prop.modulate
+	_place_leaf()
 
 
 ## 被打到：門板、梯子、路牌留下痕跡、抖一下（NE-662）。
@@ -491,41 +620,43 @@ func _place_leaf() -> void:
 		return
 	var t := _shown_open()
 	var hinge: int = _look.get("hinge", -1)
-	var base := _opening.size / _leaf.texture.get_size()
+	var source: Rect2 = _look["leaf_region"]
+	var base := _opening.size / source.size
+	_leaf.region_enabled = true
 	if _leaf_pair != null:
 		# 兩片往兩邊滑進門框：各露出靠中間的那一段。
-		var texture_size := _leaf.texture.get_size()
 		var shown := maxf(0.01, _opening.size.x * 0.5 * (1.0 - t))
-		var texels := shown * texture_size.x / _opening.size.x
+		var texels := shown * source.size.x / _opening.size.x
 		for half: Sprite2D in [_leaf, _leaf_pair]:
 			half.region_enabled = true
 			half.scale = base
 			half.visible = shown > 0.2
-		_leaf.region_rect = Rect2(texture_size.x * 0.5 - texels, 0.0, texels, texture_size.y)
+		_leaf.region_rect = Rect2(source.position + Vector2(source.size.x * 0.5 - texels, 0.0), Vector2(texels, source.size.y))
 		_leaf.position = _opening.position
-		_leaf_pair.region_rect = Rect2(texture_size.x * 0.5, 0.0, texels, texture_size.y)
+		_leaf_pair.region_rect = Rect2(source.position + Vector2(source.size.x * 0.5, 0.0), Vector2(texels, source.size.y))
 		_leaf_pair.position = Vector2(_opening.end.x - shown, _opening.position.y)
 	elif _look.get("motion") == "slide":
 		var shift := _opening.size.x * t
 		var visible_w := _opening.size.x - shift
-		_leaf.region_enabled = true
-		var texel := _leaf.texture.get_size().x / _opening.size.x
+		var texel := source.size.x / _opening.size.x
 		if hinge < 0:
-			_leaf.region_rect = Rect2(shift * texel, 0.0, maxf(0.01, visible_w * texel), _leaf.texture.get_size().y)
+			_leaf.region_rect = Rect2(source.position + Vector2(shift * texel, 0.0), Vector2(maxf(0.01, visible_w * texel), source.size.y))
 			_leaf.position = _opening.position
 		else:
-			_leaf.region_rect = Rect2(0.0, 0.0, maxf(0.01, visible_w * texel), _leaf.texture.get_size().y)
+			_leaf.region_rect = Rect2(source.position, Vector2(maxf(0.01, visible_w * texel), source.size.y))
 			_leaf.position = _opening.position + Vector2(shift, 0.0)
 		_leaf.scale = base
 		_leaf.visible = visible_w > 0.2
 	else:
 		# 關著時是平的門板；推開時換成有透視的梯形（_SwingLeaf），貼到門軸那一側的內牆。
+		_leaf.region_rect = source
 		_leaf.scale = base
 		_leaf.position = _opening.position
 		_leaf.visible = t <= 0.001
 		if _swing != null:
 			_swing.visible = t > 0.001
 			_swing.queue_redraw()
+	_leaf.position.x += _pull * RATTLE_PX   # 鎖著被拉：只有門板在框裡晃
 	if _decor != null:
 		_decor.queue_redraw()
 
@@ -587,7 +718,10 @@ func _draw_door_leak() -> void:
 	var bottom := _opening.end.y
 	draw_rect(Rect2(left, bottom - 1.1, right - left, 1.1), warm)
 	var free_edge := right if int(_look.get("hinge", -1)) < 0 else left - 0.6
-	draw_rect(Rect2(free_edge, _opening.position.y + 1.0, 0.6, _opening.size.y - 1.0), Color(warm, 0.7))
+	# 門邊那一條往上越來越淡：光從地上那道縫來。
+	var top := _opening.position.y + _opening.size.y * 0.2
+	draw_polygon(PackedVector2Array([Vector2(free_edge, top), Vector2(free_edge + 0.5, top), Vector2(free_edge + 0.5, bottom), Vector2(free_edge, bottom)]),
+		PackedColorArray([Color(warm, 0.0), Color(warm, 0.0), Color(warm, 0.65), Color(warm, 0.65)]))
 	# 正中間最亮，往兩邊和往前淡掉。
 	var gone := Color(LEAK, 0.0)
 	draw_polygon(PackedVector2Array([Vector2(left - 5.0, bottom), Vector2((left + right) * 0.5, bottom), Vector2(right + 5.0, bottom), Vector2(right + 9.0, bottom + 9.0), Vector2(left - 9.0, bottom + 9.0)]),
@@ -633,6 +767,8 @@ func _draw() -> void:
 		"road":
 			pass  # 街口只有一塊小路牌（子節點）
 		_:
+			if _shaft != null:
+				return
 			if not _look.is_empty():
 				_draw_door_state(shake)
 				return
@@ -736,6 +872,8 @@ class _DoorInside:
 
 	var owner_portal: Portal
 	var tint := Color(1.0, 0.86, 0.66)
+	## 裡面開著燈時亮幾倍。
+	var bright := 1.0
 
 	func _draw() -> void:
 		if owner_portal == null:
@@ -743,7 +881,7 @@ class _DoorInside:
 		var o := owner_portal._opening
 		var depth := o.size.x * 0.24
 		var back := Rect2(o.position + Vector2(depth, depth * 0.7), o.size - Vector2(depth * 2.0, depth * 0.7 + depth * 0.45))
-		var shade := func(k: float) -> Color: return Color(tint.r * k, tint.g * k, tint.b * k * 1.05)
+		var shade := func(k: float) -> Color: return Color(tint.r * k * bright, tint.g * k * bright, tint.b * k * 1.05 * bright)
 		var dark: Color = shade.call(0.07)
 		draw_rect(o, dark)
 		var hinge: int = owner_portal._look.get("hinge", -1)
@@ -757,20 +895,20 @@ class _DoorInside:
 		var bbr := back.end
 		# 天花板最暗；地板近處被另一邊的燈照亮、往裡變暗；兩側內牆：門軸對面那一側漏進目的地的光（近亮遠暗），另一側暗；最裡面的牆是中間調。
 		draw_polygon(PackedVector2Array([tl, tr, btr, btl]), PackedColorArray([dark, dark, dark, dark]))
-		var floor_near: Color = shade.call(0.42)
-		var floor_far: Color = shade.call(0.16)
+		var floor_near: Color = shade.call(0.2)
+		var floor_far: Color = shade.call(0.09)
 		draw_polygon(PackedVector2Array([bl, br, bbr, bbl]), PackedColorArray([floor_near, floor_near, floor_far, floor_far]))
 		var wall: Color = shade.call(0.1)
-		var lit_near: Color = shade.call(0.4)
-		var lit_far: Color = shade.call(0.14)
+		var lit_near: Color = shade.call(0.17)
+		var lit_far: Color = shade.call(0.08)
 		var left_lit := hinge > 0
 		draw_polygon(PackedVector2Array([tl, btl, bbl, bl]), PackedColorArray([lit_near if left_lit else wall, lit_far if left_lit else wall, lit_far if left_lit else wall, lit_near if left_lit else wall]))
 		draw_polygon(PackedVector2Array([tr, btr, bbr, br]), PackedColorArray([lit_near if not left_lit else wall, lit_far if not left_lit else wall, lit_far if not left_lit else wall, lit_near if not left_lit else wall]))
-		draw_rect(back, shade.call(0.13))
+		draw_rect(back, shade.call(0.075))
 		# 地板與內牆交界一條淡亮線（地板往裡延伸），亮的那一側內牆和最裡面的牆交界也一條。
-		draw_line(bbl, bbr, Color(shade.call(0.6), 0.7), 0.5)
+		draw_line(bbl, bbr, Color(shade.call(0.28), 0.7), 0.5)
 		var lit_edge_x := back.position.x if left_lit else back.end.x
-		draw_line(Vector2(lit_edge_x, back.position.y), Vector2(lit_edge_x, back.end.y), Color(shade.call(0.45), 0.6), 0.5)
+		draw_line(Vector2(lit_edge_x, back.position.y), Vector2(lit_edge_x, back.end.y), Color(shade.call(0.2), 0.6), 0.5)
 
 
 ## 推開的門板：有透視的梯形（受光），門軸那一側的邊不動，越開越暗（轉進門裡、背光）。
@@ -789,7 +927,11 @@ class _SwingLeaf:
 		var hinge: int = owner_portal._look.get("hinge", -1)
 		var shade := lerpf(1.0, SWING_SHADE, t) if owner_portal._look.get("motion") != "out" else 0.86
 		var c := Color(shade, shade, shade * 1.04)
-		var uvs := PackedVector2Array([Vector2(0, 0), Vector2(1, 0), Vector2(1, 1), Vector2(0, 1)])
+		var source: Rect2 = owner_portal._look["leaf_region"]
+		var whole := owner_portal._leaf.texture.get_size()
+		var from := source.position / whole
+		var to := source.end / whole
+		var uvs := PackedVector2Array([from, Vector2(to.x, from.y), to, Vector2(from.x, to.y)])
 		draw_polygon(quad, PackedColorArray([c, c, c, c]), uvs, owner_portal._leaf.texture)
 		# 門板的厚度：自由邊一條暗線。
 		var free_top := quad[1] if hinge < 0 else quad[0]

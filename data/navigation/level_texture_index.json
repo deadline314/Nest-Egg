@@ -61,7 +61,7 @@
 		},
 		"res://data/levels/ch1_handoff.tres": {
 			"layout": "res://data/levels/ch1_handoff_map.json",
-			"level_sha256": "e29263f51932742405584e048e6df4c5b7e911f7e6b050f91f2a0c2cb7c4a777",
+			"level_sha256": "5f06b387510a7749ade14f32d6c589d591762ca18c07f7dff088b6af26f9cc21",
 			"layout_sha256": "e084be32c083fc99e0fb0dc86bd7d113fe0b1a2e9b9282c675290edfcfa079fd",
 			"paths": {
 				"res://art/environment/scene_props/handoff/handoff__commission_cabinet.png": true,

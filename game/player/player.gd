@@ -1451,6 +1451,7 @@ func _start_drop_through() -> void:
 ## 只把看得到的樣子往下移（進場短片搭電梯上來用）；身體還站在原地。0＝回到平常。
 func show_lower(by: float) -> void:
 	_visual.position.y = by
+	_contact_shadow.modulate.a = 1.0 - smoothstep(2.0, 18.0, absf(by))   # 腳離開地面，地上的影子就淡掉
 
 
 ## Screen-space followers need the same physics samples as the rendered player.

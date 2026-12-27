@@ -822,7 +822,7 @@ func _stand_on_slope(delta: float, input: RigInput) -> void:
 		if _slope_tread > 0.0:   # 樓梯：著地的腳平踩在那一階踏板上
 			drop = lerpf(RigInput.tread_drop(_slope_line, _slope_tread, at + SOLE_AHEAD * input.facing), drop, clampf((_ground_y - ankle.y) * size / TREAD_LIFT, 0.0, 1.0))
 			toe = 0.0
-		_reach_leg(chain[0], ankle + Vector2(0.0, (drop * weight - middle * (1.0 - _slope_flat) - sag) / size),
+		reach_leg(chain[0], ankle + Vector2(0.0, (drop * weight - middle * (1.0 - _slope_flat) - sag) / size),
 				float(_global_angle[foot]) + atan(toe) * input.facing * weight)
 	_forward_kinematics()
 
@@ -863,7 +863,7 @@ func _support_floor_contact(delta: float, input: RigInput) -> void:
 		if absf(excess) > 0.001 or angle != original_angle:
 			# Keep the hip and muzzle on their authored path.
 			ankle.y -= excess
-			_reach_leg(chain[0], ankle, angle)
+			reach_leg(chain[0], ankle, angle)
 			corrected = true
 	if corrected:
 		_forward_kinematics()
@@ -1568,7 +1568,7 @@ func _place_feet(offsets: Array[Vector2], angles: Array[float], weight: float, f
 		if leg == null:
 			continue
 		var hip: Vector2 = _global_pos[upper]
-		_reach_leg(upper, Vector2(hip.x + offsets[i].x, _ground_y - offsets[i].y), angles[i])
+		reach_leg(upper, Vector2(hip.x + offsets[i].x, _ground_y - offsets[i].y), angles[i])
 		if weight >= 1.0:
 			continue
 		leg.upper.rotation = lerp_angle(_feet_base[i * 3], leg.upper.rotation, weight)
@@ -1659,7 +1659,7 @@ func _kneel(delta: float, input: RigInput) -> void:
 	_rig.bone(&"leg_back_lower").rotation = float(kneel.get("back_shin", 0.0))
 	_rig.bone(&"foot_back").rotation = float(kneel.get("back_foot", 0.0))
 	var hip: Vector2 = _global_pos[&"leg_front_upper"]
-	_reach_leg(&"leg_front_upper", Vector2(hip.x + float(kneel.get("front_foot_x", 1.0)) * thigh, _ground_y), 0.0)
+	reach_leg(&"leg_front_upper", Vector2(hip.x + float(kneel.get("front_foot_x", 1.0)) * thigh, _ground_y), 0.0)
 	for i in bones.size():
 		_rig.bone(bones[i]).rotation = lerp_angle(before[i], _rig.bone(bones[i]).rotation, w)
 	_forward_kinematics()
@@ -1940,7 +1940,7 @@ func _record_idle_feet() -> void:
 
 
 ## 腿的兩段 IK（和手臂相同，只是膝蓋朝前彎）；foot_angle 是腳掌的絕對角度（0＝放平）。
-func _reach_leg(upper: StringName, target: Vector2, foot_angle: float) -> void:
+func reach_leg(upper: StringName, target: Vector2, foot_angle: float) -> void:
 	var limb := limb_of(upper)
 	if limb == null:
 		return
@@ -2963,7 +2963,7 @@ func bow(chest: float, head: float, sink := 0.0) -> void:
 		_rig.bone(&"hip").position.y += sink
 		_forward_kinematics()
 		for i in LEG_CHAINS.size():
-			_reach_leg(LEG_CHAINS[i][0], feet[i], turns[i])
+			reach_leg(LEG_CHAINS[i][0], feet[i], turns[i])
 	_rig.bone(&"chest").rotation += chest
 	if _rig.has_bone(&"head"):
 		_rig.bone(&"head").rotation += head

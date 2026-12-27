@@ -392,6 +392,7 @@ func _build_entry() -> void:
 	player_textures.clear()
 	await _entry_checkpoint()
 	_spawn_puzzle_rooms()
+	_fit_doors_to_props()
 	# 從檢查點重生：還原被打破的箱子、開關、閘門與電力（要在光影設定之前，事件才會正確）。
 	WorldState.restore(get_tree(), _resume.get("world", {}) if not _resume.is_empty() else (_area.get("world", {}) if _persistent else GameState.checkpoint_world))
 	_rebuild_lighting_events()
@@ -986,6 +987,16 @@ func _play_staged_entry(spawn: Dictionary, key: String, door_position: Vector2, 
 		portal.close_door()
 
 
+## 出入口本身不畫、門就在場景擺設上的：找蓋住它的那一件，門板從圖上切出來動（BG-165）。
+func _fit_doors_to_props() -> void:
+	for portal: Portal in _portals.values():
+		if portal.data.style != "hidden":
+			continue
+		for prop: PropNode in get_tree().get_nodes_in_group(PropNode.GROUP):
+			if is_ancestor_of(prop) and Rect2(prop.global_position, prop.data.size).grow(1.0).has_point(portal.global_position - Vector2(0.0, 4.0)):
+				portal.fit_prop(prop)
+
+
 ## 這一關的出入口；沒有這個 id 時回傳 null。
 func portal(id: StringName) -> Portal:
 	return _portals.get(id)
@@ -1128,6 +1139,7 @@ func _spawn_props() -> void:
 			continue
 		var standing := str(entry.get("support", "ground")) == "ground"
 		var node := _place_prop(prop, rect.position, bool(placed["flip"]), standing)
+		ShutDoor.attach(node, "%s@%d" % [data.id, int(entry["x"])])
 		# BG-74：手擺的非互動、不發光擺設也吃區段色調；有主光時白色石材壓到角色以下。
 		if Midground.tones_hand_prop(prop):
 			node.modulate = Midground.hand_tint_for(prop, area_main, key_color)
@@ -1869,7 +1881,7 @@ func _spawn_player() -> void:
 		_step_out_of_booth(_booth_at(GameState.checkpoint_position))
 	var entry: Portal = _portals.get(_entry_portal)
 	if entry != null:
-		entry.disarm()
+		entry.arrive(player)
 	# 續玩或復原點出生時，若正好站在走過即觸發的出入口裡，也要先離開一次才觸發，
 	# 否則第一個物理影格就把剛讀回來的玩家送到別區（NE-230）。
 	for portal: Portal in _portals.values():

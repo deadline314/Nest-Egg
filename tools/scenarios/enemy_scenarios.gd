@@ -18,6 +18,7 @@ const SCENARIOS := {
 	"rin_perf": "res://tools/scenarios/rin_perf_scenario.gd",
 	"light_audit": "res://tools/scenarios/light_audit_scenario.gd",
 	"sway_kick": "res://tools/scenarios/sway_kick_scenario.gd",
+	"doors": "res://tools/scenarios/doors_scenario.gd",
 	"prop_hits": "res://tools/scenarios/prop_hits_scenario.gd",
 	"drink_machine": "res://tools/scenarios/drink_machine_scenario.gd",
 	"supper_guard": "res://tools/scenarios/supper_guard_scenario.gd",

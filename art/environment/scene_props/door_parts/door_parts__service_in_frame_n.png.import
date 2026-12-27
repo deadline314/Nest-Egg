@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://fo68llhweqj0"
-path="res://.godot/imported/door_parts__shaft_view_n.png-39793105b3b9ab55298defaa7d57258d.ctex"
+uid="uid://cs6awspj4y32l"
+path="res://.godot/imported/door_parts__service_in_frame_n.png-838efd7cbd40d7680804fc10f867393f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/environment/scene_props/door_parts/door_parts__shaft_view_n.png"
-dest_files=["res://.godot/imported/door_parts__shaft_view_n.png-39793105b3b9ab55298defaa7d57258d.ctex"]
+source_file="res://art/environment/scene_props/door_parts/door_parts__service_in_frame_n.png"
+dest_files=["res://.godot/imported/door_parts__service_in_frame_n.png-838efd7cbd40d7680804fc10f867393f.ctex"]
 
 [params]
 
@@ -36,5 +36,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=192
+process/size_limit=362
 detect_3d/compress_to=1

@@ -265,7 +265,8 @@ func _process(delta: float) -> void:
 func _apply() -> void:
 	if _hung != null:
 		_hung.rotation = -_offset / _length
-		_hung.position = (_hung as PropNode).home + _pivot - _pivot.rotated(_hung.rotation)
+		if _hung is PropNode:   # 別的（掛鎖）原點就在掛點上，只要轉
+			_hung.position = (_hung as PropNode).home + _pivot - _pivot.rotated(_hung.rotation)
 		return
 	for target in _targets:
 		if is_instance_valid(target):

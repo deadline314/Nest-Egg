@@ -5548,36 +5548,6 @@
       1.0
     ]
   },
-  "door_parts__hatch_cover": {
-    "spans": [
-      [
-        0.03333,
-        1.0
-      ]
-    ],
-    "bottom_margin": 0.0,
-    "bounds": [
-      0.0,
-      0.0,
-      1.0,
-      1.0
-    ]
-  },
-  "door_parts__hatch_frame": {
-    "spans": [
-      [
-        0.02187,
-        0.99687
-      ]
-    ],
-    "bottom_margin": 0.0,
-    "bounds": [
-      0.0,
-      0.0,
-      1.0,
-      1.0
-    ]
-  },
   "door_parts__housing": {
     "spans": [
       [
@@ -5688,21 +5658,6 @@
     ]
   },
   "door_parts__overpass_view": {
-    "spans": [
-      [
-        0.0,
-        1.0
-      ]
-    ],
-    "bottom_margin": 0.0,
-    "bounds": [
-      0.0,
-      0.0,
-      1.0,
-      1.0
-    ]
-  },
-  "door_parts__shaft_view": {
     "spans": [
       [
         0.0,

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://0l8vcdbme5jg"
-path="res://.godot/imported/door_parts__hatch_cover_n.png-60b7def2cc6d8d319f7d80579edacdcc.ctex"
+uid="uid://b4dwu1akapsk"
+path="res://.godot/imported/door_parts__service_frame_n.png-ad72706b2c24a79ea4bfe091be3ca8d0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/environment/scene_props/door_parts/door_parts__hatch_cover_n.png"
-dest_files=["res://.godot/imported/door_parts__hatch_cover_n.png-60b7def2cc6d8d319f7d80579edacdcc.ctex"]
+source_file="res://art/environment/scene_props/door_parts/door_parts__service_frame_n.png"
+dest_files=["res://.godot/imported/door_parts__service_frame_n.png-ad72706b2c24a79ea4bfe091be3ca8d0.ctex"]
 
 [params]
 
@@ -36,5 +36,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=192
+process/size_limit=362
 detect_3d/compress_to=1

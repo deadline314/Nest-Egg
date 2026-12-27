@@ -6,6 +6,9 @@ extends RefCounted
 ## 出口長得要像它的名字，兩頭是同一個東西（BG-165）：exits 寫每個出口（「區域.出口」）用哪一種，兩頭寫同一種；兩頭看到的裡面不同時（往下的樓梯、往上的樓梯）各寫一種。
 ## 窗、電梯、檢修口、樓梯、巷口、梯子也是外觀，多出來的欄位：size 畫多大（世界像素，沒寫就跟出入口一樣大）、lift 離地多高（窗台）、
 ## inside 門洞裡看得到的畫面、rest 走得過去時平常開幾成、shut_frame 還不能走時換成哪張圖；沒有門板的（梯子、柵門貨梯）只寫 frame。
+## 門板畫在整張圖上的（貨梯的柵門、播音室的門、屋頂樓梯間）寫 cut＝true：門板就是 opening 那一塊，從圖上切出來會動；門本身就是場景擺設的，props 寫「擺設: 外觀」。
+## handle 把手在門板上的哪裡（比例）、button 按鈕在門框圖上的哪裡（按了才開的電梯）、lit 門洞裡亮著的燈光顏色。
+## shaft 是維修井（ServiceShaft）：down 地上的機械艙蓋、up 牆上的爬梯，climb 是爬梯到天花板多高。
 ## 資料或圖缺了：記錄是哪一種、哪個檔，回傳空字典，門退回舊的簡單畫法，不會讓關卡壞掉。
 
 const PATH := "res://data/environment/door_looks.json"
@@ -50,7 +53,11 @@ static func look(look_id: String) -> Dictionary:
 	var spec := entry as Dictionary
 	var frame := _texture(spec, "frame", look_id)
 	var leaf := _texture(spec, "leaf", look_id) if spec.has("leaf") else null
+	var region := Rect2(Vector2.ZERO, leaf.get_size()) if leaf != null else Rect2()
 	var opening: Array = spec.get("opening", [0.0, 0.0, 1.0, 1.0] if not spec.has("leaf") else [])
+	if bool(spec.get("cut", false)) and frame != null and opening.size() == 4:
+		leaf = frame
+		region = Rect2(Vector2(opening[0], opening[1]) * frame.get_size(), Vector2(opening[2] - opening[0], opening[3] - opening[1]) * frame.get_size())
 	var size: Array = spec.get("size", [0.0, 0.0])
 	var lamp: Array = spec.get("lamp", [0.5, 0.05])
 	if frame == null or (leaf == null and spec.has("leaf")) or opening.size() != 4 or lamp.size() != 2 or size.size() != 2:
@@ -62,7 +69,8 @@ static func look(look_id: String) -> Dictionary:
 		push_error("[DoorLooks] %s 的門「%s」開門方式「%s」不認得，改用 swing。" % [PATH, look_id, motion])
 		motion = "swing"
 	return {
-		"id": look_id, "frame": frame, "leaf": leaf, "motion": motion,
+		"id": look_id, "frame": frame, "leaf": leaf, "leaf_region": region, "motion": motion,
+		"handle": _point(spec, "handle"), "button": _point(spec, "button"), "lit": Color(str(spec.get("lit", ""))) if spec.has("lit") else Color.BLACK,
 		"inside": _texture(spec, "inside", look_id) if spec.has("inside") else null,
 		"shut_frame": _texture(spec, "shut_frame", look_id) if spec.has("shut_frame") else null,
 		"size": Vector2(float(size[0]), float(size[1])), "lift": float(spec.get("lift", 0.0)), "rest": clampf(float(spec.get("rest", 0.0)), 0.0, 1.0),
@@ -70,7 +78,20 @@ static func look(look_id: String) -> Dictionary:
 		"lamp": Vector2(float(lamp[0]), float(lamp[1])), "has_lamp": spec.has("lamp"),
 		"hinge": -1 if str(spec.get("hinge", "left")) == "left" else 1,
 		"sounds": spec.get("sounds", {}) if spec.get("sounds") is Dictionary else {},
+		"shaft": str(spec.get("shaft", "")), "climb": float(spec.get("climb", 0.0)),
 	}
+
+
+static func _point(spec: Dictionary, key: String) -> Vector2:
+	var at: Variant = spec.get(key)
+	return Vector2(float(at[0]), float(at[1])) if at is Array and at.size() == 2 else Vector2.INF
+
+
+## 門就畫在這種場景擺設上時的外觀；不是門回傳空字典。
+static func on_prop(prop_id: StringName) -> Dictionary:
+	_load()
+	var props: Variant = _data.get("props")
+	return look(str(props.get(String(prop_id), ""))) if props is Dictionary and props.has(String(prop_id)) else {}
 
 
 ## 閘門零件組（shutter、bulkhead）的聲音：{move: 升降, latch: 拉開門閂}，寫在 gate_sounds。

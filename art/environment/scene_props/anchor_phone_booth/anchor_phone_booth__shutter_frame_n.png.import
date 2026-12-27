@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://uos30yr3c2q"
-path="res://.godot/imported/door_parts__hatch_frame_n.png-51d49652b28f986ff91488d3d7872f96.ctex"
+uid="uid://btw7tr83j0qco"
+path="res://.godot/imported/anchor_phone_booth__shutter_frame_n.png-daf99954c04ed8e40f734cc25acb480b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/environment/scene_props/door_parts/door_parts__hatch_frame_n.png"
-dest_files=["res://.godot/imported/door_parts__hatch_frame_n.png-51d49652b28f986ff91488d3d7872f96.ctex"]
+source_file="res://art/environment/scene_props/anchor_phone_booth/anchor_phone_booth__shutter_frame_n.png"
+dest_files=["res://.godot/imported/anchor_phone_booth__shutter_frame_n.png-daf99954c04ed8e40f734cc25acb480b.ctex"]
 
 [params]
 
@@ -36,5 +36,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=240
+process/size_limit=219
 detect_3d/compress_to=1
