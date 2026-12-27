@@ -110,18 +110,20 @@ func _kill() -> void:
 
 ## 穿護甲的人：還沒打穿和已經打穿（剩四成血），各打四槍、砍三刀。
 func _plate() -> void:
+	if DisplayServer.get_name() == "headless":
+		Enemy.activation_culling_enabled = false  # 沒有畫面時不會有敵人醒來
 	for stage: String in ["whole", "open"]:
 		for tool: String in ["pistol", "melee/melee_blade"]:
 			_take(tool)
 			var blade := tool.begins_with("melee")
-			var foe := spawn_enemy("res://data/enemies/grunt.tres", (player.global_position.x + (26.0 if blade else 96.0)) / TILE, _floor)
+			var foe := spawn_enemy("res://data/enemies/ch1_inspector.tres", (player.global_position.x + (26.0 if blade else 96.0)) / TILE, _floor)
 			foe.facing = -1
 			foe.health.setup(9999, 0.0)
 			await settle(8)
 			foe.set_physics_process(false)
 			if stage == "open":
 				foe.health.current = 3999
-			AimInput._last_stick_dir = (foe._center() - player.aim_origin()).normalized()
+			AimInput._last_stick_dir = (foe.rig.bone(&"chest").global_position - player.aim_origin()).normalized()
 			await wait(0.4)
 			_mark("plate_%s_%s" % [stage, "blade" if blade else "gun"])
 			for i in 3 if blade else 4:
