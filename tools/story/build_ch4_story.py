@@ -193,7 +193,7 @@ def _ward(source, dispatch):
         ("rin", "是舊廠代收的。上面連是誰收的都沒有寫。"),
     ), when=available, mode="animated", completion=(grant(DOCUMENT), set_flag(COLLECTED)))
     source.add("ch4_t_read_slip_again", "06", (
-        ("rin", "取件聯拿到了。……上層那封信，她好像還沒看。"),
+        ("rin", "取件聯拿到了。可是上層那封信她好像還沒看。"),
     ), when=flag(COLLECTED), options=(
         Option("ask_letter", "問棠能不能讀上層的信。", "ch4_t_ask_linden_letter", "先問過她。", when=flag(CONSENT)),
         Option("leave", "先把床頭櫃關上。", None, "回病房時可以再看。"),

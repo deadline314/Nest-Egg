@@ -3656,13 +3656,13 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "取件聯拿到了。……上層那封信，她好像還沒看。",
+     "text": "取件聯拿到了。可是上層那封信她好像還沒看。",
      "ja": "引取票はあった。……上の段の手紙、まだ読んでないみたいだな。",
      "en": "I've got the slip. ...I don't think she's read that letter on top yet."
     },
     {
      "do": "choice",
-     "text": "取件聯拿到了。……上層那封信，她好像還沒看。",
+     "text": "取件聯拿到了。可是上層那封信她好像還沒看。",
      "default": "leave",
      "options": [
       {
@@ -7304,7 +7304,7 @@
     {
      "do": "say",
      "speaker": "old_k",
-     "text": "……妳先坐下來吃飯。她那一碗，我先幫她蓋起來。",
+     "text": "……妳先坐下來吃飯。她那一碗我先幫她蓋起來。",
      "ja": "……座れ、まずは飯だ。あいつの分は、蓋をしておいてやる。",
      "en": "...Sit down and eat first. I'll put a lid on hers for now."
     },

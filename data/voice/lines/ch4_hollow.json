@@ -109,7 +109,7 @@
    ["ch4_t_take_slip_03","是舊廠代收的。上面連是誰收的都沒有寫。","旧工場で代わりに受け取ってる。誰が受け取ったのかも書いてない。","The old factory signed for it. It doesn't even say who picked it up.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch4_t_read_slip_again": [
-   ["ch4_t_read_slip_again_01","取件聯拿到了。……上層那封信，她好像還沒看。","引取票はあった。……上の段の手紙、まだ読んでないみたいだな。","I've got the slip. ...I don't think she's read that letter on top yet.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch4_t_read_slip_again_01","取件聯拿到了。可是上層那封信她好像還沒看。","引取票はあった。……上の段の手紙、まだ読んでないみたいだな。","I've got the slip. ...I don't think she's read that letter on top yet.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch4_t_shift_tip": [
    ["ch4_t_shift_tip_01","我剛剛聽客人說，天穹的人換班的時候才會去舊廠點箱子。那邊有一個時鐘不會動，旁邊的側門沒有鎖。","さっきお客さんに聞いたんだけど、天穹の人が旧工場で箱を数えるのは、交代のときだけなんだって。止まった時計の横の扉、鍵がかかってないよ。","A customer just told me Skydome only counts the crates at the old factory when the shifts change. There's a clock there that doesn't work. The side door next to it isn't locked.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}],
@@ -321,7 +321,7 @@
   "ch4_t_homecoming": [
    ["ch4_t_homecoming_01","帶傘了嗎？妳外套都濕了，先脫下來，我去拿乾的給妳。","傘は持ったか？　上着がずぶ濡れじゃないか。脱げ、乾いたのを取ってくる。","Did you bring an umbrella? Your jacket's soaked. Take it off, I'll get you a dry one.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch4_t_homecoming_02","鷺姐她……，她沒有醒過來。","鷺さんが……、目を覚まさなかった。","Egret... She didn't wake up.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch4_t_homecoming_03","……妳先坐下來吃飯。她那一碗，我先幫她蓋起來。","……座れ、まずは飯だ。あいつの分は、蓋をしておいてやる。","...Sit down and eat first. I'll put a lid on hers for now.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch4_t_homecoming_03","……妳先坐下來吃飯。她那一碗我先幫她蓋起來。","……座れ、まずは飯だ。あいつの分は、蓋をしておいてやる。","...Sit down and eat first. I'll put a lid on hers for now.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch4_t_homecoming_reminder": [
    ["ch4_t_homecoming_reminder_01","帳在我這裡。明天我要把店裡的帳本也拿出來對。","帳簿は私が持ってる。明日、店の帳簿も出して、見比べる。","I have the ledger. Tomorrow I'm going to get out the shop's books, too, and compare them.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]

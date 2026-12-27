@@ -166,7 +166,7 @@ def homecoming(say):
         reach("old_k", EMPTY_HOOK, time=0.7, angle=-1.63), wait(1.6), let_go("old_k", time=0.8), wait(0.8),
         # 外套沒拿，他就往爐子走
         face("old_k", 1), wait(0.3),
-        say("old_k", "……妳先坐下來吃飯。她那一碗，我先幫她蓋起來。"),
+        say("old_k", "……妳先坐下來吃飯。她那一碗我先幫她蓋起來。"),
         move("old_k", K_STOVE_X, FLOOR, t=4.6, wait_for=False),
         # 他還在往爐子走，她就把帳本從標籤底下抽回來，抱在懷裡，沒有坐下
         wait(2.4),
