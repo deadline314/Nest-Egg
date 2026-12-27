@@ -3690,7 +3690,7 @@ localized_names = Dictionary[String, String]({
 })
 height = 24
 legend = Dictionary[String, Resource]({
-"g": SubResource("Resource_vpyr5"),
+"b": SubResource("Resource_vpyr5"),
 "q": SubResource("Resource_fvwm0"),
 "Ƶ": SubResource("Resource_wvisu"),
 "Ѧ": SubResource("Resource_vpyr5"),
@@ -6740,7 +6740,7 @@ digests = Dictionary[String, String]({
 "res://data/levels/ch3_showroom.tres": "aba1788b519d4e12c5b5235ac5c9ec6db79a56dd0a9bcbad51d0ccea68ea69be",
 "res://data/levels/ch4_factory_approach.tres": "14f3d82f6565cfd1a8b94f7c529d0b5273237653e4c6fe5bcb42c9b42b46359a",
 "res://data/levels/ch4_factory_cleaning.tres": "d9e2a26300cbca26c2c0f6e7b2896f7dee3fc4ad41e243615f95d61dd2c920da",
-"res://data/levels/ch4_factory_loading.tres": "5a44b44f0e95430d268acc2655d0e8efccc52f388e3750b399699971f6034909",
+"res://data/levels/ch4_factory_loading.tres": "637aa6dc7bd14ee1e30bcbe0dfebdee90271a1653587e329d79e53265dbc9bd1",
 "res://data/levels/ch4_factory_office.tres": "54993eb0fe04e19d70e8aee8648575263afd339d377734729a524896293982ca",
 "res://data/levels/ch4_factory_relay.tres": "b554679c0dfd39b44361653894964c3b152e481b42a109665b6f73480f05aa30",
 "res://data/levels/ch4_factory_roof.tres": "1d9562e45782ecce6fb81cb0a31515d38f0dfb588066a8345b4bc3f3b2e9c071",

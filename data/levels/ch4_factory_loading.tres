@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="LevelData" load_steps=20 format=3]
 
 [ext_resource type="Script" path="res://data/scripts/level_data.gd" id="1_level_data"]
-[ext_resource type="Resource" path="res://data/enemies/sweeper.tres" id="2_sweeper"]
+[ext_resource type="Resource" path="res://data/enemies/slasher.tres" id="2_slasher"]
 [ext_resource type="Resource" path="res://data/props/credits_large.tres" id="3_credits_large"]
 [ext_resource type="Resource" path="res://data/props/ch4_sweep_sample.tres" id="4_ch4_sweep_sample"]
 [ext_resource type="Resource" path="res://data/enemies/mortar.tres" id="5_mortar"]
@@ -82,7 +82,7 @@ localized_names = Dictionary[String, String]({"en": "Old Factory Loading Bay", "
 tile_size = 16
 height = 24
 legend = Dictionary[String, Resource]({
-"g": ExtResource("2_sweeper"),
+"b": ExtResource("2_slasher"),
 "q": ExtResource("3_credits_large"),
 "Ƶ": ExtResource("4_ch4_sweep_sample"),
 "Ѧ": ExtResource("5_mortar"),

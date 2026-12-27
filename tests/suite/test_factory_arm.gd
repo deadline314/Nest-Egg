@@ -18,7 +18,7 @@ func run() -> void:
 	await _test_warning_and_escape()
 	await _test_thrown_somewhere_safe()
 	await _test_scene_while_held()
-	await _test_sweeper_to_press()
+	await _test_slasher_to_press()
 	await _test_mortar()
 	await _test_step()
 	await _test_death()
@@ -194,14 +194,14 @@ func _test_scene_while_held() -> void:
 	await end_level(level)
 
 
-func _test_sweeper_to_press() -> void:
+func _test_slasher_to_press() -> void:
 	await _open()
 	await _put(18.5, 20.0)
 	var arm := _arm(WEST)
-	var before := _enemies(&"sweeper").size()
-	check(await _wait_until(func() -> bool: return arm.held is Enemy, 14.0), "a sweeper walking under the light is taken")
+	var before := _enemies(&"slasher").size()
+	check(await _wait_until(func() -> bool: return arm.held is Enemy, 14.0), "a slasher walking under the light is taken")
 	check(await _wait_until(func() -> bool: return arm.state == FactoryHunter.State.FEED, 8.0), "and carried to the press")
-	check(await _wait_until(func() -> bool: return _enemies(&"sweeper").size() < before, 4.0), "which finishes him")
+	check(await _wait_until(func() -> bool: return _enemies(&"slasher").size() < before, 4.0), "which finishes him")
 	await end_level(level)
 
 
@@ -215,8 +215,8 @@ func _test_mortar() -> void:
 	check(not found.is_empty(), "the mortar is on the deck")
 	if not found.is_empty():
 		var mortar := found[0]
-		for sweeper in _enemies(&"sweeper"):
-			sweeper.queue_free()
+		for slasher in _enemies(&"slasher"):
+			slasher.queue_free()
 		level.player.health.setup(99, 0.0)
 		check(arm._can_hold(mortar), "the arm can lift him")
 		var step := [0]
@@ -261,7 +261,7 @@ func _test_step() -> void:
 func _test_death() -> void:
 	await _open()
 	Story._seen[&"ch1_c08_first_clinic"] = true
-	var foes := _enemies(&"sweeper").size()
+	var foes := _enemies(&"slasher").size()
 	check(foes == 2 and await _get_caught(), "she is caught")
 	var end := DamageInfo.create(999, Combat.Team.ENEMY, FactoryHunter.SOURCE)
 	end.ignore_invulnerability = true
@@ -271,7 +271,7 @@ func _test_death() -> void:
 	check(level.player.is_dead() and _arm(EAST).held == null, "dying in the claw, it lets go")
 	await end_level(level)
 	await _enter()
-	check(_enemies(&"sweeper").size() == foes, "the walkway patrol is back")
+	check(_enemies(&"slasher").size() == foes, "the walkway patrol is back")
 	await _playable("after dying")
 	check(await _get_caught(), "and the arms are hunting again")
 	await end_level(level)
@@ -300,6 +300,6 @@ func _test_save_while_held() -> void:
 		return
 	RunSnapshot.apply(prepared["data"], false)
 	await _enter(prepared["data"]["runtime"])
-	check(_enemies(&"sweeper").size() > 0, "the patrol is still there")
+	check(_enemies(&"slasher").size() > 0, "the patrol is still there")
 	await _playable("after loading")
 	await end_level(level)

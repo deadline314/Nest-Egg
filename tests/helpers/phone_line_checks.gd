@@ -75,7 +75,7 @@ static func _test_data(s: TestSuite) -> void:
 					s.check(not label.is_empty() and not names.has(language + label), "%s 的亭子在選單上的名字不重複：%s" % [path, label])
 					names[language + label] = true
 	Story.language = StoryLocale.SOURCE_LANGUAGE
-	s.check(found == registered.size() and found == 16, "每一座能用的電話亭都登記一次，沒有多的 (%d／%d)" % [found, registered.size()])
+	s.check(found == registered.size() and found == 19, "每一座能用的電話亭都登記一次，沒有多的 (%d／%d)" % [found, registered.size()])
 	for copy: Array in PhoneLine.REASONS.values() + PhoneLinePanel.COPY.values() + [PhoneLine.NO_ROUTE, Checkpoint.COPY["line"]]:
 		s.check(copy.size() == 3 and copy.all(func(text: String) -> bool: return not text.strip_edges().is_empty()), "中日英都有字：%s" % copy[0])
 
