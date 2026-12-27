@@ -1,19 +1,27 @@
 extends RefCounted
-## HaulBlock 長什麼樣（BG-163）：捲門、鐵門用地圖上其他閘門的同一組圖，推車用押運手那一台；竹竿、積水、摺梯用畫的。
-## 座標都是世界像素，HaulBlock 先把畫布移到世界原點。moved：0＝還沒動過、1＝正在擋路或已經打開、2＝倒在地上（只有竹竿）。
+## HaulBlock 長什麼樣（BG-163、待看 103）：捲門從側面看，竹竿用畫的，曬衣架是一張圖。
+## 座標都是世界像素，HaulBlock 先把畫布移到世界原點。moved：0＝站著、1＝正在擋路、2＝躺平在地上。
 
-const DOOR := "res://art/environment/scene_props/door_parts/door_parts__%s.png"
-const CART := "res://art/props/handcart/%s.png"
-const CART_PIXEL := 0.0625
+const RACK := "res://art/environment/scene_props/laundry/laundry__garment_rack.png"
+const RACK_SIZE := Vector2(55.5, 60.0)
+## 洗衣間的燈很暗：衣服壓灰一階，才不會比人亮。
+const RACK_TINT := Color(0.72, 0.74, 0.78)
 const INK := Color("12141a")
 const STEEL := Color("5b626c")
 const STEEL_EDGE := Color("868f9a")
 const CANE := Color("8a7a4c")
 const CANE_NODE := Color("5c5030")
-const WATER := Color(0.42, 0.55, 0.66, 0.55)
-## 閘門的圖是乾淨的藍色；這條巷子的門舊得多。
-const WORN := Color(0.72, 0.66, 0.62)
-const HOUSING := 9.0
+## 捲門的側面：門片多厚、一片多高、軌道與捲筒箱的寬度、整捲捲滿時多粗。
+const CURTAIN := 8.0
+const SLAT := 4.0
+const RAIL := 13.0
+const BOX := Vector2(30.0, 24.0)
+const ROLL := Vector2(5.5, 10.0)
+const PAINT := Color("5b646e")
+const PAINT_LIT := Color("8b96a2")
+const PAINT_DARK := Color("3b424b")
+const PASSAGE := Color(0.02, 0.025, 0.035, 0.78)
+const TAPE := Color("b98a2e")
 ## 竹竿的腳站在哪（離左緣），沒動、倒下擋路、躺平時各斜幾度（0＝往右躺平，-90＝直立）。
 const CANES := [[1.0, -86.0, -58.0, -2.0], [5.0, -88.0, -34.0, -5.0], [9.0, -91.0, -72.0, 0.0], [24.0, -99.0, -140.0, -178.0], [30.0, -103.0, -118.0, -181.0]]
 
@@ -21,13 +29,9 @@ const CANES := [[1.0, -86.0, -58.0, -2.0], [5.0, -88.0, -34.0, -5.0], [9.0, -91.
 static func draw(block: HaulBlock) -> void:
 	var area := block.area
 	match block.kind:
-		&"shutter": _shutter(block, area, block.moved, false)
-		&"lift": _shutter(block, area, 1.0 - block.moved, block.moved < 0.05)
-		&"bolt": _bolted(block, area, block.moved)
+		&"shutter": _shutter(block, area, block.gap)
 		&"poles": _poles(block, area, block.moved)
-		&"water": _water(block, area, block.moved)
-		&"cart": _cart(block, area, block.moved)
-		&"ladder": _ladder(block, area, block.moved)
+		&"rack": _rack(block, area, block.moved)
 
 
 ## 畫完還要留著：畫布只記編號，圖放掉就變一塊白的。
@@ -41,56 +45,78 @@ static func _texture(path: String) -> Texture2D:
 	return _textures[path]
 
 
-static func _put(canvas: CanvasItem, path: String, rect: Rect2, tint := WORN) -> void:
-	var texture := _texture(path)
+## 捲門切開來看：牆裡的通道、立在中間的軌道、一片一片接起來的門片、底桿，上面是捲著門片的箱子。
+static func _shutter(canvas: HaulBlock, area: Rect2, gap: float) -> void:
+	var middle := area.get_center().x
+	canvas.draw_rect(area, PASSAGE)
+	for x: float in [area.position.x, area.end.x - 2.0]:   # 門洞兩側的包角鐵
+		canvas.draw_rect(Rect2(x, area.position.y, 2.0, area.size.y), STEEL)
+		canvas.draw_rect(Rect2(x, area.position.y, 0.6, area.size.y), STEEL_EDGE)
+	canvas.draw_rect(Rect2(area.position.x, area.end.y - 1.5, area.size.x, 1.5), STEEL)
+	var rail := Rect2(middle - RAIL * 0.5, area.position.y, RAIL, area.size.y)
+	canvas.draw_rect(rail, INK)
+	canvas.draw_rect(rail.grow_individual(-1.0, 0.0, -1.0, 0.0), PAINT_DARK.darkened(0.45))
+	for y in range(18, int(area.size.y), 24):   # 鎖在牆上的螺栓
+		for x: float in [rail.position.x + 1.6, rail.end.x - 1.6]:
+			canvas.draw_circle(Vector2(x, area.position.y + y), 0.7, STEEL_EDGE)
+	var box := Rect2(middle - BOX.x * 0.5, area.position.y, BOX.x, BOX.y)
+	var bottom := area.end.y - gap
+	var at := bottom - 5.0
+	while at > box.end.y - SLAT:
+		_slat(canvas, middle, at)
+		at -= SLAT
+	# 底桿：比門片厚，貼一段警示條，底下一條膠條。
+	canvas.draw_rect(Rect2(middle - 6.0, bottom - 6.0, 12.0, 5.0), INK)
+	canvas.draw_rect(Rect2(middle - 5.2, bottom - 5.4, 10.4, 3.8), TAPE)
+	for i in 3:
+		var x := middle - 4.4 + i * 3.6
+		canvas.draw_colored_polygon(PackedVector2Array([Vector2(x, bottom - 1.6), Vector2(x + 1.5, bottom - 1.6), Vector2(x + 2.7, bottom - 5.4), Vector2(x + 1.2, bottom - 5.4)]), INK)
+	canvas.draw_rect(Rect2(middle - 4.5, bottom - 1.2, 9.0, 1.2), INK)
+	# 拉繩：門開得越高，露出來的越長。
+	canvas.draw_line(Vector2(middle + 5.0, bottom - 3.0), Vector2(middle + 5.0, bottom + minf(gap * 0.5, 13.0)), CANE, 1.0)
+	_drum(canvas, box, clampf(gap / area.size.y, 0.0, 1.0))
+
+
+## 一片門片：往外鼓的弧形，上下勾在一起。
+static func _slat(canvas: CanvasItem, x: float, y: float) -> void:
+	var half := CURTAIN * 0.5
+	canvas.draw_rect(Rect2(x - half + 0.8, y, CURTAIN - 1.6, SLAT), PAINT_DARK)
+	canvas.draw_colored_polygon(PackedVector2Array([Vector2(x - half + 0.8, y), Vector2(x + half - 0.8, y), Vector2(x + half, y + SLAT * 0.5),
+			Vector2(x + half - 0.8, y + SLAT - 0.8), Vector2(x - half + 0.8, y + SLAT - 0.8), Vector2(x - half, y + SLAT * 0.5)]), PAINT)
+	canvas.draw_line(Vector2(x - half + 0.6, y + 1.0), Vector2(x - half + 0.6, y + SLAT - 1.0), PAINT_LIT, 0.8)
+
+
+## 捲筒箱：側板切開一個口，看得到捲起來的門片；門開得越高捲得越粗。
+static func _drum(canvas: CanvasItem, box: Rect2, open: float) -> void:
+	canvas.draw_rect(box.grow(1.0), INK)
+	canvas.draw_rect(box, PAINT_DARK)
+	canvas.draw_rect(Rect2(box.position, Vector2(box.size.x, 1.4)), PAINT)
+	canvas.draw_rect(Rect2(box.position + Vector2(0.0, box.size.y - 1.2), Vector2(box.size.x, 1.2)), PAINT_DARK.darkened(0.4))
+	var hub := box.get_center()
+	canvas.draw_circle(hub, ROLL.y + 0.8, INK)
+	var size := lerpf(ROLL.x, ROLL.y, open)
+	var turn := open * TAU * 3.0
+	while size > 2.6:
+		canvas.draw_circle(hub, size, PAINT if int(size * 0.5) % 2 == 0 else PAINT_DARK)
+		canvas.draw_arc(hub, size, turn, turn + 4.6, 18, PAINT_LIT, 0.6)
+		size -= 2.0
+	canvas.draw_circle(hub, 2.2, STEEL_EDGE)
+	canvas.draw_line(hub, hub + Vector2.from_angle(turn) * 2.0, INK, 0.9)
+	for corner: Vector2 in [Vector2(2.4, 3.6), Vector2(box.size.x - 2.4, 3.6), Vector2(2.4, box.size.y - 3.2), Vector2(box.size.x - 2.4, box.size.y - 3.2)]:
+		canvas.draw_circle(box.position + corner, 0.8, STEEL_EDGE)
+
+
+## 曬衣架站在擋路的那幾格右邊，推了往左倒：腳先離地，倒到一半卡在牆邊擋住路，最後整個躺平。
+static func _rack(canvas: HaulBlock, area: Rect2, moved: float) -> void:
+	var turn := deg_to_rad(-62.0) * minf(moved, 1.0) + deg_to_rad(-26.0) * maxf(moved - 1.0, 0.0)
+	canvas.aim(Vector2(area.end.x, area.end.y), turn)
+	var texture := _texture(RACK)
+	var rect := Rect2(Vector2(0.0, -RACK_SIZE.y), RACK_SIZE)
 	if texture != null:
-		canvas.draw_texture_rect(texture, rect, false, tint)
+		canvas.draw_texture_rect(texture, rect, false, RACK_TINT)
 	else:
-		canvas.draw_rect(rect, STEEL * tint)   # 圖不見了也看得出這裡有東西擋著
-
-
-## 捲門：兩側導軌、上面的捲軸箱、門片、底桿。卡住的那種底桿歪一邊，門片撞凹。
-static func _shutter(canvas: HaulBlock, area: Rect2, shut: float, stuck: bool) -> void:
-	var top := area.position.y + HOUSING
-	var tall := (area.size.y - HOUSING) * shut
-	var bar := area.size.x * 46.0 / 160.0
-	for x: float in [area.position.x, area.end.x - 2.5]:
-		canvas.draw_rect(Rect2(x, area.position.y, 2.5, area.size.y), INK)
-		canvas.draw_rect(Rect2(x + 0.75, area.position.y, 0.75, area.size.y), STEEL)
-	var tile := _texture(DOOR % "shutter_tile")
-	if tall > bar:
-		var curtain := Rect2(area.position.x + 1.0, top, area.size.x - 2.0, tall - bar + 1.0)
-		if tile != null:
-			var texel := tile.get_width() / curtain.size.x
-			var high := minf(curtain.size.y * texel, tile.get_height())
-			canvas.draw_texture_rect_region(tile, curtain, Rect2(0.0, tile.get_height() - high, tile.get_width(), high), WORN)
-		else:
-			canvas.draw_rect(curtain, STEEL * WORN)
-	var lean := 0.07 if stuck else 0.0
-	canvas.aim(Vector2(area.position.x + 1.0, top + maxf(tall - bar, 0.0) - lean * area.size.x), lean)
-	_put(canvas, DOOR % "shutter_bar", Rect2(0.0, 0.0, area.size.x - 2.0, bar))
+		canvas.draw_rect(rect, STEEL)   # 圖不見了也看得出這裡有東西擋著
 	canvas.aim(Vector2.ZERO)
-	_put(canvas, DOOR % "housing", Rect2(area.position.x - 2.0, area.position.y, area.size.x + 4.0, HOUSING))
-
-
-## 從另一邊閂住的鐵門：閂先滑開，門板再升上去（跟地圖上的門閂門一樣）。
-static func _bolted(canvas: HaulBlock, area: Rect2, open: float) -> void:
-	var slab := _texture(DOOR % "bulkhead")
-	var top := area.position.y + HOUSING
-	var left := (area.size.y - HOUSING) * (1.0 - smoothstep(0.35, 1.0, open))
-	if left > 0.5:
-		var door := Rect2(area.position.x, top, area.size.x, left)
-		if slab != null:
-			var shown := slab.get_height() * left / (area.size.y - HOUSING)
-			canvas.draw_texture_rect_region(slab, door, Rect2(0.0, slab.get_height() - shown, slab.get_width(), shown), WORN)
-		else:
-			canvas.draw_rect(door, STEEL * WORN)
-		var bolt := top + left * 0.5
-		var slide := -9.0 * smoothstep(0.0, 0.35, open)
-		canvas.draw_rect(Rect2(area.end.x, bolt - 4.0, 5.0, 8.0), INK)
-		canvas.draw_rect(Rect2(area.end.x + 0.75, bolt - 3.25, 3.5, 6.5), STEEL)
-		_put(canvas, DOOR % "bolt", Rect2(area.position.x + 1.0 + slide, bolt - 2.0, 24.0, 4.0), Color.WHITE)
-	_put(canvas, DOOR % "housing", Rect2(area.position.x - 2.0, area.position.y, area.size.x + 4.0, HOUSING))
 
 
 static func _poles(canvas: HaulBlock, area: Rect2, moved: float) -> void:
@@ -105,58 +131,3 @@ static func _poles(canvas: HaulBlock, area: Rect2, moved: float) -> void:
 		for i in range(1, 6):
 			var node := foot.lerp(tip, i / 6.0 + float(cane[0]) * 0.004)
 			canvas.draw_line(node - across, node + across, CANE_NODE, 0.9)
-
-
-## 大棚中間兜著的一包水；踢開之後倒下來一整片。
-static func _water(canvas: HaulBlock, area: Rect2, moved: float) -> void:
-	var middle := area.get_center().x
-	var brim := area.position.y + 1.0
-	var deep := lerpf(13.0, 3.0, minf(moved, 1.0))
-	if canvas.used and canvas.tile() == "":
-		deep = 3.0
-	var bag := PackedVector2Array([Vector2(middle - 22.0, brim)])
-	for i in range(0, 13):
-		var t := i / 12.0
-		bag.append(Vector2(lerpf(middle - 20.0, middle + 20.0, t), brim + sin(t * PI) * deep))
-	bag.append(Vector2(middle + 22.0, brim))
-	canvas.draw_colored_polygon(bag, Color("2f3f3c"))
-	canvas.draw_polyline(bag.slice(1, 14), INK, 1.2)
-	canvas.draw_polyline(bag.slice(3, 12), Color(0.5, 0.6, 0.64, 0.5), 0.6)
-	if canvas.tile() != "#":
-		return
-	var time := Time.get_ticks_msec() * 0.001
-	var fall := area.end.y - brim - deep
-	for i in 14:
-		var x := middle + (fmod(i * 7.3, 26.0) - 13.0)
-		var at := fmod(time * 2.6 + i * 0.37, 1.0)
-		var from := brim + deep + fall * maxf(at - 0.38, 0.0)
-		canvas.draw_line(Vector2(x, from), Vector2(x, brim + deep + fall * at), WATER, 1.0 + fmod(i * 0.7, 1.4))
-	canvas.draw_line(Vector2(middle - 17.0, area.end.y - 0.8), Vector2(middle + 17.0, area.end.y - 0.8), WATER, 1.6)
-
-
-static func _cart(canvas: HaulBlock, _area: Rect2, moved: float) -> void:
-	var at := canvas.cart_at()
-	var turn := canvas.cart_turn()
-	canvas.aim(at, turn)
-	_put(canvas, CART % "cart", Rect2(-20.0, -44.0, 40.0, 44.0), Color(0.8, 0.8, 0.82))
-	for x: float in [-13.5, 14.0]:
-		canvas.aim(at + Vector2(x, -4.5).rotated(turn), turn + canvas.wheel_turn())
-		_put(canvas, CART % "wheel", Rect2(-4.5, -4.5, 9.0, 9.0), Color(0.8, 0.8, 0.82))
-	canvas.aim(at, turn)
-	if moved < 0.05 and canvas.rest_tilt != 0.0:   # 停在坡上：輪子前面塞一塊木頭
-		canvas.draw_colored_polygon(PackedVector2Array([Vector2(18.0, 0.0), Vector2(18.0, -4.5), Vector2(25.0, 0.0)]), CANE_NODE)
-	canvas.aim(Vector2.ZERO)
-
-
-## 一截鐵梯，從右端的鉸鏈往左放平。
-static func _ladder(canvas: HaulBlock, area: Rect2, moved: float) -> void:
-	var hinge := Vector2(area.end.x, area.position.y + 2.5)
-	canvas.aim(hinge, -PI * 0.5 * (1.0 + minf(moved, 1.0)))
-	canvas.draw_rect(Rect2(0.0, -2.5, area.size.x, 5.0), INK)
-	canvas.draw_rect(Rect2(0.5, -1.75, area.size.x - 1.0, 3.5), STEEL)
-	canvas.draw_rect(Rect2(0.5, 0.9, area.size.x - 1.0, 0.8), STEEL_EDGE)   # 轉過來之後的上緣
-	for x in range(5, int(area.size.x) - 2, 7):
-		canvas.draw_rect(Rect2(x, -1.0, 2.0, 2.0), INK)
-	canvas.aim(Vector2.ZERO)
-	canvas.draw_circle(hinge, 2.6, INK)
-	canvas.draw_circle(hinge, 1.5, STEEL_EDGE)

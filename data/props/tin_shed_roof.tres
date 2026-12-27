@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CrumblingWalkwayData" format=3]
+
+[ext_resource type="Script" path="res://data/scripts/crumbling_walkway_data.gd" id="1_walkway"]
+
+[resource]
+script = ExtResource("1_walkway")
+id = &"tin_shed_roof"
+display_name = "生鏽的鐵皮棚"
+length_tiles = 16
+segment_tiles = 4
+warn_seconds = 0.15
+respawn_seconds = 30.0

@@ -7800,6 +7800,40 @@
       1.0
     ]
   },
+  "laundry__garment_rack": {
+    "spans": [
+      [
+        0.01802,
+        0.06306
+      ],
+      [
+        0.93694,
+        0.98423
+      ]
+    ],
+    "bottom_margin": 0.0,
+    "bounds": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
+  "laundry__washer_bank": {
+    "spans": [
+      [
+        0.00286,
+        0.99428
+      ]
+    ],
+    "bottom_margin": 0.0,
+    "bounds": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
   "ledger_hall__archive_rail_ladder": {
     "spans": [
       [

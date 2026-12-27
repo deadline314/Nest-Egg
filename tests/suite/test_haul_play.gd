@@ -1,7 +1,7 @@
 class_name HaulPlaySuite
 extends TestSuite
-## 老鬼的後巷好不好跑（NE-559）：照真的按鍵跑完三段，一般玩家每一段平均被抓不超過一次；完全不看他的人也到得了門口。
-## 抓一次之後至少十五秒才會再抓、從頭到尾不扣血。
+## 老鬼的後巷好不好跑（NE-559）：照真的按鍵從頭跑到底，一般玩家每一段平均被抓不超過一次、三十到六十秒跑完；完全不看他的人也到得了門口。
+## 抓一次之後有幾秒不會再抓、從頭到尾不扣血。
 
 ## 用四倍速跑，每一步仍是六十分之一秒，結果和正常速度一樣。
 const SPEED := 4
@@ -15,7 +15,7 @@ func run() -> void:
 		var play := HaulScenario.new()
 		runner.get_tree().root.add_child(play)
 		var average := await play.count(skill, PEOPLE[skill])
-		check(average.size() == 3 and (skill == "careless" or average.max() <= 1.0), "%s: caught %s times in each stretch" % [skill, average])
+		check(average.size() == HaulScenario.ROUTES.size() and (skill == "careless" or average.max() <= 1.0), "%s: caught %s times in each stretch" % [skill, average])
 		for i in play.results.size():
 			var one := play.results[i]
 			check(one["done"], "%s %d gets to the basement" % [skill, i + 1])

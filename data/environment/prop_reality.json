@@ -1,4 +1,12 @@
 {
+ "laundry__washer_bank": {
+  "m": 1.8,
+  "kind": "still",
+  "why": "地下洗衣間一整排的大洗衣機",
+  "made_of": ["metal"],
+  "who": "洗衣間的工人",
+  "use": "洗飯店送來的床單和制服"
+ },
  "back_alley__wok_range": {
   "m": 0.72,
   "kind": "moves",
@@ -14,14 +22,6 @@
   "made_of": ["wood"],
   "who": "送貨的人",
   "use": "裝檔案夾和燈泡，搬空了就留在門口"
- },
- "back_alley__fire_door": {
-  "m": 1.99,
-  "kind": "still",
-  "why": "隔開兩棟樓的防火門，卡住了",
-  "made_of": ["metal"],
-  "who": "大樓的管理員",
-  "use": "失火時擋煙，現在門後堆滿東西，推不開"
  },
  "pipe_horizontal": {
   "m": 0.2,

@@ -1,11 +1,10 @@
 class_name HaulPorter
 extends Node2D
 ## 搬人的灰衣人（NE-559）：身體、手上的傘、腰上的燈籠與哨子。這裡只管他的樣子與哪裡打得到；要做什麼由 HaulEncounter 決定。
-## 他沒有生命值：打到身體只會讓他頓一下。傘與燈籠各有自己的耐用度，壞了就不再有。
+## 他打不傷（待看 103）：子彈用傘面擋下，刀砍來時側身讓開；傘與燈籠也打不壞。
 
-signal flinched
-signal umbrella_broken
-signal lantern_broken
+## 有人在身邊揮刀：他要讓開。
+signal struck(info: DamageInfo)
 
 ## 手與傘的擺法：front、back 是兩隻手掌離腳底中點的位置（面向右），umbrella 是傘面朝哪（弧度，0 是撐在頭上、正的往前倒）、
 ## 拿傘的是哪一隻手，pose 是身體姿勢。空的手垂著。
@@ -28,6 +27,7 @@ const STANCES := {
 	&"wave_off": {"pose": &"idle", "front": Vector2(11, -31), "back": Vector2(15, -42), "hold": &"", "tilt": 0.0},
 	&"empty": {"pose": &"idle", "hold": &"", "tilt": 0.0},
 	&"bent": {"pose": &"stoop", "front": Vector2(12, -30), "hold": &"", "leans": &"front", "tilt": 0.0},
+	&"hook": {"pose": &"idle", "front": Vector2(17, -45), "back": Vector2(6, -36), "hold": &"", "leans": &"front", "closed_turn": -1.25, "tilt": 0.0},
 	&"tend": {"pose": &"idle", "front": Vector2(14, -46), "back": Vector2(12, -44), "hold": &"", "tilt": 0.0},
 	&"cover": {"pose": &"idle", "back": Vector2(14, -45), "hold": &"back", "tilt": 0.35},
 	&"undress": {"pose": &"idle", "front": Vector2(5, -40), "back": Vector2(3, -41), "hold": &"", "closed_at": Vector2(-4.0, -3.0), "closed_tilt": 1.5, "tilt": 0.0},
@@ -50,7 +50,6 @@ const UMBRELLA_NEAR: Array[int] = [-9, 9, 9]
 const HANG_ON_ARM := 0.48
 const SLEEVE_TOP := 2.6
 const LANTERN_ART := "res://art/props/bian_carry/lantern.png"
-const LANTERN_BROKEN := "res://art/props/bian_carry/lantern_broken.png"
 ## 扛人時燈籠掛在腰帶的鐵鉤上；鐵鉤一直都在。位置從骨盆量起。
 const HOOK_ART := "res://art/props/bian_carry/belt_hook.png"
 const HOOK_AT := Vector2(2.9, -5.9)
@@ -69,12 +68,17 @@ const LANTERN_ENERGY := 2.6
 const LANTERN_TINT := Color(0.88, 0.8, 0.74)
 const TURN_SPEED := 9.0
 const OPEN_WAIT := 1.2   ## 撐傘最多等手舉多久
-## 每隔這麼久身體才會再頓一下：一直開槍也不能把他釘在原地。
-const FLINCH_REST := 5.0
+## 子彈來的時候傘面往前擋多久、朝那一邊倒幾弧度、轉過去比平常快幾倍。
+const WARD_SECONDS := 0.45
+const WARD_TILT := 1.3
+const WARD_TURN := 3.0
+## 槍口貼到這麼近，傘撐不開（會插到她身上），一樣側身讓開。
+const MUZZLE_REACH := 62.0
+## 不是子彈、來自這麼近的地方就是刀。
+const BLADE_REACH := 110.0
 
 var actor: CutsceneActor
-var umbrella_whole := true
-var lantern_whole := true
+var has_umbrella := true
 var stance: StringName = &"over"
 var shown := 1.0
 var has_whistle := true
@@ -91,16 +95,17 @@ var _light: PointLight2D
 var _body_box: Hurtbox
 var _canopy_box: Hurtbox
 var _opening := 0.0
-var _lantern_box: Hurtbox
 var _arm_is_under := false
 var _tilt := 0.0
 var _swing := 0.0
 var _last_x := 0.0
-var _flinch_rest := 0.0
+var _ward_left := 0.0
+var _ward_side := 1
+var _ward_from: StringName   ## 擋完要回到哪個擺法
 
 
 ## bare_id 是脫掉外套的外觀，和 rig_id 同一副骨架；先備好，脫的那一刻才不會頓一下。
-func setup(rig_id: String, durability: Dictionary, bare_id := "") -> bool:
+func setup(rig_id: String, bare_id := "") -> bool:
 	actor = CutsceneActor.new()
 	actor.process_mode = Node.PROCESS_MODE_INHERIT
 	actor.on_level = true
@@ -135,14 +140,9 @@ func setup(rig_id: String, durability: Dictionary, bare_id := "") -> bool:
 	_lantern.add_child(_light)
 	_light.scale = Vector2.ONE / _lantern.scale
 	_light.position = Vector2(0.0, _lantern.texture.get_height() * 0.715)
-	_body_box = _box(1000, Vector2(14, 46), &"canopy")
+	_body_box = _box(Vector2(14, 46))
 	_body_box.position = Vector2(0, -24)
-	_body_box.health.damaged.connect(_on_body_hit)
-	_canopy_box = _box(int(durability.get("umbrella", 90)), Vector2(9, 52), &"canopy")
-	_canopy_box.health.died.connect(func(_info: Variant = null) -> void: break_umbrella())
-	_canopy_box.health.damaged.connect(func(info: DamageInfo) -> void: _drip(info))
-	_lantern_box = _box(int(durability.get("lantern", 12)), Vector2(10, 14), &"glass")
-	_lantern_box.health.died.connect(func(_info: Variant = null) -> void: break_lantern())
+	_canopy_box = _box(Vector2(9, 52))
 	return true
 
 
@@ -177,59 +177,47 @@ func _picture(entry: Array, grip: Vector2, layer: int) -> Sprite2D:
 	return sprite
 
 
-func _box(points: int, size: Vector2, material_id: StringName) -> Hurtbox:
+func _box(size: Vector2) -> Hurtbox:
 	var health := HealthComponent.new()
 	add_child(health)
-	health.setup(points, 0.0)
+	health.setup(1, 0.0)
 	var box := Hurtbox.new()
 	add_child(box)
 	box.setup(Combat.Team.ENEMY, health, size)
-	box.hit_material = material_id
+	box.hit_material = &"canopy"
+	box.presents_own_guard_feedback = true
+	box.guard = _answer
 	return box
 
 
-func _on_body_hit(info: DamageInfo) -> void:
-	_body_box.health.heal(1000)
-	Fx.burst(info.contact_point if info.contact_point.is_finite() else global_position + Vector2(0, -30), Color(0.5, 0.53, 0.56), 3, 60.0, 0.3)
-	if _flinch_rest <= 0.0:
-		_flinch_rest = FLINCH_REST
-		flinched.emit()
+## 刀砍空，其他的全部由傘面擋下。
+func _answer(info: DamageInfo) -> Hurtbox.Guard:
+	var reach := MUZZLE_REACH if info.is_projectile else BLADE_REACH
+	if not info.environmental and absf(info.origin.x - actor.global_position.x) < reach:
+		struck.emit(info)
+		return Hurtbox.Guard.MISS
+	_ward(info)
+	return Hurtbox.Guard.BLOCK
 
 
-func _drip(info: DamageInfo) -> void:
-	var at := info.contact_point if info.contact_point.is_finite() else _canopy_box.global_position
-	Fx.burst(at, Color(0.66, 0.74, 0.82), 5, 90.0, 0.35)
-
-
-func break_umbrella(quiet := false) -> void:
-	if not umbrella_whole:
-		return
-	umbrella_whole = false
-	_umbrella.state = &"broken"
-	_canopy_box.enabled = false
-	if quiet:
-		return
-	Fx.burst(_canopy_box.global_position, Color(0.1, 0.11, 0.14), 16, 150.0, 0.7)
-	Sfx.play(&"umbrella_break")
-	umbrella_broken.emit()
-
-
-func break_lantern(quiet := false) -> void:
-	if not lantern_whole:
-		return
-	lantern_whole = false
-	_lantern_box.enabled = false
-	_light.hide()
-	_lantern.texture = LitTextures.load_texture(LANTERN_BROKEN)
-	if quiet:
-		return
-	Fx.sparks(_lantern.global_position, LANTERN_COLOR, 12, 130.0, 0.4)
-	Sfx.play(&"glass_break", -4.0)
-	lantern_broken.emit()
+## 傘面轉到子彈來的那一邊，布抖一下、甩出幾滴水，他照樣走。
+func _ward(info: DamageInfo) -> void:
+	_ward_side = 1 if info.origin.x >= actor.global_position.x else -1
+	if _ward_left <= 0.0 and stance != &"shield":
+		var was := stance
+		take(&"shield", 0.08)
+		_ward_from = was
+	_ward_left = WARD_SECONDS
+	_umbrella.jolt()
+	var at := info.contact_point if info.contact_point.is_finite() else canopy()
+	Fx.sparks(at, Color(0.86, 0.84, 0.78), 3, 150.0, 0.16)
+	Fx.burst(at, Color(0.66, 0.74, 0.82), 4, 90.0, 0.35)
+	Sfx.play(&"umbrella_hit", -3.0)
 
 
 ## time 是 0 就是直接擺成那樣（他還沒被看到），不出聲。
 func take(next: StringName, time := 0.2) -> void:
+	_ward_from = &""
 	var entry: Dictionary = STANCES[next]
 	var opens: bool = entry["hold"] != &""
 	var was_open: bool = STANCES[stance]["hold"] != &"" and _opening <= 0.0
@@ -264,7 +252,7 @@ func _arm_under(on: bool) -> void:
 
 
 func _umbrella_sound(id: StringName, time := 1.0) -> void:
-	if time > 0.0 and umbrella_whole and not plain and visible and shown > 0.0:
+	if time > 0.0 and has_umbrella and not plain and visible and shown > 0.0:
 		Sfx.play(id)
 
 
@@ -301,8 +289,7 @@ func walking(on: bool) -> void:
 ## 打得到打不到：扛著人、不在場的時候都打不到。
 func reachable(on: bool) -> void:
 	_body_box.enabled = on
-	_canopy_box.enabled = on and umbrella_whole
-	_lantern_box.enabled = on and lantern_whole
+	_canopy_box.enabled = on and has_umbrella
 
 
 ## 走進暗處或從暗處走出來。燈籠的光留著，先看得到光才看得到人。
@@ -318,8 +305,7 @@ func show_body(amount: float) -> void:
 
 func show_lantern(amount: float) -> void:
 	_light.energy = LANTERN_ENERGY * amount
-	if lantern_whole:
-		_lantern.modulate = Color(LANTERN_TINT, amount)
+	_lantern.modulate = Color(LANTERN_TINT, amount)
 
 
 ## 燈籠照得比平常亮幾倍（x）、遠幾倍（y）。
@@ -337,22 +323,26 @@ func canopy() -> Vector2:
 
 
 func _process(delta: float) -> void:
-	_flinch_rest = maxf(0.0, _flinch_rest - delta)
+	if _ward_left > 0.0:
+		_ward_left -= delta
+		if _ward_left <= 0.0 and _ward_from != &"":
+			take(_ward_from, 0.15)
 	var side := actor.facing
 	var entry: Dictionary = STANCES[stance]
 	_wait_for_hand(entry, delta)
 	var hold: StringName = entry["hold"] if _opening <= 0.0 else &""
 	var stowed := hold == &""
-	_umbrella.visible = not plain and (not stowed or umbrella_whole)   # 打壞的傘收不起來，沒拿在手上就不見了
+	_umbrella.visible = not plain and has_umbrella
 	var on_arm := stowed and not entry.has("closed_at") and not entry.has("leans")
-	var look: StringName = &"hung" if on_arm else (&"closed" if stowed else (&"open" if umbrella_whole else &"broken"))
+	var look: StringName = &"hung" if on_arm else (&"closed" if stowed else &"open")
 	_umbrella.depths = UMBRELLA_NEAR if hold == &"front" else UMBRELLA_DEPTHS
 	if _umbrella.state != look:
 		_umbrella.state = look
 	_umbrella.ground_y = actor.global_position.y
 	_lantern.visible = not plain
-	var goal := float(entry["tilt"]) * side
-	_tilt = lerp_angle(_tilt, goal, 1.0 - exp(-TURN_SPEED * delta))
+	var warding := _ward_left > 0.0
+	var goal := WARD_TILT * _ward_side if warding else float(entry["tilt"]) * side
+	_tilt = lerp_angle(_tilt, goal, 1.0 - exp(-TURN_SPEED * (WARD_TURN if warding else 1.0) * delta))
 	_umbrella.scale.x = 1.0
 	if not stowed:
 		var at := actor.hand_contact_global(hold)
@@ -367,11 +357,12 @@ func _process(delta: float) -> void:
 		_umbrella.rotation = PI + _swing * 0.5
 		_umbrella.global_position = elbow.lerp(wrist, HANG_ON_ARM) + across * SLEEVE_TOP \
 			- _umbrella.global_transform.basis_xform(PatchedUmbrella.CROOK)
-	elif entry.has("leans"):   # 喘氣時拄著傘
+	elif entry.has("leans"):   # 喘氣時拄著傘，或倒過來用傘柄勾
 		var at := actor.hand_contact_global(entry["leans"])
 		if at.is_finite():
 			_umbrella.global_position = at
-		_umbrella.rotation = PI
+		_umbrella.scale.x = float(side)
+		_umbrella.rotation = float(entry.get("closed_turn", PI)) * side
 	else:   # 放在身後的地上。給的是傘尖的位置。
 		var down: Vector2 = entry["closed_at"]
 		_umbrella.scale.x = float(-side)   # 平放時彎鉤朝上，才不會沉進地裡
@@ -396,7 +387,6 @@ func _process(delta: float) -> void:
 			_lantern.global_position = held
 	_lantern.rotation = 0.0 if entry.has("lantern_at") else _swing
 	_body_box.position = actor.position + Vector2(0, -24)
-	_lantern_box.position = _lantern.position + Vector2(0, 7)
 	_canopy_box.global_position = canopy()
 	_canopy_box.rotation = _tilt + PI * 0.5
 

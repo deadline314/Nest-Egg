@@ -1,22 +1,23 @@
-"""Chapter Five: the rainy alley that drops in three stretches to the basement door (NE-559).
+"""Chapter Five: the run down to the basement door with the man in gray behind her (NE-559).
 
-The man in gray keeps carrying Rin back to the mouth of the stretch she is in.  Every stretch has two
-layers and places he cannot fit through; where he can walk is read from this map (HaulEncounter), so a
-hole two rows high or a wall stops him without being written down anywhere else.
+One run of about forty-five seconds in seven parts, each with one thing to do: jump along the alley, duck
+through the kitchen, knock the racks over in the laundry, climb to the roof, fall with the tin shed,
+slide down the wet slope, and get under the last shutter.  Where he can walk is read from this map
+(HaulEncounter); the shutters, racks and doors he comes out of are in ch5_haul.json.
 """
 
 COAT_KNOWN = "ch5_bian_coat_identified"
 COAT = "bian_coat"
-TOP, MIDDLE, BOTTOM = 18, 24, 36          # ground row of each stretch
-STEPS = ((52, TOP, 6), (124, 28, 4), (142, 32, 4))   # first column, row it leaves, how many steps
-WIDTH, HEIGHT = 172, 42
-COAT_POINT = ("basement_stair", 160, BOTTOM - 1)
-DOOR_X = 165
+TOP, KITCHEN, ROOF, YARD, DITCH, BOTTOM = 18, 24, 13, 22, 31, 40   # ground row of each part
+STAIRS = (62, TOP, 6)                     # first column, row it leaves, how many steps
+WIDTH, HEIGHT = 304, 46
+COAT_POINT = ("basement_stair", 292, BOTTOM - 1)
+DOOR_X = 297
 TO_ARCHIVE = "⇘"
 TO_STAIR = "⇖"
 TO_ALLEY = "⤊"
 COAT_GLYPH = "♧"
-CRATE = "‼"
+SHED = "┅"                                 # 會塌的走道，這一章換成鐵皮棚
 HAUL = "res://data/encounters/ch5_haul.json"
 ARCHIVE = "地下室檔案間"
 
@@ -39,114 +40,90 @@ def configure(kit, npc_prompts, portal_prompts, lock_text):
     lock_text["先看灰衣人留下的外套。"] = ("Look at the coat the man in gray left behind first.", "先に、灰色のコートの人が置いていったコートを見る。")
     kit.NPCS[f"ch5_{COAT}"] = dict(name="灰外套", speaker="label", rig="", loop="", facing=1, kind=1,
                                     prompt="{interact} 翻看外套衣領", talks=[("ch5_dispatch_bian_coat", 0)])
-    kit.RES[CRATE] = "res://data/props/suspended_crate_quiet.tres"
+    kit.RES[SHED] = "res://data/props/tin_shed_roof.tres"
     kit.RES[COAT_GLYPH] = f"res://data/npcs/ch5_{COAT}.tres"
     kit.THEMES.update({
         "basement_stair": ("concrete", ["shutter_block", "brick_block"], "brick", 0.0, "sky_storm_steel",
-                           ["basement_door", "ch2_medic_transport", "rain_chase_alley", "harbor_street", "sluice_hall", "back_alley"]),
+                           ["basement_door", "ch2_medic_transport", "rain_chase_alley", "harbor_street", "sluice_hall", "back_alley", "rooftop", "laundry"]),
         "basement_archive": ("concrete", ["facility_wall"], "facility_panel", 0.0, "sky_storm_steel",
                              ["basement_door", "basement", "factory_office", "pawnshop_front"]),
     })
 
 
 def _lights(alley):
-    """還亮著的燈：門口、灶腳、樓梯口。地上的路要看得見，兩盞之間照樣是暗的。"""
-    alley.fixed_lamps({(72, 19): "tube_batten", (65, 19): "tube_batten"}, glow=0.7, energy=0.8, wall_shadow=False)
-    alley.fixed_lamps({(58, 13): "tin_shade_bulb", (100, 19): "cage_worklight", (71, 13): "cage_worklight",
-                       (85, 19): "cage_worklight", (83, 13): "tin_shade_bulb"}, glow=0.7, energy=0.8, wall_shadow=False)
-    alley.fixed_lamps({(x, y): "bulkhead_wall" for x, y in ((11, 13), (36, 12), (48, 13), (94, 20), (110, 20), (125, 25), (143, 29), (162, 31))},
+    """燈只照碰得到的東西和要去的地方：垃圾子車、竹竿、三扇捲門、曬衣架、屋頂的樓梯口、斜坡中間的溝。"""
+    alley.fixed_lamps({(12, 12): "bulkhead_wall", (30, 11): "bulkhead_wall", (54, 11): "bulkhead_wall", (143, 10): "bulkhead_wall",
+                       (209, 16): "bulkhead_wall", (238, 25): "bulkhead_wall", (270, 34): "bulkhead_wall", (289, 35): "bulkhead_wall"},
                       glow=0.7, energy=0.8, wall_shadow=False)
+    alley.fixed_lamps({(68, 13): "cage_worklight", (81, 19): "tube_batten", (99, 19): "tube_batten",
+                       (115, 15): "tin_shade_bulb", (130, 15): "tin_shade_bulb"}, glow=0.7, energy=0.8, wall_shadow=False)
 
 
 def _masonry(alley):
-    """實心的地方是什麼做的：廚房那棟是紅磚，樓上有窗；樓板是水泥；樓梯是磚砌的外面抹水泥，踏面磨舊了。"""
-    alley.region(52, 87, 0, 12, "brick_storey")
-    alley.region(104, 105, 0, 20, "brick")
-    # 隔開室內外的牆：後面的牆也是磚，同一種磚會看起來像一條影子，抹了水泥才看得出是一道牆。
-    for x0, x1, y0, y1 in ((50, 51, 0, 14), (86, 87, 13, 19)):
-        alley.region(x0, x1, y0, y1, "poured_concrete")
-    alley.region(64, 87, 18, 18, "poured_concrete_warm")
-    alley.region(96, 105, 18, 18, "poured_concrete_warm")
-    alley.region(96, 97, 19, 19, "poured_concrete_warm")   # 樑底下加厚的那一截，和樑是同一塊
-    for x0, row, count in STEPS:
-        alley.region(x0, x0 + count * 2 - 1, row + 1, row + count - 1, "brick_stairs", stairs=True)
+    """一棟樓從頭到腳是同一種牆：捲門上面那一段和旁邊同一片磚，不會多出一條直的。"""
+    alley.region(56, 139, 0, 18, "brick_storey")
+    alley.region(147, 187, ROOF, HEIGHT - 1, "dark_brick")
+    alley.region(163, 172, ROOF - 3, ROOF - 1, "brick")
+    alley.region(284, WIDTH - 1, 0, BOTTOM - 7, "brick_storey")
+    x0, row, count = STAIRS
+    alley.region(x0, x0 + count * 2 - 1, row + 1, row + count - 1, "brick_stairs", stairs=True)
 
 
 def _alley(kit):
+    right = WIDTH - 2
     alley = kit.Area("basement_stair", "地下室後巷", WIDTH, TOP, height=HEIGHT)
-    for x0, row, count in STEPS:
-        for step in range(count):   # 一階兩欄寬、低一格
-            alley.clear(x0 + step * 2, WIDTH - 2, row, row + step)
-    alley.clear(114, WIDTH - 2, MIDDLE, 27)
-    alley.slope(106, 113, MIDDLE, 28, "堆貨房推貨下去的坡道，推車停在坡頂")
+    # 一、窄巷：跳過橫在路上的垃圾子車和掀開的排水溝，路邊立著一捆竹竿。
     alley.stand(4, TO_ALLEY)
     alley.stand(9, "P")
+    alley.bulk(20, 23, 15, 17, "dumpster", "餐廳倒廚餘的子車，被推出來橫在巷子裡")
+    alley.platform(25, 29, 13, "balcony", "二樓住家的後陽台，踩著子車上得去")
+    alley.clear(43, 46, TOP, TOP + 1)   # 水溝蓋被人拿走的排水溝
+    alley.block(56, 139, 0, TOP - 7)   # 盡頭是廚房那棟樓，從地面到門楣六格高的捲門
+    # 二、往下的樓梯與地下廚房：樓板壓低，抽風箱從天花板垂下來，只能蹲過去。
+    x0, row, count = STAIRS
+    for step in range(count):   # 一階兩欄寬、低一格
+        alley.clear(x0 + step * 2, right, row, row + step)
+    alley.block(74, 104, TOP - 6, TOP)
+    alley.bulk(86, 89, 19, 21, "exhaust_box", "廚房的抽風箱，吊筋斷了一邊，垂到腰的高度")
+    alley.prop("back_alley__wok_range", 78, y=KITCHEN - 1)
+    # 三、蒸氣洗衣間：天花板高，兩排掛滿衣服的架子推得倒。
+    alley.block(105, 139, TOP - 6, TOP - 4)
+    alley.block(136, 139, 15, 18)
+    alley.prop("laundry__washer_bank", 110, y=KITCHEN - 1)
+    # 四、兩棟樓中間的天井爬上屋頂，機房擋在中間要再翻一次。
+    alley.platform(140, 141, 21, "ac_two", "洗衣間的冷氣排到天井")
+    alley.platform(143, 145, 17, "escape", "二樓窗戶逃生用的平台")
+    alley.block(147, 187, ROOF, KITCHEN - 1)
+    alley.block(163, 172, ROOF - 3, ROOF - 1)
+    alley.prop("rooftop__rusty_water_tank", 152, y=ROOF - 1)
+    alley.prop("rain_chase_alley__wet_laundry", 176, y=ROOF - 1)
+    # 五、鐵皮棚：釘在隔壁樓的牆上，一踩就垮，掉進底下的院子。
+    alley.block(188, 213, YARD, KITCHEN - 1)
+    alley.put(188, ROOF, SHED)
+    # 六、又長又濕的斜坡，中間一條沒蓋的截水溝。
+    alley.slope(214, 237, YARD, DITCH, "推貨下到地下室的長坡道，雨水整片往下流")
+    alley.clear(238, right, KITCHEN, DITCH - 1)
+    alley.clear(238, 240, DITCH, DITCH + 1)
+    alley.slope(241, 264, DITCH, BOTTOM, "推貨下到地下室的長坡道，雨水整片往下流")
+    alley.clear(265, right, DITCH, BOTTOM - 1)
+    # 七、最底：平地盡頭是地下室那棟樓，捲門後面就是鐵門。
+    alley.block(284, right, 0, BOTTOM - 7)
     alley.stand(COAT_POINT[1], COAT_GLYPH, COAT_POINT[2])
     alley.stand(DOOR_X, TO_ARCHIVE, BOTTOM - 1)
-    # 第一段「曬衣巷」：抽油煙機箱底下得用鑽的，搬出來丟在巷子裡的倉櫃得用翻的；上面是雨棚、逃生梯和一排濕床單。
-    alley.bulk(20, 21, 13, 15, "exhaust_box", "餐廳的抽油煙機箱，鎖在牆上，擋住半條巷子")
-    alley.bulk(36, 37, 15, 17, "locker", "淹過水的倉櫃，搬出來丟在後門旁邊")
-    alley.platform(15, 18, 15, "dumpster", "餐廳後巷倒廚餘")
-    alley.platform(18, 19, 13, "ac_bracket", "隔壁樓的冷氣")
-    alley.platform(22, 26, 13, "balcony", "二樓住家曬床單的地方")
-    alley.platform(29, 31, 12, "escape", "二樓窗戶逃生用，平台跟窗台一樣高")
-    alley.platform(33, 35, 13, "door_canopy", "底下那扇後門的雨棚，寬度跟門對齊")
-    alley.platform(38, 39, 13, "ac_bracket", "樓上的冷氣")
-    alley.platform(41, 47, 10, "tarp", "捲門前卸貨遮雨", posts=(44, 47))   # 柱子站在捲門和後門之間，不擋門
-    alley.block(50, 51, 0, 14)   # 盡頭是別人家的外牆，從地到頂，底下一扇卡住的捲門；牆後面就是室內
-    # 第二段「後門連後門」：兩層樓，中間一道牆；樓下鑽送菜口，樓上的鐵門從另一邊閂著。出去是天井和堆貨的矮房。
-    for span in ((54, 57, 18), (60, 63, 18)):
-        alley.platform(*span, "wood_floor", "斷成兩截的樓上走道，中間塌了")
-    alley.block(52, 87, 0, 12)   # 屋頂以上填實：裡面才是室內的牆
-    alley.block(64, 87, 18, 18)
-    alley.bulk(77, 79, 21, 21, "range_hood", "廚房爐台上的抽油煙罩，從樓板吊下來")
-    alley.prop("back_alley__wok_range", 77, y=MIDDLE - 1, flip=True)
-    # 兩段交界的防火門：卡住了，門前堆著東西，進不去也不亮燈。
-    for door, pile in ((67, "basement_door__junk_pile"), (100, "rain_chase_alley__pallet_pile")):
-        alley.prop("back_alley__fire_door", door, y=MIDDLE - 1)
-        alley.prop(pile, door - 1, y=MIDDLE - 1)
     _lights(alley)
     _masonry(alley)
-    for hatch in ((74, 76), (81, 84)):
-        alley.clear(*hatch, 18, 18)
-        alley.platform(*hatch, 18, "floor_grate", "樓下油煙往上排的開口")
-    # 天井兩側各一道兩格厚的外牆，門洞四格高：樓下、樓上的門和堆貨房的門都開在牆裡。
-    alley.block(86, 87, 0, 13)
-    alley.block(86, 87, 19, 19)
-    alley.block(96, 97, 19, 19)
-    alley.platform(72, 73, 21, "freezer", "餐廳廚房")
-    alley.platform(80, 81, 21, "rice_sacks", "廚房的存貨")
-    alley.platform(89, 90, 21, "ac_two", "廚房的冷氣排到中庭")
-    alley.platform(90, 93, 18, "balcony", "二樓後陽台，貨從這裡吊上樓")
-    alley.block(96, 105, 18, 18)
-    alley.block(104, 105, 0, 20)
-    alley.clear(102, 103, 18, 18)
-    alley.platform(102, 103, 18, "roof_hatch", "上屋頂修漏水")
-    # 第三段「往下」：積水的長樓梯，兩個平台；牆上的管架是另一條路，第一個平台盡頭塌了，只剩一個洞。
-    alley.platform(107, 109, 21, "switch_box", "整條巷子的電")
-    alley.platform(112, 119, 23, "pipe_rack", "地下室的水管，上面的鋼格板給修管的人走")
-    alley.bulk(122, 123, 23, 25, "valve_box", "水管架盡頭的閥箱，管子從這裡轉下去")
-    alley.platform(126, 132, 27, "pipe_rack", "同一條水管，中間那段塌了")
-    alley.platform(135, 141, 28, "bike_shed", "樓梯平台上停腳踏車")
-    alley.platform(145, 150, 31, "retaining_wall", "撐住樓梯旁邊的土")
-    alley.platform(153, 158, 31, "balcony", "地下室那棟樓的後陽台")
-    alley.stands.append(dict(x0=91, x1=93, y=13, kind="hoist_beam", why="把貨吊上二樓的鐵樑，不能踩"))
-    alley.stand(92, CRATE, MIDDLE - 1)   # 橘色扣環的貨箱掛在陽台的吊貨鐵樑上：可以射斷
-    # 一棟一棟排好的樓：門在他出來的地方、窗在陽台上面、捲門在大棚底下；平台後面的牆沒有門窗。模組見 street_* 立面。
+    # 牆大片留白，隔好幾格才一扇窗；門畫在他走出來的地方（HaulDoor），這裡不另外畫門。
     alley.buildings = [
-        (0, "street_market", "858", ["202", "020"], "012"),
-        (12, "street_slate", "0331", ["2201", "0222"], "0101", 2),
-        (28, "street_brick", "303", ["020", "102"], "010"),
-        (40, "street_slate", "203", ["222", "012"], "010", 2),
-        (88, "street_brick", "31", ["01", "02"], "01", 2),
-        (96, "street_wall", "01", [], "00"),
-        (104, "street_flat", "54535", ["45045", "05430"], "01010"),
-        (124, "street_brick", "33333", ["20220", "02012"], "01010", 2),
-        (144, "street_slate", "3313333", ["2201222", "0220120"], "0101010", 2),
+        (0, "street_slate", "3333333", ["2202222", "2222212"], "1101111", 2),
+        (28, "street_brick", "3333333", ["2212222", "2222022"], "1111101", 2),
+        (136, "street_brick", "333", ["212", "222"], "111", 2),
+        (188, "street_slate", "3333333", ["2222122", "2222222"], "1111111", 2),
+        (216, "street_brick", "333333", ["222222", "221222"], "111111", 2),
+        (240, "street_slate", "33333333333", ["22222222222", "22222222122", "22202222222"], "11111111111", 2),
     ]
     alley.facade_ambient = (0.7, 0.82, 1.0, 0.7)   # 很暗的夜巷：門、窗、陽台的輪廓要認得出來
     alley.zone(0, "alley_calm")
-    alley.zone(112, "alley_fog", 10)
+    alley.zone(205, "alley_fog", 10)
     alley.prop("back_alley__low_crate", COAT_POINT[1] - 1, y=BOTTOM - 1)
     # 身片攤在箱面上，右邊的袖口垂在箱子前面。
     alley.prop("basement_door__grey_coat_on_steps", COAT_POINT[1] - 1, y=BOTTOM - 2, dx=0.8, dy=-6.75, support="prop",
@@ -154,7 +131,7 @@ def _alley(kit):
     alley.features = {
         "landmark": "最底下地下室門口的籠燈。",
         "loop": "沿原路往上回到後巷。",
-        "vertical": "三段後巷一段比一段低，每段都有上下兩條路，中間隨時可以換。",
+        "vertical": "先往下進廚房，再爬上屋頂，棚子垮了掉回院子，最後滑到最底。",
     }
     alley.map_extra = getattr(alley, "map_extra", {}) | {"foreground_row": BOTTOM}   # 前景欄杆畫在最底下那段的路下面
     return alley

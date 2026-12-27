@@ -81,6 +81,11 @@ func canopy() -> Vector2:
 	return to_global(CLOSED_TIP * 0.5 if _is_closed() else CANOPY)
 
 
+## 被打到：布用力抖一下。
+func jolt() -> void:
+	_shake = 1.0
+
+
 func tip() -> Vector2:
 	return to_global(CLOSED_TIP if _is_closed() else TIP)
 

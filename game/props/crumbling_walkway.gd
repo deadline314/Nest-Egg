@@ -199,6 +199,16 @@ func segment_at(world_x: float) -> int:
 	return clampi(int(local / (float(data.segment_tiles) * _tile)), 0, _starts.size() - 1)
 
 
+## 整段馬上補回原來的樣子。
+func mend() -> void:
+	for i in _state.size():
+		_state[i] = Piece.INTACT
+		_timer[i] = 0.0
+		_drop[i] = 0.0
+		_shapes[i].set_deferred(&"disabled", false)
+	queue_redraw()
+
+
 # ---------------------------------------------------------------------------
 # 每影格
 # ---------------------------------------------------------------------------

@@ -4689,8 +4689,6 @@ hints = PackedStringArray()
 layout_path = "res://data/levels/ch5_basement_archive_map.json"
 
 [sub_resource type="Resource" id="Resource_8tfdt"]
-
-[sub_resource type="Resource" id="Resource_1ut6a"]
 script = ExtResource("3_sfgi7")
 id = &"stair_basement"
 target_level = "res://data/levels/ch5_basement_archive.tres"
@@ -4708,6 +4706,8 @@ localized_locked_text = Dictionary[String, String]({
 })
 width = 32
 height = 68
+
+[sub_resource type="Resource" id="Resource_1ut6a"]
 
 [sub_resource type="Resource" id="Resource_ad8ob"]
 script = ExtResource("7_04qia")
@@ -4734,10 +4734,10 @@ localized_names = Dictionary[String, String]({
 "en": "Alley Down to the Basement",
 "ja": "地下室へ下る路地"
 })
-height = 42
+height = 46
 legend = Dictionary[String, Resource]({
-"‼": SubResource("Resource_8tfdt"),
-"⇘": SubResource("Resource_1ut6a"),
+"⇘": SubResource("Resource_8tfdt"),
+"┅": SubResource("Resource_1ut6a"),
 "♧": SubResource("Resource_ad8ob"),
 "⤊": SubResource("Resource_fpdij")
 })
@@ -6702,7 +6702,7 @@ digests = Dictionary[String, String]({
 "res://data/levels/ch4_ward_reception.tres": "4656adec97f577b61ea270ee12bd6e52a7e2de886ad49528840941dff1f2d61b",
 "res://data/levels/ch5_back_alley.tres": "62b1bbffd33bc47c599aa081be5a1a8479f5097723084d36396c2daa340a9d32",
 "res://data/levels/ch5_basement_archive.tres": "957d52fbe732a85ef615cc15c9590f00795fad9c18ed61b3457c973953fa9302",
-"res://data/levels/ch5_basement_stair.tres": "eb5e3998d1988c47343d2f9d32f30687b7f801f34a9f25e49568e781120bd0e7",
+"res://data/levels/ch5_basement_stair.tres": "133f124cf4d0e692b7aa074f530edb60bf86273d8ee29f0fe8a86f8403eef1df",
 "res://data/levels/ch5_gray_path.tres": "901581a245642e8520415a9ec5402e2e0e7a45b4fa841fd0756f878b532df9e2",
 "res://data/levels/ch5_harbor_street.tres": "6ca4774c08a803d10b2028e7ef6fa947c69a439d6c9a987ba04d8afea934cf6c",
 "res://data/levels/ch5_pawnshop.tres": "7a09d3fdcdcc88636be12844f988105c8a238962b610e7ec53a3e3161a337e34",
@@ -6975,6 +6975,7 @@ digests = Dictionary[String, String]({
 "res://data/props/suspended_crate_quiet.tres": "2431afc50ba341923aaa08e7aaed4a3a91553078609ae16a378be2c524c46f91",
 "res://data/props/switch_a.tres": "98be254f31dab9e75ea2ba49a6d78eec0afb436f0c7ce6a196d89acdaaafde4a",
 "res://data/props/switch_b.tres": "54fb642d5ad92a6b3004c71dbba794277f2f86327e32027f418d4c99fe3131fe",
+"res://data/props/tin_shed_roof.tres": "fe0e8f27f084e24946b7a3114f9073f6a20b74bb296758e6e41a3d8a78458c08",
 "res://data/shops/ch1_pawn.tres": "3896a521de2f4ac936a07794ecf12588758a4555c9c43d4b0fd4dbf8a5bce465",
 "res://data/shops/supply.tres": "03e631b7c20d6621b9373a52c67164429e31bb2da76a4e73ffe7fef92ec782cf",
 "res://data/story_items/ch1_data_disk.tres": "671ea851c4f9937598b36b43c37b74f02ea604f3ef31fbe2bb303596b4e9085c",

@@ -259,11 +259,11 @@ func _add_walker(rig_id: String, person: String, behind: float) -> void:
 	var porter := HaulPorter.new()
 	porter.z_index = WorldLayers.level_actor_z(_row.size() * 3 + 2)   # 每個人三組：遠側的手臂、肩上的人、他自己
 	_view.add_child(porter)
-	if not porter.setup(rig_id, {}):
+	if not porter.setup(rig_id):
 		porter.queue_free()
 		return
 	porter.actor.rig.footstep_db = NAN   # 整條走道沒有聲音
-	porter.break_umbrella(true)
+	porter.has_umbrella = false
 	porter.has_whistle = false
 	porter.lantern_reach(WALK_LIGHT)
 	_light_up(porter.actor.rig)
@@ -324,7 +324,7 @@ func _after(delta: float) -> void:
 				input.action_t = fposmod(input.action_t + delta / STEP, 1.0)
 				rider.animate(delta, input)
 				rider.global_position += porter.shoulder() - rider.bone(&"hip").global_position
-		if near and porter.lantern_whole and not (rider == null and _hung):
+		if near and not (rider == null and _hung):
 			for spill in _spills:
 				var off := absf(porter.actor.position.x - 12.0 - spill.position.x) / (OPENING.size.x * 0.5)
 				spill.energy += SPILL * 0.4 * (1.0 - smoothstep(0.55, 1.05, off))

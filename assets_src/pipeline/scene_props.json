@@ -13771,6 +13771,44 @@
     }
    ],
    "flip": true
+  },
+  {
+   "id": "laundry__garment_rack",
+   "scene": "laundry",
+   "seed": 103201,
+   "fit": "meters",
+   "texture_scale": 8,
+   "prompt": "One worn rolling garment rack of a commercial laundry seen straight from the front: a single bare galvanized steel tube frame, two upright posts, one horizontal top rail, a flat base bar on four small black caster wheels, densely packed with long hanging work coats and hotel uniforms on wire hangers in dull grey, washed-out navy, dirty cream and rust brown, some under clouded plastic covers, hems hanging at uneven heights and damp, plain unmarked fabric, proportions about equally wide and tall.",
+   "anchor": {
+    "size": [
+     58.0,
+     60.0
+    ]
+   },
+   "height_m": 2.0,
+   "new": {
+    "display_name": "掛滿衣服的曬衣架",
+    "category": "scene"
+   }
+  },
+  {
+   "id": "laundry__washer_bank",
+   "scene": "laundry", "data": {"impacts": ["metal"]},
+   "seed": 103211,
+   "fit": "meters",
+   "texture_scale": 8,
+   "prompt": "A bank of three identical old industrial front-loading washing machines bolted side by side in a basement laundry, seen straight from the front: dented off-white and grey enamel cabinets as tall as a man, each with one large round steel porthole door with thick dark glass, worn chrome hinge and latch, a blank dark control panel strip with two plain knobs, rust streaks below the doors, a thick pipe running along the top, one door hanging slightly open, blank panels with no markings, proportions about nine wide to six tall.",
+   "anchor": {
+    "size": [
+     84.0,
+     54.0
+    ]
+   },
+   "height_m": 1.8,
+   "new": {
+    "display_name": "洗衣間的大洗衣機",
+    "category": "scene"
+   }
   }
  ]
 }
