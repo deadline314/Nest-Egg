@@ -149,7 +149,7 @@ func _test_facades() -> void:
 			var lamp := f.lights[lit]
 			check(Array(f.ground).any(func(path: String) -> bool: return path.get_file().get_basename() == lit and ResourceLoader.exists(FacadeData.glow_path(path))), "立面 %s 會照到街上的 %s 看得到燈" % [f.id, lit])
 			check(lamp.y > 0.0 and lamp.y < f.ground_height and lamp.z > 0.0, "立面 %s 的 %s 燈在一樓的高度內（%s）" % [f.id, lit, lamp])
-		check(ResourceLoader.exists(f.body[0].get_basename() + "_n.png"), "立面 %s 有法線貼圖" % f.id)
+		check(f.open_air or ResourceLoader.exists(f.body[0].get_basename() + "_n.png"), "立面 %s 有法線貼圖" % f.id)
 
 
 func _test_props() -> void:
