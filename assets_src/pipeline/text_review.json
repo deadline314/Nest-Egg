@@ -2910,6 +2910,7 @@
   "art/environment/walls/ch6_ward_reception/halo.webp": {"sha": "1710386402aa2359", "verdict": "none", "read": "whole"},
   "art/environment/walls/prop_grime.png": {"sha": "28738bdc8f6fa03b", "verdict": "none", "read": "whole"},
   "art/environment/walls/quay_face.webp": {"sha": "f903cf24db2ccbaa", "verdict": "none", "read": "whole"},
+  "art/equipment/back_box/box.png": {"sha": "944e209a74a651cb", "verdict": "none", "read": "whole"},
   "art/equipment/forearm_deflector/carriage.png": {"sha": "f3198aff4d886c84", "verdict": "none", "read": "whole"},
   "art/equipment/forearm_deflector/cuff.png": {"sha": "d3aaa35bd138f043", "verdict": "none", "read": "whole"},
   "art/equipment/forearm_deflector/nose.png": {"sha": "d9f33a0373bf1945", "verdict": "none", "read": "whole"},

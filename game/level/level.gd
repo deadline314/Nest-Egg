@@ -2174,8 +2174,9 @@ func _close_menus() -> void:
 	_inventory.allowed = false
 	_inventory.close()
 	for node in get_tree().get_nodes_in_group(ShopScreen.OVERLAY_GROUP):
-		(node as InventoryScreen).allowed = false
-		(node as InventoryScreen).close()
+		if node is InventoryScreen:
+			node.allowed = false
+		node.close()
 
 
 func _request_retry() -> void:

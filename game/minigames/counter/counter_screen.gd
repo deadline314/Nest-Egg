@@ -19,7 +19,7 @@ const LAMP_BASE := Vector2(0.56, 0.9)
 const BOOK := Vector2(320, 80)
 ## 夾在櫃台後緣的工作燈：夾子的開口在圖上的哪裡，下半截藏在桌緣後面。
 const CLAMP := Vector2(465, 690)
-const WORK_LAMP_AT := Vector2(460, 68)
+const WORK_LAMP_AT := Vector2(550, 68)
 const WORK_LAMP_SCALE := 0.17
 ## 看右邊那一格時抬頭一點，看得到整盞燈。
 const LOOK_UP := 46.0
@@ -54,6 +54,8 @@ var _blur: ColorRect
 var _strip: Node2D
 var _book: _Book
 var _shade: Control
+## 不看帳本的時候，畫面下緣的暗底留多少（桌上有字要讀才需要）。
+var _shade_rest := 0.0
 var _hand: CounterHand
 var _legend: KeyLegend
 var _hint: Label
@@ -272,7 +274,7 @@ func _raise(by: float) -> void:
 func slide_to(cell: int) -> void:
 	var tween := create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
 	tween.tween_property(_strip, "position", Vector2(-float(cell) * VIEW.x, LOOK_UP if cell == Cell.MODS else -_book_up if cell == Cell.LEDGER else 0.0), SLIDE_SECONDS)
-	tween.tween_property(_shade, "modulate:a", 1.0 if cell == Cell.LEDGER else 0.0, SLIDE_SECONDS)
+	tween.tween_property(_shade, "modulate:a", 1.0 if cell == Cell.LEDGER else _shade_rest, SLIDE_SECONDS)
 	await tween.finished
 
 

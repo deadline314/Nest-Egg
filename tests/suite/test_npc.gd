@@ -872,10 +872,11 @@ func _test_pawnshop_shop_and_ledger(level: Level) -> void:
 	PadInput.press(&"interact")
 	await frames(3)
 	PadInput.release(&"interact")
-	check(is_instance_valid(shop._screen) and shop._screen._is_open and not Story.is_cinematic_active() and ledger.talk_count == 0,
+	check(is_instance_valid(shop._counter) and not Story.is_cinematic_active() and ledger.talk_count == 0,
 		"one press opens the closer shop without also reading the ledger")
-	if is_instance_valid(shop._screen):
-		shop._screen.close()
+	if is_instance_valid(shop._counter):
+		shop._counter.close()
+		await frames(2)
 	Story.reset_active_presentation()
 	level.player.global_position = ledger.global_position
 	await frames(6)

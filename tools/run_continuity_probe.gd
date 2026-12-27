@@ -181,14 +181,12 @@ func _growth_write() -> void:
 	var reward := load(REWARD) as StoryTransactionData
 	var granted := Progression.apply_story_transaction(reward)
 	_check(granted.get("applied", false) and Progression.credits == before - technique.cost + reward.credits_delta, "quest reward credited once")
-	# 真的當舖頁面：從背包拿走一件換錢與當票。
+	# 真的當舖交易：從背包拿走一件換錢與當票。
 	var player := (_main.get("_screen") as Level).player
 	var item := ConsumableBag.find(PAWN_ITEM)
 	player.consumables.add(item)
 	var held := player.consumables.count(PAWN_ITEM)
-	var page := _pawn_page(player)
-	_check(page._do_pawn(item) and player.consumables.count(PAWN_ITEM) == held - 1 and Progression.pawned_count(PAWN_ITEM) == 1, "pawn page takes the item and issues one ticket")
-	page.free()
+	_check(ShopDeals.pawn(player, item) == "" and player.consumables.count(PAWN_ITEM) == held - 1 and Progression.pawned_count(PAWN_ITEM) == 1, "the counter takes the item and issues one ticket")
 	await _frames(3)
 	_close_and_record()
 
@@ -213,11 +211,9 @@ func _growth_read() -> void:
 	var item := ConsumableBag.find(PAWN_ITEM)
 	var held := player.consumables.count(PAWN_ITEM)
 	var wallet := Progression.credits
-	var page := _pawn_page(player)
 	_check(Progression.pawned_count(PAWN_ITEM) == 1, "pawn ticket survives restart exactly once")
-	_check(page._do_redeem(item) and player.consumables.count(PAWN_ITEM) == held + 1 and Progression.credits == wallet - Progression.redeem_cost(item), "redeem returns the item and charges once")
-	_check(not page._do_redeem(item) and player.consumables.count(PAWN_ITEM) == held + 1, "second redeem has no ticket and adds nothing")
-	page.free()
+	_check(ShopDeals.redeem(player, item) == "" and player.consumables.count(PAWN_ITEM) == held + 1 and Progression.credits == wallet - Progression.redeem_cost(item), "redeem returns the item and charges once")
+	_check(ShopDeals.redeem(player, item) != "" and player.consumables.count(PAWN_ITEM) == held + 1, "second redeem has no ticket and adds nothing")
 	await _frames(3)
 	_main.call("_save_run")
 	var after := store.read()
@@ -258,12 +254,6 @@ func _growth_death_read() -> void:
 	_check(not again.get("applied", true) and Progression.credits == expected["progression"]["credits"], "reward cannot be claimed again after death and restart")
 	var level := _main.get("_screen") as Level
 	_check(level != null and not level.died, "player is back at the checkpoint, alive")
-
-
-func _pawn_page(player: Player) -> PawnPage:
-	var page := PawnPage.new()
-	page.bind(InventoryContext.new(player))
-	return page
 
 
 # --- 損毀與缺值 -------------------------------------------------------------

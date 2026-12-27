@@ -134,6 +134,12 @@ func stay_out() -> void:
 	_down = WAIT_BELOW
 
 
+## 手指已經貼著了：從這一刻起東西和手是一起的。
+func grab(weight: CounterWeight) -> void:
+	follows = weight
+	_holds = true
+
+
 func _process(delta: float) -> void:
 	lift = move_toward(lift, 1.0 if pose == Pose.GRIP else 0.0, delta * 6.0)
 	_shift = _shift.lerp(Vector2.ZERO, 1.0 - exp(-16.0 * delta))

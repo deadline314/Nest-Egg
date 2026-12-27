@@ -13,8 +13,13 @@ const RIGHT := 448.0
 const GUN_NAME_Y := 236.0
 const TOP_ROW := 62.0
 const BOTTOM_ROW := 258.0
+## 攤在櫃台墊布上時，名字排在哪兩排（上、下）、左邊留多寬給武器的名字。
+const MAT_ROWS := Vector2(80, 282)
+const MAT_NOTE := 110.0
+const MAT_TEXT := 340.0
 const LIST_AT := Vector2(608, 66)
 const LIST_STEP := 32.0
+const MAT_LIST := 124.0
 const DETAIL_AT := Vector2(LEFT, 236)
 const DETAIL_WIDTH := 330.0
 ## 武器的說明在左上角，不能碰到中間的武器。
@@ -33,6 +38,11 @@ enum Layer { CARRIED, APART, CLOSE }
 var layer := Layer.CARRIED
 ## 是不是從店裡那張桌子打開的：只有那裡能升級、退回。
 var at_shop := false
+## 攤在當舖櫃台的墊布上（ShopCounter）：一打開就是拆開的，往上看身上的，往下換武器。
+var on_mat := false
+var _column := VBoxContainer.new()
+## 上次停在身上還是武器，下次從那裡開始。
+static var _body_side := false
 
 ## 她和武器的大圖只在這一頁看得到時才在（子視窗與大圖很佔記憶體）。
 var _stage: LoadoutStage
@@ -91,6 +101,7 @@ func _refresh_stage() -> void:
 		_stage = null
 		return
 	_stage = LoadoutStage.new()
+	_stage.on_mat = on_mat
 	add_child(_stage)
 	move_child(_stage, 0)
 	_hidden_lines.reparent(_stage.behind(), false)
@@ -152,7 +163,7 @@ func _build() -> void:
 
 	_path.position = Vector2(LEFT, 18)
 	_close.add_child(_path)
-	var column := VBoxContainer.new()
+	var column := _column
 	column.position = DETAIL_AT
 	column.custom_minimum_size.x = DETAIL_WIDTH
 	column.add_theme_constant_override(&"separation", 1)
@@ -207,8 +218,20 @@ func _add_spot(id: StringName, right: bool, y: float) -> void:
 
 func page_shown(animate: bool) -> void:
 	_refresh_stage()
+	for part: Control in [_setups, _setup_note, _weapon_text, _weapon_stats]:
+		part.visible = not on_mat
+	if on_mat:
+		refresh()
+		_side(_body_side)
+		return
 	_enter(Layer.CARRIED, not animate)
 	refresh()
+
+
+## 桌面在移動的時候只看得到桌上的東西，字先收起來。
+func show_words(on: bool) -> void:
+	for part: CanvasItem in get_children():
+		part.visibility_layer = 1 if on or part == _stage else 0
 
 
 func refresh() -> void:
@@ -229,18 +252,51 @@ func refresh() -> void:
 		_refresh_close()
 	_refresh_setups()
 	_money.text = "¥%d" % Progression.credits
+	_money.position.y = 312.0 if on_mat else 328.0
+	_weapon_name.position.y = 16.0 if on_mat else 46.0   # 墊布上零件的名字比較低，說明往上讓開
+	_weapon_text.position.y = _weapon_name.position.y + 22.0
+	_weapon_text.custom_minimum_size.x = MAT_TEXT if on_mat else NOTE_WIDTH
+	_column.position.y = DETAIL_AT.y - (18.0 if on_mat else 0.0)
 	_materials.text = Labels.get_text(&"scrap") % Progression.parts.scrap
 	if Progression.parts.factory > 0:
 		_materials.text += "　" + Labels.get_text(&"factory") % Progression.parts.factory
-	_materials.position = Vector2(_money.position.x + _money.get_combined_minimum_size().x + 12, 331)
+	_materials.position = Vector2(_money.position.x + _money.get_combined_minimum_size().x + 12, _money.position.y + 3)
+
+
+## 墊布上擺武器還是身上的零件。
+func _side(body: bool) -> void:
+	_body_side = body
+	if body:
+		_spot = _body_spots()[0]
+	elif not _stage.gun.slots().has(_slot):
+		_slot = _slots_across()[0]
+	_enter(Layer.CARRIED if body else Layer.APART, true)
+	refresh()
+
+
+func _body_spots() -> Array[StringName]:
+	var spots: Array[StringName] = []
+	spots.assign(_spots.keys().filter(func(id: StringName) -> bool: return id != GUN and LoadoutChoice.any_for_body(id) and LoadoutTray.has(id)))
+	spots.sort_custom(func(a: StringName, b: StringName) -> bool: return _stage.body_point(a).x < _stage.body_point(b).x)
+	return spots
+
+
+## 武器的位置，由左到右。
+func _slots_across() -> Array[StringName]:
+	var across := PartCatalog.slots_of(_weapon).duplicate()
+	across.sort_custom(func(a: StringName, b: StringName) -> bool: return _stage.gun_point(a).x < _stage.gun_point(b).x)
+	return across
 
 
 func _refresh_carried() -> void:
 	if _spot != SETUPS and _spot != GUN and not LoadoutChoice.any_for_body(_spot):
 		_spot = GUN
+	if on_mat:
+		var ability := Progression.equipped_ability()
+		_stage.lay_body(_body_spots(), Color.TRANSPARENT if ability == null else ability.color)
 	for id in _spots:
 		var label := _spots[id]
-		label.visible = id == GUN or LoadoutChoice.any_for_body(id)
+		label.visible = id in _body_spots() if on_mat else id == GUN or LoadoutChoice.any_for_body(id)
 		if id == GUN:
 			var names := PackedStringArray()
 			for slot in PartCatalog.slots_of(_weapon):
@@ -249,7 +305,7 @@ func _refresh_carried() -> void:
 			label.set_ticks(0, 0, Color.WHITE)
 			label.set_notes("　".join(names), "")
 		else:
-			_fill(label, BODY, id, &"nothing_on", true)
+			_fill(label, BODY, id, &"nothing_on", not on_mat)   # 墊布上名字下面就是按鍵列，靠近看才寫說明
 		label.select(id == _spot)
 
 
@@ -340,7 +396,7 @@ func _refresh_close() -> void:
 	_mark.visible = not _options.is_empty()
 	for i in _options.size():
 		_add_row(i)
-	_mark.position = Vector2(LIST_AT.x - 2.0, LIST_AT.y + _choice * LIST_STEP + 1.0)
+	_mark.position = Vector2(LIST_AT.x - 2.0, _list_top() + _choice * LIST_STEP + 1.0)
 	var chosen := _chosen()
 	_detail_name.text = Labels.get_text(&"nothing_on" if _close_body else &"stock_part") if chosen == null else chosen.title
 	_detail_ticks.show_level(0 if chosen == null else chosen.level, 0 if chosen == null else chosen.most, Color.WHITE if chosen == null else chosen.tint)
@@ -350,6 +406,11 @@ func _refresh_close() -> void:
 	for text: Label in [_detail_bad, _detail_next]:
 		text.visible = not text.text.is_empty()
 	legend_changed.emit()
+
+
+## 櫃台上名單放在桌面上、不疊到檯燈；太長就往上長。
+func _list_top() -> float:
+	return minf(MAT_LIST, 322.0 - _options.size() * LIST_STEP) if on_mat else LIST_AT.y
 
 
 func _add_row(i: int) -> void:
@@ -374,7 +435,7 @@ func _add_row(i: int) -> void:
 	row.mouse_entered.connect(func() -> void: _pick_choice.call_deferred(i))
 	_list.add_child(row)
 	row.size = row.get_combined_minimum_size()
-	row.position = Vector2(LIST_AT.x - 8.0 - row.size.x, LIST_AT.y + i * LIST_STEP)
+	row.position = Vector2(LIST_AT.x - 8.0 - row.size.x, _list_top() + i * LIST_STEP)
 
 
 func _chosen() -> LoadoutChoice:
@@ -589,7 +650,7 @@ func _refund_choice() -> void:
 func handle_key(event: InputEvent) -> bool:
 	if _stage.is_forging():
 		return event.is_action_pressed(&"interact") and _stage.skip_forge()
-	if event is InputEventKey and event.pressed and not event.echo and layer != Layer.CLOSE:
+	if event is InputEventKey and event.pressed and not event.echo and layer != Layer.CLOSE and not on_mat:
 		var number: int = event.physical_keycode - KEY_1
 		if number >= 0 and number < PartLedger.SETUPS:
 			_use_setup(number)
@@ -613,7 +674,7 @@ func handle_back() -> bool:
 	match layer:
 		Layer.CLOSE:
 			_enter(Layer.CARRIED if _close_body else Layer.APART)
-		Layer.APART:
+		Layer.APART when not on_mat:
 			_enter(Layer.CARRIED)
 		_:
 			return false
@@ -625,6 +686,9 @@ func handle_back() -> bool:
 func navigate(direction: Vector2i) -> void:
 	if _stage.is_forging():
 		return
+	if on_mat and layer != Layer.CLOSE:
+		_move_on_mat(direction)
+		return
 	match layer:
 		Layer.CARRIED:
 			_move_spot(direction)
@@ -632,6 +696,22 @@ func navigate(direction: Vector2i) -> void:
 			_pick_slot(_nearest(_slots, _slot, direction))
 		Layer.CLOSE:
 			_pick_choice(clampi(_choice + direction.y, 0, maxi(0, _options.size() - 1)))
+
+
+func _move_on_mat(direction: Vector2i) -> void:
+	var body := layer == Layer.CARRIED
+	if direction.y < 0 and not body and not _body_spots().is_empty() or direction.y > 0 and body:
+		_side(not body)
+		UiCue.fire(&"ui_cursor", self)
+	elif direction.y > 0:
+		_step_weapon(1)
+	elif direction.x != 0:
+		var row := _body_spots() if body else _slots_across()
+		var to := row[clampi(row.find(_spot if body else _slot) + direction.x, 0, row.size() - 1)]
+		if body:
+			_pick_spot(to)
+		else:
+			_pick_slot(to)
 
 
 func _pick_choice(to: int) -> void:
@@ -669,7 +749,11 @@ func _step_weapon(step: int) -> bool:
 			loadout.select(slot)
 			_weapon = loadout.weapon_in(slot)
 			UiCue.fire(&"ui_weapon_switch", self)
+			if on_mat:
+				_slot = &""
 			refresh()
+			if on_mat:
+				_side(false)
 			return true
 	return false
 
@@ -733,6 +817,8 @@ func confirm_item() -> Variant:
 
 
 func legend_extra() -> String:
+	if on_mat:
+		return Labels.get_text(&"desk_body_keys" if layer == Layer.CARRIED else &"desk_gun_keys")
 	if layer == Layer.CARRIED:
 		return Labels.get_text(&"setup_overwrite") if _spot == SETUPS and not Progression.parts.setup(_setup_at).is_empty() else Labels.get_text(&"weapon_step") if _spot == GUN else ""
 	return ""
@@ -775,6 +861,9 @@ func _process(delta: float) -> void:
 	_hidden_lines.modulate.a = shown
 	if layer == Layer.CARRIED:
 		_arm_lines = move_toward(_arm_lines, 0.0 if _stage.portrait().fidget() != &"" else 1.0, delta / ARM_LINE_FADE)
+		if on_mat:
+			_place_row(_body_spots(), _spots, _stage.body_point, func(id: StringName) -> String: return LoadoutStage.data()["mat"][String(id)]["side"], _spot)
+			return
 		for id in _spots:
 			if _spots[id].visible:
 				_line_to_body(id)
@@ -801,16 +890,20 @@ func _line_to_body(id: StringName) -> void:
 
 ## 名字放在自己那一塊的上面或下面；同一排靠太近就往右讓。
 func _place_slots() -> void:
-	var order := _slots.keys()
-	order.sort_custom(func(a: StringName, b: StringName) -> bool: return _stage.gun_point(a).x < _stage.gun_point(b).x)
-	var free := {"top": LEFT + NOTE_WIDTH + 8.0, "bottom": LEFT}
+	_place_row(_slots.keys(), _slots, _stage.gun_point, _stage.gun.side, _slot)
+
+
+func _place_row(order: Array, labels: Dictionary[StringName, LoadoutLabel], point: Callable, side_of: Callable, chosen: StringName) -> void:
+	order.sort_custom(func(a: StringName, b: StringName) -> bool: return point.call(a).x < point.call(b).x)
+	var rows: Vector2 = MAT_ROWS if on_mat else Vector2(TOP_ROW, BOTTOM_ROW)
+	var free := {"top": LEFT + (MAT_NOTE if on_mat else NOTE_WIDTH) + 8.0, "bottom": LEFT}
 	for slot: StringName in order:
-		var label := _slots[slot]
-		var side := _stage.gun.side(slot)
-		var to := _stage.gun_point(slot)
+		var label := labels[slot]
+		var side: String = side_of.call(slot)
+		var to: Vector2 = point.call(slot)
 		var wide := label.text_width()
 		var x := clampf(to.x - wide - 26.0, free[side], 606.0 - wide)
-		label.position = Vector2(x, TOP_ROW if side == "top" else BOTTOM_ROW)
+		label.position = Vector2(x, rows.x if side == "top" else rows.y)
 		free[side] = maxf(x + wide + 22.0, to.x + 8.0)  # 下一個名字也不能壓在這條線上
 		var points: PackedVector2Array
 		if to.x > x + wide + LINE_GAP:
@@ -821,4 +914,4 @@ func _place_slots() -> void:
 			points = [from, Vector2(to.x, from.y), to]
 		else:
 			points = [Vector2(to.x, label.position.y + (label.size.y + 3.0 if side == "top" else -3.0)), to]
-		_lines.put(slot, points, slot == _slot)
+		_lines.put(slot, points, slot == chosen)

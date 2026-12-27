@@ -6,6 +6,10 @@ on:
     paths:
       - 'tools/comfyui/**'
       - 'tools/assets/*wall_plate.py'
+      - 'tools/assets/weapon_cuts.py'
+      - 'art/items/menu/*.png'
+      - 'data/ui/loadout_stage.json'
+      - 'data/ui/weapon_cuts.json'
       - 'art_src/characters/rin_hands/**'
       - 'art_src/characters/rin_worn_coat/**'
       - 'art_src/characters/rin_support_grip_22308/**'
@@ -15,6 +19,10 @@ on:
     paths:
       - 'tools/comfyui/**'
       - 'tools/assets/*wall_plate.py'
+      - 'tools/assets/weapon_cuts.py'
+      - 'art/items/menu/*.png'
+      - 'data/ui/loadout_stage.json'
+      - 'data/ui/weapon_cuts.json'
       - 'art_src/characters/rin_hands/**'
       - 'art_src/characters/rin_worn_coat/**'
       - 'art_src/characters/rin_support_grip_22308/**'
@@ -41,6 +49,7 @@ jobs:
         run: |
           python tools/comfyui/test_source_alpha.py
           python tools/assets/test_wall_plate.py
+          python tools/assets/weapon_cuts.py --check
           python tools/comfyui/test_refine_fill.py
           python tools/comfyui/test_joint_caps.py
           python tools/comfyui/test_pose_redraw.py

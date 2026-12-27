@@ -13,6 +13,7 @@ var mark_at := NpcActor.GLINT_AT
 var _player_in_range := false
 var _time := 0.0
 var _screen: ShopScreen
+var _counter: ShopCounter
 
 
 func configure(p_data: ShopData, p_cell: Vector2i) -> void:
@@ -54,7 +55,7 @@ func interaction_available() -> bool:
 	if not _player_in_range:
 		return false
 	var player := get_tree().get_first_node_in_group(&"player") as Player
-	return player != null and not player.is_dead() and player.state != Player.State.MOUNTED
+	return player != null and not player.is_dead() and player.state != Player.State.MOUNTED and not is_instance_valid(_counter)
 
 
 func preview_available() -> bool:
@@ -72,6 +73,12 @@ func _physics_process(delta: float) -> void:
 func _open() -> void:
 	var player := get_tree().get_first_node_in_group(&"player") as Player
 	if player == null or player.is_dead() or player.state == Player.State.MOUNTED:
+		return
+	if ShopCounter.fits(data):   # 當舖：彎下身，就在這張櫃台上買賣
+		if not is_instance_valid(_counter):
+			_counter = ShopCounter.new()
+			_counter.configure_shop(player, data)
+			add_child(_counter)
 		return
 	if not is_instance_valid(_screen):
 		_screen = ShopScreen.new()

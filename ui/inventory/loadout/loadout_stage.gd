@@ -24,6 +24,9 @@ const GUN_TILT := deg_to_rad(-7.0)
 ## 第二層：武器放在哪、放多大。
 const APART_AT := Vector2(352, 176)
 const APART_BOX := Vector2(456, 128)
+## 攤在櫃台的墊布上（NE-614）。
+const MAT_AT := Vector2(330, 210)
+const MAT_BOX := Vector2(398, 118)
 ## 第三層：選到的那一塊放在哪；武器一個像素幾個畫面單位（長的零件退遠一點，整塊放得進清單左邊）；身上放大幾倍。
 const CLOSE_AT := Vector2(246, 124)
 const CLOSE_WIDTH := 290.0
@@ -55,11 +58,20 @@ static var _data: Dictionary = {}
 
 var gun := LoadoutGun.new()
 var shot := Shot.WHOLE
+## 在當舖櫃台的墊布上：她不出現，武器躺著。
+var on_mat := false:
+	set(value):
+		on_mat = value
+		gun.laid = value
+		if value and _tray == null:
+			_tray = LoadoutTray.new()
+			_world.add_child(_tray)
 ## 第三層看的是身上的位置還是武器的位置。
 var _on_body := false
 var _forge: LoadoutForge
 var _slot: StringName = &""
 
+var _tray: LoadoutTray  # 墊布上「身上的零件」，只有櫃台才有
 var _portrait := HdPortrait.new()
 var _world := Node2D.new()
 var _behind := Control.new()  # 畫在她後面的連線
@@ -143,14 +155,16 @@ func skip_forge() -> bool:
 
 func whole(at_once := false) -> void:
 	_slot = &""
+	_on_body = false
 	_go(Shot.WHOLE, View.new(), at_once)
 
 
 func apart(at_once := false) -> void:
 	_slot = &""
 	_on_body = false
-	var fit := minf(APART_BOX.x / gun.size().x, APART_BOX.y / gun.size().y)
-	_go(Shot.APART, View.new(gun.transform * (gun.size() * 0.5), APART_AT, fit / gun.scale.x, -GUN_TILT), at_once)
+	var box := MAT_BOX if on_mat else APART_BOX
+	var fit := minf(box.x / gun.size().x, box.y / gun.size().y)
+	_go(Shot.APART, View.new(gun.transform * (gun.size() * 0.5), MAT_AT if on_mat else APART_AT, fit / gun.scale.x, -GUN_TILT), at_once)
 
 
 func close_gun(slot: StringName, at_once := false) -> void:
@@ -165,6 +179,9 @@ func close_gun(slot: StringName, at_once := false) -> void:
 func close_body(slot: StringName, at_once := false) -> void:
 	_slot = slot
 	_on_body = true
+	if on_mat:
+		_go(Shot.CLOSE, View.new(), at_once)
+		return
 	var x := float(data().get("body", {}).get(String(slot), {}).get("close_x", CLOSE_BODY_AT.x))
 	_go(Shot.CLOSE, View.new(_now.transform().affine_inverse() * body_point(slot), Vector2(x, CLOSE_BODY_AT.y), CLOSE_BODY), at_once)
 
@@ -174,14 +191,25 @@ func looking_up() -> float:
 	return clampf(_look_up / LOOK_UP_FULL, 0.0, 1.0)
 
 
+## 墊布上「身上的零件」擺哪幾個位置、能力盒的燈亮什麼顏色。
+func lay_body(shown: Array[StringName], lamp: Color) -> void:
+	_tray.shown = shown
+	_tray.lamp = lamp
+
+
 ## 看向身上的一個位置：需要時轉過來，做那個位置的小動作。空的＝回到平常。
 func look_at_body(slot: StringName) -> void:
+	if on_mat:
+		_tray.focus = slot
+		return
 	var spot: Dictionary = data().get("body", {}).get(String(slot), {})
 	_portrait.face(int(spot.get("facing", 1)))
 	_portrait.hold_gesture(StringName(str(spot.get("gesture", ""))))
 
 
 func body_point(slot: StringName) -> Vector2:
+	if on_mat:
+		return _world.transform * _tray.point(slot)
 	var spot: Dictionary = data().get("body", {}).get(String(slot), {})
 	if spot.is_empty():
 		return MID
@@ -261,9 +289,13 @@ func _apply() -> void:
 	# 看武器時她退出畫面；看她時武器淡掉。
 	_figure_alpha = move_toward(_figure_alpha, 1.0 if shot == Shot.WHOLE or _on_body else 0.0, 0.12)
 	_gun_alpha = move_toward(_gun_alpha, 0.0 if shot == Shot.CLOSE and _on_body else 1.0, 0.12)
+	if on_mat:
+		_gun_alpha = 1.0
+		_tray.visible = shot == Shot.WHOLE or _on_body
+		gun.visible = not _tray.visible
 	_world.modulate.a = _gun_alpha
 	_portrait.modulate.a = _figure_alpha
-	_portrait.visible = _figure_alpha > 0.0
+	_portrait.visible = _figure_alpha > 0.0 and not on_mat
 	var feet := camera * FEET + Vector2(0.0, _look_up)
 	_portrait.position.x = clampf((camera * Vector2(FEET.x, 200.0)).x - PORTRAIT.x * 0.5 + PORTRAIT_AHEAD * _portrait.facing, 0.0, MID.x * 2.0 - PORTRAIT.x)
 	if _portrait.is_node_ready():
@@ -271,4 +303,4 @@ func _apply() -> void:
 	_body_rim.set_shader_parameter(&"side", Vector2(-1.0, -0.25) * RIM_BODY * 360.0 * maxf(1.0, get_viewport_transform().get_scale().x if is_inside_tree() else 1.0))
 	var rim := gun.material as ShaderMaterial
 	rim.set_shader_parameter(&"side", Vector2(0.0, -3.0))
-	rim.set_shader_parameter(&"strength", clampf((_now.zoom - 2.5) / 3.0, 0.0, 0.85) if not _on_body else 0.0)
+	rim.set_shader_parameter(&"strength", clampf((_now.zoom - 2.5) / 3.0, 0.0, 0.85) if not _on_body and not on_mat else 0.0)

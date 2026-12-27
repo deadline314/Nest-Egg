@@ -1,0 +1,6 @@
+{
+ "_doc": "當舖櫃台上的東西怎麼擺（NE-614）。turn 把道具大圖轉正幾度，art 整張圖畫多大，width／tall 轉正後看得到的寬高，base 底面半高除以寬，grip 是手指碰的那一點（從底面中心量）和手指張多開，step 同一種東西隔多遠。",
+ "med_injector": {"turn": -42, "art": 74, "width": 17, "tall": 66, "base": 0.16, "heft": 0.4, "grip": [0, -22, 0.1], "step": 25},
+ "shield_cell": {"turn": -20, "art": 68, "width": 34, "tall": 58, "base": 0.2, "heft": 0.7, "grip": [0, -20, 0.55], "step": 40},
+ "_other": {"turn": 0, "art": 60, "width": 40, "tall": 56, "base": 0.15, "heft": 0.5, "grip": [0, -20, 0.5], "step": 40}
+}

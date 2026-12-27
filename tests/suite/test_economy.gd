@@ -193,52 +193,29 @@ func _test_counter_and_pages() -> void:
 	check(generated.prompt_text().contains("典當") and generated.validate().is_empty(), "a pawn-only counter is valid and gets a generated prompt")
 	var level := await _arena()
 	var player := level.player
-	var screen := ShopScreen.new()
-	screen.configure_shop(player, shop)
-	runner.get_tree().root.add_child(screen)
-	await frames(3)
-	check(screen._pages.size() == 3 and screen._pages[0] is ShopPage and screen._pages[1] is PawnPage and screen._pages[2] is LoadoutPage and (screen._pages[2] as LoadoutPage).at_shop, "the counter has shelf, pawn and workbench tabs")
-	screen.open()
-	check(screen._tabs.visible and screen._legend_label.text.contains("分頁"),
-		"a multi-function counter advertises tab navigation")
-	await runner._press_action(&"inventory_next_tab")
-	check(screen._current == 1, "the advertised tab action opens the pawn page")
-	screen.close()
-	var pawn_page: PawnPage = screen._pages[1]
 	var med := _med()
 	var bag := player.consumables
 	while bag.count(med.id) > 0:
 		bag.take(med.id)
-	check(pawn_page._build_entries().is_empty(), "with nothing to pawn and no tickets the page is empty")
 	bag.add(med)
-	var entries := pawn_page._build_entries()
-	check(entries.size() == 1 and entries[0].title.contains("典當") and entries[0].action_enabled, "a carried item can be pawned")
-	check(pawn_page._activate_entry(0), "pawning works")
+	check(ShopDeals.pawn(player, med).is_empty(), "pawning works")
 	check(bag.count(med.id) == 0 and Progression.credits == Progression.pawn_value(med) and Progression.pawned_count(med.id) == 1, "the item leaves the bag and the credits arrive together")
-	entries = pawn_page._build_entries()
-	check(entries.size() == 1 and entries[0].title.contains("贖回") and not entries[0].action_enabled, "the ticket appears as a redeem entry, disabled while too poor")
 	var credits := Progression.credits
-	check(not pawn_page._activate_entry(0) and Progression.credits == credits and bag.count(med.id) == 0, "a refused redeem changes nothing")
+	check(not ShopDeals.redeem(player, med).is_empty() and Progression.credits == credits and bag.count(med.id) == 0, "a refused redeem changes nothing")
 	Progression.add_credits(200)
 	while bag.count(med.id) < med.max_carry:
 		bag.add(med)
-	check(not pawn_page._activate_entry(0), "redeeming into a full bag is refused (no payment, no lost ticket)")
+	check(not ShopDeals.redeem(player, med).is_empty(), "redeeming into a full bag is refused (no payment, no lost ticket)")
 	check(Progression.pawned_count(med.id) == 1, "the ticket is still there after the refusal")
 	bag.take(med.id)
 	var before := Progression.credits
-	check(pawn_page._activate_entry(0) and bag.count(med.id) == med.max_carry and Progression.credits == before - Progression.redeem_cost(med), "redeeming returns the item and charges the interest")
+	check(ShopDeals.redeem(player, med).is_empty() and bag.count(med.id) == med.max_carry and Progression.credits == before - Progression.redeem_cost(med), "redeeming returns the item and charges the interest")
 	check(Progression.total_pawned() == 0, "the ticket is gone after redeeming")
-	bag.take(med.id)
 	Progression.add_credits(Progression.MAX_CREDITS - Progression.credits - 1)
-	entries = pawn_page._build_entries()
-	check(entries[0].action_enabled and entries[0].action_label.contains("+¥1"),
-		"the pawn button quotes the actual headroom near the wallet cap")
 	var full_price := Progression.redeem_cost(med)
-	check(pawn_page._activate_entry(0) and Progression.credits == Progression.MAX_CREDITS
+	check(Progression.pawn_payout(med) == 1 and ShopDeals.pawn(player, med).is_empty() and Progression.credits == Progression.MAX_CREDITS
 		and Progression.pawned_count(med.id) == 1 and Progression.redeem_cost(med) == full_price,
 		"the clipped payout leaves the original redemption rule and creates one ticket")
-	check(not pawn_page._activate_entry(9) and not pawn_page._activate_entry(-1), "out-of-range actions are ignored")
-	screen.queue_free()
 	await end_level(level)
 	Progression.reset_run()
 

@@ -14,24 +14,24 @@ static func run(suite: TestSuite) -> void:
 	level.player.consumables.add(ConsumableBag.find(&"med_injector"))
 	Progression.add_credits(500)
 	var shop := ShopScreen.new()
-	shop.configure_shop(level.player, load("res://data/shops/ch1_pawn.tres") as ShopData)
+	shop.configure_shop(level.player, load("res://data/shops/supply.tres") as ShopData)
 	suite.runner.add_child(shop)
 	shop.open()
-	shop.select_tab(shop.page_index(PawnPage))
+	shop.select_tab(shop.page_index(ShopPage))
 	await suite.frames(8)
 	var title: Label
 	for child in shop._frame.get_children():
 		if child is Label and child.text == shop._screen_title(): title = child
 	suite.check(title != null and not title.get_global_rect().intersects(shop._tabs.get_global_rect()), "large real counter title does not overlap its tab row")
-	var page := shop._pages[shop._current] as PawnPage
+	var page := shop._pages[shop._current] as ShopPage
 	var detail := page._detail
 	var bounds := shop._page_host.get_global_rect()
-	suite.check(bounds.encloses(detail.get_global_rect().grow(-0.5)) and not detail.get_global_rect().intersects(shop._legend_label.get_global_rect()), "large real pawn detail stays above the inventory footer")
+	suite.check(bounds.encloses(detail.get_global_rect().grow(-0.5)) and not detail.get_global_rect().intersects(shop._legend_label.get_global_rect()), "large real shop detail stays above the inventory footer")
 	suite.check(detail._body.text == UiKit.keep_tail(page._entries[page._selected].detail_body), "bounded pawn details retain the original full text")
 	var scrolls := detail.find_children("*", "ScrollContainer", true, false)
-	suite.check(scrolls.size() == 1, "long pawn details expose one bounded reading region")
-	# 真實的典當說明在 120% 字級也放得下（NE-556 改短後），不顯示捲動提示；捲動改用加長的同一筆說明驗證。
-	suite.check(detail.scroll_legend() == "", "real pawn details fit without a scroll hint at large text")
+	suite.check(scrolls.size() == 1, "long shop details expose one bounded reading region")
+	# 真實的補給說明在 120% 字級也放得下（NE-556 改短後），不顯示捲動提示；捲動改用加長的同一筆說明驗證。
+	suite.check(detail.scroll_legend() == "", "real shop details fit without a scroll hint at large text")
 	var long_entry: InventoryEntry = page._entries[page._selected]
 	long_entry.detail_body = (long_entry.detail_body + "\n").repeat(12)
 	detail.show_entry(long_entry, "", false)
@@ -40,9 +40,9 @@ static func run(suite: TestSuite) -> void:
 		var scroll := scrolls[0] as ScrollContainer
 		var before := var_to_bytes([Progression.snapshot(), level.player.consumables.snapshot(), page._selected])
 		await _key(suite, KEY_PAGEDOWN)
-		suite.check(scroll.scroll_vertical > 0, "PageDown scrolls real long pawn details without changing selection")
+		suite.check(scroll.scroll_vertical > 0, "PageDown scrolls real long shop details without changing selection")
 		await _key(suite, KEY_PAGEUP)
-		suite.check(scroll.scroll_vertical == 0, "PageUp returns real pawn details to the beginning")
+		suite.check(scroll.scroll_vertical == 0, "PageUp returns real shop details to the beginning")
 		var axis := InputEventJoypadMotion.new()
 		axis.device = 999
 		axis.axis = JOY_AXIS_RIGHT_Y

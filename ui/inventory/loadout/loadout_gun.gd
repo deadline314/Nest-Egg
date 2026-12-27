@@ -12,18 +12,28 @@ const SLIDE := 0.2
 const STAGGER := 0.05
 const BODY := &""
 const UNLIT := 0.62
+const LAMP := Color(0.98, 0.93, 0.85)
 ## 拆下來的零件最多離開多遠（大圖像素）：長的零件才不會飛過旁邊的清單。
 const FAR := 150.0
 ## 已經拆開的時候只要再離開幾成：上面還有名字。
 const OPEN_REACH := 0.35
+const CUTS := "res://data/ui/weapon_cuts.json"
+## 短於這樣的切面不出插榫；長過這樣就做成軌道。
+const TONGUE_MIN := 34.0
+const TONGUE_RAIL := 230.0
+## 攤在墊布上時每一塊歪幾度（照接縫的順序輪）。
+const TURNS: Array[float] = [2.4, -1.3, 1.7, -5.0]
 
 ## 選到的位置；空的＝全部一樣亮。
 var focus: StringName = &""
+## 攤在櫃台的墊布上（NE-614）：每一塊有自己的影子，拆開時各歪一點點。
+var laid := false
 ## 沒選到的部分多亮。
 var unlit := UNLIT
 
 var _texture: Texture2D
 var _look := ""
+var _cuts: Array = []  # 哪些邊是切面（data/ui/weapon_cuts.json，工具算的）
 var _seams: Dictionary = {}  # 位置 -> 接縫資料
 var _cells: Dictionary[StringName, Array] = {}  # 位置（BODY＝槍身）-> Array[Rect2]
 var _corners: Dictionary[StringName, Vector2] = {}  # 位置最左上的一點
@@ -34,6 +44,9 @@ var _open_to := 0.0
 var _pried := 0.0  # 重鑄時刀身和護手分開多少
 var _notches := 0
 var _bright: Dictionary[StringName, float] = {}
+## 正在畫影子時的顏色。
+var _ink := Color.TRANSPARENT
+static var _cuts_of: Dictionary = {}
 
 
 func _init() -> void:
@@ -67,6 +80,7 @@ func show_weapon(weapon: WeaponData, seams: Dictionary) -> bool:
 		push_warning("[LoadoutGun] 沒有大圖 %s，先用背包圖示" % path)
 		_texture = ItemIcons.for_weapon_hd(weapon)
 		_seams = {}
+	_cuts = _all_cuts().get(look, []) if not _seams.is_empty() else []
 	_parts.clear()
 	_open = 0.0
 	_cut()
@@ -152,7 +166,7 @@ func anchor(slot: StringName) -> Vector2:
 	if seam.is_empty():
 		return size() * 0.5
 	var id := _parts[slot].shown() if _parts.has(slot) else &""
-	return _vector(seam.get("part_at", {}).get(String(id), seam["at"])) + _offset(slot)
+	return _lay(slot) * _vector(seam.get("part_at", {}).get(String(id), seam["at"]))
 
 
 func side(slot: StringName) -> String:
@@ -184,6 +198,15 @@ func _offset(slot: StringName) -> Vector2:
 		return Vector2.ZERO
 	var order := _seams.keys().find(String(slot))
 	return _vector(seam["slide"]) * maxf(ease(clampf((_open - order * STAGGER) / SLIDE, 0.0, 1.0), 0.3), _pried if slot == &"blade" else 0.0)
+
+
+## 這一塊現在擺在哪裡、歪多少（繞著自己的中心）。
+func _lay(slot: StringName) -> Transform2D:
+	var turn := 0.0
+	if laid and slot != BODY:
+		turn = deg_to_rad(TURNS[_seams.keys().find(String(slot)) % TURNS.size()]) * _open / _open_time()
+	var middle := piece(slot).get_center()
+	return Transform2D(turn, middle + _offset(slot)) * Transform2D(0.0, -middle)
 
 
 ## 照接縫把整張圖切成格子，每一格歸給一個位置，剩下的是槍身。裝著的零件自己有圖時，那一塊就不畫。
@@ -221,13 +244,24 @@ func _cut() -> void:
 func _draw() -> void:
 	if _texture == null:
 		return
+	if laid:
+		var unit := _unit()
+		for tap in MatShadow.taps():
+			_ink = MatShadow.ink(tap)
+			for slot in _cells:
+				draw_set_transform_matrix(_lay(slot).translated(Vector2(tap.x, tap.y) * unit))
+				_draw_piece(slot, _parts[slot].shown() if _parts.has(slot) else &"", Vector2.ZERO, 1.0)
+		_ink = Color.TRANSPARENT
+		draw_set_transform(Vector2.ZERO)
 	_draw_cells(BODY, Vector2.ZERO, 1.0)
 	for slot in _cells:
 		if slot == BODY:
 			continue
 		var swap: PartSwap = _parts.get(slot)
 		if swap == null or not swap.is_moving():
-			_draw_piece(slot, &"" if swap == null else swap.shown(), _offset(slot), 1.0)
+			draw_set_transform_matrix(_lay(slot))
+			_draw_piece(slot, &"" if swap == null else swap.shown(), Vector2.ZERO, 1.0)
+			draw_set_transform(Vector2.ZERO)
 			continue
 		var whole := piece(slot)
 		var middle := whole.get_center().y
@@ -247,19 +281,96 @@ func piece(slot: StringName) -> Rect2:
 func _draw_piece(slot: StringName, id: StringName, at: Vector2, alpha: float) -> void:
 	var art: Texture2D = _art.get(id)
 	if art != null:
-		var light: float = _bright.get(slot, 1.0)
-		draw_texture(art, _corners[slot] + at, Color(light, light, light, alpha))
+		draw_texture(art, _corners[slot] + at, _tint(slot, alpha))
 	else:
 		_draw_cells(slot, at, alpha)
 
 
 func _draw_cells(slot: StringName, at: Vector2, alpha: float) -> void:
-	var light: float = _bright.get(slot, 1.0)
+	var apart := minf(1.0, _open / _open_time() * 2.0) if laid else 0.0
+	if apart > 0.0:
+		for cut: Array in _cuts:
+			if cut[8] and cut[6] == String(slot):
+				_draw_tongue(cut, at, _tint(slot, alpha * apart))
 	for cell: Rect2 in _cells[slot]:
-		draw_texture_rect_region(_texture, Rect2(cell.position + at, cell.size), cell, Color(light, light, light, alpha))
+		draw_texture_rect_region(_texture, Rect2(cell.position + at, cell.size), cell, _tint(slot, alpha))
+	if apart > 0.0 and _ink.a == 0.0:
+		for cut: Array in _cuts:
+			if cut[6] == String(slot) or cut[7] == String(slot):
+				_draw_edge(cut, 1.0 if cut[6] == String(slot) else -1.0, at, _tint(slot, alpha * apart))
 	var notch: Array = _seams.get(String(slot), {}).get("notch", [])
-	if notch.size() == 5:
-		_draw_notches(notch, at, light, alpha)
+	if notch.size() == 5 and _ink.a == 0.0:
+		_draw_notches(notch, at, _bright.get(slot, 1.0), alpha)
+
+
+## 切面收一道暗邊、裡面一線磨亮的金屬，才不像被剪斷。out 是從這一塊往外的方向（1 或 -1 乘上資料裡的方向）。
+func _draw_edge(cut: Array, out: float, at: Vector2, tint: Color) -> void:
+	var a := Vector2(cut[0], cut[1]) + at
+	var b := Vector2(cut[2], cut[3]) + at
+	var inward := Vector2(cut[4], cut[5]) * -out
+	var dark := maxf(5.0, 1.5 * _unit())
+	draw_line(a + inward * dark * 0.5, b + inward * dark * 0.5, Color(0.035, 0.035, 0.04) * tint, dark, true)
+	var along := (b - a).normalized() * 7.0
+	inward *= dark + _unit() * 0.5
+	draw_line(a + along + inward, b - along + inward, Color(0.5, 0.47, 0.42, 0.4) * tint, maxf(2.0, _unit()), true)
+
+
+## 插進另一塊的那一截：這塊零件自己的材質往外翻過去，壓暗、縮一圈、削角；長的切面做成矮軌加前後兩個卡榫。
+func _draw_tongue(cut: Array, at: Vector2, tint: Color) -> void:
+	var a := Vector2(cut[0], cut[1])
+	var b := Vector2(cut[2], cut[3])
+	var out := Vector2(cut[4], cut[5])
+	var along := (b - a).normalized()
+	var long := a.distance_to(b)
+	if long < TONGUE_MIN:
+		return
+	var inset := minf(long * 0.16, 26.0)
+	if long < TONGUE_RAIL:
+		_draw_lug(a + along * inset, b - along * inset, out, clampf(long * 0.3, 14.0, 34.0), at, tint)
+		return
+	for from: float in [0.13, 0.76]:
+		var start := a + along * long * from
+		_draw_lug(start, start + along * minf(long * 0.11, 58.0), out, 40.0, at, tint)
+	_draw_lug(a + along * inset * 0.5, b - along * inset * 0.5, out, 15.0, at, tint)
+
+
+func _draw_lug(a: Vector2, b: Vector2, out: Vector2, deep: float, at: Vector2, tint: Color) -> void:
+	var along := (b - a).normalized()
+	var bevel := minf(deep * 0.45, 9.0)
+	var shape := PackedVector2Array([a, a + out * (deep - bevel), a + along * bevel + out * deep, b - along * bevel + out * deep, b + out * (deep - bevel), b])
+	if _ink.a > 0.0:
+		draw_colored_polygon(Transform2D(0.0, at) * shape, _ink)
+		return
+	var uvs := PackedVector2Array()
+	for point in shape:
+		uvs.append((point - out * (2.0 * (point - a).dot(out) + 7.0)) / size())
+	var placed := Transform2D(0.0, at) * shape
+	draw_colored_polygon(placed, Color(0.07, 0.07, 0.075) * tint)
+	draw_colored_polygon(placed, Color(0.62, 0.62, 0.64) * tint, uvs, _texture)
+	draw_line(placed[2] - out * 4.5, placed[3] - out * 4.5, Color(0.55, 0.52, 0.47, 0.45) * tint, maxf(2.0, _unit()), true)
+	draw_polyline(placed, Color(0.03, 0.03, 0.035) * tint, maxf(4.0, 1.3 * _unit()), true)
+	if deep >= 26.0 and a.distance_to(b) > 34.0:   # 插銷孔
+		var hole := (placed[0] + placed[5]) * 0.5 + out * deep * 0.55
+		draw_circle(hole, 6.0, Color(0.02, 0.02, 0.02) * tint, true, -1.0, true)
+
+
+## 畫面上一個像素是大圖的幾個像素：縮小時線才不會斷成一截一截。
+func _unit() -> float:
+	return 1.0 / maxf(0.001, get_global_transform().get_scale().x)
+
+
+static func _all_cuts() -> Dictionary:
+	if _cuts_of.is_empty():
+		_cuts_of = RigLibrary.load_json(CUTS)
+	return _cuts_of
+
+
+## 畫影子時整塊是影子的顏色；平常照選到沒有調明暗，攤在檯燈下偏暖。
+func _tint(slot: StringName, alpha: float) -> Color:
+	if _ink.a > 0.0:
+		return _ink
+	var light: float = _bright.get(slot, 1.0)
+	return Color(light, light, light, alpha) * (LAMP if laid else Color.WHITE)
 
 
 ## 刻痕：[第一道 x, 上緣 y, 高, 寬, 間隔]；一道暗槽，右邊留一點反光，微微斜。

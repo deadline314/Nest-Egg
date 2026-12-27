@@ -437,8 +437,8 @@ func _tour_shop(level: Level) -> void:
 	_stand()
 	await _wait_frames(20)
 	await _hit(JOY_BUTTON_X, 40)
-	var screen := station._screen
-	_expect(is_instance_valid(screen) and screen.is_open(), "X 打開商店")
+	var screen: Node = station._counter if is_instance_valid(station._counter) else station._screen
+	_expect(is_instance_valid(screen), "X 打開商店")
 	if not is_instance_valid(screen):
 		return
 	_expect(_keys_are_pad(screen), "商店的按鍵都是手把的")
@@ -447,8 +447,8 @@ func _tour_shop(level: Level) -> void:
 	_note("A 買東西：信用點 %d → %d" % [before, Progression.credits])
 	for i in 3:
 		await _hit(JOY_BUTTON_RIGHT_SHOULDER, 30)
-	await _hit(JOY_BUTTON_B, 30)
-	_expect(not screen.is_open() and not get_tree().paused, "B 離開商店")
+	await _hit(JOY_BUTTON_B, 60)
+	_expect(not get_tree().paused and not is_instance_valid(station._counter), "B 離開商店")
 	_path.clear()
 
 
