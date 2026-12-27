@@ -27,6 +27,7 @@ from chapter_compiler import ChapterSpec, write_chapter, write_documents, write_
 import ch5_fee_story  # noqa: E402
 import ch5_backup_trade  # noqa: E402
 import ch5_flood_memory  # noqa: E402
+import ch5_payer_line  # noqa: E402
 import ch5_lamp_search  # noqa: E402
 import ch5_shop_search  # noqa: E402
 import ch5_offer_counter  # noqa: E402
@@ -61,6 +62,7 @@ def build_spec():
     install_anchor_record(source, dispatch, CHAPTER)
     ch5_flood_memory.install(source, dispatch, CHAPTER)
     install_agreement(source, dispatch, CHAPTER)
+    ch5_payer_line.install(source)
     install_offer(source, dispatch, CHAPTER)
     gray_wages.install(source, dispatch, CHAPTER)
     ch6_home_papers.add_notice(source, dispatch, CHAPTER)   # 查驗通知（ST-79）
@@ -70,7 +72,7 @@ def build_spec():
     spec = ChapterSpec(CHAPTER_INFO, source, "ch5", dispatch,
                        {**POINTS, "pear": PEAR, ch5_voice_lock.SOURCE: VOICE_LOCK_POINT,
                         ch5_bian_coat.COAT: COAT_POINT}, derived_flags={**ch5_lamp_search.DERIVED, **ch5_flood_memory.DERIVED},
-                       flag_defaults={**ch5_lamp_search.DEFAULTS, **ch5_flood_memory.DEFAULTS, **ch5_bian_coat.DEFAULTS})
+                       flag_defaults={**ch5_lamp_search.DEFAULTS, **ch5_flood_memory.DEFAULTS, **ch5_bian_coat.DEFAULTS, **ch5_payer_line.DEFAULTS})
     spec.quest_locations.update(LAMP_POINTS)
     spec.quest_locations.update(ANCHOR_POINTS)
     spec.quest_locations.update(AGREEMENT_POINTS)

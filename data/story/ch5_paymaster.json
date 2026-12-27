@@ -35,6 +35,7 @@
   "ch5_flood_street_half": false,
   "ch5_flood_street_done": false,
   "ch5_haul_set_down_at_door": false,
+  "ch5_payer_filled": false,
   "ch5_pear_dates_confirmed": false,
   "ch5_basement_voice_unlocked": false,
   "ch5_bian_coat_identified": false,
@@ -5044,6 +5045,23 @@
      "flag": "ch5_anchor_identity_confirmed",
      "equals": true
     }
+   }
+  },
+  "ch5_t_ledger_fill": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "付錢的人這一格，他每一行都空著。這一行我來寫。",
+     "ja": "払った人の欄、どの行も空けたままだ。この行は、私が書く。",
+     "en": "He left \"Paid by\" blank on every line. I'll fill this one in."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "flag": "ch5_backup_trade_explained",
+    "equals": true
    }
   },
   "ch5_t_ye_offer_with_ahan": {

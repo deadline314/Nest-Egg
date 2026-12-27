@@ -24,18 +24,6 @@ const ROOM := 0.35
 const HASTY := 170.0
 const SHOVE := Vector2(20, 11)
 const READ_SECONDS := 0.9
-## 寫一個字多久；手掌貼著紙，寫兩個字才往右移一次。
-const LETTER_SECONDS := 0.21
-const LETTER_WIDE := 11.0
-const LETTERS_PER_REST := 2
-## 筆尖到手掌靠著紙的那一點多遠。
-const HEEL := 78.0
-## 一個字怎麼走筆（字格 0～1，左下是原點）：每兩點一筆，中間提起來。
-## 要明寫 PackedVector2Array：寫成 const 讓引擎自動轉的話，讀到的第一個數字偶爾是垃圾值，手會飛走一格。
-static var _strokes: Array[PackedVector2Array] = [
-	PackedVector2Array([Vector2(.1, -.7), Vector2(.85, -.78), Vector2(.48, -.95), Vector2(.42, -.05), Vector2(.2, -.3), Vector2(.9, -.1)]),
-	PackedVector2Array([Vector2(.25, -.95), Vector2(.15, -.1), Vector2(.3, -.8), Vector2(.85, -.05), Vector2(.35, -.45), Vector2(.75, -.45)]),
-	PackedVector2Array([Vector2(.5, -1.0), Vector2(.1, -.55), Vector2(.15, -.5), Vector2(.9, -.55), Vector2(.55, -.5), Vector2(.5, .02)])]
 const TAKE_SECONDS := 0.55
 ## 「清」和「勇」在紙上的範圍（紙的座標）。東西壓到這裡就看不到字。
 const MARK := Rect2(-67, 24, 140, 93)
@@ -61,7 +49,6 @@ var _corner := -1
 var _hasty := false
 var _sheet: _Sheet
 var _print: SubViewport
-var _heel := 0.0
 var _grip := Vector2.ZERO
 var _read := 0.0
 var _idle := 0.0
@@ -171,59 +158,18 @@ func _write_down() -> void:
 	var ledger: Dictionary = _spec["ledger"]
 	_book.heading = RecorderLoop.local(ledger["today"])
 	_book.payer = RecorderLoop.local(ledger["payer"])
-	_book.lines = _morning_lines()
+	_book.lines = morning_lines(_spec)
 	_book.old = _book.lines.size()
 	_book.lines.append(RecorderLoop.local(ledger[String(_choice)]))
 	_book.queue_redraw()
 	await slide_to(Cell.LEDGER)
-	var letters := _book.lines[-1].length()
-	_hand.pose = CounterHand.Pose.WRITE
-	_hand.height = 0.06
-	_hand.goal = _pen_at()
-	_heel = _hand.goal.x + LETTER_WIDE
-	await _hand.come(true)
-	Sfx.play(&"foley_paper", -14.0)
-	var tween := create_tween()
-	tween.tween_method(_scribe.bind(letters), 0.0, 1.0, LETTER_SECONDS * letters * (0.5 if letters > 24 else 1.0))
-	await tween.finished
-	_book.written = 1.0
-	# 最後一筆提起來，停一下再收手。
-	var up := create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	up.tween_property(_hand, "goal", Vector2(7, -15), 0.28).as_relative()
-	up.tween_property(_hand, "height", 0.6, 0.28)
-	up.tween_property(_hand, "flex", 0.5, 0.28)
-	await up.finished
-	await get_tree().create_timer(0.18).timeout
-	await _hand.come(false)
-
-
-## 筆尖照著筆畫走：上下靠手指伸縮，左右靠手掌貼著紙轉；寫兩個字手掌才往右移。
-func _scribe(part: float, letters: int) -> void:
-	_book.written = part
-	var at := minf(part * letters, letters - 0.001)
-	var letter := floori(at)
-	var strokes := _strokes[letter * 7 % _strokes.size()]
-	var along := (at - letter) * (strokes.size() - 1)
-	var point := floori(along)
-	var stroke := strokes[point].lerp(strokes[point + 1], smoothstep(0.0, 1.0, along - point))
-	var lifted := sin((along - point) * PI) if point % 2 == 1 else 0.0
-	var nib := _pen_at() + Vector2((stroke.x - 1.0) * LETTER_WIDE, stroke.y * LETTER_WIDE * 0.85 - lifted * 1.6)
-	var rest := _pen_at().x + (LETTERS_PER_REST * 0.5 - letter % LETTERS_PER_REST - 1.0) * LETTER_WIDE
-	_heel = lerpf(_heel, rest, 1.0 - exp(-15.0 * get_process_delta_time()))
-	_hand.goal = nib
-	_hand.twist = clampf((nib.x - _heel) / HEEL, -0.3, 0.3)
-	_hand.flex = -stroke.y * 2.0 - 1.0
-
-
-## 筆尖寫到哪裡（畫面座標）。
-func _pen_at() -> Vector2:
-	return _strip.position + _book.position + _book.tip
+	await _write_line()
 
 
 ## 早上顧櫃台記過的那幾行，排在單子那一行上面。
-func _morning_lines() -> PackedStringArray:
+static func morning_lines(spec: Dictionary) -> PackedStringArray:
 	var lines := PackedStringArray()
-	var morning := load(_spec["ledger"]["morning"]) as MinigameData
+	var morning := load(spec["ledger"]["morning"]) as MinigameData
 	if morning == null:
 		return lines
 	for entry in morning.rounds:

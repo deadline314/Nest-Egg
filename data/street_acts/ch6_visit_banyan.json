@@ -1,0 +1,183 @@
+{
+ "_說明": "當舖（NE-614 第六章）：榕伯拿著寫了「清」的舊單子來找老K喝茶。",
+ "flag": "ch6_act_visit_banyan",
+ "zone": [
+  50,
+  70
+ ],
+ "row": 19,
+ "leave": 34,
+ "cast": {
+  "banyan": {
+   "npc": "res://data/npcs/ch6_visitor_banyan.tres",
+   "col": 74.4
+  }
+ },
+ "props": {
+  "slip": {
+   "texture": "res://art/items/icons/doc_paid_slip_hd.png",
+   "scale": 0.0105,
+   "grip": [
+    384,
+    640
+   ]
+  }
+ },
+ "before": [
+  {
+   "do": "reach",
+   "who": "banyan",
+   "hand": "back",
+   "space": "chest",
+   "at": [
+    1,
+    4
+   ],
+   "angle": 1.5,
+   "time": 0.4
+  },
+  {
+   "do": "reach",
+   "who": "banyan",
+   "hand": "front",
+   "space": "chest",
+   "at": [
+    8,
+    5
+   ],
+   "angle": 0.2,
+   "time": 0.4
+  },
+  {
+   "do": "take",
+   "prop": "slip",
+   "who": "banyan",
+   "hand": "front"
+  },
+  {
+   "do": "leave",
+   "who": "banyan"
+  }
+ ],
+ "steps": [
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "door",
+   "col": 74.4,
+   "open": true
+  },
+  {
+   "do": "wait",
+   "seconds": 0.35
+  },
+  {
+   "do": "appear",
+   "who": "banyan",
+   "time": 0.4
+  },
+  {
+   "do": "walk",
+   "who": "banyan",
+   "col": 71.0,
+   "speed": 40
+  },
+  {
+   "do": "door",
+   "col": 74.4,
+   "open": false
+  },
+  {
+   "do": "walk",
+   "who": "banyan",
+   "col": 62.4,
+   "speed": 40
+  },
+  {
+   "do": "say",
+   "scene": "ch6_b_visit_banyan_a"
+  },
+  {
+   "do": "reach",
+   "who": "banyan",
+   "hand": "front",
+   "space": "chest",
+   "at": [
+    13,
+    0
+   ],
+   "angle": 0.1,
+   "time": 0.6
+  },
+  {
+   "do": "wait",
+   "seconds": 0.3
+  },
+  {
+   "do": "say",
+   "scene": "ch6_b_visit_banyan_b"
+  },
+  {
+   "do": "reach",
+   "who": "banyan",
+   "hand": "front",
+   "space": "chest",
+   "at": [
+    8,
+    5
+   ],
+   "angle": 0.2,
+   "time": 0.6
+  },
+  {
+   "do": "say",
+   "scene": "ch6_b_visit_banyan_c"
+  },
+  {
+   "do": "gesture",
+   "who": "banyan",
+   "gesture": "nod"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "walk",
+   "who": "banyan",
+   "col": 72.2,
+   "speed": 40
+  },
+  {
+   "do": "door",
+   "col": 74.4,
+   "open": true
+  },
+  {
+   "do": "wait",
+   "seconds": 0.3
+  },
+  {
+   "do": "walk",
+   "who": "banyan",
+   "col": 74.4,
+   "speed": 40
+  },
+  {
+   "do": "leave",
+   "who": "banyan",
+   "time": 0.4
+  },
+  {
+   "do": "door",
+   "col": 74.4,
+   "open": false
+  },
+  {
+   "do": "hide",
+   "prop": "slip"
+  }
+ ]
+}

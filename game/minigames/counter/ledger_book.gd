@@ -17,11 +17,14 @@ const PAGE := Vector2(1062, 1608)
 const SAG := 0.022
 ## 折到下一列的字往右縮多少，看得出是同一筆。
 const INDENT := 9.0
+## 凜的字比老K的斜，用另一枝筆。
+const HER_SLANT := -0.24
+const HER_INK := Color("3a2c4e")
 
 
 ## at：書的上緣中央；open：0～1 翻開到哪裡；written(i)：第 i 行寫了多少（0～1）。
-## payer 有字就多一欄，標題寫著誰付的，格子一直空著。回傳筆尖停在哪裡（下一行還沒寫就是那一行的開頭）。
-static func draw(on: CanvasItem, at: Vector2, open: float, heading: String, lines: PackedStringArray, written: Callable, payer := "") -> Vector2:
+## payer 有字就多一欄，標題寫著誰付的；payers 是每一行那一格的字（空字串就空著），最後一行的寫到 paid。第 hers 行起是凜的字。回傳筆尖停在哪裡（下一行還沒寫就是那一行的開頭）。
+static func draw(on: CanvasItem, at: Vector2, open: float, heading: String, lines: PackedStringArray, written: Callable, payer := "", payers := PackedStringArray(), paid := 1.0, hers := 99) -> Vector2:
 	var scale := WIDE / ART.get_width()
 	var frame := Transform2D(TILT, at + Vector2(0, (1.0 - open) * 30.0))
 	var corner := Vector2(-WIDE * 0.5, 0)
@@ -36,6 +39,7 @@ static func draw(on: CanvasItem, at: Vector2, open: float, heading: String, line
 	var step := RULE_STEP * scale
 	on.draw_set_transform_matrix(frame * Transform2D(SAG, Vector2(left, first)))
 	on.draw_string(hand, Vector2.ZERO, heading, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FS_BODY, Color(INK, 0.7 * open))
+	var cell := room
 	if payer != "":
 		var wide := hand.get_string_size(payer, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FS_BODY).x
 		on.draw_string(hand, Vector2(room - wide, 0), payer, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FS_BODY, Color(INK, 0.7 * open))
@@ -51,6 +55,10 @@ static func draw(on: CanvasItem, at: Vector2, open: float, heading: String, line
 	var tip := Vector2.ZERO
 	for i in lines.size():
 		var row := frame * Transform2D(SAG, Vector2(left, first + step * 2.0 * float(i + 1)))
+		var ink := INK
+		if i >= hers:
+			row *= Transform2D(Vector2.RIGHT, Vector2(HER_SLANT, 1.0), Vector2.ZERO)
+			ink = HER_INK
 		var part: float = written.call(i)
 		if part <= 0.0:
 			tip = row.origin
@@ -61,8 +69,11 @@ static func draw(on: CanvasItem, at: Vector2, open: float, heading: String, line
 			if left_to_write <= 0:
 				break
 			var at_row := Vector2(INDENT * float(j), step * float(j))
-			tip = row * Vector2(handwrite(on, hand, folded[i][j].substr(0, left_to_write), at_row, px, Color(INK, 0.9 * open), i * 97 + j * 41), at_row.y)
+			tip = row * Vector2(handwrite(on, hand, folded[i][j].substr(0, left_to_write), at_row, px, Color(ink, 0.9 * open), i * 97 + j * 41), at_row.y)
 			left_to_write -= folded[i][j].length()
+		if part >= 1.0 and i < payers.size() and payers[i] != "":
+			var who := payers[i].substr(0, ceili(payers[i].length() * (paid if i == lines.size() - 1 else 1.0)))
+			tip = row * Vector2(handwrite(on, hand, who, Vector2(cell - (cell - room) * 0.72, 0), px, Color(ink, 0.9 * open), i * 53), 0)
 	on.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	return tip
 

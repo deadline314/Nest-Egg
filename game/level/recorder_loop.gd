@@ -94,6 +94,25 @@ static func text(spec: Dictionary, key: String) -> String:
 	return local(spec["prompts"][key])
 
 
+## 讀一份「有主人的東西」的資料；讀不到就記錄並回空的。
+static func spec_at(path: String) -> Dictionary:
+	var spec: Variant = JSON.parse_string(FileAccess.get_file_as_string(path)) if FileAccess.file_exists(path) else null
+	if spec is Dictionary and spec.get("ledger") is Dictionary:
+		return spec
+	push_error("[RecorderLoop] %s 讀不到或沒有 ledger" % path)
+	return {}
+
+
+## 第一章的帳本寫的是哪一行；沒撿到就沒有。
+static func ledger_key() -> String:
+	if GameState.has_flag(RETURNED):
+		return "return"
+	for which: StringName in DECISIONS:
+		if GameState.has_flag(DECISIONS[which]):
+			return String(which)
+	return ""
+
+
 ## 這一種語言沒有寫就用中文。
 static func local(entry: Dictionary) -> String:
 	return str(entry.get(Story.language, entry.get("zh", "")))

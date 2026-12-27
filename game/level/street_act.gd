@@ -22,7 +22,7 @@ extends Node2D
 ##     feet {who, texture}（空白＝換回自己的）　wear {who, parts: {部件名稱: 貼圖}}（戴手套、換袖子）　say {scene}（說完才往下）　sound {id, volume}　wait {seconds}
 ##     glow {prop, to, time}（亮暗 0～1）　slide {prop, at, time}
 ##     circle {dog, turns, time}（繞到第幾圈）　dog {dog, state}　lead {who, hand, dog}（牽著牠）　dog_walk {dog, col, time}（解開，走到那一欄）
-##     hang {prop, who, bone, offset}（掛在身上，跟著那根骨頭）　leave {who, time}（走出去，看不見了；time＝慢慢走進暗處）
+##     hang {prop, who, bone, offset}（掛在身上，跟著那根骨頭）　leave {who, time}（走出去，看不見了；time＝慢慢走進暗處）　appear {who, time}（從門口的暗處走出來）　door {col, open}（離那一欄最近的出入口，把門打開或關上）
 ##     tilt {prop, who, hand}（扶著，底端不動，跟著手傾斜）　drop {prop, angle, time}（放手，倒到那個角度；0＝平躺，-90＝直立）
 ##     swing {prop, to, time}（門片繞著握點那一邊轉開；1＝關著，越小開越大）　sparks {sparks, on}
 ##     film {prop, frames, fps}（把 sheet 的每一格放一遍，停在最後一格）
@@ -37,7 +37,7 @@ const NEEDS := {"walk": ["who", "col"], "face": ["who", "dir"], "pose": ["who", 
 	"carry": ["who", "hand"], "release": ["who", "hand"], "take": ["prop", "who", "hand"], "put": ["prop", "at"], "hide": ["prop"], "feet": ["who", "texture"], "say": ["scene"],
 	"sound": ["id"], "wait": ["seconds"], "glow": ["prop", "to"], "slide": ["prop", "at"],
 	"circle": ["dog", "turns", "time"], "dog": ["dog", "state"], "lead": ["who", "hand", "dog"], "dog_walk": ["dog", "col", "time"],
-	"hang": ["prop", "who", "bone"], "leave": ["who"], "seen": [], "tilt": ["prop", "who", "hand"], "drop": ["prop", "angle"], "wear": ["who", "parts"], "swing": ["prop", "to"], "sparks": ["sparks", "on"], "film": ["prop", "frames", "fps"], "flash": [], "song": ["id", "at"]}
+	"hang": ["prop", "who", "bone"], "leave": ["who"], "appear": ["who"], "door": ["col", "open"], "seen": [], "tilt": ["prop", "who", "hand"], "drop": ["prop", "angle"], "wear": ["who", "parts"], "swing": ["prop", "to"], "sparks": ["sparks", "on"], "film": ["prop", "frames", "fps"], "flash": [], "song": ["id", "at"]}
 const FEET: Array[StringName] = [&"foot_front", &"foot_back"]
 const LEAVE := 30.0
 ## 還沒開演、離起演範圍超過這麼多格就先不畫（一個畫面寬 40 格，走進畫面以前就出現）。
@@ -147,18 +147,24 @@ static func listed(data: LevelData) -> PackedStringArray:
 ## 把地圖 JSON 登記的每一齣掛到關卡上。
 static func attach(level: Level, layout: LevelLayout, entities: Node2D) -> void:
 	for entry in listed(level.data):
-		var act := StreetAct.new()
-		act.name = entry.get_file().get_basename()
-		act.path = entry
-		act._spec = read(act.path)
-		act._level = level
-		act._layout = layout
-		act._player = level.player
-		act._entities = entities
-		if act._spec.is_empty() or GameState.has_flag(StringName(str(act._spec.get("until", "")))):
-			act.free()
-			continue
-		level.add_child(act)
+		add(level, layout, entities, entry)
+
+
+## 掛上一齣；資料壞了或已經過了時候就回 null。
+static func add(level: Level, layout: LevelLayout, entities: Node2D, entry: String) -> StreetAct:
+	var act := StreetAct.new()
+	act.name = entry.get_file().get_basename()
+	act.path = entry
+	act._spec = read(act.path)
+	act._level = level
+	act._layout = layout
+	act._player = level.player
+	act._entities = entities
+	if act._spec.is_empty() or GameState.has_flag(StringName(str(act._spec.get("until", "")))):
+		act.free()
+		return null
+	level.add_child(act)
+	return act
 
 
 func _ready() -> void:
@@ -446,6 +452,20 @@ func _do(step: Dictionary, instant: bool) -> void:
 				create_tween().tween_property(npc, ^"modulate", Color(0.0, 0.0, 0.0, 0.0), time)
 				await _pause(time)
 			npc.hide()
+		"appear":
+			npc.show()
+			npc.modulate = Color(0.0, 0.0, 0.0, 0.0)
+			create_tween().tween_property(npc, ^"modulate", Color.WHITE, maxf(time, 0.01))
+		"door":
+			var at := _at(float(step["col"]))
+			var nearest: Portal = null
+			for portal: Portal in _level.find_children("*", "Portal", true, false):
+				if nearest == null or portal.global_position.distance_to(at) < nearest.global_position.distance_to(at):
+					nearest = portal
+			if nearest != null and bool(step["open"]):
+				nearest.open_door(instant)
+			elif nearest != null:
+				nearest.close_door(instant)
 		"seen":
 			_mark_seen()
 		"put":

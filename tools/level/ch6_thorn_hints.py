@@ -15,7 +15,7 @@ OBJECTS = (
     ("⚓", CONSOLE, "播放台", "recording_booth", CONSOLE_COL, 19,
      ("看看播放台", "Look at the console", "放送卓を見る")),
     ("♜", CONSOLE_PLACE, "播放台", "recording_booth", CONSOLE_COL + 1, 19,
-     ("把點歌單夾上去", "Clip on the request slip", "リクエスト票を挟む")),
+     ("把點歌單排進去", "Add the request slip", "リクエスト票を加える")),
 )
 STATES = {
     RIGGER: dict(speaker="yard_rigger", rig="night_worker", kind=0, facing=-1, loop="yawn", spawn_unless_flag=ROOF_DONE),

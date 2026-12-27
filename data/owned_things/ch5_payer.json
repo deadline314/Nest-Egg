@@ -1,0 +1,17 @@
+{
+ "_doc": "第五章的帳本（NE-614）：老K說完備份的事以後，凜自己在帳本上補一行，把一路空著的「付錢的人」寫上去。寫過以後，第六章的老K會問這個老K是誰。",
+ "book": {"level": "ch5_pawnshop", "stand": [864, 920]},
+ "ledger": {
+  "today": {"zh": "最近", "ja": "最近", "en": "Lately"},
+  "payer": {"zh": "付錢的人", "ja": "払った人", "en": "Paid by"},
+  "back": {"zh": "把我叫回來　每一次都是", "ja": "私を呼び戻した分　毎回", "en": "Calling me back. Every single time."},
+  "back_payer": {"zh": "老K", "ja": "老K", "en": "Old K"},
+  "wages": {"zh": "載我回來的工錢 800　這一次", "ja": "私を運んだ賃金 800　今回の分", "en": "Wages for carrying me home, 800. This time."},
+  "wages_payer": {"zh": "我", "ja": "私", "en": "Me"}
+ },
+ "prompts": {
+  "book": {"zh": "{interact} 翻帳本", "ja": "{interact} 帳簿を開く", "en": "{interact} Open the ledger"},
+  "fill": {"zh": "{ui_accept} 按住寫上去", "ja": "{ui_accept} 押しながら書く", "en": "{ui_accept} Hold to write"},
+  "browse": {"zh": "{ui_left}/{ui_right} 看旁邊　{ui_accept} 闔上帳本", "ja": "{ui_left}/{ui_right} 横を見る　{ui_accept} 帳簿を閉じる", "en": "{ui_left}/{ui_right} Look along the counter   {ui_accept} Close the book"}
+ }
+}

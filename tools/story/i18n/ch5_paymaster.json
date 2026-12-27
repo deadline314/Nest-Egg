@@ -962,5 +962,9 @@
  "單子上寫的日期不是今天。那他今天來做什麼？": {
   "ja": "伝票の日付、今日じゃない。じゃあ、今日は何しに来たんだ？",
   "en": "The slip isn't for today. So what was he here for?"
+ },
+ "付錢的人這一格，他每一行都空著。這一行我來寫。": {
+  "ja": "払った人の欄、どの行も空けたままだ。この行は、私が書く。",
+  "en": "He left \"Paid by\" blank on every line. I'll fill this one in."
  }
 }

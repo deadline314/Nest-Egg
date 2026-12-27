@@ -3,6 +3,7 @@
  "leaves": 24,
  "cabinet": {"level": "ch6_recording_booth", "stand": [212, 262], "at": [241.75, 278]},
  "console": {"at": [317, 292]},
+ "tape": {"at": [427.6, 262.8]},
  "book": {"level": "ch6_pawnshop", "stand": [882, 920], "from": "ch6_counter_care_done"},
  "plaza": {"level": "ch6_harbor_plaza"},
  "form": {

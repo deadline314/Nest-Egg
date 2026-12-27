@@ -1,0 +1,203 @@
+{
+ "_說明": "當舖（NE-614 第六章）：老賈抱著便當盒來，把老K的名字也寫進蓋子裡。",
+ "flag": "ch6_act_visit_janus",
+ "zone": [
+  50,
+  70
+ ],
+ "row": 19,
+ "leave": 34,
+ "cast": {
+  "janus": {
+   "npc": "res://data/npcs/ch6_visitor_janus.tres",
+   "col": 74.4
+  }
+ },
+ "props": {
+  "box": {
+   "texture": "res://art/environment/scene_props/clinic/clinic__lunchbox.png",
+   "scale": 0.125,
+   "grip": [
+    32,
+    38
+   ]
+  }
+ },
+ "before": [
+  {
+   "do": "reach",
+   "who": "janus",
+   "hand": "front",
+   "space": "chest",
+   "at": [
+    9,
+    5
+   ],
+   "angle": 0.2,
+   "time": 0.4
+  },
+  {
+   "do": "reach",
+   "who": "janus",
+   "hand": "back",
+   "space": "chest",
+   "at": [
+    7,
+    5
+   ],
+   "angle": 0.2,
+   "time": 0.4
+  },
+  {
+   "do": "take",
+   "prop": "box",
+   "who": "janus",
+   "hand": "front",
+   "offset": [
+    3,
+    0
+   ]
+  },
+  {
+   "do": "leave",
+   "who": "janus"
+  }
+ ],
+ "steps": [
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "door",
+   "col": 74.4,
+   "open": true
+  },
+  {
+   "do": "wait",
+   "seconds": 0.35
+  },
+  {
+   "do": "appear",
+   "who": "janus",
+   "time": 0.4
+  },
+  {
+   "do": "walk",
+   "who": "janus",
+   "col": 71.0,
+   "speed": 40
+  },
+  {
+   "do": "door",
+   "col": 74.4,
+   "open": false
+  },
+  {
+   "do": "walk",
+   "who": "janus",
+   "col": 62.6,
+   "speed": 40
+  },
+  {
+   "do": "say",
+   "scene": "ch6_b_visit_janus_a"
+  },
+  {
+   "do": "reach",
+   "who": "janus",
+   "hand": "front",
+   "space": "chest",
+   "at": [
+    11,
+    3
+   ],
+   "angle": 0.1,
+   "time": 0.5
+  },
+  {
+   "do": "reach",
+   "who": "janus",
+   "hand": "back",
+   "space": "chest",
+   "at": [
+    9,
+    3
+   ],
+   "angle": 0.1,
+   "time": 0.5
+  },
+  {
+   "do": "say",
+   "scene": "ch6_b_visit_janus_b"
+  },
+  {
+   "do": "reach",
+   "who": "janus",
+   "hand": "front",
+   "space": "chest",
+   "at": [
+    9,
+    5
+   ],
+   "angle": 0.2,
+   "time": 0.5
+  },
+  {
+   "do": "reach",
+   "who": "janus",
+   "hand": "back",
+   "space": "chest",
+   "at": [
+    7,
+    5
+   ],
+   "angle": 0.2,
+   "time": 0.5
+  },
+  {
+   "do": "gesture",
+   "who": "janus",
+   "gesture": "nod"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "walk",
+   "who": "janus",
+   "col": 72.2,
+   "speed": 40
+  },
+  {
+   "do": "door",
+   "col": 74.4,
+   "open": true
+  },
+  {
+   "do": "wait",
+   "seconds": 0.3
+  },
+  {
+   "do": "walk",
+   "who": "janus",
+   "col": 74.4,
+   "speed": 40
+  },
+  {
+   "do": "leave",
+   "who": "janus",
+   "time": 0.4
+  },
+  {
+   "do": "door",
+   "col": 74.4,
+   "open": false
+  },
+  {
+   "do": "hide",
+   "prop": "box"
+  }
+ ]
+}

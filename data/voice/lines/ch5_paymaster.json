@@ -197,6 +197,9 @@
   "ch5_t_redemption_chair_first": [
    ["ch5_t_redemption_chair_first_01","那張椅子我還沒有看完。","あの椅子、まだちゃんと見てない。","I'm not done looking at that chair.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
+  "ch5_t_ledger_fill": [
+   ["ch5_t_ledger_fill_01","付錢的人這一格，他每一行都空著。這一行我來寫。","払った人の欄、どの行も空けたままだ。この行は、私が書く。","He left \"Paid by\" blank on every line. I'll fill this one in.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
   "ch5_t_ye_offer_with_ahan": [
    ["ch5_t_ye_offer_with_ahan_01","我們願意付妳四十八萬信用點。妳之後照常工作，帳本的事就不要再查了。","四十八万クレジットをお支払いします。お仕事は今までどおり続けてください。帳簿のことは、もう調べないでください。","We're prepared to pay you 480,000 credits. You can keep working as you have been. Just stop looking into the ledger.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch5_t_ye_offer_with_ahan_02","剛好可以買一間晴岸的房子。妳們連我想買房子都去查了。","ちょうど晴岸の部屋が買える。私が家を買いたいことまで調べたんだ。","That's exactly enough for a place on the Far Shore. You even looked into that.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],

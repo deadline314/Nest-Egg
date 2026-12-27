@@ -444,6 +444,8 @@ func _build_entry() -> void:
 	LunchboxLoop.attach(self)
 	WardListLoop.attach(self)
 	SongBookLoop.attach(self)
+	PayerLedger.attach(self)
+	LedgerVisitors.attach(self, _layout, _entities)
 	OpeningErrand.attach(self)
 	HomeMeal.attach(self)
 	StreetAct.attach(self, _layout, _entities)

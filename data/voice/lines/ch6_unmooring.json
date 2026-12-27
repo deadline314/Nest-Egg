@@ -419,6 +419,52 @@
    ["ch6_b_song_friday_01","禮拜五晚上九點，守衛室點的《借傘謠》。","金曜、夜九時。守衛室からのリクエストで『傘貸しうた』。","Friday, nine p.m. \"The Umbrella Song,\" for the security office.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch6_b_song_friday_02","他說要給媽媽聽。","お母さんに聴かせたいそうです。","He says it's for his mother.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
+  "ch6_t_ledger_payer": [
+   ["ch6_t_ledger_payer_01","這邊寫付錢的人是老K，老K是誰啊？","ここに、払ったのは老Kって書いてある。老Kって誰だ？","It says here Old K paid. Who's Old K?",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch6_t_ledger_payer_02","就是你啊。","おじいさんのことだよ。","That's you.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_t_ledger_payer_03","我哪有那麼多錢可以付……","俺に、そんな金があるもんか……","Where would I get that kind of money...",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"trailing"}]
+  ],
+  "ch6_b_visit_flyer_a": [
+   ["ch6_b_visit_flyer_a_01","老闆，這台的天線上次是你接的，我來跟你說謝謝。","ご主人、この前アンテナを直してくれたでしょう。お礼を言いに来たんです。","You fixed the antenna on this for me. I came by to say thank you.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_b_visit_flyer_a_02","紅色這台喔，帳本上有寫，我沒有收妳錢。","この赤いのか。帳簿にあったな。お代はもらってないって。","The red one? It's in the ledger. I didn't charge you for it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_b_visit_flyer_b": [
+   ["ch6_b_visit_flyer_b_01","對啊。我兒子每天都拿它考他爸爸，最近都有答對了。","そうなんです。息子が毎日これで父親に問題を出してて、最近は全部当たるんですよ。","That's right. My son quizzes his dad with it every day, and lately he gets them all right.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_b_visit_flyer_b_02","那就要出難一點的題目啊。","それなら、もっと難しい問題にしないとな。","Then he needs harder questions.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_b_visit_flyer_b_03","他就是這樣講的，害他爸爸這幾天都睡不好。","息子も同じことを言うんです。おかげで父親はここ何日か寝不足で。","That's what he said, too. His dad's been losing sleep over it.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_b_visit_banyan_a": [
+   ["ch6_b_visit_banyan_a_01","老K，你還記得我嗎？我是在市集賣茶的。","老K、わしを覚えとるか？　市場で茶を売っとる者だ。","Old K, do you remember me? I sell tea at the market.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_b_visit_banyan_a_02","賣茶的喔，那你今天要當什麼？","お茶屋さんか。で、今日は何を質に入れるんだ？","The tea seller, huh? So what are you pawning today?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
+  ],
+  "ch6_b_visit_banyan_b": [
+   ["ch6_b_visit_banyan_b_01","沒有要當啦。你看，這張是你們家凜幫我拿回來的。","質入れじゃないよ。ほら、これはお宅の凛が取り返してくれたんだ。","I'm not pawning anything. Look, your Rin got this back for me.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_b_visit_banyan_b_02","上面寫一個清，那你就沒有欠我錢了啊。","「清」って書いてあるな。じゃあ、もう俺に借りはないわけだ。","It's marked \"paid.\" So you don't owe me anything.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_b_visit_banyan_c": [
+   ["ch6_b_visit_banyan_c_01","我本來就沒有欠你，我是來找你喝茶的。","もともと借りはないよ。一緒に茶を飲もうと思って来たんだ。","I never owed you anything. I came to have tea with you.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_b_visit_banyan_c_02","可是我現在站不太起來欸。","でも、今はうまく立てないんだよ。","But I can't really stand up right now.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_b_visit_banyan_c_03","沒關係，我明天泡好再拿過來給你。","かまわんよ。明日、淹れたのを持ってくるから。","That's all right. I'll make some tomorrow and bring it over.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_b_visit_janus_a": [
+   ["ch6_b_visit_janus_a_01","不好意思，請問這裡是當舖嗎？","すみません、こちらは質屋さんでしょうか？","Excuse me, is this the pawnshop?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch6_b_visit_janus_a_02","好像是喔。你要當那個便當盒嗎？","そうらしいな。その弁当箱を質に入れるのか？","I think it is. Are you pawning that lunch box?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
+  ],
+  "ch6_b_visit_janus_b": [
+   ["ch6_b_visit_janus_b_01","這個不當，裡面寫的都是我要記住的人。","これは質には入れません。中に、覚えておきたい人の名前が書いてあるんです。","No, not this. It has the names of everyone I want to remember.",{"emotion":"sad","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_b_visit_janus_b_02","我也有一本欸，就放在上面那個櫃台上。","俺も一冊持ってるぞ。その上の、カウンターに置いてある。","I've got a book like that, too. It's up there on the counter.",{"emotion":"sad","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_b_visit_janus_b_03","那我把您的名字也寫上去。請問您怎麼稱呼？","では、お名前も書いておきますね。何とお呼びすればいいですか？","Then I'll add your name. What should I call you?",{"emotion":"sad","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch6_b_visit_janus_b_04","旁邊這個小朋友都叫我老K，你就寫老K吧。","隣のこの子は、俺を老Kって呼ぶんだ。老Kって書いといてくれ。","This kid here calls me Old K. Just write Old K.",{"emotion":"sad","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch6_b_visit_nurse_a": [
+   ["ch6_b_visit_nurse_a_01","您好，我是病房的護理員。這張單子我們都補寫好了。","こんばんは、病棟の看護助手です。この一覧、全部書き直せました。","Hello, I'm an aide from the ward. We've filled this list back in.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_b_visit_nurse_a_02","寫得很整齊欸。妳另外一隻手拿的是什麼？","きれいに書いてあるな。もう片方の手に持ってるのは何だ？","That's nice, neat writing. What's that in your other hand?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
+  ],
+  "ch6_b_visit_nurse_b": [
+   ["ch6_b_visit_nurse_b_01","是一位訪客的傘。她很久沒有來拿，病房又要清架子了。","面会に来ていた方の傘です。ずっと取りに見えなくて、病棟の傘立ても片づけることになって。","It's a visitor's umbrella. She hasn't come for it, and we have to clear the rack.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_b_visit_nurse_b_02","那就先放在我門口啊，她想到的話會自己來拿。","それなら、うちの入口に置いとけばいい。思い出したら、自分で取りに来るさ。","Leave it by my door, then. She'll come and get it when she remembers.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_b_visit_nurse_b_03","好，那我幫您記在單子上。","はい。では、一覧にそう書いておきます。","All right. I'll note that on the list.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
   "ch6_t_ledger_read": [
    ["ch6_t_ledger_read_01","這本是誰寫的啊？寫了好多東西喔。","これは誰が書いたんだ？　ずいぶん色々書いてあるな。","Who wrote all this? There's a lot of it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch6_t_ledger_read_02","都是你收的。","全部、おじいさんが預かったもの。","It's everything you took in.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],

@@ -19,6 +19,11 @@
  },
  "pawn_credits": 80,
  "cover": {"zh": "爸爸的。紅色不要按，會蓋掉。", "ja": "パパの。赤は押さないで。消えちゃうから。", "en": "DAD'S. DON'T PRESS RED. IT ERASES."},
+ "ledger": {
+  "return": {"zh": "錄音機一台　凜拿去還　天線接好，沒收錢", "ja": "ラジカセ一台　凛が返しに行った　アンテナ修理、代金なし", "en": "Cassette player ×1. Rin took it back. Antenna fixed, no charge."},
+  "pawn": {"zh": "錄音機一台　凜拿來的　給她 80，等人家來拿", "ja": "ラジカセ一台　凛が持ってきた　80渡した、持ち主待ち", "en": "Cassette player ×1, from Rin. Gave her 80. Held for its owner."},
+  "keep": {"zh": "錄音機一台　凜帶走了　天線還沒接", "ja": "ラジカセ一台　凛が持っていった　アンテナはまだ", "en": "Cassette player ×1. Rin took it with her. Antenna still broken."}
+ },
  "prompts": {
   "place": {"zh": "{interact} 給老K看錄音機", "ja": "{interact} 老Kにラジカセを見せる", "en": "{interact} Show Old K the cassette player"},
   "turn": {"zh": "{interact} 翻到背面", "ja": "{interact} 裏返す", "en": "{interact} Turn it over"},

@@ -12,18 +12,23 @@ const TAKEN := &"ch6_song_slip_taken"
 const RETURNED := &"ch6_song_slip_returned"
 const SONG := &"ch6_roof_song"
 const RELAYED := &"ali_call_relayed"
+const WRITTEN := &"ch6_t_song_console_written"
+const CLIPPING: Array[StringName] = [&"ch6_t_song_console_placed", WRITTEN]
+const SLIP_WIDE := 3.8
 const FORWARD := &"ch6_t_relay_ali_call"
 const ROOF_DONE := &"ch6_roof_resolved"
 const LEDGER := &"ch6_t_ledger_read"
+## 凜在第五章補過「付錢的人」，老K會看到自己的名字。
+const PAYER := &"ch6_t_ledger_payer"
 const PROP := &"recording_booth__request_book"
 const BOOK_ART := preload("res://art/environment/scene_props/recording_booth/recording_booth__request_book_lifted.png")
 const STAND_ART := "res://art/environment/scene_props/recording_booth/recording_booth__request_book_stand.png"
-const OLDER: Array[String] = [SlipLoop.PATH, LunchboxLoop.PATH, WardListLoop.PATH]
 
 var _spec: Dictionary
 var _level: Level
 var _screen: CounterScreen
 var _hands: HeavyCarry
+var _clipping: LunchboxHands
 ## 已經搬過來的簿子，平放在播放台的燈下。
 var _on_console: Sprite2D
 
@@ -77,7 +82,7 @@ static func check(spec: Variant) -> String:
 
 
 static func scene_ids() -> PackedStringArray:
-	return SongBookCounter.scene_ids() + PackedStringArray([LEDGER])
+	return SongBookCounter.scene_ids() + PackedStringArray([LEDGER, PAYER])
 
 
 static func flags() -> PackedStringArray:
@@ -95,21 +100,12 @@ static func ledger_key() -> String:
 	return "keep" if StoryItems.holds(ITEM) else "return"
 
 
-## 前面幾章寫過的那幾行，一章一行，沒做的不會出現。
-static func older_lines() -> PackedStringArray:
-	var keys: Array[String] = [SlipLoop.choice(), LunchboxLoop.ledger_key(), WardListLoop.ledger_key()]
-	var lines := PackedStringArray()
-	for i in OLDER.size():
-		var spec: Variant = JSON.parse_string(FileAccess.get_file_as_string(OLDER[i]))
-		if spec is Dictionary and spec["ledger"].get(keys[i]) is Dictionary:
-			lines.append(RecorderLoop.local(spec["ledger"][keys[i]]).format({"amount": int(spec.get("pawn_credits", spec.get("sell_credits", 0)))}))
-	return lines
-
-
 func _ready() -> void:
 	Story.scene_finished.connect(_on_scene_finished)
 	var here := String(_level.data.id)
 	if here == _spec["cabinet"]["level"]:
+		if GameState.has_flag(SONG):
+			_hang_slip.call_deferred()
 		_add_spot("cabinet", "look", _can_look, _pick_up)
 		if GameState.has_flag(TAKEN):
 			_lay_down.call_deferred()
@@ -200,25 +196,68 @@ func _on_decided(which: StringName) -> void:
 # ---------------------------------------------------------------------------
 
 func _can_read() -> bool:
-	return GameState.has_flag(StringName(str(_spec["book"]["from"]))) and (ledger_key() != "" or not older_lines().is_empty()) and _standing_at("book")
+	return GameState.has_flag(StringName(str(_spec["book"]["from"]))) and _standing_at("book") and not LedgerVisitors.talking(_level)
 
 
 func _read() -> void:
-	var ledger: Dictionary = _spec["ledger"]
 	var peek := LedgerPeek.new()
-	peek.heading = RecorderLoop.local(ledger["today"])
-	peek.payer = RecorderLoop.local(ledger["payer"])
-	peek.lines = older_lines()
-	if ledger_key() != "":
-		peek.lines.append(RecorderLoop.local(ledger[ledger_key()]))
-	peek.talk = LEDGER
+	PayerLedger.fill_in(peek, RecorderLoop.local(_spec["ledger"][ledger_key()]) if ledger_key() != "" else "")
+	peek.talks = [LEDGER]
+	if GameState.has_flag(PayerLedger.FILLED):
+		peek.talks.append(PAYER)
 	peek.configure(_spec, _level.player)
 	_screen = peek
 	add_child(peek)
 
 
+## 播放台：把單子夾到那三張後面；單子已經還給蘇的，先捏著一張空白的寫好再夾。
+func _clip_after(scene: StringName) -> void:
+	if not scene in CLIPPING or String(_level.data.id) != _spec["cabinet"]["level"] or is_instance_valid(_clipping):
+		return
+	if scene == WRITTEN:
+		var writing := _paper()
+		writing.writes = 3
+		writing.configure(_level.player)
+		writing.tree_exited.connect(_clip)
+		_clipping = writing
+		_level.add_child(writing)
+	else:
+		_clip()
+
+
+func _paper() -> LunchboxHands:
+	var hands := LunchboxHands.new()
+	hands.art = load(CounterScreen.ART + "request_slip.webp") as Texture2D
+	hands.wide = SLIP_WIDE
+	hands.sound = &"foley_paper"
+	hands.pinch = 4.0
+	hands.modulate = HeavyCarry.IN_ROOM
+	return hands
+
+
+func _clip() -> void:
+	if not is_inside_tree() or _level.player.is_dead():
+		return
+	var hands := _paper()
+	hands.configure(_level.player, _at("tape"))
+	hands.put_down.connect(_hang_slip)
+	_clipping = hands
+	_level.add_child.call_deferred(hands)
+
+
+func _hang_slip() -> void:
+	var slip := LunchboxHands.box_sprite(load(CounterScreen.ART + "request_slip.webp") as Texture2D, SLIP_WIDE)
+	slip.position = _at("tape")
+	slip.rotation = 0.2
+	slip.modulate = HeavyCarry.IN_ROOM
+	slip.z_as_relative = false
+	slip.z_index = WorldLayers.ENTITY_BEHIND - 1   # 夾在錄音機前面，手放開也看得到
+	_level.add_child(slip)
+
+
 ## 排好以後才把電話轉走：蘇的線斷了，歌掉出來，要去播放台補寫一張。
 func _on_scene_finished(scene: StringName) -> void:
+	_clip_after(scene)   # 說話時場景是停住的，說完手才動
 	if scene == FORWARD and GameState.has_flag(RETURNED) and GameState.has_flag(SONG):
 		GameState.set_flag(SONG, false)
 		Story.outcomes.refresh_derived()

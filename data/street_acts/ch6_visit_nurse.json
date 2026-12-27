@@ -1,0 +1,205 @@
+{
+ "_說明": "當舖（NE-614 第六章）：早班護理員拿著補好的清單，把沒有人來拿的那把傘寄放在當舖的傘架。",
+ "flag": "ch6_act_visit_nurse",
+ "zone": [
+  50,
+  70
+ ],
+ "row": 19,
+ "leave": 34,
+ "cast": {
+  "nurse": {
+   "npc": "res://data/npcs/ch6_visitor_nurse.tres",
+   "col": 74.4
+  }
+ },
+ "props": {
+  "list": {
+   "texture": "res://art/items/world/ward_list.png",
+   "scale": 0.115,
+   "grip": [
+    48,
+    78
+   ]
+  },
+  "umbrella": {
+   "texture": "res://art/environment/scene_props/ch2_medic_transport/ch2_medic_transport__closed_umbrella.png",
+   "scale": 0.088,
+   "grip": [
+    52,
+    50
+   ]
+  }
+ },
+ "before": [
+  {
+   "do": "reach",
+   "who": "nurse",
+   "hand": "front",
+   "space": "chest",
+   "at": [
+    9,
+    4
+   ],
+   "angle": 0.2,
+   "time": 0.4
+  },
+  {
+   "do": "take",
+   "prop": "list",
+   "who": "nurse",
+   "hand": "front"
+  },
+  {
+   "do": "carry",
+   "who": "nurse",
+   "hand": "back",
+   "load": 0.3
+  },
+  {
+   "do": "take",
+   "prop": "umbrella",
+   "who": "nurse",
+   "hand": "back"
+  },
+  {
+   "do": "leave",
+   "who": "nurse"
+  }
+ ],
+ "steps": [
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "door",
+   "col": 74.4,
+   "open": true
+  },
+  {
+   "do": "wait",
+   "seconds": 0.35
+  },
+  {
+   "do": "appear",
+   "who": "nurse",
+   "time": 0.4
+  },
+  {
+   "do": "walk",
+   "who": "nurse",
+   "col": 71.0,
+   "speed": 40
+  },
+  {
+   "do": "door",
+   "col": 74.4,
+   "open": false
+  },
+  {
+   "do": "walk",
+   "who": "nurse",
+   "col": 62.6,
+   "speed": 40
+  },
+  {
+   "do": "say",
+   "scene": "ch6_b_visit_nurse_a"
+  },
+  {
+   "do": "reach",
+   "who": "nurse",
+   "hand": "back",
+   "space": "chest",
+   "at": [
+    6,
+    8
+   ],
+   "angle": 0.1,
+   "time": 0.6
+  },
+  {
+   "do": "say",
+   "scene": "ch6_b_visit_nurse_b"
+  },
+  {
+   "do": "carry",
+   "who": "nurse",
+   "hand": "back",
+   "load": 0.3,
+   "time": 0.5
+  },
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "walk",
+   "who": "nurse",
+   "col": 68.2,
+   "speed": 40
+  },
+  {
+   "do": "reach",
+   "who": "nurse",
+   "hand": "back",
+   "at": [
+    12,
+    30
+   ],
+   "time": 0.5
+  },
+  {
+   "do": "put",
+   "prop": "umbrella",
+   "at": [
+    69.2,
+    28
+   ],
+   "time": 0.3,
+   "layer": -12
+  },
+  {
+   "do": "release",
+   "who": "nurse",
+   "hand": "back",
+   "time": 0.4
+  },
+  {
+   "do": "walk",
+   "who": "nurse",
+   "col": 72.2,
+   "speed": 40
+  },
+  {
+   "do": "door",
+   "col": 74.4,
+   "open": true
+  },
+  {
+   "do": "wait",
+   "seconds": 0.3
+  },
+  {
+   "do": "walk",
+   "who": "nurse",
+   "col": 74.4,
+   "speed": 40
+  },
+  {
+   "do": "leave",
+   "who": "nurse",
+   "time": 0.4
+  },
+  {
+   "do": "door",
+   "col": 74.4,
+   "open": false
+  },
+  {
+   "do": "hide",
+   "prop": "list"
+  }
+ ]
+}

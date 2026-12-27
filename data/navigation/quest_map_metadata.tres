@@ -6892,7 +6892,7 @@ digests = Dictionary[String, String]({
 "res://data/npcs/ch6_relay_signal.tres": "da4d121ebaa0b271fe7ed25ac4066850cebc10fc40d738fca3c38afad9291b40",
 "res://data/npcs/ch6_roof_latch.tres": "df85f052c3649d9c7bc241feaca8e3b358a0bdd0ac7c4b34e29ef59b9ef6616a",
 "res://data/npcs/ch6_song_console.tres": "345eda49cb76fbc6c79077c28c14a4a8b306d1c8b01e44db1dabded45e81e3d0",
-"res://data/npcs/ch6_song_console_place.tres": "45af71f5176d7f51d56fceefabbb97af407bcd4d505543b3f06b8843363772b8",
+"res://data/npcs/ch6_song_console_place.tres": "b8749519243012cc29c04e598ebf5ae90f7b6d408fdd92bd61281e98372eb8c0",
 "res://data/npcs/ch6_stair_boots.tres": "8cdca4f5fd26612d4003fadba372f072fe4e872f6f9416d6b250457936e7e4a2",
 "res://data/npcs/ch6_su_booth.tres": "ea0e7657c65c3dac698baf3f313cb3f92cf3985190af3851d9e180e4a6083443",
 "res://data/npcs/ch6_su_canopy.tres": "df0c50d9d28dad1cc24c955989421699cb9e5f08c7d4a078cdc7b2a88750d91a",

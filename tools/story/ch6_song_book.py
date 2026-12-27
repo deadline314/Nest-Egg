@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 from ch1_closure import all_of, flag, negate, set_flag
+from ch5_payer_line import FILLED
 from ch6_control_station_story import RELAYED
 from ch6_pawnshop_night import COUNTER_DONE
 
@@ -15,7 +16,8 @@ RETURNED = "ch6_song_slip_returned"     # 夾回去、還給蘇了
 SONG = "ch6_roof_song"                  # 歌排進節目了
 FRIDAY = "ch6_friday_song_ready"        # 推得：那天晚上過後，歌也排進去了
 FRIDAY_HEARD = "ch6_act_friday_song"
-FLAG_DEFAULTS = {"ch6_song_request_choice": "unset", TAKEN: False, RETURNED: False, SONG: False, FRIDAY_HEARD: False}
+FLAG_DEFAULTS = {"ch6_song_request_choice": "unset", TAKEN: False, RETURNED: False, SONG: False, FRIDAY_HEARD: False,
+                 **{f"ch6_act_visit_{who}": False for who in ("flyer", "banyan", "janus", "nurse")}}
 DERIVED = {FRIDAY: all_of(flag(COUNTER_DONE), flag(SONG))}
 
 
@@ -54,11 +56,47 @@ def install(source) -> None:
     source.add("ch6_b_song_friday", "6.11", (
         ("su", "禮拜五晚上九點，守衛室點的《借傘謠》。"),
         ("su", "他說要給媽媽聽。")), mode="bubbles")
+    # 凜在第五章補過「付錢的人」（game/level/payer_ledger.gd）：老K在帳本上看到自己的名字。
+    source.add("ch6_t_ledger_payer", "6.11", (
+        ("old_k", "這邊寫付錢的人是老K，老K是誰啊？"),
+        ("rin", "就是你啊。"),
+        ("old_k", "我哪有那麼多錢可以付……")), when=all_of(flag(COUNTER_DONE), flag(FILLED)), mode="animated")
+    visitors(source)
     source.add("ch6_t_ledger_read", "6.11", (
         ("old_k", "這本是誰寫的啊？寫了好多東西喔。"),
         ("rin", "都是你收的。"),
         ("old_k", "這個凜每一頁都有，她很常來喔？"),
         ("rin", "嗯，她每天都來……")), when=flag(COUNTER_DONE), mode="animated")
+
+
+def visitors(source) -> None:
+    """看過帳本以後，還過東西的人拿著那樣東西來找老K（game/level/ledger_visitors.gd）。"""
+    def say(ident, *lines):
+        source.add("ch6_b_visit_" + ident, "6.11", lines, mode="bubbles")
+
+    say("flyer_a", ("flyer", "老闆，這台的天線上次是你接的，我來跟你說謝謝。"),
+        ("old_k", "紅色這台喔，帳本上有寫，我沒有收妳錢。"))
+    say("flyer_b", ("flyer", "對啊。我兒子每天都拿它考他爸爸，最近都有答對了。"),
+        ("old_k", "那就要出難一點的題目啊。"),
+        ("flyer", "他就是這樣講的，害他爸爸這幾天都睡不好。"))
+    say("banyan_a", ("banyan", "老K，你還記得我嗎？我是在市集賣茶的。"),
+        ("old_k", "賣茶的喔，那你今天要當什麼？"))
+    say("banyan_b", ("banyan", "沒有要當啦。你看，這張是你們家凜幫我拿回來的。"),
+        ("old_k", "上面寫一個清，那你就沒有欠我錢了啊。"))
+    say("banyan_c", ("banyan", "我本來就沒有欠你，我是來找你喝茶的。"),
+        ("old_k", "可是我現在站不太起來欸。"),
+        ("banyan", "沒關係，我明天泡好再拿過來給你。"))
+    say("janus_a", ("janus", "不好意思，請問這裡是當舖嗎？"),
+        ("old_k", "好像是喔。你要當那個便當盒嗎？"))
+    say("janus_b", ("janus", "這個不當，裡面寫的都是我要記住的人。"),
+        ("old_k", "我也有一本欸，就放在上面那個櫃台上。"),
+        ("janus", "那我把您的名字也寫上去。請問您怎麼稱呼？"),
+        ("old_k", "旁邊這個小朋友都叫我老K，你就寫老K吧。"))
+    say("nurse_a", ("shift_nurse", "您好，我是病房的護理員。這張單子我們都補寫好了。"),
+        ("old_k", "寫得很整齊欸。妳另外一隻手拿的是什麼？"))
+    say("nurse_b", ("shift_nurse", "是一位訪客的傘。她很久沒有來拿，病房又要清架子了。"),
+        ("old_k", "那就先放在我門口啊，她想到的話會自己來拿。"),
+        ("shift_nurse", "好，那我幫您記在單子上。"))
 
 
 def written(source, dispatch, place, ident) -> None:

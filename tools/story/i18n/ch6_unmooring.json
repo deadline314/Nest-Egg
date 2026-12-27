@@ -1784,5 +1784,109 @@
  "先帶在身上": {
   "ja": "しばらく持っておく",
   "en": "Hold on to it for now"
+ },
+ "這邊寫付錢的人是老K，老K是誰啊？": {
+  "ja": "ここに、払ったのは老Kって書いてある。老Kって誰だ？",
+  "en": "It says here Old K paid. Who's Old K?"
+ },
+ "就是你啊。": {
+  "ja": "おじいさんのことだよ。",
+  "en": "That's you."
+ },
+ "我哪有那麼多錢可以付……": {
+  "ja": "俺に、そんな金があるもんか……",
+  "en": "Where would I get that kind of money..."
+ },
+ "老闆，這台的天線上次是你接的，我來跟你說謝謝。": {
+  "ja": "ご主人、この前アンテナを直してくれたでしょう。お礼を言いに来たんです。",
+  "en": "You fixed the antenna on this for me. I came by to say thank you."
+ },
+ "紅色這台喔，帳本上有寫，我沒有收妳錢。": {
+  "ja": "この赤いのか。帳簿にあったな。お代はもらってないって。",
+  "en": "The red one? It's in the ledger. I didn't charge you for it."
+ },
+ "對啊。我兒子每天都拿它考他爸爸，最近都有答對了。": {
+  "ja": "そうなんです。息子が毎日これで父親に問題を出してて、最近は全部当たるんですよ。",
+  "en": "That's right. My son quizzes his dad with it every day, and lately he gets them all right."
+ },
+ "那就要出難一點的題目啊。": {
+  "ja": "それなら、もっと難しい問題にしないとな。",
+  "en": "Then he needs harder questions."
+ },
+ "他就是這樣講的，害他爸爸這幾天都睡不好。": {
+  "ja": "息子も同じことを言うんです。おかげで父親はここ何日か寝不足で。",
+  "en": "That's what he said, too. His dad's been losing sleep over it."
+ },
+ "老K，你還記得我嗎？我是在市集賣茶的。": {
+  "ja": "老K、わしを覚えとるか？　市場で茶を売っとる者だ。",
+  "en": "Old K, do you remember me? I sell tea at the market."
+ },
+ "賣茶的喔，那你今天要當什麼？": {
+  "ja": "お茶屋さんか。で、今日は何を質に入れるんだ？",
+  "en": "The tea seller, huh? So what are you pawning today?"
+ },
+ "沒有要當啦。你看，這張是你們家凜幫我拿回來的。": {
+  "ja": "質入れじゃないよ。ほら、これはお宅の凛が取り返してくれたんだ。",
+  "en": "I'm not pawning anything. Look, your Rin got this back for me."
+ },
+ "上面寫一個清，那你就沒有欠我錢了啊。": {
+  "ja": "「清」って書いてあるな。じゃあ、もう俺に借りはないわけだ。",
+  "en": "It's marked \"paid.\" So you don't owe me anything."
+ },
+ "我本來就沒有欠你，我是來找你喝茶的。": {
+  "ja": "もともと借りはないよ。一緒に茶を飲もうと思って来たんだ。",
+  "en": "I never owed you anything. I came to have tea with you."
+ },
+ "可是我現在站不太起來欸。": {
+  "ja": "でも、今はうまく立てないんだよ。",
+  "en": "But I can't really stand up right now."
+ },
+ "沒關係，我明天泡好再拿過來給你。": {
+  "ja": "かまわんよ。明日、淹れたのを持ってくるから。",
+  "en": "That's all right. I'll make some tomorrow and bring it over."
+ },
+ "不好意思，請問這裡是當舖嗎？": {
+  "ja": "すみません、こちらは質屋さんでしょうか？",
+  "en": "Excuse me, is this the pawnshop?"
+ },
+ "好像是喔。你要當那個便當盒嗎？": {
+  "ja": "そうらしいな。その弁当箱を質に入れるのか？",
+  "en": "I think it is. Are you pawning that lunch box?"
+ },
+ "這個不當，裡面寫的都是我要記住的人。": {
+  "ja": "これは質には入れません。中に、覚えておきたい人の名前が書いてあるんです。",
+  "en": "No, not this. It has the names of everyone I want to remember."
+ },
+ "我也有一本欸，就放在上面那個櫃台上。": {
+  "ja": "俺も一冊持ってるぞ。その上の、カウンターに置いてある。",
+  "en": "I've got a book like that, too. It's up there on the counter."
+ },
+ "那我把您的名字也寫上去。請問您怎麼稱呼？": {
+  "ja": "では、お名前も書いておきますね。何とお呼びすればいいですか？",
+  "en": "Then I'll add your name. What should I call you?"
+ },
+ "旁邊這個小朋友都叫我老K，你就寫老K吧。": {
+  "ja": "隣のこの子は、俺を老Kって呼ぶんだ。老Kって書いといてくれ。",
+  "en": "This kid here calls me Old K. Just write Old K."
+ },
+ "您好，我是病房的護理員。這張單子我們都補寫好了。": {
+  "ja": "こんばんは、病棟の看護助手です。この一覧、全部書き直せました。",
+  "en": "Hello, I'm an aide from the ward. We've filled this list back in."
+ },
+ "寫得很整齊欸。妳另外一隻手拿的是什麼？": {
+  "ja": "きれいに書いてあるな。もう片方の手に持ってるのは何だ？",
+  "en": "That's nice, neat writing. What's that in your other hand?"
+ },
+ "是一位訪客的傘。她很久沒有來拿，病房又要清架子了。": {
+  "ja": "面会に来ていた方の傘です。ずっと取りに見えなくて、病棟の傘立ても片づけることになって。",
+  "en": "It's a visitor's umbrella. She hasn't come for it, and we have to clear the rack."
+ },
+ "那就先放在我門口啊，她想到的話會自己來拿。": {
+  "ja": "それなら、うちの入口に置いとけばいい。思い出したら、自分で取りに来るさ。",
+  "en": "Leave it by my door, then. She'll come and get it when she remembers."
+ },
+ "好，那我幫您記在單子上。": {
+  "ja": "はい。では、一覧にそう書いておきます。",
+  "en": "All right. I'll note that on the list."
  }
 }

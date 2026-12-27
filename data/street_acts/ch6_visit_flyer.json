@@ -1,0 +1,160 @@
+{
+ "_說明": "當舖（NE-614 第六章）：發傳單的媽媽提著紅色錄音機來跟老K道謝。",
+ "flag": "ch6_act_visit_flyer",
+ "zone": [
+  50,
+  70
+ ],
+ "row": 19,
+ "leave": 34,
+ "cast": {
+  "flyer": {
+   "npc": "res://data/npcs/ch6_visitor_flyer.tres",
+   "col": 74.4
+  }
+ },
+ "props": {
+  "recorder": {
+   "texture": "res://art/props/recorder/front.png",
+   "scale": 0.0195,
+   "grip": [
+    461,
+    -50
+   ]
+  }
+ },
+ "before": [
+  {
+   "do": "carry",
+   "who": "flyer",
+   "hand": "front",
+   "load": 0.3
+  },
+  {
+   "do": "take",
+   "prop": "recorder",
+   "who": "flyer",
+   "hand": "front"
+  },
+  {
+   "do": "leave",
+   "who": "flyer"
+  }
+ ],
+ "steps": [
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "door",
+   "col": 74.4,
+   "open": true
+  },
+  {
+   "do": "wait",
+   "seconds": 0.35
+  },
+  {
+   "do": "appear",
+   "who": "flyer",
+   "time": 0.4
+  },
+  {
+   "do": "walk",
+   "who": "flyer",
+   "col": 71.0,
+   "speed": 40
+  },
+  {
+   "do": "door",
+   "col": 74.4,
+   "open": false
+  },
+  {
+   "do": "walk",
+   "who": "flyer",
+   "col": 62.6,
+   "speed": 40
+  },
+  {
+   "do": "wait",
+   "seconds": 0.3
+  },
+  {
+   "do": "reach",
+   "who": "flyer",
+   "hand": "front",
+   "space": "chest",
+   "at": [
+    10,
+    2
+   ],
+   "angle": 0.1,
+   "time": 0.6
+  },
+  {
+   "do": "wait",
+   "seconds": 0.3
+  },
+  {
+   "do": "say",
+   "scene": "ch6_b_visit_flyer_a"
+  },
+  {
+   "do": "carry",
+   "who": "flyer",
+   "hand": "front",
+   "load": 0.3,
+   "time": 0.6
+  },
+  {
+   "do": "say",
+   "scene": "ch6_b_visit_flyer_b"
+  },
+  {
+   "do": "gesture",
+   "who": "flyer",
+   "gesture": "greet"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "walk",
+   "who": "flyer",
+   "col": 72.2,
+   "speed": 40
+  },
+  {
+   "do": "door",
+   "col": 74.4,
+   "open": true
+  },
+  {
+   "do": "wait",
+   "seconds": 0.3
+  },
+  {
+   "do": "walk",
+   "who": "flyer",
+   "col": 74.4,
+   "speed": 40
+  },
+  {
+   "do": "leave",
+   "who": "flyer",
+   "time": 0.4
+  },
+  {
+   "do": "door",
+   "col": 74.4,
+   "open": false
+  },
+  {
+   "do": "hide",
+   "prop": "recorder"
+  }
+ ]
+}

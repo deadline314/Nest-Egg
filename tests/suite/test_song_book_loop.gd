@@ -15,6 +15,9 @@ func run() -> void:
 	await _test_choices()
 	await _test_shop()
 	await _test_friday()
+	await _test_payer()
+	await _test_visitors()
+	await _test_written_again()
 	GameState.start_new_run(GameState.difficulties[1])
 
 
@@ -114,13 +117,13 @@ func _test_flipping() -> void:
 func _test_ledger_lines() -> void:
 	var font := Typography.font(LedgerBook.HAND_FONT_ROLE)
 	var tight := PackedStringArray()
-	for path: String in SongBookLoop.OLDER + [SongBookLoop.PATH]:
+	for path: String in [RecorderLoop.PATH, SlipLoop.PATH, LunchboxLoop.PATH, WardListLoop.PATH, PayerLedger.PATH, SongBookLoop.PATH]:
 		var spec: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
 		for key: String in spec["ledger"]:
-			if key in ["today", "payer"] or not spec["ledger"][key] is Dictionary:
+			if key in ["today", "payer"] or key.ends_with("_payer") or not spec["ledger"][key] is Dictionary:
 				continue
 			for tongue: String in ["zh", "ja", "en"]:
-				var payer := font.get_string_size(str(spec["ledger"]["payer"][tongue]), HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FS_BODY).x
+				var payer := font.get_string_size(str(_spec()["ledger"]["payer"][tongue]), HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FS_BODY).x
 				var room := (LedgerBook.PAGE.y - LedgerBook.PAGE.x) * LedgerBook.WIDE / LedgerBook.ART.get_width() - payer - 12.0
 				var rows := LedgerBook.fold(font, str(spec["ledger"][key][tongue]).format({"amount": 120}), 9)
 				for i in rows.size():
@@ -197,7 +200,7 @@ func _test_shop() -> void:
 	GameState.set_flag(from, true)
 	check(_loop(level)._can_read(), "then she can open it with him")
 	GameState.set_flag(SlipLoop.CHOICE, "keep")
-	check(SongBookLoop.older_lines().size() >= 1, "the earlier chapters' lines are in it too")
+	check(PayerLedger.older_lines().size() >= 1, "the earlier chapters' lines are in it too")
 	await end_level(level)
 
 
@@ -208,3 +211,126 @@ func _test_friday() -> void:
 	Story.outcomes.refresh_derived()
 	check(GameState.has_flag(&"ch6_friday_song_ready"), "the song plays on Friday once it is lined up")
 	await end_level(level)
+
+
+## 第五章：老K說完備份的事以後才能補那一行；按住才寫，放開就停；第六章翻得到，字也留著。
+func _test_payer() -> void:
+	var level := await _open("res://data/levels/ch5_pawnshop.tres", {SlipLoop.CHOICE: "return"})
+	var ledger := level.get_node_or_null("PayerLedger") as PayerLedger
+	var stand: Array = ledger._spec["book"]["stand"]
+	level.player.global_position.x = (float(stand[0]) + float(stand[1])) * 0.5
+	await physics_frames(20)
+	check(not ledger.can_open(), "she cannot write it before she knows who paid")
+	GameState.set_flag(PayerLedger.SINCE, true)
+	check(ledger.can_open(), "after Old K tells her, the ledger can be opened")
+	Story._seen[PayerLedger.TALK] = true
+	var peek := ledger.open()
+	check(peek.payers[-1] != "" and peek._book.paid == 0.0, "the last line waits with its payer empty")
+	for i in 1800:
+		await frames(1)
+		if peek._legend.template != "":
+			break
+	await frames(20)
+	check(peek._book.written == 1.0 and peek._book.paid == 0.0, "her pen stops at the empty cell until she presses")
+	Input.action_press(&"ui_accept")
+	await frames(12)
+	Input.action_release(&"ui_accept")
+	await frames(1)
+	var half := peek._book.paid
+	await frames(12)
+	check(half > 0.0 and half < 1.0 and peek._book.paid == half, "it writes only while held (%.2f)" % half)
+	Input.action_press(&"ui_accept")
+	for i in 600:
+		await frames(1)
+		if peek._book.paid >= 1.0:
+			break
+	await frames(4)
+	Input.action_release(&"ui_accept")
+	for i in 300:
+		await frames(1)
+		if peek._legend.template != "":
+			break
+	check(is_instance_valid(peek), "letting go after the last stroke does not close the book")
+	Input.action_press(&"ui_accept")
+	await frames(2)
+	Input.action_release(&"ui_accept")
+	for i in 200:
+		await frames(1)
+		if not is_instance_valid(peek):
+			break
+	check(GameState.has_flag(PayerLedger.FILLED) and not ledger.can_open(), "it is written once and stays")
+	await end_level(level)
+	var later := LedgerPeek.new()
+	GameState.set_flag(PayerLedger.WAGES, true)
+	PayerLedger.fill_in(later, "x")
+	check(later.lines.size() == 4 and later.payers[0] == "" and later.payers[1] != "" and later.payers[2] != "" and later.payers[3] == "" and later.hers == 1,
+			"chapter six shows both paid lines in her hand: %s / %s" % [later.lines, later.payers])
+	later.free()
+
+
+## 看過帳本才有人來；只來還過東西的人，一次一位，凜走開再回來才換下一位；護理員的傘留在傘架。
+func _test_visitors() -> void:
+	var level := await _open(SHOP, {&"ch6_counter_care_done": true, &"ch6_unmooring_card_seen": true, SlipLoop.RETURNED: true, LunchboxLoop.RETURNED: true, WardListLoop.RETURNED: true})
+	var visitors := level.get_node_or_null("LedgerVisitors") as LedgerVisitors
+	level.player.global_position.x = 56.0 * 16.0
+	await physics_frames(10)
+	check(visitors._guest == null, "nobody comes before the ledger has been read")
+	Story._seen[SongBookLoop.LEDGER] = true
+	var told := Story.auto_skip
+	Story.auto_skip = true
+	await physics_frames(3)
+	check(LedgerVisitors.talking(level) and not _loop(level)._can_read(), "the counter's prompt is put away while a visitor talks")
+	check(visitors._guest._cast["banyan"].has_meta(MapBubbles.LISTENED) and level._bubble_anchor("old_k").has_meta(MapBubbles.LISTENED), "their words are as clear as words said to her")
+	for who: String in ["banyan", "janus", "nurse"]:
+		for i in 3600:
+			await physics_frames(1)
+			if visitors._guest != null and visitors._guest.done and visitors._guest.path.contains(who):
+				break
+		var guest := visitors._guest
+		check(guest != null and guest.done and guest.path.contains(who), "%s comes in, talks and leaves" % who)
+		check(guest.misses.is_empty(), "every reach lands: %s" % ", ".join(guest.misses))
+		check(not guest._cast[who].visible, "%s is gone afterwards" % who)
+		check(not LedgerVisitors.talking(level), "and the counter can be used again")
+		await physics_frames(30)
+		check(visitors._guest == guest, "the next one waits while she is still at the counter")
+		if who == "nurse":
+			check(guest._props["umbrella"].visible and not guest._props["list"].visible, "the umbrella stays in the stand, the list goes with her")
+		level.player.global_position.x = 95.0 * 16.0
+		await physics_frames(4)
+		level.player.global_position.x = 56.0 * 16.0
+	check(LedgerVisitors.waiting() == "", "those whose things were never given back do not come")
+	Story.auto_skip = told
+	await end_level(level)
+
+
+## 單子已經還給蘇、線又斷了：在播放台寫一張再夾上去，手真的搆到夾子那裡，夾好以後看得到。
+func _test_written_again() -> void:
+	var level := await _open(BOOTH, {SongBookLoop.TAKEN: true, SongBookLoop.CHOICE: "return", SongBookLoop.RETURNED: true, SongBookLoop.RELAYED: true})
+	var loop := _loop(level)
+	level.player.global_position.x = 432.0
+	await physics_frames(20)
+	var before := level.get_child_count()
+	loop._clip_after(SongBookLoop.WRITTEN)
+	var writing := loop._clipping
+	check(writing != null and writing.writes > 0, "she writes the slip first")
+	await physics_frames(2)
+	check(not is_nan(level.player.cart_drive), "nothing nearby asks for the key while she writes")
+	var nearest := INF
+	var hung := [false]
+	for i in 600:
+		await physics_frames(1)
+		var hands := loop._clipping
+		if is_instance_valid(hands) and hands != writing and hands.is_inside_tree():
+			if not hands.put_down.is_connected(_hung.bind(hung)):
+				hands.put_down.connect(_hung.bind(hung))
+			nearest = minf(nearest, hands._box.global_position.distance_to(loop._at("tape")))
+		elif hung[0]:
+			break
+	check(hung[0] and nearest < 1.5, "her hand reaches the clip on the tape machine (%.1f px, standing at %.0f)" % [nearest, level.player.global_position.x])
+	check(level.get_child_count() == before + 1, "and the slip stays there")
+	check((level.get_child(-1) as Node2D).z_index > WorldLayers.PROPS, "in front of the machine, where it can be seen")
+	await end_level(level)
+
+
+func _hung(hung: Array) -> void:
+	hung[0] = true

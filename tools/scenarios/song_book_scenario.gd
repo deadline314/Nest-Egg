@@ -1,7 +1,8 @@
 class_name SongBookScenario
 extends ScenarioBase
 ## 第六章的點歌簿（NE-614）：從檔案櫃抱到燈下、翻到最後一頁、夾回去或帶著；當舖的帳本；禮拜五的廣場。
-## --only=booth,book,friday 只跑這幾段；--choice=return|keep；--cut 蘇的線已經斷了；--pad 用真的手把 A 鈕按住。
+## 還過東西的人來找老K；第五章補上付錢的人。
+## --only=booth,written,book,friday,visit,payer 只跑這幾段；--guest=flyer|banyan|janus|nurse；--choice=return|keep；--cut 蘇的線已經斷了；--pad 用真的手把 A 鈕按住。
 
 var _want := "return"
 var _pad := "--pad" in OS.get_cmdline_user_args()
@@ -19,18 +20,67 @@ func run() -> void:
 		await _tap(&"interact")
 		await _carry()
 		await _flip()
+	if await _at("written", "ch6_recording_booth", 27.0, {SongBookLoop.TAKEN: true, SongBookLoop.CHOICE: "return", SongBookLoop.RETURNED: true, SongBookLoop.RELAYED: true}):
+		await _tap(&"interact")
+		for i in 12:
+			await wait(0.6)
+			await capture("written_%02d" % i)
+			if i == 2:
+				await _tap(&"ui_accept")
+				await _tap(&"ui_accept")
 	if await _at("book", "ch6_pawnshop", 56.2, {&"ch6_bath_stool_set": true, &"ch6_bath_clothes_set": true, &"ch6_bath_care_done": true, &"ch6_counter_care_done": true, &"ch6_unmooring_card_seen": true, SongBookLoop.TAKEN: true, SongBookLoop.CHOICE: _want, SlipLoop.CHOICE: "return",
-			LunchboxLoop.CHOICE: "return", WardListLoop.CHOICE: "return", WardListLoop.RETURNED: true}):
+			RecorderLoop.RETURNED: true, PayerLedger.FILLED: true, PayerLedger.WAGES: true, LunchboxLoop.CHOICE: "return", WardListLoop.CHOICE: "return", WardListLoop.RETURNED: true}):
 		await _tap(&"interact")
 		await wait(1.8)
 		await capture("ledger")
 		await _talk_through("ledger")
 		await wait(1.4)
+	if await _at("payer", "ch5_pawnshop", 55.6, {PayerLedger.SINCE: true, &"ch5_shop_searched": true, &"ch5_fee_ledger_compared": true, RecorderLoop.RETURNED: true, SlipLoop.CHOICE: "return",
+			LunchboxLoop.CHOICE: "return", LunchboxLoop.RETURNED: true, WardListLoop.CHOICE: "return", WardListLoop.RETURNED: true}):
+		await _fill_payer()
+	if await _at("visit", "ch6_pawnshop", 56.6, {&"ch6_bath_stool_set": true, &"ch6_bath_clothes_set": true, &"ch6_bath_care_done": true, &"ch6_counter_care_done": true, &"ch6_unmooring_card_seen": true}):
+		await _visit()
 	if await _at("friday", "ch6_harbor_plaza", 22.0, {&"ch6_counter_care_done": true, &"ch6_approach_ready": true, SongBookLoop.TAKEN: true, SongBookLoop.SONG: true}):
 		for i in 14:
 			await capture("friday_%02d" % i)
 			await wait(1.1)
 	await finish()
+
+
+func _fill_payer() -> void:
+	await _tap(&"interact")
+	await wait(1.4)
+	await _talk_through("payer_talk")
+	var peek := (level.get_node("PayerLedger") as PayerLedger)._screen
+	for i in 60:
+		if peek._book.written >= 1.0 and peek._legend.template != "":
+			break
+		if i % 4 == 0:
+			await capture("payer_line_%02d" % (i / 4))
+		await wait(0.25)
+	await wait(0.8)
+	await capture("payer_wait")
+	_press(true)
+	for i in 5:
+		await wait(0.25)
+		await capture("payer_name_%d" % i)
+	_press(false)
+	await wait(1.6)
+	await capture("payer_done")
+
+
+func _visit() -> void:
+	var who := "flyer"
+	for argument in OS.get_cmdline_user_args():
+		if argument.begins_with("--guest="):
+			who = argument.get_slice("=", 1)
+	for returned: StringName in LedgerVisitors.ACTS:
+		GameState.set_flag(returned, who in LedgerVisitors.ACTS[returned])
+	Story._seen[SongBookLoop.LEDGER] = true
+	for i in 38:
+		await wait(0.9)
+		if "--write-movie" not in " ".join(OS.get_cmdline_args()):
+			await capture("%s_%02d" % [who, i])
 
 
 func _at(name_of: String, id: String, tile: float, flags: Dictionary) -> bool:
