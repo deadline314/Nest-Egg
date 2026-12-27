@@ -229,27 +229,25 @@
     "hand_pinch": {
       "file": "parts/hand_pinch.png",
       "size": [
-        468,
-        231
+        120,
+        59
       ],
       "pivot": [
-        34.0,
-        128.0
+        8.7,
+        32.77
       ],
-      "texture_scale": 0.0128,
       "note": "art_src/characters/pinch_hand/build.py"
     },
     "hand_pinch_thumb": {
       "file": "parts/hand_pinch_thumb.png",
       "size": [
-        468,
-        231
+        120,
+        59
       ],
       "pivot": [
-        34.0,
-        128.0
+        8.7,
+        32.77
       ],
-      "texture_scale": 0.0128,
       "note": "art_src/characters/pinch_hand/build.py"
     }
   },

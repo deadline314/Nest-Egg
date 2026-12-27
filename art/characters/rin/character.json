@@ -171,10 +171,7 @@
         75.76,
         102.27
       ],
-      "seat": [
-        1.2,
-        6.5
-      ],
+      "seat": [1.2, 6.5],
       "joint_edges": [
         -1.78,
         -1.63,
@@ -969,31 +966,29 @@
       "note": "tools/comfyui/pose_redraw.py"
     },
     "hand_pinch": {
+      "touched_up": true,
       "file": "parts/hand_pinch.png",
       "size": [
-        468,
-        231
+        145,
+        71
       ],
       "pivot": [
-        72.0,
-        128.0
+        22.23,
+        39.53
       ],
-      "touched_up": true,
-      "texture_scale": 0.0107,
       "note": "art_src/characters/pinch_hand/build.py"
     },
     "hand_pinch_thumb": {
+      "touched_up": true,
       "file": "parts/hand_pinch_thumb.png",
       "size": [
-        468,
-        231
+        145,
+        71
       ],
       "pivot": [
-        72.0,
-        128.0
+        22.23,
+        39.53
       ],
-      "touched_up": true,
-      "texture_scale": 0.0107,
       "note": "art_src/characters/pinch_hand/build.py"
     }
   },

@@ -1,7 +1,7 @@
 """帳本的手：手腕往左接一小段前臂，越往袖口越寬，最後淡掉，接到骨架自己的前臂。"""
 from PIL import Image, ImageDraw
 import numpy as np
-D = 'art/minigames/collector_round/'
+D = 'art_src/characters/pinch_hand/fine/'
 S = 4
 for n in ('ledger_hand', 'ledger_fingers'):
     im = Image.open(D + n + '.png').convert('RGBA')

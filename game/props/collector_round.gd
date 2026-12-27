@@ -48,20 +48,20 @@ const UPRIGHT := &"upright"
 const READ := &"read_upright"
 ## 拇指和食指捏著的手、托著帳本的手（連帳本一起畫）：手腕在圖上哪裡、圖縮多少。
 const FINGERS := {
-	&"pinch": {"wrist": Vector2(6, 128), "scale": 0.0175, "over": "pinch_thumb"},   # 食指和下面三指 → 紙 → 拇指
-	&"ledger_hand": {"wrist": Vector2(175, 321), "scale": 0.0352, "over": "ledger_fingers"},   # over：手上夾得住東西的手指，畫在東西前面
+	&"pinch": {"wrist": Vector2(2.1, 44.8), "scale": 0.05, "over": "pinch_thumb"},   # 食指和下面三指 → 紙 → 拇指
+	&"ledger_hand": {"wrist": Vector2(123.2, 226), "scale": 0.05, "over": "ledger_fingers"},   # over：手上夾得住東西的手指，畫在東西前面
 }
 ## 圖上的膚色是利息的，別人的手乘上這個。
 const SKIN := {&"ch2_window_clerk": Color(1.2, 1.36, 1.55), &"banyan": Color(0.81, 0.82, 0.81), &"ch2_hawker": Color(1.05, 1.07, 0.98), &"resident": Color(0.93, 0.93, 0.95)}
-## 手比利息小的人，捏著的手也照著縮小。
+## 手比利息小的人，捏著的手也照著縮小；用另一組線畫得比較粗的圖（_small），縮完線才不會斷。
 const HAND_SIZE := {&"ch2_window_clerk": 0.72}
 ## 捏東西的指尖、帳本的中心離手腕多遠（手掌朝前時）。
 const PINCH_TIP := Vector2(4.67, -0.63)
 const LEDGER_MIDDLE := Vector2(-0.1, -6.1)
-const SLIP_IN_BOOK := Vector2(126, 150)  ## 夾在帳本裡的名單，中心在帳本圖上哪裡
+const SLIP_IN_BOOK := Vector2(88.7, 105.6)  ## 夾在帳本裡的名單，中心在帳本圖上哪裡
 ## 捏在手上的紙和手畫在同一個範圍：捏點和紙的中間在圖上哪裡，紙放大多少，捏點到紙尾多長。
-const PAPER_PIN := Vector2(273, 92)
-const PAPER_MIDDLE := Vector2(360, 85)
+const PAPER_PIN := Vector2(95.5, 32.2)
+const PAPER_MIDDLE := Vector2(126, 29.75)
 const PAPER_SIZE := 1.3
 const PAPER_LONG := 4.4
 ## 帳本抱在胸前：遠側的前臂橫過肚子、手掌托著下緣，書背靠著胸口。從腰的關節量，跟著胸口走。
@@ -861,13 +861,14 @@ func _fingers(who: NpcActor, hand: StringName, shape: StringName) -> void:
 		sprite.scale = own[2]
 		sprite.modulate = Color.WHITE
 		return
-	sprite.texture = load(ART % shape)
+	var small := "_small" if _hand_size(who) < 1.0 else ""
+	sprite.texture = load(ART % (shape + small))
 	sprite.offset = -(FINGERS[shape]["wrist"] as Vector2)
 	sprite.scale = Vector2.ONE * float(FINGERS[shape]["scale"]) * _hand_size(who)
 	sprite.modulate = SKIN.get(StringName(who.data.rig_id), Color.WHITE)
 	if FINGERS[shape].has("over"):
 		var over := Sprite2D.new()
-		over.texture = load(ART % FINGERS[shape]["over"])
+		over.texture = load(ART % (FINGERS[shape]["over"] + small))
 		over.centered = false
 		over.name = "Over"
 		over.offset = sprite.offset
