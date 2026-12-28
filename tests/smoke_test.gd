@@ -131,9 +131,18 @@ func _run_suites(only: String) -> void:
 			# 前一個套件用過手把，不該決定這一個從哪裡瞄準：都從鍵盤滑鼠、朝右開始。
 			InputBindings._set_device(false)
 			AimInput.restore_direction(Vector2.RIGHT)
+			_let_go_of_mouse()
 			await suite.run()
 			# 平行執行器用這行時間把套件平均分給各個程序。
 			print("SUITE_TIME %s %.1f" % [suite_name, float(Time.get_ticks_msec() - started) / 1000.0])
+
+
+## 前一個套件按下左鍵沒放開，這一個就會一直當成按著（按住才寫的帳本會自己寫下去）。
+func _let_go_of_mouse() -> void:
+	var up := InputEventMouseButton.new()
+	up.button_index = MOUSE_BUTTON_LEFT
+	Input.parse_input_event(up)
+	Input.flush_buffered_events()
 
 
 func _check(condition: bool, message: String) -> void:
