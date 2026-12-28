@@ -69,8 +69,8 @@
 		[525, 165, 1003, 165, 0, -1, "", "action", true]
 	],
 	"mono_dagger": [
-		[395, 74, 395, 189, 1, 0, "grip", "core", true],
-		[522, 47, 522, 211, -1, 0, "blade", "core", true]
+		[395, 86, 395, 189, 1, 0, "grip", "core", true],
+		[522, 98, 522, 187, -1, 0, "blade", "core", true]
 	],
 	"thermal_blade": [
 		[450, 62, 450, 179, 1, 0, "grip", "core", true],

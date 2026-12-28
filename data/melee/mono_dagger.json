@@ -430,7 +430,7 @@
     "style": "arc"
    },
    "sounds": {
-    "swing": "melee_dagger_swing_heavy",
+    "swing": "melee_dagger_swing_b",
     "hit": "melee_dagger_hit_heavy"
    },
    "impact_fx": "slash",
