@@ -34,7 +34,7 @@ const STEP_FIELDS: Dictionary = {
 	"prop_hold": ["id", "actor", "hand", "point"],
 	"prop_release": ["id"],
 	"prop_visible": ["id", "visible"],
-	"part_layer": ["id", "parts"],
+	"part_layer": ["id", "parts"], "part_slip": ["id", "parts", "to"],
 	"world_action": ["id"],
 	"say": ["speaker", "text"],
 	"narrate": ["lines"],
@@ -67,7 +67,7 @@ const HEAD_MARGIN := 2.0
 const SETTLED_STEPS: PackedStringArray = ["say", "wait", "narrate", "choice", "title"]
 const POSE_HEIGHT := {"sit": 0.8, "crouch": 0.7, "squat": 0.7, "stoop": 0.8, "kneel": 0.7, "lean": 0.95, "dead": 0.3, "lie": 0.3, "lie_pillow": 0.3, "lie_hurt": 0.3, "slump": 0.55, "carried": 0.45, "half_squat": 0.85, "low_kneel": 0.6, "kneel_both": 0.6}
 ## 這些步驟需要先有舞台。
-const NEEDS_STAGE: PackedStringArray = ["camera", "actor", "pose", "gesture", "move", "face", "remove", "prop", "reach", "prop_move", "prop_hold", "prop_release", "prop_visible", "part_layer", "play", "press"]
+const NEEDS_STAGE: PackedStringArray = ["camera", "actor", "pose", "gesture", "move", "face", "remove", "prop", "reach", "prop_move", "prop_hold", "prop_release", "prop_visible", "part_layer", "part_slip", "play", "press"]
 
 
 ## 檢查一份動畫場景。speakers 是講者表（Story 的合併結果）。

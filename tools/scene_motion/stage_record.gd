@@ -21,7 +21,7 @@ void fragment() {
 func _ready() -> void:
 	var stages := PackedStringArray()
 	var scenes := PackedStringArray()
-	var seconds := 8.0
+	var seconds := 60.0
 	CutscenePlayable.autopilot = true
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--stages="):

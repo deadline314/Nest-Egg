@@ -239,27 +239,49 @@
   },
   {
    "kind": "sprite",
+   "path": "res://art/environment/scene_props/ch6_ending/rin_coat_chair.png",
+   "scale": 0.08116,
+   "source_width": 384,
+   "filter": "linear",
+   "pivot": [
+    0,
+    0
+   ],
+   "states": {
+    "sat": {
+     "path": "res://art/environment/scene_props/ch6_ending/rin_coat_chair_sat.png"
+    }
+   },
+   "id": "chair_coat",
+   "pos": [
+    175.98,
+    221.22
+   ],
+   "visible": true,
+   "support": "對折披在椅背上"
+  },
+  {
+   "kind": "sprite",
    "path": "res://art/environment/scene_props/ch6_ending/rin_coat_held.png",
-   "scale": 0.094,
+   "scale": 0.082,
    "source_width": 680,
    "filter": "linear",
    "pivot": [
     90,
     30
    ],
-   "id": "chair_coat",
+   "id": "coat_behind",
    "pos": [
     189.5,
     226.0
    ],
-   "angle": -0.2,
-   "visible": true,
-   "support": "披在椅背上"
+   "visible": false,
+   "support": "脫到一半，掛在凜背後"
   },
   {
    "kind": "sprite",
    "path": "res://art/environment/scene_props/ch6_ending/rin_coat_held.png",
-   "scale": 0.094,
+   "scale": 0.082,
    "source_width": 680,
    "filter": "linear",
    "pivot": [
@@ -287,7 +309,7 @@
     56,
     80
    ],
-   "scale": 0.08337,
+   "scale": 0.09409,
    "source_width": 112,
    "filter": "linear",
    "support": "放在餐桌上",
@@ -311,7 +333,7 @@
    "support": "擱在飯碗的碗緣上",
    "pos": [
     236.68,
-    239.21
+    238.78
    ],
    "region": [
     40,
@@ -341,7 +363,7 @@
     56,
     80
    ],
-   "scale": 0.08337,
+   "scale": 0.09409,
    "source_width": 112,
    "filter": "linear",
    "support": "放在餐桌上",
@@ -365,7 +387,7 @@
    "support": "擱在飯碗的碗緣上",
    "pos": [
     274.32,
-    239.21
+    238.78
    ],
    "region": [
     40,
@@ -395,7 +417,7 @@
     14,
     9
    ],
-   "scale": 0.08337,
+   "scale": 0.09409,
    "source_width": 28,
    "filter": "linear",
    "parent_prop": "k_chopsticks",

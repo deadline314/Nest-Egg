@@ -136,7 +136,7 @@ func _init() -> void:
 		"reach": _do_reach,
 		"prop_move": _do_prop_move, "prop_hold": _do_prop_hold,
 		"prop_release": _do_prop_release, "prop_visible": _do_prop_visible,
-		"part_layer": _do_part_layer,
+		"part_layer": _do_part_layer, "part_slip": _do_part_slip,
 		"world_action": _do_world_action,
 		"play": _do_play, "film": _do_film, "press": _do_press, "part": _do_part, "part_done": _do_part_done,
 	}
@@ -1095,6 +1095,35 @@ func _do_part_layer(step: Dictionary) -> void:
 	var missing := actor.set_parts_over(PackedStringArray(step.get("parts", [])), target)
 	if not missing.is_empty():
 		push_error("[Cutscene] %s: %s 沒有零件 %s" % [_current_where, actor.actor_id, ", ".join(missing)])
+
+
+## 穿脫衣服（NE-709）：衣服的幾片離開或回到身上原本的位置。hide＝到了以後收起來（那一片已經換成手上的那件）。
+func _do_part_slip(step: Dictionary) -> void:
+	var actor := _need_actor(step)
+	if actor == null:
+		return
+	var time := float(step.get("time", 0.0))
+	var tween: Tween = null
+	if time > 0.0:
+		tween = _new_tween()
+		tween.bind_node(actor)
+		tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+		tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+		tween.set_parallel(true)
+	var names := PackedStringArray(step.get("parts", []))
+	var missing := actor.slip_parts(names, _vec(step.get("to"), Vector2.ZERO), float(step.get("angle", 0.0)), tween, time, step.get("z"))
+	if not missing.is_empty():
+		push_error("[Cutscene] %s: %s 沒有零件 %s" % [_current_where, actor.actor_id, ", ".join(missing)])
+		if tween != null and missing.size() == names.size():
+			tween.kill()
+			return
+	if bool(step.get("hide", false)):
+		if tween == null:
+			actor.hide_parts(names)
+		else:
+			tween.chain().tween_callback(actor.hide_parts.bind(names))
+	if tween != null and bool(step.get("wait", true)):
+		await _wait_tween(tween)
 
 
 ## 一個手勢或小動作（art/rigs/npc_animations.json 的 gestures）：講話時指一下、聳肩、點頭。不等它做完。

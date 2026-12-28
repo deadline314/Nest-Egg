@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from math import cos, pi, radians, sin
 
-from kitchen_level import BOWL_SCALE, FLOOR, PARTS, SCALE, TABLE_SLOT, TABLE_TOP, Kitchen, kitchen_stage, table_point
+from kitchen_level import BOWL_SCALE, CHAIR_LEFT_X, CHAIR_Y, FLOOR, PARTS, PX, SCALE, TABLE_SLOT, TABLE_TOP, Kitchen, kitchen_stage, table_point
 from meal_staging import ATLAS, GRIP, LIPS, TIP
 from shop_staging import RIN_NOTEBOOK as SHOP_NOTEBOOK, _tell_savings
 from stage_model import standing_shot
@@ -25,7 +25,7 @@ SEATED = {
     "k": dict(pose="sit", pose_reason="和凜隔著餐桌一起吃。", pose_support="右邊那張餐椅的椅面，背靠椅背；雙腳落在廚房地板。"),
 }
 # 飯碗的貼圖像素（paint_rice_bowl.py）
-BOWL_PX = BOWL_SCALE / 2 * .7                   # 一隻手托得住的飯碗，碗口約 12 公分
+BOWL_PX = BOWL_SCALE / 2 * .79                  # 一般飯碗：四指托著碗底，拇指剛好扣到碗邊
 BOWL_FOOT, BOWL_MOUTH, BOWL_HELD = (56, 80), (56, 40), (87, 72)
 RIN_BOWL, K_BOWL = [228.0, TABLE_TOP + 1], [283.0, TABLE_TOP + 1]
 STICKS_PX = .0125 * SCALE / 1.7
@@ -91,13 +91,18 @@ OPENING = dict(x=SHOT[0], y=SHOT[1], zoom=SHOT[2])
 # ---------------------------------------------------------------- 外套：吃飯前脫下來披在椅背上，吃完穿回去
 COAT, ON_CHAIR = "rin_coat", "chair_coat"            # 拿在手上的那件、披在椅背上的那件（排在她和椅子中間）
 COAT_ART = "res://art/environment/scene_props/ch6_ending/rin_coat_%s.png"
-COAT_LOOK = dict(kind="sprite", path=COAT_ART % "held", scale=.094, source_width=680, filter="linear", pivot=[90, 30])
+COAT_LOOK = dict(kind="sprite", path=COAT_ART % "held", scale=.082, source_width=680, filter="linear", pivot=[90, 30])
 COLLAR = [90, 30]
-CHAIR_TOP, CHAIR_LEAN = [189.5, 226.0], -.2          # 椅背頂端，和椅背斜的角度
+CHAIR_TOP = [189.5, 226.0]                             # 椅背頂端
+BEHIND = "coat_behind"                                 # 還掛在她背後的那件：排在她後面
+CHAIR_COAT = dict(kind="sprite", path=COAT_ART % "chair", scale=round(PX / 4, 5), source_width=384, filter="linear", pivot=[0, 0],
+                  states=dict(sat=dict(path=COAT_ART % "chair_sat")))
+OVER_CHAIR = [round(CHAIR_LEFT_X - 26 * PX, 2), round(CHAIR_Y - 14 * PX, 2)]      # chair.py 的畫布從椅子貼圖的 (-26, -14) 開始
 
 
 def _coats(on_chair):
-    return (COAT_LOOK | dict(id=ON_CHAIR, pos=CHAIR_TOP, angle=CHAIR_LEAN, visible=on_chair, support="披在椅背上"),
+    return (CHAIR_COAT | dict(id=ON_CHAIR, pos=OVER_CHAIR, visible=on_chair, support="對折披在椅背上"),
+            COAT_LOOK | dict(id=BEHIND, pos=CHAIR_TOP, visible=False, support="脫到一半，掛在凜背後"),
             COAT_LOOK | dict(id=COAT, pos=CHAIR_TOP, visible=False, depth="front", support="凜剛脫下來，提在手上"))
 
 
@@ -152,13 +157,22 @@ def _pause(time):
 
 # ---------------------------------------------------------------- 凜：端碗、撥飯
 # 手的圖在 art_src/characters/rin_eating：拿筷子的手接觸點是筷子尖，所以目標直接寫筷子尖要到哪裡；托碗的手接觸點是碗身的 BOWL_HELD。
-BOWL_AT, BOWL_LIPS = (15.2, 7.0), (14.4, 6.0)      # 碗口中間離嘴多遠：端在下巴前；送飯進嘴時碗讓開一點
+BOWL_AT, BOWL_LIPS = (15.4, 7.0), (14.9, 6.2)      # 碗口中間離嘴多遠：端在下巴前；送飯進嘴時碗讓開一點
 PALM = radians(-28)                              # 碗平平托在手上時手的方向
 TILT = radians(-12)                              # 端起來以後碗口往嘴邊斜，手跟著斜
 CUP = radians(-36)                               # 端著碗時手的方向：手腕在碗的下面，手肘才垂在身體旁邊，不會翹到背後
 FEED, SCOOP = radians(-126), radians(-126)       # 筷子尖在嘴邊、在碗裡時手的方向（圖裡是 -144，轉不超過 20 度）
 IN_MOUTH = (.6, .4)
-IN_HAND = pi - radians(18.6)                      # 手在碗邊時筷子的方向：桌上那雙和手裡那雙在這裡交換，看不出換過
+IN_HAND = radians(238)                            # 手在碗下面時筷子尖朝上：桌上那雙和手裡那雙在這裡交換，看不出換過
+
+
+AT_CHEST = (6.0, 18.0, radians(262))              # 拿到筷子先收在胸前：手離嘴多遠、筷子尖朝上
+UNDER_BOWL = (17.0, 16.0)                         # 筷子從碗下面繞到另一側時筷子尖在哪裡：前臂一直在碗的下面，不蓋住碗
+WRISTS = (5.0, 1.5)                                # 兩種握法手腕差多少：換手型時手腕留在原地
+
+
+def _reach_for_bowl(time):
+    return _reach("rin", BOWL_HELD, hand="back", space="prop", prop="rin_bowl", time=time, angle=PALM, wait=False, grip=True, shape="bowl")
 
 
 def _bowl_at(mouth, time, wait=False):
@@ -181,20 +195,19 @@ def _face(expression):
     return dict(do="pose", id="rin", pose="sit", expression=expression, pose_reason=SEATED["rin"]["pose_reason"], pose_support=SEATED["rin"]["pose_support"])
 
 
-def _fist_by_bowl(time):
-    """握著桌上那雙筷子，筷子尖就在碗裡。"""
-    tip = _in_bowl(BOWL_AT)
-    return _at_lips((tip[0] - STICKS * cos(IN_HAND), tip[1] - STICKS * sin(IN_HAND)), time=time, angle=-.6, grip=True)
+def _fist_under_bowl(time):
+    """握著桌上那雙筷子，手在碗的下面。"""
+    return _at_lips((UNDER_BOWL[0] - STICKS * cos(IN_HAND) - WRISTS[0], UNDER_BOWL[1] - STICKS * sin(IN_HAND) + WRISTS[1]), time=time, angle=-.6, grip=True)
 
 
 def lift_bowl(time=.4):
-    """遠的那隻手端碗，近的那隻手拿起筷子。"""
+    """近的那隻手先拿起筷子收回胸前，遠的那隻手才把碗端上來；碗到了，筷子再從碗的下面繞到另一邊。近的前臂不能蓋住碗。"""
     return [
-        _reach("rin", BOWL_HELD, hand="back", space="prop", prop="rin_bowl", time=time, angle=PALM, wait=False, grip=True, shape="bowl"),
-        _reach("rin", GRIP, space="prop", prop="meal_chopsticks", time=time, grip=True),
-        _hold("rin", "rin_bowl", BOWL_HELD, "back"), _hold("rin", "meal_chopsticks", GRIP),
-        _turn("rin_bowl", TILT, time), _bowl_at(BOWL_AT, time), _turn("meal_chopsticks", IN_HAND, time), _fist_by_bowl(time),
-        _show("meal_chopsticks", False), _tip_at(_in_bowl(BOWL_AT), 0, SCOOP),
+        _reach("rin", GRIP, space="prop", prop="meal_chopsticks", time=time, grip=True), _hold("rin", "meal_chopsticks", GRIP),
+        _turn("meal_chopsticks", AT_CHEST[2], time), _reach_for_bowl(time), _at_lips(AT_CHEST[:2], time=time, angle=-.9, grip=True),
+        _hold("rin", "rin_bowl", BOWL_HELD, "back"), _turn("rin_bowl", TILT, time), _bowl_at(BOWL_AT, time, wait=True),
+        _turn("meal_chopsticks", IN_HAND, time * .7), _fist_under_bowl(time * .7),
+        _show("meal_chopsticks", False), _tip_at(UNDER_BOWL, 0, SCOOP), _tip_at(_in_bowl(BOWL_AT), time * .7, SCOOP),
     ]
 
 
@@ -207,12 +220,18 @@ def bite(left, time=.3, clink=False):
 
 
 def put_down_bowl(time=.4):
-    """碗和筷子放回原來的地方。"""
+    """照拿起來的相反順序：筷子從碗下面繞回胸前，先把碗放下，再把筷子放回碗上。"""
     foot = [RIN_BOWL[i] + (BOWL_HELD[i] - BOWL_FOOT[i]) * BOWL_PX for i in (0, 1)]
     mouth = _mouth(RIN_BOWL)
-    return [_turn("meal_chopsticks", IN_HAND, 0), _show("meal_chopsticks"), _fist_by_bowl(0), _turn("meal_chopsticks", pi - .12, time), _turn("rin_bowl", 0, time), _reach("rin", foot, hand="back", time=time, angle=PALM, wait=False, grip=True, shape="bowl"),
-            _reach("rin", _grip_at((mouth[0] - 3, mouth[1] - 1), pi - .12), time=time, angle=-.3, grip=True),
-            _sound("dinner_bowl_down"), dict(do="prop_release", id="rin_bowl"), dict(do="prop_release", id="meal_chopsticks")]
+    return [
+        _tip_at(UNDER_BOWL, time * .7, SCOOP),
+        _turn("meal_chopsticks", IN_HAND, 0), _show("meal_chopsticks"), _fist_under_bowl(0),
+        _turn("meal_chopsticks", AT_CHEST[2], time * .7), _at_lips(AT_CHEST[:2], time=time * .7, angle=-.9, grip=True),
+        _turn("rin_bowl", 0, time), _reach("rin", foot, hand="back", time=time, angle=PALM, grip=True, shape="bowl"),
+        _sound("dinner_bowl_down"), dict(do="prop_release", id="rin_bowl"),
+        _turn("meal_chopsticks", pi - .12, time), _reach("rin", _grip_at((mouth[0] - 3, mouth[1] - 1), pi - .12), time=time, angle=-.3, grip=True),
+        dict(do="prop_release", id="meal_chopsticks"),
+    ]
 
 
 # ---------------------------------------------------------------- 老K：筷子夾在手指裡，從盤子夾菜到碗裡
@@ -320,57 +339,114 @@ def dinner(lines, say, wait, fade):
     ]
 
 
-# 她站在椅子後面脫：外套從肩膀順著手臂滑下來，近的那隻手抓住領子，提到前面披上椅背。穿回去照原路倒過來。
+# 她站在椅子後面脫：兩手拉開領子，近的那隻手往後伸直，袖子順著手臂滑下來；外套只剩掛在遠的那隻手上，手收到背後抽出來，
+# 近的那隻手拎著領子帶到前面，對折披上椅背。再拉開椅子、走到前面坐下，坐下時把椅子帶回桌邊。穿回去照原路倒過來。
 NEAR_SHOT = standing_shot(FLOOR, 212, 1.56)                        # 一個人吃：鏡頭近一點，看得清楚穿脫和端碗
-STAND_X = 167.0
-ON_BODY = [STAND_X - .5, FLOOR - 98.0]              # 穿在身上時領口的位置
-SLID = [STAND_X - 9.0, FLOOR - 58.0]                 # 滑到手上時領口的位置
-AT_COLLAR = [STAND_X + 9.0, FLOOR - 82.0]
-PASSING = [STAND_X + 10.0, FLOOR - 62.0]
+STAND_X = 174.0
+PULLED = 20.0                                        # 椅子往後拉多少
+BEHIND_X, FRONT_X = STAND_X - PULLED, 202.0      # 拉椅子時退到哪裡、坐下前站在椅子前面的哪裡
+LAPEL, FAR_LAPEL = [STAND_X + 9.0, FLOOR - 82.0], [STAND_X + 16.0, FLOOR - 80.0]
+AT_BACK, LOW_BACK = [STAND_X - 6.0, FLOOR - 90.0], [STAND_X - 14.0, FLOOR - 66.0]      # 外套掛在背後時領口的位置：剛離開肩膀、滑到腰後
+ARM_BACK = [STAND_X - 11.0, FLOOR - 62.0]
+FAR_BACK = [STAND_X - 3.0, FLOOR - 64.0]
+PASSING = [STAND_X + 12.0, FLOOR - 64.0]
+OVER, LAID = [CHAIR_TOP[0] + 2, CHAIR_TOP[1] - 8], [CHAIR_TOP[0] + 5, CHAIR_TOP[1] + 1]      # 披上椅背：先提到上面，再往座位那一側放
 COAT_MASS = [55, 210]
+BODY = ["armor_jacket"]
+BODY_FAR = ["armor_jacket_far"]
+SLEEVE = ["jacket_sleeve_front_upper", "jacket_sleeve_front_lower"]
+SLEEVE_FAR = ["jacket_sleeve_back_upper", "jacket_sleeve_back_lower"]
+
+
+def _slip(parts, to, time=0.0, angle=0.0, wait=False, **more):
+    """外套的幾片離開身上原本的位置多遠（骨架像素；袖子的 y 是沿著手臂往手的方向）。"""
+    return dict(do="part_slip", id="rin", parts=parts, to=list(to), angle=round(angle, 3), time=time, wait=wait, **more)
 
 
 def _standing(stage, coat_on_chair, jacket):
     return [dict(do="scene", id=stage, pos=[NEAR_SHOT[0], NEAR_SHOT[1]], zoom=NEAR_SHOT[2], fade=0), dict(do="fade", to=1.0, time=0), _show(ON_CHAIR, coat_on_chair),
-            dict(do="actor", id="rin", kind="rin", speaker="rin", pos=[STAND_X, FLOOR], facing=1, scale=SCALE, weapon="", layer=1, hands_still=True, pose="idle", jacket=jacket), dict(do="fade", to=0.0, time=.35)]
+            dict(do="actor", id="rin", kind="rin", speaker="rin", pos=[STAND_X, FLOOR], facing=1, scale=SCALE, weapon="", seat_sag=RIN_SAG, layer=1, hands_still=True, pose="idle", jacket=jacket), dict(do="fade", to=0.0, time=.35)]
 
 
-def _cut():
-    return [dict(do="fade", to=1.0, time=.3)]
-
-
-def _coat_to(to, angle, time, wait=False):
-    return dict(do="prop_move", id=COAT, to=list(to), angle=round(angle, 3), time=time, wait=wait)
+def _coat_to(to, angle, time, wait=False, coat=COAT):
+    return dict(do="prop_move", id=coat, to=list(to), angle=round(angle, 3), time=time, wait=wait)
 
 
 def _wears(jacket):
     return dict(do="pose", id="rin", pose="idle", jacket=jacket)
 
 
-def _coat_hand(to, time, wait=True, angle=1.2):
-    return _reach("rin", to, time=time, angle=angle, wait=wait, grip=True)
+def _coat_hand(to, time, wait=True, angle=1.2, hand="front"):
+    return _reach("rin", to, time=time, angle=angle, wait=wait, grip=True, hand=hand)
 
 
-def takes_coat_off(stage):
-    return [*_standing(stage, False, True), _pause(.5),
-            _reach("rin", AT_COLLAR, time=.4, angle=-1.0), _pause(.12),
-            _coat_hand(SLID, .42, False), _pause(.2),
-            _wears(False), _coat_to(ON_BODY, 0, 0), _show(COAT), dict(do="sfx", id="brush_cloth", volume=-18), _coat_to(SLID, .22, .24, True),
-            dict(do="prop_hold", id=COAT, actor="rin", hand="front", point=COLLAR, follow_rotation=False, hang=COAT_MASS),
-            _coat_hand(PASSING, .4), _coat_hand(CHAIR_TOP, .42), dict(do="prop_release", id=COAT), _show(COAT, False), _show(ON_CHAIR),
-            _pause(.15), _release("rin", time=.4), _pause(.15)]
+def _brush():
+    return dict(do="sfx", id="brush_cloth", volume=-18)
 
 
-def puts_coat_on(stage):
-    return [*_standing(stage, True, False), _state("rin_bowl", "empty"), _state("dining_table", "less"), _pause(.3), _coat_hand(CHAIR_TOP, .45), _coat_to(CHAIR_TOP, CHAIR_LEAN, 0), _show(COAT), _show(ON_CHAIR, False),
-            dict(do="prop_hold", id=COAT, actor="rin", hand="front", point=COLLAR, follow_rotation=False, hang=COAT_MASS),
-            _coat_hand(PASSING, .42), _coat_hand(SLID, .36), dict(do="prop_release", id=COAT), dict(do="sfx", id="brush_cloth", volume=-18),
-            _coat_to(ON_BODY, 0, .3, True), _wears(True), _show(COAT, False),
-            _reach("rin", AT_COLLAR, time=.4, angle=-1.0), _pause(.15),
-            _release("rin", time=.4)]
+def _hold_coat():
+    return dict(do="prop_hold", id=COAT, actor="rin", hand="front", point=COLLAR, follow_rotation=False, hang=COAT_MASS)
+
+
+def takes_coat_off():
+    return [
+        _reach("rin", FAR_LAPEL, hand="back", time=.4, angle=-1.0, wait=False), _reach("rin", LAPEL, time=.4, angle=-1.0), _pause(.1),
+        # 近的這一邊：衣襟往後翻，手往後伸直，袖子滑下來
+        _wears(False), _slip(BODY + BODY_FAR + SLEEVE + SLEEVE_FAR, (0, 0)), _brush(),
+        _slip(BODY, (-1.4, 1.2), .34, -.01), _slip(SLEEVE, (0, 1.6), .34), _reach("rin", ARM_BACK, time=.36, angle=1.9),
+        _slip(BODY, (-3.4, 4.0), .36, -.02), _slip(SLEEVE, (0, 8.0), .36, wait=True),
+        _coat_to(AT_BACK, .12, 0, coat=BEHIND), _show(BEHIND), _slip(BODY, (-5.0, 7.0), .26, -.03, z=-9, hide=True), _slip(SLEEVE, (-1.0, 10.0), .12, hide=True), _pause(.26),
+        # 遠的那一邊：手收到背後，外套自己滑下去
+        _brush(), _reach("rin", FAR_BACK, hand="back", time=.36, angle=1.7, wait=False), _reach("rin", LOW_BACK, time=.36, angle=1.6, wait=False, grip=True),
+        _slip(BODY_FAR, (-5.0, 6.0), .3, -.02, hide=True), _slip(SLEEVE_FAR, (0, 4.0), .12, hide=True), _coat_to(LOW_BACK, .18, .36, True, coat=BEHIND),
+        _coat_to(LOW_BACK, .18, 0), _show(COAT), _show(BEHIND, False), _hold_coat(), _release("rin", hand="back", time=.4, wait=False),
+        # 拎著領子帶到前面，對折披上椅背
+        _coat_hand(PASSING, .5), _coat_hand(OVER, .4), _brush(), _coat_hand(LAID, .26, wait=False), _pause(.14),
+        _show(ON_CHAIR), dict(do="prop_release", id=COAT), _show(COAT, False), _pause(.22)]
+
+
+def puts_coat_on():
+    return [
+        _coat_hand(LAID, .45), _coat_to(LAID, 0, 0), _show(COAT), _hold_coat(), _show(ON_CHAIR, False), _brush(),
+        _coat_hand(OVER, .26), _coat_hand(PASSING, .4),
+        # 帶到背後，遠的手先伸進袖子
+        _reach("rin", FAR_BACK, hand="back", time=.45, angle=1.7, wait=False), _coat_hand(LOW_BACK, .5),
+        _coat_to(LOW_BACK, .18, 0, coat=BEHIND), _show(BEHIND), dict(do="prop_release", id=COAT), _show(COAT, False), _brush(),
+        _reach("rin", FAR_LAPEL, hand="back", time=.45, angle=-1.0, wait=False), _reach("rin", ARM_BACK, time=.36, angle=1.9, wait=False), _coat_to(AT_BACK, .12, .4, coat=BEHIND), _pause(.24),
+        _slip(BODY_FAR, (-4.0, 4.0), 0, -.02), _slip(SLEEVE_FAR, (0, 4.0)), _slip(BODY_FAR, (0, 0), .22), _slip(SLEEVE_FAR, (0, 0), .22, wait=True),
+        # 近的手伸進另一邊，衣襟拉回胸前
+        _brush(), _slip(SLEEVE, (0, 9.0)), _slip(BODY, (-5.0, 7.0), 0, -.03, z=-9), _slip(SLEEVE, (0, 5.0), .22), _slip(BODY, (-3.4, 4.0), .22, -.02, wait=True), _show(BEHIND, False),
+        _slip(BODY, (0, 0), .3, z=4), _slip(SLEEVE, (0, 0), .3, wait=True), _wears(True), _reach("rin", LAPEL, time=.36, angle=-1.0), _pause(.15),
+        _release("rin", hand="back", time=.4, wait=False), _release("rin", time=.4)]
+
+
+def _chair_to(shift, time, wait=False):
+    """椅子和披著的外套一起移：shift 0＝平常的位置，負的往後拉。"""
+    return [dict(do="prop_move", id="chair_left", to=[round(CHAIR_LEFT_X + shift, 2), CHAIR_Y], time=time, wait=False),
+            dict(do="prop_move", id=ON_CHAIR, to=[round(OVER_CHAIR[0] + shift, 2), OVER_CHAIR[1]], time=time, wait=wait)]
+
+
+def _walk(x, time, wait=True, **more):
+    return dict(do="move", id="rin", to=[x, FLOOR], time=time, wait=wait, **more)
+
+
+CHAIR_GRIP = [40, 6]                                   # 手搭在椅背頂端的哪裡（椅子貼圖的像素）
+
+
+def sits_down():
+    """拉開椅子、繞到前面坐下，椅子跟著帶回桌邊。"""
+    return [_reach("rin", CHAIR_GRIP, space="prop", prop="chair_left", time=.3, angle=.9, grip=True), _sound("dinner_chair"),
+            *_chair_to(-PULLED, .7), _walk(BEHIND_X, .7, facing=1), _release("rin", time=.3, wait=False), _walk(FRONT_X, 1.15), _pause(.1),
+            dict(do="pose", id="rin", **SEATED["rin"]), *_chair_to(0, .6), _pause(.5), _state(ON_CHAIR, "sat"), _pause(.3)]
+
+
+def stands_up():
+    return [_state(ON_CHAIR, "default"), _sound("dinner_chair"), dict(do="pose", id="rin", pose="idle"), _pause(.2), *_chair_to(-PULLED, .5), _pause(.6),
+            _walk(BEHIND_X, 1.15), dict(do="face", id="rin", dir=1), _pause(.15), _reach("rin", CHAIR_GRIP, space="prop", prop="chair_left", time=.3, angle=.9, grip=True),
+            *_chair_to(0, .7), _walk(STAND_X, .7), _pause(.1)]
 
 
 def later_meal(stage):
     """之後回來吃飯：桌上是留給她的那一份，她自己坐下來吃完，不說話。"""
-    return [*takes_coat_off(stage.ident), *_cut(), *cast(0, stage=stage.ident, people=("rin",), view=NEAR_SHOT), _show(ON_CHAIR), dict(do="fade", to=0.0, time=.35), _sound("dinner_chair"), _pause(.3), *lift_bowl(), *bite("half", clink=True), *bite("low"), _state("dining_table", "less"), *bite("empty"), *put_down_bowl(), _pause(.3), *_cut(),
-            *puts_coat_on(stage.ident), _pause(.3), dict(do="fade", to=1.0, time=.5)]
+    return [*_standing(stage.ident, False, True), _pause(.5), *takes_coat_off(), *sits_down(), *lift_bowl(), *bite("half", clink=True), *bite("low"), _state("dining_table", "less"),
+            *bite("empty"), *put_down_bowl(), _release("rin", time=.3, wait=False), _release("rin", hand="back", time=.3), _pause(.2), *stands_up(), *puts_coat_on(), _pause(.4), dict(do="fade", to=1.0, time=.5)]

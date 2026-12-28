@@ -82,7 +82,7 @@
         71.0
       ],
       "touched_up": true,
-      "texture_scale": 0.02625,
+      "texture_scale": 0.03,
       "note": "art_src/characters/rin_eating/build.py"
     },
     "hair_back_2": {
@@ -1032,6 +1032,20 @@
       "touched_up": true,
       "texture_scale": 0.018283541156251144,
       "note": "art_src/characters/pinch_hand/build.py"
+    },
+    "hand_bowl_thumb": {
+      "file": "parts/hand_bowl_thumb.png",
+      "size": [
+        210,
+        108
+      ],
+      "pivot": [
+        5.0,
+        71.0
+      ],
+      "touched_up": true,
+      "texture_scale": 0.03,
+      "note": "art_src/characters/pinch_hand/build.py"
     }
   },
   "parts": [
@@ -1074,10 +1088,12 @@
         "bowl": {
           "texture": "hand_bowl",
           "offset": [
-            4.87,
-            0.217
+            5.566,
+            0.248
           ],
-          "bend": 60
+          "bend": 60,
+          "over": "hand_bowl_thumb",
+          "over_z": 15
         },
         "pinch": {
           "texture": "hand_pinch",

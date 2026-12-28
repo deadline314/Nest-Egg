@@ -13,6 +13,7 @@ const MEALS := {
 func run() -> void:
 	var auto := Story.auto_skip
 	_test_dinner_on_stage()
+	_test_jacket_slip()
 	for path: String in MEALS:
 		await _test_meal(path, MEALS[path][0], MEALS[path][1], MEALS[path][2])
 	await _test_esc_still_eats()
@@ -60,6 +61,23 @@ func _test_dinner_on_stage() -> void:
 	check(not rig.set_hand_shape(&"front", &"no_such_shape") and rig.set_hand_shape(&"front", &"") and rig.grip_bend(&"hand_front") < 0.0, "an unknown shape is refused and the fist comes back")
 	rig.queue_free()
 	check(CutsceneChecker.estimate_seconds(Story._scenes[String(DINNER)]) + CutsceneChecker.estimate_seconds(Story._scenes["ch1_b_dinner"]) <= 60.0, "the whole dinner stays under a minute")
+
+
+## 脫外套（NE-709）：衣服的幾片離開身上，穿回去時全部歸位；沒有的零件要指出來。
+func _test_jacket_slip() -> void:
+	var actor := CutsceneActor.new()
+	runner.add_child(actor)
+	actor.setup(&"slip_test", "rin", "", 2.0, "")
+	var sleeve := actor.rig.find_children("jacket_sleeve_front_upper", "Sprite2D", true, false)
+	sleeve.append_array(actor.rig.find_children("jacket_sleeve_front_upper", "Polygon2D", true, false))
+	var part: CanvasItem = sleeve[0]
+	var home := [part.get(&"position"), part.get(&"rotation"), part.z_index]
+	actor.wear_jacket(false)
+	check(actor.slip_parts(["jacket_sleeve_front_upper", "no_such_part"], Vector2(0, 8), 0.2, null, 0.0, -9) == PackedStringArray(["no_such_part"]), "a jacket piece that does not exist is named")
+	check(part.visible and part.z_index == -9 and (part.get(&"position") as Vector2).is_equal_approx(home[0] + Vector2(0, 8)), "the sleeve slides down the arm behind her")
+	actor.wear_jacket(true)
+	check(part.get(&"position") == home[0] and part.get(&"rotation") == home[1] and part.z_index == home[2], "putting the jacket on returns every piece to its place")
+	actor.queue_free()
 
 
 ## 老K叫吃飯那兩句按 Esc，飯照樣開始吃；已經因此沒吃到的存檔，找老K說話就吃得到。

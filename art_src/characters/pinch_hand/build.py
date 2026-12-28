@@ -9,7 +9,7 @@ from pathlib import Path
 
 import cv2
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 import ledger
 import line
@@ -101,6 +101,7 @@ def tinted(image: Image.Image, gain: np.ndarray) -> Image.Image:
     return Image.fromarray(np.round(p).astype("uint8"))
 
 
+BOWL_THUMB = [(78, 28), (126, -2), (145, -2), (143, 20), (118, 38), (101, 48), (88, 44)]      # hand_bowl.png 裡拇指的範圍
 SMALL = 0.72      # 公會小姐的手縮成這麼大（collector_round.gd 的 HAND_SIZE），線先畫粗，縮完才不會斷
 PAPER = (151, 212)      # 拿在手上的名單、收據：遊戲裡一個像素是 0.0325 骨架單位
 
@@ -161,6 +162,13 @@ def build_open_hands() -> None:
     line.draw(Image.open(FINE / "rin_hand_left.png"), 2.4, 1.5, closed=((0, 0, 999, 999),), wrist=10).save(parts / "hand_left.png")
     line.draw(Image.open(FINE / "rin_hand_left_grip.png"), 4.4, 3.0, closed=((55, 0, 226, 142),), wrist=3).save(parts / "hand_left_grip.png")
     line.draw(Image.open(FINE / "rin_hand_bowl.png"), 3.2, 1.5, wrist=5).save(parts / "hand_bowl.png")
+    # 拇指另外一片，畫在碗的前面，扣住碗邊（NE-709）
+    for name in ("hand_bowl%s.png", "hand_bowl%s_n.png")[:1 + (parts / "hand_bowl_n.png").exists()]:
+        hand = Image.open(parts / (name % "")).convert("RGBA")
+        area = Image.new("L", hand.size, 0)
+        ImageDraw.Draw(area).polygon(BOWL_THUMB, fill=255)
+        hand.putalpha(ImageChops.multiply(hand.getchannel("A"), area))
+        hand.save(parts / (name % "_thumb"))
 
 
 def rounded(image: Image.Image, ink: float, at: int) -> Image.Image:

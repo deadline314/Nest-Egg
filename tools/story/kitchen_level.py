@@ -36,6 +36,7 @@ def table_point(x: float, y: float) -> list[float]:
 
 TABLE_TOP = table_point(0, 56)[1]             # 碗底落在桌面中間
 SEAT_Y = table_point(0, 107)[1]
+CHAIR_Y = round(FLOOR - TABLE_H * PX, 2)
 CHAIR_LEFT_X = round(TABLE_X - PULL * PX, 2)
 CHAIR_RIGHT_X = round(TABLE_X + (TABLE_W - CHAIR_W + PULL) * PX, 2)
 BACK_LEFT = round(CHAIR_LEFT_X + 41 * PX, 1)                 # 椅背前緣：人的背靠在這裡

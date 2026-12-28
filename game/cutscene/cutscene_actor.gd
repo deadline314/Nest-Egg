@@ -27,6 +27,7 @@ const WARM_UP_STEP := 0.1
 const FOOTSTEP_DB := -6.0
 const CLOSE_ARMS := 1.7  ## 兩人的站位相距幾條手臂以內算貼近（含對方半個身體）
 
+var _slipped := {}  ## 正在穿脫的零件：零件 -> [位置, 角度, 圖層]
 var actor_id: StringName = &""
 ## 劇本裡講話的人（章節 speakers 的 id）：說這個人的台詞時，這個演員會點頭比手勢。沒有指定就用 actor_id。
 var speaker_id: StringName = &""
@@ -122,8 +123,42 @@ func reading_height() -> float:
 
 ## 外套穿著還是脫下來了（actor 步驟的 jacket_off_flag：那個旗標成立就不穿，和關卡裡的她一致）。
 func wear_jacket(worn: bool) -> void:
+	for part: CanvasItem in _slipped:
+		var home: Array = _slipped[part]
+		part.set(&"position", home[0])
+		part.set(&"rotation", home[1])
+		part.z_index = home[2]
+	_slipped.clear()
 	if rig != null:
 		rig.wear_outer_layer(worn)
+
+
+## 衣服正在脫或正在穿（NE-709）：指定的零件離開原本的位置 to（那根骨頭的座標、骨架像素）、轉 angle；
+## tween 是 null 就馬上到。z 可以把它排到身體後面。wear_jacket 一叫就全部歸位。回傳找不到的零件。
+func slip_parts(names: PackedStringArray, to: Vector2, angle: float, tween: Tween, time: float, z: Variant = null) -> PackedStringArray:
+	var missing := names.duplicate()
+	for part: CanvasItem in (rig.get("_parts") if rig != null else []):
+		if not names.has(String(part.name)):
+			continue
+		missing.erase(String(part.name))
+		if not _slipped.has(part):
+			_slipped[part] = [part.get(&"position"), part.get(&"rotation"), part.z_index]
+		var home: Array = _slipped[part]
+		part.visible = true
+		if z != null:
+			part.z_index = int(z)
+		if tween == null:
+			part.set(&"position", home[0] + to)
+			part.set(&"rotation", home[1] + angle)
+		else:
+			tween.tween_property(part, "position", home[0] + to, time).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+			tween.tween_property(part, "rotation", home[1] + angle, time).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	return missing
+
+
+func hide_parts(names: PackedStringArray) -> void:
+	for part in names:
+		rig.show_part(StringName(part), false)
 
 
 ## 衣服照血量破，和關卡裡、選單裡的她一樣（NE-666）。
