@@ -81,6 +81,7 @@ RES = {
     '⛒': 'res://data/props/ch1_market_roadblock.tres',
     '⛉': 'res://data/npcs/ch1_guard_cabinet.tres',
     '‼': 'res://data/props/suspended_crate_quiet.tres',
+    '⁇': 'res://data/props/suspended_crate_brittle.tres',
     '┅': 'res://data/props/crumbling_walkway.tres',
     'A': 'res://data/props/ch1_switch_a.tres',
     'a': 'res://data/props/ch1_gate_a.tres',
@@ -1064,7 +1065,7 @@ def build_warehouse_full():
     # 場地投擲物（NE-254）：看門狗地盤兩側各一個油桶（丟進地盤或趁牠撲過來時射爆），閘門廳前有鐵管、箱子與高處的水泥塊。
     a.stand(56, 'D')
     a.stand(61, 'D')
-    a.stand(41, 'I')
+    a.stand(41, 'I')   # 這三件在現在的地圖搬到第 34～36 欄，讓開看門狗的鐵門（ch1_layout_v2.json 的 legacy_layout，NE-606）
     a.stand(43, '%')
     a.stand(44, '%')
     a.put(46, 13, '@')
@@ -2415,10 +2416,10 @@ def pipe_ends(area, runs, low_row, top_row=None):
 def build_warehouse_pair():
     front, back = _build_warehouse_pair_v1()
     front, back = _v2_area(front), _v2_area(back)
-    front.put(37, 48, '‼')   # 吊掛貨箱（NE-397）：開關守衛頭上。不掛提示（NE-462、NE-606）
-    # 保留（地圖線）：倉庫第 52～56 欄的上方與地面不要放東西擋住——下面這個貨箱的位置是照看門狗的鍊長、
-    # 以及「砸中後把牠往狗屋那側推」算的；平台、擺設、掩護箱都不要放進這五欄。
-    front.put(33, 48, '‼')   # 吊掛貨箱（不掛提示，打起來時畫面不出字；NE-483；NE-606 從看門狗的地盤搬到貨櫃左邊）：第三段往門口跑的路上，打下來擋牠一下；放低的橫梁占了原來的位置
+    # 吊掛貨箱，砸到地上就散掉（NE-606）：留在原地的話，左邊那個會占住拉鐵門的位置，右邊那個會擋住看門狗繞橫梁的路。
+    front.put(37, 48, '⁇')   # 開關守衛頭上（NE-397）。不掛提示（NE-462、NE-606）
+    front.put(52, 48, '⁇')   # 綠貨櫃和橫梁之間：看門狗打鬥時最常站的地方（實測中位數在第 53 欄）
+    # 保留（地圖線）：倉庫第 52～56 欄的地面不要放東西擋住，看門狗要從這裡繞橫梁。
     # 蒸汽閥（地圖線 NE-450）：保險箱平台上，槍手與督察之間；射開後蒸汽牆擋住督察那一側的子彈。
     back.put(31, 28, 'σ')
     # 第一章的步槍（玩法線 NE-433）：倉庫深處入口、檢查點右邊；看門狗倒下（watchdog_defeated）後才出現。
@@ -2516,7 +2517,7 @@ def build_warehouse_pair():
     # 亮度和其他燈一樣，不調整區的亮度。前廳第 40 欄的吊燈是壞的（燈風格的壞燈機率），綠色貨櫃上留一盞工人的燈；
     # 水坑右岸一盞；往深處的攀爬段兩側牆上各一盞（站位與平台邊緣要看得見）。第 52～56 欄保留給吊掛貨箱，不放。
     # 位置避開燈風格的壞燈（壞不壞由位置決定）；燈具寫明，不讓相鄰的燈輪流換款換到昏暗的警示燈。
-    added_lamps = {(45, 43): 'cage_worklight', (131, 45): 'bulkhead_wall', (139, 26): 'bulkhead_wall', (151, 39): 'bulkhead_wall', (163, 23): 'bulkhead_wall'}
+    added_lamps = {(48, 43): 'cage_worklight', (131, 45): 'bulkhead_wall', (139, 26): 'bulkhead_wall', (151, 39): 'bulkhead_wall', (163, 23): 'bulkhead_wall'}
     for (x, y) in added_lamps:
         assert front.grid.at(x, y) == '.', f'warehouse: lamp cell {x},{y} is {front.grid.at(x, y)!r}'
         front.lamp(x, y)

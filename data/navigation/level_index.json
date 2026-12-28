@@ -105,7 +105,7 @@
 			"height": 56.0,
 			"id": "ch1_warehouse",
 			"layout_path": "res://data/levels/ch1_warehouse_map.json",
-			"sha256": "ce2e8823f061d3233e3858ebb92cae544f23a7a39330c1c31d85a24aac8ed325",
+			"sha256": "01cfd5e66e534b2fea62c579ab5f8e788aeef0a760ffd61e553936ec93686e9f",
 			"tile_size": 16.0
 		},
 		{

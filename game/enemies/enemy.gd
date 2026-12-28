@@ -505,7 +505,7 @@ func _build_hurt_parts() -> void:
 			bone = &""
 		var offset := Vector2(def.get("offset", Vector2.ZERO))
 		var part := hurtbox.add_part(id, size, offset, mult)
-		_parts.append({"box": part, "bone": bone, "offset": offset, "size": size, "mult": mult})
+		_parts.append({"box": part, "bone": bone, "offset": offset, "size": size, "mult": mult, "solid": bool(def.get("solid", false))})
 
 
 ## 受擊範圍改用看得見的身體（NE-599）；一片外形都讀不到時記錄下來，維持長方形。資料沒寫外觀的（測試的替身）本來就是長方形。
@@ -519,12 +519,12 @@ func _build_outline() -> void:
 	hurtbox.use_outline(outline, _outline_reach(outline))
 
 
-## 身體由哪些圖組成；程式畫的部位（沒有掛骨頭的）用它自己的框。
+## 身體由哪些圖組成；程式畫的部位（沒有掛骨頭的）用它自己的框。部位寫 solid 的，開著時它的框也算身體（弱點露在圖的外面）。
 func _fill_outline(outline: BodyOutline) -> bool:
 	if not outline.add_items(rig.body_items() if rig != null else (creature.body_items() if creature != null else []), data.id):
 		return false
 	for entry in _parts:
-		if entry["bone"] == &"":
+		if entry["bone"] == &"" or entry["solid"]:
 			outline.add_box(entry["box"])
 	if _wear != null and rig != null:
 		for part: StringName in _wear.on_weapon():

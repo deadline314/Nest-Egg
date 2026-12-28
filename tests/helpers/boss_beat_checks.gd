@@ -41,12 +41,16 @@ static func _door(suite: EnemySuiteBase) -> void:
 	var seconds := 0.0
 	var lit_first := false
 	var looked := false
+	var under := INF
 	while dog.beat() != null and seconds < 20.0:
 		await suite.physics_frames(1)
 		seconds += 1.0 / 60.0
 		lit_first = lit_first or door._leak != null and not door._sagged
 		looked = looked or player.facing == signi(int(door.global_position.x - player.global_position.x)) and player.gun_lowered and door.has_crushed_drum()
-	suite.check(seconds > 9.0 and seconds < 12.7, "the second one takes about twelve seconds (%.1f)" % seconds)
+		if door._sagged:
+			under = minf(under, absf(player.global_position.x - door.global_position.x))
+	suite.check(under >= door.half_width() + 4.0, "she has walked out from under the door before its strip falls (%.0f px from its middle)" % under)
+	suite.check(seconds > 9.0 and seconds < 11.4, "the second one takes about eleven seconds (%.1f)" % seconds)
 	suite.check(lit_first, "light shows the door and its two hooks before anything moves")
 	suite.check(looked and not player.gun_lowered, "she lowers her gun and looks back at the door, and raises it again after")
 	_check_door(suite, door, "after it")

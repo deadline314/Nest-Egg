@@ -147,7 +147,7 @@ static func damage(sprite: Sprite2D, id: StringName, ratio: float, world_size: V
 
 ## Presentation only: sibling debris dies with the level, has no collision or rewards.
 ## Never called by checkpoint restoration.
-static func rubble(owner: Node2D, id: StringName, body_size: Vector2) -> Sprite2D:
+static func rubble(owner: Node2D, id: StringName, body_size: Vector2, lifetime := RUBBLE_LIFETIME) -> Sprite2D:
 	if id == &"" or not owner.is_inside_tree():
 		return null
 	var loaded := texture(StringName(String(id) + "_broken"))
@@ -164,8 +164,8 @@ static func rubble(owner: Node2D, id: StringName, body_size: Vector2) -> Sprite2
 	resize(sprite, size, false)
 	sprite.position += Vector2(-size.x * 0.5, -size.y)
 	var tween := sprite.create_tween()
-	tween.tween_interval(RUBBLE_LIFETIME * 0.55)
-	tween.tween_property(sprite, "modulate:a", 0.0, RUBBLE_LIFETIME * 0.45)
+	tween.tween_interval(lifetime * 0.55)
+	tween.tween_property(sprite, "modulate:a", 0.0, lifetime * 0.45)
 	tween.tween_callback(sprite.queue_free)
 	return sprite
 

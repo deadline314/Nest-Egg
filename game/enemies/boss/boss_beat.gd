@@ -10,7 +10,7 @@ extends EnemyEntrance
 ##   talk    [劇本場景, 第幾秒開始講, 第幾秒停下來等]：講完才往下演（各國語言長短不同），等的那一刻要是站定的樣子；跳過或演完就收掉（ST-98）
 ##           也可以是好幾段 [[…], […]]；停下來等的秒數寫 0.0 就是不等，演出接著走
 ##   rin     [[秒, 看哪裡, 往後退幾像素], …]：主角轉頭看的東西（名稱同 camera，boss 是頭目自己）；沒寫就一直看著頭目
-##   gun_low 第幾秒起主角把槍放低，演完才舉回來
+##   gun_low 第幾秒起主角把槍放低（剛交過手，會再舉著 3 秒左右才放下），演完才舉回來
 ##   room    開演時兩個人至少隔幾像素（預設 ROOM）；槍還舉著的那種要遠一點，槍管才不會碰到他
 ##   first   演完的第一招；slow 是這一招的預兆放慢幾倍（預設 2）
 
@@ -26,6 +26,8 @@ const VEIL_SIZE := Vector2(3000.0, 2000.0)
 
 ## 說話時兩個人至少隔這麼遠。
 const ROOM := 56.0
+## 走去旁邊站的速度（每秒像素）：走路，不是衝。
+const STEP_SPEED := 110.0
 
 var _flag: StringName
 var _whole := true
@@ -35,6 +37,8 @@ var _next_talk := 0
 var _wait_at := 0.0
 var _waited := 0.0
 var _look: Node2D
+## 她要走去站的地方；INF＝不用走。
+var _step_to := INF
 var _veil: Polygon2D
 var _veil_tween: Tween
 
@@ -178,6 +182,7 @@ func _start(from: float) -> void:
 	super._start(from)
 	_done["dark"] = 0
 	_done["rin"] = 0
+	_step_to = INF
 	if _whole:
 		_step_back()
 		EventBus.boss_bar_set_aside.emit(true)
@@ -203,12 +208,26 @@ func _push_back(player: Player, far: float) -> void:
 	player.velocity.x = away * sqrt(2.0 * player.tuning.ground_deceleration * far)
 
 
+## 頭上有東西要掉下來時，她先走到旁邊。
+func _walk_clear() -> void:
+	var player := enemy._target() as Player
+	if _step_to == INF or player == null:
+		return
+	var left := _step_to - player.global_position.x
+	if absf(left) < 3.0 or player.is_on_wall():
+		_step_to = INF
+		return
+	player.velocity.x = signf(left) * STEP_SPEED
+
+
 func _turn_rin(row: Array) -> void:
 	var player := enemy._target() as Player
 	if player == null:
 		return
 	if float(row[2]) > 0.0:
-		_push_back(player, row[2])
+		_step_to = _boss().beat_step(player.global_position.x, row[2])
+		if _step_to == INF:
+			_push_back(player, row[2])
 	if row[1] == BOSS:
 		player.set_watching(true, enemy)
 		return
@@ -270,6 +289,7 @@ func _play(delta: float) -> void:
 		_read_rows("cues", func(row: Array) -> void: _boss()._beat_cue(StringName(str(row[1])), false))
 		if _whole:
 			_read_rows("rin", _turn_rin)
+			_walk_clear()
 			_read_rows("dark", func(row: Array) -> void: _darken(row[1], row[2]))
 			if _veil != null and _camera() != null:
 				_veil.global_position = _camera().get_screen_center_position()

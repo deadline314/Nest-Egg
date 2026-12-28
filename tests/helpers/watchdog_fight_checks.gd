@@ -105,6 +105,7 @@ static func _stages(suite: EnemySuiteBase) -> Dictionary:
 	dog._refresh_parts()
 	suite.check(dog.fsm.is_in(&"pinned") and dog.is_part_open(Watchdog.POWER), "the shutter pins it and its power source shows")
 	dog.set_physics_process(true)
+	await _shoot_power(suite, dog)
 	dog.break_part(Watchdog.POWER)
 	await suite.physics_frames(2)
 	suite.check(dog.is_dying(), "breaking the power source ends the fight")
@@ -116,6 +117,19 @@ static func _stages(suite: EnemySuiteBase) -> Dictionary:
 	EventBus.mechanism_toggled.disconnect(on_toggle)
 	await suite.end_level(suite.level)
 	return saved
+
+
+## 電源露出來時，站在綠貨櫃上，或從牠頭上跳過去的時候，都打得到。
+static func _shoot_power(suite: EnemySuiteBase, dog: Watchdog) -> void:
+	await suite.physics_frames(30)
+	var power := dog._parts_by_id[Watchdog.POWER]
+	var gun := load("res://data/weapons/pistol.tres") as WeaponData
+	for from: Vector2 in [Vector2(84.0, -48.0), Vector2(-50.0, -90.0)]:
+		var muzzle := Vector2(dog.shutter.global_position.x, 784.0) + from + Vector2(0.0, -38.0)
+		var before := power.health.current
+		WeaponSystem.fire(gun, muzzle, (power.center() - muzzle).normalized(), Combat.Team.PLAYER)
+		await suite.physics_frames(20)
+		suite.check(power.health.current < before, "a shot at the power source from %s hits it (power %s, dog %s facing %d, %d of %d left)" % [muzzle, power.center(), dog.global_position, dog.facing, power.health.current, before])
 
 
 ## 牠從 from 那一邊越過橫梁（height 是相對梁頂的高度，負的從上面）。
@@ -253,11 +267,20 @@ static func _learns(suite: EnemySuiteBase) -> void:
 			suite.check(dog.dock.state == WatchdogDock.State.TORN, "a sound from behind the dock still makes it run into it")
 	dog._pending_shift = false
 	var door := dog.shutter.global_position.x
-	dog.global_position = Vector2(door + 170.0, 700.0)  # 門前的貨櫃上面
-	dog.shutter.slip(true)
+	var bolts := dog.shutter
+	bolts.slip(true)
+	var reach := dog._anchor.x - dog.pattern.leash_length
+	suite.check(door + bolts.half_width() < reach and reach - door < 200.0, "the hanging door is right beside the ground it fights on, just out of reach of the leash (door %.0f, leash %.0f)" % [door, reach])
+	var hit := DamageInfo.new()
+	hit.amount = 1
+	bolts._hooks[0].health.take_damage(hit)
+	suite.check(not bolts.is_cut(0), "its hooks hold until the dock is torn out")
+	bolts.sag(true)
+	dog.global_position = Vector2(door + 170.0, 784.0)  # 綠貨櫃的另一邊
 	dog.fsm.transition(&"idle")
 	await suite.physics_frames(20)
-	dog.shutter._cut_hook(0)
+	bolts._hooks[0].health.take_damage(hit)
+	suite.check(bolts.is_cut(0), "one shot breaks a hook now")
 	suite.check(dog._wary, "it has seen the shutter give way")
 	_stand(suite, door - 90.0)
 	var crouched := false

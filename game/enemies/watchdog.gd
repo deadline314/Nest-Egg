@@ -75,6 +75,8 @@ const DOOR_WARY := 220.0
 const DOOR_STIRS := 30.0
 const DOOR_STOP := Vector2(70, 118)
 const DART_PAST := 104.0
+## 牠站得比門下的地面高這麼多（在貨櫃上）就壓不到牠。
+const PIN_ABOVE := 40.0
 const BITE_REST := 1.0
 const BITE_THROW := Vector2(300, -190)
 const BLAST_LOUD := 1.5
@@ -83,6 +85,8 @@ const BLAST_STAGGER := 0.9
 const DRAG_SLACK := 46.0
 ## 壓在門底下多久沒被打壞就頂開；門壓在離地多高。
 const PINNED_TIME := 8.0
+## 換階段時她離門緣至少這麼遠：半個身體。
+const BODY_CLEAR := 9.0
 const PINNED_HEIGHT := 26.0
 ## 這些時候碰到牠不會受傷。
 const HARMLESS: Array[StringName] = [&"dormant", &"asleep", &"sit", &"yanked", &"caught", &"pinned", &"phase_shift"]
@@ -900,10 +904,16 @@ func _learn_door() -> void:
 	Sfx.play(&"growl", -4.0)
 
 
+## 砸在後半身就是後腿先軟。
+func _environment_pose(info: DamageInfo) -> StringName:
+	return &"environment_rear" if (info.origin.x - global_position.x) * facing < 0.0 else super(info)
+
+
 func _on_shutter_fell() -> void:
 	if phase == LOOSE and not _dying and not _wary:
 		_learn_door()
-	if phase == LOOSE and not _dying and not fsm.is_in(&"dormant") and absf(global_position.x - shutter.global_position.x) < shutter.half_width() + 16.0:
+	if phase == LOOSE and not _dying and not fsm.is_in(&"dormant") and absf(global_position.x - shutter.global_position.x) < shutter.half_width() + 16.0 \
+			and shutter.global_position.y - global_position.y < PIN_ABOVE:
 		fsm.transition(&"pinned")
 
 
@@ -1250,6 +1260,17 @@ func beat_point(what: StringName) -> Vector2:
 				if str(voice.get_meta(MapBubbles.VOICE_OF, "")) == "wh_guard":
 					return voice.global_position + Vector2(-32.0, -34.0)
 	return Vector2.INF
+
+
+## 門要滑下來、鋼條要掉的時候她不能在底下：走到門外；已經在外面就別退進去。
+func beat_step(x: float, far: float) -> float:
+	if shutter == null or not shutter.is_hanging():
+		return INF
+	var clear := shutter.half_width() + BODY_CLEAR
+	var off := x - shutter.global_position.x
+	if absf(off) < clear:
+		return shutter.global_position.x + (clear if off >= 0.0 else -clear)
+	return x if absf(off + signf(x - global_position.x) * far) < clear else INF
 
 
 ## 牠衝過去的時候不會穿過她：挑離她最遠的那一個。

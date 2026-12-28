@@ -17,6 +17,8 @@ extends Resource
 @export_range(8.0, 64.0) var drop_radius: float = 22.0
 ## 打幾下會鬆開。
 @export_range(1, 6) var release_health: int = 1
+## 砸到地上就散掉，不留下來擋路；底下要讓人和敵人一直走過去的地方用。
+@export var shatters := false
 
 
 func hint_for(language: String) -> String:

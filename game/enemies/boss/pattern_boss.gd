@@ -375,19 +375,24 @@ func _on_hit(info: DamageInfo) -> void:
 	if not _awake and not _dying:
 		_meet(true)
 	if info != null and info.environmental:
-		_on_environment_hit()
+		_on_environment_hit(info)
 
 
 ## 被環境機關打中（砸下來的貨箱、通電的纜線）：倒地硬直 environment.stagger 秒，背部電源打開。
 ## 轉換、登場與死亡中不打斷；資料沒設秒數就只受傷。
-func _on_environment_hit() -> void:
+func _on_environment_hit(info: DamageInfo) -> void:
 	if pattern.environment_stagger <= 0.0 or _dying or health.current <= 0 or fsm.current in [&"phase_shift", &"intro", &"dormant"] or _pending_shift:
 		return
 	velocity.x = 0.0
 	if not _environment_hinted:
 		_environment_hinted = true
 		_say(pattern.environment_scene, pattern.environment_message_for(Story.language))
-	_queue_stagger(pattern.environment_stagger, &"environment")
+	_queue_stagger(pattern.environment_stagger, _environment_pose(info))
+
+
+## 被砸倒時用哪個姿勢（資料 poses 的鍵）。
+func _environment_pose(_info: DamageInfo) -> StringName:
+	return &"environment"
 
 
 func _intro_tick(_delta: float) -> void:
@@ -1134,6 +1139,11 @@ func beat_talk(scene: StringName) -> StringName:
 ## 演出裡用名字指的東西在哪裡（鏡頭要看、要走過去）。子類別覆寫；沒有就回傳 Vector2.INF。
 func beat_point(_name: StringName) -> Vector2:
 	return Vector2.INF
+
+
+## 換階段時她往後退 far 像素；頭上有東西要掉下來就回傳該站的 x，沒有回傳 INF。
+func beat_step(_x: float, _far: float) -> float:
+	return INF
 
 
 ## 演出裡場上跟著發生的事。settled＝跳過或短版：不出聲、不噴特效，直接變成最後的樣子。

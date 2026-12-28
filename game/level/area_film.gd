@@ -54,6 +54,8 @@ const WORK_LIGHT_ENERGY := 0.45
 const RIM_FADE := 1.2
 ## 貨比走道更靠近鏡頭：完整蓋住底下的人、木箱、補給與燈，不會有誰貼在貨上面。
 const MOVING_Z := WorldLayers.FRONT_PROPS
+## 短片放下來的東西會落在它身上：演的時候先收起來，演完再出現（那時候不在畫面裡）。
+const PUT_AWAY := &"put_away_for_film"
 ## 捲揚機的圖上（44×20）：鋼索從哪裡出來、兩顆輪子的中心與半徑。
 const DRUM := Vector2(21.3, 19.0)
 const WHEELS: Array[Vector2] = [Vector2(9.0, 3.1), Vector2(36.9, 3.1)]
@@ -360,6 +362,7 @@ func _ready() -> void:
 		if (node as Pickup).visible:
 			_put_away.append(node)
 			(node as Pickup).visible = false
+	get_tree().set_group(PUT_AWAY, &"visible", false)
 	if spec.has("slings"):
 		_sling_art = LitTextures.load_texture(SLING)
 	_claim_people()
@@ -702,6 +705,7 @@ func _put_back() -> void:
 			node.physics_interpolation_mode = mover["interpolation"]
 			for extra: Node in mover["lit"]:
 				extra.queue_free()
+	get_tree().set_group(PUT_AWAY, &"visible", true)
 	for pickup in _put_away:
 		if is_instance_valid(pickup):
 			pickup.visible = true

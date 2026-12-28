@@ -2,7 +2,7 @@ class_name SuspendedLoad
 extends StaticBody2D
 ## 吊掛貨物（NE-397）：鏈條吊著的貨箱，兩條吊帶繞過貨箱、在上面的吊環扣在鉤子上（NE-473）。鏈條最弱的一環是橘色扣環。
 ## 玩家的子彈、近戰或爆炸打到貨箱、鏈條或扣環就鬆開，垂直砸下去：
-## 落地時傷害正下方的敵人（不傷害玩家），之後留在原地當掩體（擋路也擋子彈），遠程敵人也會躲到它後面（CoverSpots，NE-415）。
+## 落地時傷害正下方的敵人（不傷害玩家），之後留在原地當掩體（擋路也擋子彈），遠程敵人也會躲到它後面（CoverSpots，NE-415）；資料寫 shatters 的落地就散掉，不擋路。
 ## 吊著的時候不擋路、不擋子彈，角色可以從底下走過；地上有一塊淡影標出它會砸在哪裡。
 ## 原點在落地那一格的底邊中點。外觀、高度與傷害來自 SuspendedLoadData。狀態（掉下來了沒）跟著檢查點保存。
 
@@ -46,6 +46,15 @@ const RECOIL_DECAY := 4.5
 ## 落地：木板裂開掉木屑、近處停格一下、旁邊的小東西跳起來（NE-662，design/11-free-assets/PROP_WEIGHT.md）。
 const SPLINTERS := {"color": "#a5855a", "speed": 190.0, "size": 3.2}
 const LAND_HITSTOP := 0.045
+## 會散掉的貨箱（SuspendedLoadData.shatters）落地時飛出幾塊木板、多快。
+const BOARDS := 18
+## 散開的箱子比原本寬多少。
+const RUBBLE_SPREAD := 1.4
+## 破掉的箱子在地上留多久（秒）。
+const RUBBLE_STAYS := 3.2
+## 砸在身體上碎掉時，破箱子往外滑開箱子寬度的幾倍。
+const RUBBLE_SLIDE := 1.3
+const BOARD_SPEED := 150.0
 const LAND_NEAR := 340.0
 const LAND_JOLT_REACH := 96.0
 ## 吊著時的輕微擺動（世界像素、每秒弧度）；「減少動態」時不擺。
@@ -266,6 +275,10 @@ func _physics_process(delta: float) -> void:
 	if _drop <= 0.0:
 		_drop = 0.0
 		_land(true)
+	elif data.shatters:
+		var struck := _struck_body()
+		if not struck.is_empty():
+			_land(true, struck)
 	_place_cargo()
 
 
@@ -325,21 +338,52 @@ func hook_pixels() -> float:
 	return HOOK_PIXELS * _rig_scale
 
 
+## 正在掉的箱子碰到敵人的身體了沒：箱子正下方碰到的高度 at、箱子在牠的哪一側 side；沒碰到是空的。
+func _struck_body() -> Dictionary:
+	var box := Rect2(global_position + Vector2(-size_px.x * 0.5, -_drop - size_px.y), size_px)
+	var corners := PackedVector2Array([box.position, Vector2(box.end.x, box.position.y), box.end, Vector2(box.position.x, box.end.y)])
+	for node in get_tree().get_nodes_in_group(&"enemies"):
+		var enemy := node as Enemy
+		if enemy == null or enemy.is_dying() or enemy.hurtbox.outline == null:
+			continue
+		var at := enemy.hurtbox.outline.contact(corners)
+		if at.is_finite():
+			return {"at": Vector2(global_position.x, at.y), "side": 1.0 if global_position.x >= enemy.global_position.x else -1.0}
+	return {}
+
+
 ## 落地：變成掩體；with_effects＝false 是從檢查點還原，不播效果也不造成傷害。
-func _land(with_effects: bool) -> void:
+## struck 是半空中砸到的身體（_struck_body）：在那裡就碎，破掉的箱子從牠身上往外滑到地上。
+func _land(with_effects: bool, struck := {}) -> void:
 	state = State.LANDED
+	var height := _drop
 	_drop = 0.0
-	_shape_node.set_deferred(&"disabled", false)
 	_shackle.hide()
-	FixtureArt.damage(_body, _body_id, 0.0, size_px)
-	CoverSpots.register(self, Rect2(global_position - Vector2(size_px.x * 0.5, size_px.y), size_px))
+	if data.shatters:
+		_cargo.hide()
+		_shadow.hide()
+	else:
+		_shape_node.set_deferred(&"disabled", false)
+		FixtureArt.damage(_body, _body_id, 0.0, size_px)
+		CoverSpots.register(self, Rect2(global_position - Vector2(size_px.x * 0.5, size_px.y), size_px))
 	_stop_hits()
 	if _prompt != null:
 		_prompt.enabled = false
 	if not with_effects:
 		_snap = 0.0
 		return
-	_shove_clear()
+	if data.shatters:
+		var rubble := FixtureArt.rubble(self, _body_id, size_px * RUBBLE_SPREAD, RUBBLE_STAYS)
+		if height > 0.0 and rubble != null:
+			var rest := rubble.position
+			rubble.position.y -= height
+			var seconds := sqrt(2.0 * height / FALL_GRAVITY)
+			var slide := rubble.create_tween().set_parallel()
+			slide.tween_property(rubble, "position:x", rest.x + float(struck["side"]) * size_px.x * RUBBLE_SLIDE, seconds)
+			slide.tween_property(rubble, "position:y", rest.y, seconds).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		_throw_boards(height)
+	else:
+		_shove_clear()
 	# 只傷害敵人：玩家是從遠處把它打下來的那個人，不該被自己設的陷阱砸死。
 	var blast := Explosion.new()
 	blast.radius = data.drop_radius
@@ -347,21 +391,34 @@ func _land(with_effects: bool) -> void:
 	blast.team = Combat.Team.PLAYER
 	blast.source_id = data.id
 	blast.environmental = true
-	blast.position = global_position + Vector2(0.0, -size_px.y * 0.5)
+	blast.position = struck.get("at", global_position + Vector2(0.0, -size_px.y * 0.5))
 	Fx.add_world_node(blast)
-	Fx.dust(global_position, 9, size_px.x)
+	Fx.dust(global_position + Vector2(0.0, -height), 9, size_px.x)
 	for side: float in [-1.0, 1.0]:
-		GunFx.chips(SPLINTERS, Fx.particles(5), global_position + Vector2(side * size_px.x * 0.4, -4.0), Vector2(side, -0.9).normalized(), Color.WHITE)
+		GunFx.chips(SPLINTERS, Fx.particles(5), global_position + Vector2(side * size_px.x * 0.4, -4.0 - height), Vector2(side, -0.9).normalized(), Color.WHITE)
 	for node in get_tree().get_nodes_in_group(PropImpact.GROUP):
 		(node as PropImpact).jolt(global_position, LAND_JOLT_REACH)
 	var camera := get_viewport().get_camera_2d()
 	if camera != null and camera.get_screen_center_position().distance_to(global_position) <= LAND_NEAR:
 		Feel.hitstop(LAND_HITSTOP)
 	Feel.shake_strength(4.0, 0.22, Vector2.DOWN, global_position)
-	# 貨箱沒有破：木頭砸地的重響，不是打碎的聲音。
+	# 貨箱沒有破時只有木頭砸地的重響，不是打碎的聲音。
 	Sfx.play(&"load_land", -1.0)
+	if data.shatters:
+		Sfx.play(&"crate_break", -2.0)
 	EventBus.world_noise.emit(global_position, 1.0)
 	landed.emit(self)
+
+
+## 散掉的木板往兩邊彈開（共用的碎塊池）；「減少動態」時不飛。
+func _throw_boards(height: float) -> void:
+	var pool := DebrisPool.near(self)
+	if pool == null or Settings.get_reduce_ui_motion():
+		return
+	for i in BOARDS:
+		var at := global_position + Vector2(randf_range(-0.5, 0.5) * size_px.x, -height - randf_range(0.2, 0.9) * size_px.y)
+		var velocity := Vector2(randf_range(-1.0, 1.0), -randf_range(0.3, 0.9)) * BOARD_SPEED
+		pool.spawn(at, velocity, global_position.y, randf_range(1.6, 3.4) if i % 3 > 0 else randf_range(5.0, 7.0), Color(str(SPLINTERS["color"])).darkened(randf_range(0.1, 0.45)), DebrisPool.look_of(&"wood"))
 
 
 ## 落地那一刻站在正下方的角色（玩家與還活著的敵人）往比較近的那一側推開，不會被卡在貨箱裡。

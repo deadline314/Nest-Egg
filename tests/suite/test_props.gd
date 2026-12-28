@@ -627,6 +627,13 @@ func _test_suspended_load() -> void:
 	check(crate.capture_state() == true, "a fallen crate saves as fallen")
 	crate.release()
 	check(crate.state == SuspendedLoad.State.LANDED, "a landed crate cannot be released again")
+	var brittle := SuspendedLoad.new()
+	brittle.configure(load("res://data/props/suspended_crate_brittle.tres") as SuspendedLoadData, Vector2i(5, 19), 16, 176.0)
+	brittle.position = crate.position + Vector2(-90.0, 0.0)
+	level._entities.add_child(brittle)
+	brittle.release()
+	await physics_frames(90)
+	check(brittle.state == SuspendedLoad.State.LANDED and brittle._shape_node.disabled and not brittle._cargo.visible, "a brittle crate falls apart and leaves the way open")
 	await end_level(level)
 
 	var restored_level := await start_level(data)

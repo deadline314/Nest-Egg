@@ -21,7 +21,7 @@
 [ext_resource type="Resource" path="res://data/props/ch1_gate_c.tres" id="19_ch1_gate_c"]
 [ext_resource type="Resource" path="res://data/props/ch1_gate_watchdog.tres" id="20_ch1_gate_watchdog"]
 [ext_resource type="Resource" path="res://data/enemies/watchdog.tres" id="21_watchdog"]
-[ext_resource type="Resource" path="res://data/props/suspended_crate_quiet.tres" id="22_suspended_crate_quiet"]
+[ext_resource type="Resource" path="res://data/props/suspended_crate_brittle.tres" id="22_suspended_crate_brittle"]
 [ext_resource type="Resource" path="res://data/npcs/ch1_duty_roster.tres" id="23_ch1_duty_roster"]
 [ext_resource type="Resource" path="res://data/npcs/ch1_pump_service.tres" id="24_ch1_pump_service"]
 [ext_resource type="Resource" path="res://data/npcs/ch1_guard_cabinet.tres" id="25_ch1_guard_cabinet"]
@@ -93,7 +93,7 @@ legend = Dictionary[String, Resource]({
 "s": ExtResource("19_ch1_gate_c"),
 "v": ExtResource("20_ch1_gate_watchdog"),
 "w": ExtResource("21_watchdog"),
-"‼": ExtResource("22_suspended_crate_quiet"),
+"⁇": ExtResource("22_suspended_crate_brittle"),
 "⒟": ExtResource("23_ch1_duty_roster"),
 "ⓟ": ExtResource("24_ch1_pump_service"),
 "⛉": ExtResource("25_ch1_guard_cabinet")

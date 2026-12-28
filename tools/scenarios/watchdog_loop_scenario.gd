@@ -43,7 +43,7 @@ func run() -> void:
 	player = level.player
 	player.health.setup(200, 0.6)
 	player.loadout.refill_all()
-	player.global_position.x = (START_TILE if _style in ["wrap", "stay", "leg", "early", "camp"] else 20.0) * 16.0
+	player.global_position.x = (START_TILE if _style in ["wrap", "stay", "leg", "early", "camp", "crate"] else 20.0) * 16.0
 	snap_camera()
 	AimInput.set_virtual_gamepad(player, true)
 	for node in get_tree().get_nodes_in_group(&"enemies"):
@@ -105,10 +105,24 @@ func _play_fight(dog: Watchdog) -> void:
 	if _style == "camp" and dog.phase < 2:
 		_play_camp(dog)
 		return
+	if _style == "crate" and _drop_crate(dog):
+		return
 	match dog.phase:
 		0: _play_wrap(dog)
 		1: _play_quiet(dog)
 		_: _play_run(dog)
+
+
+## 照平常繞梁，牠經過頭上那個吊箱底下時把箱子射下來。
+func _drop_crate(dog: Watchdog) -> bool:
+	for node in get_tree().get_nodes_in_group(SuspendedLoad.GROUP):
+		var crate := node as SuspendedLoad
+		if crate.is_hanging() and absf(crate.global_position.x - dog.chain.beam_x()) < 120.0 and absf(dog.global_position.x - crate.global_position.x) < 36.0 \
+				and not dog.fsm.is_in(&"dormant"):
+			_press_move(0.0, false)
+			_aim(crate.cargo_center(), fmod(_elapsed, 0.2) < 0.1)
+			return true
+	return false
 
 
 func _play_whistle(dog: Watchdog) -> void:
@@ -186,6 +200,10 @@ func _play_quiet(dog: Watchdog) -> void:
 	var beam := dog.chain.beam_x()
 	var px := player.global_position.x
 	var up := player.global_position.y < dog.chain.beam_top() + 6.0
+	if _from == 1 and not up:  # 直接從這一段開始：先走近讓牠醒，再爬上橫梁
+		_press_move((dog.global_position.x if dog.fsm.is_in(&"dormant") else beam) - px, false)
+		_set_action(&"jump", absf(beam - px) < 54.0 and (player.is_on_floor() or player.velocity.y < 0.0))
+		return
 	_press_move(beam - px if up else 0.0, false)
 	_set_action(&"jump", false)
 	_set_action(&"move_down", not up)

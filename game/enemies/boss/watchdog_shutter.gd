@@ -1,6 +1,7 @@
 class_name WatchdogShutter
 extends Node2D
-## 倉庫進門處的鐵捲門（NE-606 第三段）：只剩兩個鉤子掛著，兩個都射斷就砸下來。砸到看門狗就把牠壓在底下；
+## 天車吊到一半的鐵捲門（NE-606 第三段），掛在綠貨櫃左邊：看門狗的鍊子剛好搆不到，跳過貨櫃就在底下。
+## 只剩兩個鉤子掛著，兩個都射斷就砸下來。砸到看門狗就把牠壓在底下；
 ## 太早射斷只是躺在地上，拉旁邊的吊鍊就收得回去，再來一次。原點在門正下方的地面。
 ## 牠把底座拔起來那一震，最下面的鋼條先掉下來，把門下的空油桶砸扁（ST-98）：油桶留在那裡，看得出下面會被壓到。
 
@@ -16,11 +17,11 @@ const DRUM_ART := "res://art/props/watchdog/drum%s.png"
 ## 躺平的兩片：撕裂的那一頭佔幾像素（沒壓到東西時不裂開，只取完整的部分）。
 const TORN_END := 120.0
 const SIZE := Vector2(104, 46)
-## 門片下緣離地多高（掛著時）；進門那一刻先滑下來一截。
+## 門片下緣離地多高（掛著時）；她第一次走到底下時先滑下來一截。
 const HANG := 112.0
 const SLIP := 12.0
 const SLIP_NEAR := 70.0
-## 底座拔起來的那一震，門片再掉這麼多，上面的縫漏進外面的光。
+## 底座拔起來的那一震，門片再掉這麼多，屋頂的縫漏進外面的光。
 const SAG := 14.0
 const LEAK_COLOR := Color(0.62, 0.78, 0.95)
 ## 照在兩個鉤子上的冷光：這扇門只剩兩個鉤子，之後從暗處也認得出來。
@@ -49,6 +50,10 @@ const SHACKLE_SCALE := 0.85
 const SHACKLE_ROOM := 9.0
 const CEILING := 192.0
 const HOOK_HEALTH := 1
+## 滑下來那一聲多響：不到看門狗會醒的程度，她可以從底下走過去偷哨子。
+const SLIP_NOISE := 0.3
+## 掛著時地上的影子：看得出它會砸在哪裡（和吊掛貨箱同一種畫法）。
+const SHADOW_ALPHA := 0.46
 const HOOK_AT := 40.0
 const HOOK_BOX := Vector2(18, 20)
 ## 掉下來要 0.45 秒：和 shutter_fall 砸到地的那一刻對齊。
@@ -73,6 +78,8 @@ var _rock_time := 0.0
 ## 油桶與鋼條貼在地上，門片砸下來的時候不跟著換到前面去。
 var _ground: Node2D
 var _drum: Texture2D
+var _drum_stands: Node2D
+var _strip: Node2D
 var _drum_crushed: Texture2D
 var _loose: Texture2D
 var _bar: Texture2D
@@ -110,6 +117,13 @@ func _ready() -> void:
 	_ground.z_index = HANGING_Z
 	_ground.draw.connect(_draw_ground)
 	add_child(_ground)
+	_drum_stands = Node2D.new()
+	_drum_stands.draw.connect(_draw_drum)
+	_drum_stands.add_to_group(AreaFilm.PUT_AWAY)
+	_ground.add_child(_drum_stands)
+	_strip = Node2D.new()
+	_strip.draw.connect(_draw_strip)
+	_ground.add_child(_strip)
 	_halves = [LitTextures.load_texture(ART % "flat_left"), LitTextures.load_texture(ART % "flat_right")]
 	_hook_art = LitTextures.load_texture(SuspendedLoad.CHAIN_TEXTURE)
 	for i in 2:
@@ -120,6 +134,7 @@ func _ready() -> void:
 		var health := HealthComponent.new()
 		add_child(health)
 		health.setup(HOOK_HEALTH, 0.0)
+		health.floor_health = HOOK_HEALTH   # 鏈子還沒被震鬆：打得到、會晃，還打不斷
 		var hook := Hurtbox.new()
 		add_child(hook)
 		hook.setup(Combat.Team.ENEMY, health, HOOK_BOX)
@@ -151,7 +166,7 @@ func is_cut(index: int) -> bool:
 	return _cut[index]
 
 
-## 她走進門：門自己滑下來一截卡住。只有第一次。
+## 她走到底下：門自己滑下來一截卡住。只有第一次。
 func slip(quietly := false) -> void:
 	if _slipped or state != State.HANGING:
 		return
@@ -163,7 +178,7 @@ func slip(quietly := false) -> void:
 	_shake_door()
 	Fx.dust(global_position + Vector2(0.0, -CEILING + 8.0), 8, 50.0)
 	Sfx.play(&"shutter_slip", 0.0)
-	EventBus.world_noise.emit(global_position + Vector2(0.0, -_lift), 1.2)
+	EventBus.world_noise.emit(global_position + Vector2(0.0, -_lift), SLIP_NOISE)
 
 
 ## 掛著時門片下緣離地多高。
@@ -171,7 +186,7 @@ func _hung() -> float:
 	return HANG - SLIP - (SAG if _sagged else 0.0)
 
 
-## 門楣上的縫先漏進外面的光：看得到那扇門只剩兩個鉤子。
+## 屋頂的縫先漏進外面的光：看得到那扇門只剩兩個鉤子。
 func let_light_in(quietly := false) -> void:
 	if _leak != null:
 		return
@@ -207,12 +222,14 @@ func sag(quietly := false) -> void:
 	_slipped = true
 	_bar_from = -_lift - 3.0 + SAG
 	_sagged = true
+	for hook in _hooks:
+		hook.health.floor_health = 0
 	_lift = _hung()
 	_place()
 	if quietly:
 		_bar_time = INF
 		_crushed_for = INF
-		_ground.queue_redraw()
+		_redraw_ground()
 		return
 	_bar_time = 0.0
 	_shake_door()
@@ -258,7 +275,7 @@ func _drop_bar(delta: float) -> void:
 		Feel.shake(5.0, 0.25, Vector2.ZERO, global_position)
 		Sfx.play(&"can_crush", 3.0, 0.0, 1, 0.5)
 		Sfx.play(&"load_land", -2.0, 0.0, 1)
-	_ground.queue_redraw()
+	_redraw_ground()
 
 
 ## 鋼條碰到桶口時，它的中心多高。
@@ -281,21 +298,37 @@ func _bar_angle() -> float:
 	return BAR_DROOP * ease(clampf(_bar_time / BAR_HANGS, 0.0, 1.0), 2.0)
 
 
+## 地上的影子、油桶和掉下來的鋼條。
+func _redraw_ground() -> void:
+	for piece: Node2D in [_ground, _drum_stands, _strip]:
+		piece.queue_redraw()
+
+
 func _draw_ground() -> void:
+	if state != State.DOWN:
+		var low := clampf(1.0 - _lift / HANG, 0.0, 1.0)
+		var wide := SIZE.x * lerpf(1.15, 1.0, low)
+		_ground.draw_texture_rect(LightKit.soft_texture(), Rect2(-wide * 0.5, -3.0, wide, 8.0), false, Color(0.0, 0.0, 0.0, SHADOW_ALPHA * (1.0 + low)))
+
+
+func _draw_drum() -> void:
 	var scale_by := DRUM_TALL / _drum.get_height()
 	var squeezed := clampf(_crushed_for / CRUSH_TIME, 0.0, 1.0) if _crushed_for >= 0.0 else 0.0
 	var picture := _drum_crushed if squeezed >= 1.0 else _drum
 	var size := picture.get_size() * scale_by
 	if squeezed < 1.0:
 		size = size.lerp(_drum_crushed.get_size() * scale_by, squeezed)
-	_ground.draw_texture_rect(picture, Rect2(Vector2(DRUM_AT - size.x * 0.5, -size.y), size), false, DRUM_LIT)
+	_drum_stands.draw_texture_rect(picture, Rect2(Vector2(DRUM_AT - size.x * 0.5, -size.y), size), false, DRUM_LIT)
+
+
+func _draw_strip() -> void:
 	if _bar_time < 0.0:
 		return
 	var covered := state == State.DOWN
-	_ground.draw_set_transform(BAR_FLAT_AT if covered else _bar_place(), 0.0 if covered else _bar_angle())
+	_strip.draw_set_transform(BAR_FLAT_AT if covered else _bar_place(), 0.0 if covered else _bar_angle())
 	var bar := _bar.get_size() * SIZE.x / _bar.get_width()
-	_ground.draw_texture_rect(_bar, Rect2(-bar * 0.5, bar), false)
-	_ground.draw_set_transform(Vector2.ZERO)
+	_strip.draw_texture_rect(_bar, Rect2(-bar * 0.5, bar), false)
+	_strip.draw_set_transform(Vector2.ZERO)
 
 
 ## 牠一步一步跑近：掛著的門片抖一下，近了才掉灰。
@@ -347,7 +380,7 @@ func _hang_again() -> void:
 		hook.health.is_dead = false
 		hook.health.heal(HOOK_HEALTH)
 		hook.set_deferred(&"monitorable", true)
-	_ground.queue_redraw()
+	_redraw_ground()
 	raised.emit()
 
 
@@ -373,7 +406,7 @@ func _physics_process(delta: float) -> void:
 				Fx.dust(global_position + Vector2(-SIZE.x * 0.4, 0.0), 12, 130.0)
 				Fx.dust(global_position + Vector2(SIZE.x * 0.4, 0.0), 12, 130.0)
 				EventBus.world_noise.emit(global_position, 2.0)
-				_ground.queue_redraw()
+				_redraw_ground()
 				fell.emit()
 		State.RISING:
 			_lift = move_toward(_lift, _hung(), (HANG - LIE) / RISE_TIME * delta)

@@ -445,6 +445,24 @@ func _test_watchdog_crate() -> void:
 		await physics_frames(1)
 	check(absf(frames / 60.0 - dog.pattern.environment_stagger) < 0.15, "the knock-down lasts the environment stagger (%.2f s)" % (frames / 60.0))
 	await end_level(level)
+	# 一砸就散的貨箱砸在後半身：碰到牠的那一格就碎，後腿先軟、趴住再站起來，箱子不穿過身體。
+	await open_level(ARENA_TILE - 9.0)
+	dog = await _spawn_at(ARENA_TILE)
+	await wait_state(dog, &"idle", 120)
+	dog.set_physics_process(false)
+	var brittle := _crate_at(ARENA_TILE, "res://data/props/suspended_crate_brittle.tres")
+	brittle.position.x = dog.position.x - 13.0 * dog.facing  # 箱子的邊緣越過牠的正中間，還是算後半身
+	await physics_frames(2)
+	brittle.release()
+	var lowest := brittle.drop_height()
+	while brittle.state != SuspendedLoad.State.LANDED and lowest > 0.0:
+		lowest = brittle.drop_height()
+		await physics_frames(1)
+	dog.set_physics_process(true)
+	await physics_frames(4)
+	check(lowest > 30.0 and not brittle._cargo.visible, "a brittle crate breaks on the dog's back, not on the floor (%.0f px up)" % lowest)
+	check(dog.fsm.is_in(&"yanked") and dog.get("_stagger_pose") == &"environment_rear", "hit from behind, its hind legs give way first (%s)" % dog.get("_stagger_pose"))
+	await end_level(level)
 	# 落地的貨箱擋在中間：一般撲咬不撲向它（不會一直撞貨箱），改用別的招。
 	await open_level(ARENA_TILE - 5.5)  # 在吠叫範圍（72 像素）外
 	var guard := await _spawn_at(ARENA_TILE)
@@ -487,9 +505,9 @@ func _spawn_at(tile: float) -> PatternBoss:
 	return dog
 
 
-func _crate_at(tile: float) -> SuspendedLoad:
+func _crate_at(tile: float, path := CRATE_PATH) -> SuspendedLoad:
 	var crate := SuspendedLoad.new()
-	crate.configure(load(CRATE_PATH) as SuspendedLoadData, Vector2i(int(tile), 19), 16, 160.0)
+	crate.configure(load(path) as SuspendedLoadData, Vector2i(int(tile), 19), 16, 160.0)
 	crate.position = Vector2(tile * 16.0, FLOOR_Y)
 	level._entities.add_child(crate)
 	return crate
