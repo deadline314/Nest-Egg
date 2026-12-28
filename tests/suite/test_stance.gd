@@ -60,7 +60,7 @@ func _test_everyone_has_their_own_stance() -> void:
 		var rig := StanceAudit.dress(runner, data)
 		StanceAudit.stand(rig, data, "calm")
 		var r := StanceAudit.measure(rig, data.rig_weapon)
-		stances[id] = {"spread": r["spread"] / absf(rig.rest(&"hip").y), "balance": r["balance"], "lean": r["lean"], "knee": maxf(r["knee"][0], r["knee"][1])}
+		stances[id] = {"spread": r["spread"] / (absf(rig.rest(&"hip").y) * rig.body_scale()), "balance": r["balance"], "lean": r["lean"], "knee": maxf(r["knee"][0], r["knee"][1])}
 		rig.queue_free()
 	var guard: Dictionary = stances["grunt"]
 	check(stances["heavy_gunner"]["spread"] > guard["spread"] * 1.2 and stances["heavy_gunner"]["knee"] < 25.0, "the heavy gunner stands wide on nearly straight legs (%s)" % stances)

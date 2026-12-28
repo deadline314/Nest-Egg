@@ -3,7 +3,7 @@
   "display_name": "精銳保全",
   "rig": "res://art/rigs/trooper_elite.json",
   "texture_scale": 0.05,
-  "scale": 1.0,
+  "scale": 1.08,
   "description": "外觀（skin）定義：textures 是零件圖片的尺寸與支點；parts 是把圖片掛到骨頭上的方式。由 tools/comfyui/cut_layers.py 依分件圖層切出。",
   "textures": {
     "head_visor_up": {"file": "parts/head_visor_up.png", "size": [164, 204], "pivot": [64.13, 204.35], "toned": true, "note": "面罩裂了往上掀，和 head 同框（NE-610）"},

@@ -5276,8 +5276,8 @@
           "bones": {
             "arm_front_upper": 0.2,
             "arm_front_lower": -0.3,
-            "chest": 0.2,
-            "head": 0.12,
+            "chest": 0.08,
+            "head": 0.0,
             "arm_back_upper": 0.2,
             "arm_back_lower": -0.25
           }

@@ -116,7 +116,7 @@ const MEET_IN := 20.0
 const MEET_REACH := Vector2(5.0, 13.4)
 const MEET_UNTIL := 0.42
 const MEET_RISE := Vector2(12.0, 3.0)  ## 手比原本的架勢最多高多少、低多少；刀身會跟著轉的再多低一點
-const MEET_LOWER := 6.0
+const MEET_LOWER := 8.0
 const MEET_FLIP := 0.5  ## 刀尖朝下接要近這麼多才翻過去，翻回來也是
 const MEET_SETTLED := 0.2  ## 架好這麼久才翻，剛按下去時人還沒蹲低，看起來每一下都偏低
 const MEET_UPRIGHT := -1.05  ## 平常刀立著接，往前斜一點
@@ -855,7 +855,10 @@ func _meet_blow(path: PackedFloat32Array, delta: float) -> void:
 		if float(meet[1]) >= 1.0 and guard.part != MeleeGuard.Part.COUNTER and player._block_time > MEET_SETTLED:  # 打得低時手不用追下去，刀尖翻朝下接；翻過去要近得夠多才翻，不會來回跳
 			var over := at + Vector2.from_angle(across) * length
 			var margin := -MEET_FLIP if _met > 0.0 and cos(_met_blade - across) < 0.0 else MEET_FLIP
-			if over.distance_to(stance) + margin < (at - Vector2.from_angle(across) * length).distance_to(stance):
+			var flip := over.distance_to(stance) + margin < (at - Vector2.from_angle(across) * length).distance_to(stance)
+			if _met > 0.0 and is_instance_valid(player._held_blow) and player._held_blow.is_blow_held():  # 架住以後就維持那一面，不在他的棍子底下翻刀
+				flip = margin < 0.0
+			if flip:
 				across += PI
 		var grip := at - Vector2.from_angle(across) * length
 		var follow := 1.0 - exp(-delta * MEET_FOLLOW)

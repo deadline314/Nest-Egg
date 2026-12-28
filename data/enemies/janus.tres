@@ -12,6 +12,7 @@ localized_names = Dictionary[String, String]({"en": "Gatekeeper", "ja": "門番"
 attack_category = &"melee"
 hit_material = &"metal"
 body_size = Vector2(18, 58)
+hit_size = Vector2(0, 60)
 color = Color(0.56, 0.6, 0.66, 1.0)
 max_health = 60
 move_speed = 30.0

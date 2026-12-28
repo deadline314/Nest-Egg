@@ -11,6 +11,7 @@ display_name = "天穹鎮暴員"
 attack_category = &"charge"
 hit_material = &"armor"
 body_size = Vector2(18, 46)
+hit_size = Vector2(0, 49)
 color = Color(0.851, 0.541, 0.227, 1.0)
 max_health = 8
 move_speed = 30.0

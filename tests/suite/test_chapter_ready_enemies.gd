@@ -340,6 +340,7 @@ func _test_riot_shield_drops_flat() -> void:
 		info.ignore_invulnerability = true
 		info.origin = rusher.global_position + Vector2(rusher.facing * (40.0 if from_front else -40.0), -20.0)
 		var floor_y := rusher.global_position.y
+		var shield_scale := rusher.rig.body_scale()
 		rusher.health.take_damage(info)
 		await physics_frames(1)  # 掉落物下一格才進場景
 		var shield: RigDebris = null
@@ -353,7 +354,7 @@ func _test_riot_shield_drops_flat() -> void:
 				await physics_frames(1)
 				deepest = maxf(deepest, shield.global_position.y + shield._reach_down())
 			check(deepest < floor_y + 1.5, "the dropped shield never sinks into the floor (%.1f px)" % (deepest - floor_y))
-			check(shield._reach_down() < 8.0 and shield.global_position.y + shield._reach_down() > floor_y - 4.0, "the dropped shield rests flat on the floor")
+			check(shield._reach_down() < 8.0 * shield_scale and shield.global_position.y + shield._reach_down() > floor_y - 4.0, "the dropped shield rests flat on the floor")
 		rusher.queue_free()
 		await physics_frames(2)
 	await end_level(level)

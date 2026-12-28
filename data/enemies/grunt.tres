@@ -13,6 +13,7 @@ display_name = "天穹保全"
 attack_category = &"ranged"
 hit_material = &"armor"
 body_size = Vector2(14, 44)
+hit_size = Vector2(0, 49)
 color = Color(0.816, 0.341, 0.310, 1.0)
 max_health = 4
 move_speed = 36.0

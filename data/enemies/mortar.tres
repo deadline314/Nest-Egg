@@ -13,6 +13,7 @@ display_name = "天穹擲彈兵"
 attack_category = &"explosive"
 hit_material = &"metal"
 body_size = Vector2(16, 46)
+hit_size = Vector2(0, 49)
 color = Color(0.753, 0.439, 0.227, 1.0)
 max_health = 5
 move_speed = 55.0

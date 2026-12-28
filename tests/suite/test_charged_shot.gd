@@ -363,6 +363,7 @@ func _test_railgun() -> void:
 	var rail := await _take("railgun", BLOCK_X - 90.0)
 	var behind := _spawn("grunt", BLOCK_X + 130.0, TOUGH)
 	behind.set_physics_process(false)
+	behind.global_position.y += 5.0  # 這條線要打在胸口，不是舉槍的手臂
 	PadInput.press(&"shoot")
 	await physics_frames(100)
 	check(_mag() == 2 and _player.charged.is_ready(), "軌道槍先打一發，再蓄滿（剩 %d 發、蓄 %.2f）" % [_mag(), _player.charged.progress()])

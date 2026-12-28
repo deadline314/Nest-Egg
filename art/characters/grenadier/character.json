@@ -3,7 +3,7 @@
   "display_name": "擲彈兵",
   "rig": "res://art/rigs/grenadier.json",
   "texture_scale": 0.05,
-  "scale": 1.0,
+  "scale": 1.07,
   "description": "外觀（skin）定義：textures 是零件圖片的尺寸與支點；parts 是把圖片掛到骨頭上的方式。由 tools/comfyui/cut_layers.py 依分件圖層切出。",
   "textures": {
     "pelvis": {

@@ -11,6 +11,7 @@ display_name = "收帳人·押運手"
 attack_category = &"melee"
 hit_material = &"armor"
 body_size = Vector2(16, 46)
+hit_size = Vector2(0, 51)
 color = Color(0.86, 0.42, 0.24, 1.0)
 max_health = 6
 move_speed = 42.0

@@ -11,6 +11,7 @@ display_name = "收帳人·督察"
 attack_category = &"melee"
 hit_material = &"armor"
 body_size = Vector2(18, 50)
+hit_size = Vector2(0, 54)
 color = Color(0.900, 0.300, 0.250, 1.0)
 max_health = 28
 persists_damage = true

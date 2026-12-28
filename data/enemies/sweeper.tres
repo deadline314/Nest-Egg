@@ -13,6 +13,7 @@ display_name = "清掃兵"
 attack_category = &"ranged"
 hit_material = &"armor"
 body_size = Vector2(14, 44)
+hit_size = Vector2(0, 47)
 color = Color(0.620, 0.690, 0.760, 1.0)
 max_health = 3
 move_speed = 34.0

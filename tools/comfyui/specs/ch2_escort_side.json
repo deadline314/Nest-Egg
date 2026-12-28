@@ -2,7 +2,7 @@
   "description": "收帳人·押運手（ch2_escort）的分件規格，由 tools/comfyui/field_spec.py 依姿勢關鍵點產生（功能姿勢來源：自然走姿、四肢分開）。欄位說明同 rin_side.json；做法見 .claude/skills/character-art-pipeline 的「功能姿勢來源與關節處理」。產生後的調整直接改這份檔案。",
   "id": "ch2_escort",
   "display_name": "收帳人·押運手",
-  "scale": 1.22,
+  "scale": 1.35,
   "height": 46.0,
   "seam": 12,
   "illustration_px_per_wp": 25.41,

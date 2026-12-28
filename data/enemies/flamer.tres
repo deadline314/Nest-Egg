@@ -13,6 +13,7 @@ display_name = "火焰兵"
 attack_category = &"beam"
 hit_material = &"armor"
 body_size = Vector2(18, 50)
+hit_size = Vector2(0, 53)
 color = Color(1.0, 0.541, 0.102, 1.0)
 max_health = 9
 move_speed = 28.0

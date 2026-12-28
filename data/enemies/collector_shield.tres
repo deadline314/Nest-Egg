@@ -11,6 +11,7 @@ display_name = "收帳人·盾手"
 attack_category = &"charge"
 hit_material = &"armor"
 body_size = Vector2(14, 44)
+hit_size = Vector2(0, 49)
 color = Color(0.780, 0.440, 0.200, 1.0)
 max_health = 7
 move_speed = 30.0

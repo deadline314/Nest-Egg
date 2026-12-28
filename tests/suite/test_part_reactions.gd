@@ -78,10 +78,13 @@ func _hit_part(enemy: Enemy, bone: StringName, amount := 1, from := -1.0) -> voi
 	enemy.hurtbox.receive(info)
 
 
-## 真的從正面朝他握槍的手開一槍。
+## 真的從正面朝他握槍的手開兩槍：手要挨兩點傷害槍才會掉。
 func _shoot_hand(guard: Enemy) -> void:
-	shoot_from(guard.rig.bone(&"hand_front").global_position + Vector2(guard.facing * 70.0, 0.0), Vector2(-guard.facing, 0.0), PISTOL_SHOT)
-	await physics_frames(14)
+	for i in 2:
+		if guard.held_weapon == "":
+			return
+		shoot_from(guard.rig.bone(&"hand_front").global_position + Vector2(guard.facing * 70.0, 0.0), Vector2(-guard.facing, 0.0), PISTOL_SHOT)
+		await physics_frames(14)
 
 
 func _gun() -> DroppedWeapon:
@@ -1047,7 +1050,7 @@ func _test_waist_gear() -> void:
 		var info := hit(1, true, guard.global_position)
 		info.bone = entry[0]
 		check(HitSurface.of(guard.hurtbox, info) == entry[1], "%s is %s" % entry)
-	_strike_at(guard, guard.global_position - Vector2(0.0, 36.0))
+	_strike_at(guard, guard.global_position - Vector2(0.0, 36.0) * guard.rig.body_scale())
 	check(guard._broken_gear == null, "a hit on the shoulder leaves the gear on his waist alone")
 	var item := HitSurface.gear(guard.data.rig_skin)
 	var host := guard.rig.contact_surface(StringName(str(item["part"])))

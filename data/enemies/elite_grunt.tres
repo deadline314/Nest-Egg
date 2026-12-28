@@ -13,6 +13,7 @@ display_name = "精銳保全"
 attack_category = &"ranged"
 hit_material = &"armor"
 body_size = Vector2(14, 44)
+hit_size = Vector2(0, 48)
 color = Color(1.0, 0.784, 0.29, 1.0)
 max_health = 9
 move_speed = 46.0

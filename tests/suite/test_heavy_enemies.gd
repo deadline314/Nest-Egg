@@ -768,6 +768,7 @@ func _test_platform_strike_contact() -> void:
 	player.loadout.equip(load("res://data/weapons/melee/melee_glaive.tres") as WeaponData)
 	for side: int in [1, -1]:
 		var grunt := await _still_grunt(53.0 + side * 1.7)
+		grunt.global_position.y += 6.0  # 刀剛好從他頭上過去
 		place_player(53.0, 16 * 16.0)
 		player._melee_cooldown_left = 0.0
 		player._melee_combo_left = 0.0  # 兩個面向都從第一招（平刺）開始，不接上一個面向的連段

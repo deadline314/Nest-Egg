@@ -12,6 +12,7 @@ const BATCH := 12
 
 func run() -> void:
 	_test_heights()
+	_test_fighters_reach_her()
 	_test_shapes_are_fresh()
 	await _test_every_enemy()
 	await _test_near_misses()
@@ -93,7 +94,7 @@ func _still(x_tile: float, path := GRUNT_PATH) -> Enemy:
 func _test_near_misses() -> void:
 	await open_level(3.0)
 	level.player.process_mode = Node.PROCESS_MODE_DISABLED
-	for path: String in ["res://data/enemies/slasher.tres", "res://data/enemies/flamer.tres"]:
+	for path: String in ["res://data/enemies/slasher.tres"]:   # 彎著腰的刀手：頭的後上方空著一大塊；其他人幾乎填滿長方形
 		var enemy := await _still(20.0, path)
 		var line := Checks.near_miss(enemy)
 		check(line[2] > 6.0, "%s: a shot can cross %.0f px of the old box without touching the body" % [enemy.data.id, line[2]])
@@ -179,3 +180,13 @@ func _test_heights() -> void:
 	var usual: float = sorted[sorted.size() / 2]
 	for id in tall:
 		check(tall[id] >= usual * 0.86, "%s stands as tall as other grown people (%.1f of %.1f)" % [id, tall[id], usual])
+
+
+## 會動手的大人站直至少和穿靴子的凜一樣高（NE-654）；裁是女性，和她差不多就好。
+func _test_fighters_reach_her() -> void:
+	var her := RigLibrary.standing_height("rin")
+	for file in ResourceLoader.list_directory("res://data/enemies"):
+		var data := load("res://data/enemies/" + file) as EnemyData if file.ends_with(".tres") else null
+		if data != null and not data.rig_skin.is_empty():
+			var height := RigLibrary.standing_height(data.rig_skin)
+			check(height >= her * (0.97 if data.rig_skin == "atropos" else 0.995), "%s stands as tall as she does (%.1f of %.1f)" % [data.id, height, her])

@@ -53,6 +53,8 @@ static func measure(enemy: Enemy) -> Dictionary:
 ## 穿過舊的長方形最長、卻碰不到身體的一條彈道：[經過的點, 方向, 在長方形裡的長度]。以前這樣射都算打中。
 static func near_miss(enemy: Enemy) -> Array:
 	var box := enemy.hurtbox.corners()
+	for i in 4:
+		box[i].y = minf(box[i].y, enemy.global_position.y)  # 地板底下打不到
 	var center := (box[0] + box[2]) * 0.5
 	var half := box[0].distance_to(box[2]) * 0.5
 	var best := [center, Vector2.RIGHT, 0.0]

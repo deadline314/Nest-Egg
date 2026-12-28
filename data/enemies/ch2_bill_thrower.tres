@@ -13,6 +13,7 @@ display_name = "收帳人·票據投手"
 attack_category = &"ranged"
 hit_material = &"flesh"
 body_size = Vector2(14, 44)
+hit_size = Vector2(0, 46)
 color = Color(0.92, 0.82, 0.55, 1.0)
 max_health = 5
 move_speed = 28.0

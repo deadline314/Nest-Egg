@@ -13,6 +13,7 @@ display_name = "迷彩獵手"
 attack_category = &"melee"
 hit_material = &"flesh"
 body_size = Vector2(13, 42)
+hit_size = Vector2(0, 44)
 color = Color(0.349, 0.906, 0.839, 1.0)
 max_health = 4
 move_speed = 46.0
