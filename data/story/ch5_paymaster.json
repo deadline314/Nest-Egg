@@ -3741,7 +3741,7 @@
     {
      "do": "say",
      "speaker": "factory_terminal",
-     "text": "復原會用掉錨人的記憶，用掉的不會還。請本人確認。",
+     "text": "復原會用掉錨人的記憶，使用過之後不會歸還。請本人確認。",
      "ja": "復元には錨の方の記憶を使います。使った記憶は戻りません。ご本人が確認してください。",
      "en": "Restoration uses the anchor's memories. They will not be returned. The anchor must confirm in person."
     },

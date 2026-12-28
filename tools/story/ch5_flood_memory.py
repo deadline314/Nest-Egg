@@ -170,7 +170,7 @@ def _chair_scene() -> tuple:
         letterbox(), sfx("amb_generator", -8), fade(0.0, 1.4), wait(1.0),
         say("factory_terminal", "凜的記憶已讀取完成，可以復原。"),
         wait(0.5),
-        say("factory_terminal", "復原會用掉錨人的記憶，用掉的不會還。請本人確認。"),
+        say("factory_terminal", "復原會用掉錨人的記憶，使用過之後不會歸還。請本人確認。"),
         wait(2.6),
         say("old_k", "妳現在答不了。我來按吧。"),
         move("old_k", KNEEL_X, CFLOOR, t=0.5, then="kneel", pose_reason="確認鍵在錨椅的扶手前端，跪下來才按得到，也才和坐著的她一樣高。", pose_support="一邊膝蓋跪在地下室的地上，另一腳踩穩。"),
