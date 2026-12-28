@@ -18,8 +18,8 @@
    "texture": "res://art/items/world/ward_list.png",
    "scale": 0.115,
    "grip": [
-    48,
-    78
+    30,
+    76
    ]
   },
   "umbrella": {
@@ -38,11 +38,12 @@
    "hand": "front",
    "space": "chest",
    "at": [
-    7,
-    -4
+    5.5,
+    -4.5
    ],
-   "angle": 0.2,
-   "time": 0.4
+   "angle": -0.2,
+   "time": 0.4,
+   "shape": "pinch"
   },
   {
    "do": "take",

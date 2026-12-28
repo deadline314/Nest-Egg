@@ -31,6 +31,7 @@ STUB = 105      # 收帳人那一輪的手，手腕往袖口裡多留多少
 WHO = {
     "rin": ("hand_back", ("pinch", "pinch_thumb"), 0.0135, "hand_left", (72.0, 128.0), PIN),
     "old_k": ("hand_front", ("near_pinch", "near_pinch_over"), NEAR_SCALE, "hand", NEAR_WRIST, NEAR_PIN),
+    "nurse": ("hand_front", ("near_pinch", "near_pinch_over"), 0.0085, "hand", (170.0, 288.0), NEAR_PIN),
 }
 SHARED = {"old_k": ["old_k_robe"]}      # 同一個人的另一套衣服，用同一張手
 
@@ -77,6 +78,21 @@ def near_pair(factor: float, ink: float, gain: np.ndarray, wrist: float, rim=Tru
     over = np.array(whole)
     over[..., 3] = np.minimum(over[..., 3], np.array(part))
     return [image.crop((left, 0, image.width, image.height)) for image in (whole, Image.fromarray(over))]
+
+
+HEEL = ((12.0, 51.5), (66.0, 82.5))      # 老K的掌根往手腕收：這條線（遊戲貼圖的像素）下面切掉、重描外框，鐵袖口下面才不會露出一個尖角
+
+
+def narrowed(image: Image.Image, ink: float) -> Image.Image:
+    p = np.array(image).astype(float)
+    y, x = np.mgrid[:p.shape[0], :p.shape[1]]
+    (ax, ay), (bx, by) = HEEL
+    above = ((ay + (x - ax) * (by - ay) / (bx - ax)) - y) * (bx - ax) / np.hypot(bx - ax, by - ay)
+    near = x < bx
+    edge = np.where(near, np.clip(ink + 0.5 - above, 0, 1), 0)[..., None]
+    p[..., :3] = p[..., :3] * (1 - edge) + np.array(line.INK, float) * edge
+    p[..., 3] *= np.where(near, np.clip(above + 0.5, 0, 1), 1)
+    return Image.fromarray(np.round(p).astype("uint8"))
 
 
 def tinted(image: Image.Image, gain: np.ndarray) -> Image.Image:
@@ -274,7 +290,9 @@ def main() -> None:
         gain = skin(folder / f"parts/{like}.png") / skin(FINE / f"{sources[0]}.png")
         texel = json.loads((folder / "character.json").read_text(encoding="utf8"))["texture_scale"]
         factor = scale / texel
-        images = near_pair(factor, INK / texel, gain, wrist[0]) if sources[0].startswith("near") else [tinted(scaled(name, factor, INK / texel), gain) for name in sources]
+        images = near_pair(factor, INK / texel, gain, wrist[0], who == "old_k") if sources[0].startswith("near") else [tinted(scaled(name, factor, INK / texel), gain) for name in sources]
+        if who == "old_k":
+            images = [narrowed(image, INK / texel) for image in images]
         names = ("hand_pinch", "hand_pinch_over" if sources[0].startswith("near") else "hand_pinch_thumb")
         for name, image in zip(names, images):
             image.save(folder / f"parts/{name}.png")
@@ -287,7 +305,7 @@ def main() -> None:
                 spec["textures"][name] = {**done, "file": f"{'' if body == who else f'../{who}/'}parts/{name}.png", "size": list(images[0].size), "pivot": [round(wrist[0] * factor, 2), round(wrist[1] * factor, 2)],
                                           "note": "art_src/characters/pinch_hand/build.py"}
             part = next(p for p in spec["parts"] if p["name"] == bone)
-            if who == "old_k":      # 他沒有握拳的圖：平常握東西、拿槍還是原本那隻手，只有寫明 pinch 才捏
+            if who != "rin":      # 沒有握拳的圖：平常握東西、拿槍還是原本那隻手，只有寫明 pinch 才捏
                 part.update(grip_texture=part["texture"], grip_offset=[0.0, 0.0])
                 spec["textures"].pop("hand_pinch_thumb", None)
             part.setdefault("grip_shapes", {})["pinch"] = {"texture": names[0], "over": names[1], "offset": offset, "bend": 60}

@@ -250,6 +250,30 @@
       ],
       "touched_up": true,
       "note": "art_src/characters/pinch_hand/far.py"
+    },
+    "hand_pinch": {
+      "file": "parts/hand_pinch.png",
+      "size": [
+        139,
+        82
+      ],
+      "pivot": [
+        28.9,
+        48.96
+      ],
+      "note": "art_src/characters/pinch_hand/build.py"
+    },
+    "hand_pinch_over": {
+      "file": "parts/hand_pinch_over.png",
+      "size": [
+        139,
+        82
+      ],
+      "pivot": [
+        28.9,
+        48.96
+      ],
+      "note": "art_src/characters/pinch_hand/build.py"
     }
   },
   "parts": [
@@ -362,7 +386,23 @@
       "name": "hand_front",
       "texture": "hand",
       "bone": "hand_front",
-      "z": 10
+      "z": 10,
+      "grip_texture": "hand",
+      "grip_offset": [
+        0.0,
+        0.0
+      ],
+      "grip_shapes": {
+        "pinch": {
+          "texture": "hand_pinch",
+          "over": "hand_pinch_over",
+          "offset": [
+            4.463,
+            -0.791
+          ],
+          "bend": 60
+        }
+      }
     }
   ],
   "pose_parts": {
