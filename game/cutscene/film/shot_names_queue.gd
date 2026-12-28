@@ -3,7 +3,7 @@ extends "res://game/cutscene/film/names_shot.gd"
 
 const NAME := 5.90                 ## 念到他太太；names.py 對著這個時間
 ## 誰、頭在圖裡的哪一塊、什麼時候抬起來。離喇叭近的先。
-const HEADS := [[Rect2(340, 480, 240, 170), 1.05], [Rect2(750, 565, 145, 125), 1.55], [Rect2(900, 340, 120, 105), 1.80], [Rect2(1145, 235, 105, 105), 2.10], [Rect2(1330, 148, 84, 80), 2.30], [Rect2(1436, 178, 70, 70), 2.62], [Rect2(1532, 122, 80, 68), 2.50], [Rect2(1655, 68, 70, 58), 2.85]]
+const HEADS := [[Rect2(340, 480, 240, 170), 1.05], [Rect2(752, 444, 128, 144), 1.55], [Rect2(900, 340, 120, 105), 1.80], [Rect2(1145, 235, 105, 105), 2.10], [Rect2(1330, 148, 84, 80), 2.30], [Rect2(1436, 178, 70, 70), 2.62], [Rect2(1532, 122, 80, 68), 2.50], [Rect2(1655, 68, 70, 58), 2.85]]
 ## 看得到地面的幾塊，和每一塊同時有幾圈：水圈不能落在人身上。
 const GROUND := [Rect2(470, 40, 560, 180), Rect2(1080, 30, 220, 190), Rect2(590, 420, 150, 190), Rect2(200, 500, 110, 480), Rect2(1280, 600, 480, 140), Rect2(1120, 740, 640, 270)]
 const RINGS := [14, 6, 5, 7, 10, 18]
@@ -18,7 +18,7 @@ var _shut: Sprite2D
 func _build() -> void:
 	fade_out = false
 	_queue = plate(world, "names/queue")
-	tune(_queue, {"nudge_count": 5, "nudge_at": [Vector4(640, 750, 80, 90), Vector4(530, 760, 150, 200), Vector4(215, 180, 240, 230), Vector4(895, 330, 210, 90), Vector4(830, 760, 90, 110)], "water": Vector2(215, 260), "water_sides": Vector2(1695, 1791), "water_sway": 3.0})
+	tune(_queue, {"nudge_count": 5, "nudge_at": [Vector4(640, 750, 80, 90), Vector4(530, 760, 150, 200), Vector4(215, 180, 240, 230), Vector4(895, 330, 210, 90), Vector4(815, 610, 70, 80)], "water": Vector2(215, 260), "water_sides": Vector2(1695, 1791), "water_sway": 3.0})
 	for head: Array in HEADS:
 		var low := plate(world, "names/queue_low", (head[0] as Rect2).position)
 		low.region_enabled = true

@@ -7,8 +7,8 @@ const SCREEN := Vector2(137, 490)
 const PEOPLE := [[195, 285], [318, 424], [455, 540], [568, 688], [712, 812], [825, 1075], [1366, 1482], [1494, 1600]]
 ## 中斷版：誰先轉回去看申請機。
 const TURNS := [2.9, 3.5, 3.2, 3.8, 4.15, 4.4, 5.2, 4.7]
-## 蹲著的女人自己一層；阿梨來的時候她往撐黑傘的人那邊靠，兩個人的頭才不會疊成一直線。
-const NURSE := Vector2(1050, 500)
+## 護理師自己一層；阿梨來的時候她往撐黑傘的人那邊站，兩個人才不會疊在一起。
+const NURSE := Vector2(1085, 395)
 const NURSE_ASIDE := Vector2(-76, 0)
 const NURSE_TURNS := 4.9
 
@@ -35,7 +35,7 @@ func _build() -> void:
 		tune(_ali, {"nudge_count": 1, "nudge_at": [Vector4(100, 50, 90, 45)]})
 	var nurse_at := NURSE + (NURSE_ASIDE if _ali != null else Vector2.ZERO)
 	_nurse = plate(world, "names/line_nurse", nurse_at)
-	tune(_nurse, {"nudge_count": 1, "nudge_at": [Vector4(85, 140, 70, 90)]})
+	tune(_nurse, {"nudge_count": 1, "nudge_at": [Vector4(52, 130, 50, 90)]})
 	if waits:
 		_nurse_back = plate(world, "names/line_nurse_turned", nurse_at)
 		plate(world, "names/line_hawker", Vector2(1236, 366))
