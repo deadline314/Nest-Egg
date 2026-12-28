@@ -39,14 +39,16 @@ static func run(s: TestSuite, level: Level, person: StringName, choice: int, fla
 	s.check(actor != null and not GameState.has_flag(flag), "%s: %s is there to be asked" % [level.data.id, person])
 	if actor != null:
 		actor._talk()
-		var answered := choice < 0
-		for i in 6000:
+		var give_up := Time.get_ticks_msec() + 90000   # 用秒數算：快的機器幾秒就跑完幾千格，對話還沒走完
+		var i := -1
+		while Time.get_ticks_msec() < give_up:
+			i += 1
 			var player: CutscenePlayer = Story._player if is_instance_valid(Story._player) else null
 			if is_instance_valid(owner._prompt) or (not actor._talking and i > 5):
 				break
 			if player != null and player.choice_active():
-				answered = player.choose(choice) or answered
-			elif answered and player != null and player.is_running() and not player.skipping and i % 30 == 20:
+				player.choose(choice)
+			elif choice < 0 and player != null and player.is_running() and not player.skipping and i % 30 == 20:   # 有選項的確認場景跳過就是取消，要一句一句按
 				Story.skip_cinematic()
 			elif player != null and player.is_running() and player._dialogue.visible:
 				player._dialogue.complete()
