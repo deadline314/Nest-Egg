@@ -1,6 +1,6 @@
 extends ScenarioBase
 ## 第一章世界地圖畫成城市示意圖（NE-673）：剛出門、走到一半有鎖住的路、整章走完，各拍一張，再拍選到別的地方、英文和日文。
-##   ... --scenario=city_map
+##   ... --scenario=city_map   加 --film 是錄影用：每一段多停幾秒，不換語言
 
 const LEVELS := "res://data/levels/%s.tres"
 ## 檔名 → 人在哪、任務目標、去過哪些、已經發生的事、拿過話筒的電話亭。
@@ -44,7 +44,9 @@ func run() -> void:
 		capture(file_name + "_drawing")
 		await wait(1.5)
 		capture(file_name)
-		if file_name == "city_end":
+		if "--film" in OS.get_cmdline_user_args():
+			await wait(5.0)
+		elif file_name == "city_end":
 			for marker in screen._canvas._markers:
 				if marker.get_meta(&"nav_key") == "area:" + LEVELS % "ch1_vault":
 					marker.grab_focus()
