@@ -506,7 +506,7 @@ class _Tag:
 	extends Node2D
 	const PAPER := preload("res://art/minigames/counter/slip_back.png")
 	const TICKET := preload("res://art/minigames/counter/slip_front.png")
-	const INK := Color("4a3e32")
+	const INK := Color("2a211a")
 	const SIZE := 12
 	## 當票相對東西底面的位置，和能寫字的寬度；價錢紙往左挪多少，拇指才不會蓋到。
 	const TICKET_AT := Rect2(-82, -72, 114, 66)

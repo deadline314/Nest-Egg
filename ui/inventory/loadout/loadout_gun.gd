@@ -249,25 +249,32 @@ func _draw() -> void:
 		for tap in MatShadow.taps():
 			_ink = MatShadow.ink(tap)
 			for slot in _cells:
-				draw_set_transform_matrix(_lay(slot).translated(Vector2(tap.x, tap.y) * unit))
-				_draw_piece(slot, _parts[slot].shown() if _parts.has(slot) else &"", Vector2.ZERO, 1.0)
+				draw_set_transform_matrix(_place(slot).translated(Vector2(tap.x, tap.y) * unit))
+				_draw_piece(slot, _parts[slot].shown() if _parts.has(slot) else &"", Vector2.ZERO, _seen(slot))
 		_ink = Color.TRANSPARENT
 		draw_set_transform(Vector2.ZERO)
 	_draw_cells(BODY, Vector2.ZERO, 1.0)
 	for slot in _cells:
 		if slot == BODY:
 			continue
-		var swap: PartSwap = _parts.get(slot)
-		if swap == null or not swap.is_moving():
-			draw_set_transform_matrix(_lay(slot))
-			_draw_piece(slot, &"" if swap == null else swap.shown(), Vector2.ZERO, 1.0)
-			draw_set_transform(Vector2.ZERO)
-			continue
-		var whole := piece(slot)
-		var middle := whole.get_center().y
-		draw_set_transform(Vector2(0.0, middle * (1.0 - swap.squash())), 0.0, Vector2(1.0, swap.squash()))
-		_draw_piece(slot, swap.shown(), _offset(slot) + swap.offset(whole.size).limit_length(FAR) * lerpf(1.0, OPEN_REACH, _open / _open_time()), swap.alpha())
-		draw_set_transform(Vector2.ZERO)
+		draw_set_transform_matrix(_place(slot))
+		_draw_piece(slot, _parts[slot].shown() if _parts.has(slot) else &"", Vector2.ZERO, _seen(slot))
+	draw_set_transform(Vector2.ZERO)
+
+
+## 這一塊這一格畫在哪裡：正在拆裝時跟著手勢離開、壓扁。影子用同一個位置，零件走了影子就跟著走。
+func _place(slot: StringName) -> Transform2D:
+	var swap: PartSwap = _parts.get(slot)
+	if swap == null or not swap.is_moving():
+		return _lay(slot)
+	var whole := piece(slot)
+	var away := swap.offset(whole.size).limit_length(FAR) * lerpf(1.0, OPEN_REACH, _open / _open_time())
+	var squash := Transform2D(0.0, Vector2(1.0, swap.squash()), 0.0, Vector2(0.0, whole.get_center().y * (1.0 - swap.squash())))
+	return squash * _lay(slot).translated(away)
+
+
+func _seen(slot: StringName) -> float:
+	return _parts[slot].alpha() if _parts.has(slot) and _parts[slot].is_moving() else 1.0
 
 
 ## 一個位置在圖上佔多大；零件的圖有的留白很多，離開多遠都照原本那一塊算。
@@ -339,7 +346,7 @@ func _draw_lug(a: Vector2, b: Vector2, out: Vector2, deep: float, at: Vector2, t
 	var bevel := minf(deep * 0.45, 9.0)
 	var shape := PackedVector2Array([a, a + out * (deep - bevel), a + along * bevel + out * deep, b - along * bevel + out * deep, b + out * (deep - bevel), b])
 	if _ink.a > 0.0:
-		draw_colored_polygon(Transform2D(0.0, at) * shape, _ink)
+		draw_colored_polygon(Transform2D(0.0, at) * shape, tint)
 		return
 	var uvs := PackedVector2Array()
 	for point in shape:
@@ -368,7 +375,7 @@ static func _all_cuts() -> Dictionary:
 ## 畫影子時整塊是影子的顏色；平常照選到沒有調明暗，攤在檯燈下偏暖。
 func _tint(slot: StringName, alpha: float) -> Color:
 	if _ink.a > 0.0:
-		return _ink
+		return Color(_ink, _ink.a * alpha)
 	var light: float = _bright.get(slot, 1.0)
 	return Color(light, light, light, alpha) * (LAMP if laid else Color.WHITE)
 
