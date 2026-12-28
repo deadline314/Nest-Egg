@@ -45,7 +45,7 @@ EGRET_STAND = 253
 BAG_MASS = [38.0, 62.0]           # 袋子的重心：提著時從手上垂著
 BAG_LOAD = 0.3
 # 傘只到大腿高，站著拄不到地；鷺用遠側的手把它直直提在身前，握點在身體前緣外、腰的高度，看得到是誰拿著。
-UMBRELLA_HELD = [270.0, 230.0]        # 鷺握著傘柄的手
+UMBRELLA_HELD = [268.0, 225.0]        # 鷺握著傘柄的手
 
 RIN_START = 338
 RIN_PICK_X = 322                  # 彎腰拿傘
@@ -54,7 +54,7 @@ RIN_GRIP_ANGLE = 1.6
 # 凜站直把傘提到兩人中間，傘直直垂著、傘柄下端空出來。
 RIN_OFFER = [289.0, 212.0]
 RIN_LIFT = [-16.0, -72.0]         # 起身後傘提在身前（相對她的腳底）
-EGRET_HOLD_ANGLE = 0.15       # 傘直直垂著，握著它的手是橫的
+EGRET_HOLD_ANGLE = 0.35       # 傘直直垂著，握著它的手接近橫的
 
 
 def _rotated(point, origin, angle):

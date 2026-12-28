@@ -20,7 +20,7 @@ func run() -> void:
 	await _test_hand_over()
 
 
-## 靠鏡頭的手看到手背，紙前面是四根手指（圖的一大半）；遠側的手看到手心，紙前面只有拇指。
+## 靠鏡頭的手看到手背，紙前面是四根手指（約圖的一半）；遠側的手看到手心，紙前面只有拇指。
 func _test_sides_of_a_hand() -> void:
 	for hand: StringName in [&"front", &"back"]:
 		var way := CollectorRound._way(&"pinch", hand)
@@ -45,7 +45,7 @@ func _covers(over: String, whole: String) -> bool:
 			for x in image.get_width():
 				count += int(image.get_pixel(x, y).a > 0.5)
 		return count
-	return solid.call(over) > solid.call(whole) * 0.5
+	return solid.call(over) > solid.call(whole) * 0.38   # 四根手指約佔整隻手的一半（手腕留在後面那一片），拇指約四分之一
 
 
 func _test_data() -> void:

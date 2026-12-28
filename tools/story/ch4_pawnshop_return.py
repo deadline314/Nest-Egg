@@ -25,7 +25,7 @@ RIN_STOP_X = RIN_X - 20
 PAPERS, TAG = "copied_ledger", "blank_tag"
 TABLE_Y = TABLE_TOP - 0.5
 PAPERS_POS, TAG_POS, TAG_ON_PAPERS = [240, TABLE_Y], [243, TABLE_Y], [242.4, TABLE_Y - 1.8]   # 平放時紙的中間落在桌面上
-TAG_AT_CHEST = [K_WORK_X + 15.5, FLOOR - 62]
+TAG_AT_CHEST = [K_WORK_X + 26, FLOOR - 64]
 PAPERS_SCALE, TAG_SCALE = 0.165, 0.118       # 約 0.14、0.065 個身高
 PAPERS_TOP, TAG_TOP = [44, 14], [32, 14]     # 手拿著的地方（貼圖像素）
 TABLE_EDGE = [223.0, TABLE_TOP]              # 彎腰時空著的手撐的地方
@@ -120,7 +120,7 @@ def homecoming(say):
         dict(actor("old_k", "old_k", K_WORK_X, FLOOR, facing=1, scale=SCALE), layer=0, hands_still=True),
         dict(do="prop_move", id=TAG, to=TAG_AT_CHEST, time=0),  # 標籤拿在胸前擦，不是放在背後的桌上
         reach("old_k", TAG_TOP, time=0, hand="back", prop=TAG), dict(hold(TAG, "old_k", "back", TAG_TOP), over_hand=True),
-        *(reach("old_k", [K_WORK_X + x, FLOOR + y], time=0.42) for x, y in ((15.6, -66), (16.7, -62.7)) * 3),
+        *(reach("old_k", [K_WORK_X + x, FLOOR + y], time=0.42) for x, y in ((22.1, -63), (23.2, -59.7)) * 3),
         sfx("door_wood_open", -12), sfx("shop_bell", -20), wait(0.3),
         # 她抱著帳本從左邊的門洞進來，身上是濕的
         dict(do="prop_move", id=PAPERS, to=[RIN_START_X + PAPERS_HOLD[0], FLOOR + PAPERS_HOLD[1] + 11.8], time=0),
@@ -131,8 +131,8 @@ def homecoming(say):
         move("rin", RIN_STOP_X, FLOOR, t=2.9, wait_for=False),
         wait(1.0),
         # 轉身前手先垂到身側（端在胸前轉，手肘會從背後露出來），轉過去再帶到身前、放到桌上
-        let_go("old_k", wait_for=False, time=0.15), reach("old_k", [K_WORK_X + 4, FLOOR - 58], time=0.25, hand="back"), face("old_k", -1),
-        reach("old_k", [K_WORK_X - 12, FLOOR - 62], time=0.3, hand="back"),
+        let_go("old_k", wait_for=False, time=0.15), reach("old_k", [K_WORK_X + 9, FLOOR - 52], time=0.25, hand="back"), face("old_k", -1),
+        reach("old_k", [K_WORK_X - 20, FLOOR - 59], time=0.3, hand="back"),
         wait(0.3),
         sfx("door_wood_close", -16),
         # 標籤放在桌上，他往桌子另一頭站，把靠門這一側讓給她

@@ -15349,7 +15349,7 @@
      ],
      "time": 0.45,
      "wait": true,
-     "angle": 0.15,
+     "angle": 0.35,
      "space": "prop",
      "prop": "egret_closed_umbrella",
      "grip": true,
@@ -15387,12 +15387,12 @@
      "id": "egret",
      "hand": "back",
      "to": [
-      270.0,
-      230.0
+      268.0,
+      225.0
      ],
      "time": 0.5,
      "wait": true,
-     "angle": 0.15,
+     "angle": 0.35,
      "grip": true,
      "shape": "fist"
     },
@@ -15459,8 +15459,8 @@
       "egret_closed_umbrella": {
        "angle": 0.0,
        "pos": [
-        269.5,
-        271.0
+        267.5,
+        266.0
        ]
       },
       "egret_equipment_bag": {
@@ -15546,7 +15546,7 @@
      ],
      "time": 0.0,
      "wait": true,
-     "angle": 0.15,
+     "angle": 0.35,
      "space": "prop",
      "prop": "egret_closed_umbrella",
      "grip": true,
