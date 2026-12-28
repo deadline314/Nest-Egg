@@ -115,7 +115,7 @@
   ]
  },
  "npc": {
-  "body": {"walk": {"stride": 1.25, "stride_range": [0.55, 1.4], "reach": 0.999, "heel": -0.16, "toe_off": 0.28, "lift": 0.03}, "hands": {"sit": {"front": {"at": 0.5, "up": 0.33}, "back": {"at": 0.68, "up": 0.33}}}, "feet": {"sit": [1.0, 0.83], "sit_sole": 0.148}},
+  "body": {"walk": {"far_back": [0.2, 0.0], "stride": 1.25, "stride_range": [0.55, 1.4], "reach": 0.999, "heel": -0.16, "toe_off": 0.28, "lift": 0.03}, "hands": {"sit": {"front": {"at": 0.5, "up": 0.33}, "back": {"at": 0.68, "up": 0.33}}}, "feet": {"sit": [1.0, 0.83], "sit_sole": 0.148}},
   "stand": {
    "chest": 0.07
   },

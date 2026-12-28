@@ -76,7 +76,7 @@ const DEFAULT_MOTION := {
 	"grounding": false,
 	"idle": {"breath_speed": 2.4, "breath_amp": 0.02, "hip_bob": 0.3, "chest": 0.0, "legs": [-0.12, 0.12, 0.2, 0.08], "sway": 0.0, "sway_speed": 1.3, "step_in": false, "pin_feet": false, "pin_reach": 0.95, "counter": 0.0, "feet_x": [], "turn_out": 1.0},
 	"move": {"grounding": false, "stride": 50.0, "swing": 0.8, "knee_bend": 1.2, "knee_base": 0.15, "hip_bounce": 1.4, "chest_lean": 0.12, "threshold": 0.08,
-			"duty": 0.55, "lift": 5.0, "reach": 0.985, "bounce": 0.0, "rise": 0.0, "stride_exp": 0.0, "stride_floor": 0.45, "level": 0.0, "bob_slow": 0.5, "level_from": 0.0, "flight_from": 0.7, "flight_full": 1.0,
+			"duty": 0.55, "lift": 5.0, "reach": 0.985, "bounce": 0.0, "rise": 0.0, "stride_exp": 0.0, "stride_floor": 0.45, "level": 0.0, "bob_slow": 0.5, "level_from": 0.0, "land_reach": 0.0, "flight_from": 0.7, "flight_full": 1.0,
 			"swing_keys": {}, "hip_tilt": 0.0, "walk_blend": [], "walk_feet": {}},
 	"foot": {"droop": 0.25, "heel": 0.0, "toe_off": 0.0, "raise": 0.0},
 	"torso": {"hip_swing": 0.0, "chest_counter": 0.0, "chest_wobble": 0.0, "wobble_phase": 0.0, "head_hold": 0.0,
@@ -171,7 +171,7 @@ const FLIGHT_FROM := 0.7
 const FLIGHT_FULL := 1.0
 const WALK_DUTY := 0.55
 ## 遊戲裡走得快、步子大：腳跟著地的角度大一點、後腳早一點踮起來，腳踝墊高了骨盆就不用沉下去，支撐腿接近打直（NE-615）。角色可以用 move.walk_feet 改自己的（NE-656）。
-const SLOW_TUNE := {"duty": 0.56, "front": 0.457, "heel": -0.45, "toe_off": 0.8, "reach": 0.996, "bob": 0.75}
+const SLOW_TUNE := {"duty": 0.56, "front": 0.457, "heel": -0.45, "toe_off": 0.8, "reach": 0.996, "bob": 0.75, "crest": 0.2}
 const SLOW_FEET: Array[String] = ["front", "heel", "toe_off", "toe_long", "toe_until"]
 const SLOW_STRIDE := 1.0  # 遊戲裡走路的步子是過場的幾倍；再大就像在跨步（NE-704）
 const SLOW_BLEND_SPEED := 8.0  # 走路與小跑每秒換過幾成
@@ -194,8 +194,11 @@ const WHIP_HAIR := 0.55
 const HEEL_FROM := 0.35
 const HEEL_FULL := 0.85
 const HEEL_UP := 0.6
-## 走路時垂著的槍隨步伐前後晃：角度（弧度）與距離（像素）
-const CARRY_SWAY := Vector2(0.05, 0.9)
+## 走路時垂著的槍隨步伐晃：角度（弧度）、前後與上下的距離（像素）
+const CARRY_SWAY := Vector3(0.08, 1.5, 0.8)
+## 肩膀比骨盆晚多少、槍又比肩膀晚多少（步伐相位，弧度）。
+const CHEST_LAG := 0.35
+const CARRY_LAG := 0.8
 ## 單手垂著槍時，槍口離地至少多少。
 const STAND_CLEARANCE := 3.0
 ## 垂著槍走路：拿著重物的手擺得比空手小；跑起來手肘彎一點、擺得更小（握把往前、往上多少，角度差多少）。
@@ -263,7 +266,7 @@ var _slow: WalkCycle  ## 慢速用的走路步態（move.walk_blend 有寫才有
 var _slow_w := 0.0  ## 走路步態占多少（0＝跑）
 var _slow_stride := 1.0
 var _back_w := 0.0  ## 倒退的比例：不管多快都用走路的腳法，上身直著
-var _carry_sway := 0.0
+var _carry_sway := Vector2.ZERO
 var _yaw := Vector2.ZERO
 var _head_x := NAN
 var _heel_up := false
@@ -645,8 +648,9 @@ func update(delta: float, input: RigInput) -> void:
 	var lowered := readiness.lowered()
 	var look_angle := aim_angle * (1.0 - lowered)  # 頭與上身看前方，不跟著垂下的槍口低頭
 	aim_angle = lerpf(aim_angle, readiness.calm_value("aim", float(relax["aim"])), lowered) + readiness.offset(&"aim")
-	_carry_sway = cos(_phase) * _slow_w * _gait_w * lowered  # 只有垂著槍才晃，瞄準時槍口不動
-	aim_angle += _carry_sway * CARRY_SWAY.x
+	# 只有垂著槍才晃，瞄準時槍口不動；槍比肩膀晚一點到，著地後才往下沉
+	_carry_sway = Vector2(cos(_phase - CARRY_LAG), cos(_phase * 2.0 - 2.0 * CARRY_LAG)) * _slow_w * _gait_w * lowered
+	aim_angle += _carry_sway.x * CARRY_SWAY.x
 
 	_input_melee_feet = input.melee_feet if not input.dead else Vector4.ZERO
 	_close_t = move_toward(_close_t, 1.0 if input.stand_close else 0.0, delta / CLOSE_TIME)
@@ -669,6 +673,8 @@ func update(delta: float, input: RigInput) -> void:
 		_stance_known = false  # 重新起跑時第一次著地不算「剛著地」，避免用舊狀態誤判
 	_run_w = lerpf(_run_w, 1.0 if _gait_on and not input.crouching else 0.0, 1.0 - exp(-RUN_OVERLAY_BLEND * delta))
 	_update_run_overlay()
+	if _slow_w > 0.0:
+		target[&"_yaw_chest"] = float(target.get(&"_yaw_chest", 0.0)) - float(_slow.tune["yaw"]) * cos(_phase - CHEST_LAG) * _slow_w * _run_w
 	target[&"_hip_x"] = float(target.get(&"_hip_x", 0.0)) - _recoil * float(recoil["hip"]) - _recoil_strain * float(recoil["strain_hip"])  # 開火的後座把身體往後頂
 	_apply_action(delta, input, target)
 	_apply_melee_body(input, target)
@@ -1316,6 +1322,7 @@ func _step_legs(stage_grounded: bool) -> void:
 	var move_data: Dictionary = _motion["move"]
 	# 慢步減少鞋底滾動，避免過場放大後看見靴尖插進地面。
 	var stage_roll := lerpf(0.25, 1.0, smoothstep(0.25, 0.55, _gait_speed_ratio)) if stage_grounded else 1.0
+	var reach_on := float(move_data["land_reach"]) * _run_w  # 往前跨的腳一路伸到著地，不在空中停著（NE-704）；蹲著走不用
 	_cycle = fposmod(_phase / TAU, 1.0)
 	for i in LEG_CHAINS.size():
 		var p := fposmod(_cycle + (0.0 if i == 0 else 0.5), 1.0)
@@ -1329,7 +1336,7 @@ func _step_legs(stage_grounded: bool) -> void:
 			x = _gait_amp_now * (1.0 - 2.0 * p / _gait_duty)
 		else:
 			var t := (p - _gait_duty) / (1.0 - _gait_duty)
-			x = _gait_amp_now * (-1.0 + 2.0 * smoothstep(0.0, 1.0, t))
+			x = _gait_amp_now * (-1.0 + 2.0 * (smoothstep(0.0, 1.0, t) - reach_on * t * t * (1.0 - t)))
 			lift = _gait_lift * sin(PI * t)
 			# 跑步的擺動腳（NE-535，move.swing_keys）隨速度從原本的低弧線連續混過去（沒有門檻跳變）。
 			low[i] = Vector2(x, lift)
@@ -2497,7 +2504,7 @@ func _solve_arms(input: RigInput, aim_angle: float) -> void:
 				lift = (reach - cleared_max) * aim.y
 		else:
 			RigLibrary.report_once("grip-reach:%s:%s" % [_rig.skin_id, weapon.get("file", "")], "[HumanoidAnimator] %s weapon %s has no reachable two-hand grip at %.2f radians" % [_rig.skin_id, weapon.get("file", ""), aim_angle])
-	var grip := anchor_point + aim * reach - Vector2(_carry_sway * CARRY_SWAY.y, 0.0)
+	var grip := anchor_point + aim * reach + Vector2(-_carry_sway.x * CARRY_SWAY.y, _carry_sway.y * CARRY_SWAY.z)
 	if lift > 0.001:
 		grip = _lift_crouched_grip(input, weapon, grip, aim_angle, lift)
 	if not weapon.is_empty():

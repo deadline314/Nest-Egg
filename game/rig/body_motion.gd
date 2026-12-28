@@ -3,6 +3,7 @@ extends RefCounted
 ## 連續身體的動態（NE-585）：把姿勢資料的「上身前彎多少」分給骨盆、腰椎、胸椎，並算呼吸、肩胛跟著手臂、裙襬跟著腿。
 ## 只處理角度與位移，不管姿勢從哪裡來；數值全在 art/rigs/body_model.json，角色差異在 art/motion/<角色>.json 的 npc.body。
 
+const SHOULDER_EASE := 1.0  ## 肩膀往前送時起步多慢（和 twist 同單位）
 const STYLE_KEYS: Array[String] = ["rate", "depth", "chest", "shoulder", "inhale", "pause"]
 const CALM := {"rate": 14.0, "depth": 1.0, "chest": 0.7, "shoulder": 0.35, "inhale": 0.4, "pause": 0.12}
 const SPINE: Array[StringName] = [&"hip", &"chest", SoftBody.UPPER_CHEST]
@@ -294,13 +295,18 @@ func apply(upper: float) -> void:
 	_chest.position = _chest_rest + rise.limit_length(CHEST_RISE)
 	for i in 2:
 		_shoulders[i].position = _shoulder_rest[i] + _vectors[1] * lift + _glide[i] \
-				+ Vector2(maxf(0.0, _twist * (-0.9 if i == 0 else 0.9)), (_load[i] - 0.3 * _load[1 - i]) * LOAD_DROP) * _size
+				+ Vector2(_eased(_twist * (-0.9 if i == 0 else 0.9)), (_load[i] - 0.3 * _load[1 - i]) * LOAD_DROP) * _size
 	var back := LOAD_LEAN * maxf(_load.x, _load.y)
 	_upper_chest.rotation = upper - back
 	_neck.rotation += back * HEAD_KEEP
 	# 低頭是繞著頭骨下緣點下去，不是繞著領口往前甩：下巴往胸口收，後頸露出來的長度不變
 	var nod := maxf(0.0, _neck.rotation + _head.rotation)
 	_head.position = _head_rest + (_skull - _skull.rotated(nod)).rotated(-_neck.rotation)
+
+
+## 只往前送的肩膀：從 0 慢慢開始，不會在兩肩對齊那一格突然動起來（胸口會忽然變寬）。
+static func _eased(turn: float) -> float:
+	return turn * turn / (turn + SHOULDER_EASE) if turn > 0.0 else 0.0
 
 
 # --- 裙襬 ---------------------------------------------------------------

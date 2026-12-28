@@ -174,6 +174,9 @@ var _fist := [0.0, 0.0]  ## 兩隻手握起來了多少（0～1）
 var _elbow_limit := 0.0  ## 上臂和前臂最小的夾角（弧度）
 var _rest_arm: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO]  ## 手放在腿上時，三段手臂比姿勢資料多轉了多少
 var _arm_busy := PackedFloat32Array([0.0, 0.0])
+const ELBOW_REST := 0.06  ## 手往後擺到底時手肘還彎多少（弧度）
+const SWING_BACK := 0.09  ## 前擺時手肘會彎、看起來偏前，整個擺動往後挪一點，前後才一樣遠
+const HAND_DROOP := 1.4  ## 手掌順著前臂時手腕的角度（弧度）
 const HOLD_TWIST := 1.4  ## 走路時手上拿著東西，肩膀最多轉多少（同 walk 的 twist）：再多肩頭和袖窿會露出來
 const BARE_SLIDE := 0.0  ## 沒有外套擋著時遠側肩膀往前多少：往前一點肩頭就從胸前露出來
 var _holding := 0.0  ## 手正放在指定的地方有幾成（上一格）：手有事做時肩膀跟著穩住
@@ -390,7 +393,9 @@ func _moving_pose(delta: float, input: RigInput, v: Vector2, aim_angle: float) -
 		var late := float(_walk.tune["nod"]) * _walk.roll(_walk_stride, _leg_length) * cos(_phase * 2.0 - 0.5 - float(_walk.tune["head_late"]))
 		pose[&"head"] = float(pose.get(&"head", 0.0)) - late * float(_walk.tune["head_keep"])
 		pose[&"hip"] = float(pose.get(&"hip", 0.0)) + float(_walk.tune["pelvis"]) * swing
-		pose[&"chest"] = float(pose[&"chest"]) - float(_walk.tune["pelvis"]) * swing
+		var counter := _chest_counter()
+		pose[&"chest"] = float(pose[&"chest"]) - float(_walk.tune["pelvis"]) * swing - counter
+		pose[&"head"] = float(pose[&"head"]) + counter * float(_walk.tune["head_keep"])
 	if input.crouching and pose.has(&"_hip_y"):
 		# 骨盆與膝蓋一起彎下去，不先掉一截
 		var down := _smoother(maxf(_kneel_w, _squat_support))
@@ -1484,21 +1489,38 @@ func _pose_arms(input: RigInput, aim_angle: float) -> void:
 		_swing_arms(input)
 
 
-## 走路擺手：和同側的腳反方向，步子越大擺越開；往前擺時手肘多彎一點。
+## 肩膀往骨盆的反方向轉多少，比骨盆晚一點。
+func _chest_counter() -> float:
+	return float(_walk.tune["counter"]) * _walk.roll(_walk_stride, _leg_length) * cos(_phase - CHEST_LAG)
+
+
+## 走路擺手：和同側的腳反方向，步子越大擺越開；往前擺時手肘多彎一點，前臂比上臂晚一點到。
+## tune 的 even＝1：兩手都從肩膀擺，前後一樣遠（arm 弧度），從垂直線量起，不管原本的手怎麼垂、胸口怎麼轉。
 func _swing_arms(input: RigInput) -> void:
 	var w := smoothstep(0.0, 1.0, _gait_w)
 	var size := clampf(_walk_stride / (float(_walk.tune["stride"]) * _leg_length), 0.6, 1.3) * w
 	var load := maxf(_load.x, _load.y)
+	var even := float(_walk.tune["even"]) * w
+	var chest := _chest_counter() * w  # 肩膀反向轉時手臂還是垂著擺，不跟著胸一起歪
 	for i in 2:
 		var way := 1.0 if i == 0 else -1.0
 		var swing := cos(_phase) * way
 		var chain: Array = ARM_CHAINS[i]
-		# 往前擺得比往後多；前臂比上臂晚一點到。一手提重物時，空著的那隻手擺得開一些來平衡
+		# 往前擺得比往後多。一手提重物時，空著的那隻手擺得開一些來平衡
 		var reach := size * (1.0 + 0.35 * load)
-		_rig.bone(chain[0]).rotation += (swing * 0.8 - 0.2) * reach * float(_walk.tune["arm"]) - sin(_phase) * way * _arm_swing(input)
-		_rig.bone(chain[1]).rotation -= (0.5 - 0.5 * cos(_phase - 0.55) * way) * reach * float(_walk.tune["elbow"])
+		var bend := (0.5 - 0.5 * cos(_phase - 0.55) * way) * reach * float(_walk.tune["elbow"])
+		var upper := _rig.bone(chain[0])
+		var lower := _rig.bone(chain[1])
+		upper.rotation += (swing * 0.8 - 0.2) * reach * float(_walk.tune["arm"]) - sin(_phase) * way * _arm_swing(input) + chest
+		lower.rotation -= bend
 		if i == 1:
-			_rig.bone(chain[0]).rotation -= lerpf(float(_walk.tune["far_back"][1]), float(_walk.tune["far_front"][1]), _far_forward()) * size
+			upper.rotation -= lerpf(float(_walk.tune["far_back"][1]), float(_walk.tune["far_front"][1]), _far_forward()) * size
+		if even > 0.0:
+			var hang := PI * 0.5 - _rig.rest(chain[1]).angle() - float(_global_angle.get(upper.get_parent().name, 0.0))
+			upper.rotation = lerp_angle(upper.rotation, hang + SWING_BACK + swing * minf(reach, 1.1) * float(_walk.tune["arm"]), even)
+			lower.rotation = lerp_angle(lower.rotation, _rig.rest(chain[1]).angle() - _rig.rest(chain[2]).angle() - ELBOW_REST - bend, even)
+			var hand := _rig.bone(chain[2])  # 手腕放鬆，手掌順著前臂垂下去，不往上翹
+			hand.rotation = lerp_angle(hand.rotation, HAND_DROOP, even)
 		_forward_chain(chain)
 
 

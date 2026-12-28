@@ -85,7 +85,8 @@ func post_into(player: Player, lip: Vector2) -> void:
 	configure(player, lip)
 	_slot = true
 	takes = POST_SECONDS
-	slack = 7.0
+	slack = 4.0
+	stand_off = 6.0   # 再遠手就搆不到投入口的下緣
 
 
 func _ready() -> void:

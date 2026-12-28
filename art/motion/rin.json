@@ -3,8 +3,8 @@
  "skin": "rin",
  "idle": {
   "breath_speed": 2.4,
-  "breath_amp": 0.03,
-  "hip_bob": 0.3,
+  "breath_amp": 0.006,
+  "hip_bob": 0.5,
   "chest": 0.04,
   "legs": [
    -0.22,
@@ -12,11 +12,11 @@
    0.3,
    0.12
   ],
-  "sway": 2.2,
+  "sway": 0.4,
   "sway_speed": 0.9,
   "pin_feet": true,
   "pin_reach": 0.995,
-  "counter": 0.04,
+  "counter": 0.008,
   "feet_x": [
    8.0,
    -7.0
@@ -39,11 +39,12 @@
   "stride_floor": 0.4,
   "level": 1.0,
   "bob_slow": 0.5,
+  "land_reach": 0.8,
   "flight_from": 0.35,
   "flight_full": 0.7,
   "swing_keys": {
    "t": [0.0, 0.25, 0.45, 0.65, 0.82, 0.92, 1.0],
-   "x": [-1.0, -0.9, -0.5, -0.08, 0.62, 0.98, 1.0],
+   "x": [-1.0, -0.9, -0.5, -0.12, 0.52, 0.82, 1.0],
    "lift": [0.0, 0.365, 0.41, 0.28, 0.1, 0.05, 0.0]
   },
   "walk_blend": [0.46, 0.6],
@@ -421,7 +422,7 @@
   }
  },
  "npc": {
-  "body": {"kneel": {"knee_radius": 0.06, "toe_lift": 0.0}, "hands": {"crouch": {"front": {"at": 1.12, "up": 0.17, "tilt": 1.1}, "back": {"at": 0.95, "up": 0.22, "tilt": 0.9}}, "kneel": {"front": {"at": 0.75, "up": 0.13}}, "sit": {"front": {"at": 0.42, "up": 0.27}, "back": {"at": 0.8, "up": 0.22}}}, "feet": {"sit": [1.03, 0.76]}},
+  "body": {"walk": {"stride": 1.72, "stride_exp": 0.06, "front": 0.48, "reach": 0.9995, "toe_off": 0.75, "crest": 1.0, "land_reach": 0.44, "arm": 0.44, "even": 1.0, "elbow": 0.2, "far_front": [0.0, 0.0], "pelvis": 0.06, "counter": 0.02, "yaw": 0.35, "nod": 0.04, "lean": 0.09, "twist": 2.2}, "kneel": {"knee_radius": 0.06, "toe_lift": 0.0}, "hands": {"crouch": {"front": {"at": 1.12, "up": 0.17, "tilt": 1.1}, "back": {"at": 0.95, "up": 0.22, "tilt": 0.9}}, "kneel": {"front": {"at": 0.75, "up": 0.13}}, "sit": {"front": {"at": 0.42, "up": 0.27}, "back": {"at": 0.8, "up": 0.22}}}, "feet": {"sit": [1.03, 0.76]}},
   "stand": {},
   "low_kneel": {"chest": 0.3, "neck": -0.15, "head": -0.05, "hip_y": 4.0, "arm_back_upper": -0.75},
   "kneel_both": {"neck": -0.15, "head": -0.05},

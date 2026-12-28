@@ -83,8 +83,8 @@ static func measure(rig: CharacterRig, speed: float, run_speed: float, crouch :=
 			var thigh := animator.bone_pos(chain[0])
 			var knee := animator.bone_pos(chain[1])
 			var ankle := animator.bone_pos(chain[2])
-			# 支撐中段：腳踩在地上、而且在髖關節正下方附近（前後 0.15 L 以內）。
-			if absf(ankle.y - ground) <= 1.0 and absf(ankle.x - thigh.x) <= 0.15 * leg_length:
+			# 支撐中段：腳踩在地上、而且在髖關節正下方附近（前後 0.15 L 以內）。站著不動時兩腳本來就前後分開，兩腳都算。
+			if absf(ankle.y - ground) <= 1.0 and (speed < 1.0 or absf(ankle.x - thigh.x) <= 0.15 * leg_length):
 				stance_knee = maxf(stance_knee, rad_to_deg(absf((knee - thigh).angle_to(ankle - knee))))
 		if rig.has_bone(&"head") and rig.has_bone(&"chest"):
 			var up := animator.bone_pos(&"head") - animator.bone_pos(&"chest")

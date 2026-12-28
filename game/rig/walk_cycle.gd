@@ -9,11 +9,15 @@ extends RefCounted
 
 const DEFAULTS := {"stride": 1.6, "speed_at": 1.55, "stride_exp": 0.5, "stride_range": [0.7, 2.1], "max_speed": 2.9,
 	"duty": 0.6, "front": 0.42, "reach": 0.996, "lift": 0.035, "heel": -0.35, "toe_off": 0.6, "push_from": 0.4, "push_time": 0.18,
-	"flat_from": 0.1, "toe_until": 0.4, "toe_long": 0.0, "ball": 0.22, "pelvis": 0.05, "shoulder": 0.05, "lean": 0.03, "arm": 0.34, "elbow": 0.28,
+	"flat_from": 0.1, "toe_until": 0.4, "toe_long": 0.0, "ball": 0.22, "pelvis": 0.05, "shoulder": 0.05, "counter": 0.02, "yaw": 0.0, "lean": 0.03, "arm": 0.34, "elbow": 0.28, "even": 0.0,
 	"nod": 0.03, "head_keep": 0.6, "head_late": 0.7, "twist": 1.8, "open": 0.6, "carry_stride": 0.2, "carry_swing": 0.07, "carry_elbow": 0.27, "carry_forward": 0.1, "bob": 0.9,
 	"far_front": [0.05, 0.2], "far_back": [0.0, 0.0], "back_stride": 0.72, "back_heel": -0.08, "back_toe": 0.3,
+	"crest": 0.0, "land_reach": 0.8,
 	"brisk": [1.5, 2.6], "brisk_duty": 0.55, "fastest": 2.2}
 
+## counter：胸往骨盆的反方向帶多少弧度，比骨盆晚一點（0＝胸只抵銷骨盆，自己不轉）；yaw：肩膀往前腳的反方向轉多少弧度（主角與敵人慢走時）。
+## land_reach：往前走時前腳伸到著地的速度，是整段前擺平均速度的幾成；太小腳會在空中停著等地面過來，太大膝蓋來不及打直。
+## crest：身體在兩腳換邊以外的時間多待在高處（0＝平均起伏）；踩著的那條腿才會一路接近打直。
 ## far_front／far_back：遠側的手擺到最前面、最後面時，肩膀往前送多少（腰到頸根的比例）、上臂再往前多少弧度。
 ## 往前擺看得到整段前臂，往後擺整隻藏在身體後面（NE-530）。
 
@@ -89,7 +93,7 @@ func foot(p: float, stride_length: float, leg: float, ankle: float) -> Vector3:
 	# 離地與著地時腳的速度接上踩地段的速度，不會在換腳那一格突然改變方向
 	var leaving := (from - _standing(duty - EDGE, stride_length, heel, toe_off, leg, ankle)) * span / EDGE
 	var landing := (_standing(EDGE, stride_length, heel, toe_off, leg, ankle) - to) * span / EDGE
-	var x := _hermite(from.x, to.x, leaving.x * LEAVE_SPEED.x, landing.x * LAND_SPEED, t)
+	var x := _hermite(from.x, to.x, leaving.x * LEAVE_SPEED.x, lerpf((to.x - from.x) * float(tune["land_reach"]), landing.x * LAND_SPEED, back), t)
 	var arch := 4.0 * t * (1.0 - t)
 	var y := _hermite(from.y, to.y, leaving.y * LEAVE_SPEED.y, landing.y, t) + 0.5 * float(tune["lift"]) * size * leg * arch * arch
 	return Vector3(x, y, toe_off * (1.0 - smoothstep(0.0, float(tune["toe_until"]), t)) + heel * smoothstep(0.55, 1.0, t))
@@ -124,7 +128,8 @@ func _measure(stride_length: float, leg: float, ankle: float) -> void:
 
 ## 腳前後張開時最低（1）、踩著的腳正好在髖關節下面時最高（1 - bob）。踩地不到一半（兩腳會同時離地）時膝蓋一直彎著，幾乎不起伏。
 func _dip(p: float) -> float:
-	return 1.0 - float(tune["bob"]) * clampf((duty - 0.38) / 0.14, 0.15, 1.0) * (0.5 - 0.5 * cos(TAU * 2.0 * (p + 0.25 - float(tune["front"]) * duty)))
+	var low := 0.5 + 0.5 * cos(TAU * 2.0 * (p + 0.25 - float(tune["front"]) * duty))
+	return 1.0 - float(tune["bob"]) * clampf((duty - 0.38) / 0.14, 0.15, 1.0) * (1.0 - pow(low, 1.0 + float(tune["crest"])))
 
 
 ## 腳尖踩在原地、腳跟抬起 angle（正＝腳尖下壓）時腳踝的位置：x、離地高度、腳掌角度。

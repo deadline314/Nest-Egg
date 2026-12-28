@@ -213,7 +213,7 @@ func _test_idle_feet_stay_planted() -> void:
 		hip_min = minf(hip_min, hip_x)
 		hip_max = maxf(hip_max, hip_x)
 	check(foot_max - foot_min < 0.5, "idle: the planted foot does not slide (%.2f px)" % (foot_max - foot_min))
-	check(hip_max - hip_min > 1.5, "idle: the pelvis shifts side to side so the weight moves (%.2f px)" % (hip_max - hip_min))
+	check(hip_max - hip_min < 1.5, "idle: only the chest and shoulders breathe, the pelvis stays over her feet (%.2f px)" % (hip_max - hip_min))
 	check(absf(_lowest_foot_height(rig.animator)) < 0.6, "idle: the feet stay on the ground (%.2f)" % _lowest_foot_height(rig.animator))
 	var spread := rig.animator.bone_pos(&"foot_front").x - rig.animator.bone_pos(&"foot_back").x
 	check(spread > 10.0 and spread < 18.0, "idle: a ready stance with the front foot ahead of the back foot (%.1f px apart)" % spread)
@@ -277,15 +277,20 @@ func _test_landing_absorbs_and_recovers() -> void:
 		var input := RigInput.new()
 		var rig := _make("rin", input)
 		_run(rig, input, 120)
+		var still_input := RigInput.new()
+		var still := _make("rin", still_input)  # 沒有落地的對照：站著本來就有呼吸
+		_run(still, still_input, 120)
 		var standing := rig.bone(&"hip").position.y
 		var lowest := standing
 		input.landed = impact
 		for i in 90:
 			rig.animate(DT, input)
+			still.animate(DT, still_input)
 			input.landed = 0.0
 			lowest = maxf(lowest, rig.bone(&"hip").position.y)
 		depths.append(lowest - standing)
-		check(absf(rig.bone(&"hip").position.y - standing) < 1.0, "after landing the body returns to standing height (impact %.1f)" % impact)
+		check(absf(rig.bone(&"hip").position.y - still.bone(&"hip").position.y) < 1.0, "after landing the body returns to standing height (impact %.1f)" % impact)
+		still.get_parent().queue_free()
 		rig.get_parent().queue_free()
 	check(depths[0] > 1.0, "a light landing still bends the knees (%.2f px)" % depths[0])
 	check(depths[1] > depths[0] + 1.0 and depths[1] < 14.0, "a hard landing sinks deeper but not through the floor (%.2f vs %.2f px)" % [depths[1], depths[0]])

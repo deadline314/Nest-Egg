@@ -16,6 +16,8 @@ const HEAD_SWAY := 0.25
 const SLIP_MOST := 0.05  ## 踩平的腳滑動，是走路速度的幾成；改之前主角在關卡裡是 0.15
 const TURN_DROP := 0.05  ## 走到一半轉身，骨盆一格最多上下多少個腿長；踏錯腳時會掉 0.4
 const KNEE_MOST := 0.45  ## 身體經過支撐腳正上方時膝蓋最多彎多少（弧度）；一直半蹲著走，身體會被腿卡住一頓一頓
+const HANG_MOST := 0.04  ## 往前跨的腳在空中停住最多幾秒就要踩地（NE-704）；改之前主角慢慢走是 0.05、小跑 0.067
+const TWIST_LEAST := 0.045  ## 肩膀和骨盆至少反向轉多少（弧度）；0 就是腰以上一整塊板子
 const ARM_LEAST := 0.3   ## 走路時手臂至少擺多少（弧度）
 
 
@@ -53,6 +55,8 @@ func _judge(label: String, watch: WalkWatch, arms := true) -> Dictionary:
 	check(float(r["body"]) <= BODY_SWAY and float(r["hip"]) <= BODY_SWAY and float(r["head"]) <= HEAD_SWAY,
 			"%s：前進得平順（身體 %.2f、骨盆 %.2f、頭 %.2f）" % [label, r["body"], r["hip"], r["head"]])
 	check(float(r["slip"]) <= SLIP_MOST, "%s：踩平的腳不滑（%.2f）" % [label, r["slip"]])
+	check(float(r["hang"]) <= HANG_MOST, "%s：腳一跨到最前面就踩下去（在空中停了 %.3f 秒）" % [label, r["hang"]])
+	check(float(r["twist"]) >= TWIST_LEAST, "%s：肩膀和骨盆有反向轉（%.2f 弧度）" % [label, r["twist"]])
 	if arms:
 		check(float(r["knee"]) <= KNEE_MOST, "%s：撐著身體的那條腿幾乎打直（膝蓋 %.2f）" % [label, r["knee"]])
 		check(float(r["arm"]) >= ARM_LEAST, "%s：手臂跟著步子擺（%.2f）" % [label, r["arm"]])
