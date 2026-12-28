@@ -2844,7 +2844,7 @@
  },
  "broadcast_roof__glass_dome_chair": {
   "m": 2.03,
-  "kind": "moves",
+  "kind": "still",
   "why": "錨椅",
   "made_of": ["glass"],
   "who": "棘",
