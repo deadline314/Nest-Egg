@@ -4325,25 +4325,6 @@
    }
   },
   {
-   "id": "dock_warehouse__wrapped_pallets",
-   "scene": "dock_warehouse",
-   "seed": 9443,
-   "fit": "meters",
-   "texture_scale": 8,
-   "prompt": "Two stacks of wooden pallets loaded with cardboard boxes wrapped in crinkled clear plastic film seen from the front, a yellow strap around one stack, stencilled black shipping marks and a red FRAGILE sticker, wet cardboard darkened at the base, proportions about seven wide to five tall.",
-   "anchor": {
-    "size": [
-     58.8,
-     42.0
-    ]
-   },
-   "height_m": 1.4,
-   "new": {
-    "display_name": "纏膜棧板",
-    "category": "scene"
-   }
-  },
-  {
    "id": "dock_warehouse__watchdog_dock",
    "scene": "dock_warehouse",
    "seed": 9567,

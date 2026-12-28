@@ -1725,7 +1725,7 @@
   "art/environment/scene_props/dock_warehouse/dock_warehouse__sluice_gate.png": {"sha": "106cbc0ecd4585d6", "verdict": "unused", "read": "marks", "text": "刻度 1 2 6 5 (反 3) 0 7 8 不照順序又反寫"},
   "art/environment/scene_props/dock_warehouse/dock_warehouse__watchdog_dock.png": {"sha": "0b596d75ac54366e", "verdict": "ok", "read": "marks", "text": "01"},
   "art/environment/scene_props/dock_warehouse/dock_warehouse__water_pump.png": {"sha": "da44b621b79985ca", "verdict": "none", "read": "whole"},
-  "art/environment/scene_props/dock_warehouse/dock_warehouse__wrapped_pallets.png": {"sha": "d2aeab181109d538", "verdict": "none", "read": "marks"},
+  "art/environment/scene_props/dock_warehouse/dock_warehouse__wrapped_pallets.png": {"sha": "6658b945aa10afe0", "verdict": "none", "read": "whole"},
   "art/environment/scene_props/door_parts/door_parts__bar_gate.png": {"sha": "98d759d668506230", "verdict": "none", "read": "whole"},
   "art/environment/scene_props/door_parts/door_parts__bolt.png": {"sha": "dc3f49086edf9a56", "verdict": "none", "read": "whole"},
   "art/environment/scene_props/door_parts/door_parts__bulkhead.png": {"sha": "fa0ecdb077a1fb52", "verdict": "none", "read": "whole"},
@@ -3551,6 +3551,7 @@
   "art/weapons/yong_baton.png": {"sha": "41c5edade143a3b5", "verdict": "none", "read": "whole"},
   "assets_src/generated/drawn_props/clearwater__late_window_shaded.png": {"sha": "5a09891f842709f4", "verdict": "none", "read": "whole"},
   "assets_src/generated/drawn_props/clearwater__sill_with_coin.png": {"sha": "bc06835e61dcbbd8", "verdict": "none", "read": "whole"},
+  "assets_src/generated/drawn_props/dock_warehouse__wrapped_pallets.png": {"sha": "c9b271f3084204b8", "verdict": "none", "read": "whole"},
   "assets_src/generated/matched_scenes/window_with_coin.png": {"sha": "deb8da100a268857", "verdict": "none", "read": "whole"}
  }
 }

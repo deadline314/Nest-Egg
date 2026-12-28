@@ -32,6 +32,7 @@ LIST = {
     "yong_hideout__notched_desk": ("砸出溝的大桌", 29.8157, "pillow", 'light_energy = 0.6\nlight_radius = 50.0\nlight_color = Color(1.0, 0.8, 0.4, 1)\nflicker = 0.05\nlight_offset = Vector2(16.9, 10.8)\nwall_shadow = true\nimpacts = PackedStringArray("wood")\n'),   # 帳房大桌改畫：桌緣的溝裡卡著半截鐵棍（NE-607）
     "factory_office__safe_closed": ("關著的保險箱", 45.0, "pillow", 'wall_shadow = true\nimpacts = PackedStringArray("metal", "bell")\n'),
     "dock_warehouse__pallet_rack": ("倉庫貨架", 104.0, "flat", 'impacts = PackedStringArray("metal", "box")\n'),
+    "dock_warehouse__wrapped_pallets": ("纏膜棧板", 42.0, "pillow", ""),   # 照原來的排法重畫成平塗；膠膜看得到裡面的紙箱
     "dock_warehouse__closed_container": ("關著的貨櫃", 81.0, "flat", 'impacts = PackedStringArray("metal", "bell")\n'),
     "pawnshop_front__used_targets": ("打過的靶紙", 33.0, "flat", 'nudge = 1.8\nimpacts = PackedStringArray("paper")\n'),
     "common__splinter_pile": ("碎木板", 6.0, "pillow", ""),
