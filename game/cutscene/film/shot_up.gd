@@ -14,9 +14,8 @@ const TO := 1535.0
 const SLOWEST := 0.72                  ## 跳到最高的時候慢下來多少
 const SEARCH := [3.25, 4.0]            ## 追的人的手電筒
 const TITLE := 4.0
-const WINDOW := 5.75                   ## 片名都亮了，那扇窗才亮
 const NAME := "res://art/title/name.png"             ## 跟主選單同一份
-const NAME_WINDOW := "res://art/title/name_window.png"
+const NAME_WIDTH := 1086.0
 const DROPS := [[1.52, 0], [1.60, 0], [1.71, 0], [1.90, 0], [1.97, 0], [2.88, 1], [2.93, 1], [2.99, 1], [3.10, 1], [3.24, 1]]   ## [什麼時候掉, 哪一邊]
 ## 馬尾三段、外套下襬、往後甩的手（她那張圖的座標）：中心 xy、半徑 xy。
 const LOOSE := [Vector4(110, 170, 110, 90), Vector4(200, 110, 110, 90), Vector4(285, 70, 80, 60), Vector4(265, 350, 90, 70), Vector4(125, 385, 80, 90)]
@@ -26,7 +25,6 @@ var _flash: Sprite2D
 var _rin: Sprite2D
 var _walls: Sprite2D
 var _name: Texture2D
-var _name_window: Texture2D
 
 
 func _build() -> void:
@@ -41,7 +39,6 @@ func _build() -> void:
 	sketch(self, _paint_falling)
 	sketch(self, _paint_rain)
 	_name = _load_name(NAME)
-	_name_window = _load_name(NAME_WINDOW)
 	sketch(self, _paint_name)
 
 
@@ -141,12 +138,12 @@ func _paint_rain(canvas: Node2D, t: float) -> void:
 		canvas.draw_line(from, UP + way * reach * lerpf(1.10, 1.24, pick(i, 4)), Color(0.66, 0.78, 0.92, 0.20 * smoothstep(0.1, 0.8, age)).lerp(Color(1.0, 0.80, 0.54, 0.8), warm), 0.8 + age * age * 2.4, true)
 
 
-## 片名由上往下被天光照亮；都亮了，那扇窗閃兩下才亮起來。
+## 片名由上往下被天光照亮。
 func _paint_name(canvas: Node2D, t: float) -> void:
 	if _name == null or t < TITLE:
 		return
 	const STRIPS := 24
-	var size := _name.get_size()
+	var size := _name.get_size() * (NAME_WIDTH / _name.get_width())
 	var corner := Vector2((FRAME.x - size.x) * 0.5, 415.0 - 6.0 * smoothstep(TITLE, seconds, t))
 	var front := lerpf(-0.36, 1.0, smoothstep(TITLE, TITLE + 1.5, t))
 	for strip in STRIPS:
@@ -158,8 +155,3 @@ func _paint_name(canvas: Node2D, t: float) -> void:
 			PackedVector2Array([corner + Vector2(0, top * size.y), corner + Vector2(size.x, top * size.y), corner + Vector2(size.x, low * size.y), corner + Vector2(0, low * size.y)]),
 			PackedColorArray([high_ink, high_ink, low_ink, low_ink]),
 			PackedVector2Array([Vector2(0, top), Vector2(1, top), Vector2(1, low), Vector2(0, low)]), _name)
-	var since := t - WINDOW
-	if _name_window == null or since < 0.0:
-		return
-	var lit := 1.0 if since > 0.42 or since < 0.06 or (since > 0.20 and since < 0.28) else 0.12
-	canvas.draw_texture(_name_window, corner, Color(1, 1, 1, lit * (0.96 + 0.04 * sin(t * 13.0))))
