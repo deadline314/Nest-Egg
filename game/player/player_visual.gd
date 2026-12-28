@@ -116,8 +116,11 @@ const MEET_IN := 20.0
 const MEET_REACH := Vector2(5.0, 13.4)
 const MEET_UNTIL := 0.42
 const SLIDE_SHARE := 0.5  ## 反擊的前搖有幾成是在撥開他的武器
+const MEET_BLADE := 15.0  ## 刀比這個短（像素）時，短多少手就能多舉高多少，才碰得到打高的那一下
 const MEET_RISE := Vector2(12.0, 3.0)  ## 手比原本的架勢最多高多少、低多少；刀身會跟著轉的再多低一點
 const MEET_LOWER := 8.0
+const MEET_STAND := 6.0  ## 打得太高、手舉到底還碰不到時，身體最多站高多少；放低的速度（每秒）
+const MEET_STAND_FADE := 30.0
 const MEET_FLIP := 0.5  ## 刀尖朝下接要近這麼多才翻過去，翻回來也是
 const MEET_SETTLED := 0.2  ## 架好這麼久才翻，剛按下去時人還沒蹲低，看起來每一下都偏低
 const MEET_UPRIGHT := -1.05  ## 平常刀立著接，往前斜一點
@@ -224,6 +227,7 @@ var _guard_effort := 0.0
 ## 刀身去接對方武器的程度（0～1），以及握把（相對肩膀，骨架座標）與刀身要在的地方。
 var _met := 0.0
 var _turned_back := false
+var _met_rise := 0.0
 var _met_grip := Vector2.ZERO
 var _met_blade := 0.0
 var _skid_x := NAN
@@ -821,6 +825,9 @@ func _update_melee_path(delta: float) -> PackedFloat32Array:
 			if _input.melee_flow:
 				_input.melee_path_w = maxf(_input.melee_path_w, held - delta * MELEE_FLOW_RELEASE)
 			_input.melee_clip_weight = _input.melee_path_w
+	if path.is_empty() or not _input.melee_flow:  # 招式沒了（或被打斷）：刀轉回正握
+		_flow.hand_turn = move_toward(_flow.hand_turn, 0.0, delta * PI * MELEE_RELEASE_BLEND)
+	_input.melee_hand_turn = _flow.hand_turn
 	if not path.is_empty():
 		_keep_rear_hand(path)
 		_input.melee_path_angle = path[0]
@@ -894,7 +901,10 @@ func _meet_blow(path: PackedFloat32Array, delta: float, meet: Array) -> void:
 	var w := smoothstep(0.0, 1.0, _met)
 	var usual := Vector2.from_angle(path[0]) * path[1]
 	var blade := lerp_angle(path[0] + path[2], _met_blade, w)
-	var goal := usual.lerp(Vector2(_met_grip.x, clampf(_met_grip.y, usual.y - MEET_RISE.x, usual.y + MEET_RISE.y + MEET_LOWER * float(meet[1]))), w)
+	var short := maxf(0.0, MEET_BLADE - _melee_held.reach_of_blade()) / absf(rig.global_transform.get_scale().x)
+	var goal := usual.lerp(Vector2(_met_grip.x, clampf(_met_grip.y, usual.y - MEET_RISE.x - short, usual.y + MEET_RISE.y + MEET_LOWER * float(meet[1]))), w)
+	var beyond := (goal - goal.limit_length(MEET_REACH.y)).y  # 手舉到底還差多少：膝蓋打直一點，整個人站高去接
+	_met_rise = clampf(_met_rise - beyond, 0.0, MEET_STAND) if short > 0.0 else 0.0
 	path[0] = goal.angle()
 	path[1] = clampf(goal.length(), MEET_REACH.x, MEET_REACH.y)
 	path[2] = wrapf(blade - path[0], -PI, PI)
@@ -979,7 +989,8 @@ func _guard_strain(delta: float) -> Vector3:
 	_guard_clock += delta
 	var breath := sin(_guard_clock * TAU * GUARD_BREATH_RATE) * _guard_breath
 	var shake := sin(_guard_clock * TAU * GUARD_SHAKE_RATE) * _guard_effort * _guard_breath
-	return Vector3(shake * 0.6, breath * 0.6, breath * 0.02 + shake * 0.012)
+	_met_rise = move_toward(_met_rise, 0.0, delta * MEET_STAND_FADE)
+	return Vector3(shake * 0.6, breath * 0.6 - _met_rise, breath * 0.02 + shake * 0.012)
 
 
 ## 後手這一格握在哪裡：握在桿上原本那一點，或扣住握刀的手腕。

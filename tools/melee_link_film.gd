@@ -122,14 +122,17 @@ func _run() -> void:
 	enemy.data = enemy.data.duplicate()
 	enemy.data.detect_range = 0.0
 	enemy.data.attack_range = 0.0
-	enemy.data.move_speed = 0.0
+	enemy.data.move_speed = 0.001  # 0 的敵人頂不開、也拉不動
 	enemy.health.setup(999, 0.0)
 	await settle(60)
 	if _combo_only:
 		_hold_camera(30.0 if _weapon_id == "whip" else 0.0)
 	await _film(20)
 	for again in _times:
-		for step in MeleeData.set_of(weapon).combo().size():
+		var combo := MeleeData.set_of(weapon)
+		for id: String in combo.combo():
+			if combo.attack(id).get("auto", false):
+				continue  # 上一下打到人就自己接，不用按
 			_tap(&"melee")
 			await _film_until_open()
 		if again < _times - 1:

@@ -54,7 +54,7 @@
    "id": "melee_dagger",
    "seed": 225008,
    "subject": "A single compact monomolecular dagger lying diagonally from lower left to upper right, clean pale steel blade, short dark handle, one small cyan guard.",
-   "derived": "art_src/equipment/field_weapons/split.py"
+   "derived": "art_src/weapons/melee_dagger/build.py"
   },
   {
    "id": "melee_blade",

@@ -63,14 +63,14 @@
    "texture": "res://art/weapons/melee/melee_dagger.png",
    "glow": "res://art/weapons/melee/melee_dagger_glow.png",
    "size": [
-    20.0,
-    1.75
+    12.5,
+    2.3
    ],
    "grip": [
-    5.0,
-    0.864
+    2.6,
+    1.32
    ],
-   "glow_at": 8.22,
+   "glow_at": 7.6,
    "light": {
     "radius": 34,
     "energy": 0.45,

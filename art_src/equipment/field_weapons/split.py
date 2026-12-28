@@ -196,6 +196,8 @@ def rebuild(root, out, assets):
     profiles={"melee_dagger":"mono_dagger","melee_blade":"thermal_blade","melee_glaive":"ion_glaive",
               "melee_maul":"hydraulic_maul","melee_whip":"mono_whip"}
     for key in [*firearms,*melee]:
+        if key=="melee_dagger":  # NE-653: painted on its own, see art_src/weapons/melee_dagger/build.py
+            continue
         is_melee=key in melee
         prefix="art/weapons/melee" if is_melee else "art/weapons"
         body=Image.open(out/f"{key}.png")

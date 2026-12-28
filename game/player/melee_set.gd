@@ -7,7 +7,7 @@ extends RefCounted
 const FIELDS: PackedStringArray = ["windup", "active", "recovery", "cancel_after", "damage", "range", "advance", "move_scale", "stagger", "impact", "knockback", "event", "trail", "sounds",
 		"shape", "height", "arc_degrees", "min_range", "aim_follow", "sweep", "hitstop", "pose", "impact_fx", "guard_cost",
 		"follow", "hits", "body", "path", "grip", "feedback", "feet", "spin", "whip_arc", "behind", "butt", "contact_span",
-		"evade_after", "evade_windup", "lift", "hop", "plunge", "coil", "yank", "slip", "answer", "meet"]  # 最後一行是 NE-277 的完整招式欄位（feet 是 NE-488 的踏步，選用），說明見 MeleeMove；其後是取消與空中（見 _link_field_problems）
+		"evade_after", "evade_windup", "lift", "hop", "plunge", "coil", "yank", "slip", "answer", "meet", "clear", "auto", "reverse"]  # 最後一行是 NE-277 的完整招式欄位（feet 是 NE-488 的踏步，選用），說明見 MeleeMove；其後是取消與空中（見 _link_field_problems）
 ## Broad authoring bounds, preserving every existing attack's balance values.
 const COMBO_WINDOW_MAX := 2.0
 const NUMERIC_LIMITS := {
@@ -402,18 +402,22 @@ func link_moves() -> Array:
 ## evade_windup 前搖中可以閃避離開（已付的電量不退）、lift 在空中出手時往上托的速度（一次離地只托一次）、
 ## hop 站在地上時一開始就往上跳的速度（配 plunge 用：躍起再扎下來）、plunge 在空中時舉著武器以這個速度下墜，落地才出手、
 ## slip 滑到踉蹌的人背後才出手（SlipPast），面前沒有這種人就改出這裡寫的那一招、
+## clear 離他的身體幾像素（滑到背後停在哪、打中後頂開到多遠；不寫用預設）、auto 上一下打到人才有這一下，而且不用再按、
+## reverse 這一招反手握（刀尖從小指那邊出來），[從, 到] 是動作進度的哪一段把刀轉回正握；接這一招的時候刀在手裡轉過來、
 ## answer 格擋後的反擊：不花電、打出去之前不會受傷；meet 撥開他的武器時，刀身從哪裡滑到哪裡碰著它（0 握把～1 刃尖）、
 ## coil 打中就捲住（鞭）、yank 拉捲住的東西；沒捲到就輪不到它，連段從第一下重來（WhipCatch）。
 static func _link_field_problems(raw: Dictionary, recovery: float, source: String) -> PackedStringArray:
 	var errors := PackedStringArray()
 	if raw.has("evade_after") and (not _number(raw.evade_after) or float(raw.evade_after) < 0.0 or float(raw.evade_after) > recovery):
 		errors.append(source + "/evade_after must be within recovery")
-	for field: String in ["evade_windup", "coil", "yank", "butt", "answer"]:
+	for field: String in ["evade_windup", "coil", "yank", "butt", "answer", "auto"]:
 		if raw.has(field) and not raw[field] is bool:
 			errors.append("%s/%s must be boolean" % [source, field])
 	if raw.has("meet") and not (raw.meet is Array and (raw.meet as Array).size() == 2 and raw.meet.all(func(value: Variant) -> bool: return _number(value) and float(value) >= 0.0 and float(value) <= 1.0)):
 		errors.append(source + "/meet must be [from, to] inside 0-1")
-	for field: String in ["lift", "hop", "plunge"]:
+	if raw.has("reverse") and not (raw.reverse is Array and (raw.reverse as Array).size() == 2 and raw.reverse.all(_number) and 0.0 < float(raw.reverse[0]) and float(raw.reverse[0]) < float(raw.reverse[1]) and float(raw.reverse[1]) <= 1.0):
+		errors.append(source + "/reverse must be [from, to] inside 0-1")
+	for field: String in ["lift", "hop", "plunge", "clear"]:
 		if raw.has(field) and (not _number(raw[field]) or float(raw[field]) <= 0.0 or float(raw[field]) > 1000.0):
 			errors.append("%s/%s must be in (0,1000]" % [source, field])
 	return errors

@@ -26,4 +26,4 @@ ammo_icon = &"energy"
 visual_id = ""
 melee_profile = "mono_dagger"
 melee_shape = "blade"
-melee_length = 15.0
+melee_length = 10.0

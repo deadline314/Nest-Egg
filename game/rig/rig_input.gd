@@ -60,6 +60,8 @@ var hand_grip_back := false
 var closing := Vector2.ZERO  ## 前手、後手正要去握或已經握著（過場用）：手腕先轉直，碰到了才收指
 ## 兩手各提著多重的東西（x 前手、y 後手；0 沒提、1 很重）：走路時步子變小、提的那側肩膀往下、另一隻手擺得開一點（NE-585）。
 var carry := Vector2.ZERO
+## 手掌比武器多轉多少：0＝刀尖從虎口那一邊出來，PI＝反手握，刀尖從小指那一邊出來。
+var melee_hand_turn := 0.0
 ## 雙手的近戰武器：後手也去握桿子上的這一點（骨架座標）與桿子的角度；搆不到時後手照常垂著。
 var melee_second := false
 var melee_second_target := Vector2.ZERO

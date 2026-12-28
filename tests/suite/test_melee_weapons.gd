@@ -79,6 +79,8 @@ func run() -> void:
 	await _test_dash_and_air_links()
 	await _test_evade_windows()
 	await _test_elbow_after_spin()
+	await _test_lunge_room()
+	await _test_dagger_combo()
 	await _test_motion_quality()
 	AimInput.using_gamepad = false
 
@@ -594,16 +596,18 @@ func _test_bodies_apart() -> void:
 	player.melee.try_attack()
 	await physics_frames(20)
 	var gap := foe.global_position.x - player.global_position.x
-	check(gap > 33.0, "bodies apart: a stab pushes someone standing on top of her out to the point of the blade (%.1f)" % gap)
+	var clear := float(player.melee.attack.get("clear", MeleeModule.BODY_GAP)) + foe.data.body_size.x * 0.5
+	check(gap > clear - 2.0, "bodies apart: a stab pushes someone standing on top of her out to the point of the blade (%.1f)" % gap)
 	foe.global_position.x = player.global_position.x + 14.0
 	contacts.clear()
 	player.melee.end(false)
 	player.melee.cooldown_left = 0.0
-	player.melee.index = 1
+	var slash := player.melee.set_in_use.combo().find("flurry")
+	player.melee.index = slash - 1
 	player.melee.combo_left = 1.0
 	player.melee.try_attack()
-	await physics_frames(40)
-	check(player.melee.index == 2 and not contacts.is_empty() and contacts.min() > 0.0, "bodies apart: the slash that starts behind her lands in front of her (%s)" % [contacts])
+	await physics_frames(12)
+	check(player.melee.index == slash and not contacts.is_empty() and contacts.min() > 0.0, "bodies apart: the slash that starts behind her lands in front of her (%s)" % [contacts])
 	await end_level(level)
 
 
@@ -929,15 +933,25 @@ func _test_growth_contract() -> void:
 
 ## 按一下，走到連招的第 step 下（收招中按的要等下一格才接）。
 func _tap_step(player: Player, step: int) -> bool:
+	if player._melee_index == step and player.melee.is_active():
+		return true  # 打到人自己接上來的那一下，不用按
 	if not player._try_melee():
 		return false
 	await _until(func() -> bool: return player._melee_index == step, 5)
 	return player._melee_index == step
 
 
+## 連段裡有「打到人才接」的招式時，面前要站一個人才做得完整套。
+func _give_someone_to_hit(set: MeleeSet) -> void:
+	if set.combo().any(func(move: String) -> bool: return set.attack(move).get("auto", false)):
+		_dummy(30.0)
+
+
+## 等這一下做完；打到人會自己接下一下的，等到接上去為止。
 func _finish_swing(player: Player) -> void:
 	var ticks := 240
-	while player._melee_phase != Player.MeleePhase.NONE and ticks > 0:
+	var step := player._melee_index
+	while player._melee_phase != Player.MeleePhase.NONE and player._melee_index == step and ticks > 0:
 		await physics_frames(1)
 		ticks -= 1
 	check(ticks > 0, "the actual melee action finishes within four seconds")
@@ -1063,6 +1077,8 @@ func _test_optional_tails() -> void:
 		Progression.add_credits(1000)
 		check(Progression.buy_upgrade(weapon, Progression.find_upgrade(set.extension_upgrade())), "%s tail bought through public progression" % id)
 		var chain := set.combo(true)
+		_give_someone_to_hit(set)
+		await physics_frames(3)
 		for index in chain.size():
 			var before_guard := player.guard
 			check(await _tap_step(player, index), "%s explicit tap selects step %d" % [id, index])
@@ -1672,6 +1688,71 @@ func _blow_meets(player: Player, face: int, label: String) -> StrikeEnemy:
 
 
 ## 匕首第四下（NE-653）：站不穩的人滑得到他背後、轉過身再刺；站穩的人、頭目、背後是牆的都滑不過去，改成往前刺。
+## 站得很近時往前踏，停在他身前：碰到身體會受傷、連段被彈斷。
+func _test_lunge_room() -> void:
+	for face in [1, -1]:
+		await open_level(10.0)
+		var player := _arm("melee_dagger")
+		_aim(player, Vector2(face, 0.0))
+		var foe := _dummy(17.0 * face)
+		foe.health.setup(999, 0.0)
+		await physics_frames(2)
+		var hurt := player.health.current
+		player._start_melee_attack(false)
+		var nearest := INF
+		for i in 12:
+			await physics_frames(1)
+			nearest = minf(nearest, absf(foe.global_position.x - player.global_position.x))
+		check(nearest > 13.0 and player.health.current == hurt, "站得很近往前踏，停在他身前（最近 %.1f）" % nearest)
+		await end_level(level)
+
+
+## 匕首連段：第三下打到人才自己接上背刺，揮空就從頭來；正反握都用到，在手裡轉刀時握把不離開掌心，打完轉回正握。
+func _test_dagger_combo() -> void:
+	for face in [1, -1]:
+		for foe in [true, false]:
+			await open_level(10.0)
+			var player := _arm("melee_dagger")
+			_aim(player, Vector2(face, 0.0))
+			if foe:
+				var target := _dummy(30.0 * face)
+				target.health.setup(999, 0.0)
+				target.data.move_speed = 0.001  # 打完不會自己走過來撞她
+			await physics_frames(12)
+			var set := MeleeData.set_of(player.loadout.active_weapon())
+			var wanted: Array = set.combo()
+			var plain := wanted.filter(func(id: String) -> bool: return not set.attack(id).get("auto", false))
+			var seen: Array[String] = []
+			var hurt := player.health.current
+			var turned := Vector2(INF, -INF)
+			var off := 0.0
+			player._start_melee_attack(false)
+			for i in 420:
+				if foe and i > 100 and i < 260 and not player.melee.is_active():
+					player.melee.commands.queue_command()  # 打完再打一輪：這時兩個人站得很近
+					player._start_melee_attack(false)
+				await physics_frames(1)
+				var id := player.melee.pose().trim_prefix("mono_dagger_")
+				if i > 260 and not player.melee.is_active():
+					break
+				if not id.is_empty() and (seen.is_empty() or seen[-1] != id):
+					seen.append(id)
+				if player.melee.is_active():
+					var rig := player._visual.rig
+					var turn := absf(wrapf(player._visual._input.melee_hand_turn, -PI, PI))
+					turned = Vector2(minf(turned.x, turn), maxf(turned.y, turn))
+					off = maxf(off, player._visual.melee_hold().origin.distance_to(rig.bone(&"hand_front").global_transform * rig.hand_grip_offset(&"hand_front")))
+					if i < 260 and not (foe and player.melee._next_follows()):
+						player.melee.commands.queue_command()
+			var side := "匕首連段朝%s%s" % ["右" if face > 0 else "左", "打到人" if foe else "揮空"]
+			check(seen.slice(0, wanted.size()) == wanted if foe else seen.slice(0, plain.size() + 1) == plain + [plain[0]], "%s：出的招是 %s" % [side, seen])
+			check(turned.x < 0.1 and turned.y > PI - 0.1, "%s：正握、反握都用到（轉了 %.2f～%.2f）" % [side, turned.x, turned.y])
+			check(player.health.current == hurt, "%s：踏步不會撞上他的身體受傷" % side)
+			check(off < 1.0, "%s：轉刀時握把不離開掌心（最多 %.2f）" % [side, off])
+			check(absf(wrapf(player._visual._input.melee_hand_turn, -PI, PI)) < 0.05, "%s：打完轉回正握" % side)
+			await end_level(level)
+
+
 func _test_dagger_slip() -> void:
 	for face in [1, -1]:
 		for blocked in ["", "steady", "wall", "boss"]:
@@ -2058,9 +2139,17 @@ func _test_tail_contacts() -> void:
 		var set := MeleeData.set_of(weapon)
 		Progression.add_credits(1000)
 		Progression.buy_upgrade(weapon, Progression.find_upgrade(set.extension_upgrade()))
-		for step in set.combo().size():
-			await _tap_step(player, step)
-			await _finish_swing(player)
+		if set.combo().any(func(move: String) -> bool: return set.attack(move).get("auto", false)):
+			player._try_melee()  # 這裡只看尾招：前面打到人才接的那一下直接當作做完
+			player.melee.end(true)
+			player.melee.chain = set.combo(true)
+			player.melee.index = set.combo().size() - 1
+			player.melee.combo_left = 1.0
+			player.melee.cooldown_left = 0.0
+		else:
+			for step in set.combo().size():
+				await _tap_step(player, step)
+				await _finish_swing(player)
 		var target := _dummy(offsets[WEAPONS.find(id)])
 		var far := _dummy(220.0)
 		var close: Enemy
@@ -2204,8 +2293,10 @@ func _test_frozen_paid_tail_refusal() -> void:
 			check(Progression.buy_upgrade(weapon, Progression.find_upgrade(set.extension_upgrade())), "%s/%s unlocks a real optional tail" % [id, fault])
 			var base_count := set.combo().size()
 			var tail_id := str(set.combo(true).back())
+			_give_someone_to_hit(set)
+			await physics_frames(3)
 			for step in base_count:
-				check(player._try_melee() and player._melee_index == step, "%s/%s naturally executes preceding step %s" % [id, fault, step])
+				check(await _tap_step(player, step), "%s/%s naturally executes preceding step %s" % [id, fault, step])
 				await _finish_swing(player)
 			check(player._melee_chain.size() == base_count + 1 and str(player._melee_chain.back()) == tail_id, "%s/%s has the paid tail in its frozen chain" % [id, fault])
 			var live := set.live_attack(tail_id)

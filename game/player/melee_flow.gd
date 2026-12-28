@@ -29,6 +29,8 @@ var pull := 0.0
 ## 這一格整個人轉多少（骨盆、胸口、頭）與武器比胸口多轉多少（MeleeMove.spin）；不轉身是 0。
 var spin := Vector3.ZERO
 var weapon_turn := 0.0
+## 手掌比武器多轉多少（MeleeMove.hand_turn）：換成反手握的那一下，手腕走近路，刀在手裡多轉半圈。
+var hand_turn := 0.0
 
 var _linked := false
 var _catch := CATCH_UP.y
@@ -36,6 +38,8 @@ var _shown := Vector3.ZERO  # 握把方向、距離、武器角度
 var _rate := Vector3.ZERO
 var _offset := Vector3.ZERO
 var _offset_rate := Vector3.ZERO
+var _grip_offset := 0.0
+var _grip_rate := 0.0
 
 
 ## 這一格演哪一招；weight 是上一格招式姿勢占多少。
@@ -112,10 +116,15 @@ func path(melee: MeleeModule, delta: float) -> PackedFloat32Array:
 	if sample.is_empty():
 		return sample
 	var target := Vector3(sample[0], sample[1], sample[0] + sample[2])
+	var grip := MeleeMove.hand_turn(move, progress)
 	if not _offset.is_finite():
 		_offset = _shown - target if _linked else Vector3.ZERO
 		_offset = Vector3(wrapf(_offset.x, -PI, PI), _offset.y, wrapf(_offset.z, -PI, PI))
-		if _linked and absf(_offset.z) > HALF_TURN:  # 差將近半圈，往哪邊轉都算近：照這一招自己舉刀的方向走，刀才不會從腳邊繞上去
+		_grip_offset = hand_turn - grip if _linked else 0.0
+		_grip_rate = 0.0
+		if absf(_grip_offset) > 0.1:
+			_offset.z = wrapf(_offset.z + _grip_offset, -PI, PI) - _grip_offset
+		elif _linked and absf(_offset.z) > HALF_TURN:  # 差將近半圈，往哪邊轉都算近：照這一招自己舉刀的方向走，刀才不會從腳邊繞上去
 			var start := melee.path_of(move, 0.0)
 			var from := start[0] + start[2]
 			_offset.z = from + wrapf(_shown.z - from, -PI, PI) - target.z
@@ -125,6 +134,10 @@ func path(melee: MeleeModule, delta: float) -> PackedFloat32Array:
 	var decay := exp(-_catch * delta)
 	_offset = (_offset + step) * decay
 	_offset_rate = (_offset_rate - step * _catch) * decay
+	var grip_step := (_grip_rate + _grip_offset * _catch) * delta
+	_grip_offset = (_grip_offset + grip_step) * decay
+	_grip_rate = (_grip_rate - grip_step * _catch) * decay
+	hand_turn = grip + _grip_offset
 	var now := target + _offset
 	_rate = (now - _shown) / maxf(delta, 0.0001)
 	_shown = now

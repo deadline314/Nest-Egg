@@ -49,11 +49,11 @@ func can_pass(enemy: Enemy) -> bool:
 	return not _host.get_world_2d().direct_space_state.intersect_ray(PhysicsRayQueryParameters2D.create(there + Vector2.UP * LEVEL, there + Vector2.DOWN * LEVEL, Layers.SOLID)).is_empty()
 
 
-func start(enemy: Enemy, seconds: float) -> void:
+func start(enemy: Enemy, seconds: float, clear := CLEAR) -> void:
 	if enemy == null:
 		return
 	victim = enemy
-	_to = _behind(enemy)
+	_to = _behind(enemy, clear)
 	_left = seconds
 	_remember = seconds + REMEMBER
 	_host.health.grant_invulnerability(seconds + 0.05, false)
@@ -81,5 +81,5 @@ func side(reach: float) -> int:
 	return int(signf(gap)) if absf(gap) <= reach else 0
 
 
-func _behind(enemy: Enemy) -> float:
-	return enemy.global_position.x + signf(enemy.global_position.x - _host.global_position.x) * (enemy.data.body_size.x * 0.5 + CLEAR)
+func _behind(enemy: Enemy, clear := CLEAR) -> float:
+	return enemy.global_position.x + signf(enemy.global_position.x - _host.global_position.x) * (enemy.data.body_size.x * 0.5 + clear)

@@ -12,7 +12,7 @@ SCALE = 2
 MARGIN = 3
 # the look id the game uses for each weapon that has a menu page
 LOOKS = {"pistol": "pistol", "smg": "smg", "rifle": "rifle", "shotgun": "shotgun", "railgun": "railgun", "laser": "laser",
-         "launcher": "launcher", "melee_dagger": "mono_dagger", "melee_blade": "thermal_blade", "melee_glaive": "ion_glaive",
+         "launcher": "launcher", "melee_blade": "thermal_blade", "melee_glaive": "ion_glaive",
          "melee_maul": "hydraulic_maul", "melee_whip": "mono_whip"}
 # parts are painted over this exact crop (NE-641), so it must not move
 FIXED = {"shotgun": (15, 1023, 1008, 1273)}

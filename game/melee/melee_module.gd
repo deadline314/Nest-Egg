@@ -11,6 +11,8 @@ extends Node
 enum Phase { NONE, WINDUP, ACTIVE, RECOVERY }
 
 ## 近戰的兩個按鍵：近戰鍵一律是近戰；射擊鍵只有拿著近戰武器時是近戰。
+const LUNGE_COAST := 0.06  # 踏步的速度乘上這麼多秒，差不多是滑出去的距離
+const LUNGE_GAP := 2.0
 const ACTIONS: Array[StringName] = [&"melee", &"shoot"]
 ## 揮擊跟著準星時，離水平方向最多偏幾度（弧度）。
 const AIM_LIMIT := 1.2
@@ -204,9 +206,9 @@ func path_of(def: Dictionary, progress: float) -> PackedFloat32Array:
 func coming_attack() -> Dictionary:
 	# 按得太早、等不到可以接的那一刻就過期的不算，不然會先演下一刀的預備再退回來。
 	var wait := maxf(0.0, float(attack["cancel_after" if landed else "recovery"]) - time) if phase == Phase.RECOVERY else INF
-	if commands.remaining() <= wait or index >= chain.size() - 1 or time < MeleeMove.follow(attack) or _is_airborne():
+	if (commands.remaining() <= wait and not _next_follows()) or index >= chain.size() - 1 or time < MeleeMove.follow(attack) or _is_airborne():
 		return {}
-	return set_in_use.live_attack(_step(set_in_use, str(chain[0 if _nothing_to_yank() else index + 1])))
+	return set_in_use.live_attack(_step(set_in_use, str(chain[0 if _next_is_off() else index + 1])))
 
 
 ## 離 def 出手還有幾秒；waiting＝這一招的收招還沒走完，def 是下一招。只給畫面用。
@@ -303,6 +305,20 @@ func foe_ahead(distance: float) -> bool:
 	return false
 
 
+## 往前踏還剩多少地方才會碰到面前那個人的身體（碰到會受傷、被彈開）；面前沒有人是 INF。
+func _room_ahead() -> float:
+	var room := INF
+	for node in host.get_tree().get_nodes_in_group(&"enemies"):
+		var enemy := node as Enemy
+		if enemy == null or enemy.is_dying():
+			continue
+		var offset := enemy.global_position - host.global_position
+		var ahead := offset.x * swing_facing
+		if ahead > 0.0 and absf(offset.y) < Player.BODY_SIZE.y:
+			room = minf(room, maxf(0.0, ahead - (enemy.hit_box_size().x + Player.BODY_SIZE.x) * 0.5 - LUNGE_GAP))
+	return room
+
+
 ## 這一下該從哪一招開始：空中招、閃避接攻擊，或空字串（照連段）。
 func _entry_move() -> String:
 	if not host.holds_melee_weapon():
@@ -381,7 +397,7 @@ func try_attack(continue_combo := true) -> bool:
 func start_attack(continue_combo: bool, entry := "") -> bool:
 	var weapon := host.loadout.active_weapon()
 	var next_set := MeleeData.set_of(weapon)
-	if next_set != set_in_use or not entry.is_empty() or _nothing_to_yank():
+	if next_set != set_in_use or not entry.is_empty() or _next_is_off():
 		continue_combo = false
 	var combo := chain if continue_combo and not chain.is_empty() else next_set.combo(weapon != null and Progression.has_upgrade(weapon, next_set.extension_upgrade()))
 	if not entry.is_empty():
@@ -444,7 +460,7 @@ func start_attack(continue_combo: bool, entry := "") -> bool:
 	if def.has("hop") and host.is_on_floor():
 		host.velocity.y = -float(def["hop"])
 	if def.has("slip"):
-		host.slip.start(host.slip.find(SLIP_REACH), float(def["windup"]))
+		host.slip.start(host.slip.find(SLIP_REACH), float(def["windup"]), float(def.get("clear", SlipPast.CLEAR)))
 	if not windup_sound.is_empty():   # 拖著、舉起來也有聲音；揮空與命中另外各有自己的
 		Sfx.play_named(windup_sound, -6.0)
 	return true
@@ -465,9 +481,19 @@ func _step(from: MeleeSet, id: String) -> String:
 	return id if plain.is_empty() or host.slip.find(SLIP_REACH) != null else plain
 
 
-## 接下來是「拉」，但鞭子沒捲住東西（甩空、對方倒了）：連段從第一下重來。
-func _nothing_to_yank() -> bool:
-	return index >= 0 and index < chain.size() - 1 and bool(set_in_use.live_attack(str(chain[index + 1])).get("yank", false)) and not host.whip_catch.is_wrapped()
+## 接下來那一下出不來，連段從第一下重來：要拉但鞭子沒捲住東西（甩空、對方倒了）、要接收尾但這一下沒打到人。
+func _next_is_off() -> bool:
+	var next := _next_in_chain()
+	return bool(next.get("yank", false)) and not host.whip_catch.is_wrapped() or bool(next.get("auto", false)) and not _next_follows()
+
+
+## 打到人了，下一下自己接上去，不用再按。
+func _next_follows() -> bool:
+	return landed and bool(_next_in_chain().get("auto", false)) and foe_ahead(SLIP_REACH)
+
+
+func _next_in_chain() -> Dictionary:
+	return set_in_use.live_attack(str(chain[index + 1])) if index >= 0 and index < chain.size() - 1 else {}
 
 
 ## 近戰武器的電量（沿用彈匣）：沒有電量限制的武器直接通過；電量不足時喀一聲、不揮擊。
@@ -520,7 +546,7 @@ func _tick_phase(delta: float) -> void:
 				else:
 					_enter_recovery()
 		Phase.RECOVERY:
-			if buffer_left > 0.0 and is_cancellable() and index < chain.size() - 1:
+			if (buffer_left > 0.0 or _next_follows()) and is_cancellable() and index < chain.size() - 1 and (landed or not _next_is_off()):
 				if not start_attack(true, _entry_move() if _is_airborne() else ""):
 					end()
 			elif time >= float(attack["recovery"]):
@@ -583,7 +609,7 @@ func _strike() -> void:
 		swing_facing = -swing_facing
 		host.rest_aim(Vector2(swing_facing, 0.0))
 		swing_direction = aim_direction(def)
-	host.velocity.x += float(swing_facing) * float(def["advance"])
+	host.velocity.x += float(swing_facing) * minf(float(def["advance"]), _room_ahead() / LUNGE_COAST)
 	if def.has("lift") and not host.is_on_floor() and not _air_lift_used:
 		_air_lift_used = true
 		host.velocity.y = minf(host.velocity.y, -float(def["lift"]))
@@ -898,7 +924,7 @@ func hit_pass() -> void:
 			elif yanks:
 				host.whip_catch.pull_in()
 			if struck != null and not yanks and not def.get("coil", false):
-				_keep_apart(struck)
+				_keep_apart(struck, float(def.get("clear", BODY_GAP)))
 			var entered := contact
 			var shown := struck.spark_point(contact, Vector2(host.facing, 0.0), info.weak_hit) if struck != null else contact
 			if visible_contact and stabs:
@@ -945,11 +971,11 @@ func hit_pass() -> void:
 
 
 ## 貼得太近的人往外頂開，兩個人的身體不疊在一起。
-func _keep_apart(foe: Enemy) -> void:
+func _keep_apart(foe: Enemy, gap: float) -> void:
 	if foe.data.knockback_scale < STAB_LIGHT:
 		return  # 很重的人頂不開，只有刺中時那一小步
 	var offset := foe.global_position.x - host.global_position.x
-	var short := BODY_GAP + foe.data.body_size.x * 0.5 - absf(offset)
+	var short := gap + foe.data.body_size.x * 0.5 - absf(offset)
 	if short > 0.0:
 		foe.nudge(short * (float(swing_facing) if offset == 0.0 else signf(offset)), BODY_GAP_SPEED)
 

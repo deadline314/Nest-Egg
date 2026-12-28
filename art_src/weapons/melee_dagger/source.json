@@ -1,22 +1,23 @@
 {
-  "kind": "published icon masters",
-  "original_generation_raw_available": false,
+  "kind": "one painting for every picture outside her hand",
+  "build": "art_src/weapons/melee_dagger/build.py",
   "records": [
     {
-      "source_commit": "a4adfb7b6df92b225acf64c608d74d1c484fc2eb",
-      "published_path": "art/items/icons/mono_dagger.png",
-      "published_blob": "53b2be926d4b56d6e6b0dde0c61354397c64377e",
-      "master_path": "art_src/weapons/melee_dagger/mono_dagger.png",
-      "sha256": "8a21e1de1199e8e1ae335731bbc2ebc3463f7fc9e810f0f2c0e97f3e4d55df3e",
-      "role": "adopted PNG master, not original generation RAW"
+      "master_path": "art_src/weapons/melee_dagger/dagger.png",
+      "sha256": "0e1ebb45f815970f25023f56f79c5a8597e704656d371f9161b2b0e029e5a61e",
+      "role": "painted for NE-653"
     },
     {
-      "source_commit": "a4adfb7b6df92b225acf64c608d74d1c484fc2eb",
+      "published_path": "art/items/icons/mono_dagger.png",
+      "master_path": "art_src/weapons/melee_dagger/mono_dagger.png",
+      "sha256": "404e784831615b76355f57d9791dd83e3968f81045f88e77fba84674657a005e",
+      "role": "built from the painting"
+    },
+    {
       "published_path": "art/items/icons/mono_dagger_hd.png",
-      "published_blob": "c61be86484b7dd4571443b861c8207ebfd51ce08",
       "master_path": "art_src/weapons/melee_dagger/mono_dagger_hd.png",
-      "sha256": "f4a2c16bf0dfd9885eeb7f056928ea3242cd74beff6300681b040389caecebbf",
-      "role": "adopted PNG master, not original generation RAW"
+      "sha256": "2fd69f2f10f945c3754baa6f6e94cf1adb9204744438319190ada23924b04643",
+      "role": "built from the painting"
     }
   ]
 }

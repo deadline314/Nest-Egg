@@ -255,6 +255,12 @@ static func hands(def: Dictionary) -> int:
 	return int((grip as Dictionary).get("hands", 1)) if grip is Dictionary else 1
 
 
+## 手掌比武器多轉幾弧度：反手握的招式舉刀時轉過去，照 reverse 寫的那一段轉回正握。
+static func hand_turn(def: Dictionary, progress: float) -> float:
+	var reverse: Array = def.get("reverse", [])
+	return 0.0 if reverse.is_empty() else PI * smoothstep(0.0, windup_at(def), progress) * (1.0 - smoothstep(float(reverse[0]), float(reverse[1]), progress))
+
+
 ## 後手握著桿子幾成（1＝握著、0＝放開）；見 grip.free。
 static func second_hold(def: Dictionary, progress: float) -> float:
 	var grip: Variant = def.get("grip")

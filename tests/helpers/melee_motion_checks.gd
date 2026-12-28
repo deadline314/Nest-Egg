@@ -68,6 +68,7 @@ static func sample(player: Player, phase: String, progress: float, origin: Vecto
 	var tip := held.striking_end(player.melee.attack) - player.global_position
 	frame["butt"] = bool(player.melee.attack.get("butt", false))
 	frame["tip"] = [snappedf(tip.x * facing, 0.01), snappedf(tip.y, 0.01)]
+	frame["hand_turn"] = player._visual._input.melee_hand_turn
 	frame["low"] = snappedf(held.drawn_tip().y - player.global_position.y, 0.01)
 	frame["zigzags"] = held.whip().zigzags() if held.whip() != null and held.whip().is_laid() else 0
 	frame["weapon"] = snappedf(rad_to_deg(held.angle()), 0.01)
@@ -163,7 +164,8 @@ static func summarize(frames: Array) -> Dictionary:
 			var g: Dictionary = frames[i - 1]
 			var tip := Vector2(f["tip"][0] + f["x"], f["tip"][1])
 			var last := Vector2(g["tip"][0] + g["x"], g["tip"][1]) if f["butt"] == g["butt"] else tip  # 從刃尖換成量桿尾的那一格不算移動
-			speeds.append(tip.distance_to(last))
+			var twirls: bool = f["phase"] == "windup" and absf(float(f["hand_turn"]) - float(frames[i - 1]["hand_turn"])) > 0.05  # 在手裡轉刀：刀尖本來就快，不算揮
+			speeds.append(0.0 if twirls else tip.distance_to(last))
 			phases.append(f["phase"])
 			if f["phase"] == "windup" and tip.x < last.x - 0.2:
 				anticip += 1

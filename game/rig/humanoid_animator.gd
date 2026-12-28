@@ -2513,8 +2513,8 @@ func _solve_arms(input: RigInput, aim_angle: float) -> void:
 			var shoulder: Vector2 = _global_pos[&"arm_front_upper"]
 			var sway := sin(_arm_phase()) * _arm_swing(input)
 			var offset := Vector2(input.melee_ready.x + sway, input.melee_ready.y).rotated(_global_angle.get(&"chest", 0.0))
-			var wrist := shoulder + offset - _rig.hand_grip_offset(&"hand_front").rotated(input.melee_ready.z)
-			_reach_arm(&"arm_front_upper", wrist, input.melee_ready.z)
+			var wrist := shoulder + offset - _rig.hand_grip_offset(&"hand_front").rotated(input.melee_ready.z + input.melee_hand_turn)
+			_reach_arm(&"arm_front_upper", wrist, input.melee_ready.z + input.melee_hand_turn)
 		else:
 			var hang := _arm_hang()
 			_set_rotation(&"arm_front_upper", hang[0] + sin(_arm_phase()) * _arm_swing(input))
@@ -2802,7 +2802,7 @@ func _solve_melee_path(input: RigInput) -> void:
 	var before: Array[float] = []
 	for bone_name: StringName in chain:
 		before.append(_rig.bone(bone_name).rotation)
-	var weapon := input.melee_path_weapon
+	var weapon := input.melee_path_weapon + input.melee_hand_turn
 	var shoulder: Vector2 = _global_pos[&"arm_front_upper"]
 	var grip: Vector2 = shoulder + Vector2.from_angle(input.melee_path_angle) * input.melee_path_reach
 	var w := smoothstep(0.0, 1.0, input.melee_path_w)
@@ -2810,7 +2810,7 @@ func _solve_melee_path(input: RigInput) -> void:
 		# 有待機拿法時，進出招式內插的是「手要去的位置與角度」再解一次 IK（NE-488）：
 		# 兩個 IK 解的骨頭角度直接內插，手會離開兩條路徑、在收招最後幾格晃一下。
 		var ready_grip := shoulder + Vector2(input.melee_ready.x + sin(_phase) * _arm_swing(input), input.melee_ready.y).rotated(_global_angle.get(&"chest", 0.0))
-		var hand_angle := lerp_angle(input.melee_ready.z, weapon, w)
+		var hand_angle := lerp_angle(input.melee_ready.z + input.melee_hand_turn, weapon, w)
 		var target := ready_grip.lerp(grip, w)
 		_reach_arm(&"arm_front_upper", target - _rig.hand_grip_offset(&"hand_front").rotated(hand_angle), hand_angle)
 		for bone_name: StringName in chain:
