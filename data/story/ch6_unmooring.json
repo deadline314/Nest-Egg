@@ -3,8 +3,7 @@
   "id": "ch6_unmooring",
   "title": "第六章　斷錨",
   "subtitle": "港區・廣播站",
-  "end_title": "第六章　斷錨　完",
-  "teaser": "下一章　日照",
+  "credits_scene": "ch6_t_skylight",
   "languages": [
    "zh",
    "ja",
@@ -13,11 +12,7 @@
   "title_ja": "第六章　錨を断つ",
   "title_en": "Chapter 6: Unmooring",
   "subtitle_ja": "港区・放送局",
-  "subtitle_en": "Harbor District · Broadcast Station",
-  "end_title_ja": "第六章　錨を断つ　完",
-  "end_title_en": "Chapter 6: Unmooring, Complete",
-  "teaser_ja": "次の章　日照",
-  "teaser_en": "Next Chapter: Sunlight"
+  "subtitle_en": "Harbor District · Broadcast Station"
  },
  "speakers": {
   "su": {
@@ -9709,6 +9704,26 @@
     }
    ],
    "pose_policy": "supported",
+   "when": {
+    "flag": "ch6_counter_care_done",
+    "equals": true
+   }
+  },
+  "ch6_t_skylight": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "fade",
+     "to": 1.0,
+     "time": 0.0
+    },
+    {
+     "do": "film",
+     "id": "skylight"
+    }
+   ],
+   "pose_policy": "supported",
+   "silence_music": true,
    "when": {
     "flag": "ch6_counter_care_done",
     "equals": true

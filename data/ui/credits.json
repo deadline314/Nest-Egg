@@ -1,0 +1,128 @@
+{
+ "note": "製作名單（ST-99）。people 由人手填：{\"role\": {\"zh\", \"ja\", \"en\"}, \"names\": [...]}，還沒有名字時留空，畫面上就沒有那一段。groups 由 tools/ui/build_credits.py 從素材登記產生，不要手改。",
+ "people": [],
+ "groups": [
+  {
+   "role": {
+    "zh": "場景素材",
+    "ja": "背景素材",
+    "en": "Scenery"
+   },
+   "names": [
+    "Alexander Otterbeck",
+    "Amal Kumar",
+    "ambientCG",
+    "Benny Weimer",
+    "Charlotte Baglioni",
+    "Dario Barresi",
+    "Dimitrios Savva",
+    "Elijah Cragg",
+    "Gonçalo Felício",
+    "Greg Zaal",
+    "GurJas Studios",
+    "Innerscene",
+    "Jack Mava",
+    "James Ray Cock",
+    "Jarod Guest",
+    "Jenelle van Heerden",
+    "John Hutcheson",
+    "Jorge Camacho",
+    "Josh Dean",
+    "Jule Bielitz",
+    "Juniix",
+    "Kenney",
+    "Kuutti Siitonen",
+    "Mateusz Sadek",
+    "Maximilian Schuster",
+    "Monsta3D",
+    "MP",
+    "Mutanzom3D",
+    "PierreB3D",
+    "Rahul Chaudhary",
+    "Rico Cilliers",
+    "Rob Tuytel",
+    "Sean Buckley",
+    "Serhii Khromov",
+    "Slinc",
+    "Stuart Attenborrow",
+    "Thomas Paul Mouilleron",
+    "Ulan Cabanilla",
+    "Yann Kervran"
+   ]
+  },
+  {
+   "role": {
+    "zh": "聲音和音樂",
+    "ja": "音と音楽",
+    "en": "Sound and music"
+   },
+   "names": [
+    "AntumDeluge",
+    "bart",
+    "Ben Jaszczak",
+    "BMacZero",
+    "Bobjt",
+    "cinameng",
+    "congusbongus",
+    "Craig Smith",
+    "diligentcircle",
+    "EZduzziteh",
+    "FunnyDude",
+    "gmason",
+    "iamoneabe",
+    "IgnasD",
+    "Kenney",
+    "Kresiek The Furry",
+    "Longor",
+    "mhtaylor67",
+    "MintoDog",
+    "orsi",
+    "OwlishMedia",
+    "roppychop",
+    "rubberduck",
+    "Ruskerdax",
+    "section31",
+    "SketchMan3",
+    "Spring Spring",
+    "StarNinjas",
+    "themightyglider",
+    "TinyWorlds",
+    "tricksntraps",
+    "Tsorthan Grove",
+    "TyberiusGames",
+    "Vehicle",
+    "Vinrax",
+    "vitalezzz",
+    "yd"
+   ],
+   "after": {
+    "zh": "還有 OpenGameArt 和 Freesound 上沒有留名字的人",
+    "ja": "OpenGameArt と Freesound の、名前のない作者のみなさん",
+    "en": "and the unnamed authors on OpenGameArt and Freesound"
+   }
+  },
+  {
+   "role": {
+    "zh": "字型",
+    "ja": "フォント",
+    "en": "Fonts"
+   },
+   "names": [
+    "Glow Sans　Celestial Phineas",
+    "Noto Sans　Adobe, Google",
+    "Cubic 11　ACh-K",
+    "JF Dot M+H 12　M+ FONTS PROJECT, COZ"
+   ]
+  },
+  {
+   "role": {
+    "zh": "引擎",
+    "ja": "エンジン",
+    "en": "Engine"
+   },
+   "names": [
+    "Godot Engine"
+   ]
+  }
+ ]
+}

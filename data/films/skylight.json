@@ -1,0 +1,21 @@
+{
+ "about": "天光（ST-99 第六章第四支，全劇最後一支）：陪老K坐完以後播，播完接主選單的製作名單。改了長度要告訴配聲音的人。",
+ "sound": "res://audio/film/skylight.ogg",
+ "sound_from": ["res://audio/sfx/amb_rain_roof_01.ogg", "res://audio/sfx/amb_wind_01.ogg", "res://audio/sfx/basement_drip_01.ogg", "res://audio/sfx/basement_drip_02.ogg", "res://audio/sfx/basement_drip_03.ogg", "res://audio/sfx/basement_drip_04.ogg", "res://audio/sfx/basement_drip_05.ogg", "res://audio/sfx/book_page_turn_01.ogg", "res://audio/sfx/book_page_turn_02.ogg", "res://audio/sfx/book_page_turn_03.ogg", "res://audio/sfx/book_page_turn_04.ogg", "res://audio/sfx/book_page_turn_05.ogg", "res://audio/sfx/brush_cloth_01.ogg", "res://audio/sfx/brush_cloth_02.ogg", "res://audio/sfx/brush_cloth_03.ogg", "res://audio/sfx/brush_cloth_04.ogg", "res://audio/sfx/coat_wet_off_01.ogg", "res://audio/sfx/coat_wet_off_02.ogg", "res://audio/sfx/door_wood_close_01.ogg", "res://audio/sfx/door_wood_close_02.ogg", "res://audio/sfx/door_wood_open_01.ogg", "res://audio/sfx/door_wood_open_02.ogg", "res://audio/sfx/film_stall_bowl_01.ogg", "res://audio/sfx/film_stall_bowl_02.ogg", "res://audio/sfx/film_stall_bowl_03.ogg", "res://audio/sfx/film_stall_bowl_04.ogg", "res://audio/sfx/foley_paper_01.ogg", "res://audio/sfx/foley_paper_02.ogg", "res://audio/sfx/foley_paper_03.ogg", "res://audio/sfx/foley_paper_04.ogg", "res://audio/sfx/lamp_buzz_01.ogg", "res://audio/sfx/latch_bolt_01.ogg", "res://audio/sfx/mat_wood_01.ogg", "res://audio/sfx/mat_wood_02.ogg", "res://audio/sfx/mat_wood_03.ogg", "res://audio/sfx/mat_wood_04.ogg", "res://audio/sfx/mat_wood_05.ogg", "res://audio/sfx/mat_wood_06.ogg", "res://audio/sfx/sit_by_glass_01.ogg", "res://audio/sfx/step_wet_01.ogg", "res://audio/sfx/step_wet_02.ogg", "res://audio/sfx/step_wet_03.ogg", "res://audio/sfx/step_wet_04.ogg", "res://audio/sfx/step_wet_05.ogg", "res://audio/sfx/step_wet_06.ogg", "res://audio/sfx/step_wood_01.ogg", "res://audio/sfx/step_wood_02.ogg", "res://audio/sfx/step_wood_03.ogg", "res://audio/sfx/step_wood_04.ogg", "res://audio/sfx/step_wood_05.ogg", "res://audio/sfx/switch_01.ogg", "res://audio/sfx/switch_02.ogg", "res://audio/sfx/switch_03.ogg"],
+ "bar": 60,
+ "leave": 0.0,
+ "shots": [
+  {"id": "sky_blanket", "seconds": 2.6, "art": ["sky/sleep", "sky/sleep_arm"]},
+  {"id": "sky_latch", "seconds": 1.4, "art": ["sky/latch", "sky/latch_hand"]},
+  {"id": "sky_door", "seconds": 2.0, "art": ["sky/shop", "sky/shop_out", "sky/shop_leaf", "roof/watch_dark"]},
+  {"id": "sky_roof", "seconds": 6.0, "art": ["sky/roof", "sky/roof_bend"]},
+  {"id": "sky_rise", "seconds": 18.0, "art": ["sky/wall_top", "sky/wall_low", "sky/w1", "sky/w2", "sky/w3", "sky/w4", "sky/w1_rest", "sky/w1_pull", "sky/w1_night", "sky/w2_ahead", "sky/w3_fist", "sky/w3_up", "sky/w3_shut", "sky/w4_on", "sky/w4_shut"]},
+  {"id": "sky_cloud", "seconds": 3.0, "art": ["sky/cloud", "sky/cloud_soft"]},
+  {"id": "sky_book", "seconds": 4.5, "art": ["sky/book", "sky/book_hand"]},
+  {"id": "sky_window", "seconds": 3.5, "art": ["sky/cloud", "sky/pane_wall", "sky/pane_sash", "sky/pane_curtain", "sky/pane_hand"]},
+  {"id": "sky_fall", "seconds": 3.2, "art": ["sky/wall_top", "sky/wall_low", "sky/w1", "sky/w2", "sky/w3", "sky/w4", "sky/w1_night", "sky/w3_fist", "sky/w4_on"]},
+  {"id": "sky_hand", "seconds": 1.2, "art": ["sky/hand"]},
+  {"id": "sky_face", "seconds": 1.6, "art": ["sky/face", "sky/face_squint", "sky/face_shut"]}
+ ],
+ "captions": []
+}

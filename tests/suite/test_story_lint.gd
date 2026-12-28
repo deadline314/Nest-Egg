@@ -302,7 +302,8 @@ func _test_all_scripts_pass() -> void:
 		for unit in units:
 			if str(unit["id"]).ends_with("章節卡"):
 				card = true
-				check((unit["lines"] as Array).size() == 4, "the chapter card checks title, subtitle, end title and teaser: %s" % chapter_id)
+				var wanted := 2 if Story.chapter_info(chapter_id).has("credits_scene") else 4
+				check((unit["lines"] as Array).size() == wanted, "the chapter card checks title, subtitle, end title and teaser: %s" % chapter_id)
 			else:
 				scene_units += 1
 		check(card and scene_units >= 10, "%s: %d scenes and the chapter card are scanned" % [chapter_id, scene_units])

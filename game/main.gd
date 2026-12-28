@@ -180,7 +180,7 @@ func _show_main_menu() -> void:
 	await _open_main_menu()
 
 
-func _open_main_menu() -> void:
+func _open_main_menu(credits := false) -> void:
 	_save_run()
 	_active_run = false
 	Story.reset_active_presentation(&"menu")
@@ -198,6 +198,7 @@ func _open_main_menu() -> void:
 	menu.overwrite_required = _run_store.exists()
 	menu.save_notice = _save_notice(lineage)
 	menu.continue_data = _continue_data
+	menu.credits = credits
 	for issue in _run_store.issues:
 		push_warning("[RunSave] %s" % issue)
 	menu.continue_requested.connect(_on_continue_requested, CONNECT_DEFERRED)
@@ -435,9 +436,19 @@ func _load_level(kind := Transition.WORLD, caption := "") -> void:
 	level.critical_save_requested.connect(_save_run)
 	level.retry_requested.connect(_on_retry_requested.bind(level), CONNECT_DEFERRED)
 	level.menu_requested.connect(_on_level_menu_requested.bind(weakref(level)), CONNECT_DEFERRED)
+	level.credits_requested.connect(_on_credits_requested.bind(weakref(level)), CONNECT_DEFERRED)
 	level.completed.connect(_on_level_completed.bind(data, weakref(level)), CONNECT_DEFERRED)
 	level.area_requested.connect(_on_area_requested, CONNECT_DEFERRED)
 	await _switch_to(level, kind, Vector2(0.5, 0.5), _loading_caption(caption))
+
+
+## 故事播完：先存檔（_open_main_menu 裡），再到主選單跑名單；按「繼續」回到店裡，剩下的支線照樣能做。
+func _on_credits_requested(origin: WeakRef) -> void:
+	while _route_pending() and origin.get_ref() == _screen:
+		await get_tree().process_frame
+	if origin.get_ref() == _screen:
+		WatchedScenes.mark(Unlocks.FINISHED_ONCE)
+		await _open_main_menu(true)
 
 
 func _on_level_menu_requested(origin: WeakRef) -> void:

@@ -15,6 +15,10 @@ var overwrite_required := false
 ## 接續的存檔：凜照裡面的生命與武器穿戴。
 var continue_data: Dictionary = {}
 var save_notice := ""
+## 從結局的短片過來（ST-99）：凜先蹲著，站起來，片名出現，名單跑完或跳過，選項才淡進來。
+var credits := false
+var _credits: CreditsRoll
+var _credits_legend: KeyLegend
 var _overwrite_dialog: RunOverwritePrompt
 var _continue_button: Button
 
@@ -54,6 +58,7 @@ const COPY := {
 	"difficulty_controls": ["{ui_left}/{ui_right} 選難度　{ui_accept} 確認　{ui_cancel} 返回",
 		"{ui_left}/{ui_right} 難易度を選ぶ　{ui_accept} 決定　{ui_cancel} 戻る",
 		"{ui_left}/{ui_right} Difficulty   {ui_accept} Select   {ui_cancel} Back"],
+	"credits_controls": ["{ui_cancel} 跳過", "{ui_cancel} スキップ", "{ui_cancel} Skip"],
 	"unlimited": ["無限", "無制限", "Unlimited"],
 	"health_lives": ["生命 %d　命 %s", "ライフ %d　残機 %s", "Health %d   Lives %s"],
 	"pace": ["敵人節奏　%s", "敵の攻撃の速さ　%s", "Enemy pace: %s"],
@@ -63,6 +68,11 @@ const COPY := {
 	"heals": ["檢查點回復生命　有", "チェックポイントで回復　あり", "Checkpoint healing: Yes"],
 	"no_heal": ["檢查點回復生命　沒有", "チェックポイントで回復　なし", "Checkpoint healing: No"],
 }
+## 名單：開始後幾秒站起來、幾秒出現片名、幾秒開始跑；跑完選項花多久淡進來。
+const STANDS_AT := 1.0
+const NAME_AT := 2.6
+const CREDITS_AT := 5.0
+const OPTIONS_IN := 1.4
 ## 開發工具按鈕離右上角的距離（右、上）。
 const DEV_BUTTON_MARGIN := Vector2(12, 8)
 
@@ -114,14 +124,70 @@ func _ready() -> void:
 	InputBindings.bindings_changed.connect(_refresh_legends)
 	_refresh_legends()
 	_show_page(_main_page)
-	(_continue_button if _continue_button != null else _start_button).grab_focus.call_deferred()
+	if credits:
+		_roll_credits()
+	else:
+		_first_button().grab_focus.call_deferred()
+
+
+func _first_button() -> Button:
+	return _continue_button if _continue_button != null else _start_button
 
 
 func _process(_delta: float) -> void:
 	_title.follow(_scene.day)
 
 
+## 選項先收起來、不收輸入；主選單的景和凜都是活的，名單跑完只有選項淡進來，畫面不換。
+func _roll_credits() -> void:
+	_ui.process_mode = Node.PROCESS_MODE_DISABLED
+	_ui.modulate.a = 0.0
+	_title.process_mode = Node.PROCESS_MODE_ALWAYS
+	var others := _main_page.get_children().filter(func(node: Node) -> bool: return node != _title)
+	for node: CanvasItem in others:
+		node.modulate.a = 0.0
+	_scene.wake(STANDS_AT)
+	var name_in := create_tween()
+	name_in.tween_interval(NAME_AT)
+	name_in.tween_property(_ui, ^"modulate:a", 1.0, 1.2)
+	var layer := CanvasLayer.new()
+	layer.layer = 2
+	add_child(layer)
+	_credits_legend = KeyLegend.new()
+	layer.add_child(_credits_legend)
+	_credits_legend.theme = UiKit.theme()
+	_credits_legend.position = Vector2(LIST_AT.x + 3.0, 332)
+	_credits_legend.template = _text("credits_controls")
+	_credits = CreditsRoll.new()
+	_credits.theme = UiKit.theme()
+	_credits.hide()
+	_credits.process_mode = Node.PROCESS_MODE_DISABLED
+	layer.add_child(_credits)
+	var start := create_tween()
+	start.tween_interval(CREDITS_AT)
+	start.tween_callback(func() -> void:
+		if is_instance_valid(_credits):
+			_credits.show()
+			_credits.process_mode = Node.PROCESS_MODE_INHERIT)
+	await _credits.finished
+	_credits = null
+	layer.queue_free()
+	name_in.kill()
+	_ui.modulate.a = 1.0
+	_ui.process_mode = Node.PROCESS_MODE_INHERIT
+	var options := create_tween().set_parallel()
+	for node: CanvasItem in others:
+		options.tween_property(node, ^"modulate:a", 1.0, OPTIONS_IN)
+	_first_button().grab_focus()
+
+
 func _unhandled_input(event: InputEvent) -> void:
+	if _credits != null:
+		if event.is_action_pressed(&"ui_cancel") or event.is_action_pressed(&"ui_accept"):
+			_credits.process_mode = Node.PROCESS_MODE_INHERIT
+			_credits.skip()
+			get_viewport().set_input_as_handled()
+		return
 	if _leaving and event.is_action_pressed(&"ui_accept"):
 		_hand_over()
 		return

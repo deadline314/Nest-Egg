@@ -78,6 +78,12 @@ func depart() -> void:
 	rin.leave()
 
 
+## 從結局過來：凜先蹲著，after 秒後站起來。
+func wake(after: float) -> void:
+	if rin != null and not Settings.get_reduce_ui_motion():
+		rin.wake(after)
+
+
 func stay() -> void:
 	if rin != null:
 		traffic.engine.loudness = 1.0

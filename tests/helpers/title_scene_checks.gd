@@ -44,6 +44,7 @@ static func run(suite: TestSuite) -> void:
 	scene.queue_free()
 	await suite.frames(2)
 	Settings.set_reduce_ui_motion(motion)
+	await _credits(suite)
 
 	for key: String in ["resume", "start", "codex", "settings", "quit"]:
 		for text: String in MainMenu.COPY[key]:
@@ -142,3 +143,24 @@ static func _leave(suite: TestSuite, scene: TitleScene) -> void:
 	suite.check(gone[0] == 1 and seconds < 3.2 and top < scene.rin.home.y - 15.0 and not scene.rin.visible, "she runs up, jumps and is gone behind the roof in %.1f s" % seconds)
 	scene.stay()
 	suite.check(scene.rin.visible and scene.rin.at == scene.rin.home and scene.rin.is_free(), "she is back in her place when the run did not start")
+
+
+## 從結局過來 (ST-99)：選項先不在，凜蹲著等；名單每一組都有名字，跳過以後選項回來、可以操作。
+static func _credits(suite: TestSuite) -> void:
+	for group: Dictionary in CreditsRoll.read()["groups"]:
+		suite.check(not (group["names"] as Array).is_empty() and (group["names"] as Array).all(func(text: String) -> bool: return not text.contains("@")), "the credits thank somebody for %s, without mail addresses" % group["role"]["en"])
+	var menu := MainMenu.new()
+	menu.credits = true
+	suite.runner.add_child(menu)
+	await suite.frames(3)
+	var roll := menu._credits
+	suite.check(roll != null and roll.seconds() > 12.0 and roll.seconds() < 40.0, "the credits run at a pace one can read (%.0f s)" % (roll.seconds() if roll != null else 0.0))
+	suite.check(menu._ui.modulate.a < 0.1 and menu.get_viewport().gui_get_focus_owner() == null, "the options wait for the credits")
+	var press := InputEventAction.new()
+	press.action = &"ui_cancel"
+	press.pressed = true
+	menu._unhandled_input(press)
+	await suite.runner.get_tree().create_timer(CreditsRoll.LEAVE + MainMenu.OPTIONS_IN + 0.3, true, false, true).timeout
+	suite.check(menu._credits == null and menu._ui.modulate.a == 1.0 and menu._start_button.modulate.a == 1.0 and menu._menu_list.modulate.a > 0.95 and menu._first_button().has_focus(), "skipping the credits brings the options in, ready to use")
+	menu.queue_free()
+	await suite.frames(2)

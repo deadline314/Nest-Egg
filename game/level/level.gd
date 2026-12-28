@@ -11,6 +11,8 @@ signal critical_save_requested
 signal intro_released
 ## 玩家穿過出入口：請 Main 載入目標區域（路徑是 LevelData 的 .tres）。
 signal area_requested(level_path: String)
+## 最後一章的結尾短片播完：Main 存檔、開主選單跑製作名單。
+signal credits_requested
 ## Main owns durable skip results; standalone Level previews remain local.
 static var skip_handler: Callable
 static var channel_handler: Callable
@@ -2141,14 +2143,33 @@ func _play_chapter_card() -> void:
 	if _chapter_card_playing or _finished or died or not is_inside_tree() or GameState.has_flag(_chapter_card_seen()):
 		return
 	var info := Story.chapter_info(data.chapter)
-	if not info.has("end_title"):
+	if not info.has("end_title") and not info.has("credits_scene"):
 		push_warning("[Level] %s 沒有章末文字，不播章末畫面" % data.chapter)
 		return
 	_chapter_card_playing = true
 	if await _play_flow_scene(data.outro_scene) and is_inside_tree():
-		await _end_card(info, true).finished
-		GameState.set_flag(_chapter_card_seen())
+		if info.has("credits_scene"):
+			await _end_the_story(StringName(str(info["credits_scene"])))
+		else:
+			await _end_card(info, true).finished
+			GameState.set_flag(_chapter_card_seen())
 	_chapter_card_playing = false
+
+
+## 最後一章不出章末畫面：接著播最後一支短片，再到主選單跑名單。店裡先蓋黑，短片收掉到換畫面之間不會閃出來。
+func _end_the_story(film: StringName) -> void:
+	var cover := CanvasLayer.new()
+	cover.layer = 90
+	var black := ColorRect.new()
+	black.color = Color.BLACK
+	black.set_anchors_preset(Control.PRESET_FULL_RECT)
+	cover.add_child(black)
+	add_child(cover)
+	if await _play_flow_scene(film) and is_inside_tree():
+		GameState.set_flag(_chapter_card_seen())
+		credits_requested.emit()
+	else:
+		cover.queue_free()
 
 
 ## 結尾：結尾過場、章末卡、帶走裝備，然後通關（頭目戰勝利與「進場後結束」的區域共用）。

@@ -289,7 +289,7 @@ func load_chapter(path: String) -> bool:
 	var chapter_id := StringName(str(info.get("id", data.get("for_chapter", path.get_file().get_basename()))))
 	if data.has("chapter") or not data.has("for_chapter"):
 		_chapters[chapter_id] = info
-		if info.has("end_title"):
+		if info.has("end_title") or info.has("credits_scene"):
 			GameState.register_flag_defaults({ChapterCard.SEEN % chapter_id: false}, path)   # 沒登記的話，播過章末畫面以後每個結果都存不進去
 	var speakers: Variant = data.get("speakers", {})
 	if typeof(speakers) == TYPE_DICTIONARY:

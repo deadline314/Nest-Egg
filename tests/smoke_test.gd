@@ -383,7 +383,7 @@ func _test_story() -> void:
 	_check(Story.chapter_ids().has(&"chapter_01") and Story.chapter_ids().has(&"chapter_02"), "both chapters are loaded")
 	for chapter_id in Story.chapter_ids():
 		var info := Story.chapter_info(chapter_id)
-		for key in ["title", "subtitle", "end_title", "teaser"]:
+		for key in ["title", "subtitle"] + ([] if info.has("credits_scene") else ["end_title", "teaser"]):   # 最後一章用短片和名單收，沒有章末畫面
 			_check(not str(info.get(key, "")).is_empty(), "chapter %s has %s" % [chapter_id, key])
 	_check(Story.chapter_info(&"chapter_02").get("title") != Story.chapter_info(&"chapter_01").get("title"), "chapters have their own titles")
 	_check(Story.has_scene(&"prologue") and Story.has_scene(&"c2_prologue"), "scenes of both chapters are available")

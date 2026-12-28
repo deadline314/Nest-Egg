@@ -35,8 +35,7 @@ CHAPTER_INFO = {
     "id": CHAPTER,
     "title": "第六章　斷錨",
     "subtitle": "港區・廣播站",
-    "end_title": "第六章　斷錨　完",
-    "teaser": "下一章　日照",
+    "credits_scene": ch6_ending.SKYLIGHT,      # 結尾場之後接的短片；播完到主選單跑製作名單，不出章末畫面（ST-99）
 }
 GAUGE = "ch6_yard_gauge_read"
 OFFER = "ch6_t_offer_approach"

@@ -135,6 +135,22 @@ func play(id: StringName = &"") -> bool:
 	return true
 
 
+## 一開始就蹲著（不是蹲下去），after 秒後站起來；站好以後照平常挑動作。
+func wake(after: float) -> void:
+	if _rig == null:
+		return
+	act = &"wake"
+	_keys = [{"t": after, "head": -12}, {"t": after + 1.1, "pose": String(STANCE)}, {"t": after + 1.6, "hold": "low"}, {"t": after + 3.4, "head": 0}, {"t": after + 4.0, "end": true}]
+	_key = 0
+	_act_time = 0.0
+	_input.npc_pose = &"crouch"
+	_hold("knee")
+	_wanted[&"head"] = deg_to_rad(-20.0)
+	for key: StringName in FOLLOW:
+		_values[key] = _wanted[key]
+		_speeds[key] = 0.0
+
+
 ## 站起來、退幾步、往光那邊跑、跳下屋頂。
 func leave() -> void:
 	if leaving != Leaving.NO:

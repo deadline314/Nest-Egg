@@ -24,6 +24,7 @@ func run() -> void:
 	_test_chapter_exit_goal()
 	_test_written_flags_are_declared()
 	await _test_chapter_cards_stay_in_the_world()
+	await _test_the_last_chapter_ends_in_credits()
 	_test_weapons_reach_a_workbench()
 	_test_shop_doors_agree()
 	for entry in WANDERS:
@@ -140,7 +141,7 @@ func _test_chapter_exit_goal() -> void:
 
 ## 第四、五、六章的章末畫面 (ST-85、ST-86)：播一次、不結束關卡；播到一半離開的補播，早就走到下一章的不補。
 func _test_chapter_cards_stay_in_the_world() -> void:
-	for entry: Array in [["ch4_pawnshop", &"ch4_pawnshop_homecoming_seen", &""], ["ch5_phone_alley", &"ch5_ledger_broadcast_requested", &""], ["ch6_pawnshop", GOAL, &"ch6_t_ending_shop"]]:
+	for entry: Array in [["ch4_pawnshop", &"ch4_pawnshop_homecoming_seen", &""], ["ch5_phone_alley", &"ch5_ledger_broadcast_requested", &""]]:
 		var data := load("res://data/levels/%s.tres" % entry[0]) as LevelData
 		var seen := StringName(ChapterCard.SEEN % data.chapter)
 		check(data.chapter_card_flag == entry[1] and data.outro_scene == entry[2] and data.complete_on_flag == &"", "%s ends its chapter without leaving the level" % entry[0])
@@ -156,7 +157,6 @@ func _test_chapter_cards_stay_in_the_world() -> void:
 		GameState.set_flag(entry[1])
 		var card := await _chapter_card(level)
 		check(card != null and card._lock_token != 0 and not GameState.has_flag(seen), "the last step in %s brings up the end card" % entry[0])
-		check(entry[2] == &"" or Story.was_seen(entry[2]), "the ending plays to its last scene before the card")
 		var door: StringName = level._portals.keys()[0]
 		await end_level(level)
 
@@ -186,8 +186,38 @@ func _test_chapter_cards_stay_in_the_world() -> void:
 		GameState.pending_portal = door
 		level = await spawn_level(data)
 		card = await _chapter_card(level)
-		check((card != null) == (entry[2] != &""), "an old save that walks back into %s only makes up for a missing ending" % entry[0])
+		check(card == null, "an old save that walks back into %s does not get the card again" % entry[0])
 		await end_level(level)
+
+
+## 第六章沒有章末畫面 (ST-99)：陪老K坐完接最後一支短片，再請 Main 開主選單跑名單；只有一次，中途離開回來會補。
+func _test_the_last_chapter_ends_in_credits() -> void:
+	var data := load("res://data/levels/ch6_pawnshop.tres") as LevelData
+	var info := Story.chapter_info(data.chapter)
+	var film := StringName(str(info.get("credits_scene", "")))
+	var seen := StringName(ChapterCard.SEEN % data.chapter)
+	check(data.chapter_card_flag == GOAL and data.outro_scene == &"ch6_t_ending_shop" and not info.has("end_title") and Story.has_scene(film), "chapter six ends with its film, not with an end card")
+	GameState.start_new_run(GameState.difficulties[1])
+	Story.reset_progress()
+	if data.intro_scene != &"":
+		Story._seen[data.intro_scene] = true
+	var asked := [0]
+	var level := await spawn_level(data)
+	level.credits_requested.connect(func() -> void: asked[0] += 1)
+	check(await _chapter_card(level) == null and asked[0] == 0, "no credits before the last step")
+	GameState.set_flag(GOAL)
+	check(await _chapter_card(level) == null and asked[0] == 1 and Story.was_seen(data.outro_scene) and Story.was_seen(film) and GameState.has_flag(seen), "the last step plays the ending and the film, then asks for the credits")
+	await end_level(level)
+	level = await spawn_level(data)
+	level.credits_requested.connect(func() -> void: asked[0] += 1)
+	check(await _chapter_card(level) == null and asked[0] == 1, "coming back to the shop later is just the shop")
+	await end_level(level)
+	GameState.clear_flag(seen)
+	Story._seen.erase(film)
+	level = await spawn_level(data)
+	await _chapter_card(level)
+	check(Story.was_seen(film) and GameState.has_flag(seen), "a save that left before the film gets the film and the credits")
+	await end_level(level)
 
 
 ## 遊戲會寫進存檔的旗標都要登記：少一個，寫下它之後的每一個劇情結果都存不進去 (StoryResultPlan)。
@@ -196,7 +226,7 @@ func _test_written_flags_are_declared() -> void:
 	for flag: StringName in [RecorderLoop.KEPT, RecorderLoop.RETURNING, RecorderLoop.PAWNED, RecorderLoop.RETURNED, RecorderLoop.LENT]:
 		written[String(flag)] = "the recorder"
 	for path: String in Story._chapters:
-		if Story.chapter_info(StringName(path)).has("end_title"):
+		if Story.chapter_info(StringName(path)).has("end_title") or Story.chapter_info(StringName(path)).has("credits_scene"):
 			written[ChapterCard.SEEN % path] = "the end card of %s" % path
 	for file in DirAccess.get_files_at(StreetAct.DIR):
 		written[StreetAct.flag(StreetAct.DIR.path_join(file))] = file

@@ -36,3 +36,23 @@ func window(mask: String, origin := Vector2.ZERO, grow := 1.0) -> Sprite2D:
 static func buzz(t: float, from: float, to: float, size := 1.2) -> Vector2:
 	var on := smoothstep(from, from + 0.05, t) * smoothstep(to, to - 0.15, t)
 	return Vector2(sin(t * 211.0), sin(t * 173.0 + 1.0)) * size * on * (0.6 + 0.4 * sin(t * 13.0))
+
+
+## 門、窗這種轉開的平面：切成小格，place 說貼圖上的每一點轉到哪裡。格子夠小，橫的木條才不會變成鋸齒。
+static func turned(canvas: CanvasItem, texture: Texture2D, place: Callable, shade: Color, cells := Vector2i(16, 24)) -> void:
+	if texture == null:
+		return
+	var points := PackedVector2Array()
+	var uvs := PackedVector2Array()
+	var colors := PackedColorArray()
+	var order := PackedInt32Array()
+	for y in cells.y + 1:
+		for x in cells.x + 1:
+			var uv := Vector2(x, y) / Vector2(cells)
+			points.append(place.call(uv * texture.get_size()))
+			uvs.append(uv)
+			colors.append(shade)
+			if x < cells.x and y < cells.y:
+				var at := y * (cells.x + 1) + x
+				order.append_array([at, at + 1, at + cells.x + 2, at, at + cells.x + 2, at + cells.x + 1])
+	RenderingServer.canvas_item_add_triangle_array(canvas.get_canvas_item(), order, points, colors, uvs, PackedInt32Array(), PackedFloat32Array(), texture.get_rid())
