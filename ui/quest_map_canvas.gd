@@ -15,6 +15,10 @@ signal refreshed
 const SYMBOLS := {"player": "▲", "exit": "↔", "checkpoint": "◆", "shop": "＄", "pickup": "＋", "goal": "◎", "gate": "▣"}
 ## 你在這裡：和其他標記分得開的顏色。
 static var HERE := UiStyle.color(&"here")
+## 城市示意圖上寫名字的那一條有多高、第二行多高、名字比地方寬多少還寫得下一行（示意圖上的長度）。
+const CITY_NAME := 15.0
+const CITY_NAME_ROW := 9.0
+const CITY_NAME_SPARE := 24.0
 static var COLORS := {"player": HERE, "exit": UiStyle.color(&"ink"), "checkpoint": UiStyle.color(&"ink"), "shop": UiStyle.color(&"ink"), "pickup": UiStyle.color(&"accent"), "goal": UiStyle.color(&"accent"), "gate": UiStyle.color(&"danger")}
 ## 會動的樣式的線是洋紅，和「過不去」的紅太近，過得去的路改用數據色。
 static var WORLD_OPEN := Color(UiStyle.color(&"data" if UiFx.on() else &"line"), 0.75 if UiFx.on() else 0.95)
@@ -508,7 +512,32 @@ func _city_map() -> void:
 	if _city_view == null:
 		_city_view = QuestMapCityView.new()
 		add_child(_city_view)
-	_city_view.show_city(_city, _city_rect, _city_shown.duplicate(), _city_visited.duplicate(), _city.place_of(player_path), _first_visits())
+	_city_view.show_city(_city, _city_rect, _city_shown.duplicate(), _city_visited.duplicate(), _city.place_of(player_path), _first_visits(), _lines, _line_colors, _city_light(states))
+
+
+## 路上的光怎麼走：從她在的地方沿著過得去的路到目標；到不了或沒有目標時，往每一條走得出去的路亮一段。
+func _city_light(states: Dictionary) -> Array[PackedVector2Array]:
+	var here := _city.place_of(player_path)
+	var goal_place := _city.place_of(str(goal.get("level", "")))
+	var routes: Dictionary[int, PackedVector2Array] = {here: PackedVector2Array()}
+	var near: Array[PackedVector2Array] = []
+	var waiting: Array[int] = [here]
+	while here >= 0 and not waiting.is_empty():
+		var at: int = waiting.pop_front()
+		for link in _city.links:
+			var next: int = link["b"] if link["a"] == at else link["a"] if link["b"] == at else -1
+			if next < 0 or routes.has(next) or not next in _city_shown or _city_link_color(link, states) != WORLD_OPEN:
+				continue
+			var line: PackedVector2Array = link["line"].duplicate()
+			if link["b"] == at:
+				line.reverse()
+			routes[next] = routes[at] + line
+			waiting.append(next)
+			if at == here:
+				near.append(line)
+	if goal_place != here and routes.has(goal_place):
+		near.assign([routes[goal_place]])
+	return near
 
 
 ## 這次才第一次在地圖上畫成去過的地方；看過就記住，存檔讀回來不會再演一次。
@@ -570,29 +599,15 @@ func _city_place(index: int, factor: float, named: Dictionary) -> void:
 	if activated:
 		tooltip += _text([" 這裡有拿過話筒的電話亭。", " 受話器を取ったことのある電話ボックスがあります。", " There's a phone booth here you've already used."])
 	var rect := Rect2(_city_rect.position + place["rect"].position * factor, place["rect"].size * factor)
-	var button := _button("area:" + opens, area_name, tooltip, rect.get_center(), rect.size, UiStyle.color(&"accent"))
+	# 名字寫在腳下（屋頂寫在上面），按得到的範圍包括名字。
+	var above: bool = place["name_above"]
+	var width := UiKit.font().get_string_size(area_name, HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.caption_size()).x
+	var wraps: bool = width > (place["rect"].size.x + CITY_NAME_SPARE) * factor
+	var strip := (CITY_NAME + (CITY_NAME_ROW if wraps else 0.0)) * factor
+	var picked := rect.grow_side(SIDE_TOP if above else SIDE_BOTTOM, strip)
+	var button := _button("area:" + opens, area_name, tooltip, picked.get_center(), picked.size, UiStyle.color(&"accent"))
 	_city_place_style(button)
-	var caption := _city_label(button, UiKit.caption(area_name), UiStyle.color(&"ink" if known or current else &"muted"))
-	caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	caption.add_theme_constant_override(&"line_spacing", -3)
-	caption.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	caption.offset_top = QuestMapCityView.GABLE * factor * 0.5 if place["shape"] == "gable" else 0.0
-	# 中文、日文放不下一行時，兩行平均分，不留一個字在第二行。
-	var glyph := float(UiKit.caption_size())
-	var rows := ceilf(area_name.length() * glyph * 1.2 / rect.size.x)  # 兩側至少留一點空
-	if rows > 1.0 and not " " in area_name:
-		var side := maxf(0.0, (rect.size.x - ceilf(area_name.length() / rows) * glyph - 1.0) * 0.5)
-		caption.offset_left = side
-		caption.offset_right = -side
-	if current:
-		_here_label(rect, place["here_above"])
-	var marks := ("◎" if target else "") + ("◆" if activated else "")
-	if not marks.is_empty():
-		var mark := _city_label(button, UiKit.caption(marks), UiStyle.color(&"accent"))
-		caption.offset_bottom = -mark.get_minimum_size().y * 0.7  # 名字讓開底下的記號
-		mark.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
-		mark.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-		mark.offset_left = 3.0
+	_city_name(button, area_name, UiStyle.color(&"ink" if known or current else &"muted"), above, activated, target, current, strip, ceilf(width * 0.5) + UiKit.caption_size() if wraps else 0.0)
 	button.focus_entered.connect(_city_view_choose.bind(index))
 	button.focus_exited.connect(_city_view_choose.bind(-1))
 	button.focus_entered.connect(area_focused.emit.bind(opens))
@@ -600,26 +615,55 @@ func _city_place(index: int, factor: float, named: Dictionary) -> void:
 	button.pressed.connect(area_selected.emit.bind(opens))
 
 
-## 方塊外面的「你在這裡」；上下哪一邊有空寫在資料裡。
-func _here_label(rect: Rect2, above: bool) -> void:
-	var label := _label(_text(["▲ 你在這裡", "▲ 今いる所", "▲ You are here"]), Vector2.ZERO, HERE)
-	var extent := label.get_minimum_size()
-	label.position = Vector2(clampf(rect.get_center().x - extent.x * 0.5, 0.0, size.x - extent.x), rect.position.y - extent.y - 1.0 if above else rect.end.y + 1.0)
-
-
 func _city_view_choose(index: int) -> void:
 	if _city_view != null:
 		_city_view.choose(index)
 
 
-func _city_label(button: Button, label: Label, color: Color) -> Label:
-	label.add_theme_color_override(&"font_color", color)
-	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	button.add_child(label)
-	label.size = button.size
-	label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	return label
+## 一個地方的名字，所在的地方多一行「你在這裡」：◆ 是拿過話筒的電話亭、◎ 是目標。放不下一行就平均分成兩行，不留一個字在第二行。
+func _city_name(button: Button, text: String, color: Color, above: bool, booth: bool, target: bool, current: bool, strip: float, wrap_at: float) -> void:
+	var row := HBoxContainer.new()
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_theme_constant_override(&"separation", 3)
+	var parts: Array[Label] = [UiKit.caption(text)]
+	parts[0].add_theme_color_override(&"font_color", color)
+	if wrap_at > 0.0:
+		parts[0].autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		parts[0].add_theme_constant_override(&"line_spacing", -3)
+		parts[0].custom_minimum_size.x = wrap_at
+	if booth:
+		parts.push_front(UiKit.caption("◆"))
+	if target:
+		parts.append(UiKit.caption("◎"))
+	for label in parts:
+		if label.text != text:
+			label.add_theme_color_override(&"font_color", UiStyle.color(&"accent"))
+		label.add_theme_color_override(&"font_outline_color", Color(UiStyle.color(&"panel").darkened(0.5), 0.7))
+		label.add_theme_constant_override(&"outline_size", 3)
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		row.add_child(label)
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	var column := VBoxContainer.new()
+	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	column.add_theme_constant_override(&"separation", 1)
+	column.add_child(row)
+	if current:
+		var here := UiKit.caption(_text(["▲ 你在這裡", "▲ 今いる所", "▲ You are here"]))
+		here.add_theme_color_override(&"font_color", HERE)
+		here.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		here.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		column.add_child(here)
+		if above:
+			column.move_child(here, 0)
+	button.add_child(column)
+	column.set_anchors_preset(Control.PRESET_CENTER_TOP if above else Control.PRESET_CENTER_BOTTOM, true)
+	column.offset_left = 0.0
+	column.offset_right = 0.0
+	column.offset_top = strip if above else -strip
+	column.offset_bottom = column.offset_top
+	column.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	column.grow_vertical = Control.GROW_DIRECTION_BEGIN if above else Control.GROW_DIRECTION_END
 
 
 ## 按鈕本身透明，名字由上面的標籤畫；選到時底下一條線，方塊變亮。
@@ -1023,7 +1067,8 @@ func _fit_marker(button: Button, center: Vector2, dimensions: Vector2) -> void:
 
 
 func _draw() -> void:
-	for i in _lines.size():
+	var routes := 0 if world_mode and _city != null else _lines.size()  # 城市示意圖自己畫路
+	for i in routes:
 		var color := _line_colors[i]
 		# 可通行＝實線、受阻＝紅色長虛線加 ×、未確認＝淡的點線；不靠顏色也分得出來。
 		if color == WORLD_OPEN:
@@ -1035,16 +1080,11 @@ func _draw() -> void:
 				draw_dashed_line(points[index - 1], points[index], color if blocked else Color(color, 0.6), 1.0, 6.0 if blocked else 1.5)
 	# 受阻的 × 在所有連線之後畫，並墊一小塊底色：相鄰區域之間的縫很窄，常和別條路線共用，
 	# 不然 × 會被後畫的線蓋過、和穿過的線糊在一起。
-	for i in _lines.size():
+	for i in routes:
 		var points := _lines[i]
 		if _line_colors[i] != WORLD_BLOCKED or points.size() < 2:
 			continue
 		var at := points.size() / 2
-		if _city != null:
-			# 示意圖的線可能在交叉處繞小半圓；× 放在最長的那一段上。
-			for index in range(1, points.size()):
-				if points[index].distance_to(points[index - 1]) > points[at].distance_to(points[at - 1]):
-					at = index
 		var mid := points[at - 1].lerp(points[at], 0.5)
 		draw_circle(mid, 5.5, UiStyle.color(&"panel").darkened(0.5))
 		draw_line(mid + Vector2(-3.5, -3.5), mid + Vector2(3.5, 3.5), WORLD_BLOCKED, 2.0)

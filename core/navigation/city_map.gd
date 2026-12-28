@@ -1,11 +1,12 @@
 class_name CityMap
 extends RefCounted
-## 世界地圖畫成城市示意圖時的資料（NE-673）：每個地方是一個方塊，在哪裡、多大、包含哪些關卡，以及地方之間的線怎麼走。
+## 世界地圖畫成城市示意圖時的資料（NE-673）：每個地方在哪裡、多大、包含哪些關卡、用哪張線稿，以及地方之間的線怎麼走。
 ## 一章加一筆資料就有示意圖；沒有資料、資料不對或漏了關卡的章節，世界地圖用原本的方塊排法。
 ## 連線通不通不寫在這裡，照關卡真正的出入口算。
 
 const PATH := "res://data/navigation/city_maps.json"
 const LEVELS := "res://data/levels/%s.tres"
+const ART := "res://art/city_map/%s/%s.webp"
 
 const SHAPES := ["flat", "gable", "step"]
 
@@ -13,7 +14,8 @@ var size := Vector2.ZERO
 ## 地面線與水面：左、右、高度；空的＝沒有。
 var ground := PackedFloat32Array()
 var water := PackedFloat32Array()
-## {id, levels: PackedStringArray, named_by: 用哪一關的名字, rect: Rect2, shape: 方塊的頂, here_above:「你在這裡」寫在上面}
+## {id, levels: PackedStringArray, named_by: 用哪一關的名字, rect: Rect2, shape: 沒有線稿時方塊的頂,
+## art: 線稿的路徑，空的＝畫方塊, art_rect: 線稿蓋住的範圍, rin: 凜站的地方, name_above: 名字寫在上面}
 var places: Array[Dictionary] = []
 ## {a, b: 兩個地方在 places 的位置, line: PackedVector2Array}
 var links: Array[Dictionary] = []
@@ -40,7 +42,7 @@ static func for_chapter(chapter: StringName) -> CityMap:
 ## 有一處不對就整章不用，並說出是哪一處。
 static func parse(raw: Variant, chapter: String) -> CityMap:
 	var map := CityMap.new()
-	var problem := map._read(raw) if raw is Dictionary else "不是物件"
+	var problem := map._read(raw, chapter) if raw is Dictionary else "不是物件"
 	if problem.is_empty():
 		return map
 	push_error("[CityMap] %s 的 %s：%s" % [PATH, chapter, problem])
@@ -56,7 +58,7 @@ func missing(level_paths: Array) -> Array:
 	return level_paths.filter(func(path: String) -> bool: return place_of(path) < 0)
 
 
-func _read(raw: Dictionary) -> String:
+func _read(raw: Dictionary, chapter := "") -> String:
 	var numbers := _numbers(raw.get("size"), 2)
 	if numbers.is_empty() or numbers[0] <= 0.0 or numbers[1] <= 0.0:
 		return "size 要是兩個正數"
@@ -88,9 +90,23 @@ func _read(raw: Dictionary) -> String:
 		var levels := PackedStringArray()
 		for level: Variant in names:
 			levels.append(LEVELS % level)
+		var art := ""
+		var art_rect := Rect2()
+		if entry.has("art"):
+			numbers = _numbers(entry["art"], 4)
+			if numbers.is_empty() or numbers[2] <= 0.0 or numbers[3] <= 0.0:
+				return "%s 的 art 要是四個數字" % id
+			art = ART % [chapter, id]
+			art_rect = Rect2(numbers[0], numbers[1], numbers[2], numbers[3])
+		var rin := Vector2(rect.get_center().x, rect.end.y)
+		if entry.has("rin"):
+			numbers = _numbers(entry["rin"], 2)
+			if numbers.is_empty():
+				return "%s 的 rin 要是兩個數字" % id
+			rin = Vector2(numbers[0], numbers[1])
 		ids.append(id)
 		places.append({"id": id, "levels": levels, "named_by": LEVELS % entry.get("named_by", names[0]),
-			"rect": rect, "shape": shape, "here_above": entry.get("here_above") == true})
+			"rect": rect, "shape": shape, "art": art, "art_rect": art_rect, "rin": rin, "name_above": entry.get("name_above") == true})
 	var raw_links: Variant = raw.get("links", [])
 	if not raw_links is Array:
 		return "links 要是陣列"

@@ -1542,6 +1542,11 @@ func _test_city_map() -> void:
 	check(CityMap.new()._read({"size": [10, 10], "places": [{"id": "a", "levels": ["x"], "rect": [0, 0, 5]}]}).contains("rect"), "broken data says which part is wrong")
 	check(CityMap.for_chapter(&"no_such_chapter") == null, "a chapter without a picture keeps the block layout")
 	check(CityMap.new()._read({"size": [10, 10], "places": [{"id": "a", "levels": ["x"], "rect": [0, 0, 5, 5], "shape": "dome"}]}).contains("shape"), "an unknown shape is named")
+	check(CityMap.new()._read({"size": [10, 10], "places": [{"id": "a", "levels": ["x"], "rect": [0, 0, 5, 5], "art": [0, 0]}]}).contains("art"), "a drawing without a place is named")
+	for place in city.places:
+		check(ResourceLoader.exists(place["art"]) and (place["art_rect"] as Rect2).encloses(place["rect"]), "%s has its drawing and the drawing covers it" % place["id"])
+	var drifted := QuestMapCityView.drift(PackedVector2Array([Vector2.ZERO, Vector2(90.0, 0.0), Vector2(90.0, 40.0)]), 4)
+	check(drifted[0] == Vector2.ZERO and drifted[-1] == Vector2(90.0, 40.0), "a road drawn by hand still starts and ends where it should")
 	for shape: String in CityMap.SHAPES:
 		var walls := QuestMapCityView.outline(Rect2(10.0, 20.0, 60.0, 40.0), shape)
 		check(walls[0] == walls[-1] and Rect2(10.0, 20.0, 60.0, 40.0).grow(0.01).encloses(Rect2(walls[0], Vector2.ZERO).expand(walls[1]).expand(walls[2])), "%s closes and stays inside its block" % shape)
