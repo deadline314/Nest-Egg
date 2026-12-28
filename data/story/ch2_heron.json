@@ -8837,9 +8837,9 @@
     {
      "do": "say",
      "speaker": "ali",
-     "text": "妳看，妳又來了。……妳幫我把他們多算的錢查出來就好，攤子我自己租。",
-     "ja": "ほら、また。……多く取られた分を見つけてくれたら、屋台は自分で借りる。",
-     "en": "See, there you go again. ...Just find the money they took from me. I'll rent the stall myself."
+     "text": "妳又來了。妳可以幫我查他們多算了多少錢嗎？攤位的租金我自己付就好。",
+     "ja": "また始まった。いくら多く取られたか、調べてもらえる？　屋台の家賃は自分で払うから。",
+     "en": "There you go again. Could you find out how much extra they charged me? I'll pay the stall rent myself."
     },
     {
      "do": "wait",
@@ -8975,9 +8975,9 @@
     {
      "do": "say",
      "speaker": "ali",
-     "text": "妳看，妳又來了。……妳幫我把他們多算的錢查出來就好，攤子我自己租。",
-     "ja": "ほら、また。……多く取られた分を見つけてくれたら、屋台は自分で借りる。",
-     "en": "See, there you go again. ...Just find the money they took from me. I'll rent the stall myself."
+     "text": "妳又來了。妳可以幫我查他們多算了多少錢嗎？攤位的租金我自己付就好。",
+     "ja": "また始まった。いくら多く取られたか、調べてもらえる？　屋台の家賃は自分で払うから。",
+     "en": "There you go again. Could you find out how much extra they charged me? I'll pay the stall rent myself."
     },
     {
      "do": "wait",
@@ -10910,9 +10910,9 @@
     {
      "do": "say",
      "speaker": "yong",
-     "text": "爸爸回來了，爸爸在這裡。小薇，妳看著我。",
-     "ja": "帰ってきたぞ。パパはここだ。小薇、こっちを見ろ。",
-     "en": "Dad's back. I'm right here. Wei, look at me."
+     "text": "小薇，爸爸回來了。妳還認得我嗎？",
+     "ja": "小薇、帰ってきたぞ。パパのこと、まだ分かるか？",
+     "en": "Wei, Dad's back. Do you still know who I am?"
     },
     {
      "do": "say",
@@ -11153,9 +11153,9 @@
     {
      "do": "say",
      "speaker": "yong",
-     "text": "妳把線拆掉了。……沒有那條線，下次就沒有人叫我回來了。",
-     "ja": "線を外したのか。……あれがなきゃ、次は誰も俺を呼び戻してくれねえ。",
-     "en": "You pulled the line out. ...Without it, nobody's going to call me back next time."
+     "text": "妳把線拆掉了？那我下次出事，誰來顧小薇？",
+     "ja": "線を外したのか？　じゃあ、次に俺に何かあったら、誰が小薇の面倒を見るんだ？",
+     "en": "You pulled the line out? Then next time something happens to me, who's going to look after Wei?"
     },
     {
      "do": "say",
@@ -12956,9 +12956,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "鷺姐？妳先不要動，我看一下妳哪裡受傷。",
-     "ja": "鷺さん？　動くな、どこやられたか見せて。",
-     "en": "Egret? Don't move, let me see where you're hit."
+     "text": "鷺姐？妳哪裡受傷了，讓我看一下！",
+     "ja": "鷺さん？　どこやられたの、見せて！",
+     "en": "Egret? Where are you hurt? Let me see!"
     },
     {
      "do": "reach",
@@ -18757,9 +18757,16 @@
     {
      "do": "say",
      "speaker": "ali",
-     "text": "今天又站了一整個晚上。……如果有一天是我死掉，沒有人會叫我回來。",
-     "ja": "今日も一晩中立ちっぱなし。……もし私が死んでも、呼び戻してくれる人はいないんだよね。",
-     "en": "On my feet all night again. ...If it's me who dies one day, nobody's going to call me back."
+     "text": "今天又站了一整個晚上，腳好痠。",
+     "ja": "今日も一晩中立ちっぱなしで、足がだるい。",
+     "en": "On my feet all night again. My legs are so sore."
+    },
+    {
+     "do": "say",
+     "speaker": "ali",
+     "text": "梨嬸，我單子上的聯絡人還是空的，我不知道要寫誰。",
+     "ja": "梨おばさん、私の用紙ね、連絡先がまだ空欄なの。誰を書けばいいか分からなくて。",
+     "en": "Auntie Pear, the contact on my form is still blank. I don't know who to put."
     }
    ],
    "pose_policy": "supported",

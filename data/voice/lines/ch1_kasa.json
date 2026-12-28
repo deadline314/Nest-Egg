@@ -35,12 +35,12 @@
    ["ch1_t_egret_2_04","反正不是我。","私じゃない。","Not me, anyway.",{"emotion":"neutral","intensity":1,"volume":"soft","pace":"normal","contour":"statement","note":"頓一下才說，不想說破"}],
    ["ch1_t_egret_2_05","老頭子喔。他連二樓都懶得爬，妳要他搬到天上去？","爺さんか。二階に上がるのも面倒がるのに、空の上まで引っ越させる気？","The old man? He won't even climb to the second floor, and you want him living up in the sky?",{"emotion":"tease","intensity":2,"volume":"normal","pace":"normal","contour":"question","note":"拖長尾音，猜中了"}],
    ["ch1_t_egret_2_06","他說他不搬。","引っ越さないって言ってる。","He says he's not moving.",{"emotion":"tired","intensity":1,"volume":"soft","pace":"fast","contour":"statement","note":"有點洩氣，看著別的地方說"}],
-   ["ch1_t_egret_2_07","他嘴上說不要的東西，最後都收得好好的。妳帶他去看一次就知道了。","要らないって言ったもんに限って、大事にしまってるだろ。一度見せりゃ分かるよ。","Everything he ever said he didn't want, he's still got on a shelf. Take him up there once. You'll see.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement","note":"收起玩笑，講得很肯定"}]
+   ["ch1_t_egret_2_07","他每次都說不要，最後還不是都收得好好的。要不要先帶他去看一次？","いつも要らないって言うくせに、結局は大事にしまってるだろ。まず一度、見せに連れてってやったらどうだい？","He always says he doesn't want it, and then he keeps it safe anyway. Why not take him up there once first?",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"question","note":"收起玩笑，像在幫忙出主意"}]
   ],
   "ch1_b_street_in": [
    ["ch1_b_street_in_01","帶傘了嗎？","傘は持ったか？","Did you bring an umbrella?",{"emotion":"warm","intensity":1,"volume":"normal","pace":"normal","contour":"question","note":"每天都問的那一句，習慣而不是擔心的口氣"}],
    ["ch1_b_street_in_02","下面本來就是水。","どうせ下は水だろ。","It's all water down here anyway.",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"頭也不回，邊走邊頂"}],
-   ["ch1_b_street_in_03","桶子裡那些傘都是禾留下來的，妳拿一把去，不用還喔。","その桶の傘はみんな禾が残したもんだ。一本持ってけ。返さなくていいぞ。","All the umbrellas in that bucket are ones Rye left. Take one. You don't have to bring it back.",{"emotion":"warm","intensity":1,"volume":"normal","pace":"slow","contour":"statement","note":"提到禾時聲音稍微放軟"}],
+   ["ch1_b_street_in_03","桶子裡的傘都是禾留下來的，妳可以拿去用不用還。","その桶の傘はみんな禾が残したもんだ。使っていいぞ、返さなくていい。","All the umbrellas in that bucket are ones Rye left. You can use one, and you don't have to bring it back.",{"emotion":"warm","intensity":1,"volume":"normal","pace":"slow","contour":"statement","note":"提到禾時聲音稍微放軟"}],
    ["ch1_b_street_in_04","我又不是不回來。","別に、帰ってこないわけじゃない。","It's not like I'm not coming back.",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"rhetorical","note":"停下回頭，無心的一句"}],
    ["ch1_b_street_in_05","那也要帶。","それでも持ってけ。","Take one anyway.",{"emotion":"warm","intensity":1,"volume":"soft","pace":"slow","contour":"statement","note":"很輕，不是命令"}],
    ["ch1_b_street_in_06","飯先留著，我回來再吃。","飯は取っといて。帰ったら食べる。","Save me dinner. I'll eat when I'm back.",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"推門前丟下一句"}]
@@ -156,7 +156,7 @@
   ],
   "ch1_g10_pit": [
    ["ch1_g10_pit_01","踏板在坑的最底下。我站上去的話，水會淹過我的頭。","踏み板は穴の底か。踏んだら頭まで水が来る。","The plate's at the bottom of the pit. If I stand on it, the water goes over my head.",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"看懂了，語氣平淡"}],
-   ["ch1_g10_pit_02","嗯。水漲滿之後門才會打開。就是……，妳要先死一次。","うん。水がいっぱいになったら扉が開くよ。つまり……、先に一回死なないとだめ。","Yeah. Once the pit's full, the gate opens. So, um... you have to die first.",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"確認，盡量講得平常"}]
+   ["ch1_g10_pit_02","水漲滿之後門才會打開。","水がいっぱいになったら扉が開くよ。","Once the pit's full, the gate opens.",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"確認，盡量講得平常"}]
   ],
   "ch1_g10_pit2": [
    ["ch1_g10_pit2_01","那我死了之後，門會關回去嗎？","私が死んだら、扉は閉まる？","If I die, does the gate close again?",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"question","note":"確認，平淡"}],
@@ -352,10 +352,11 @@
    ["ch1_t_supper_pay_01","這裡是兩百，妳點一下。","はい、二百。数えて。","Here's two hundred. Count it.",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"乾脆"}]
   ],
   "ch1_t_supper_paid_goodbye": [
-   ["ch1_t_supper_paid_goodbye_01","剛剛好。對了，妳口袋裡那張紙濕了也不要拿去爐子上烤，字會不見。","ちょうどね。そうだ、ポケットのその紙、濡れてもコンロで乾かしちゃだめよ。字が消えるから。","That's exactly right. By the way, if that paper in your pocket gets wet, don't dry it over a stove. The writing disappears.",{"emotion":"warm","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"叮嚀小事"}],
-   ["ch1_t_supper_paid_goodbye_02","妳有試過？","やったことあるの？","You've tried?",{"emotion":"tease","intensity":1,"volume":"normal","pace":"normal","contour":"question","note":"忍不住問"}],
-   ["ch1_t_supper_paid_goodbye_03","有啊，我烤過一次，整個月的薪水都不見了。","あるよ。一回あぶったら、給料ひと月分が消えた。","Once. There went a whole month's pay.",{"emotion":"tired","intensity":1,"volume":"soft","pace":"normal","contour":"statement","note":"自嘲"}],
-   ["ch1_t_supper_paid_goodbye_04","湯還可以。","スープは悪くなかった。","The soup was all right.",{"emotion":"neutral","intensity":1,"volume":"soft","pace":"normal","contour":"statement","note":"走了兩步才丟下這句"}]
+   ["ch1_t_supper_paid_goodbye_01","剛剛好。對了，妳口袋裡那張紙如果濕了不要拿去烤。","ちょうどね。そうだ、ポケットのその紙、濡れても火で乾かしちゃだめよ。","That's exactly right. By the way, if that paper in your pocket gets wet, don't dry it over a stove.",{"emotion":"warm","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"叮嚀小事"}],
+   ["ch1_t_supper_paid_goodbye_02","烤過的話字會看不見喔。","乾かすと、字が見えなくなっちゃうから。","You won't be able to read it after that.",{"emotion":"warm","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"叮嚀小事"}],
+   ["ch1_t_supper_paid_goodbye_03","妳有試過？","やったことあるの？","You've tried?",{"emotion":"tease","intensity":1,"volume":"normal","pace":"normal","contour":"question","note":"忍不住問"}],
+   ["ch1_t_supper_paid_goodbye_04","有啊，我烤過一次，整個月的薪水都不見了。","あるよ。一回あぶったら、給料ひと月分が消えた。","Once. There went a whole month's pay.",{"emotion":"tired","intensity":1,"volume":"soft","pace":"normal","contour":"statement","note":"自嘲"}],
+   ["ch1_t_supper_paid_goodbye_05","湯還可以。","スープは悪くなかった。","The soup was all right.",{"emotion":"neutral","intensity":1,"volume":"soft","pace":"normal","contour":"statement","note":"走了兩步才丟下這句"}]
   ],
   "ch1_t_supper_insufficient": [
    ["ch1_t_supper_insufficient_01","我錢不夠，明天才會拿到錢。","足りない。金が入るのは明日だ。","I'm short. I don't get my money till tomorrow.",{"emotion":"neutral","intensity":1,"volume":"soft","pace":"normal","contour":"statement","note":"有點難開口，但講得直"}],
@@ -463,7 +464,7 @@
    ["ch1_c14_home_07","剛剛啊。火是我關的。","さっきだよ。火を止めたの、私だろ。","Just now. I'm the one who turned the stove off.",{"emotion":"neutral","intensity":1,"volume":"soft","pace":"slow","contour":"statement","note":"愣了一下才答，不帶責備"}],
    ["ch1_c14_home_08","我知道啊，我是在考妳。","分かっとるよ。試しただけだ。","I know that. I was testing you.",{"emotion":"warm","intensity":1,"volume":"soft","pace":"normal","contour":"statement","note":"裝作沒事"}],
    ["ch1_c14_home_09","地下室又在滴水，我下去看看。妳先睡喔。","地下室がまた漏ってる。見てくるから、先に寝てろ。","Basement's dripping again. I'll go have a look. You get to bed.",{"emotion":"neutral","intensity":1,"volume":"soft","pace":"normal","contour":"statement","note":"已經轉身，找藉口離開"}],
-   ["ch1_c14_home_10","以後你要燒水就叫我，我來燒。","これから湯を沸かすときは呼んで。私がやる。","From now on, if you want hot water, call me. I'll do it.",{"emotion":"tired","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"對著他的背說，口氣像嫌他，其實在照顧他"}]
+   ["ch1_c14_home_10","以後要燒水的話我可以幫你燒。","これからお湯を沸かすときは、私がやってあげるよ。","If you want hot water from now on, I can heat it for you.",{"emotion":"tired","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"對著他的背說，口氣像嫌他，其實在照顧他"}]
   ],
   "ch1_t_home_revisit": [
    ["ch1_t_home_revisit_01","飯還在鍋子裡，妳吃一點再去睡喔。","飯は鍋の中だ。食ってから寝るんだぞ。","Food's in the pot. Eat before you sleep.",{"emotion":"warm","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"叮嚀"}]

@@ -535,7 +535,7 @@ def _leave(source):
         completion=(transaction("ch1.revival_meal.paid"), set_flag("ch1_supper_done")), next_scene="ch1_t_supper_paid_goodbye",
         staging="確認與段尾交易成功才扣200及supper_done；失敗轉不足額，不演已收到錢。")
     source.add("ch1_t_supper_paid_goodbye", "F07", (
-        ("ali", "剛剛好。對了，妳口袋裡那張紙濕了也不要拿去爐子上烤，字會不見。"), ("rin", "妳有試過？"),
+        ("ali", "剛剛好。對了，妳口袋裡那張紙如果濕了不要拿去烤。"), ("ali", "烤過的話字會看不見喔。"), ("rin", "妳有試過？"),
         ("ali", "有啊，我烤過一次，整個月的薪水都不見了。"), ("rin", "湯還可以。")),
         binding="ali_stall", when=all_of(flag("ch1_supper_done"), account("paid200")))
     source.add("ch1_t_supper_insufficient", "F07", (
@@ -671,7 +671,7 @@ def _clinic_and_home(source):
     home_steps.extend(beats(("old_k", "妳什麼時候回來的？"), ("rin", "剛剛啊。火是我關的。")))
     home_steps.extend([shop_staging.drip(shop_staging.DRIP_KITCHEN), {"do": "wait", "time": 1.6}])   # 沒人說話的時候，先聽到樓下在滴水（NE-685）
     home_steps.extend(beats(("old_k", "我知道啊，我是在考妳。"), ("old_k", "地下室又在滴水，我下去看看。妳先睡喔。"),
-        ("rin", "以後你要燒水就叫我，我來燒。")))
+        ("rin", "以後要燒水的話我可以幫你燒。")))
     # NE-500：地下室的門和關卡一樣在店面櫃台的左邊。老K從廚房走回店面、解開鍊子下樓；凜跟到店面看著門縫的光，
     # 翻開本子寫 800、劃掉、旁邊寫「明早」（字太小，用本子的特寫）。收好本子轉身要走，水聲停了，她回頭看門（NE-685）。
     pause = lambda seconds: {"do": "wait", "time": seconds}

@@ -209,7 +209,7 @@ def _cuff_steps() -> tuple:
         _reach("k", WRIST, 0.0, angle=3.0), _reach("k", K_KNEE, 0.0, hand="back", angle=2.4),
         cuff([70, 186], 0.0),
         letterbox(), fade(0.0, 0.8), wait(0.5),
-        say("old_k", "妳幫我把袖子翻出來一下。……妳小時候穿衣服，手每次都卡在袖子裡面，一卡住就哭。"),
+        say("old_k", "妳可以幫我把袖子翻出來嗎？妳小時候手也是每次都卡在袖子裡，然後就一直哭。"),
         cuff([68, 150], 0.6), sfx("brush_cloth", -20), wait(0.5),
         cuff([70, 184], 0.5), wait(0.5),
         _let_go("rin", time=0.4), wait(1.2),

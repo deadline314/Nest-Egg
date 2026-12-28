@@ -489,7 +489,7 @@ def _gate_hall(source: ProductionSource):
         ("zhi", "他不記得今天已經有人來過了。是身上那個架子一直叫他擋人的。妳不要打他，把架子關掉就好。"),
         ("zhi", "就當作是診所請妳幫忙，我付妳一百。拜託妳了。"),
         ("lamp", "他整個人都被綁在裡面欸。妳輕一點，他年紀很大了。"),
-        ("rin", "我把證件放在這裡給你看，你不用再找了。"),
+        ("rin", "我把證件放在這裡，這樣你就不用再找了。"),
         ("janus", "不好意思，要請您先退到等待線後面。")),
         when=negate(intro), mode="animated", completion=(set_flag("ch3_janus_intro_seen"),))
     source.add("ch3_t_c10_hint", "C10", (
@@ -1011,7 +1011,7 @@ def _evening(source: ProductionSource):
         ("old_k", "回來啦？帶傘了嗎？"),
         ("rin", "我忘了帶，有淋到一點雨。"),
         ("rin", "你今天寫的字怎麼抖成這樣。"),
-        ("old_k", "那是紙受潮了啦。快點過來坐，今天有煮魚喔。"),
+        ("old_k", "那是紙受潮了啦。妳餓了嗎？今天有煮魚。"),
         ("old_k", "上面……好玩嗎？"),
         ("rin", "地板居然是熱的。"),
         ("old_k", "這樣喔。然後呢？"),
@@ -1059,7 +1059,7 @@ def _evening(source: ProductionSource):
     source.add("ch3_t_c23_tell", "C23", (
         ("rin", "鷺姐，我今天在上面看到老K。他把我的備份交給天穹的人了。"),
         ("rin", "他還叫他們不要跟我講。"),
-        ("egret", "……妳先不要跟他吵架，他說什麼也先不要相信。等我回去，我陪妳一起去問他。")),
+        ("egret", "妳先不要跟他吵架好不好？等我回去之後我再陪妳一起問他。")),
         mode="animated", completion=(set_flag("ch3_told_egret_trade"), set_flag("ch3_egret_call_heard")), next_scene="ch3_t_c23_invite")
     source.add("ch3_t_c23_report", "C23", (("egret", "妳聲音聽起來怪怪的。沒關係，等妳想講的時候再跟我講。"),),
                mode="animated", completion=(set_flag("ch3_egret_call_heard"),), next_scene="ch3_t_c23_invite")

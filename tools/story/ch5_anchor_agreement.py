@@ -14,8 +14,7 @@ EXPLAIN = "ch5_t_explain_backup_trade"
 SUMMARY = "ch5_t_summarize_backup_trade"
 READ = "ch5_t_read_redemption_clause"
 
-FACT = ("old_k", ch5_backup_trade.FACT)
-DECISION = ("old_k", ch5_backup_trade.DECISION)
+DECISION = tuple(("old_k", line) for line in ch5_backup_trade.DECISION)
 CLAUSE = (
     ("label", "沈望簽過的原條文寫著，契約一旦成立，不得中止。"),
     ("label", "讀去的記憶存放在天穹帳房。贖回須當事人與錨人同意。"),
@@ -44,7 +43,7 @@ def _old_k(source, dispatch):
         ("old_k", "要怎麼拿回來，桌上那張紙有寫。妳自己拿去看。"),
     ), when=all_of(flag(EXPLAINED), negate(flag(CLAUSE_READ))), mode="animated")
     source.add("ch5_t_backup_revisit", "5.08", (
-        ("rin", "上面說你忘掉的可以拿回來。你想拿回來嗎？"), DECISION,
+        ("rin", "上面說你忘掉的可以拿回來。你想拿回來嗎？"), *DECISION,
     ), when=flag(CLAUSE_READ), mode="animated")
 
 

@@ -1811,9 +1811,20 @@
     {
      "do": "say",
      "speaker": "ali",
-     "text": "他都坐那個位子，把收條壓在杯子下面，等人來蓋章。……旁邊那個杯子妳先不要動，那是鷺姐的。",
-     "ja": "いつもあの席に座って、受領証をコップの下に置いて、判子をもらうのを待ってる。……隣のコップは触らないでね、鷺さんのだから。",
-     "en": "He always sits there, with the receipt under his glass, and waits for the stamp. ...Don't move the glass next to it. That's Egret's."
+     "text": "他都坐那個位子，把收條壓在杯子下面等人來蓋章。",
+     "ja": "いつもあの席に座って、受領証をコップの下に置いて、判子をもらうのを待ってる。",
+     "en": "He always sits there, with the receipt under his glass, and waits for the stamp."
+    },
+    {
+     "do": "say",
+     "speaker": "ali",
+     "text": "旁邊那個……，是鷺姐的杯子，我還沒有收。",
+     "ja": "隣のは……、鷺さんのコップ。まだ片づけてないの。",
+     "en": "The one next to it... That's Egret's glass. I haven't put it away yet."
+    },
+    {
+     "do": "wait",
+     "time": 0.35
     },
     {
      "do": "say",
@@ -1821,10 +1832,6 @@
      "text": "好。他有沒有講過是誰叫他來的？",
      "ja": "うん。誰に頼まれて来てるのか、言ってなかった？",
      "en": "Okay. Did he ever say who sends him?"
-    },
-    {
-     "do": "wait",
-     "time": 0.35
     },
     {
      "do": "say",
@@ -4311,9 +4318,16 @@
     {
      "do": "say",
      "speaker": "old_k",
-     "text": "葉說她要樣本，我就把妳的備份賣給她。她答應我不來查這張椅子，這樣妳死了，我還可以叫妳回來。",
-     "ja": "葉がサンプルを欲しがったから、お前のバックアップを売った。代わりに、この椅子のことは調べんと約束させた。そうすれば、お前が死んでも、また呼び戻してやれる。",
-     "en": "Ye wanted a sample, so I sold her your backup. She promised they'd never come and look into this chair. That way, if you die, I can still call you back."
+     "text": "葉說她要樣本，我就把妳的備份賣給她。",
+     "ja": "葉がサンプルを欲しがったから、お前のバックアップを売った。",
+     "en": "Ye wanted a sample, so I sold her your backup."
+    },
+    {
+     "do": "say",
+     "speaker": "old_k",
+     "text": "她答應我不來查這張椅子，這樣妳死了我還可以叫妳回來。",
+     "ja": "代わりに、この椅子のことは調べんと約束させた。そうすれば、お前が死んでも、また呼び戻してやれる。",
+     "en": "She promised they'd never come and look into this chair. That way, if you die, I can still call you back."
     },
     {
      "do": "camera",
@@ -4559,9 +4573,16 @@
     {
      "do": "say",
      "speaker": "old_k",
-     "text": "我忘掉的那些可以拿回來。可是拿回來，妳死掉的那四十次，我也全部都要再想起來。……妳讓我想一想。",
-     "ja": "忘れたものは取り戻せる。だが取り戻したら、お前が死んだ四十回も、全部思い出すことになる。……少し考えさせてくれ。",
-     "en": "I can get back what I forgot. But then I'd remember all forty times you died, too. ...Let me think about it."
+     "text": "我忘掉的那些可以拿回來。可是這樣妳死掉的那四十次我也會全部想起來。",
+     "ja": "忘れたものは取り戻せる。だがそうすると、お前が死んだ四十回も、全部思い出すことになる。",
+     "en": "I can get back what I forgot. But then I'd remember all forty times you died, too."
+    },
+    {
+     "do": "say",
+     "speaker": "old_k",
+     "text": "我……，我再想一下。",
+     "ja": "わしは……、もう少し考える。",
+     "en": "I... I need to think a little longer."
     },
     {
      "do": "wait",
@@ -4690,9 +4711,16 @@
     {
      "do": "say",
      "speaker": "old_k",
-     "text": "葉說她要樣本，我就把妳的備份賣給她。她答應我不來查這張椅子，這樣妳死了，我還可以叫妳回來。",
-     "ja": "葉がサンプルを欲しがったから、お前のバックアップを売った。代わりに、この椅子のことは調べんと約束させた。そうすれば、お前が死んでも、また呼び戻してやれる。",
-     "en": "Ye wanted a sample, so I sold her your backup. She promised they'd never come and look into this chair. That way, if you die, I can still call you back."
+     "text": "葉說她要樣本，我就把妳的備份賣給她。",
+     "ja": "葉がサンプルを欲しがったから、お前のバックアップを売った。",
+     "en": "Ye wanted a sample, so I sold her your backup."
+    },
+    {
+     "do": "say",
+     "speaker": "old_k",
+     "text": "她答應我不來查這張椅子，這樣妳死了我還可以叫妳回來。",
+     "ja": "代わりに、この椅子のことは調べんと約束させた。そうすれば、お前が死んでも、また呼び戻してやれる。",
+     "en": "She promised they'd never come and look into this chair. That way, if you die, I can still call you back."
     },
     {
      "do": "camera",
@@ -4821,9 +4849,16 @@
     {
      "do": "say",
      "speaker": "old_k",
-     "text": "我忘掉的那些可以拿回來。可是拿回來，妳死掉的那四十次，我也全部都要再想起來。……妳讓我想一想。",
-     "ja": "忘れたものは取り戻せる。だが取り戻したら、お前が死んだ四十回も、全部思い出すことになる。……少し考えさせてくれ。",
-     "en": "I can get back what I forgot. But then I'd remember all forty times you died, too. ...Let me think about it."
+     "text": "我忘掉的那些可以拿回來。可是這樣妳死掉的那四十次我也會全部想起來。",
+     "ja": "忘れたものは取り戻せる。だがそうすると、お前が死んだ四十回も、全部思い出すことになる。",
+     "en": "I can get back what I forgot. But then I'd remember all forty times you died, too."
+    },
+    {
+     "do": "say",
+     "speaker": "old_k",
+     "text": "我……，我再想一下。",
+     "ja": "わしは……、もう少し考える。",
+     "en": "I... I need to think a little longer."
     },
     {
      "do": "wait",
@@ -4900,9 +4935,16 @@
     {
      "do": "say",
      "speaker": "old_k",
-     "text": "我忘掉的那些可以拿回來。可是拿回來，妳死掉的那四十次，我也全部都要再想起來。……妳讓我想一想。",
-     "ja": "忘れたものは取り戻せる。だが取り戻したら、お前が死んだ四十回も、全部思い出すことになる。……少し考えさせてくれ。",
-     "en": "I can get back what I forgot. But then I'd remember all forty times you died, too. ...Let me think about it."
+     "text": "我忘掉的那些可以拿回來。可是這樣妳死掉的那四十次我也會全部想起來。",
+     "ja": "忘れたものは取り戻せる。だがそうすると、お前が死んだ四十回も、全部思い出すことになる。",
+     "en": "I can get back what I forgot. But then I'd remember all forty times you died, too."
+    },
+    {
+     "do": "say",
+     "speaker": "old_k",
+     "text": "我……，我再想一下。",
+     "ja": "わしは……、もう少し考える。",
+     "en": "I... I need to think a little longer."
     }
    ],
    "overlay": true,

@@ -590,7 +590,7 @@ def _ali_home(source: ProductionSource):
         ("rin", "那妳的攤子要叫什麼？"),
         ("ali", "我還沒有想好。反正不要再叫梨什麼的了。"),
         ("rin", "攤位的租金我可以先幫妳付。"),
-        ("ali", "妳看，妳又來了。……妳幫我把他們多算的錢查出來就好，攤子我自己租。"),
+        ("ali", "妳又來了。妳可以幫我查他們多算了多少錢嗎？攤位的租金我自己付就好。"),
         ("rin", "再給我一碗。"))]
     soup_reward = (set_flag("sq1_soup_practice_done"), transaction("ch2.sq1_soup"))
     source.add("ch2_t_s07_soup", "S07", steps=soup_steps, mode="animated",
@@ -686,7 +686,7 @@ def _ledger(source: ProductionSource):
     source.add("ch2_s12_bark_egret", "S12", (("egret", "小心，他還有一棍！"),), mode="radio")
     source.add("ch2_t_s12_keep_revival", "S12", (
         ("xiaowei", "爸爸，你說你回來就要一起吃飯。"),
-        ("yong", "爸爸回來了，爸爸在這裡。小薇，妳看著我。"),
+        ("yong", "小薇，爸爸回來了。妳還認得我嗎？"),
         ("xiaowei", "這把傘是誰的？")),
         when=negate(flag("yong_revival_done")), mode="animated",
         completion=(set_flag("yong_revival_done"), set_flag("xiaowei_read_count", 1), set_flag("xiaowei_yellow_umbrella_recognized", False)))
@@ -697,7 +697,7 @@ def _ledger(source: ProductionSource):
     taken = flag("ch2_original_ledger_taken")
     source.add("ch2_t_s13_locked", "S13", (("label", "帳櫃鎖著，鑰匙掛在阿勇身上。"),), when=negate(subdued))
     source.add("ch2_t_s13_cut", "S13", steps=tuple(beats(
-        ("yong", "妳把線拆掉了。……沒有那條線，下次就沒有人叫我回來了。"),
+        ("yong", "妳把線拆掉了？那我下次出事，誰來顧小薇？"),
         ("rin", "那你以後就小心一點，不要再死了。"),
         ("xiaowei", "爸爸，我們回家嗎？"),
         ("yong", "妳先回去，爸爸晚一點再回家。傘要拿好，外面的叔叔會送妳。"))) + medic_transport_staging.escort_steps("cut"),
@@ -720,7 +720,7 @@ def _ledger(source: ProductionSource):
         completion=(set_flag("ch2_original_ledger_taken"), grant("ch2_original_ledger"), grant("ch2_ali_page"), grant("ch2_clinic_index")),
         next_scene="ch2_t_s13_fall")
     source.add("ch2_t_s13_fall", "S13", steps=tuple(beats(
-        ("rin", "鷺姐？妳先不要動，我看一下妳哪裡受傷。"),
+        ("rin", "鷺姐？妳哪裡受傷了，讓我看一下！"),
         ("egret", "完了，茶又要重泡一壺了。"),
         ("lamp", "她等一下會在市集的電話亭醒來。凜，妳先把門口的東西搬開，他們要進來帶她走。"),
         ("rin", "傘也要一起幫她帶走。怎麼又斷了一根。"))) + medic_transport_staging.transport_tail(),
@@ -885,7 +885,7 @@ def _guest_book(source: ProductionSource):
         ("ali", "鄭先生，不要叫他爸爸。陳女士，湯不要放蔥。洪先生……下次要多準備幾張郵票。"),
         ("label", "阿梨把一顆梨放進鍋裡。"),
         ("ali", "梨嬸，今天來了三個人，湯都有喝完喔。"),
-        ("ali", "今天又站了一整個晚上。……如果有一天是我死掉，沒有人會叫我回來。")),
+        ("ali", "今天又站了一整個晚上，腳好痠。"), ("ali", "梨嬸，我單子上的聯絡人還是空的，我不知道要寫誰。")),
         when=all_of(all_guests, negate(flag("guest_book_completed"))), mode="animated", cancel_on_skip=True,
         completion=(set_flag("guest_book_completed"), transaction("ch2.guest_book")))
     source.add("ch2_t_s17_revisit", "S17", (("ali", "我都已經收工了，妳怎麼還沒回去？"),), when=flag("guest_book_completed"))

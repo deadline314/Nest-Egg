@@ -424,7 +424,7 @@ def umbrella_at_the_door(say, wait, fade):
         wait(0.5),
         say("old_k", "帶傘了嗎？"),
         say("rin", "下面本來就是水。"),
-        say("old_k", "桶子裡那些傘都是禾留下來的，妳拿一把去，不用還喔。"),
+        say("old_k", "桶子裡的傘都是禾留下來的，妳可以拿去用不用還。"),
         {"do": "face", "id": "rin", "dir": -1},  # 在門口停下、回頭
         wait(0.6),
         say("rin", "我又不是不回來。"),

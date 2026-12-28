@@ -179,9 +179,9 @@
    ["ch4_t_work_crossed_01","我過來了。還好腳沒有被它掃掉。","渡れた。足まで消されなくてよかった。","I made it. I'm glad it didn't get my feet.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch4_t_egret_handoff": [
-   ["ch4_t_egret_handoff_01","鷺姐，手給我。我幫妳接線，很快就好了。","鷺さん、手を貸して。つないであげる。すぐ終わるから。","Egret, give me your hand. I'll hook you up. It won't take long.",{"emotion":"tired","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch4_t_egret_handoff_01","我現在就幫妳接線，很快就好了。","今つないであげる。すぐ終わるから。","I'll hook you up right now. It won't take long.",{"emotion":"tired","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch4_t_egret_handoff_02","這是第兩百一十……","これで二百十……","That's two hundred and ten...",{"emotion":"tired","intensity":2,"volume":"normal","pace":"normal","contour":"trailing"}],
-   ["ch4_t_egret_handoff_03","原帳就在樓上。……小鬼，妳自己去看。","原簿は上だよ。……お嬢、自分で見ておいで。","The ledger's upstairs. ...Go see it for yourself, kid.",{"emotion":"tired","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch4_t_egret_handoff_03","原帳就在樓上。小鬼妳先上去好不好？我……，我在這裡休息一下。","原簿は上だよ。お嬢、先に上がっててくれるかい？　あたしは……、ここで少し休むから。","The ledger's upstairs. You go on ahead, okay, kid? I'll... I'll just rest here a bit.",{"emotion":"tired","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch4_t_work_retreat": [
    ["ch4_t_work_retreat_01","他們都走了。門是開著的。","みんな行っちゃったよ。扉、開いてる。","They're all gone. The door's open.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
@@ -272,7 +272,7 @@
   ],
   "ch4_t_lamp_bedside_record": [
    ["ch4_t_lamp_bedside_record_01","弄好了，你可以跟她講話了。我先去走廊等。","できたよ、もう話せる。私は廊下で待ってるね。","It's ready. You can talk to her now. I'll wait in the hallway.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}],
-   ["ch4_t_lamp_bedside_record_02","媽，是我啦。……我今天有吃飯，妳不用擔心。明天我再跟妳講別的事。","母さん、僕だよ。……今日はちゃんとごはん食べたから、心配しないで。続きはまた明日話すね。","Mom, it's me. ...I ate today, so don't worry. I'll tell you about other things tomorrow.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
+   ["ch4_t_lamp_bedside_record_02","媽是我啦。我今天有吃飯喔，明天再來跟妳講別的事。","母さん、僕だよ。今日はちゃんとごはん食べたよ。また明日、別の話をしに来るね。","Mom, it's me. I ate today. I'll come back tomorrow and tell you about other things.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
   ],
   "ch4_t_lamp_bedside_revisit": [
    ["ch4_t_lamp_bedside_revisit_01","我剛剛好像看到她的手動了一下。應該是我看錯了吧。","今、母さんの手が少し動いた気がする。見間違いかな。","I think I just saw her hand move. I'm probably wrong.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
@@ -359,7 +359,7 @@
   "ch4_t_homecoming": [
    ["ch4_t_homecoming_01","帶傘了嗎？妳外套都濕了，先脫下來，我去拿乾的給妳。","傘は持ったか？　上着がずぶ濡れじゃないか。脱げ、乾いたのを取ってくる。","Did you bring an umbrella? Your jacket's soaked. Take it off, I'll get you a dry one.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch4_t_homecoming_02","鷺姐她……，她沒有醒過來。","鷺さんが……、目を覚まさなかった。","Egret... She didn't wake up.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch4_t_homecoming_03","……妳先坐下來吃飯。她那一碗我先幫她蓋起來。","……座れ、まずは飯だ。あいつの分は、蓋をしておいてやる。","...Sit down and eat first. I'll put a lid on hers for now.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch4_t_homecoming_03","……妳先坐下來吃飯。她的我先幫她蓋起來。","……座れ、まずは飯だ。あいつのは、蓋をしておいてやる。","...Sit down and eat first. I'll cover hers for now.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch4_t_homecoming_reminder": [
    ["ch4_t_homecoming_reminder_01","帳在我這裡。明天我要把店裡的帳本也拿出來對。","帳簿は私が持ってる。明日、店の帳簿も出して、見比べる。","I have the ledger. Tomorrow I'm going to get out the shop's books, too, and compare them.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]

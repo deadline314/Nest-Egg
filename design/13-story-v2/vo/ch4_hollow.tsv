@@ -76,9 +76,9 @@ CH4-0074	ch4_t_safety_open_01	rin	過場	ch4_t_safety_open	安全臺，凜自言
 CH4-0075	ch4_t_work_observation_01	lamp	過場	ch4_t_work_observation	清理工作帶，燈在耳機裡講白線怎麼掃；凜看讀數，專心。	平靜	2	大聲	一般	感嘆		推定	它會先掃下面，再掃上面。妳看到白框，就趕快換一層！
 CH4-0076	ch4_t_work_observation_02	rin	過場	ch4_t_work_observation	清理工作帶，燈在耳機裡講白線怎麼掃；凜看讀數，專心。	平靜	2	一般	一般	陳述		推定	原帳在樓上的辦公室，要從前面那條走廊過去。
 CH4-0077	ch4_t_work_crossed_01	rin	過場	ch4_t_work_crossed	清理工作帶，燈在耳機裡講白線怎麼掃；凜看讀數，專心。	平靜	2	一般	一般	陳述		推定	我過來了。還好腳沒有被它掃掉。
-CH4-0078	ch4_t_egret_handoff_01	rin	過場	ch4_t_egret_handoff	鷺倒下。凜伸手要接終端，聲音穩但緊；終端冷冷拒絕；鷺很累，最後只說兩句。沒有音樂，只有雨。	疲倦	2	一般	一般	陳述		推定	鷺姐，手給我。我幫妳接線，很快就好了。
+CH4-0078	ch4_t_egret_handoff_01	rin	過場	ch4_t_egret_handoff	鷺倒下。凜伸手要接終端，聲音穩但緊；終端冷冷拒絕；鷺很累，最後只說兩句。沒有音樂，只有雨。	疲倦	2	一般	一般	陳述		推定	我現在就幫妳接線，很快就好了。
 CH4-0079	ch4_t_egret_handoff_02	lamp	過場	ch4_t_egret_handoff	鷺倒下。凜伸手要接終端，聲音穩但緊；終端冷冷拒絕；鷺很累，最後只說兩句。沒有音樂，只有雨。	疲倦	2	一般	一般	沒說完		推定	這是第兩百一十……
-CH4-0080	ch4_t_egret_handoff_03	egret	過場	ch4_t_egret_handoff	鷺倒下。凜伸手要接終端，聲音穩但緊；終端冷冷拒絕；鷺很累，最後只說兩句。沒有音樂，只有雨。	疲倦	2	一般	一般	陳述		推定	原帳就在樓上。……小鬼，妳自己去看。
+CH4-0080	ch4_t_egret_handoff_03	egret	過場	ch4_t_egret_handoff	鷺倒下。凜伸手要接終端，聲音穩但緊；終端冷冷拒絕；鷺很累，最後只說兩句。沒有音樂，只有雨。	疲倦	2	一般	一般	陳述		推定	原帳就在樓上。小鬼妳先上去好不好？我……，我在這裡休息一下。
 CH4-0081	ch4_t_work_retreat_01	lamp	過場	ch4_t_work_retreat	清理隊長退走，燈在耳機裡報告，聲音很低；凜壓著情緒，只說要把原帳帶出去。	平靜	2	一般	一般	陳述		推定	他們都走了。門是開著的。
 CH4-0082	ch4_t_work_retreat_02	rin	過場	ch4_t_work_retreat	清理隊長退走，燈在耳機裡報告，聲音很低；凜壓著情緒，只說要把原帳帶出去。	平靜	2	一般	一般	陳述		推定	她說……，她說在樓上。我要去樓上。
 CH4-0083	ch4_t_ledger_check_01	rin	過場	ch4_t_ledger_check	原帳辦公室，凜一個人翻原帳，發現受錨者是自己、付錢的人被塗黑，很冷靜、很慢；燈在耳機裡說明錨人，小心措辭。	平靜	2	一般	一般	陳述		推定	第十七批……，就是這一本了。
@@ -121,7 +121,7 @@ CH4-0119	ch4_t_lamp_later_01	rin	過場	ch4_t_lamp_later	凜說下次再說，�
 CH4-0120	ch4_t_lamp_route_reminder_01	lamp	過場	ch4_t_lamp_route_reminder	燈在通訊裡提醒他媽媽的床位，盡量說得輕鬆。	平靜	2	一般	一般	陳述		推定	我媽在走廊最東邊，靠側窗的那一床。妳到了再叫我，我先想一下要跟她講什麼。
 CH4-0121	ch4_t_lamp_delivered_revisit_01	lamp	過場	ch4_t_lamp_delivered_revisit	燈在通訊裡，話筒已經放好，很平靜。	平靜	2	一般	一般	陳述		推定	放在那邊就好了。謝謝妳，真的。
 CH4-0122	ch4_t_lamp_bedside_record_01	rin	過場	ch4_t_lamp_bedside_record	病房側窗的床邊，凜放好話筒；燈對著昏睡的母親錄話，很小聲、像平常報平安。	平靜	2	輕聲	一般	陳述		推定	弄好了，你可以跟她講話了。我先去走廊等。
-CH4-0123	ch4_t_lamp_bedside_record_02	lamp	過場	ch4_t_lamp_bedside_record	病房側窗的床邊，凜放好話筒；燈對著昏睡的母親錄話，很小聲、像平常報平安。	平靜	2	輕聲	一般	陳述		推定	媽，是我啦。……我今天有吃飯，妳不用擔心。明天我再跟妳講別的事。
+CH4-0123	ch4_t_lamp_bedside_record_02	lamp	過場	ch4_t_lamp_bedside_record	病房側窗的床邊，凜放好話筒；燈對著昏睡的母親錄話，很小聲、像平常報平安。	平靜	2	輕聲	一般	陳述		推定	媽是我啦。我今天有吃飯喔，明天再來跟妳講別的事。
 CH4-0124	ch4_t_lamp_bedside_revisit_01	lamp	過場	ch4_t_lamp_bedside_revisit	病房側窗的床邊，凜放好話筒；燈對著昏睡的母親錄話，很小聲、像平常報平安。	平靜	2	輕聲	一般	陳述		推定	我剛剛好像看到她的手動了一下。應該是我看錯了吧。
 CH4-0125	ch4_b_half_crate_01	搬運工	氣泡	ch4_b_half_crate	換班口，搬運工跟同事閒聊隊長半夜跑回來幫他收尾，有點哭笑不得；同事隨口接話。	溫和	2	一般	一般	陳述		推定	我上次剩半箱沒搬，想說明天再弄就好。
 CH4-0126	ch4_b_half_crate_02	同事	氣泡	ch4_b_half_crate	換班口，搬運工跟同事閒聊隊長半夜跑回來幫他收尾，有點哭笑不得；同事隨口接話。	溫和	2	一般	一般	問句		推定	後來呢？
@@ -164,7 +164,7 @@ CH4-0162	ch4_t_list_rack_kept_01	rin	過場	ch4_t_list_rack_kept	鷺走了以後
 CH4-0163	ch4_t_homecoming_choice_01	old_k	過場	ch4_t_homecoming_choice	深夜回到當舖。老K照常碎念，先問鷺怎麼沒一起來，再問帶傘了嗎；凜說鷺沒回來，聲音很小。老K停了一下，只叫她坐下吃飯，把鷺那碗蓋起來。	平靜	2	一般	一般	問句		推定	妳回來啦？今天怎麼這麼晚，湯我都熱三次了。鷺怎麼沒有跟妳一起回來？
 CH4-0164	ch4_t_homecoming_01	old_k	過場	ch4_t_homecoming	深夜回到當舖。老K照常碎念，先問鷺怎麼沒一起來，再問帶傘了嗎；凜說鷺沒回來，聲音很小。老K停了一下，只叫她坐下吃飯，把鷺那碗蓋起來。	平靜	2	一般	一般	陳述		推定	帶傘了嗎？妳外套都濕了，先脫下來，我去拿乾的給妳。
 CH4-0165	ch4_t_homecoming_02	rin	過場	ch4_t_homecoming	深夜回到當舖。老K照常碎念，先問鷺怎麼沒一起來，再問帶傘了嗎；凜說鷺沒回來，聲音很小。老K停了一下，只叫她坐下吃飯，把鷺那碗蓋起來。	平靜	2	一般	一般	陳述		推定	鷺姐她……，她沒有醒過來。
-CH4-0166	ch4_t_homecoming_03	old_k	過場	ch4_t_homecoming	深夜回到當舖。老K照常碎念，先問鷺怎麼沒一起來，再問帶傘了嗎；凜說鷺沒回來，聲音很小。老K停了一下，只叫她坐下吃飯，把鷺那碗蓋起來。	平靜	2	一般	一般	陳述		推定	……妳先坐下來吃飯。她那一碗我先幫她蓋起來。
+CH4-0166	ch4_t_homecoming_03	old_k	過場	ch4_t_homecoming	深夜回到當舖。老K照常碎念，先問鷺怎麼沒一起來，再問帶傘了嗎；凜說鷺沒回來，聲音很小。老K停了一下，只叫她坐下吃飯，把鷺那碗蓋起來。	平靜	2	一般	一般	陳述		推定	……妳先坐下來吃飯。她的我先幫她蓋起來。
 CH4-0167	ch4_t_homecoming_reminder_01	rin	過場	ch4_t_homecoming_reminder	深夜回到當舖。老K照常碎念，先問鷺怎麼沒一起來，再問帶傘了嗎；凜說鷺沒回來，聲音很小。老K停了一下，只叫她坐下吃飯，把鷺那碗蓋起來。	平靜	2	一般	一般	陳述		推定	帳在我這裡。明天我要把店裡的帳本也拿出來對。
 CH4-0168	death_sequences_01	lamp	復原畫面	death_sequences	第四章前半，凜死後的復原畫面，燈在耳機裡，還是平常那樣輕快。	溫和	2	一般	一般	陳述		推定	歡迎回來。路我幫妳記著。
 CH4-0169	death_sequences_02	lamp	復原畫面	death_sequences	第四章前半，凜死後的復原畫面，燈在耳機裡，還是平常那樣輕快。	溫和	2	一般	一般	陳述		推定	好，再來一次。

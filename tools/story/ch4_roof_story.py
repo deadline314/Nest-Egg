@@ -47,7 +47,7 @@ def install(source, dispatch):
     source.add("ch4_t_lamp_bedside_record", "16", steps=(
         dict(do="world_action", id="ch4_lamp_recorder_press"),
         say("rin", "弄好了，你可以跟她講話了。我先去走廊等。"),
-        say("lamp", "媽，是我啦。……我今天有吃飯，妳不用擔心。明天我再跟妳講別的事。"),
+        say("lamp", "媽是我啦。我今天有吃飯喔，明天再來跟妳講別的事。"),
     ), when=all_of(requested, item(MICROPHONE), negate(recorded)), mode="animated", silence_music=True,
         cancel_on_skip=True, completion=(transfer(MICROPHONE, DESTINATION), set_flag(MESSAGE_RECORDED)))
     source.add("ch4_t_lamp_bedside_revisit", "16", (

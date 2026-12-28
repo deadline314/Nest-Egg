@@ -31,7 +31,7 @@ def add_pear_testimony(source, dispatch, chapter):
     ), cancel_choice_on_back=True)
     source.add(RECORD, "5.03", (
         ("ali", "妳翻到杯墊背面看，每一張都有蓋章。他每個月都是同一天來，都帶現金。"),
-        ("ali", "他都坐那個位子，把收條壓在杯子下面，等人來蓋章。……旁邊那個杯子妳先不要動，那是鷺姐的。"),
+        ("ali", "他都坐那個位子，把收條壓在杯子下面等人來蓋章。"), ("ali", "旁邊那個……，是鷺姐的杯子，我還沒有收。"),
         ("rin", "好。他有沒有講過是誰叫他來的？"),
         ("ali", "沒有，他都不跟我聊天的。可是我看他每次都是從妳家後面那條巷子走過來。"),
     ), when=ready, mode="animated", completion=(grant(DOCUMENT), set_flag(DATES)),

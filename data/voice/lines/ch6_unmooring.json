@@ -192,7 +192,7 @@
   "ch6_t_bath_care": [
    ["ch6_t_bath_care_01","毛巾我自己拿就好。凳子……妳把凳子拉過來一點，地板會滑喔。","手ぬぐいは自分で持てる。腰掛け……腰掛けをもう少しこっちに寄せてくれ。床が滑るんだ。","I can hold the towel myself. The stool... pull the stool over a little closer. The floor's slippery.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch6_t_bath_care_02","這樣可以嗎？你站不穩的話就跟我講，我扶你。","これでいい？　ふらついたら言って、支えるから。","Is this okay? If you feel unsteady, tell me and I'll hold on to you.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch6_t_bath_care_03","妳幫我把袖子翻出來一下。……妳小時候穿衣服，手每次都卡在袖子裡面，一卡住就哭。","袖を出してくれるか。……お前は小さい頃、服を着るたびに手が袖に引っかかって、そのたびに泣いとったな。","Pull that sleeve out for me, will you? ...When you were little, your hand got stuck in your sleeve every time you got dressed, and you'd cry.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch6_t_bath_care_03","妳可以幫我把袖子翻出來嗎？妳小時候手也是每次都卡在袖子裡，然後就一直哭。","袖を出してくれるか？　お前も小さい頃、いつも手が袖に引っかかって、そのままずっと泣いとったな。","Could you pull that sleeve out for me? When you were little, your hand always got stuck in your sleeve too, and then you'd cry and cry.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch6_t_bath_rest": [
    ["ch6_t_bath_rest_01","那我先坐著休息一下。妳去廚房等，我好了再叫妳喔。","じゃあ、座って少し休むか。台所で待ってろ、終わったら呼ぶから。","I'll just sit and rest a bit, then. Go wait in the kitchen. I'll call you when I'm ready.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]

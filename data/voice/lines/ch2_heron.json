@@ -426,7 +426,7 @@
    ["ch2_t_s07_soup_03","那妳的攤子要叫什麼？","じゃあ、自分の屋台はなんて名前にするの？","So what will you call your stall?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
    ["ch2_t_s07_soup_04","我還沒有想好。反正不要再叫梨什麼的了。","まだ考えてない。とにかく梨以外で。","I haven't decided yet. Just not Pear something again.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch2_t_s07_soup_05","攤位的租金我可以先幫妳付。","場所代、私が払っとく。","I can pay the stall rent for you for now.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch2_t_s07_soup_06","妳看，妳又來了。……妳幫我把他們多算的錢查出來就好，攤子我自己租。","ほら、また。……多く取られた分を見つけてくれたら、屋台は自分で借りる。","See, there you go again. ...Just find the money they took from me. I'll rent the stall myself.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch2_t_s07_soup_06","妳又來了。妳可以幫我查他們多算了多少錢嗎？攤位的租金我自己付就好。","また始まった。いくら多く取られたか、調べてもらえる？　屋台の家賃は自分で払うから。","There you go again. Could you find out how much extra they charged me? I'll pay the stall rent myself.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch2_t_s07_soup_07","再給我一碗。","もう一杯。","Can I have another bowl?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch2_t_s07_resume_wash": [
@@ -438,7 +438,7 @@
    ["ch2_t_s07_resume_soup_03","那妳的攤子要叫什麼？","じゃあ、自分の屋台はなんて名前にするの？","So what will you call your stall?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
    ["ch2_t_s07_resume_soup_04","我還沒有想好。反正不要再叫梨什麼的了。","まだ考えてない。とにかく梨以外で。","I haven't decided yet. Just not Pear something again.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch2_t_s07_resume_soup_05","攤位的租金我可以先幫妳付。","場所代、私が払っとく。","I can pay the stall rent for you for now.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch2_t_s07_resume_soup_06","妳看，妳又來了。……妳幫我把他們多算的錢查出來就好，攤子我自己租。","ほら、また。……多く取られた分を見つけてくれたら、屋台は自分で借りる。","See, there you go again. ...Just find the money they took from me. I'll rent the stall myself.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch2_t_s07_resume_soup_06","妳又來了。妳可以幫我查他們多算了多少錢嗎？攤位的租金我自己付就好。","また始まった。いくら多く取られたか、調べてもらえる？　屋台の家賃は自分で払うから。","There you go again. Could you find out how much extra they charged me? I'll pay the stall rent myself.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch2_t_s07_resume_soup_07","再給我一碗。","もう一杯。","Can I have another bowl?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch2_t_s07_revisit": [
@@ -601,14 +601,14 @@
   ],
   "ch2_t_s12_keep_revival": [
    ["ch2_t_s12_keep_revival_01","爸爸，你說你回來就要一起吃飯。","パパ、帰ったら一緒にご飯食べるって言ったでしょ。","Dad, you said when you came back we'd eat together.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch2_t_s12_keep_revival_02","爸爸回來了，爸爸在這裡。小薇，妳看著我。","帰ってきたぞ。パパはここだ。小薇、こっちを見ろ。","Dad's back. I'm right here. Wei, look at me.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch2_t_s12_keep_revival_02","小薇，爸爸回來了。妳還認得我嗎？","小薇、帰ってきたぞ。パパのこと、まだ分かるか？","Wei, Dad's back. Do you still know who I am?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
    ["ch2_t_s12_keep_revival_03","這把傘是誰的？","この傘、誰の？","Whose umbrella is this?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
   ],
   "ch2_t_s12_keep_pause": [
    ["ch2_t_s12_keep_pause_01","他背後那個蓋子打開了！","あいつの背中の蓋が開いた！","The lid on his back just opened!",{"emotion":"neutral","intensity":2,"volume":"shout","pace":"normal","contour":"exclaim"}]
   ],
   "ch2_t_s13_cut": [
-   ["ch2_t_s13_cut_01","妳把線拆掉了。……沒有那條線，下次就沒有人叫我回來了。","線を外したのか。……あれがなきゃ、次は誰も俺を呼び戻してくれねえ。","You pulled the line out. ...Without it, nobody's going to call me back next time.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch2_t_s13_cut_01","妳把線拆掉了？那我下次出事，誰來顧小薇？","線を外したのか？　じゃあ、次に俺に何かあったら、誰が小薇の面倒を見るんだ？","You pulled the line out? Then next time something happens to me, who's going to look after Wei?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
    ["ch2_t_s13_cut_02","那你以後就小心一點，不要再死了。","じゃあ気をつけて、もう死なないようにしな。","Then be careful from now on, and don't die again.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch2_t_s13_cut_03","爸爸，我們回家嗎？","パパ、うちに帰るの？","Dad, are we going home?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
    ["ch2_t_s13_cut_04","妳先回去，爸爸晚一點再回家。傘要拿好，外面的叔叔會送妳。","先に帰ってな。パパはあとで帰る。傘はちゃんと持って。外のおじさんが送ってくれるから。","You go on ahead. Dad'll be home a little later. Hold on to your umbrella. The man outside will walk you.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
@@ -626,7 +626,7 @@
    ["ch2_t_s13_cabinet_03","我拿到的也是人家抄好的，妳要罵就去罵上面的人。","俺がもらうのも写しだ。文句なら上に言え。","Mine's just a copy somebody made, too. You want to yell at somebody, go yell at the people upstairs.",{"emotion":"tired","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch2_t_s13_fall": [
-   ["ch2_t_s13_fall_01","鷺姐？妳先不要動，我看一下妳哪裡受傷。","鷺さん？　動くな、どこやられたか見せて。","Egret? Don't move, let me see where you're hit.",{"emotion":"tense","intensity":2,"volume":"soft","pace":"fast","contour":"statement","note":"壓低聲音，手不知道該放哪"}],
+   ["ch2_t_s13_fall_01","鷺姐？妳哪裡受傷了，讓我看一下！","鷺さん？　どこやられたの、見せて！","Egret? Where are you hurt? Let me see!",{"emotion":"tense","intensity":2,"volume":"soft","pace":"fast","contour":"statement","note":"壓低聲音，手不知道該放哪"}],
    ["ch2_t_s13_fall_02","完了，茶又要重泡一壺了。","あーあ、また茶を淹れ直しだ。","Well, that's that. I'll have to make a new pot of tea.",{"emotion":"warm","intensity":1,"volume":"whisper","pace":"slow","contour":"statement","note":"氣聲、帶一點笑；說完就沒力氣了"}],
    ["ch2_t_s13_fall_03","她等一下會在市集的電話亭醒來。凜，妳先把門口的東西搬開，他們要進來帶她走。","鷺さんは市場の電話ボックスで起きるよ。凛、先に入口をどけて。迎えの人が入ってくるから。","She'll wake up at the phone booth in the market. Rin, clear the stuff away from the door. They're coming in to get her.",{"emotion":"neutral","intensity":1,"volume":"normal","pace":"normal","contour":"statement","note":"照流程講，像在報路線；這份平常要讓人不舒服"}],
    ["ch2_t_s13_fall_04","傘也要一起幫她帶走。怎麼又斷了一根。","傘も持ってって。また一本折れてる。","Take her umbrella too. There goes another rib.",{"emotion":"tired","intensity":1,"volume":"soft","pace":"normal","contour":"statement","note":"遞傘時說，不看灰衣人的臉"}]
@@ -754,7 +754,8 @@
   "ch2_t_s21_close": [
    ["ch2_t_s21_close_01","鄭先生，不要叫他爸爸。陳女士，湯不要放蔥。洪先生……下次要多準備幾張郵票。","鄭さんは、お父さんって呼ばない。陳さんは、ネギ抜き。洪さんは……次は切手を多めに用意しておこう。","Mr. Zheng, don't call him Dad. Ms. Chen, no scallions. Mr. Hong... get a few more stamps for next time.",{"emotion":"sad","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch2_t_s21_close_02","梨嬸，今天來了三個人，湯都有喝完喔。","梨おばさん、今日の三人、みんなお椀が空っぽだったよ。","Auntie Pear, I had three people today. They all finished their soup.",{"emotion":"sad","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch2_t_s21_close_03","今天又站了一整個晚上。……如果有一天是我死掉，沒有人會叫我回來。","今日も一晩中立ちっぱなし。……もし私が死んでも、呼び戻してくれる人はいないんだよね。","On my feet all night again. ...If it's me who dies one day, nobody's going to call me back.",{"emotion":"sad","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch2_t_s21_close_03","今天又站了一整個晚上，腳好痠。","今日も一晩中立ちっぱなしで、足がだるい。","On my feet all night again. My legs are so sore.",{"emotion":"sad","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch2_t_s21_close_04","梨嬸，我單子上的聯絡人還是空的，我不知道要寫誰。","梨おばさん、私の用紙ね、連絡先がまだ空欄なの。誰を書けばいいか分からなくて。","Auntie Pear, the contact on my form is still blank. I don't know who to put.",{"emotion":"sad","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch2_t_s17_revisit": [
    ["ch2_t_s17_revisit_01","我都已經收工了，妳怎麼還沒回去？","今日はおしまい。まだ帰ってなかったの？","I'm already done for the night. How come you haven't gone home?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]

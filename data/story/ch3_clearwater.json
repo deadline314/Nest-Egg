@@ -3927,9 +3927,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "我把證件放在這裡給你看，你不用再找了。",
-     "ja": "証明書、ここに置いておくね。もう探さなくていいよ。",
-     "en": "I'll put my pass right here where you can see it. You don't have to look anymore."
+     "text": "我把證件放在這裡，這樣你就不用再找了。",
+     "ja": "証明書、ここに置いておくね。これでもう探さなくていいよ。",
+     "en": "I'll put my pass right here. That way you don't have to look anymore."
     },
     {
      "do": "wait",
@@ -8430,9 +8430,9 @@
     {
      "do": "say",
      "speaker": "old_k",
-     "text": "那是紙受潮了啦。快點過來坐，今天有煮魚喔。",
-     "ja": "紙が湿気ってただけだ。ほら、早く座れ。今日は煮魚だぞ。",
-     "en": "The paper got damp, that's all. Come on, sit down. I made fish today."
+     "text": "那是紙受潮了啦。妳餓了嗎？今天有煮魚。",
+     "ja": "紙が湿気ってただけだ。腹減ったか？　今日は煮魚だぞ。",
+     "en": "The paper got damp, that's all. Are you hungry? I made fish today."
     },
     {
      "do": "pose",
@@ -9325,9 +9325,9 @@
     {
      "do": "say",
      "speaker": "egret",
-     "text": "……妳先不要跟他吵架，他說什麼也先不要相信。等我回去，我陪妳一起去問他。",
-     "ja": "……まだ喧嘩するんじゃないよ。何を言われても、まだ信じちゃだめだ。あたしが戻ったら、一緒に聞きに行こう。",
-     "en": "...Don't fight with him yet, and don't believe anything he says yet, either. Wait till I'm back and we'll go ask him together."
+     "text": "妳先不要跟他吵架好不好？等我回去之後我再陪妳一起問他。",
+     "ja": "まだ喧嘩しないでおいてくれるかい？　戻ったら、あたしも一緒に聞いてやるから。",
+     "en": "Don't fight with him yet, okay? Once I'm back, I'll go ask him with you."
     }
    ],
    "overlay": true,

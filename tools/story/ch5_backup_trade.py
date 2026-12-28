@@ -92,8 +92,9 @@ INSERT = Stage(
     ),
 )
 
-FACT = "葉說她要樣本，我就把妳的備份賣給她。她答應我不來查這張椅子，這樣妳死了，我還可以叫妳回來。"
-DECISION = "我忘掉的那些可以拿回來。可是拿回來，妳死掉的那四十次，我也全部都要再想起來。……妳讓我想一想。"
+FACT = ("葉說她要樣本，我就把妳的備份賣給她。",
+        "她答應我不來查這張椅子，這樣妳死了我還可以叫妳回來。")
+DECISION = ("我忘掉的那些可以拿回來。可是這樣妳死掉的那四十次我也會全部想起來。", "我……，我再想一下。")
 
 
 def _reach(who, to, time=0.5, wait_for=True, angle=0.0):
@@ -129,7 +130,7 @@ def _appendix_ending(say):
         wait(1.6),
         cam(ANCHOR_CAM[0], ANCHOR_CAM[1], zoom=ANCHOR_ZOOM, t=2.4, wait_for=True),
         wait(0.4),
-        say("old_k", DECISION),
+        *(say("old_k", line) for line in DECISION),
         wait(2.6),
         fade(1.0, 1.6),
     )
@@ -152,7 +153,7 @@ def explain_steps(say):
         move("old_k", K_CHAIR_X, FLOOR, t=2.0), face("old_k", 1),
         _reach("old_k", CHAIR_BACK, time=0.6), sfx("brush_cloth", -22),
         wait(0.6),
-        say("old_k", FACT),
+        *(say("old_k", line) for line in FACT),
         cam(**CLOSE_RIN, t=0.0, feet=RIN_FEET), wait(2.6),
         cam(**CLOSE_K, t=0.0, feet=K_FEET), wait(1.8),
         cam(**SHOT_K, t=0.0, feet=FLOOR), wait(0.3),
@@ -180,7 +181,7 @@ def summary_steps(say):
         *_open(True),
         _reach("old_k", CHAIR_BACK, time=0.0),
         cam(**SHOT_TWO, t=0.0), wait(0.4),
-        say("old_k", FACT),
+        *(say("old_k", line) for line in FACT),
         cam(**CLOSE_RIN, t=0.0, feet=RIN_FEET), wait(2.2),
         cam(**SHOT_WIDE, t=0.0, feet=WIDE_FEET),
         _let_go("old_k", time=0.6, wait_for=False), wait(0.8), face("rin", 1), wait(0.6),

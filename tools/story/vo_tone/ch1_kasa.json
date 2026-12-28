@@ -208,13 +208,13 @@
   "note": "有點洩氣，看著別的地方說"
  },
  "ch1_t_egret_2_07": {
-  "text": "他嘴上說不要的東西，最後都收得好好的。妳帶他去看一次就知道了。",
+  "text": "他每次都說不要，最後還不是都收得好好的。要不要先帶他去看一次？",
   "emotion": "warm",
   "intensity": 2,
   "volume": "normal",
   "pace": "normal",
-  "contour": "statement",
-  "note": "收起玩笑，講得很肯定"
+  "contour": "question",
+  "note": "收起玩笑，像在幫忙出主意"
  },
  "ch1_b_street_in_01": {
   "text": "帶傘了嗎？",
@@ -235,7 +235,7 @@
   "note": "頭也不回，邊走邊頂"
  },
  "ch1_b_street_in_03": {
-  "text": "桶子裡那些傘都是禾留下來的，妳拿一把去，不用還喔。",
+  "text": "桶子裡的傘都是禾留下來的，妳可以拿去用不用還。",
   "emotion": "warm",
   "intensity": 1,
   "volume": "normal",
@@ -559,7 +559,7 @@
   "note": "看懂了，語氣平淡"
  },
  "ch1_g10_pit_02": {
-  "text": "嗯。水漲滿之後門才會打開。就是……，妳要先死一次。",
+  "text": "水漲滿之後門才會打開。",
   "emotion": "neutral",
   "intensity": 1,
   "volume": "normal",
@@ -1432,7 +1432,7 @@
   "note": "乾脆"
  },
  "ch1_t_supper_paid_goodbye_01": {
-  "text": "剛剛好。對了，妳口袋裡那張紙濕了也不要拿去爐子上烤，字會不見。",
+  "text": "剛剛好。對了，妳口袋裡那張紙如果濕了不要拿去烤。",
   "emotion": "warm",
   "intensity": 1,
   "volume": "normal",
@@ -1441,6 +1441,15 @@
   "note": "叮嚀小事"
  },
  "ch1_t_supper_paid_goodbye_02": {
+  "text": "烤過的話字會看不見喔。",
+  "emotion": "warm",
+  "intensity": 1,
+  "volume": "normal",
+  "pace": "normal",
+  "contour": "statement",
+  "note": "叮嚀小事"
+ },
+ "ch1_t_supper_paid_goodbye_03": {
   "text": "妳有試過？",
   "emotion": "tease",
   "intensity": 1,
@@ -1449,7 +1458,7 @@
   "contour": "question",
   "note": "忍不住問"
  },
- "ch1_t_supper_paid_goodbye_03": {
+ "ch1_t_supper_paid_goodbye_04": {
   "text": "有啊，我烤過一次，整個月的薪水都不見了。",
   "emotion": "tired",
   "intensity": 1,
@@ -1458,7 +1467,7 @@
   "contour": "statement",
   "note": "自嘲"
  },
- "ch1_t_supper_paid_goodbye_04": {
+ "ch1_t_supper_paid_goodbye_05": {
   "text": "湯還可以。",
   "emotion": "neutral",
   "intensity": 1,
@@ -2053,7 +2062,7 @@
   "note": "已經轉身，找藉口離開"
  },
  "ch1_c14_home_10": {
-  "text": "以後你要燒水就叫我，我來燒。",
+  "text": "以後要燒水的話我可以幫你燒。",
   "emotion": "tired",
   "intensity": 1,
   "volume": "normal",

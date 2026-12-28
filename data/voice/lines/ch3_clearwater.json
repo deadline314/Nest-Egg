@@ -217,7 +217,7 @@
    ["ch3_t_c10_scan_05","他不記得今天已經有人來過了。是身上那個架子一直叫他擋人的。妳不要打他，把架子關掉就好。","今日もう人が来たことを、覚えていられないの。体につけた機械が、人を止めろって言い続けてるのよ。あの人は叩かないで、機械だけ止めて。","He doesn't remember that anyone's been here today. That frame on him keeps telling him to stop people. Please don't hit him. Just shut off the frame.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch3_t_c10_scan_06","就當作是診所請妳幫忙，我付妳一百。拜託妳了。","診療所からの仕事ってことにして、百払うわ。お願い。","Call it a job from the clinic. I'll pay you a hundred. Please.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch3_t_c10_scan_07","他整個人都被綁在裡面欸。妳輕一點，他年紀很大了。","あの人、体ごと中に縛られてるよ。そっとやってあげて。けっこうな年だよ。","He's strapped inside that thing. Go easy. He's an old man.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c10_scan_08","我把證件放在這裡給你看，你不用再找了。","証明書、ここに置いておくね。もう探さなくていいよ。","I'll put my pass right here where you can see it. You don't have to look anymore.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c10_scan_08","我把證件放在這裡，這樣你就不用再找了。","証明書、ここに置いておくね。これでもう探さなくていいよ。","I'll put my pass right here. That way you don't have to look anymore.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch3_t_c10_scan_09","不好意思，要請您先退到等待線後面。","恐れ入りますが、線の後ろまでお下がりください。","I'm sorry, please step back behind the waiting line.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c10_hint": [
@@ -484,7 +484,7 @@
    ["ch3_t_c22_door_01","回來啦？帶傘了嗎？","帰ったか。傘は持ったか？","You're home? Did you bring an umbrella?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
    ["ch3_t_c22_door_02","我忘了帶，有淋到一點雨。","忘れた。ちょっと濡れちゃった。","I forgot. I got a little wet.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch3_t_c22_door_03","你今天寫的字怎麼抖成這樣。","今日の字、すごく震えてるね。","Your handwriting's so shaky today.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c22_door_04","那是紙受潮了啦。快點過來坐，今天有煮魚喔。","紙が湿気ってただけだ。ほら、早く座れ。今日は煮魚だぞ。","The paper got damp, that's all. Come on, sit down. I made fish today.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch3_t_c22_door_04","那是紙受潮了啦。妳餓了嗎？今天有煮魚。","紙が湿気ってただけだ。腹減ったか？　今日は煮魚だぞ。","The paper got damp, that's all. Are you hungry? I made fish today.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch3_t_c22_door_05","上面……好玩嗎？","上は……楽しかったか？","Did you... have a good time up there?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
    ["ch3_t_c22_door_06","地板居然是熱的。","床が温かい。","The floor's warm.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch3_t_c22_door_07","這樣喔。然後呢？","そうか。それから？","I see. What else?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
@@ -523,7 +523,7 @@
   "ch3_t_c23_tell": [
    ["ch3_t_c23_tell_01","鷺姐，我今天在上面看到老K。他把我的備份交給天穹的人了。","鷺さん、今日、上で老Kを見た。私のバックアップを、天穹の人に渡してたんだ。","Egret, I saw Old K up there today. He gave my backup to Skydome.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch3_t_c23_tell_02","他還叫他們不要跟我講。","私には言うなって頼んでた。","He asked them not to tell me.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch3_t_c23_tell_03","……妳先不要跟他吵架，他說什麼也先不要相信。等我回去，我陪妳一起去問他。","……まだ喧嘩するんじゃないよ。何を言われても、まだ信じちゃだめだ。あたしが戻ったら、一緒に聞きに行こう。","...Don't fight with him yet, and don't believe anything he says yet, either. Wait till I'm back and we'll go ask him together.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch3_t_c23_tell_03","妳先不要跟他吵架好不好？等我回去之後我再陪妳一起問他。","まだ喧嘩しないでおいてくれるかい？　戻ったら、あたしも一緒に聞いてやるから。","Don't fight with him yet, okay? Once I'm back, I'll go ask him with you.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch3_t_c23_report": [
    ["ch3_t_c23_report_01","妳聲音聽起來怪怪的。沒關係，等妳想講的時候再跟我講。","声がなんだか変だよ。いいさ、話したくなったら話しな。","You sound a little off. It's all right. Tell me when you feel like it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]

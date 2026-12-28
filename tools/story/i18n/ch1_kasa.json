@@ -735,9 +735,9 @@
   "ja": "傘は持ったか？",
   "en": "Did you bring an umbrella?"
  },
- "桶子裡那些傘都是禾留下來的，妳拿一把去，不用還喔。": {
-  "ja": "その桶の傘はみんな禾が残したもんだ。一本持ってけ。返さなくていいぞ。",
-  "en": "All the umbrellas in that bucket are ones Rye left. Take one. You don't have to bring it back."
+ "桶子裡的傘都是禾留下來的，妳可以拿去用不用還。": {
+  "ja": "その桶の傘はみんな禾が残したもんだ。使っていいぞ、返さなくていい。",
+  "en": "All the umbrellas in that bucket are ones Rye left. You can use one, and you don't have to bring it back."
  },
  "我又不是不回來。": {
   "ja": "別に、帰ってこないわけじゃない。",
@@ -831,9 +831,9 @@
   "ja": "引っ越さないって言ってる。",
   "en": "He says he's not moving."
  },
- "他嘴上說不要的東西，最後都收得好好的。妳帶他去看一次就知道了。": {
-  "ja": "要らないって言ったもんに限って、大事にしまってるだろ。一度見せりゃ分かるよ。",
-  "en": "Everything he ever said he didn't want, he's still got on a shelf. Take him up there once. You'll see."
+ "他每次都說不要，最後還不是都收得好好的。要不要先帶他去看一次？": {
+  "ja": "いつも要らないって言うくせに、結局は大事にしまってるだろ。まず一度、見せに連れてってやったらどうだい？",
+  "en": "He always says he doesn't want it, and then he keeps it safe anyway. Why not take him up there once first?"
  },
  "十四號的門口又被貼催繳單了，這個月都第三張了欸。": {
   "ja": "十四番、また督促状を貼られてたよ。今月もう三枚目。",
@@ -955,9 +955,9 @@
   "ja": "踏み板は穴の底か。踏んだら頭まで水が来る。",
   "en": "The plate's at the bottom of the pit. If I stand on it, the water goes over my head."
  },
- "嗯。水漲滿之後門才會打開。就是……，妳要先死一次。": {
-  "ja": "うん。水がいっぱいになったら扉が開くよ。つまり……、先に一回死なないとだめ。",
-  "en": "Yeah. Once the pit's full, the gate opens. So, um... you have to die first."
+ "水漲滿之後門才會打開。": {
+  "ja": "水がいっぱいになったら扉が開くよ。",
+  "en": "Once the pit's full, the gate opens."
  },
  "那我死了之後，門會關回去嗎？": {
   "ja": "私が死んだら、扉は閉まる？",
@@ -1279,9 +1279,13 @@
   "ja": "はい、二百。数えて。",
   "en": "Here's two hundred. Count it."
  },
- "剛剛好。對了，妳口袋裡那張紙濕了也不要拿去爐子上烤，字會不見。": {
-  "ja": "ちょうどね。そうだ、ポケットのその紙、濡れてもコンロで乾かしちゃだめよ。字が消えるから。",
-  "en": "That's exactly right. By the way, if that paper in your pocket gets wet, don't dry it over a stove. The writing disappears."
+ "剛剛好。對了，妳口袋裡那張紙如果濕了不要拿去烤。": {
+  "ja": "ちょうどね。そうだ、ポケットのその紙、濡れても火で乾かしちゃだめよ。",
+  "en": "That's exactly right. By the way, if that paper in your pocket gets wet, don't dry it over a stove."
+ },
+ "烤過的話字會看不見喔。": {
+  "ja": "乾かすと、字が見えなくなっちゃうから。",
+  "en": "You won't be able to read it after that."
  },
  "妳有試過？": {
   "ja": "やったことあるの？",
@@ -1883,9 +1887,9 @@
   "ja": "地下室がまた漏ってる。見てくるから、先に寝てろ。",
   "en": "Basement's dripping again. I'll go have a look. You get to bed."
  },
- "以後你要燒水就叫我，我來燒。": {
-  "ja": "これから湯を沸かすときは呼んで。私がやる。",
-  "en": "From now on, if you want hot water, call me. I'll do it."
+ "以後要燒水的話我可以幫你燒。": {
+  "ja": "これからお湯を沸かすときは、私がやってあげるよ。",
+  "en": "If you want hot water from now on, I can heat it for you."
  },
  "飯還在鍋子裡，妳吃一點再去睡喔。": {
   "ja": "飯は鍋の中だ。食ってから寝るんだぞ。",

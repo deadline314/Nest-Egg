@@ -4553,9 +4553,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "鷺姐，手給我。我幫妳接線，很快就好了。",
-     "ja": "鷺さん、手を貸して。つないであげる。すぐ終わるから。",
-     "en": "Egret, give me your hand. I'll hook you up. It won't take long."
+     "text": "我現在就幫妳接線，很快就好了。",
+     "ja": "今つないであげる。すぐ終わるから。",
+     "en": "I'll hook you up right now. It won't take long."
     },
     {
      "do": "wait",
@@ -4938,9 +4938,9 @@
     {
      "do": "say",
      "speaker": "egret",
-     "text": "原帳就在樓上。……小鬼，妳自己去看。",
-     "ja": "原簿は上だよ。……お嬢、自分で見ておいで。",
-     "en": "The ledger's upstairs. ...Go see it for yourself, kid."
+     "text": "原帳就在樓上。小鬼妳先上去好不好？我……，我在這裡休息一下。",
+     "ja": "原簿は上だよ。お嬢、先に上がっててくれるかい？　あたしは……、ここで少し休むから。",
+     "en": "The ledger's upstairs. You go on ahead, okay, kid? I'll... I'll just rest here a bit."
     },
     {
      "do": "wait",
@@ -6312,9 +6312,9 @@
     {
      "do": "say",
      "speaker": "lamp",
-     "text": "媽，是我啦。……我今天有吃飯，妳不用擔心。明天我再跟妳講別的事。",
-     "ja": "母さん、僕だよ。……今日はちゃんとごはん食べたから、心配しないで。続きはまた明日話すね。",
-     "en": "Mom, it's me. ...I ate today, so don't worry. I'll tell you about other things tomorrow."
+     "text": "媽是我啦。我今天有吃飯喔，明天再來跟妳講別的事。",
+     "ja": "母さん、僕だよ。今日はちゃんとごはん食べたよ。また明日、別の話をしに来るね。",
+     "en": "Mom, it's me. I ate today. I'll come back tomorrow and tell you about other things."
     }
    ],
    "overlay": true,
@@ -7594,9 +7594,9 @@
     {
      "do": "say",
      "speaker": "old_k",
-     "text": "……妳先坐下來吃飯。她那一碗我先幫她蓋起來。",
-     "ja": "……座れ、まずは飯だ。あいつの分は、蓋をしておいてやる。",
-     "en": "...Sit down and eat first. I'll put a lid on hers for now."
+     "text": "……妳先坐下來吃飯。她的我先幫她蓋起來。",
+     "ja": "……座れ、まずは飯だ。あいつのは、蓋をしておいてやる。",
+     "en": "...Sit down and eat first. I'll cover hers for now."
     },
     {
      "do": "move",
