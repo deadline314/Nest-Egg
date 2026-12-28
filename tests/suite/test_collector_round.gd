@@ -184,7 +184,8 @@ func _test_taking_the_list() -> void:
 		seen += 1
 		var held: Dictionary = round._held["list"]
 		var wrist: Vector2 = CollectorRound.FINGERS[&"pinch"]["wrist"]
-		loose = maxf(loose, list.to_global(CollectorRound.PAPER_PIN - wrist).distance_to(round._grip(held["who"], held["hand"])))
+		var pressed := CollectorRound.PAPER_PIN - wrist - CollectorRound.PAPER_IN * round._hand_size(held["who"]) / CollectorRound.PAPER_SIZE  # 拇指壓著的那一點
+		loose = maxf(loose, list.to_global(pressed).distance_to(round._grip(held["who"], held["hand"])))
 		var middle := list.to_global(CollectorRound.PAPER_MIDDLE - wrist)
 		if was != middle:   # 機器忙的時候畫面更新一次會跨好幾格，除以跨過的格數
 			if was.is_finite():
