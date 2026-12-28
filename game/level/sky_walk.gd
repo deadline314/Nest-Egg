@@ -9,13 +9,23 @@ const CLOUD := "res://art/environment/backdrop/glass_edge_bank_near.webp"
 const UNDER := "res://art/environment/backdrop/glass_edge_bank_under.webp"
 const SEA := Vector2(512.0, 85.0)
 const DECK := "glass_walk"
-const STEEL := Color("#4d545c")
-const LIT := Color("#d9b48a")
-const DARK := Color("#1b1f25")
-const CABLE := Color("#2a2f36")
-const FLAG := Color("#a4472f")
-const PALE := Color("#c9b79f")
-## 風向袋分幾節。
+## 桅杆的一節、風向袋：跟吊台、橋墩同一批原畫（assets_src/generated/glass_edge）。
+const MAST := "res://art/environment/backdrop/glass_edge_mast.webp"
+const SOCK_ART := "res://art/environment/backdrop/glass_edge_sock.webp"
+## 一節多大；鋼柱的中線離圖的左邊多遠（右邊是梯子）。
+const MAST_SIZE := Vector2(12.6, 41.2)
+const MAST_MIDDLE := 5.9
+const SOCK_SIZE := Vector2(45.5, 11.4)
+## 夕陽照在這些圖上的亮度。
+const SUN := Color(1.16, 1.2, 1.36)
+const PLATE := Color("#5d6a70")
+const INK := Color("#15121a")
+const ROPE := Color("#534542")
+const ROPE_LIT := Color("#c39f86")
+## 絞紋每隔多遠一道；鋼索扣在橋面左端、右端往內多遠（圖上扣環的位置）。
+const STRAND := 1.6
+const HOOKS := Vector2(7.7, 8.7)
+## 風向袋分幾節彎。
 const SOCK := 9
 ## 雲海由遠到近：[比 clouds 高多少, 顏色, 縮放, 每秒飄多少]
 const DECKS: Array = [[-34.0, Color(1.3, 1.5, 1.86), 0.9, 5.0]]
@@ -43,6 +53,10 @@ var _span := Vector2.ZERO
 var _decks: Array[Rect2] = []
 var _cloud: Texture2D
 var _under: Texture2D
+var _mast_art: Texture2D
+var _sock_art: Texture2D
+var _sock_uvs := PackedVector2Array()
+var _sock_faces := PackedInt32Array()
 var _sea: Node2D
 var _front: Node2D
 var _air: Node2D
@@ -105,6 +119,12 @@ func _ready() -> void:
 		push_error("[SkyWalk] %s 沒有 %s，步道只剩桅杆" % [_level.data.id, DECK])
 	_cloud = LitTextures.load_texture(CLOUD)
 	_under = LitTextures.load_texture(UNDER)
+	_mast_art = LitTextures.load_texture(MAST)
+	_sock_art = LitTextures.load_texture(SOCK_ART)
+	for i in SOCK + 1:
+		_sock_uvs.append_array([Vector2(float(i) / SOCK, 0.0), Vector2(float(i) / SOCK, 1.0)])
+		if i < SOCK:
+			_sock_faces.append_array([i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2])
 	_sea = _layer(WorldLayers.BACK_WALL, _draw_sea)
 	_front = _layer(WorldLayers.ABOVE_CHARACTERS, _draw_front)
 	_air = _layer(WorldLayers.ABOVE_CHARACTERS, _draw_air)
@@ -268,16 +288,16 @@ func _draw() -> void:
 	var head := top + 10.0
 	for i in _decks.size():
 		var deck := _decks[i]
-		for x: float in [deck.position.x + 5.0, deck.end.x - 5.0]:
-			_cable(Vector2(_nearest(masts, x) * TILE, head), Vector2(x, deck.position.y + 8.0), 1.8)
+		for x: float in [deck.position.x + HOOKS.x, deck.end.x - HOOKS.y]:
+			_cable(Vector2(_nearest(masts, x) * TILE, head), Vector2(x, deck.position.y - 3.4), 1.3, 1.2)
 		if i + 1 < _decks.size() and i % 2 == 0:   # 橋面缺掉的地方，鋼索也斷了
 			var gap := (deck.end.x + _decks[i + 1].position.x) * 0.5
 			_loose(Vector2(_nearest(masts, gap) * TILE, head), gap)
 	for end: float in [_span.x - 4.0, _span.y + 4.0]:   # 兩頭拉回樓邊的主索
-		_cable(Vector2(_nearest(masts, end) * TILE, top + 4.0), Vector2(end, floor_y), 2.8)
-	_cable(Vector2(float(masts[0]) * TILE, top + 4.0), Vector2(float(masts[-1]) * TILE, top + 4.0), 2.8, 34.0)
+		_cable(Vector2(_nearest(masts, end) * TILE, top + 4.0), Vector2(end, floor_y), 1.9)
+	_cable(Vector2(float(masts[0]) * TILE, top + 4.0), Vector2(float(masts[-1]) * TILE, top + 4.0), 1.9, 34.0)
 	for x: float in masts:
-		_mast(x * TILE, top, floor_y)
+		_tower(x * TILE, top, floor_y)
 
 
 static func _nearest(masts: Array, x: float) -> float:
@@ -293,11 +313,39 @@ func _cable(from: Vector2, to: Vector2, width: float, sag := 5.0) -> void:
 	for i in 13:
 		var t := i / 12.0
 		line.append(from.lerp(to, t) + Vector2(0.0, sin(t * PI) * (sag + sin(_time * 17.0 + from.x + to.x) * absf(wind) * 1.3)))
-	draw_polyline(line, CABLE, width, true)
-	draw_polyline(line, Color(LIT, 0.4), width * 0.35, true)
+	_rope(line, width)
 
 
-## 扯斷的鋼索：從桅杆垂下來，被風帶著擺。
+## 一條鋼索：深色的邊、索身、朝太陽那一側的亮邊，再加一股一股的絞紋。
+func _rope(line: PackedVector2Array, width: float) -> void:
+	var body := width * 0.62
+	draw_polyline(line, INK, width, true)
+	draw_polyline(line, ROPE, body, true)
+	var strands := PackedVector2Array()
+	var sunny := PackedVector2Array()
+	var left_over := 0.0
+	for i in line.size() - 1:
+		var step := line[i + 1] - line[i]
+		var length := step.length()
+		var along := step / maxf(length, 0.01)
+		var side := Vector2(along.y, -along.x)
+		if side.x > 0.0:
+			side = -side
+		sunny.append(line[i] + side * body * 0.3)
+		if i == line.size() - 2:
+			sunny.append(line[i + 1] + side * body * 0.3)
+		var at := left_over
+		while at < length:
+			var middle := line[i] + along * at
+			strands.append(middle + side * body * 0.5 - along * 0.4)
+			strands.append(middle - side * body * 0.5 + along * 0.4)
+			at += STRAND
+		left_over = at - length
+	draw_polyline(sunny, ROPE_LIT, width * 0.22, true)
+	draw_multiline(strands, INK, width * 0.17)
+
+
+## 扯斷的鋼索：從桅杆垂下來，被風帶著擺；斷口的鋼絲散開。
 func _loose(from: Vector2, x: float) -> void:
 	var side := signf(x - from.x)
 	var line := PackedVector2Array()
@@ -307,43 +355,50 @@ func _loose(from: Vector2, x: float) -> void:
 		line.append(at)
 		angle = lerpf(angle, wind * 1.1 + sin(_time * 2.2 + x - i * 0.35) * (0.05 + absf(wind) * 0.12), 0.28)
 		at += Vector2(sin(angle), cos(angle)) * 8.0
-	draw_polyline(line, CABLE, 1.8, true)
+	_rope(line, 1.3)
+	for spread: float in [-0.5, -0.15, 0.3]:
+		draw_line(line[-1], line[-1] + Vector2(sin(angle + spread), cos(angle + spread)) * 5.0, INK, 0.45, true)
 
 
-func _mast(x: float, top: float, floor_y: float) -> void:
-	for part: Array in [[5.0, 3.0, DARK], [4.0, 2.2, STEEL]]:
-		draw_colored_polygon(PackedVector2Array([Vector2(x - part[1], top), Vector2(x + part[1], top), Vector2(x + part[0], floor_y), Vector2(x - part[0], floor_y)]), part[2])
-	draw_line(Vector2(x - 1.6, top + 2.0), Vector2(x - 3.2, floor_y), LIT, 1.0, true)
-	for i in range(1, 5):
-		var y := lerpf(top, floor_y, i / 5.0)
-		draw_line(Vector2(x - 4.4, y), Vector2(x + 4.4, y), DARK, 2.0)
-	draw_circle(Vector2(x, top + 8.0), 5.5, DARK)
-	draw_circle(Vector2(x, top + 8.0), 3.6, STEEL)
-	_flag(Vector2(x, lerpf(top, floor_y, 0.42)))
+## 桅杆：一節一節接上去的鋼柱（圖從接縫到接縫），頂上是鋼索繞過的滑輪。
+func _tower(x: float, top: float, floor_y: float) -> void:
+	var y := floor_y
+	var left := x - MAST_MIDDLE
+	while y > top:
+		var part := minf(1.0, (y - top) / MAST_SIZE.y)
+		var size := _mast_art.get_size()
+		draw_texture_rect_region(_mast_art, Rect2(left, y - MAST_SIZE.y * part, MAST_SIZE.x, MAST_SIZE.y * part),
+				Rect2(0.0, size.y * (1.0 - part), size.x, size.y * part), SUN)
+		y -= MAST_SIZE.y
+	var hub := Vector2(x, top + 8.0)
+	draw_colored_polygon(PackedVector2Array([Vector2(x - 5.4, top + 13.0), Vector2(x - 4.4, top - 1.0), Vector2(x + 4.4, top - 1.0), Vector2(x + 5.4, top + 13.0)]), INK)
+	draw_colored_polygon(PackedVector2Array([Vector2(x - 4.6, top + 12.2), Vector2(x - 3.8, top - 0.2), Vector2(x + 3.8, top - 0.2), Vector2(x + 4.6, top + 12.2)]), PLATE)
+	draw_circle(hub, 6.6, INK)
+	draw_circle(hub, 5.8, PLATE)
+	draw_circle(hub, 4.2, INK)
+	draw_circle(hub, 3.7, PLATE.darkened(0.25))
+	draw_circle(hub, 1.4, ROPE_LIT)
+	draw_arc(hub, 5.3, PI * 0.85, PI * 1.6, 12, ROPE_LIT, 0.7, true)
+	_windsock(Vector2(x, lerpf(top, floor_y, 0.42)))
 
 
-## 風向袋，掛在看得到的高度：沒風時垂著，風來之前先鼓起來。
-func _flag(at: Vector2) -> void:
+## 風向袋，掛在看得到的高度：沒風時垂著，風來之前先鼓起來。整張圖順著風彎，從吊環開始。
+func _windsock(at: Vector2) -> void:
+	var ring := at + Vector2(12.0, 0.0)
+	for bar: Array in [[at + Vector2(3.5, 0.0), ring], [at + Vector2(3.5, 6.0), ring + Vector2(-1.0, 0.6)]]:
+		draw_line(bar[0], bar[1], INK, 1.3, true)
+		draw_line(bar[0], bar[1], PLATE, 0.7, true)
 	var way := 1.0 if wind >= 0.0 else -1.0
-	var lift := smoothstep(0.05, 0.85, absf(wind))
-	var upper := PackedVector2Array()
-	var lower := PackedVector2Array()
-	var point := at + Vector2(9.0 * way, 0.0)
-	draw_line(at, point + Vector2(0.0, -5.0), DARK, 1.6, true)
+	var lift := smoothstep(0.0, 0.85, absf(wind))
+	var points := PackedVector2Array()
+	var middle := ring
 	for i in SOCK + 1:
 		var t := float(i) / SOCK
-		var angle := lerpf(1.35, 0.04, lift) + sin(_time * lerpf(1.6, 12.0, lift) - i * 0.8) * lerpf(0.05, 0.3, lift) * t
-		var along := Vector2(cos(angle) * way, sin(angle))
-		var across := Vector2(-along.y, along.x) * lerpf(lerpf(3.4, 5.4, lift), 2.4, t)
-		upper.append(point - across * way)
-		lower.append(point + across * way)
-		point += along * 5.0
-	for i in SOCK:
-		var band := FLAG if i / 2 % 2 == 0 else PALE
-		var middle := upper[i].lerp(lower[i], 0.45)
-		var next := upper[i + 1].lerp(lower[i + 1], 0.45)
-		draw_colored_polygon(PackedVector2Array([upper[i], upper[i + 1], next, middle]), band.lightened(0.16))
-		draw_colored_polygon(PackedVector2Array([middle, next, lower[i + 1], lower[i]]), band.darkened(0.22))
-	draw_line(upper[0], lower[0], DARK, 1.6, true)
-	draw_polyline(upper, DARK, 0.7, true)
-	draw_polyline(lower, DARK, 0.7, true)
+		var angle := sqrt(lift) * 1.53 * way + sin(_time * lerpf(1.6, 12.0, lift) - i * 0.8) * lerpf(0.05, 0.3, lift) * t
+		var along := Vector2(sin(angle), cos(angle))
+		var across := Vector2(along.y, -along.x) * way * SOCK_SIZE.y * 0.5 * lerpf(0.82, 1.0, lift)
+		points.append(middle + across)
+		points.append(middle - across)
+		middle += along * SOCK_SIZE.x / SOCK
+	RenderingServer.canvas_item_add_triangle_array(get_canvas_item(), _sock_faces, points, PackedColorArray([SUN]), _sock_uvs,
+			PackedInt32Array(), PackedFloat32Array(), _sock_art.get_rid())

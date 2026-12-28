@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnvironmentTheme" load_steps=25 format=3]
+[gd_resource type="Resource" script_class="EnvironmentTheme" load_steps=23 format=3]
 
 [ext_resource type="Script" path="res://data/scripts/environment_theme.gd" id="1_environment_theme"]
 [ext_resource type="Script" path="res://data/scripts/env_zone.gd" id="2_env_zone"]
@@ -72,41 +72,17 @@ tint = Color(1.02, 1.12, 1.3, 1)
 
 [sub_resource type="Resource" id="Resource_7"]
 script = ExtResource("3_backdrop_layer")
-texture = "res://art/environment/backdrop/glass_edge_tower_mast.webp"
-haze = 0.0
-landmark = true
-landmark_x = 250.0
-bottom_y = 232.0
-scroll_scale = 0.05
-texture_scale = 8
-source_width = 180
-tint = Color(1.2, 1.16, 1.2, 1)
-
-[sub_resource type="Resource" id="Resource_8"]
-script = ExtResource("3_backdrop_layer")
-texture = "res://art/environment/backdrop/glass_edge_tower_lean.webp"
-haze = 0.0
-landmark = true
-landmark_x = 150.0
-bottom_y = 238.0
-scroll_scale = 0.09
-texture_scale = 6
-source_width = 276
-tint = Color(1.1, 1.14, 1.26, 1)
-
-[sub_resource type="Resource" id="Resource_9"]
-script = ExtResource("3_backdrop_layer")
-texture = "res://art/environment/backdrop/glass_edge_tower_twin.webp"
+texture = "res://art/environment/backdrop/glass_edge_tower_pair.webp"
 haze = 0.0
 landmark = true
 landmark_x = 372.0
-bottom_y = 240.0
+bottom_y = 214.0
 scroll_scale = 0.12
-texture_scale = 5
-source_width = 240
-tint = Color(1.05, 1.14, 1.34, 1)
+texture_scale = 6
+source_width = 330
+tint = Color(1, 1, 1, 1)
 
-[sub_resource type="Resource" id="Resource_10"]
+[sub_resource type="Resource" id="Resource_8"]
 script = ExtResource("3_backdrop_layer")
 texture = "res://art/environment/backdrop/glass_edge_bank_mid.webp"
 haze = 0.0
@@ -117,31 +93,31 @@ source_width = 2560
 drift = 0.8
 tint = Color(1.06, 1.14, 1.3, 1)
 
-[sub_resource type="Resource" id="Resource_11"]
+[sub_resource type="Resource" id="Resource_9"]
 script = ExtResource("3_backdrop_layer")
-texture = "res://art/environment/backdrop/glass_edge_tower_cooling.webp"
+texture = "res://art/environment/backdrop/glass_edge_tower_torn.webp"
 haze = 0.0
 landmark = true
-landmark_x = 540.0
-bottom_y = 252.0
+landmark_x = 548.0
+bottom_y = 246.0
 scroll_scale = 0.2
-texture_scale = 4
-source_width = 224
-tint = Color(1.02, 1.12, 1.34, 1)
+texture_scale = 6
+source_width = 283
+tint = Color(1, 1, 1, 1)
 
-[sub_resource type="Resource" id="Resource_12"]
+[sub_resource type="Resource" id="Resource_10"]
 script = ExtResource("3_backdrop_layer")
-texture = "res://art/environment/backdrop/glass_edge_tower_slender.webp"
+texture = "res://art/environment/backdrop/glass_edge_tower_slab.webp"
 haze = 0.0
 landmark = true
-landmark_x = 262.0
-bottom_y = 262.0
+landmark_x = 285.0
+bottom_y = 266.0
 scroll_scale = 0.24
-texture_scale = 4
-source_width = 284
-tint = Color(1.0, 1.12, 1.34, 1)
+texture_scale = 4.4
+source_width = 202
+tint = Color(1, 1, 1, 1)
 
-[sub_resource type="Resource" id="Resource_13"]
+[sub_resource type="Resource" id="Resource_11"]
 script = ExtResource("3_backdrop_layer")
 texture = "res://art/environment/backdrop/glass_edge_bank_near.webp"
 haze = 0.0
@@ -155,7 +131,7 @@ tint = Color(1.02, 1.14, 1.36, 1)
 [resource]
 script = ExtResource("1_environment_theme")
 zones = Array[ExtResource("2_env_zone")]([SubResource("Resource_0")])
-backdrop = Array[ExtResource("3_backdrop_layer")]([SubResource("Resource_7"), SubResource("Resource_8"), SubResource("Resource_9"), SubResource("Resource_10"), SubResource("Resource_11"), SubResource("Resource_12"), SubResource("Resource_13")])
+backdrop = Array[ExtResource("3_backdrop_layer")]([SubResource("Resource_7"), SubResource("Resource_8"), SubResource("Resource_9"), SubResource("Resource_10"), SubResource("Resource_11")])
 sky = SubResource("Resource_6")
 extra_prop_dirs = PackedStringArray("res://data/environment/scene_props/sunlit_district", "res://data/environment/scene_props/clearwater", "res://data/environment/scene_props/anchor_phone_booth")
 buildings = Array[ExtResource("7_facade_building")]([SubResource("Resource_1"), SubResource("Resource_2"), SubResource("Resource_3"), SubResource("Resource_4"), SubResource("Resource_5")])

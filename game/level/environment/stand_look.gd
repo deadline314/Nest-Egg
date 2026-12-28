@@ -31,7 +31,7 @@ class Stand:
 	var step: float      ## 斜著放時一階多寬；0＝沒有踏板
 	var beam: bool       ## 吊東西的鐵樑：不能踩，底下的鐵鍊掛在它上面
 	var wall: bool       ## 固定在牆上，牆上有它的影子
-	var lit_edge: bool   ## 自己會亮（玻璃橋面）：邊緣不用等燈照
+	var daylight: float  ## 站在天光裡（玻璃橋面、橋墩）：圖畫亮幾倍，亮邊畫在圖上；0＝照這裡的燈
 	var floors: PackedFloat32Array   ## 每一欄的地面（世界 y）
 
 static var _kinds: Dictionary = {}
@@ -83,7 +83,7 @@ static func resolve(raw: Array, layout: LevelLayout, level_id: StringName) -> Ar
 		stand.step = float(kind.get("steps", 0.0))
 		stand.solid = layout.cell(int(entry["x0"]), int(entry["y"])) == LevelBuilder.SOLID
 		stand.beam = kind.get("hold") == "beam"
-		stand.lit_edge = bool(kind.get("lit_edge", false))
+		stand.daylight = float(kind.get("daylight", 0.0))
 		stand.wall = stand.beam or kind.get("hold") == "wall"
 		stand.rect = Rect2(int(entry["x0"]) * tile, int(entry["y"]) * tile, (int(entry["x1"]) - int(entry["x0"]) + 1) * tile, float(kind["height"]))
 		for column: Variant in entry.get("posts", []):
@@ -142,7 +142,7 @@ static func draw(canvas: CanvasItem, stand: Stand, area: Rect2, texture_for: Cal
 		_foot(canvas, texture, stand, area)
 	if stand.wall:
 		_span(canvas, texture, stand, area, SHADOW_OFFSET, SHADOW)
-	_span(canvas, texture, stand, area, Vector2.ZERO, Color.WHITE)
+	_span(canvas, texture, stand, area, Vector2.ZERO, Color.WHITE if stand.daylight <= 0.0 else Color(stand.daylight, stand.daylight, stand.daylight))
 	if stand.fall != 0.0 and stand.step > 0.0:
 		_slice(canvas, texture, stand, RAIL_POST.x, stand.rect.end.x - RAIL_POST.y, RAIL_POST.y, area, Vector2.ZERO, Color.WHITE)   # 扶手收尾的那根立柱
 		_steps(canvas, texture, stand, area)

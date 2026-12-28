@@ -107,8 +107,8 @@ func build(layout: LevelLayout, theme: EnvironmentTheme = null, regions: Array[D
 		face.build(self, _solid_rects, Rect2(Vector2.ZERO, layout.pixel_size()), _tile)
 	# 亮邊自成一層：地面的自發光；站得上去的東西照著燈亮（BG-166）。
 	for glowing: bool in [true, false]:
-		var solids: Array[Rect2] = every_solid.filter(func(rect: Rect2) -> bool: return _is_ground(rect) == glowing)
-		var platforms: Array[Rect2] = _platform_rects.filter(func(rect: Rect2) -> bool: return _glows_itself(rect) == glowing)
+		var solids: Array[Rect2] = every_solid.filter(func(rect: Rect2) -> bool: return _is_ground(rect) == glowing and not _in_daylight(rect))
+		var platforms: Array[Rect2] = _platform_rects.filter(func(rect: Rect2) -> bool: return not glowing and not _in_daylight(rect))
 		var edges := TerrainEdges.new()
 		edges.name = "Edges" if glowing else "StandEdges"
 		edges.emissive = glowing
@@ -137,9 +137,9 @@ func _is_ground(rect: Rect2) -> bool:
 	return rect.end.y >= _layout.pixel_size().y - 0.5
 
 
-## 這段平台本身就是會亮的東西（stands.json 的 lit_edge：玻璃橋面），邊緣維持自己發光。
-func _glows_itself(rect: Rect2) -> bool:
-	return _stands.any(func(stand: StandLook.Stand) -> bool: return stand.lit_edge and is_equal_approx(stand.rect.position.y, rect.position.y) \
+## 站在天光裡的東西（stands.json 的 daylight：玻璃橋面、橋墩），圖上自己有亮邊，不另外描。
+func _in_daylight(rect: Rect2) -> bool:
+	return _stands.any(func(stand: StandLook.Stand) -> bool: return stand.daylight > 0.0 and is_equal_approx(stand.rect.position.y, rect.position.y) \
 			and stand.rect.position.x < rect.end.x and stand.rect.end.x > rect.position.x)
 
 

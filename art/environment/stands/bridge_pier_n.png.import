@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://6kf0w4su3nhg"
-path="res://.godot/imported/glass_edge_tower_twin.webp-c837d6e022c01061827db7e53998ae25.ctex"
+uid="uid://djf1v7r7ssuy6"
+path="res://.godot/imported/bridge_pier_n.png-1a475c8689ccf867acfb6c9e9b3b0eb0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/environment/backdrop/glass_edge_tower_twin.webp"
-dest_files=["res://.godot/imported/glass_edge_tower_twin.webp-c837d6e022c01061827db7e53998ae25.ctex"]
+source_file="res://art/environment/stands/bridge_pier_n.png"
+dest_files=["res://.godot/imported/bridge_pier_n.png-1a475c8689ccf867acfb6c9e9b3b0eb0.ctex"]
 
 [params]
 
@@ -36,5 +36,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=221
+process/size_limit=0
 detect_3d/compress_to=1

@@ -1,0 +1,26 @@
+{
+ "_doc": "玻璃邊緣的吊台、桅杆、橋墩、風向袋（NE-708）：本機 Qwen Image 2.1，種子 7。畫風用 qwen_props.json 的 dark，亮邊改成左上來的暖色夕陽、拿掉青色和洋紅的點綴。",
+ "seed": 7,
+ "pictures": {
+  "deck": {
+   "width": 1536,
+   "height": 512,
+   "prompt": "A single broken glass walkway panel seen exactly from the side, a long horizontal slab: a thick slab of greenish laminated safety glass whose polished cut edge shows three stacked layers, a few long cracks and one chipped corner, held from below in a heavy weathered steel channel frame with a row of round bolt heads, two short cross beams showing their square ends underneath, the torn end of the frame bent and jagged at the right, near each end a thick steel lifting eye with a bow shackle standing on top of the frame, the flat top of the glass is one straight clean bright line, proportions about four wide to one tall, blank surfaces, plain unmarked metal, no letters, no numbers"
+  },
+  "pylon": {
+   "width": 512,
+   "height": 1536,
+   "prompt": "A straight vertical piece of a tall steel bridge pylon seen exactly from the front, cut off flat at the top and at the bottom: a narrow riveted box column of weathered blue grey steel plates, bolted flange joints with round bolt heads every so often, a thin maintenance ladder running up its right side, a cable clamp, a few rust streaks under the joints, peeling pale paint, constant width from top to bottom, proportions about one wide to seven tall, blank surfaces, plain unmarked metal, no letters, no numbers"
+  },
+  "pier": {
+   "width": 1536,
+   "height": 1024,
+   "prompt": "The top of a massive bridge pier seen exactly from the front, wide and blocky: along the top a walkway edge of thick greenish glass floor panels set in a heavy bolted steel frame with a straight clean bright top line, below it a deep weathered steel girder with rivets and stiffener plates, below that a broad pale concrete block with chipped corners, long cracks, water stains and a few bent rusty reinforcing bars, one drain pipe on the left, torn steel brackets sticking out on both sides where a bridge was ripped away, proportions about three wide to two tall, blank surfaces, plain unmarked metal, no letters, no numbers"
+  },
+  "sock": {
+   "width": 1536,
+   "height": 512,
+   "prompt": "A single airport windsock flying perfectly horizontal, wide open mouth at the left and narrow open tail at the right: worn fabric with broad faded red and dirty cream bands, visible stitched seams, soft folds, a small tear near the tail, the mouth held open by a round steel hoop with three short bridle cords meeting at a small swivel at the far left, proportions about five wide to one tall, blank surfaces, plain unmarked metal, no letters, no numbers"
+  }
+ }
+}

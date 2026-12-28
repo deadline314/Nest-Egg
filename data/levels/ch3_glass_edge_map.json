@@ -89,6 +89,8 @@
     {"id": "sunlit_district__street_clock", "x": 101, "dx": 4, "ground": true}
   ],
   "stands": [
+    {"x0": 56, "x1": 61, "y": 20, "kind": "bridge_pier", "why": "大橋斷了以後剩下的橋墩，桅杆立在上面"},
+    {"x0": 77, "x1": 82, "y": 20, "kind": "bridge_pier", "why": "大橋斷了以後剩下的橋墩，桅杆立在上面"},
     {"x0": 43, "x1": 46, "y": 20, "kind": "glass_walk", "why": "吊在桅杆上的玻璃橋面，中間斷了幾片"},
     {"x0": 50, "x1": 52, "y": 20, "kind": "glass_walk", "why": "吊在桅杆上的玻璃橋面，中間斷了幾片"},
     {"x0": 65, "x1": 67, "y": 19, "kind": "glass_walk", "why": "吊在桅杆上的玻璃橋面，中間斷了幾片"},

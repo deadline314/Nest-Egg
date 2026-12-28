@@ -183,33 +183,44 @@ def roof_edge(size: tuple[int, int]) -> Image.Image:
     return cut(keyed("balcony"), (60, DECK, 60 + size[0] / PX * 9, DECK + 66), size[0] / PX, size[1] / PX)
 
 
-def glass_walk(size: tuple[int, int]) -> Image.Image:
-    """吊掛步道的一片玻璃橋面（NE-708）：兩端是扯斷的鋼樑和裂開的玻璃，中間是厚玻璃配橫樑；最上面一條受光的亮邊看得出能踩。"""
-    sheet = Image.new("RGBA", size)
-    draw = ImageDraw.Draw(sheet)
-    w, h = size[0] / PX, size[1] / PX
-    glass, glass_deep, edge, steel, steel_lit = (126, 168, 178, 150), (58, 92, 106, 176), (255, 226, 186, 255), (64, 70, 78, 255), (150, 146, 140, 255)
+GLASS_EDGE = ROOT / "assets_src/generated/glass_edge"   # 吊台和橋墩的原畫，跟玻璃邊緣的桅杆、風向袋同一批
 
-    def poly(points, fill, line=0.5):
-        points = [(x * PX, y * PX) for x, y in points]
-        draw.polygon(points, fill=fill)
-        if line:
-            draw.line(points + points[:1], fill=INK + (255,), width=round(line * PX), joint="curve")
 
-    left, right = 2.6, w - 2.8
-    poly([(left + 1.2, 2), (right - 0.4, 2), (right + 1.0, 4.4), (right - 0.8, 6.6), (left - 0.6, 6.6), (left - 1.6, 4.8)], glass)
-    poly([(left - 0.6, 5.0), (right - 0.2, 5.0), (right - 0.8, 6.6), (left - 0.6, 6.6)], glass_deep, 0)
-    for x in np.arange(6.0, w - 4.0, 12.0):   # 玻璃裡斜斜的反光
-        poly([(x, 2.6), (x + 3.0, 2.6), (x + 1.2, 6.2), (x - 1.8, 6.2)], (226, 232, 226, 70), 0)
-    poly([(left - 2.4, 7.0), (right + 2.8, 7.0), (right + 1.4, 8.6), (right + 2.2, 10.4), (left - 1.4, 10.4), (left - 2.8, 9.0)], steel)
-    poly([(left - 1.6, 7.3), (right + 1.8, 7.3), (right + 1.4, 8.2), (left - 1.9, 8.2)], steel_lit, 0)
-    for x in np.arange(left + 2.0, right, 12.0):
-        poly([(x, 6.2), (x + 2.0, 6.2), (x + 2.0, 11.4), (x, 11.4)], steel, 0.4)
-    draw.line([((left + 1.2) * PX, 2 * PX), ((right - 0.4) * PX, 2 * PX)], fill=edge, width=round(1.1 * PX))
-    for x, way in ((left + 0.4, 1), (right - 0.2, -1)):   # 裂口的紋路
-        draw.line([(x * PX, 4.2 * PX), ((x + way * 3.0) * PX, 3.2 * PX), ((x + way * 4.2) * PX, 5.2 * PX)], fill=(236, 240, 236, 190), width=3)
-        draw.line([((x + way * 3.0) * PX, 3.2 * PX), ((x + way * 6.4) * PX, 2.6 * PX)], fill=(236, 240, 236, 150), width=3)
+def glass_edge(name: str, rust: float = 1.0) -> Image.Image:
+    """原畫：邊緣收乾淨，鐵的部分照夕陽調暖；rust＝鐵原本的顏色留幾成。"""
+    pixels = np.asarray(Image.open(GLASS_EDGE / f"{name}.webp").convert("RGBA")).astype(np.float32) / 255
+    colour, grey = pixels[..., :3], pixels[..., :3].mean(axis=2, keepdims=True)
+    steel = pixels[..., :1] > pixels[..., 2:3] * 1.5
+    colour = np.where(steel, colour * rust + grey * np.float32((1.06, 0.97, 0.90)) * (1 - rust), colour)
+    alpha = np.clip((pixels[..., 3:] - 0.35) / 0.55, 0, 1)
+    return Image.fromarray((np.concatenate([np.clip(colour, 0, 1), alpha], axis=2) * 255 + 0.5).astype(np.uint8), "RGBA")
+
+
+def sunlit_top(sheet: Image.Image, y: float, left: float, right: float) -> Image.Image:
+    """踩的那條線：一條乾淨的亮邊，吊台和橋墩一樣粗。"""
+    ImageDraw.Draw(sheet).rectangle([left * PX, y * PX, right * PX, (y + 0.45) * PX], fill=(255, 238, 206, 255))
     return sheet
+
+
+def glass_walk(size: tuple[int, int]) -> Image.Image:
+    """吊掛步道的一片玻璃橋面（NE-708）：左端、中間兩顆螺栓、斷掉的右端；玻璃比原畫厚一點，扣環留在上面。"""
+    raw, sheet, x = glass_edge("deck", 0.45), Image.new("RGBA", size), 0
+    for left, right, width in ((133, 598, 23), (598, 909, 16), (909, 1428, 25)):
+        for y0, y1, y, high in ((101, 203, 0, 5), (203, 233, 5, 2.6), (233, 384, 7.6, 7.4)):
+            sheet.paste(cut(raw, (left, y0, right, y1), width, high), (x * PX, round(y * PX)))
+        x += width
+    return sunlit_top(sheet, 5, 0.3, 63.2)
+
+
+def bridge_pier(size: tuple[int, int]) -> Image.Image:
+    """斷橋的橋墩（NE-708）：玻璃地板、鋼架、水泥墩，水泥往下接到雲裡。"""
+    raw = glass_edge("pier")
+    top, joint, foot = 68, 580, 930   # 踩的那條線、水泥牆面開始的地方、原畫的底
+    high = (joint - top) * 96 / 1130
+    sheet = Image.new("RGBA", size)
+    sheet.paste(cut(raw, (208, top, 1338, joint), 96, high), (0, 0))
+    sheet.paste(cut(raw, (208, joint, 1338, foot), 96, size[1] / PX - high), (0, round(high * PX)))
+    return sunlit_top(sheet, 0, 1.8, 94.2)
 
 
 def prop(name: str) -> Image.Image:
@@ -398,7 +409,7 @@ CUTTERS = {"gallery": gallery, "boiler_tank": whole("boiler_tank", (67, 158, 124
            "cable_tray": cable_tray, "cable_tray_fallen": cable_tray_fallen, "burst_pipe": burst_pipe, "fallen_roof": fallen_roof,
            "cable_reel": lambda size: worn(cut(prop("broadcast_outside__cable_reel"), (-14, 0, 270, 240), size[0] / PX, size[1] / PX)),
            "generator": lambda size: worn(cut(prop("broadcast_roof__generator_unit"), (0, 0, 451, 360), size[0] / PX, size[1] / PX)),
-           "glass_walk": glass_walk, "steel_stair": stair_tile(32), "steel_landing": stair_tile(16), "roof_edge": roof_edge, "freezer": freezer, "rice_sacks": rice_sacks, "bike_shed": bike_shed, "wood_floor": wood_floor, "hoist_beam": hoist_beam, "range_hood": range_hood,
+           "glass_walk": glass_walk, "bridge_pier": bridge_pier, "steel_stair": stair_tile(32), "steel_landing": stair_tile(16), "roof_edge": roof_edge, "freezer": freezer, "rice_sacks": rice_sacks, "bike_shed": bike_shed, "wood_floor": wood_floor, "hoist_beam": hoist_beam, "range_hood": range_hood,
            "ac_two": whole("ac_two", (88, 90, 688, 1026)), "door_canopy": whole("door_canopy", (52, 123, 1295, 483)),
            "switch_box": whole("switch_box", (136, 169, 824, 974)), "retaining_wall": whole("retaining_wall", (12, 415, 890, 817)),
            "balcony": balcony, "escape": escape, "tarp": tarp, "pipe_rack": pipe_rack,

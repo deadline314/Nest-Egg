@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dtiw2whvs8gyc"
-path="res://.godot/imported/glass_edge_tower_slender.webp-ed247a859f44094268a986aa1ec7b904.ctex"
+uid="uid://c1tehkqxqxtin"
+path="res://.godot/imported/glass_edge_tower_slab.webp-ffe149a04e4b7a85d7fbd8346447163c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/environment/backdrop/glass_edge_tower_slender.webp"
-dest_files=["res://.godot/imported/glass_edge_tower_slender.webp-ed247a859f44094268a986aa1ec7b904.ctex"]
+source_file="res://art/environment/backdrop/glass_edge_tower_slab.webp"
+dest_files=["res://.godot/imported/glass_edge_tower_slab.webp-ffe149a04e4b7a85d7fbd8346447163c.ctex"]
 
 [params]
 
@@ -36,5 +36,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=380
+process/size_limit=257
 detect_3d/compress_to=1
