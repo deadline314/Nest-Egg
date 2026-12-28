@@ -38,15 +38,22 @@ const WRAP_TIME := 0.7  ## 手從她背後搭上去要多久
 const ROUND_BACK := Vector2(-15.0, -31.0)  ## 近側的手先從她背後繞到這裡，再搭上去
 ## 她的手和他托著的手離她多遠：前面是轉身前（手臂伸在前面，手肘不往背後翹），後面是一起走的時候。高度從兩人的地面中間算。
 const HER_HANDS: Array[Vector2] = [Vector2(-13.0, -30.0), Vector2(8.5, -30.0)]
-const HIS_PALM: Array[Vector2] = [Vector2(-12.5, -29.6), Vector2(0.0, -32.3)]
+const HIS_PALM: Array[Vector2] = [Vector2(-12.5, -29.6), Vector2(0.3, -32.7)]
 const NEAR_ARM: PackedStringArray = ["arm_front_lower", "hand_front"]
 ## 她駝著背、看著地上；他低頭看她（背、頭彎多少，弧度）。
 const STOOPED := Vector2(0.34, 0.3)
 const LOOKS_AT_HER := Vector2(0.14, 0.26)
 ## 台階：往下幾階、每一階她踩穩以後停多久、他晚多久才踩。
 const TREADS := 4
-const TREAD_REST := 0.45
-const TREAD_LATE := 0.22
+const TREAD_REST := 0.12
+const STEP_AT := {false: [0.0, 0.92], true: [0.32, 0.66]}  ## 每一階裡什麼時候抬腳（前腳、後腳）：她是 true，他是 false
+const STEP_TIME := 0.42
+const STEP_LIFT := 2.6
+const STEP_DB := -20.0
+const HIS_FOOT := -1.0  ## 前腳的腳踝離階緣多遠
+const HER_FOOT := 2.0
+const FEET_APART := 1.8
+const KEEPS_BACK := 5.0  ## 他的腳先踩下去，身體還留在她後面這麼多，臉才不會疊在她臉上
 ## 他面對她伸手：掌心離自己多遠、多高。
 const OFFER := Vector2(19.0, -28.0)
 const OFFER_STAND := Vector2(14.0, -32.0)
@@ -81,6 +88,10 @@ var _started := false
 var _across := 1.0  ## 他托著她的手從她原本面向的那一側（0）換到門那一側（1）
 var _lowered := 0.0
 var _holds := {}  ## 正扶著、牽著的手：「人:手」→ 每一格去哪裡
+var _feet := {}  ## 下台階的人兩隻腳踩在哪裡（世界座標），_feet_from 是這一階開始時的位置
+var _feet_from := {}
+var _feet_lead := {}
+var _feet_middle := {}  ## 身體比兩腳中間往前多少
 var _sill := {}  ## 每個人現在踩高了多少
 var _entering: Array[NpcActor] = []  ## 正要進門（或剛要出門）的人
 var _walled: Array[NpcActor] = []  ## 正被牆擋著的人
@@ -236,7 +247,7 @@ func _process(delta: float) -> void:
 	for npc in _walled:
 		_clip(npc)
 	for npc: NpcActor in [mother, carer]:
-		if npc != null and (npc.is_strolling() or _sill.has(npc)):
+		if npc != null and not _feet.has(npc) and (npc.is_strolling() or _sill.has(npc)):   # 下台階時照腳踩的那一階
 			npc.global_position.y = _floor_at(npc.global_position.x) - _over_sill(npc, delta)
 
 
@@ -536,22 +547,62 @@ func _walk_together(x: float, to_door := false) -> Callable:
 		return not mother.is_strolling() and not carer.is_strolling()
 
 
-## 一階一階下：她先踩，他晚一點才跟上，兩人都站穩了才踩下一階。
+## 一階一階下：他先踩下去，扶著她兩隻腳都踩到那一階，他的後腳再跟。最後一步踩到屋頂。
 func _down_the_stairs(stairs: Vector2) -> Array[Callable]:
-	var steps: Array[Callable] = []
-	var tread := (stairs.y - stairs.x) / TREADS
+	var steps: Array[Callable] = [_do(_find_feet)]
 	for i in TREADS + 1:
-		var x := stairs.x + tread * (i + 0.5)
-		steps.append(func() -> bool:
-			if _time <= 0.02:
-				mother.stroll_to(x, SLOW_WALK)
-			if _time < TREAD_LATE:
-				return false
-			if carer.global_position.x < x - BEHIND - 0.5 and not carer.is_strolling():
-				carer.stroll_to(x - BEHIND, SLOW_WALK)
-			return not mother.is_strolling() and not carer.is_strolling())
+		steps.append(_step_down.bind(stairs, i))
 		steps.append(_wait(TREAD_REST))
+	steps.append(_do(_free_feet))
 	return steps
+
+
+func _find_feet() -> void:
+	for npc: NpcActor in [carer, mother]:
+		var feet := PackedVector2Array()
+		for bone: StringName in [&"foot_front", &"foot_back"]:
+			feet.append(Vector2(npc.joint(bone).x, npc.global_position.y))
+		_feet[npc] = feet
+		_feet_middle[npc] = npc.global_position.x - (feet[0].x + feet[1].x) * 0.5
+
+
+func _step_down(stairs: Vector2, tread: int) -> bool:
+	var wide := (stairs.y - stairs.x) / TREADS
+	var top := _floor_at(stairs.x)
+	var tall := (_floor_at(stairs.y) - top) / TREADS
+	var landing := Vector2(stairs.x + wide * tread, top + tall * minf(tread + 0.5, TREADS))
+	var done := true
+	for npc: NpcActor in [mother, carer]:
+		var feet: PackedVector2Array = _feet[npc]
+		if _time <= 0.02:
+			_feet_from[npc] = feet.duplicate()
+			_feet_lead[npc] = 0 if feet[0].x > feet[1].x else 1
+		var lead: int = _feet_lead[npc]
+		var from: PackedVector2Array = _feet_from[npc]
+		var shown := PackedVector2Array([Vector2.ZERO, Vector2.ZERO])
+		for i in 2:
+			var trails := i != lead
+			var u := clampf((_time - STEP_AT[npc == mother][int(trails)]) / STEP_TIME, 0.0, 1.0)
+			var to := landing + Vector2((HER_FOOT if npc == mother else HIS_FOOT) - (FEET_APART if trails else 0.0), 0.0)
+			var landed := feet[i] == to
+			# 先抬起來、往前過了階緣才往下踩
+			feet[i] = Vector2(lerpf(from[i].x, to.x, smoothstep(0.05, 0.75, u)), lerpf(from[i].y, to.y, smoothstep(0.35, 1.0, u))) if u < 1.0 else to
+			shown[i] = feet[i] - Vector2(0.0, STEP_LIFT * pow(sin(PI * u), 2.0))
+			if u >= 1.0 and not landed:
+				Sfx.play(&"step_metal", STEP_DB, 0.08)
+			done = done and u >= 1.0
+		_feet[npc] = feet
+		npc.global_position = (feet[0] + feet[1]) * 0.5 + Vector2(_feet_middle[npc], 0.0)
+		if npc == carer:
+			npc.global_position.x = minf(npc.global_position.x, mother.global_position.x - KEEPS_BACK)
+		npc.plant_feet(shown)
+	return done
+
+
+func _free_feet() -> void:
+	for npc: NpcActor in [carer, mother]:
+		npc.plant_feet()
+	_feet.clear()
 
 
 ## 讓一隻手跟著 at 算出來的點（世界座標）；還搆不到時先伸著等。

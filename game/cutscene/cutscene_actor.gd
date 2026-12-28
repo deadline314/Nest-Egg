@@ -218,6 +218,13 @@ func set_in_step(other: CutsceneActor) -> void:
 	_input.in_step_with = other.rig.animator as NpcAnimator if other != null and other.rig != null else null
 
 
+## 兩隻腳各踩在哪裡（前腳、後腳的世界座標）；空的＝照姿勢資料站。
+func set_foot_marks(marks: PackedVector2Array) -> void:
+	_input.foot_marks.clear()
+	for mark in marks:
+		_input.foot_marks.append((mark - global_position) * Vector2(_shown_facing, 1.0))
+
+
 func set_loop(loop_name: StringName, scale := 1.0) -> void:
 	_input.npc_loop = loop_name
 	_input.npc_loop_scale = scale

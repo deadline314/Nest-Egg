@@ -451,6 +451,12 @@ func walk_in_step(other: NpcActor) -> void:
 		_actor.set_in_step(other._actor)
 
 
+## 站著時兩隻腳各踩在哪裡（前腳、後腳的世界座標）；空的＝照姿勢資料站。
+func plant_feet(marks := PackedVector2Array()) -> void:
+	if _actor != null:
+		_actor.set_foot_marks(marks)
+
+
 func is_turning() -> bool:
 	return _actor != null and _actor.turning()
 

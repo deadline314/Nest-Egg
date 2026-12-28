@@ -159,6 +159,8 @@ var npc_close := false
 ## 彎著背、低著頭（弧度，正＝往前往下），站著與走路都加上去；走路時跟誰的步子（扶著人走，左右腳錯開）。
 var npc_bow := Vector2.ZERO
 var in_step_with: NpcAnimator = null
+## 站著時兩隻腳各踩在哪裡（前腳、後腳，相對身體、面向前方，世界像素）：一階一階下樓時由演出指定；空的＝照姿勢資料站。
+var foot_marks := PackedVector2Array()
 
 ## 後手離開槍的前握把多遠（沿著槍的方向，像素）：換上重彈時伸去槍機再回來（NE-593）。
 var support_hand := Vector2.ZERO

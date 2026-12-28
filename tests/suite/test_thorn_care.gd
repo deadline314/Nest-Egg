@@ -44,11 +44,14 @@ func _test_cut() -> void:
 	var stairs: Array = care._spec["stairs"]
 	var took := INF  # 她離開椅子那一刻，她的手離他的掌心多遠
 	var behind := Vector2(INF, -INF)  # 扶著走時他在她後面多遠
+	var beside := INF
 	var arm := 0.0  # 扶著走時他近側的手離她近側的上臂多遠
 	var far_hands := 0.0  # 他遠側的手離她遠側的前臂多遠
 	var layered := true  # 他整個人在她後面，只有近側的前臂和手在她前面
-	var steps := 0  # 下台階時她先走、他才起步的次數
-	var moving := true
+	var steps := 0  # 下台階時他先踩到低一階的次數
+	var lower := false
+	var off_tread := 0.0  # 兩個人的腳都踩穩時，離踏面多遠
+	var sole := {}  # 每個人站在平地上時，腳踝離地多高
 	var together := false  # 兩個人一起進門
 	var sat_again := false
 	var clear := false  # 她走進去時門板已經完全收到旁邊
@@ -61,17 +64,27 @@ func _test_cut() -> void:
 		if her._actor.pose != &"sit" and took == INF:
 			took = her.palm(&"front").distance_to(him.palm(&"front"))
 		sat_again = sat_again or took != INF and her._actor.pose == &"sit"
-		if not her.is_strolling():
+		var on_stairs := not care._feet.is_empty()
+		if on_stairs:
+			steps += 1 if him.global_position.y > her.global_position.y + 0.5 and not lower else 0
+			lower = him.global_position.y > her.global_position.y + 0.5
+			for npc: NpcActor in [her, him]:
+				var marks: PackedVector2Array = care._feet[npc]
+				if is_equal_approx(marks[0].y, marks[1].y):
+					sole.get_or_add(npc, marks[0].y - npc.joint(&"foot_front").y)
+				if steps == ThornCare.TREADS + 1 and is_equal_approx(marks[0].y, 320.0) and is_equal_approx(marks[1].y, 320.0):
+					off_tread = maxf(off_tread, absf(marks[0].y - npc.joint(&"foot_front").y - float(sole[npc])))
+		elif not her.is_strolling():
 			continue
 		var error := absf(her.global_position.y + care._sill.get(her, 0.0) - care._floor_at(her.global_position.x))
-		if error > 1.0:
+		if error > 1.0 and not on_stairs:
 			check(false, "her feet are on the floor on the way (%.1f off at %.0f)" % [error, her.global_position.x])
 			break
 		var gap := her.global_position.x - him.global_position.x
-		behind = Vector2(minf(behind.x, gap), maxf(behind.y, gap))
-		if him.is_strolling() and not moving and gap > ThornCare.BEHIND + 0.8:
-			steps += 1
-		moving = him.is_strolling()
+		if on_stairs:
+			beside = minf(beside, gap)
+		else:
+			behind = Vector2(minf(behind.x, gap), maxf(behind.y, gap))
 		arm = maxf(arm, him.palm(&"front").distance_to(Geometry2D.get_closest_point_to_segment(him.palm(&"front"), her.joint(&"arm_front_upper"), her.joint(&"arm_front_lower"))))
 		far_hands = maxf(far_hands, him.palm(&"back").distance_to(Geometry2D.get_closest_point_to_segment(him.palm(&"back"), her.joint(&"arm_back_lower"), her.palm(&"back"))))
 		var sleeve := _layer(her, &"arm_front_upper")
@@ -86,7 +99,9 @@ func _test_cut() -> void:
 	check(behind.x > 1.5 and behind.y < ThornCare.BEHIND + 4.0, "he stays half a step behind her all the way (%s)" % behind)
 	check(arm < 4.0 and far_hands < 4.0, "one hand never leaves her arm, the other carries her far forearm (%.1f, %.1f off)" % [arm, far_hands])
 	check(layered, "all of him is behind her but the forearm and hand around her arm")
-	check(steps == ThornCare.TREADS + 1, "she steps down first and he follows, tread by tread (%d)" % steps)
+	check(beside > 3.0, "on the stairs his foot goes first, his face never passes hers (%.1f)" % beside)
+	check(steps == ThornCare.TREADS + 1, "he steps down first and she follows, tread by tread (%d)" % steps)
+	check(off_tread < 0.6, "their feet stand on the floor at the foot of the stairs (%.2f off)" % off_tread)
 	check(together, "they go in side by side")
 	check(clear, "the door stands wide open when she walks in")
 	await physics_frames(2)
