@@ -117,7 +117,7 @@ func _test_flipping() -> void:
 func _test_ledger_lines() -> void:
 	var font := Typography.font(LedgerBook.HAND_FONT_ROLE)
 	var tight := PackedStringArray()
-	for path: String in [RecorderLoop.PATH, SlipLoop.PATH, LunchboxLoop.PATH, WardListLoop.PATH, PayerLedger.PATH, SongBookLoop.PATH]:
+	for path: String in [RecorderLoop.PATH, SlipLoop.PATH, LunchboxLoop.PATH, WardListLoop.PATH, PayerLedger.PATH, SongBookLoop.PATH, LanternLoop.PATH]:
 		var spec: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
 		for key: String in spec["ledger"]:
 			if key in ["today", "payer"] or key.ends_with("_payer") or not spec["ledger"][key] is Dictionary:

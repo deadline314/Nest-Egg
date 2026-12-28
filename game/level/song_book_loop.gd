@@ -196,7 +196,7 @@ func _on_decided(which: StringName) -> void:
 # ---------------------------------------------------------------------------
 
 func _can_read() -> bool:
-	return GameState.has_flag(StringName(str(_spec["book"]["from"]))) and _standing_at("book") and not LedgerVisitors.talking(_level)
+	return GameState.has_flag(StringName(str(_spec["book"]["from"]))) and _standing_at("book") and not LedgerVisitors.talking(_level) and not LanternLoop.towel_waits()
 
 
 func _read() -> void:

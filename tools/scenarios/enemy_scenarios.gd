@@ -93,6 +93,7 @@ const SCENARIOS := {
 	"lunchbox": "res://tools/scenarios/lunchbox_scenario.gd",
 	"hand_film": "res://tools/scenarios/hand_film_scenario.gd",
 	"ward_list": "res://tools/scenarios/ward_list_scenario.gd",
+	"lantern": "res://tools/scenarios/lantern_scenario.gd",
 	"song_book": "res://tools/scenarios/song_book_scenario.gd",
 	"shop_counter": "res://tools/scenarios/shop_counter_scenario.gd",
 	"slopes": "res://tools/scenarios/slopes_scenario.gd",

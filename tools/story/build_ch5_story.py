@@ -10,7 +10,7 @@ sys.path.insert(0, str(ROOT / "tools/level"))
 
 from ch5_anchor_layout import POINTS as ANCHOR_POINTS  # noqa: E402
 from ch5_anchor_agreement import install as install_agreement  # noqa: E402
-from ch5_agreement_layout import POINTS as AGREEMENT_POINTS  # noqa: E402
+from ch5_agreement_layout import OLD_K, POINTS as AGREEMENT_POINTS  # noqa: E402
 from ch5_anchor_record import install as install_anchor_record  # noqa: E402
 
 from ch5_offer_layout import POINTS as OFFER_POINTS  # noqa: E402
@@ -27,6 +27,7 @@ from chapter_compiler import ChapterSpec, write_chapter, write_documents, write_
 import ch5_fee_story  # noqa: E402
 import ch5_backup_trade  # noqa: E402
 import ch5_flood_memory  # noqa: E402
+import ch5_lantern  # noqa: E402
 import ch5_payer_line  # noqa: E402
 import ch5_lamp_search  # noqa: E402
 import ch5_shop_search  # noqa: E402
@@ -63,6 +64,7 @@ def build_spec():
     ch5_flood_memory.install(source, dispatch, CHAPTER)
     install_agreement(source, dispatch, CHAPTER)
     ch5_payer_line.install(source)
+    ch5_lantern.install(source, dispatch, OLD_K)
     install_offer(source, dispatch, CHAPTER)
     gray_wages.install(source, dispatch, CHAPTER)
     ch6_home_papers.add_notice(source, dispatch, CHAPTER)   # 查驗通知（ST-79）
@@ -72,7 +74,7 @@ def build_spec():
     spec = ChapterSpec(CHAPTER_INFO, source, "ch5", dispatch,
                        {**POINTS, "pear": PEAR, ch5_voice_lock.SOURCE: VOICE_LOCK_POINT,
                         ch5_bian_coat.COAT: COAT_POINT}, derived_flags={**ch5_lamp_search.DERIVED, **ch5_flood_memory.DERIVED},
-                       flag_defaults={**ch5_lamp_search.DEFAULTS, **ch5_flood_memory.DEFAULTS, **ch5_bian_coat.DEFAULTS, **ch5_payer_line.DEFAULTS})
+                       flag_defaults={**ch5_lamp_search.DEFAULTS, **ch5_flood_memory.DEFAULTS, **ch5_bian_coat.DEFAULTS, **ch5_payer_line.DEFAULTS, **ch5_lantern.DEFAULTS})
     spec.quest_locations.update(LAMP_POINTS)
     spec.quest_locations.update(ANCHOR_POINTS)
     spec.quest_locations.update(AGREEMENT_POINTS)

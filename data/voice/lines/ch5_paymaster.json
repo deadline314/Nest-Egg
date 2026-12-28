@@ -206,6 +206,37 @@
   "ch5_t_ledger_fill": [
    ["ch5_t_ledger_fill_01","付錢的人這一格，他每一行都空著。這一行我來寫。","払った人の欄、どの行も空けたままだ。この行は、私が書く。","He left \"Paid by\" blank on every line. I'll fill this one in.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
+  "ch5_t_lantern_found": [
+   ["ch5_t_lantern_found_01","油還是滿的，剛剛才有人加過。","油がいっぱいだ。さっき足したばっかりだ。","The oil's full. Somebody just topped it up.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_lantern_look": [
+   ["ch5_t_lantern_look_01","五道一組，一共八組。這是在算什麼啊？","五本ずつ、全部で八組。これ、何を数えてるんだろ。","Groups of five, eight of them. What's it counting?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}]
+  ],
+  "ch5_t_lantern_hang": [
+   ["ch5_t_lantern_hang_01","還是掛回去好了，不然掛燈的人回來會看不到路。","やっぱり掛け直しとこう。掛けた人が戻ってきたとき、道が見えないと困るし。","I'd better hang it back up. Whoever left it won't be able to see their way back.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_lantern_take": [
+   ["ch5_t_lantern_take_01","借我一下，我等一下掛回來。","ちょっと借りる。あとで戻すから。","I'm borrowing this. I'll put it back later.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_t_lantern_count": [
+   ["ch5_t_lantern_count_01","五道一組，八組……剛好四十。","五本ずつ、八組……ちょうど四十。","Groups of five, eight of them... That's exactly forty.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
+  "ch5_b_lantern_lit": [
+   ["ch5_b_lantern_lit_01","那不是剛剛掛在後門的燈籠嗎？","あれ、さっき裏口に掛かってた提灯じゃない？","Isn't that the lantern from the back door?",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"fast","contour":"rhetorical"}]
+  ],
+  "ch5_b_lantern_out": [
+   ["ch5_b_lantern_out_01","燈一吹掉，他就站著不動了。","消したら、立ち止まった。","I blew it out, and he stopped where he was.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"fast","contour":"statement"}]
+  ],
+  "ch5_t_lantern_after_take": [
+   ["ch5_t_lantern_after_take_01","他知道是我拿的……","私が持ってったって、知ってるんだ……","He knows I took it...",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"trailing"}]
+  ],
+  "ch5_t_lantern_old_k": [
+   ["ch5_t_lantern_old_k_01","那盞是必安的喔。","それは必安のだぞ。","That's Bian's, you know.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch5_t_lantern_old_k_02","我跟他借的。","借りたの。","I borrowed it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch5_t_lantern_old_k_03","他有說好嗎？","いいって言ったか？","Did he say you could?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch5_t_lantern_old_k_04","他又不講話。","しゃべらないじゃん、あの人。","He doesn't talk.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch5_t_lantern_old_k_05","他沒有跟妳拿回去，就是說好了喔。","取り返しに来なかったろう。なら、いいってことだ。","He didn't take it back, did he? Then he said yes.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+  ],
   "ch5_t_ye_offer_with_ahan": [
    ["ch5_t_ye_offer_with_ahan_01","我們願意付妳四十八萬信用點。妳之後照常工作，帳本的事就不要再查了。","四十八万クレジットをお支払いします。お仕事は今までどおり続けてください。帳簿のことは、もう調べないでください。","We're prepared to pay you 480,000 credits. You can keep working as you have been. Just stop looking into the ledger.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch5_t_ye_offer_with_ahan_02","剛好可以買一間晴岸的房子。妳們連我想買房子都去查了。","ちょうど晴岸の部屋が買える。私が家を買いたいことまで調べたんだ。","That's exactly enough for a place on the Far Shore. You even looked into that.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],

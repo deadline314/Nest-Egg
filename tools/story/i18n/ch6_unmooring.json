@@ -1884,5 +1884,17 @@
  "從屋頂下來，回前庭聽廣播。": {
   "en": "Come down from the roof and listen to the broadcast in the yard.",
   "ja": "屋上から下りて、前庭で放送を聞く。"
+ },
+ "你要來當東西嗎？": {
+  "ja": "何か質に入れに来たのか？",
+  "en": "Here to pawn something?"
+ },
+ "不當喔？那這條毛巾要給誰？": {
+  "ja": "違うのか？　じゃあ、このタオルは誰にだ？",
+  "en": "No? Then who's this towel for?"
+ },
+ "是要給我的嗎……": {
+  "ja": "私に、かな……",
+  "en": "Is it for me...?"
  }
 }

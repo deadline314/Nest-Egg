@@ -378,6 +378,11 @@ func palm(hand: StringName) -> Vector2:
 	return _actor.hand_contact_global(hand) if _actor != null else Vector2.INF
 
 
+## 身前的一點現在在哪裡（世界座標）：從腰量 [前方, 下方]，跟著上身；沒有骨架時是 INF。
+func chest_spot(offset: Vector2) -> Vector2:
+	return (_actor.get_parent() as Node2D).to_global(_actor.chest_point(offset)) if _actor != null and _actor.rig != null else Vector2.INF
+
+
 ## 一個關節現在在哪裡（世界座標）；沒有這根骨頭時是腳下的位置。
 func joint(bone_name: StringName) -> Vector2:
 	var bone := _actor.rig.bone(bone_name) if _actor != null and _actor.rig != null else null

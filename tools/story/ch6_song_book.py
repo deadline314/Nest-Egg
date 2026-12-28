@@ -17,7 +17,7 @@ SONG = "ch6_roof_song"                  # 歌排進節目了
 FRIDAY = "ch6_friday_song_ready"        # 推得：那天晚上過後，歌也排進去了
 FRIDAY_HEARD = "ch6_act_friday_song"
 FLAG_DEFAULTS = {"ch6_song_request_choice": "unset", TAKEN: False, RETURNED: False, SONG: False, FRIDAY_HEARD: False,
-                 **{f"ch6_act_visit_{who}": False for who in ("flyer", "banyan", "janus", "nurse")}}
+                 **{f"ch6_act_visit_{who}": False for who in ("flyer", "banyan", "janus", "nurse", "bian")}, "ch6_towel_used": False}
 DERIVED = {FRIDAY: all_of(flag(COUNTER_DONE), flag(SONG))}
 
 
@@ -97,6 +97,10 @@ def visitors(source) -> None:
     say("nurse_b", ("shift_nurse", "是一位訪客的傘。她很久沒有來拿，病房又要清架子了。"),
         ("old_k", "那就先放在我門口啊，她想到的話會自己來拿。"),
         ("shift_nurse", "好，那我幫您記在單子上。"))
+    # 必安不說話：燈籠掛回去的話（第五章，ch5_lantern.py），他把毛巾放在櫃台上就走。
+    say("bian_a", ("old_k", "你要來當東西嗎？"))
+    say("bian_b", ("old_k", "不當喔？那這條毛巾要給誰？"))
+    say("bian_c", ("rin", "是要給我的嗎……"))
 
 
 def written(source, dispatch, place, ident) -> None:

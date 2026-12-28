@@ -1,0 +1,241 @@
+{
+ "_說明": "當舖（NE-614 第六章）：凜把燈籠掛回去的話，必安不說話，把一條摺好的毛巾放在櫃台上，看她一眼就走。毛巾在 game/level/lantern_loop.gd 拿得起來。",
+ "flag": "ch6_act_visit_bian",
+ "zone": [
+  50,
+  70
+ ],
+ "row": 19,
+ "leave": 34,
+ "cast": {
+  "bian": {
+   "npc": "res://data/npcs/ch6_visitor_bian.tres",
+   "col": 74.4
+  }
+ },
+ "props": {
+  "towel": {
+   "texture": "res://art/environment/scene_props/pawnshop_front_contacts/towel.png",
+   "scale": 0.0229,
+   "grip": [
+    240,
+    30
+   ],
+   "color": "#dbd9d6"
+  }
+ },
+ "before": [
+  {
+   "do": "reach",
+   "who": "bian",
+   "hand": "front",
+   "space": "chest",
+   "at": [
+    10,
+    -2
+   ],
+   "angle": 0.15,
+   "time": 0.4
+  },
+  {
+   "do": "reach",
+   "who": "bian",
+   "hand": "back",
+   "space": "chest",
+   "at": [
+    8,
+    0
+   ],
+   "angle": 0.15,
+   "time": 0.4
+  },
+  {
+   "do": "take",
+   "prop": "towel",
+   "who": "bian",
+   "hand": "front",
+   "offset": [
+    0,
+    -2
+   ]
+  },
+  {
+   "do": "leave",
+   "who": "bian"
+  }
+ ],
+ "steps": [
+  {
+   "do": "wait",
+   "seconds": 0.6
+  },
+  {
+   "do": "door",
+   "col": 74.4,
+   "open": true
+  },
+  {
+   "do": "wait",
+   "seconds": 0.35
+  },
+  {
+   "do": "appear",
+   "who": "bian",
+   "time": 0.4
+  },
+  {
+   "do": "walk",
+   "who": "bian",
+   "col": 71.0,
+   "speed": 36
+  },
+  {
+   "do": "door",
+   "col": 74.4,
+   "open": false
+  },
+  {
+   "do": "walk",
+   "who": "bian",
+   "col": 62.6,
+   "speed": 36
+  },
+  {
+   "do": "say",
+   "scene": "ch6_b_visit_bian_a"
+  },
+  {
+   "do": "release",
+   "who": "bian",
+   "hand": "back",
+   "time": 0.3
+  },
+  {
+   "do": "wait",
+   "seconds": 0.3
+  },
+  {
+   "do": "gesture",
+   "who": "bian",
+   "gesture": "shake_head"
+  },
+  {
+   "do": "wait",
+   "seconds": 1.3
+  },
+  {
+   "do": "walk",
+   "who": "bian",
+   "col": 57.4,
+   "speed": 36
+  },
+  {
+   "do": "pose",
+   "who": "bian",
+   "pose": "stoop"
+  },
+  {
+   "do": "reach",
+   "who": "bian",
+   "hand": "front",
+   "at": [
+    10,
+    26
+   ],
+   "angle": 0.8,
+   "time": 0.7
+  },
+  {
+   "do": "wait",
+   "seconds": 0.85
+  },
+  {
+   "do": "put",
+   "prop": "towel",
+   "at": [
+    56.75,
+    20.4
+   ],
+   "time": 0.25,
+   "tone": "#b8ada0"
+  },
+  {
+   "do": "wait",
+   "seconds": 0.25
+  },
+  {
+   "do": "release",
+   "who": "bian",
+   "hand": "front",
+   "time": 0.5
+  },
+  {
+   "do": "wait",
+   "seconds": 0.3
+  },
+  {
+   "do": "pose",
+   "who": "bian",
+   "pose": "stand"
+  },
+  {
+   "do": "say",
+   "scene": "ch6_b_visit_bian_b"
+  },
+  {
+   "do": "face",
+   "who": "bian",
+   "dir": 0
+  },
+  {
+   "do": "wait",
+   "seconds": 1.4
+  },
+  {
+   "do": "walk",
+   "who": "bian",
+   "col": 72.2,
+   "speed": 36,
+   "with": true
+  },
+  {
+   "do": "wait",
+   "seconds": 1.6
+  },
+  {
+   "do": "say",
+   "scene": "ch6_b_visit_bian_c"
+  },
+  {
+   "do": "walk",
+   "who": "bian",
+   "col": 72.2,
+   "speed": 36
+  },
+  {
+   "do": "door",
+   "col": 74.4,
+   "open": true
+  },
+  {
+   "do": "wait",
+   "seconds": 0.3
+  },
+  {
+   "do": "walk",
+   "who": "bian",
+   "col": 74.4,
+   "speed": 36
+  },
+  {
+   "do": "leave",
+   "who": "bian",
+   "time": 0.4
+  },
+  {
+   "do": "door",
+   "col": 74.4,
+   "open": false
+  }
+ ]
+}

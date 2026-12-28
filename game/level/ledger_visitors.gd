@@ -8,7 +8,8 @@ const ACTS := {
 	RecorderLoop.RETURNED: "res://data/street_acts/ch6_visit_flyer.json",
 	SlipLoop.RETURNED: "res://data/street_acts/ch6_visit_banyan.json",
 	LunchboxLoop.RETURNED: "res://data/street_acts/ch6_visit_janus.json",
-	WardListLoop.RETURNED: "res://data/street_acts/ch6_visit_nurse.json"}
+	WardListLoop.RETURNED: "res://data/street_acts/ch6_visit_nurse.json",
+	LanternLoop.RETURNED: "res://data/street_acts/ch6_visit_bian.json"}
 ## 離櫃台多遠（像素）算走開了：下一位可以進來。
 const AWAY := 330.0
 ## 說話的字不壓在這兩樣上面：牆上的工具板、柱子上的提燈（像素）。

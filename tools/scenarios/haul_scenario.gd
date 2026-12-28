@@ -5,6 +5,7 @@ extends ScenarioBase
 ## walk 是老鬼不抓人、一路走到底，給看地圖的短片用（BG-163）。
 ## --runs= 跑幾次（每次換亂數），--seed= 從哪個亂數開始，--from= 從第幾段開始（0～6），--seconds= 每次最長秒數。
 ## --play=sweep 不玩，七段各拍一張拉遠的圖，再拍每一樣能動的東西動手前後。--play=fight 站著開槍、揮刀，看他怎麼擋。
+## --lantern=take 帶著他的燈籠跑，他走近時站著吹熄（NE-614）。
 ## 每次一行寫進 runs.csv，最後印平均。
 
 const LEVEL := "res://data/levels/ch5_basement_stair.tres"
@@ -31,6 +32,7 @@ var _dice := RandomNumberGenerator.new()
 var _seconds := 90.0
 var _elapsed := 0.0
 var _haul: HaulEncounter
+var _with_lantern := false
 var _route: Array = []
 var _next := 0
 var _part := -1
@@ -50,12 +52,15 @@ var _log := PackedStringArray(["run,time,phase,stretch,x,y,his_x,his_y"])
 
 
 func run() -> void:
-	var args := {"play": "run", "skill": "average", "runs": "1", "from": "0", "seed": "1", "seconds": "90"}
+	var args := {"play": "run", "skill": "average", "runs": "1", "from": "0", "seed": "1", "seconds": "90", "lantern": ""}
 	for arg in OS.get_cmdline_user_args():
 		var pair := arg.trim_prefix("--").split("=")
 		if pair.size() == 2 and args.has(pair[0]):
 			args[pair[0]] = pair[1]
 	_seconds = float(args["seconds"])
+	_with_lantern = args["lantern"] == "take"
+	if _with_lantern:
+		Story.auto_skip = false   # 第一次吹熄時她說的那句也要拍到
 	rows = PackedStringArray(["seed,seconds,grabs,seconds_each,set_down,finished,closest_grabs,health_lost"])
 	if args["play"] == "sweep":
 		if await _enter(0):
@@ -129,6 +134,9 @@ func count(skill: String, runs: int, first_seed := 1, from := 0) -> Array[float]
 func _enter(from: int) -> bool:
 	GameState.start_new_run(GameState.difficulties[1])
 	_reach_this_quest()
+	if _with_lantern:
+		GameState.set_flag(LanternLoop.CHOICE, "take")
+		StoryItems.acquire(LanternLoop.ITEM, false)
 	level = Level.new()
 	level.configure(load(LEVEL) as LevelData)
 	add_child(level)
@@ -300,6 +308,10 @@ func _play(delta: float) -> void:
 		return
 	if _part != _haul.stretch:
 		_choose()
+	if _with_lantern and player.is_on_floor() and _haul.stretch in [0, 3] and (level.get_node(^"LanternLoop") as LanternLoop).can_blow():
+		_release()
+		_hold(&"interact", _tick % 10 < 5)
+		return
 	var at := player.global_position / 16.0
 	var row := roundi(at.y)
 	var column := floori(at.x)

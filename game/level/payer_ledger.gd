@@ -55,6 +55,9 @@ static func fill_in(peek: LedgerPeek, latest := "") -> void:
 	peek.lines = older_lines()
 	peek.hers = peek.lines.size()
 	peek.payers.resize(peek.lines.size())
+	if LanternLoop.ledger_key() != "":
+		peek.lines.append(RecorderLoop.local(RecorderLoop.spec_at(LanternLoop.PATH)["ledger"][LanternLoop.ledger_key()]))
+		peek.payers.append("")
 	for entry: Array in [["back", FILLED], ["wages", WAGES]]:
 		if GameState.has_flag(entry[1]) or peek.fill and entry[0] == "back":
 			peek.lines.append(RecorderLoop.local(ledger[entry[0]]))

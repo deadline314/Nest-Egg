@@ -1,0 +1,18 @@
+{
+ "_doc": "第五章後巷的燈籠（NE-614）。位置是世界像素；轉燈籠在 game/minigames/counter/lantern_counter.gd，在誰手上、什麼時候亮在 game/level/lantern_loop.gd，追逐裡吹熄在 game/props/haul/haul_encounter.gd。hook 的 at 是燈籠頂端掛著的地方。",
+ "hook": {"level": "ch5_back_alley", "at": [507, 267], "floor": 320, "stand": [513, 532], "can": [505, 320]},
+ "chase": {"level": "ch5_basement_stair"},
+ "towel": {"level": "ch6_pawnshop", "act": "ch6_visit_bian"},
+ "ledger": {
+  "hang": {"zh": "燈籠一盞　必安的　我掛回去了", "ja": "提灯一つ　必安のもの　掛け直した", "en": "Lantern ×1. Bian's. I hung it back up."},
+  "take": {"zh": "燈籠一盞　必安的　我先借著", "ja": "提灯一つ　必安のもの　借りている", "en": "Lantern ×1. Bian's. I'm borrowing it."}
+ },
+ "prompts": {
+  "look": {"zh": "{interact} 看燈籠", "ja": "{interact} 提灯を見る", "en": "{interact} Look at the lantern"},
+  "turn": {"zh": "{ui_left}/{ui_right} 移動　{ui_accept} 按住轉", "ja": "{ui_left}/{ui_right} 動かす　{ui_accept} 押しながら回す", "en": "{ui_left}/{ui_right} Move   {ui_accept} Hold to turn"},
+  "hint": {"zh": "轉燈籠", "ja": "提灯を回す", "en": "Turn the lantern"},
+  "blow": {"zh": "{interact} 吹熄燈籠", "ja": "{interact} 提灯を吹き消す", "en": "{interact} Blow out the lantern"},
+  "hang": {"zh": "{interact} 把燈籠掛回去", "ja": "{interact} 提灯を掛け直す", "en": "{interact} Hang the lantern back up"},
+  "towel": {"zh": "{interact} 拿毛巾", "ja": "{interact} タオルを取る", "en": "{interact} Take the towel"}
+ }
+}

@@ -16,9 +16,9 @@ extends Node2D
 ##   hum {"id", "at": [欄, 離地高度], "reach": 幾格外就聽不到, "volume"}：一直在響的東西（怠速的引擎）
 ##   dogs  {名字: {"col": 柱子在哪一欄, "full": 繞滿幾圈, "turns": 開演時已經繞了幾圈, "window"}}：拴在柱子上的看門狗（TetheredDog）
 ##   before 開演前就做好的步驟（手上已經提著東西）；steps 依序做，每一步一個 "do"：
-##     walk {who, col, speed}　face {who, dir}　pose {who, pose}　gesture {who, gesture, loop}
+##     walk {who, col, speed}　face {who, dir}（0＝面向主角）　pose {who, pose}　gesture {who, gesture, loop}
 ##     reach {who, hand, at: [前方, 離地高度], angle, time}（"space": "chest" 是抱在身前，at 從腰量 [前方, 下方]，走路時跟著胸口）　carry {who, hand, load}（垂手提著）　release {who, hand}
-##     take {prop, who, hand, offset: [前方, 下方], angle}　put {prop, at: [欄, 離地高度], time}　hide {prop}
+##     take {prop, who, hand, offset: [前方, 下方], angle}　put {prop, at: [欄, 離地高度], time, tone（放下以後的明暗）}　hide {prop}
 ##     feet {who, texture}（空白＝換回自己的）　wear {who, parts: {部件名稱: 貼圖}}（戴手套、換袖子）　say {scene}（說完才往下）　sound {id, volume}　wait {seconds}
 ##     glow {prop, to, time}（亮暗 0～1）　slide {prop, at, time}
 ##     circle {dog, turns, time}（繞到第幾圈）　dog {dog, state}　lead {who, hand, dog}（牽著牠）　dog_walk {dog, col, time}（解開，走到那一欄）
@@ -339,6 +339,7 @@ func _same_floor() -> bool:
 ## 開演前的樣子。
 func _set_up() -> void:
 	_held.clear()
+	_aims.clear()
 	_tilts.clear()
 	_leads.clear()
 	for id: String in _dogs:
@@ -431,7 +432,7 @@ func _do(step: Dictionary, instant: bool) -> void:
 			while run == _run and is_inside_tree() and npc.is_strolling():
 				await _beat
 		"face":
-			npc.turn(int(step["dir"]))
+			npc.turn(int(step["dir"]) if int(step["dir"]) != 0 else (1 if _player.global_position.x > npc.global_position.x else -1))
 		"pose":
 			npc.present_pose(StringName(str(step["pose"])))
 		"gesture":
@@ -439,7 +440,7 @@ func _do(step: Dictionary, instant: bool) -> void:
 				npc.act(StringName(str(step["gesture"])) if not instant else &"", StringName(str(step.get("loop", ""))))
 		"reach":
 			if step.get("space", "") == "chest":   # 抱著走：跟著胸口，不釘在腳邊
-				_aims.erase("%s/%s" % [step["who"], step["hand"]])
+				_check_reach(step, npc, time)
 				npc.reach({"hand": step["hand"], "space": "chest", "to": step["at"], "angle": float(step.get("angle", 0.0)), "time": time})
 				return
 			var side := float(npc.facing_now())
@@ -609,6 +610,10 @@ func _put(step: Dictionary, time: float) -> void:
 	prop.rotation = turned
 	prop.z_index = WorldLayers.ENTITY_BEHIND + int(step.get("layer", 0))
 	prop.global_position = from
+	if step.has("tone"):   # 放下以後和店裡的東西一樣亮，不再吃拿它的人身上的光
+		prop.material = null
+		prop.self_modulate = Color.WHITE
+		prop.modulate = Color(str(step["tone"]))
 	prop.show()
 	var to := _spot(step["at"])
 	if time <= 0.0:
@@ -623,6 +628,8 @@ func _put(step: Dictionary, time: float) -> void:
 
 func _carry(id: String) -> void:
 	var hold: Dictionary = _held[id]
+	if not is_instance_valid(hold["npc"]):  # 拿著東西的人離開了這一區
+		return
 	var npc: NpcActor = hold["npc"]
 	var palm := npc.palm(hold["hand"]) if hold["bone"] == &"" else npc.bone_global(hold["bone"])
 	if not palm.is_finite():
@@ -639,10 +646,17 @@ func _check_reach(step: Dictionary, npc: NpcActor, time: float) -> void:
 	var key := "%s/%s" % [step["who"], step["hand"]]
 	_aims[key] = step
 	var run := _run
+	var side := npc.facing_now()
+	var hugged: bool = step.get("space", "") == "chest"   # 開演前就抱在身前的也要量
 	await _pause(time + 0.1)
-	if run != _run or not is_inside_tree() or _aims.get(key) != step:
+	if run != _run and hugged:   # 等到一半開演了，重新等滿
+		run = _run
+		side = npc.facing_now()
+		await _pause(time + 0.4)
+	if run != _run or hugged and side != npc.facing_now() or not is_inside_tree() or done or _aims.get(key) != step:
 		return
-	var goal := npc.global_position + Vector2(npc.facing_now() * float(step["at"][0]), -float(step["at"][1]))
+	var at := Vector2(step["at"][0], step["at"][1])
+	var goal := npc.chest_spot(at) if hugged else npc.global_position + Vector2(npc.facing_now() * at.x, -at.y)
 	var gap := npc.palm(StringName(str(step["hand"]))).distance_to(goal)
 	if gap > REACH_SLACK:
 		misses.append("%s %s %s 差 %.0f 像素" % [step["who"], step["hand"], step["at"], gap])

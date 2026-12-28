@@ -82,6 +82,8 @@ var muzzle_close := false
 var stance: StringName = &"over"
 var shown := 1.0
 var has_whistle := true
+## 凜把燈籠帶走了（NE-614）就沒有。
+var has_lantern := true
 ## 沒有傘、燈籠與哨子的同伴。
 var plain := false
 
@@ -339,7 +341,7 @@ func _process(delta: float) -> void:
 	if _umbrella.state != look:
 		_umbrella.state = look
 	_umbrella.ground_y = actor.global_position.y
-	_lantern.visible = not plain
+	_lantern.visible = not plain and has_lantern
 	var warding := _ward_left > 0.0
 	var goal := WARD_TILT * _ward_side if warding else float(entry["tilt"]) * side
 	_tilt = lerp_angle(_tilt, goal, 1.0 - exp(-TURN_SPEED * (WARD_TURN if warding else 1.0) * delta))

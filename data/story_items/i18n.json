@@ -843,5 +843,17 @@
    "description": "The label on the lid says \"12 o'clock.\" It's empty.",
    "body": "Taped inside the lid is a sheet covered in visitors' names. The last line reads: \"Zhi. Morning shift. No need to check her pass.\""
   }
+ },
+ "ch5_bian_lantern": {
+  "ja": {
+   "display_name": "路地裏の提灯",
+   "description": "質屋の裏の路地に掛かっていた古い提灯。油は満タンだ。",
+   "body": "鉄枠の底に短い線が刻んである。五本ずつ、全部で八組。"
+  },
+  "en": {
+   "display_name": "Back Alley Lantern",
+   "description": "An old lantern from the hook behind the pawnshop. It's full of oil.",
+   "body": "Short lines are scratched into the underside of the frame. Groups of five, eight of them."
+  }
  }
 }

@@ -44,6 +44,8 @@ const FLOAT_FROM := 120.0
 const FLOAT_UP := 9.0
 ## 她不在他走得到的地方這麼久，他就去繞路。
 const GIVE_UP := 1.0
+## 離他這麼近才吹得到用處：半個畫面，看得到他。
+const HUSH_REACH := 260.0
 const TOO_FAR := 380.0
 const GRAB_FROM := 130.0
 const GRAB_REACH := 84.0
@@ -75,6 +77,7 @@ const CIRCLE_SECONDS := 1.5
 const CIRCLE_SIDE := 74.0
 ## 在煙裡身體還看得到多少；過台階時往下走多快。
 const IN_SMOKE := 0.3
+const NO_LANTERN_IN_SMOKE := 0.55   ## 沒有燈籠可以看的時候
 const STEP_DOWN := 200.0
 const CALL_SECONDS := 0.8
 const HELPERS_STAY := 6.0
@@ -99,6 +102,8 @@ const SLIP_STEP := 20.0
 const HOOK_AT_TIME := 0.12
 const PUSH := Vector2(230.0, -70.0)
 const PUSH_STAGGER := 0.3
+## 她把帶走的燈籠吹熄（NE-614）：他沒有燈，看不到路，站在原地等。一段一次。
+const CAN_HUSH: Array[Phase] = [Phase.STALK, Phase.TELL, Phase.MISS, Phase.SWING, Phase.CALL]
 const CAN_SLIP: Array[Phase] = [Phase.STALK, Phase.TELL, Phase.MISS, Phase.SWING, Phase.CALL, Phase.LEAVE]
 ## 她到了之後：彎腰鋪外套多久、直起身看她到什麼時候才轉身走。
 const LAY_SECONDS := 0.7
@@ -183,6 +188,8 @@ var _curtain: ColorRect
 var _drawn := false
 var _doors: Array[HaulDoor] = []
 var _loop: Texture2D
+var _hushed := 0.0
+var _hushed_in := -1     ## 在哪一段吹熄過
 
 
 static func read(path: String) -> Dictionary:
@@ -482,6 +489,9 @@ func _physics_process(delta: float) -> void:
 	_follow_her()
 	_door_light.energy = move_toward(_door_light.energy, 0.0, delta * 1.2 * GLOW_ENERGY)
 	_tick_doors()
+	if _hushed > 0.0:
+		_wait_in_the_dark(delta)
+		return
 	match phase:
 		Phase.AWAY: _wait_for_her(delta)
 		Phase.GLOW: _glow()
@@ -809,6 +819,34 @@ func _reach_out() -> void:
 		_miss()
 
 
+## 現在吹熄燈籠有沒有用：要看得到他；旁邊有捲門、竹竿可以動的時候，互動鍵先給它們。
+func can_hush() -> bool:
+	return porter != null and phase in CAN_HUSH and _hushed <= 0.0 and _hushed_in != stretch \
+			and porter.visible and porter.shown > 0.5 and absf(player.global_position.x - _x()) < HUSH_REACH and not _blocks.any(func(block: HaulBlock) -> bool: return block.in_reach())
+
+
+func hush(seconds: float) -> void:
+	_hushed = seconds
+	_hushed_in = stretch
+	porter.walking(false)
+	porter.take(&"over", 0.3)
+	_set_phase(Phase.STALK)
+	queue_redraw()   # 甩到一半的繩圈收掉
+
+
+func is_hushed() -> bool:
+	return _hushed > 0.0
+
+
+func _wait_in_the_dark(delta: float) -> void:
+	_hushed -= delta
+	_time = 0.0
+	_glide(0.0, STALK_SPEED, delta)   # 飄在半空的話先落地
+	if _at_the_door():
+		_hushed = 0.0
+		_begin_farewell()
+
+
 func _miss() -> void:
 	_tries += 1
 	porter.take(&"bent", 0.15)
@@ -834,6 +872,7 @@ func _after_miss() -> void:
 func _slip_aside(_info: DamageInfo) -> void:
 	if not phase in CAN_SLIP:
 		return
+	_hushed = 0.0   # 打他就知道她在哪裡
 	_look(_toward_player())
 	_from.x = _x()
 	porter.walking(false)
@@ -911,7 +950,7 @@ func _tick_smoke(delta: float) -> void:
 ## 人在煙裡只剩一個暗影子，看得清楚的是他的燈籠，繞到她另一邊。
 func _circle(delta: float) -> void:
 	var out := minf(1.0, _time / CIRCLE_SECONDS)
-	porter.show_body(maxf(IN_SMOKE, maxf(1.0 - _time * 3.0, (out - 0.75) * 4.0)))
+	porter.show_body(maxf(IN_SMOKE if porter.has_lantern else NO_LANTERN_IN_SMOKE, maxf(1.0 - _time * 3.0, (out - 0.75) * 4.0)))
 	var away := CIRCLE_SIDE
 	# 站著等的話繞到她背後；一直往前跑的話，就在她前面等。
 	var to := player.global_position.x - away
@@ -1105,6 +1144,7 @@ func _begin_lower() -> void:
 
 ## 從這一段的開頭重來：動過的東西全部復原，掉下去的鐵皮棚也補回來。
 func _mend() -> void:
+	_hushed_in = -1
 	for block in _blocks:
 		if block.id in (_part()["blocks"] as Array).map(func(thing: Dictionary) -> String: return thing["id"]):
 			block.mend()

@@ -978,5 +978,69 @@
  "付錢的人這一格，他每一行都空著。這一行我來寫。": {
   "ja": "払った人の欄、どの行も空けたままだ。この行は、私が書く。",
   "en": "He left \"Paid by\" blank on every line. I'll fill this one in."
+ },
+ "油還是滿的，剛剛才有人加過。": {
+  "ja": "油がいっぱいだ。さっき足したばっかりだ。",
+  "en": "The oil's full. Somebody just topped it up."
+ },
+ "五道一組，一共八組。這是在算什麼啊？": {
+  "ja": "五本ずつ、全部で八組。これ、何を数えてるんだろ。",
+  "en": "Groups of five, eight of them. What's it counting?"
+ },
+ "這盞燈籠要怎麼辦？": {
+  "ja": "この提灯、どうする？",
+  "en": "What should I do with this lantern?"
+ },
+ "掛回去": {
+  "ja": "掛け直す",
+  "en": "Hang it back up"
+ },
+ "帶著走": {
+  "ja": "持っていく",
+  "en": "Take it with you"
+ },
+ "還是掛回去好了，不然掛燈的人回來會看不到路。": {
+  "ja": "やっぱり掛け直しとこう。掛けた人が戻ってきたとき、道が見えないと困るし。",
+  "en": "I'd better hang it back up. Whoever left it won't be able to see their way back."
+ },
+ "借我一下，我等一下掛回來。": {
+  "ja": "ちょっと借りる。あとで戻すから。",
+  "en": "I'm borrowing this. I'll put it back later."
+ },
+ "五道一組，八組……剛好四十。": {
+  "ja": "五本ずつ、八組……ちょうど四十。",
+  "en": "Groups of five, eight of them... That's exactly forty."
+ },
+ "那不是剛剛掛在後門的燈籠嗎？": {
+  "ja": "あれ、さっき裏口に掛かってた提灯じゃない？",
+  "en": "Isn't that the lantern from the back door?"
+ },
+ "燈一吹掉，他就站著不動了。": {
+  "ja": "消したら、立ち止まった。",
+  "en": "I blew it out, and he stopped where he was."
+ },
+ "他知道是我拿的……": {
+  "ja": "私が持ってったって、知ってるんだ……",
+  "en": "He knows I took it..."
+ },
+ "那盞是必安的喔。": {
+  "ja": "それは必安のだぞ。",
+  "en": "That's Bian's, you know."
+ },
+ "我跟他借的。": {
+  "ja": "借りたの。",
+  "en": "I borrowed it."
+ },
+ "他有說好嗎？": {
+  "ja": "いいって言ったか？",
+  "en": "Did he say you could?"
+ },
+ "他又不講話。": {
+  "ja": "しゃべらないじゃん、あの人。",
+  "en": "He doesn't talk."
+ },
+ "他沒有跟妳拿回去，就是說好了喔。": {
+  "ja": "取り返しに来なかったろう。なら、いいってことだ。",
+  "en": "He didn't take it back, did he? Then he said yes."
  }
 }

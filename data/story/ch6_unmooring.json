@@ -128,6 +128,8 @@
   "ch6_act_visit_banyan": false,
   "ch6_act_visit_janus": false,
   "ch6_act_visit_nurse": false,
+  "ch6_act_visit_bian": false,
+  "ch6_towel_used": false,
   "ch6_su_approach_confirmed": false,
   "ch6_yard_gauge_read": false,
   "ch6_relay_water_diverted": false,
@@ -12456,6 +12458,39 @@
      "text": "好，那我幫您記在單子上。",
      "ja": "はい。では、一覧にそう書いておきます。",
      "en": "All right. I'll note that on the list."
+    }
+   ]
+  },
+  "ch6_b_visit_bian_a": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "old_k",
+     "text": "你要來當東西嗎？",
+     "ja": "何か質に入れに来たのか？",
+     "en": "Here to pawn something?"
+    }
+   ]
+  },
+  "ch6_b_visit_bian_b": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "old_k",
+     "text": "不當喔？那這條毛巾要給誰？",
+     "ja": "違うのか？　じゃあ、このタオルは誰にだ？",
+     "en": "No? Then who's this towel for?"
+    }
+   ]
+  },
+  "ch6_b_visit_bian_c": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "rin",
+     "text": "是要給我的嗎……",
+     "ja": "私に、かな……",
+     "en": "Is it for me...?"
     }
    ]
   },

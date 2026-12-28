@@ -452,6 +452,15 @@
    ["ch6_b_visit_nurse_b_02","那就先放在我門口啊，她想到的話會自己來拿。","それなら、うちの入口に置いとけばいい。思い出したら、自分で取りに来るさ。","Leave it by my door, then. She'll come and get it when she remembers.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch6_b_visit_nurse_b_03","好，那我幫您記在單子上。","はい。では、一覧にそう書いておきます。","All right. I'll note that on the list.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
+  "ch6_b_visit_bian_a": [
+   ["ch6_b_visit_bian_a_01","你要來當東西嗎？","何か質に入れに来たのか？","Here to pawn something?",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"question"}]
+  ],
+  "ch6_b_visit_bian_b": [
+   ["ch6_b_visit_bian_b_01","不當喔？那這條毛巾要給誰？","違うのか？　じゃあ、このタオルは誰にだ？","No? Then who's this towel for?",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"question"}]
+  ],
+  "ch6_b_visit_bian_c": [
+   ["ch6_b_visit_bian_c_01","是要給我的嗎……","私に、かな……","Is it for me...?",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"trailing"}]
+  ],
   "ch6_t_ledger_read": [
    ["ch6_t_ledger_read_01","這本是誰寫的啊？寫了好多東西喔。","これは誰が書いたんだ？　ずいぶん色々書いてあるな。","Who wrote all this? There's a lot of it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch6_t_ledger_read_02","都是你收的。","全部、おじいさんが預かったもの。","It's everything you took in.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],

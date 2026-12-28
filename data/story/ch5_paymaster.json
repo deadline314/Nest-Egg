@@ -36,6 +36,9 @@
   "ch5_flood_street_done": false,
   "ch5_haul_set_down_at_door": false,
   "ch5_payer_filled": false,
+  "ch5_lantern_choice": "unset",
+  "ch5_lantern_with_him": false,
+  "ch5_lantern_returned": false,
   "ch5_pear_dates_confirmed": false,
   "ch5_basement_voice_unlocked": false,
   "ch5_bian_coat_identified": false,
@@ -5106,6 +5109,191 @@
     "equals": true
    }
   },
+  "ch5_t_lantern_found": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "油還是滿的，剛剛才有人加過。",
+     "ja": "油がいっぱいだ。さっき足したばっかりだ。",
+     "en": "The oil's full. Somebody just topped it up."
+    }
+   ],
+   "overlay": true
+  },
+  "ch5_t_lantern_look": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "五道一組，一共八組。這是在算什麼啊？",
+     "ja": "五本ずつ、全部で八組。これ、何を数えてるんだろ。",
+     "en": "Groups of five, eight of them. What's it counting?"
+    }
+   ],
+   "overlay": true
+  },
+  "ch5_t_lantern_choice": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "choice",
+     "text": "這盞燈籠要怎麼辦？",
+     "default": "hang",
+     "options": [
+      {
+       "id": "hang",
+       "text": "掛回去",
+       "target": "ch5_t_lantern_hang",
+       "ja": "掛け直す",
+       "en": "Hang it back up"
+      },
+      {
+       "id": "take",
+       "text": "帶著走",
+       "target": "ch5_t_lantern_take",
+       "ja": "持っていく",
+       "en": "Take it with you"
+      }
+     ],
+     "ja": "この提灯、どうする？",
+     "en": "What should I do with this lantern?"
+    }
+   ],
+   "overlay": true
+  },
+  "ch5_t_lantern_hang": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "還是掛回去好了，不然掛燈的人回來會看不到路。",
+     "ja": "やっぱり掛け直しとこう。掛けた人が戻ってきたとき、道が見えないと困るし。",
+     "en": "I'd better hang it back up. Whoever left it won't be able to see their way back."
+    }
+   ],
+   "overlay": true
+  },
+  "ch5_t_lantern_take": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "借我一下，我等一下掛回來。",
+     "ja": "ちょっと借りる。あとで戻すから。",
+     "en": "I'm borrowing this. I'll put it back later."
+    }
+   ],
+   "overlay": true
+  },
+  "ch5_t_lantern_count": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "五道一組，八組……剛好四十。",
+     "ja": "五本ずつ、八組……ちょうど四十。",
+     "en": "Groups of five, eight of them... That's exactly forty."
+    }
+   ],
+   "overlay": true
+  },
+  "ch5_b_lantern_lit": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "rin",
+     "text": "那不是剛剛掛在後門的燈籠嗎？",
+     "ja": "あれ、さっき裏口に掛かってた提灯じゃない？",
+     "en": "Isn't that the lantern from the back door?"
+    }
+   ]
+  },
+  "ch5_b_lantern_out": {
+   "mode": "bubbles",
+   "lines": [
+    {
+     "speaker": "rin",
+     "text": "燈一吹掉，他就站著不動了。",
+     "ja": "消したら、立ち止まった。",
+     "en": "I blew it out, and he stopped where he was."
+    }
+   ]
+  },
+  "ch5_t_lantern_after_take": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "他知道是我拿的……",
+     "ja": "私が持ってったって、知ってるんだ……",
+     "en": "He knows I took it..."
+    }
+   ],
+   "overlay": true
+  },
+  "ch5_t_lantern_old_k": {
+   "mode": "animated",
+   "steps": [
+    {
+     "do": "say",
+     "speaker": "old_k",
+     "text": "那盞是必安的喔。",
+     "ja": "それは必安のだぞ。",
+     "en": "That's Bian's, you know."
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "我跟他借的。",
+     "ja": "借りたの。",
+     "en": "I borrowed it."
+    },
+    {
+     "do": "say",
+     "speaker": "old_k",
+     "text": "他有說好嗎？",
+     "ja": "いいって言ったか？",
+     "en": "Did he say you could?"
+    },
+    {
+     "do": "wait",
+     "time": 0.35
+    },
+    {
+     "do": "say",
+     "speaker": "rin",
+     "text": "他又不講話。",
+     "ja": "しゃべらないじゃん、あの人。",
+     "en": "He doesn't talk."
+    },
+    {
+     "do": "say",
+     "speaker": "old_k",
+     "text": "他沒有跟妳拿回去，就是說好了喔。",
+     "ja": "取り返しに来なかったろう。なら、いいってことだ。",
+     "en": "He didn't take it back, did he? Then he said yes."
+    }
+   ],
+   "overlay": true,
+   "when": {
+    "all": [
+     {
+      "flag": "ch5_backup_trade_explained",
+      "equals": true
+     },
+     {
+      "item": "ch5_bian_lantern"
+     }
+    ]
+   }
+  },
   "ch5_t_ye_offer_with_ahan": {
    "mode": "animated",
    "steps": [
@@ -7635,6 +7823,20 @@
   "ch5_dispatch_archive_old_k": {
    "mode": "dispatch",
    "routes": [
+    {
+     "when": {
+      "all": [
+       {
+        "flag": "ch5_backup_trade_explained",
+        "equals": true
+       },
+       {
+        "item": "ch5_bian_lantern"
+       }
+      ]
+     },
+     "target": "ch5_t_lantern_old_k"
+    },
     {
      "when": {
       "flag": "ch5_redemption_clause_read",
