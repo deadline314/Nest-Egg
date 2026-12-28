@@ -22,7 +22,8 @@
         28
       ],
       "texture_scale": 0.125,
-      "style": "rifle"
+      "style": "rifle",
+      "hold": "upright"
     },
     "shotgun": {
       "file": "shotgun.png",
@@ -261,7 +262,8 @@
         30
       ],
       "texture_scale": 0.125,
-      "style": "railgun"
+      "style": "railgun",
+      "hold": "upright"
     },
     "smg": {
       "file": "smg.png",
@@ -275,7 +277,7 @@
         40
       ],
       "foregrip": [
-        96,
+        99.5,
         36
       ],
       "muzzle": [
@@ -283,7 +285,8 @@
         24
       ],
       "texture_scale": 0.125,
-      "style": "smg"
+      "style": "smg",
+      "hold": "upright"
     },
     "launcher": {
       "file": "launcher.png",
@@ -305,7 +308,8 @@
         28
       ],
       "texture_scale": 0.125,
-      "style": "launcher"
+      "style": "launcher",
+      "hold": "upright"
     },
     "pistol": {
       "file": "pistol.png",
@@ -371,7 +375,8 @@
         30
       ],
       "texture_scale": 0.125,
-      "style": "laser"
+      "style": "laser",
+      "hold": "upright"
     },
     "sniper_scope_broken": {
       "file": "sniper_scope_broken.png",

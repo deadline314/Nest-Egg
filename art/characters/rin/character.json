@@ -1004,6 +1004,34 @@
       "touched_up": true,
       "texture_scale": 0.018283541156251144,
       "note": "art_src/characters/pinch_hand/build.py"
+    },
+    "hand_left_upright": {
+      "file": "parts/hand_left_upright.png",
+      "size": [
+        257,
+        166
+      ],
+      "pivot": [
+        85.76,
+        105.59
+      ],
+      "touched_up": true,
+      "texture_scale": 0.018283541156251144,
+      "note": "art_src/characters/pinch_hand/build.py"
+    },
+    "hand_left_upright_fingers": {
+      "file": "parts/hand_left_upright_fingers.png",
+      "size": [
+        257,
+        166
+      ],
+      "pivot": [
+        85.76,
+        105.59
+      ],
+      "touched_up": true,
+      "texture_scale": 0.018283541156251144,
+      "note": "art_src/characters/pinch_hand/build.py"
     }
   },
   "parts": [
@@ -1069,6 +1097,15 @@
             1.135
           ],
           "tilt": -15.0
+        },
+        "upright": {
+          "texture": "hand_left_upright",
+          "over": "hand_left_upright_fingers",
+          "over_z": 15,
+          "offset": [
+            2.127,
+            -1.343
+          ]
         }
       },
       "grip_offset": [

@@ -552,6 +552,8 @@
   "art/characters/rin/parts/hand_left.png": {"sha": "93fe187b3983b276", "verdict": "none", "read": "whole"},
   "art/characters/rin/parts/hand_left_fingers.png": {"sha": "4a439dba401537a8", "verdict": "none", "read": "whole"},
   "art/characters/rin/parts/hand_left_grip.png": {"sha": "eca48f0abd6b9118", "verdict": "none", "read": "whole"},
+  "art/characters/rin/parts/hand_left_upright.png": {"sha": "8e33d8ae7a932b64", "verdict": "none", "read": "whole"},
+  "art/characters/rin/parts/hand_left_upright_fingers.png": {"sha": "91de8b9c9f0bf9e9", "verdict": "none", "read": "whole"},
   "art/characters/rin/parts/hand_pinch.png": {"sha": "a9668e83dd210ffa", "verdict": "none", "read": "whole"},
   "art/characters/rin/parts/hand_pinch_thumb.png": {"sha": "4e3d66948adcddad", "verdict": "none", "read": "whole"},
   "art/characters/rin/parts/head.png": {"sha": "927177bd97fdbc31", "verdict": "none", "read": "whole"},

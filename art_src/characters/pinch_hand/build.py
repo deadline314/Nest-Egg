@@ -6,6 +6,7 @@
 import json
 from pathlib import Path
 
+import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageOps
 
@@ -136,10 +137,70 @@ def build_cradle() -> None:
     path.write_text(json.dumps(spec, ensure_ascii=False, indent=2) + "\n", encoding="utf8", newline="\n")
 
 
+# 凜的左手從另一側握住直的前握把（NE-641）：借邊握直桿的左手（同一張線稿），換成凜的膚色和大小。手掌畫在槍後面，四指和拇指另外一片畫在槍前面。
+UPRIGHT = ROOT / "art_src/characters/bian/hands/far_fist_s55922.png"
+UPRIGHT_BOX = (510, 170, 920, 480)
+AROUND = [(166, 10), (330, 24), (364, 32), (398, 75), (404, 110), (404, 245), (346, 276), (262, 280), (232, 296), (180, 296)]  # 繞到靠鏡頭這面的部分：拇指、四指和指尖抵著的掌緣
+UPRIGHT_TONE = np.array([238.0, 181.0, 164.0])      # 做出來和臉頰一樣是 (235, 179, 162)
+UPRIGHT_SIZE = 0.0098            # 骨架單位／原圖的像素：四根手指剛好握滿握把
+WRIST_FROM, WRIST_BEND, WRIST_THIN = 165.0, 0.55, 0.25      # 從哪一欄開始往前臂彎、彎多斜、收細幾成（原圖的手腕是平的，前臂是斜上來的）
+SLEEVED = 70                     # 手腕往左多留多長，收在袖口裡
+UPRIGHT_WRIST = (90.0, 197.0)
+UPRIGHT_HELD = (307.0, 60.0)     # 槍的扶握處落在圖上哪裡：握把的正中間，食指在最上面
+
+
+def bent(p: np.ndarray, middle: float) -> np.ndarray:
+    """往左接長 SLEEVED，手腕那一段一欄一欄往下移、收細，順著斜上來的前臂。"""
+    h, w = p.shape[:2]
+    x, y = np.meshgrid(np.arange(-SLEEVED, w, dtype=np.float32), np.arange(h, dtype=np.float32))
+    back = np.maximum(WRIST_FROM - x, 0)
+    down = WRIST_BEND * np.where(back < 60, back ** 2 / 120, back - 30)
+    thin = 1 - WRIST_THIN * np.clip(back / 70, 0, 1)
+    solid = np.concatenate([p[..., :3] * p[..., 3:] / 255, p[..., 3:]], axis=2).astype(np.float32)
+    out = cv2.remap(solid, np.maximum(x, 34), (y - down - middle) / thin + middle, cv2.INTER_LINEAR)
+    out[..., :3] /= np.maximum(out[..., 3:] / 255, 1e-3)
+    return np.clip(out, 0, 255)
+
+
+def build_upright() -> None:
+    folder = ROOT / "art/characters/rin"
+    path = folder / "character.json"
+    spec = json.loads(path.read_text(encoding="utf8"))
+    texel = spec["textures"]["hand_left_grip"]["texture_scale"]
+    factor = UPRIGHT_SIZE / texel
+    p = np.array(Image.open(UPRIGHT).convert("RGBA").crop(UPRIGHT_BOX)).astype(float)
+    p[(p[..., 1] > p[..., 0] + 12) & (p[..., 1] > 40), 3] = 0      # 原圖裡那根綠色的直桿
+    p[..., 1] = np.minimum(p[..., 1], p[..., 0])
+    own = np.median(p[(p[..., 3] > 240) & (p[..., 0] > 150)][:, :3], axis=0)
+    tone = UPRIGHT_TONE
+    p[..., :3] = np.minimum(p[..., :3] * tone / own, tone * 1.07)      # 指甲只比皮膚亮一點
+    y, x = np.mgrid[:p.shape[0], :p.shape[1]]
+    p[(x > 215) & (x < 300) & (y > np.maximum(287 - (x - 215) * 0.36, 271)), 3] = 0      # 掌根收進小指下面（原圖停在直桿旁邊，是平的）
+    hand = line.draw(Image.fromarray(bent(p, 172.0).astype("uint8")), INK / UPRIGHT_SIZE, 3.0, wrist=4, closed=((SLEEVED + 210, 264, SLEEVED + 300, 300),))
+    size = (round(hand.width * factor), round(hand.height * factor))
+    hand = line.shrink(hand, size)
+    fingers = np.array(hand)      # 縮好才切：和底下那隻手的顏色一模一樣，切口看不出來
+    fingers[..., 3] = np.round(fingers[..., 3] * inside(size, [((x + SLEEVED) * factor, y * factor) for x, y in AROUND]))
+    for name, image in (("hand_left_upright", hand), ("hand_left_upright_fingers", Image.fromarray(fingers))):
+        image.save(folder / f"parts/{name}.png")
+        spec["textures"][name] = {"file": f"parts/{name}.png", "size": list(size), "pivot": [round((UPRIGHT_WRIST[0] + SLEEVED) * factor, 2), round(UPRIGHT_WRIST[1] * factor, 2)], "touched_up": True, "texture_scale": texel,
+                                  "note": "art_src/characters/pinch_hand/build.py"}
+    normal = folder / "parts/hand_left_upright_n.png"       # paint_normals.tscn --only=rin 先畫整隻手的法線，手指照用，切口才沒有邊
+    if normal.exists() and Image.open(normal).size == size:
+        n = np.array(Image.open(normal).convert("RGBA"))
+        n[..., 3] = np.array(Image.open(folder / "parts/hand_left_upright_fingers.png"))[..., 3]
+        Image.fromarray(n).save(folder / "parts/hand_left_upright_fingers_n.png")
+    part = next(p for p in spec["parts"] if p["name"] == "hand_back")
+    offset = [round((UPRIGHT_HELD[i] - UPRIGHT_WRIST[i]) * UPRIGHT_SIZE, 3) for i in (0, 1)]
+    part["grip_shapes"]["upright"] = {"texture": "hand_left_upright", "over": "hand_left_upright_fingers", "over_z": 15, "offset": offset}
+    path.write_text(json.dumps(spec, ensure_ascii=False, indent=2) + "\n", encoding="utf8", newline="\n")
+
+
 def main() -> None:
     build_round()
     build_open_hands()
     build_cradle()
+    build_upright()
     for who, (bone, scale, like, wrist) in WHO.items():
         folder = ROOT / "art/characters" / who
         gain = skin(folder / f"parts/{like}.png") / skin(FINE / "pinch.png")

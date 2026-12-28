@@ -548,10 +548,15 @@ func _test_gun_art() -> void:
 	player.loadout.select(player.loadout.equip(load("res://data/weapons/rifle.tres") as WeaponData))
 	await physics_frames(2)
 	check(not gun._has_pump() and gun._parts[0].visible, "換成別把槍，照原本的零件畫")
+	for id: String in ["rifle", "railgun", "smg", "launcher", "laser"]:
+		player.loadout.select(player.loadout.equip(load("res://data/weapons/%s.tres" % id) as WeaponData))
+		player._visual.rig.animator.readiness.snap_ready()
+		await physics_frames(20)
+		check(_cradles(rig), "%s 的左手從另一側握住前握把，手指蓋在握把前面" % id)
 
 
 ## 會動的零件：反衝托的簧開槍時壓縮再彈回，連放機蓄力時槍機卡在後面、放開後把彈匣打完。
-## 左手托著護木：手掌在槍後面、手指在槍前面，握點落在護木的扶握處。
+## 左手托著護木或握住直的前握把：手掌在槍後面、手指在槍前面，握點落在護木的扶握處。
 func _cradles(rig: CharacterRig) -> bool:
 	var hand := rig._visible_hand_sprite(&"back") as Sprite2D
 	var fingers := hand.get_node_or_null(^"Over") as Sprite2D if hand != null else null
