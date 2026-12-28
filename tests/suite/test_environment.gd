@@ -2255,7 +2255,7 @@ func _test_melee_grip() -> void:
 	var stick_before := AimInput._last_stick_dir
 	AimInput.using_gamepad = true
 	AimInput._last_stick_dir = Vector2.RIGHT
-	var two_handed := {"melee_glaive": true, "melee_maul": true}
+	var two_handed := {"melee_blade": true, "melee_glaive": true, "melee_maul": true}
 	for id: String in ["melee_blade", "melee_dagger", "melee_glaive", "melee_maul", "melee_whip"]:
 		var weapon := load("res://data/weapons/melee/%s.tres" % id) as WeaponData
 		player._interrupt_melee()
