@@ -1,9 +1,13 @@
 {
-"note": "主選單「天光」（NE-674）。holds：槍握在哪（以前肩為準的骨架單位，x 往面向的方向、y 往下）、朝哪（度，0 朝前、90 朝下、負的朝上）。acts：凜的動作，t 是秒；fore 後手扶護木、bolt 拉槍機、pocket 插口袋、shield 舉手擋光，都是 0～1；head、chest 是度，負的往上抬。weight 0 的只在有事時做。needs：long 要長槍、gun 要有槍。poles：會晃的天線（底圖像素：左、右、頂、底）。",
+"note": "主選單「天光」（NE-674）。holds：槍握在哪（以前肩為準的骨架單位，x 往面向的方向、y 往下）、朝哪（度，0 朝前、90 朝下、負的朝上）。acts：凜的動作，t 是秒；fore 後手扶護木、bolt 拉槍機、pocket 插口袋、shield 舉手擋光，都是 0～1；head、chest 是度，負的往上抬。weight 0 的只在有事時做。needs：long 要長槍、gun 要有槍。poles：會晃的天線（底圖像素：左、右、頂、底）。traffic：first 第一艘幾秒後、every 隔幾秒一艘；engines 每張船圖用哪兩圈引擎聲（far 遠遠的轟隆、near 靠近才有）、整體幾分貝。",
 "home": [336.7, 287.4],
 "rain": {"rain": 0.3, "opacity": 0.15, "wind": -0.1, "gust": 0.4, "color": "9fb2ac"},
 "poles": [[288, 310, 560, 646], [221, 231, 625, 684], [312, 326, 614, 646], [1186, 1208, 544, 604], [1284, 1300, 546, 604], [1126, 1140, 604, 648]],
-"traffic": {"first": 14, "every": [40, 70]},
+"traffic": {"first": 14, "every": [40, 70], "engines": {
+ "freighter.png": {"far": "ship_freighter_far", "near": "ship_freighter_near", "db": 2.5},
+ "freighter_b.png": {"far": "ship_hauler_far", "near": "ship_hauler_near", "db": 1.8},
+ "patrol.png": {"far": "ship_patrol_far", "near": "ship_patrol_near", "db": -0.5}
+}},
 "holds": {
  "low": {"gun": [1.5, 18.0], "angle": 66},
  "lift": {"gun": [8.5, 9.0], "angle": -20},

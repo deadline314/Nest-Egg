@@ -3841,6 +3841,30 @@
    "fp": "4ade9192773ab1dab431b9b53a5fe65feb875fc0",
    "sha1": "37491e3fc935d4764556769c6536e0074adfe028"
   },
+  "audio/sfx/ship_freighter_far_01.ogg": {
+   "fp": "cb836bb52a779bdaf60807d3f289f08a9c1e9733",
+   "sha1": "8d1a1dbf8b9530afe6bc33cd9ff9d76d94c5a829"
+  },
+  "audio/sfx/ship_freighter_near_01.ogg": {
+   "fp": "b7c5e492c698f493533a18f85835f19805aa793f",
+   "sha1": "b10e4243139fa2cb5c349a0c014066b163b854b5"
+  },
+  "audio/sfx/ship_hauler_far_01.ogg": {
+   "fp": "5b4387a712e7e7294a9fb4d694494c934fb88b9c",
+   "sha1": "3f93c0ea5c5b6498642aad6ee163fae3f92f5e0a"
+  },
+  "audio/sfx/ship_hauler_near_01.ogg": {
+   "fp": "0d85ac8ac6f0a44238ec423f75c65e318f6e1d3f",
+   "sha1": "ed90873251f8ed577e3a41ebf8287ce42f245c95"
+  },
+  "audio/sfx/ship_patrol_far_01.ogg": {
+   "fp": "462e8228428400cdb486d09157896bb83556caba",
+   "sha1": "0a429124e09803e2891a490188604aacfa501a08"
+  },
+  "audio/sfx/ship_patrol_near_01.ogg": {
+   "fp": "71a404128bd873c1adbe05f479d3f380a7aee6bb",
+   "sha1": "5e9d58bf6c0d9d0cbf1b912f86430abff6059145"
+  },
   "audio/sfx/shop_bell_01.ogg": {
    "fp": "5b8a86bd0c44c6b0b0aa062f23f7fd5ae811c1b6",
    "sha1": "9f7d221485c59d8dff20e5b176be73f72740dbe4"

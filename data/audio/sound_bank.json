@@ -5716,6 +5716,66 @@
    ],
    "volume_db": -13.0,
    "note": "ST-99：後腦輕輕靠到厚玻璃上：悶悶一聲，整片玻璃低低應一下"
+  },
+  "ship_freighter_far": {
+   "files": [
+    "res://audio/sfx/ship_freighter_far_01.ogg"
+   ],
+   "pack": [
+    "oga_underwater-or-space-engine-rumble",
+    "oga_war-on-water-sndfx"
+   ],
+   "volume_db": 0.0,
+   "note": "NE-674：大貨船（平頭那艘）：很低、很遠的引擎轟隆，一圈",
+   "loop": true
+  },
+  "ship_freighter_near": {
+   "files": [
+    "res://audio/sfx/ship_freighter_near_01.ogg"
+   ],
+   "pack": "ia_red-library-machines-1",
+   "volume_db": 0.0,
+   "note": "NE-674：大貨船靠近時：大引擎一下一下的震動，一圈",
+   "loop": true
+  },
+  "ship_hauler_far": {
+   "files": [
+    "res://audio/sfx/ship_hauler_far_01.ogg"
+   ],
+   "pack": "oga_underwater-or-space-engine-rumble",
+   "volume_db": 0.0,
+   "note": "NE-674：另一艘貨船：低沉的船艙悶響，一圈",
+   "loop": true
+  },
+  "ship_hauler_near": {
+   "files": [
+    "res://audio/sfx/ship_hauler_near_01.ogg"
+   ],
+   "pack": "oga_steamboat-engine-sound",
+   "volume_db": 0.0,
+   "note": "NE-674：另一艘貨船靠近時：慢慢轉的蒸汽引擎，一圈",
+   "loop": true
+  },
+  "ship_patrol_far": {
+   "files": [
+    "res://audio/sfx/ship_patrol_far_01.ogg"
+   ],
+   "pack": "oga_war-on-water-sndfx",
+   "volume_db": 0.0,
+   "note": "NE-674：巡邏艇：比較輕、比較尖的螺旋槳聲，一圈",
+   "loop": true
+  },
+  "ship_patrol_near": {
+   "files": [
+    "res://audio/sfx/ship_patrol_near_01.ogg"
+   ],
+   "pack": [
+    "ia_red-library-machines-1",
+    "oga_war-on-water-sndfx"
+   ],
+   "volume_db": 0.0,
+   "note": "NE-674：巡邏艇靠近時：細細的馬達聲，一圈",
+   "loop": true
   }
  }
 }

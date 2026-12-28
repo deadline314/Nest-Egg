@@ -385,6 +385,13 @@ SFX = [
     ("block_power", "ENV", "一整區的燈跳掉或回來", "上屋頂的短片、舊廠和泵室的進場短片", "MEC", ["ELC"], {"kw": ["clank", "electric"], "dur": [0.05, 6.0]}),
     ("dome_meet", "ENV", "玻璃罩合上", "上屋頂的短片，棘把罩子關起來", "IMP", ["MEC"], {"kw": ["metal", "glass"], "dur": [0.05, 6.0]}),
     ("dome_tug", "ENV", "拉一下扣好的玻璃罩", "上屋頂的短片，棘試罩子關好沒有", "IMP", ["MEC"], {"kw": ["clank", "metal"], "dur": [0.05, 6.0]}),
+    # 主選單經過的船（NE-674）
+    ("ship_freighter_far", "ENV", "主選單：大貨船的轟隆", "遠遠就聽得到的低頻，一圈", "MEC", ["AMB"], {"kw": ["engine", "rumble"], "dur": [0.05, 6.0]}),
+    ("ship_freighter_near", "ENV", "主選單：大貨船的引擎", "靠近才浮出來的震動，一圈", "MEC", ["AMB"], {"kw": ["engine", "rumble"], "dur": [0.05, 6.0]}),
+    ("ship_hauler_far", "ENV", "主選單：另一艘貨船的轟隆", "低沉的船艙悶響，一圈", "MEC", ["AMB"], {"kw": ["engine", "rumble"], "dur": [0.05, 6.0]}),
+    ("ship_hauler_near", "ENV", "主選單：另一艘貨船的引擎", "慢慢轉的蒸汽引擎，一圈", "MEC", ["AMB"], {"kw": ["engine", "rumble"], "dur": [0.05, 6.0]}),
+    ("ship_patrol_far", "ENV", "主選單：巡邏艇的螺旋槳", "比較輕、比較尖，一圈", "MEC", ["AMB"], {"kw": ["engine", "rumble"], "dur": [0.05, 6.0]}),
+    ("ship_patrol_near", "ENV", "主選單：巡邏艇的馬達", "靠近才聽得到的細聲，一圈", "MEC", ["AMB"], {"kw": ["engine", "rumble"], "dur": [0.05, 6.0]}),
     # 短片「棘和他母親」的動作（ST-99）
     ("mast_lamp_out", "ENV", "棘和他母親：天線的燈熄掉", "三盞紅燈一盞一盞熄，每盞不一樣", "ELC", ["MEC"], {"kw": ["lamp", "switch"], "dur": [0.05, 6.0]}),
     ("mum_chair_turn", "ENV", "棘和他母親：她在椅子上轉過來", "換鏡頭那一刻，木椅和毛衣一起動", "MOV", ["ITM"], {"kw": ["chair", "wood", "cloth"], "dur": [0.05, 6.0]}),

@@ -32,6 +32,9 @@ var kind := &""
 var next := &""
 var wait := 14.0
 var every := Vector2(40.0, 70.0)
+var engine := TitleEngine.new()
+## 船的圖 → 引擎聲（TitleEngine.start）；沒寫的船沒有聲音。
+var engines := {}
 
 var _last := &""
 var _ship := Sprite2D.new()
@@ -64,6 +67,7 @@ func _ready() -> void:
 	_beam.texture = PlaceholderTexture2D.new()
 	_beam.visible = false
 	add_child(_beam)
+	add_child(engine)
 
 
 func step(delta: float, day: float) -> void:
@@ -96,6 +100,8 @@ func launch(id: StringName) -> void:
 	_told = false
 	_ship.texture = load(path)
 	_ship.visible = true
+	var sounds: Variant = engines.get(path.get_file(), {})
+	engine.start(sounds if sounds is Dictionary else {})
 	_way = -1 if randf() < 0.6 else 1
 	if id == &"freighter":
 		var grow := randf_range(0.94, 1.1)
@@ -115,12 +121,21 @@ func launch(id: StringName) -> void:
 		_step_patrol(0.0)
 
 
+## 船整個關掉（減少動態）：飛到一半的那艘也不見。
+func clear() -> void:
+	if kind != &"":
+		_done()
+	shade = 0.0
+
+
 func _start_x() -> float:
 	return -_length * 0.5 - 6.0 if _way > 0 else 640.0 + _length * 0.5 + 6.0
 
 
+## 船停下來或被關掉：畫面和引擎聲一起沒有。
 func _done() -> void:
 	kind = &""
+	engine.hush()
 	_ship.visible = false
 	_beam.visible = false
 	beam_power = 0.0
@@ -133,6 +148,8 @@ func _step_freighter(_delta: float) -> void:
 	var right := _ship.position.x + _length * 0.5 - 14.0
 	var covered := clampf((minf(right, CRACK.y) - maxf(left, CRACK.x)) / (CRACK.y - CRACK.x), 0.0, 1.0)
 	shade = smoothstep(0.0, 1.0, covered)
+	# 引擎聲在船身中間：正對畫面中間最大，整艘出畫面前就淡完
+	engine.follow(_ship.position.x, pow(cos(PI * 0.5 * clampf(absf(_ship.position.x - 320.0) / (300.0 + _length * 0.5), 0.0, 1.0)), 1.5))
 	# 船頭快到裂縫時凜就抬頭了
 	var nose := right if _way > 0 else left
 	if not _told and (nose - CRACK.x + 70.0) * _way > 0.0 and (_way > 0 or nose < CRACK.y + 70.0):
@@ -156,6 +173,7 @@ func _step_patrol(_delta: float) -> void:
 	_ship.position = where
 	_ship.scale = Vector2(-_way * size, size) / ART_PIXELS
 	_ship.rotation = 0.05 * _way * (1.0 - along)
+	engine.follow(where.x, smoothstep(0.0, 0.22, along) * pow(clampf((0.94 - along) / 0.72, 0.0, 1.0), 1.3))
 	# 探照燈：先從右邊掃進來，經過凜，再往左；鑽進樓縫前關掉
 	var lamp := where + Vector2(LAMP_AT.x * -_way, LAMP_AT.y) * size
 	beam_power = smoothstep(0.06, 0.16, along) * smoothstep(0.86, 0.74, along)

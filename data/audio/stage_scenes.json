@@ -3108,6 +3108,23 @@
     "gap": 1.6
    },
    "tip": "棘和他母親：天線的燈熄掉、背靠玻璃坐下、頭靠上去"
+  },
+  "title_ships": {
+   "name": "主選單：三種船",
+   "group": "機關",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "ship_freighter_far",
+     "ship_freighter_near",
+     "ship_hauler_far",
+     "ship_hauler_near",
+     "ship_patrol_far",
+     "ship_patrol_near"
+    ],
+    "gap": 2.5
+   },
+   "tip": "一艘一艘放：遠的一圈、近的一圈"
   }
  },
  "slots": {
@@ -4488,6 +4505,24 @@
   ],
   "P-ENV-234": [
    "thorn_film_lamps"
+  ],
+  "P-ENV-235": [
+   "title_ships"
+  ],
+  "P-ENV-236": [
+   "title_ships"
+  ],
+  "P-ENV-237": [
+   "title_ships"
+  ],
+  "P-ENV-238": [
+   "title_ships"
+  ],
+  "P-ENV-239": [
+   "title_ships"
+  ],
+  "P-ENV-240": [
+   "title_ships"
   ]
  }
 }

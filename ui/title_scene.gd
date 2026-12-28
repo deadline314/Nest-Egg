@@ -74,11 +74,13 @@ func depart() -> void:
 	if rin == null or _still:
 		departed.emit.call_deferred()
 		return
+	create_tween().tween_property(traffic.engine, ^"loudness", 0.0, 1.8)
 	rin.leave()
 
 
 func stay() -> void:
 	if rin != null:
+		traffic.engine.loudness = 1.0
 		rin.come_back()
 
 
@@ -109,6 +111,7 @@ func _build() -> void:
 	var plan := _dict("traffic")
 	traffic.wait = float(plan.get("first", 14.0))
 	traffic.every = _pair(plan.get("every"), traffic.every)
+	traffic.engines = plan.get("engines") if plan.get("engines") is Dictionary else {}
 	traffic.freighter_near.connect(func() -> void: _react(&"look_up"))
 	traffic.beam_near.connect(func() -> void: _react(&"look_away"))
 	add_child(_shaft)
@@ -155,6 +158,7 @@ func _on_display_changed() -> void:
 	traffic.visible = not _still
 	if _still:
 		_cloud = 0.0
+		traffic.clear()
 
 
 func _react(id: StringName) -> void:

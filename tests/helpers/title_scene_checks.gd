@@ -13,6 +13,7 @@ static func run(suite: TestSuite) -> void:
 	await suite.frames(2)
 	suite.check(scene.rin != null and scene.rin.has_rig() and scene.traffic != null, "the city, the roof and Rin are all there")
 	_ships(suite, scene)
+	_engines(suite, scene)
 	_acts(suite, scene)
 	_beam(suite, scene)
 	_leave(suite, scene)
@@ -23,9 +24,14 @@ static func run(suite: TestSuite) -> void:
 		suite.check(scene._shaft.visible == (wanted == LightQuality.Tier.HIGH), "low quality leaves the light shaft out, high quality draws it")
 	Settings.set_light_quality(tier)
 
+	scene.traffic.launch(&"freighter")
+	for i in 80:
+		scene._step(0.1)
+	suite.check(scene.traffic.engine.is_heard(), "a ship over the roof is heard")
 	Settings.set_reduce_ui_motion(true)
 	scene.stay()
 	scene._on_display_changed()
+	suite.check(not scene.traffic.engine.is_heard() and scene.traffic.kind == &"", "turning motion off in the middle of a pass stops the ship and its engine")
 	var before := [scene.day, scene.rin.at, scene.traffic.kind, scene.details.clock]
 	for i in 60:
 		scene._step(0.5)
@@ -62,6 +68,30 @@ static func _ships(suite: TestSuite, scene: TitleScene) -> void:
 			scene._step(0.1)
 		suite.check(darkest < 0.35 and traffic.shade == 0.0 and seconds < 60.0, "the freighter takes the light away and gives it back (%.2f after %.0f s)" % [darkest, seconds])
 	suite.check(traffic.wait >= 36.0 and traffic.wait <= 70.0, "the next ship is 40 to 70 seconds away")
+
+
+## 每種船有自己的引擎聲：從聽不到開始，中間最大，跟著船左右移，出畫面前就淡完。
+static func _engines(suite: TestSuite, scene: TitleScene) -> void:
+	var traffic := scene.traffic
+	var used: Dictionary[String, bool] = {}
+	for id: StringName in TitleTraffic.SHIPS:
+		for path: String in TitleTraffic.SHIPS[id]:
+			var sounds: Dictionary = traffic.engines.get(path.get_file(), {})
+			for part: String in ["far", "near"]:
+				suite.check(Sfx.has_sound(StringName(str(sounds.get(part, "")))) and not used.has(sounds.get(part)), "%s has its own %s engine sound" % [path.get_file(), part])
+				used[sounds.get(part, "")] = true
+	for id: StringName in [&"freighter", &"patrol", &"freighter"]:
+		traffic.launch(id)
+		var loud: Array[float] = []
+		var places: Array[float] = []
+		while traffic.kind != &"":
+			scene._step(0.05)
+			loud.append(db_to_linear(traffic.engine._far.volume_db) if traffic.engine._far.playing else 0.0)
+			places.append(traffic.engine.position.x)
+		var top := loud.max() as float
+		var moved := absf(places[loud.size() - 2] - places[0])
+		suite.check(top > 0.0 and loud[0] < top * 0.1 and loud[loud.size() - 3] < top * 0.1 and moved > 200.0 and not traffic.engine.is_heard(),
+				"the %s's engine comes up, crosses the screen and is gone before the ship is" % id)
 
 
 static func _acts(suite: TestSuite, scene: TitleScene) -> void:

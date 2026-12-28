@@ -1595,7 +1595,9 @@
    "res://audio/sfx/gate_stall_02.ogg",
    "res://audio/sfx/prop_loop_conveyor_01.ogg",
    "res://audio/sfx/pump_start_01.ogg",
-   "res://audio/sfx/pump_trip_01.ogg"
+   "res://audio/sfx/pump_trip_01.ogg",
+   "res://audio/sfx/ship_freighter_near_01.ogg",
+   "res://audio/sfx/ship_patrol_near_01.ogg"
   ]
  },
  "ia_red-library-machines-2": {
@@ -4582,6 +4584,18 @@
    "res://audio/sfx/iron_whistle_01.ogg"
   ]
  },
+ "oga_steamboat-engine-sound": {
+  "title": "Steamboat Engine Sound",
+  "author": "Spring Spring",
+  "license": "CC0-1.0",
+  "page": "https://opengameart.org/content/steamboat-engine-sound",
+  "files_used": [
+   "steamboat_engine.wav"
+  ],
+  "outputs": [
+   "res://audio/sfx/ship_hauler_near_01.ogg"
+  ]
+ },
  "oga_stove-switch": {
   "title": "stove switch",
   "author": "TinyWorlds",
@@ -4696,10 +4710,14 @@
   "license": "CC0-1.0",
   "page": "https://opengameart.org/content/underwater-or-space-engine-rumble",
   "files_used": [
-   "underwater_engine.mp3"
+   "deep_rumble.ogg",
+   "underwater_engine.mp3",
+   "underwater_or_space_engine_0.ogg"
   ],
   "outputs": [
-   "res://audio/sfx/film_sink_01.ogg"
+   "res://audio/sfx/film_sink_01.ogg",
+   "res://audio/sfx/ship_freighter_far_01.ogg",
+   "res://audio/sfx/ship_hauler_far_01.ogg"
   ]
  },
  "oga_unleeched-sound-effects-pack": {
@@ -4712,6 +4730,21 @@
   ],
   "outputs": [
    "res://audio/sfx/dome_lamp_hum_01.ogg"
+  ]
+ },
+ "oga_war-on-water-sndfx": {
+  "title": "War on Water: SNDFX",
+  "author": "yd",
+  "license": "CC0-1.0",
+  "page": "https://opengameart.org/content/war-on-water-sndfx",
+  "files_used": [
+   "Airplanes/airplane1.ogg",
+   "Airplanes/airplane3.ogg"
+  ],
+  "outputs": [
+   "res://audio/sfx/ship_freighter_far_01.ogg",
+   "res://audio/sfx/ship_patrol_far_01.ogg",
+   "res://audio/sfx/ship_patrol_near_01.ogg"
   ]
  },
  "oga_water-splash-and-sand-footsteps": {
@@ -5239,18 +5272,6 @@
   ],
   "outputs": [
    "res://audio/music/calm_freight.ogg"
-  ]
- },
- "oga_the-final-battle": {
-  "title": "The Final Battle",
-  "author": "skrjablin",
-  "license": "CC0-1.0",
-  "page": "https://opengameart.org/content/the-final-battle",
-  "files_used": [
-   "the_final_battle.ogg"
-  ],
-  "outputs": [
-   "res://audio/film/roof.ogg"
   ]
  }
 }
