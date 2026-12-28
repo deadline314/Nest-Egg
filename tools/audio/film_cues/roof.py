@@ -4,7 +4,7 @@
 最響的是長桿落地，音樂從那一下進來。
 """
 
-LOUDEST = -20.0      # 長桿落地
+GAIN = -5.4          # 固定住，換音樂時雨和其他聲音不變
 
 STEPS = tuple((n - 0.35) * 1.12 for n in range(1, 6))
 GIVES, STOPS = 0.62, 1.62                     # 門鬆開、推到底
@@ -16,8 +16,10 @@ MEETS, CLICK, TESTS = 1.55, 2.25, (3.0, 3.38)
 STRIKE = 2.35
 BACK_ON = (2.75, 3.20, 3.55, 3.90, 4.35, 4.70, 5.15, 5.55)
 
-# 音樂用棘現在的戰鬥曲開頭；換新曲時只改檔名。
-MUSIC = [["roof_strike", STRIKE, "audio/music/boss_thorn.ogg", -5.0]]
+# 長桿落地那一下整個樂團進來：The Final Battle（CC0）121.505 秒的那一拍，調快到每分鐘 90 拍，
+# 音高也跟著變成 D 小調，和接下來棘的戰鬥曲同速同調。結局的「名字傳出去」用同一首的同一段。
+FINAL_BATTLE = "assets_src/raw/audio/music/oga_the-final-battle/the_final_battle.ogg"
+MUSIC = [["roof_strike", STRIKE, FINAL_BATTLE, -10.4, 121.5, 129.0, 0.0, 1.1256]]
 
 
 def events() -> list:

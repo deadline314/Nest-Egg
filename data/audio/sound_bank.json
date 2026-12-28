@@ -5538,6 +5538,184 @@
    "volume_db": -8.9,
    "note": "NE-576：罩子裡的日光燈：安定器低低地嗡，一直沒停（迴圈）",
    "loop": true
+  },
+  "mum_chair_turn": {
+   "files": [
+    "res://audio/sfx/mum_chair_turn_01.ogg"
+   ],
+   "pack": [
+    "ia_red-library-fights",
+    "ia_red-library-foley-props-1",
+    "ia_red-library-foley-props-2",
+    "oga_100-cc0-metal-and-wood-sfx",
+    "oga_fantasy-sound-effects-tinysized-sfx",
+    "oga_sound-effects-pack"
+   ],
+   "volume_db": -10.0,
+   "note": "ST-99：老太太在木椅上轉過身：木頭吃到重量，毛衣擦過椅背，坐墊壓下去，椅子最後再響一下"
+  },
+  "mum_look_up": {
+   "files": [
+    "res://audio/sfx/mum_look_up_01.ogg"
+   ],
+   "pack": "ia_red-library-foley-props-2",
+   "volume_db": -14.5,
+   "note": "ST-99：老太太抬起頭：毛衣領口輕輕擦一下"
+  },
+  "yarn_pull": {
+   "files": [
+    "res://audio/sfx/yarn_pull_01.ogg",
+    "res://audio/sfx/yarn_pull_02.ogg",
+    "res://audio/sfx/yarn_pull_03.ogg",
+    "res://audio/sfx/yarn_pull_04.ogg",
+    "res://audio/sfx/yarn_pull_05.ogg"
+   ],
+   "pack": [
+    "ia_red-library-foley-props-1",
+    "ia_red-library-foley-props-2"
+   ],
+   "volume_db": -17.0,
+   "note": "ST-99：補襪子拉一針：毛線一點一點穿過織好的布"
+  },
+  "wool_reach": {
+   "files": [
+    "res://audio/sfx/wool_reach_01.ogg"
+   ],
+   "pack": [
+    "ia_red-library-foley-props-2",
+    "oga_sound-effects-pack"
+   ],
+   "volume_db": -16.0,
+   "note": "ST-99：老太太的手慢慢伸過去：毛衣袖子順著手臂滑開"
+  },
+  "glass_fingertips": {
+   "files": [
+    "res://audio/sfx/glass_fingertips_01.ogg"
+   ],
+   "pack": [
+    "ia_red-library-fights",
+    "ia_red-library-foley-props-2",
+    "oga_100-cc0-sfx-2"
+   ],
+   "volume_db": -10.0,
+   "note": "ST-99：手指一根一根貼到玻璃上：四下很輕的肉墊，玻璃悶悶應一聲"
+  },
+  "glass_skin_drag": {
+   "files": [
+    "res://audio/sfx/glass_skin_drag_01.ogg"
+   ],
+   "pack": [
+    "ia_red-library-foley-props-2",
+    "oga_creaky-door-hinge-spooky"
+   ],
+   "volume_db": -14.5,
+   "note": "ST-99：指腹隔著玻璃順著補丁慢慢摸過去：皮膚有點黏，走走停停"
+  },
+  "cuff_reach": {
+   "files": [
+    "res://audio/sfx/cuff_reach_01.ogg"
+   ],
+   "pack": [
+    "oga_12-wet-towel-hittingfallingpunching-floor-sounds",
+    "oga_40-cc0-water-splash-slime-sfx",
+    "oga_sound-effects-pack"
+   ],
+   "volume_db": -12.0,
+   "note": "ST-99：濕的外套袖口伸過去：厚布沉沉折一下，袖口的水甩掉一點"
+  },
+  "lever_touch": {
+   "files": [
+    "res://audio/sfx/lever_touch_01.ogg"
+   ],
+   "pack": [
+    "ia_red-library-fights",
+    "oga_equipment-clicks-iii",
+    "oga_fantasy-weapons-and-apparel-sfx-library"
+   ],
+   "volume_db": -7.5,
+   "note": "ST-99：拇指放到舊拉桿上：鐵桿在孔裡鬆鬆晃一下，手指才壓穩"
+  },
+  "lever_press": {
+   "files": [
+    "res://audio/sfx/lever_press_01.ogg"
+   ],
+   "pack": [
+    "ia_red-library-fights",
+    "oga_100-cc0-metal-and-wood-sfx",
+    "oga_68-workshop-sounds",
+    "oga_75-cc0-breaking-falling-hit-sfx",
+    "oga_creaky-door-hinge-spooky",
+    "oga_light-switch-turn-on-and-off-sfx-0",
+    "oga_sfx-circuit-breaker",
+    "oga_stove-switch"
+   ],
+   "volume_db": -2.5,
+   "note": "ST-99：舊鐵盒的拉桿按到底：先吃力、卡住，鬆開以後一下到底，盒子裡的彈簧彈回來抖兩下"
+  },
+  "lever_leave": {
+   "files": [
+    "res://audio/sfx/lever_leave_01.ogg"
+   ],
+   "pack": [
+    "oga_100-cc0-metal-and-wood-sfx",
+    "oga_equipment-clicks-iii"
+   ],
+   "volume_db": -9.0,
+   "note": "ST-99：手離開拉桿：桿子沒有回來，只有裡面的彈簧鬆一點，喀一聲"
+  },
+  "mast_lamp_out": {
+   "files": [
+    "res://audio/sfx/mast_lamp_out_01.ogg",
+    "res://audio/sfx/mast_lamp_out_02.ogg",
+    "res://audio/sfx/mast_lamp_out_03.ogg"
+   ],
+   "pack": [
+    "oga_75-cc0-breaking-falling-hit-sfx",
+    "oga_electric-buzz",
+    "oga_light-switch-turn-on-and-off-sfx-0",
+    "oga_sfx-circuit-breaker"
+   ],
+   "volume_db": -6.0,
+   "note": "ST-99：天線上一盞紅燈熄掉：接點彈開，電流停掉又竄一下，玻璃變冷喀一聲"
+  },
+  "chair_read_stop": {
+   "files": [
+    "res://audio/sfx/chair_read_stop_01.ogg"
+   ],
+   "pack": [
+    "ia_red-library-machines-1",
+    "oga_75-cc0-breaking-falling-hit-sfx",
+    "oga_electric-buzz"
+   ],
+   "volume_db": -11.0,
+   "note": "ST-99：椅子不再讀了：電流斷掉、掙扎一下，裡面的小馬達慢慢停下來，燈罩變冷喀兩聲"
+  },
+  "sit_by_glass": {
+   "files": [
+    "res://audio/sfx/sit_by_glass_01.ogg"
+   ],
+   "pack": [
+    "ia_red-library-fights",
+    "ia_red-library-foley-props-2",
+    "oga_12-wet-towel-hittingfallingpunching-floor-sounds",
+    "oga_40-cc0-water-splash-slime-sfx",
+    "oga_68-workshop-sounds"
+   ],
+   "volume_db": -12.0,
+   "note": "ST-99：穿著濕外套背靠玻璃坐到地上：布貼著玻璃往下滑，坐實，鞋跟在濕地上拖一下"
+  },
+  "head_on_glass": {
+   "files": [
+    "res://audio/sfx/head_on_glass_01.ogg"
+   ],
+   "pack": [
+    "ia_red-library-fights",
+    "ia_red-library-impacts",
+    "oga_100-cc0-sfx-2",
+    "oga_sound-effects-pack"
+   ],
+   "volume_db": -13.0,
+   "note": "ST-99：後腦輕輕靠到厚玻璃上：悶悶一聲，整片玻璃低低應一下"
   }
  }
 }

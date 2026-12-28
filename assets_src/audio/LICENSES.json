@@ -1015,6 +1015,7 @@
    "res://audio/sfx/finisher_03.ogg",
    "res://audio/sfx/finisher_04.ogg",
    "res://audio/sfx/finisher_05.ogg",
+   "res://audio/sfx/glass_fingertips_01.ogg",
    "res://audio/sfx/guard_break_01.ogg",
    "res://audio/sfx/guard_break_02.ogg",
    "res://audio/sfx/guard_break_03.ogg",
@@ -1023,6 +1024,7 @@
    "res://audio/sfx/haul_lift_02.ogg",
    "res://audio/sfx/haul_lift_03.ogg",
    "res://audio/sfx/haul_lift_04.ogg",
+   "res://audio/sfx/head_on_glass_01.ogg",
    "res://audio/sfx/hit_01.ogg",
    "res://audio/sfx/hit_02.ogg",
    "res://audio/sfx/hit_03.ogg",
@@ -1058,6 +1060,8 @@
    "res://audio/sfx/leg_break_01.ogg",
    "res://audio/sfx/leg_break_02.ogg",
    "res://audio/sfx/leg_break_03.ogg",
+   "res://audio/sfx/lever_press_01.ogg",
+   "res://audio/sfx/lever_touch_01.ogg",
    "res://audio/sfx/load_land_01.ogg",
    "res://audio/sfx/load_land_02.ogg",
    "res://audio/sfx/load_land_03.ogg",
@@ -1170,6 +1174,7 @@
    "res://audio/sfx/melee_whip_hit_heavy_03.ogg",
    "res://audio/sfx/melee_whip_hit_heavy_04.ogg",
    "res://audio/sfx/melee_whip_hit_heavy_05.ogg",
+   "res://audio/sfx/mum_chair_turn_01.ogg",
    "res://audio/sfx/player_block_01.ogg",
    "res://audio/sfx/player_block_02.ogg",
    "res://audio/sfx/player_block_03.ogg",
@@ -1198,6 +1203,7 @@
    "res://audio/sfx/shutter_fall_01.ogg",
    "res://audio/sfx/shutter_fall_02.ogg",
    "res://audio/sfx/shutter_fall_03.ogg",
+   "res://audio/sfx/sit_by_glass_01.ogg",
    "res://audio/sfx/slip_tuck_01.ogg",
    "res://audio/sfx/slip_tuck_02.ogg",
    "res://audio/sfx/umbrella_close_01.ogg",
@@ -1261,6 +1267,7 @@
    "res://audio/sfx/melee_whip_block_02.ogg",
    "res://audio/sfx/melee_whip_block_03.ogg",
    "res://audio/sfx/melee_whip_block_04.ogg",
+   "res://audio/sfx/mum_chair_turn_01.ogg",
    "res://audio/sfx/phone_pickup_01.ogg",
    "res://audio/sfx/phone_pickup_02.ogg",
    "res://audio/sfx/player_hit_01.ogg",
@@ -1273,6 +1280,11 @@
    "res://audio/sfx/player_hit_heavy_03.ogg",
    "res://audio/sfx/player_hit_heavy_04.ogg",
    "res://audio/sfx/player_hit_heavy_05.ogg",
+   "res://audio/sfx/yarn_pull_01.ogg",
+   "res://audio/sfx/yarn_pull_02.ogg",
+   "res://audio/sfx/yarn_pull_03.ogg",
+   "res://audio/sfx/yarn_pull_04.ogg",
+   "res://audio/sfx/yarn_pull_05.ogg",
    "res://audio/sfx/yong_furniture_land_01.ogg",
    "res://audio/sfx/yong_furniture_land_02.ogg",
    "res://audio/sfx/yong_furniture_land_03.ogg",
@@ -1313,6 +1325,8 @@
    "res://audio/sfx/crawl_pull_03.ogg",
    "res://audio/sfx/crawl_pull_04.ogg",
    "res://audio/sfx/crawl_pull_05.ogg",
+   "res://audio/sfx/glass_fingertips_01.ogg",
+   "res://audio/sfx/glass_skin_drag_01.ogg",
    "res://audio/sfx/guard_gun_up_01.ogg",
    "res://audio/sfx/guard_gun_up_02.ogg",
    "res://audio/sfx/guard_gun_up_03.ogg",
@@ -1332,12 +1346,15 @@
    "res://audio/sfx/melee_maul_raise_01.ogg",
    "res://audio/sfx/melee_maul_raise_02.ogg",
    "res://audio/sfx/melee_maul_raise_03.ogg",
+   "res://audio/sfx/mum_chair_turn_01.ogg",
+   "res://audio/sfx/mum_look_up_01.ogg",
    "res://audio/sfx/rope_catch_01.ogg",
    "res://audio/sfx/rope_catch_02.ogg",
    "res://audio/sfx/rope_catch_03.ogg",
    "res://audio/sfx/rope_throw_01.ogg",
    "res://audio/sfx/rope_throw_02.ogg",
    "res://audio/sfx/rope_throw_03.ogg",
+   "res://audio/sfx/sit_by_glass_01.ogg",
    "res://audio/sfx/umbrella_break_01.ogg",
    "res://audio/sfx/umbrella_break_02.ogg",
    "res://audio/sfx/umbrella_break_03.ogg",
@@ -1350,6 +1367,12 @@
    "res://audio/sfx/whistle_snatch_01.ogg",
    "res://audio/sfx/whistle_snatch_02.ogg",
    "res://audio/sfx/whistle_snatch_03.ogg",
+   "res://audio/sfx/wool_reach_01.ogg",
+   "res://audio/sfx/yarn_pull_01.ogg",
+   "res://audio/sfx/yarn_pull_02.ogg",
+   "res://audio/sfx/yarn_pull_03.ogg",
+   "res://audio/sfx/yarn_pull_04.ogg",
+   "res://audio/sfx/yarn_pull_05.ogg",
    "res://audio/sfx/yong_cord_drag_01.ogg",
    "res://audio/sfx/yong_cord_drag_02.ogg",
    "res://audio/sfx/yong_cord_drag_03.ogg",
@@ -1485,6 +1508,7 @@
    "res://audio/sfx/gate_counterweight_03.ogg",
    "res://audio/sfx/gate_power_down_01.ogg",
    "res://audio/sfx/guard_break_04.ogg",
+   "res://audio/sfx/head_on_glass_01.ogg",
    "res://audio/sfx/janus_glass_slap_01.ogg",
    "res://audio/sfx/janus_glass_slap_02.ogg",
    "res://audio/sfx/janus_glass_slap_03.ogg",
@@ -1554,6 +1578,7 @@
   "outputs": [
    "res://audio/sfx/amb_generator_01.ogg",
    "res://audio/sfx/cart_engine_01.ogg",
+   "res://audio/sfx/chair_read_stop_01.ogg",
    "res://audio/sfx/conveyor_reverse_01.ogg",
    "res://audio/sfx/conveyor_reverse_02.ogg",
    "res://audio/sfx/conveyor_reverse_03.ogg",
@@ -1802,6 +1827,8 @@
    "res://audio/sfx/key_set_02.ogg",
    "res://audio/sfx/leg_break_02.ogg",
    "res://audio/sfx/leg_break_03.ogg",
+   "res://audio/sfx/lever_leave_01.ogg",
+   "res://audio/sfx/lever_press_01.ogg",
    "res://audio/sfx/load_land_03.ogg",
    "res://audio/sfx/mat_energy_01.ogg",
    "res://audio/sfx/mat_energy_02.ogg",
@@ -1811,6 +1838,7 @@
    "res://audio/sfx/melee_maul_hit_turn_03.ogg",
    "res://audio/sfx/melee_maul_hit_turn_04.ogg",
    "res://audio/sfx/melee_maul_parry_04.ogg",
+   "res://audio/sfx/mum_chair_turn_01.ogg",
    "res://audio/sfx/parry_04.ogg",
    "res://audio/sfx/parry_05.ogg",
    "res://audio/sfx/player_block_05.ogg",
@@ -1897,8 +1925,10 @@
    "res://audio/sfx/door_locked_window_02.ogg",
    "res://audio/sfx/door_locked_window_03.ogg",
    "res://audio/sfx/gate_bar_down_03.ogg",
+   "res://audio/sfx/glass_fingertips_01.ogg",
    "res://audio/sfx/guard_break_02.ogg",
    "res://audio/sfx/guard_break_05.ogg",
+   "res://audio/sfx/head_on_glass_01.ogg",
    "res://audio/sfx/hit_rail_01.ogg",
    "res://audio/sfx/janus_glass_slap_01.ogg",
    "res://audio/sfx/janus_glass_slap_02.ogg",
@@ -1952,6 +1982,7 @@
   "page": "https://opengameart.org/content/12-wet-towel-hittingfallingpunching-floor-sounds",
   "files_used": [
    "wet_towel_on_floor/wet_towel_on_floor-01.flac",
+   "wet_towel_on_floor/wet_towel_on_floor-03.flac",
    "wet_towel_on_floor/wet_towel_on_floor-04.flac",
    "wet_towel_on_floor/wet_towel_on_floor-05.flac",
    "wet_towel_on_floor/wet_towel_on_floor-06.flac",
@@ -1964,6 +1995,7 @@
   "outputs": [
    "res://audio/sfx/coat_wet_off_01.ogg",
    "res://audio/sfx/coat_wet_off_02.ogg",
+   "res://audio/sfx/cuff_reach_01.ogg",
    "res://audio/sfx/mat_wet_01.ogg",
    "res://audio/sfx/mat_wet_02.ogg",
    "res://audio/sfx/mat_wet_03.ogg",
@@ -1973,6 +2005,7 @@
    "res://audio/sfx/rope_throw_01.ogg",
    "res://audio/sfx/rope_throw_02.ogg",
    "res://audio/sfx/rope_throw_03.ogg",
+   "res://audio/sfx/sit_by_glass_01.ogg",
    "res://audio/sfx/umbrella_break_01.ogg",
    "res://audio/sfx/umbrella_break_02.ogg",
    "res://audio/sfx/umbrella_break_03.ogg",
@@ -2249,6 +2282,7 @@
    "res://audio/sfx/amb_kitchen_night_01.ogg",
    "res://audio/sfx/coat_wet_off_01.ogg",
    "res://audio/sfx/coat_wet_off_02.ogg",
+   "res://audio/sfx/cuff_reach_01.ogg",
    "res://audio/sfx/film_sink_01.ogg",
    "res://audio/sfx/film_slip_lift_01.ogg",
    "res://audio/sfx/film_slip_lift_02.ogg",
@@ -2289,6 +2323,7 @@
    "res://audio/sfx/rope_throw_01.ogg",
    "res://audio/sfx/rope_throw_02.ogg",
    "res://audio/sfx/rope_throw_03.ogg",
+   "res://audio/sfx/sit_by_glass_01.ogg",
    "res://audio/sfx/smoke_tin_01.ogg",
    "res://audio/sfx/smoke_tin_02.ogg",
    "res://audio/sfx/smoke_tin_03.ogg",
@@ -2527,6 +2562,7 @@
    "res://audio/sfx/leg_worn_02.ogg",
    "res://audio/sfx/leg_worn_03.ogg",
    "res://audio/sfx/leg_worn_04.ogg",
+   "res://audio/sfx/lever_press_01.ogg",
    "res://audio/sfx/mat_metal_01.ogg",
    "res://audio/sfx/mat_metal_02.ogg",
    "res://audio/sfx/mat_metal_04.ogg",
@@ -2564,6 +2600,7 @@
    "res://audio/sfx/ricochet_03.ogg",
    "res://audio/sfx/ricochet_05.ogg",
    "res://audio/sfx/ricochet_06.ogg",
+   "res://audio/sfx/sit_by_glass_01.ogg",
    "res://audio/sfx/thorn_stub_pick_01.ogg",
    "res://audio/sfx/thorn_stub_pick_02.ogg",
    "res://audio/sfx/vend_can_drop_01.ogg",
@@ -2618,6 +2655,7 @@
    "bfh1_glass_falling_02.ogg",
    "bfh1_glass_falling_03.ogg",
    "bfh1_glass_falling_04.ogg",
+   "bfh1_glass_hit_01.ogg",
    "bfh1_hit_03.ogg",
    "bfh1_hit_04.ogg",
    "bfh1_hit_05.ogg",
@@ -2659,6 +2697,7 @@
    "res://audio/sfx/can_tip_01.ogg",
    "res://audio/sfx/can_tip_02.ogg",
    "res://audio/sfx/chain_unwrap_03.ogg",
+   "res://audio/sfx/chair_read_stop_01.ogg",
    "res://audio/sfx/chomp_01.ogg",
    "res://audio/sfx/chomp_02.ogg",
    "res://audio/sfx/chomp_03.ogg",
@@ -2713,9 +2752,13 @@
    "res://audio/sfx/leg_break_01.ogg",
    "res://audio/sfx/leg_worn_02.ogg",
    "res://audio/sfx/leg_worn_04.ogg",
+   "res://audio/sfx/lever_press_01.ogg",
    "res://audio/sfx/load_land_01.ogg",
    "res://audio/sfx/load_land_02.ogg",
    "res://audio/sfx/load_land_03.ogg",
+   "res://audio/sfx/mast_lamp_out_01.ogg",
+   "res://audio/sfx/mast_lamp_out_02.ogg",
+   "res://audio/sfx/mast_lamp_out_03.ogg",
    "res://audio/sfx/mat_armor_01.ogg",
    "res://audio/sfx/mat_armor_02.ogg",
    "res://audio/sfx/mat_armor_03.ogg",
@@ -3176,6 +3219,8 @@
    "res://audio/sfx/gate_clamp_hold_02.ogg",
    "res://audio/sfx/gate_clamp_hold_03.ogg",
    "res://audio/sfx/gate_clamp_hold_04.ogg",
+   "res://audio/sfx/glass_skin_drag_01.ogg",
+   "res://audio/sfx/lever_press_01.ogg",
    "res://audio/sfx/walkway_creak_01.ogg",
    "res://audio/sfx/walkway_creak_02.ogg",
    "res://audio/sfx/walkway_creak_03.ogg"
@@ -3343,6 +3388,7 @@
    "res://audio/sfx/block_power_02.ogg",
    "res://audio/sfx/block_power_03.ogg",
    "res://audio/sfx/block_power_04.ogg",
+   "res://audio/sfx/chair_read_stop_01.ogg",
    "res://audio/sfx/gate_scan_01.ogg",
    "res://audio/sfx/gate_scan_02.ogg",
    "res://audio/sfx/gate_scan_03.ogg",
@@ -3350,6 +3396,9 @@
    "res://audio/sfx/lamp_wake_02.ogg",
    "res://audio/sfx/lamp_wake_03.ogg",
    "res://audio/sfx/lamp_wake_04.ogg",
+   "res://audio/sfx/mast_lamp_out_01.ogg",
+   "res://audio/sfx/mast_lamp_out_02.ogg",
+   "res://audio/sfx/mast_lamp_out_03.ogg",
    "res://audio/sfx/pump_charge_01.ogg",
    "res://audio/sfx/pump_charge_02.ogg",
    "res://audio/sfx/pump_charge_03.ogg",
@@ -3470,6 +3519,8 @@
    "res://audio/sfx/lamp_wake_02.ogg",
    "res://audio/sfx/lamp_wake_03.ogg",
    "res://audio/sfx/lamp_wake_04.ogg",
+   "res://audio/sfx/lever_leave_01.ogg",
+   "res://audio/sfx/lever_touch_01.ogg",
    "res://audio/sfx/spin_01.ogg",
    "res://audio/sfx/spin_02.ogg",
    "res://audio/sfx/spin_03.ogg",
@@ -3586,6 +3637,7 @@
    "res://audio/sfx/land_wood_01.ogg",
    "res://audio/sfx/land_wood_02.ogg",
    "res://audio/sfx/land_wood_03.ogg",
+   "res://audio/sfx/mum_chair_turn_01.ogg",
    "res://audio/sfx/pickup_01.ogg",
    "res://audio/sfx/pickup_02.ogg",
    "res://audio/sfx/pickup_03.ogg",
@@ -3694,6 +3746,7 @@
    "res://audio/sfx/hound_leap_02.ogg",
    "res://audio/sfx/hound_leap_03.ogg",
    "res://audio/sfx/hound_leap_04.ogg",
+   "res://audio/sfx/lever_touch_01.ogg",
    "res://audio/sfx/melee_blade_block_01.ogg",
    "res://audio/sfx/melee_blade_block_02.ogg",
    "res://audio/sfx/melee_blade_block_03.ogg",
@@ -3941,6 +3994,19 @@
   "outputs": [
    "res://audio/sfx/door_steel_open_01.ogg",
    "res://audio/sfx/door_steel_open_02.ogg"
+  ]
+ },
+ "oga_light-switch-turn-on-and-off-sfx-0": {
+  "title": "Light Switch Turn On And Off SFX",
+  "author": "FunnyDude",
+  "license": "CC0-1.0",
+  "page": "https://opengameart.org/content/light-switch-turn-on-and-off-sfx-0",
+  "files_used": [
+   "light_switch_turn_off.mp3"
+  ],
+  "outputs": [
+   "res://audio/sfx/lever_press_01.ogg",
+   "res://audio/sfx/mast_lamp_out_02.ogg"
   ]
  },
  "oga_male-dead-voice": {
@@ -4269,6 +4335,21 @@
    "res://audio/sfx/hound_leap_04.ogg"
   ]
  },
+ "oga_sfx-circuit-breaker": {
+  "title": "SFX - Circuit breaker",
+  "author": "?",
+  "license": "CC0-1.0",
+  "page": "https://opengameart.org/content/sfx-circuit-breaker",
+  "files_used": [
+   "switch off.wav",
+   "switch on.wav"
+  ],
+  "outputs": [
+   "res://audio/sfx/lever_press_01.ogg",
+   "res://audio/sfx/mast_lamp_out_01.ogg",
+   "res://audio/sfx/mast_lamp_out_03.ogg"
+  ]
+ },
  "oga_sfx-plug-in-plug-out": {
   "title": "SFX - Plug In, Plug Out",
   "author": "?",
@@ -4353,6 +4434,7 @@
    "res://audio/sfx/brush_cloth_03.ogg",
    "res://audio/sfx/brush_cloth_04.ogg",
    "res://audio/sfx/ch2_sink_rinse_01.ogg",
+   "res://audio/sfx/cuff_reach_01.ogg",
    "res://audio/sfx/dash_01.ogg",
    "res://audio/sfx/dash_02.ogg",
    "res://audio/sfx/felt_slide_01.ogg",
@@ -4360,9 +4442,11 @@
    "res://audio/sfx/film_gasp_01.ogg",
    "res://audio/sfx/film_slip_lift_01.ogg",
    "res://audio/sfx/film_slip_lift_02.ogg",
+   "res://audio/sfx/head_on_glass_01.ogg",
    "res://audio/sfx/janus_sheet_01.ogg",
    "res://audio/sfx/janus_sheet_02.ogg",
    "res://audio/sfx/janus_sheet_03.ogg",
+   "res://audio/sfx/mum_chair_turn_01.ogg",
    "res://audio/sfx/pencil_rub_01.ogg",
    "res://audio/sfx/prop_box_break_01.ogg",
    "res://audio/sfx/prop_box_break_02.ogg",
@@ -4381,6 +4465,7 @@
    "res://audio/sfx/umbrella_open_01.ogg",
    "res://audio/sfx/umbrella_open_02.ogg",
    "res://audio/sfx/umbrella_open_03.ogg",
+   "res://audio/sfx/wool_reach_01.ogg",
    "res://audio/sfx/yong_cord_off_01.ogg",
    "res://audio/sfx/yong_cord_off_02.ogg",
    "res://audio/sfx/yong_ledger_page_01.ogg",
@@ -4495,6 +4580,18 @@
   ],
   "outputs": [
    "res://audio/sfx/iron_whistle_01.ogg"
+  ]
+ },
+ "oga_stove-switch": {
+  "title": "stove switch",
+  "author": "TinyWorlds",
+  "license": "CC0-1.0",
+  "page": "https://opengameart.org/content/stove-switch",
+  "files_used": [
+   "switch_strength_stove_01.ogg"
+  ],
+  "outputs": [
+   "res://audio/sfx/lever_press_01.ogg"
   ]
  },
  "oga_swish-bamboo-stick-weapon-swhoshes": {
@@ -5142,6 +5239,18 @@
   ],
   "outputs": [
    "res://audio/music/calm_freight.ogg"
+  ]
+ },
+ "oga_the-final-battle": {
+  "title": "The Final Battle",
+  "author": "skrjablin",
+  "license": "CC0-1.0",
+  "page": "https://opengameart.org/content/the-final-battle",
+  "files_used": [
+   "the_final_battle.ogg"
+  ],
+  "outputs": [
+   "res://audio/film/roof.ogg"
   ]
  }
 }

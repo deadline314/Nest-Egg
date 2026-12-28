@@ -49660,6 +49660,1328 @@
      ]
     }
    ]
+  },
+  "mum_chair_turn": {
+   "category": "foley",
+   "volume_db": -10.0,
+   "note": "ST-99：老太太在木椅上轉過身：木頭吃到重量，毛衣擦過椅背，坐墊壓下去，椅子最後再響一下",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "oga_100-cc0-metal-and-wood-sfx",
+       "file": "wood_squeak_01.ogg",
+       "mode": "raw",
+       "start": 0.06,
+       "fade_in_ms": 12,
+       "max_len": 0.2046,
+       "fade_out_ms": 190,
+       "gain_db": 1,
+       "lowpass": 2600,
+       "highpass": 140,
+       "rate": 0.62
+      },
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-13-Heavy Clothing Movement in Room.mp3",
+       "mode": "raw",
+       "start": 5.62,
+       "fade_in_ms": 130,
+       "max_len": 0.5504,
+       "fade_out_ms": 300,
+       "gain_db": -5,
+       "lowpass": 2700,
+       "highpass": 170,
+       "rate": 0.86,
+       "delay_ms": 110
+      },
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Cloth, Rustle/320143__owlstorm__blanket-movement-5.wav",
+       "mode": "raw",
+       "start": 2.24,
+       "fade_in_ms": 70,
+       "max_len": 0.357,
+       "fade_out_ms": 260,
+       "gain_db": -6,
+       "lowpass": 1900,
+       "highpass": 110,
+       "rate": 0.85,
+       "delay_ms": 330
+      },
+      {
+       "pack": "oga_fantasy-sound-effects-tinysized-sfx",
+       "file": "sfx-cc0/floor-creak-01.wav",
+       "mode": "raw",
+       "start": 0.14,
+       "fade_in_ms": 8,
+       "max_len": 0.1512,
+       "fade_out_ms": 140,
+       "gain_db": -6,
+       "lowpass": 1900,
+       "highpass": 130,
+       "rate": 0.72,
+       "delay_ms": 420
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R24-08-Single Thumps or Whacks.mp3",
+       "mode": "raw",
+       "start": 7.1098,
+       "fade_in_ms": 6,
+       "max_len": 0.072,
+       "fade_out_ms": 70,
+       "gain_db": -11,
+       "lowpass": 420,
+       "rate": 0.8,
+       "delay_ms": 520
+      },
+      {
+       "pack": "ia_red-library-foley-props-1",
+       "file": "R17-15-General Rustling.mp3",
+       "mode": "raw",
+       "start": 7.2,
+       "fade_in_ms": 80,
+       "max_len": 0.264,
+       "fade_out_ms": 220,
+       "gain_db": -11,
+       "lowpass": 2600,
+       "highpass": 300,
+       "rate": 0.8,
+       "delay_ms": 640
+      },
+      {
+       "pack": "oga_100-cc0-metal-and-wood-sfx",
+       "file": "wood_squeak_02.ogg",
+       "mode": "raw",
+       "start": 0.09,
+       "fade_in_ms": 8,
+       "max_len": 0.1334,
+       "fade_out_ms": 120,
+       "gain_db": -7,
+       "lowpass": 2100,
+       "highpass": 160,
+       "rate": 0.58,
+       "delay_ms": 880
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "mum_look_up": {
+   "category": "foley",
+   "volume_db": -14.5,
+   "note": "ST-99：老太太抬起頭：毛衣領口輕輕擦一下",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-13-Heavy Clothing Movement in Room.mp3",
+       "mode": "raw",
+       "start": 5.72,
+       "fade_in_ms": 90,
+       "max_len": 0.3465,
+       "fade_out_ms": 200,
+       "gain_db": 0,
+       "lowpass": 3000,
+       "highpass": 260,
+       "rate": 1.05
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "yarn_pull": {
+   "category": "foley",
+   "volume_db": -17.0,
+   "note": "ST-99：補襪子拉一針：毛線一點一點穿過織好的布",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-14-Heavy Clothing Movement in Room.mp3",
+       "mode": "raw",
+       "start": 5.62,
+       "fade_in_ms": 60,
+       "max_len": 0.3375,
+       "fade_out_ms": 110,
+       "gain_db": 0,
+       "lowpass": 5200,
+       "highpass": 900,
+       "rate": 1.35
+      },
+      {
+       "pack": "ia_red-library-foley-props-1",
+       "file": "R17-15-General Rustling.mp3",
+       "mode": "raw",
+       "start": 3.09,
+       "fade_in_ms": 40,
+       "max_len": 0.255,
+       "fade_out_ms": 90,
+       "gain_db": -7,
+       "lowpass": 6200,
+       "highpass": 1300,
+       "rate": 1.5,
+       "delay_ms": 70
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-14-Heavy Clothing Movement in Room.mp3",
+       "mode": "raw",
+       "start": 11.3,
+       "fade_in_ms": 60,
+       "max_len": 0.423,
+       "fade_out_ms": 110,
+       "gain_db": 0,
+       "lowpass": 5200,
+       "highpass": 900,
+       "rate": 1.4100000000000001
+      },
+      {
+       "pack": "ia_red-library-foley-props-1",
+       "file": "R17-15-General Rustling.mp3",
+       "mode": "raw",
+       "start": 7.34,
+       "fade_in_ms": 40,
+       "max_len": 0.225,
+       "fade_out_ms": 90,
+       "gain_db": -7,
+       "lowpass": 6200,
+       "highpass": 1300,
+       "rate": 1.5,
+       "delay_ms": 95
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-14-Heavy Clothing Movement in Room.mp3",
+       "mode": "raw",
+       "start": 16.4,
+       "fade_in_ms": 60,
+       "max_len": 0.3234,
+       "fade_out_ms": 110,
+       "gain_db": 0,
+       "lowpass": 5200,
+       "highpass": 900,
+       "rate": 1.4700000000000002
+      },
+      {
+       "pack": "ia_red-library-foley-props-1",
+       "file": "R17-15-General Rustling.mp3",
+       "mode": "raw",
+       "start": 11.9,
+       "fade_in_ms": 40,
+       "max_len": 0.285,
+       "fade_out_ms": 90,
+       "gain_db": -7,
+       "lowpass": 6200,
+       "highpass": 1300,
+       "rate": 1.5,
+       "delay_ms": 60
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-14-Heavy Clothing Movement in Room.mp3",
+       "mode": "raw",
+       "start": 5.95,
+       "fade_in_ms": 60,
+       "max_len": 0.4284,
+       "fade_out_ms": 110,
+       "gain_db": 0,
+       "lowpass": 5200,
+       "highpass": 900,
+       "rate": 1.53
+      },
+      {
+       "pack": "ia_red-library-foley-props-1",
+       "file": "R17-15-General Rustling.mp3",
+       "mode": "raw",
+       "start": 16.29,
+       "fade_in_ms": 40,
+       "max_len": 0.24,
+       "fade_out_ms": 90,
+       "gain_db": -7,
+       "lowpass": 6200,
+       "highpass": 1300,
+       "rate": 1.5,
+       "delay_ms": 80
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-14-Heavy Clothing Movement in Room.mp3",
+       "mode": "raw",
+       "start": 11.02,
+       "fade_in_ms": 60,
+       "max_len": 0.3816,
+       "fade_out_ms": 110,
+       "gain_db": 0,
+       "lowpass": 5200,
+       "highpass": 900,
+       "rate": 1.59
+      },
+      {
+       "pack": "ia_red-library-foley-props-1",
+       "file": "R17-15-General Rustling.mp3",
+       "mode": "raw",
+       "start": 10.47,
+       "fade_in_ms": 40,
+       "max_len": 0.27,
+       "fade_out_ms": 90,
+       "gain_db": -7,
+       "lowpass": 6200,
+       "highpass": 1300,
+       "rate": 1.5,
+       "delay_ms": 75
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "wool_reach": {
+   "category": "foley",
+   "volume_db": -16.0,
+   "note": "ST-99：老太太的手慢慢伸過去：毛衣袖子順著手臂滑開",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Cloth, Rustle/320143__owlstorm__blanket-movement-5.wav",
+       "mode": "raw",
+       "start": 3.62,
+       "fade_in_ms": 260,
+       "max_len": 0.72,
+       "fade_out_ms": 420,
+       "gain_db": 0,
+       "lowpass": 2400,
+       "highpass": 160,
+       "rate": 0.8
+      },
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-13-Heavy Clothing Movement in Room.mp3",
+       "mode": "raw",
+       "start": 18.66,
+       "fade_in_ms": 180,
+       "max_len": 0.527,
+       "fade_out_ms": 320,
+       "gain_db": -6,
+       "lowpass": 2600,
+       "highpass": 220,
+       "rate": 0.85,
+       "delay_ms": 420
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "glass_fingertips": {
+   "category": "foley",
+   "volume_db": -10.0,
+   "note": "ST-99：手指一根一根貼到玻璃上：四下很輕的肉墊，玻璃悶悶應一聲",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R15-20-Padded Hits.mp3",
+       "mode": "raw",
+       "start": 4.9584,
+       "fade_in_ms": 3,
+       "max_len": 0.063,
+       "fade_out_ms": 32,
+       "gain_db": -3,
+       "lowpass": 1500,
+       "highpass": 90,
+       "rate": 1.5
+      },
+      {
+       "pack": "oga_100-cc0-sfx-2",
+       "file": "sfx100v2_glass_01.ogg",
+       "mode": "raw",
+       "start": 0.008,
+       "fade_in_ms": 2,
+       "max_len": 0.0285,
+       "fade_out_ms": 38,
+       "gain_db": -20,
+       "lowpass": 2200,
+       "highpass": 350,
+       "rate": 0.62,
+       "delay_ms": 1
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R15-20-Padded Hits.mp3",
+       "mode": "raw",
+       "start": 4.9584,
+       "fade_in_ms": 3,
+       "max_len": 0.068,
+       "fade_out_ms": 32,
+       "gain_db": 0,
+       "lowpass": 1500,
+       "highpass": 90,
+       "rate": 1.62,
+       "delay_ms": 108
+      },
+      {
+       "pack": "oga_100-cc0-sfx-2",
+       "file": "sfx100v2_glass_01.ogg",
+       "mode": "raw",
+       "start": 0.008,
+       "fade_in_ms": 2,
+       "max_len": 0.0308,
+       "fade_out_ms": 38,
+       "gain_db": -17,
+       "lowpass": 2200,
+       "highpass": 350,
+       "rate": 0.67,
+       "delay_ms": 109
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R15-20-Padded Hits.mp3",
+       "mode": "raw",
+       "start": 4.9584,
+       "fade_in_ms": 3,
+       "max_len": 0.0731,
+       "fade_out_ms": 32,
+       "gain_db": -4,
+       "lowpass": 1500,
+       "highpass": 90,
+       "rate": 1.74,
+       "delay_ms": 204
+      },
+      {
+       "pack": "oga_100-cc0-sfx-2",
+       "file": "sfx100v2_glass_01.ogg",
+       "mode": "raw",
+       "start": 0.008,
+       "fade_in_ms": 2,
+       "max_len": 0.0331,
+       "fade_out_ms": 38,
+       "gain_db": -21,
+       "lowpass": 2200,
+       "highpass": 350,
+       "rate": 0.72,
+       "delay_ms": 205
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R15-20-Padded Hits.mp3",
+       "mode": "raw",
+       "start": 4.9584,
+       "fade_in_ms": 3,
+       "max_len": 0.0781,
+       "fade_out_ms": 32,
+       "gain_db": -1,
+       "lowpass": 1500,
+       "highpass": 90,
+       "rate": 1.8599999999999999,
+       "delay_ms": 318
+      },
+      {
+       "pack": "oga_100-cc0-sfx-2",
+       "file": "sfx100v2_glass_01.ogg",
+       "mode": "raw",
+       "start": 0.008,
+       "fade_in_ms": 2,
+       "max_len": 0.0354,
+       "fade_out_ms": 38,
+       "gain_db": -18,
+       "lowpass": 2200,
+       "highpass": 350,
+       "rate": 0.77,
+       "delay_ms": 319
+      },
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-14-Heavy Clothing Movement in Room.mp3",
+       "mode": "raw",
+       "start": 10.94,
+       "fade_in_ms": 60,
+       "max_len": 0.189,
+       "fade_out_ms": 130,
+       "gain_db": -15,
+       "lowpass": 2600,
+       "highpass": 500,
+       "rate": 0.9,
+       "delay_ms": 330
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "glass_skin_drag": {
+   "category": "foley",
+   "volume_db": -14.5,
+   "note": "ST-99：指腹隔著玻璃順著補丁慢慢摸過去：皮膚有點黏，走走停停",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-14-Heavy Clothing Movement in Room.mp3",
+       "mode": "raw",
+       "start": 10.92,
+       "fade_in_ms": 240,
+       "max_len": 0.418,
+       "fade_out_ms": 330,
+       "gain_db": -1,
+       "lowpass": 2600,
+       "highpass": 420,
+       "rate": 0.55
+      },
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-34-Drag Body Across Floor.mp3",
+       "mode": "raw",
+       "start": 17.1,
+       "fade_in_ms": 260,
+       "max_len": 0.81,
+       "fade_out_ms": 420,
+       "gain_db": -5,
+       "lowpass": 2900,
+       "highpass": 600,
+       "rate": 0.9,
+       "delay_ms": 560
+      },
+      {
+       "pack": "oga_creaky-door-hinge-spooky",
+       "file": "creaky_door_hinge.wav",
+       "mode": "raw",
+       "start": 2.4,
+       "fade_in_ms": 120,
+       "max_len": 0.713,
+       "fade_out_ms": 260,
+       "gain_db": -15,
+       "lowpass": 2700,
+       "highpass": 900,
+       "rate": 1.15,
+       "delay_ms": 430
+      },
+      {
+       "pack": "oga_creaky-door-hinge-spooky",
+       "file": "creaky_door_hinge.wav",
+       "mode": "raw",
+       "start": 2.71,
+       "fade_in_ms": 90,
+       "max_len": 0.42,
+       "fade_out_ms": 220,
+       "gain_db": -18,
+       "lowpass": 2500,
+       "highpass": 900,
+       "rate": 1.0,
+       "delay_ms": 1080
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "cuff_reach": {
+   "category": "foley",
+   "volume_db": -12.0,
+   "note": "ST-99：濕的外套袖口伸過去：厚布沉沉折一下，袖口的水甩掉一點",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Cloth, Rustle/320141__owlstorm__blanket-movement-3.wav",
+       "mode": "raw",
+       "start": 1.78,
+       "fade_in_ms": 150,
+       "max_len": 0.5456,
+       "fade_out_ms": 300,
+       "gain_db": 0,
+       "lowpass": 2300,
+       "highpass": 130,
+       "rate": 0.88
+      },
+      {
+       "pack": "oga_12-wet-towel-hittingfallingpunching-floor-sounds",
+       "file": "wet_towel_on_floor/wet_towel_on_floor-05.flac",
+       "mode": "raw",
+       "start": 0.02,
+       "fade_in_ms": 20,
+       "max_len": 0.096,
+       "fade_out_ms": 90,
+       "gain_db": -15,
+       "lowpass": 2600,
+       "highpass": 300,
+       "rate": 0.8,
+       "delay_ms": 330
+      },
+      {
+       "pack": "oga_40-cc0-water-splash-slime-sfx",
+       "file": "splash_12.ogg",
+       "mode": "raw",
+       "start": 0.0544,
+       "fade_in_ms": 1.5,
+       "max_len": 0.084,
+       "fade_out_ms": 50,
+       "gain_db": -15,
+       "lowpass": 4200,
+       "highpass": 600,
+       "rate": 1.2,
+       "delay_ms": 520
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "lever_touch": {
+   "category": "foley",
+   "volume_db": -7.5,
+   "note": "ST-99：拇指放到舊拉桿上：鐵桿在孔裡鬆鬆晃一下，手指才壓穩",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R15-20-Padded Hits.mp3",
+       "mode": "raw",
+       "start": 4.9584,
+       "fade_in_ms": 3,
+       "max_len": 0.0644,
+       "fade_out_ms": 34,
+       "gain_db": -6,
+       "lowpass": 1300,
+       "highpass": 90,
+       "rate": 1.4
+      },
+      {
+       "pack": "oga_equipment-clicks-iii",
+       "file": "equipment_clicks3.wav",
+       "mode": "raw",
+       "start": 0.8858,
+       "fade_in_ms": 1.5,
+       "max_len": 0.0304,
+       "fade_out_ms": 34,
+       "gain_db": -2,
+       "lowpass": 3300,
+       "highpass": 260,
+       "rate": 0.66,
+       "delay_ms": 14
+      },
+      {
+       "pack": "oga_fantasy-weapons-and-apparel-sfx-library",
+       "file": "sfx/sword-knife-clash-14.wav",
+       "mode": "raw",
+       "start": 0.0347,
+       "fade_in_ms": 2,
+       "max_len": 0.054,
+       "fade_out_ms": 70,
+       "gain_db": -15,
+       "lowpass": 3600,
+       "highpass": 500,
+       "rate": 0.6,
+       "delay_ms": 62
+      },
+      {
+       "pack": "oga_equipment-clicks-iii",
+       "file": "equipment_clicks3.wav",
+       "mode": "raw",
+       "start": 3.2821,
+       "fade_in_ms": 1.5,
+       "max_len": 0.0252,
+       "fade_out_ms": 26,
+       "gain_db": -9,
+       "lowpass": 3000,
+       "highpass": 300,
+       "rate": 0.74,
+       "delay_ms": 92
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "lever_press": {
+   "category": "foley",
+   "volume_db": -2.5,
+   "note": "ST-99：舊鐵盒的拉桿按到底：先吃力、卡住，鬆開以後一下到底，盒子裡的彈簧彈回來抖兩下",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "oga_creaky-door-hinge-spooky",
+       "file": "creaky_door_hinge.wav",
+       "mode": "raw",
+       "start": 1.02,
+       "fade_in_ms": 60,
+       "max_len": 0.156,
+       "fade_out_ms": 120,
+       "gain_db": -9,
+       "lowpass": 2000,
+       "highpass": 130,
+       "rate": 0.52
+      },
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - scrapes.wav",
+       "mode": "raw",
+       "start": 1.5,
+       "fade_in_ms": 40,
+       "max_len": 0.108,
+       "fade_out_ms": 90,
+       "gain_db": -13,
+       "lowpass": 2200,
+       "highpass": 200,
+       "rate": 0.6,
+       "delay_ms": 70
+      },
+      {
+       "pack": "oga_stove-switch",
+       "file": "switch_strength_stove_01.ogg",
+       "mode": "raw",
+       "start": 0.285,
+       "fade_in_ms": 1.5,
+       "max_len": 0.0231,
+       "fade_out_ms": 30,
+       "gain_db": -9,
+       "lowpass": 3600,
+       "highpass": 250,
+       "rate": 0.55,
+       "delay_ms": 225
+      },
+      {
+       "pack": "oga_light-switch-turn-on-and-off-sfx-0",
+       "file": "light_switch_turn_off.mp3",
+       "mode": "raw",
+       "start": 0.078,
+       "fade_in_ms": 1.5,
+       "max_len": 0.0266,
+       "fade_out_ms": 28,
+       "gain_db": -7,
+       "lowpass": 3800,
+       "highpass": 220,
+       "rate": 0.7,
+       "delay_ms": 405
+      },
+      {
+       "pack": "oga_sfx-circuit-breaker",
+       "file": "switch off.wav",
+       "mode": "raw",
+       "start": 0.436,
+       "fade_in_ms": 1.5,
+       "max_len": 0.0684,
+       "fade_out_ms": 70,
+       "gain_db": 0,
+       "lowpass": 3600,
+       "highpass": 80,
+       "rate": 0.72,
+       "delay_ms": 498
+      },
+      {
+       "pack": "oga_75-cc0-breaking-falling-hit-sfx",
+       "file": "bfh1_metal_hit_04.ogg",
+       "mode": "raw",
+       "start": 0,
+       "fade_in_ms": 1.5,
+       "max_len": 0.1054,
+       "fade_out_ms": 130,
+       "gain_db": -5,
+       "lowpass": 1500,
+       "highpass": 80,
+       "rate": 0.62,
+       "delay_ms": 500
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R24-08-Single Thumps or Whacks.mp3",
+       "mode": "raw",
+       "start": 9.992,
+       "fade_in_ms": 1.5,
+       "max_len": 0.0792,
+       "fade_out_ms": 80,
+       "gain_db": -5,
+       "lowpass": 420,
+       "rate": 0.72,
+       "delay_ms": 500
+      },
+      {
+       "pack": "oga_100-cc0-metal-and-wood-sfx",
+       "file": "metal_spring_01.ogg",
+       "mode": "raw",
+       "start": 0.115,
+       "fade_in_ms": 2,
+       "max_len": 0.105,
+       "fade_out_ms": 110,
+       "gain_db": -15,
+       "lowpass": 4200,
+       "highpass": 500,
+       "rate": 0.7,
+       "delay_ms": 585
+      },
+      {
+       "pack": "oga_100-cc0-metal-and-wood-sfx",
+       "file": "metal_spring_01.ogg",
+       "mode": "raw",
+       "start": 0.115,
+       "fade_in_ms": 2,
+       "max_len": 0.0726,
+       "fade_out_ms": 80,
+       "gain_db": -21,
+       "lowpass": 3600,
+       "highpass": 500,
+       "rate": 0.66,
+       "delay_ms": 700
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "lever_leave": {
+   "category": "foley",
+   "volume_db": -9.0,
+   "note": "ST-99：手離開拉桿：桿子沒有回來，只有裡面的彈簧鬆一點，喀一聲",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "oga_equipment-clicks-iii",
+       "file": "equipment_clicks3.wav",
+       "mode": "raw",
+       "start": 1.4785,
+       "fade_in_ms": 1.5,
+       "max_len": 0.0228,
+       "fade_out_ms": 28,
+       "gain_db": -3,
+       "lowpass": 3000,
+       "highpass": 240,
+       "rate": 0.6
+      },
+      {
+       "pack": "oga_100-cc0-metal-and-wood-sfx",
+       "file": "metal_spring_02.ogg",
+       "mode": "raw",
+       "start": 0.185,
+       "fade_in_ms": 3,
+       "max_len": 0.0638,
+       "fade_out_ms": 85,
+       "gain_db": -11,
+       "lowpass": 3200,
+       "highpass": 400,
+       "rate": 0.58,
+       "delay_ms": 30
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "mast_lamp_out": {
+   "category": "foley",
+   "volume_db": -6.0,
+   "note": "ST-99：天線上一盞紅燈熄掉：接點彈開，電流停掉又竄一下，玻璃變冷喀一聲",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "oga_electric-buzz",
+       "file": "buzz_0.ogg",
+       "mode": "raw",
+       "start": 0.38,
+       "fade_in_ms": 3,
+       "max_len": 0.096,
+       "fade_out_ms": 30,
+       "gain_db": -5,
+       "lowpass": 2600,
+       "highpass": 90,
+       "rate": 0.8
+      },
+      {
+       "pack": "oga_sfx-circuit-breaker",
+       "file": "switch off.wav",
+       "mode": "raw",
+       "start": 0.436,
+       "fade_in_ms": 1.5,
+       "max_len": 0.046,
+       "fade_out_ms": 34,
+       "gain_db": 0,
+       "lowpass": 5200,
+       "highpass": 300,
+       "rate": 1.0,
+       "delay_ms": 8
+      },
+      {
+       "pack": "oga_electric-buzz",
+       "file": "buzz_0.ogg",
+       "mode": "raw",
+       "start": 0.2,
+       "fade_in_ms": 2,
+       "max_len": 0.0688,
+       "fade_out_ms": 50,
+       "gain_db": -8,
+       "lowpass": 3000,
+       "highpass": 120,
+       "rate": 0.86,
+       "delay_ms": 122
+      },
+      {
+       "pack": "oga_75-cc0-breaking-falling-hit-sfx",
+       "file": "bfh1_glass_hit_01.ogg",
+       "mode": "raw",
+       "start": 0.088,
+       "fade_in_ms": 1.5,
+       "max_len": 0.0312,
+       "fade_out_ms": 18.2,
+       "gain_db": -13,
+       "lowpass": 9000,
+       "highpass": 2200,
+       "rate": 1.2,
+       "delay_ms": 430
+      },
+      {
+       "pack": "oga_75-cc0-breaking-falling-hit-sfx",
+       "file": "bfh1_glass_hit_01.ogg",
+       "mode": "raw",
+       "start": 0.088,
+       "fade_in_ms": 1.5,
+       "max_len": 0.0377,
+       "fade_out_ms": 18.2,
+       "gain_db": -18,
+       "lowpass": 9000,
+       "highpass": 2200,
+       "rate": 1.45,
+       "delay_ms": 760
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_electric-buzz",
+       "file": "buzz_0.ogg",
+       "mode": "raw",
+       "start": 0.1,
+       "fade_in_ms": 3,
+       "max_len": 0.0612,
+       "fade_out_ms": 30,
+       "gain_db": -5,
+       "lowpass": 2600,
+       "highpass": 90,
+       "rate": 0.68
+      },
+      {
+       "pack": "oga_light-switch-turn-on-and-off-sfx-0",
+       "file": "light_switch_turn_off.mp3",
+       "mode": "raw",
+       "start": 0.078,
+       "fade_in_ms": 1.5,
+       "max_len": 0.0368,
+       "fade_out_ms": 34,
+       "gain_db": 0,
+       "lowpass": 5200,
+       "highpass": 300,
+       "rate": 0.8,
+       "delay_ms": 8
+      },
+      {
+       "pack": "oga_electric-buzz",
+       "file": "buzz_0.ogg",
+       "mode": "raw",
+       "start": 0.45,
+       "fade_in_ms": 2,
+       "max_len": 0.0504,
+       "fade_out_ms": 40,
+       "gain_db": -8,
+       "lowpass": 3000,
+       "highpass": 120,
+       "rate": 0.72,
+       "delay_ms": 122
+      },
+      {
+       "pack": "oga_75-cc0-breaking-falling-hit-sfx",
+       "file": "bfh1_glass_hit_01.ogg",
+       "mode": "raw",
+       "start": 0.088,
+       "fade_in_ms": 1.5,
+       "max_len": 0.0247,
+       "fade_out_ms": 18.2,
+       "gain_db": -14,
+       "lowpass": 9000,
+       "highpass": 2200,
+       "rate": 0.95,
+       "delay_ms": 520
+      }
+     ],
+     "drive_db": 2
+    },
+    {
+     "layers": [
+      {
+       "pack": "oga_electric-buzz",
+       "file": "buzz_0.ogg",
+       "mode": "raw",
+       "start": 0.62,
+       "fade_in_ms": 3,
+       "max_len": 0.117,
+       "fade_out_ms": 30,
+       "gain_db": -5,
+       "lowpass": 2600,
+       "highpass": 90,
+       "rate": 0.9
+      },
+      {
+       "pack": "oga_sfx-circuit-breaker",
+       "file": "switch on.wav",
+       "mode": "raw",
+       "start": 0.476,
+       "fade_in_ms": 1.5,
+       "max_len": 0.0396,
+       "fade_out_ms": 34,
+       "gain_db": 0,
+       "lowpass": 5200,
+       "highpass": 300,
+       "rate": 0.86,
+       "delay_ms": 8
+      },
+      {
+       "pack": "oga_electric-buzz",
+       "file": "buzz_0.ogg",
+       "mode": "raw",
+       "start": 0.3,
+       "fade_in_ms": 2,
+       "max_len": 0.1235,
+       "fade_out_ms": 100,
+       "gain_db": -8,
+       "lowpass": 3000,
+       "highpass": 120,
+       "rate": 0.95,
+       "delay_ms": 122
+      },
+      {
+       "pack": "oga_75-cc0-breaking-falling-hit-sfx",
+       "file": "bfh1_glass_hit_01.ogg",
+       "mode": "raw",
+       "start": 0.088,
+       "fade_in_ms": 1.5,
+       "max_len": 0.0351,
+       "fade_out_ms": 18.2,
+       "gain_db": -15,
+       "lowpass": 9000,
+       "highpass": 2200,
+       "rate": 1.35,
+       "delay_ms": 350
+      },
+      {
+       "pack": "oga_75-cc0-breaking-falling-hit-sfx",
+       "file": "bfh1_glass_hit_01.ogg",
+       "mode": "raw",
+       "start": 0.088,
+       "fade_in_ms": 1.5,
+       "max_len": 0.0273,
+       "fade_out_ms": 18.2,
+       "gain_db": -13,
+       "lowpass": 9000,
+       "highpass": 2200,
+       "rate": 1.05,
+       "delay_ms": 610
+      },
+      {
+       "pack": "oga_75-cc0-breaking-falling-hit-sfx",
+       "file": "bfh1_glass_hit_01.ogg",
+       "mode": "raw",
+       "start": 0.088,
+       "fade_in_ms": 1.5,
+       "max_len": 0.039,
+       "fade_out_ms": 18.2,
+       "gain_db": -19,
+       "lowpass": 9000,
+       "highpass": 2200,
+       "rate": 1.5,
+       "delay_ms": 1010
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "chair_read_stop": {
+   "category": "foley",
+   "volume_db": -11.0,
+   "note": "ST-99：椅子不再讀了：電流斷掉、掙扎一下，裡面的小馬達慢慢停下來，燈罩變冷喀兩聲",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "oga_electric-buzz",
+       "file": "buzz_0.ogg",
+       "mode": "raw",
+       "start": 0.3,
+       "fade_in_ms": 3,
+       "max_len": 0.07,
+       "fade_out_ms": 30,
+       "gain_db": -4,
+       "lowpass": 2200,
+       "highpass": 80,
+       "rate": 0.7
+      },
+      {
+       "pack": "oga_electric-buzz",
+       "file": "buzz_0.ogg",
+       "mode": "raw",
+       "start": 0.52,
+       "fade_in_ms": 2,
+       "max_len": 0.06,
+       "fade_out_ms": 45,
+       "gain_db": -7,
+       "lowpass": 2800,
+       "highpass": 120,
+       "rate": 0.8,
+       "delay_ms": 100
+      },
+      {
+       "pack": "ia_red-library-machines-1",
+       "file": "R03-30-Large Factory Machines Starts, Works, Stops.mp3",
+       "mode": "raw",
+       "start": 18.7,
+       "fade_in_ms": 25,
+       "max_len": 1.054,
+       "fade_out_ms": 1650,
+       "gain_db": -5,
+       "lowpass": 1100,
+       "highpass": 60,
+       "rate": 0.62,
+       "delay_ms": 30
+      },
+      {
+       "pack": "oga_75-cc0-breaking-falling-hit-sfx",
+       "file": "bfh1_glass_hit_01.ogg",
+       "mode": "raw",
+       "start": 0.088,
+       "fade_in_ms": 1.5,
+       "max_len": 0.026,
+       "fade_out_ms": 18.2,
+       "gain_db": -14,
+       "lowpass": 9000,
+       "highpass": 2200,
+       "rate": 1.0,
+       "delay_ms": 690
+      },
+      {
+       "pack": "oga_75-cc0-breaking-falling-hit-sfx",
+       "file": "bfh1_glass_hit_01.ogg",
+       "mode": "raw",
+       "start": 0.088,
+       "fade_in_ms": 1.5,
+       "max_len": 0.0338,
+       "fade_out_ms": 18.2,
+       "gain_db": -17,
+       "lowpass": 9000,
+       "highpass": 2200,
+       "rate": 1.3,
+       "delay_ms": 1290
+      },
+      {
+       "pack": "oga_75-cc0-breaking-falling-hit-sfx",
+       "file": "bfh1_glass_hit_01.ogg",
+       "mode": "raw",
+       "start": 0.088,
+       "fade_in_ms": 1.5,
+       "max_len": 0.0286,
+       "fade_out_ms": 18.2,
+       "gain_db": -20,
+       "lowpass": 9000,
+       "highpass": 2200,
+       "rate": 1.1,
+       "delay_ms": 1960
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "sit_by_glass": {
+   "category": "foley",
+   "volume_db": -12.0,
+   "note": "ST-99：穿著濕外套背靠玻璃坐到地上：布貼著玻璃往下滑，坐實，鞋跟在濕地上拖一下",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-34-Drag Body Across Floor.mp3",
+       "mode": "raw",
+       "start": 2.9,
+       "fade_in_ms": 120,
+       "max_len": 0.5084,
+       "fade_out_ms": 200,
+       "gain_db": -4,
+       "lowpass": 2300,
+       "highpass": 160,
+       "rate": 0.82
+      },
+      {
+       "pack": "ia_red-library-foley-props-2",
+       "file": "R18-13-Heavy Clothing Movement in Room.mp3",
+       "mode": "raw",
+       "start": 20.35,
+       "fade_in_ms": 90,
+       "max_len": 0.3588,
+       "fade_out_ms": 220,
+       "gain_db": -7,
+       "lowpass": 2100,
+       "highpass": 130,
+       "rate": 0.78,
+       "delay_ms": 60
+      },
+      {
+       "pack": "oga_12-wet-towel-hittingfallingpunching-floor-sounds",
+       "file": "wet_towel_on_floor/wet_towel_on_floor-03.flac",
+       "mode": "raw",
+       "start": 0.0201,
+       "fade_in_ms": 4,
+       "max_len": 0.1656,
+       "fade_out_ms": 170,
+       "gain_db": -3,
+       "lowpass": 1500,
+       "highpass": 60,
+       "rate": 0.72,
+       "delay_ms": 540
+      },
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R24-08-Single Thumps or Whacks.mp3",
+       "mode": "raw",
+       "start": 5.9585,
+       "fade_in_ms": 4,
+       "max_len": 0.093,
+       "fade_out_ms": 110,
+       "gain_db": -2,
+       "lowpass": 360,
+       "rate": 0.62,
+       "delay_ms": 540
+      },
+      {
+       "pack": "oga_68-workshop-sounds",
+       "file": "workshop/workshop - scrape1.wav",
+       "mode": "raw",
+       "start": 0.22,
+       "fade_in_ms": 60,
+       "max_len": 0.231,
+       "fade_out_ms": 220,
+       "gain_db": -14,
+       "lowpass": 2000,
+       "highpass": 200,
+       "rate": 0.7,
+       "delay_ms": 900
+      },
+      {
+       "pack": "oga_40-cc0-water-splash-slime-sfx",
+       "file": "splash_06.ogg",
+       "mode": "raw",
+       "start": 0.0178,
+       "fade_in_ms": 1.5,
+       "max_len": 0.064,
+       "fade_out_ms": 60,
+       "gain_db": -13,
+       "lowpass": 3000,
+       "rate": 0.8,
+       "delay_ms": 1010
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
+  },
+  "head_on_glass": {
+   "category": "foley",
+   "volume_db": -13.0,
+   "note": "ST-99：後腦輕輕靠到厚玻璃上：悶悶一聲，整片玻璃低低應一下",
+   "variants": [
+    {
+     "layers": [
+      {
+       "pack": "ia_red-library-fights",
+       "file": "R15-20-Padded Hits.mp3",
+       "mode": "raw",
+       "start": 4.9584,
+       "fade_in_ms": 5,
+       "max_len": 0.075,
+       "fade_out_ms": 55,
+       "gain_db": -2,
+       "lowpass": 900,
+       "highpass": 60,
+       "rate": 1.0
+      },
+      {
+       "pack": "ia_red-library-impacts",
+       "file": "R28-55-Thumps on Large Hollow Wooden Surface.mp3",
+       "mode": "raw",
+       "start": 2.6911,
+       "fade_in_ms": 4,
+       "max_len": 0.26,
+       "fade_out_ms": 160,
+       "gain_db": -9,
+       "lowpass": 700,
+       "highpass": 90,
+       "rate": 1.3,
+       "delay_ms": 2
+      },
+      {
+       "pack": "oga_100-cc0-sfx-2",
+       "file": "sfx100v2_glass_01.ogg",
+       "mode": "raw",
+       "start": 0.008,
+       "fade_in_ms": 3,
+       "max_len": 0.0672,
+       "fade_out_ms": 130,
+       "gain_db": -19,
+       "lowpass": 1500,
+       "highpass": 200,
+       "rate": 0.42,
+       "delay_ms": 3
+      },
+      {
+       "pack": "oga_sound-effects-pack",
+       "file": "Cloth, Rustle/320141__owlstorm__blanket-movement-3.wav",
+       "mode": "raw",
+       "start": 2.0,
+       "fade_in_ms": 50,
+       "max_len": 0.234,
+       "fade_out_ms": 170,
+       "gain_db": -13,
+       "lowpass": 2200,
+       "highpass": 200,
+       "rate": 0.9,
+       "delay_ms": 40
+      }
+     ],
+     "drive_db": 2
+    }
+   ]
   }
  },
  "music": {

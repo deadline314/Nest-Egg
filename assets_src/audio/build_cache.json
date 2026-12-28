@@ -797,6 +797,10 @@
    "fp": "179111f4ddec60fb57d3e4bf5130448dabbc4bcc",
    "sha1": "d3cdcb3a60d23aad09db075fe33020ec5eff0c6c"
   },
+  "audio/sfx/chair_read_stop_01.ogg": {
+   "fp": "685b12d67cc3736b208a777731a923a6596c3118",
+   "sha1": "97c9d3806c4ba5c935388ef93d776c3234fd07bf"
+  },
   "audio/sfx/chomp_01.ogg": {
    "fp": "d9e70a2041c4485c613be2c3283b33263e34fb76",
    "sha1": "db2be6380165f6c45a968ab9bea9d2ecbac2ba86"
@@ -892,6 +896,10 @@
   "audio/sfx/crawl_windup_03.ogg": {
    "fp": "8d3a0276501049ebd0099c69b2706d309717637b",
    "sha1": "3c8c28c473b24b9d9784fc0acc2c77477821b511"
+  },
+  "audio/sfx/cuff_reach_01.ogg": {
+   "fp": "27ed8f487dbd525778f17faf4b844fbd4bcceaf2",
+   "sha1": "4b9b1d88b845f6ae9176d0d004abc0f68b79a956"
   },
   "audio/sfx/dash_01.ogg": {
    "fp": "6517b31d01e7980ab6b440eb45e41a04829eeba8",
@@ -1637,6 +1645,14 @@
    "fp": "afc999f033c7d53db43256c493642d47f58f48cd",
    "sha1": "43a66dc0361a8bd1c38b9b52c86517a5fae0eb89"
   },
+  "audio/sfx/glass_fingertips_01.ogg": {
+   "fp": "f7a9436e073878a914f3d44efaa3640382086424",
+   "sha1": "ae793dfe4d0db50dd64db6c58c2b5f784b5d0442"
+  },
+  "audio/sfx/glass_skin_drag_01.ogg": {
+   "fp": "46cde09bae49b649f67d11df505e5eefce9377f9",
+   "sha1": "0b3df97eb94eb00bd8466d156839ad429ca01c34"
+  },
   "audio/sfx/growl_01.ogg": {
    "fp": "d20473d5e9c1c549d820206261a24ffa7fbea891",
    "sha1": "a363b3bec02f5fcaddbc9eba4b59314a02fdd20c"
@@ -1736,6 +1752,10 @@
   "audio/sfx/haul_set_down_04.ogg": {
    "fp": "ccd214c67c144947c9b60a1ff4c4de8232670920",
    "sha1": "da1bc26af24bff5ea1d0101a9f1aa70cabce142f"
+  },
+  "audio/sfx/head_on_glass_01.ogg": {
+   "fp": "9a4e266f3442324c838dcbc0e2edb7a99f903f91",
+   "sha1": "d32693484a78a1c61e14ca40bc964adb976d3945"
   },
   "audio/sfx/hit_01.ogg": {
    "fp": "35714076b3dde0ebb191e19f24fccb40126743f6",
@@ -2229,6 +2249,18 @@
    "fp": "66cb0dce85bc65ca81eeac592c8735b60887f763",
    "sha1": "c7be55f84b25e496e460c441888690a6de043139"
   },
+  "audio/sfx/lever_leave_01.ogg": {
+   "fp": "b658eb8cd2cf987832628e7743ba5a9866ddf01e",
+   "sha1": "840af476d7df024bd0824e21c0257a20df59c600"
+  },
+  "audio/sfx/lever_press_01.ogg": {
+   "fp": "30f3f5990e081aeb8e9b4636d7d43f6cfefbb3e1",
+   "sha1": "e2de03b0a40fcd99e93b2975247e3e940599b661"
+  },
+  "audio/sfx/lever_touch_01.ogg": {
+   "fp": "d9254d59490fafea021308bc0a36f2bc56a9bedb",
+   "sha1": "b0476c01e44bd1006bb1398736b4a34403d0d466"
+  },
   "audio/sfx/load_land_01.ogg": {
    "fp": "7f8b3741940ffc1627c2a32612b8732917d2f937",
    "sha1": "86b7ef08c9b07d1bd6c3025c58d59a4fe55eebd4"
@@ -2244,6 +2276,18 @@
   "audio/sfx/low_health_01.ogg": {
    "fp": "be067a48d2a9fe2f17a48c1ba189465f34d9a85a",
    "sha1": "94d9bce202c440bbb0603f37117c11e061c757cf"
+  },
+  "audio/sfx/mast_lamp_out_01.ogg": {
+   "fp": "14dc434485a8a00dd7631d0e509b5eaadd04acf1",
+   "sha1": "d21830eba55a9c6a66df430160aa24da19121bb7"
+  },
+  "audio/sfx/mast_lamp_out_02.ogg": {
+   "fp": "ed6ede1fba4735913bed2fa3c7444a55ab86be2e",
+   "sha1": "0231d2c71230b4d3338bf673cc958b1cdc4ab9ba"
+  },
+  "audio/sfx/mast_lamp_out_03.ogg": {
+   "fp": "9c80011b15e4bb3dad95406e1f7e22b25e178649",
+   "sha1": "fdb9c8d806266789b9aad5b606734884c5a915bf"
   },
   "audio/sfx/mat_armor_01.ogg": {
    "fp": "53a27e41b693258b4db056d30d53a6a63f919862",
@@ -3172,6 +3216,14 @@
   "audio/sfx/melee_whip_swing_heavy_01.ogg": {
    "fp": "62d6356b7a836123fd3a283a010e1223eff78bc7",
    "sha1": "457da60b39f6cfff3e7efdb17142035f4353af3f"
+  },
+  "audio/sfx/mum_chair_turn_01.ogg": {
+   "fp": "03b9977490627d1249ce634f30586a5cf5fc9602",
+   "sha1": "af4cb45b02e10091f391510c91092576e7d60bd0"
+  },
+  "audio/sfx/mum_look_up_01.ogg": {
+   "fp": "8a3de207dedeed9341c161b02d5225bc35f41394",
+   "sha1": "d8fce321ee4087000d390292f3b2c53640ce01eb"
   },
   "audio/sfx/overclock_01.ogg": {
    "fp": "468f5b74b9d29c8bedc60fca12371395f81115fb",
@@ -4317,6 +4369,10 @@
    "fp": "ad2302c9c1dc3e7f1c4d524f09cb51aaf19e5edd",
    "sha1": "5ceac1b5cd69400f4564fd895b2e6560d9f20c55"
   },
+  "audio/sfx/sit_by_glass_01.ogg": {
+   "fp": "fc476a82f70143260d0d0f8ce77b4506da15f70e",
+   "sha1": "de1ff68eed4feac83f5cd80d1c21002b7f870ead"
+  },
   "audio/sfx/slip_take_01.ogg": {
    "fp": "28ede2cb592d0df8e05c9b88d92a16fcc1e58d95",
    "sha1": "c6b05dd94f83b3eafbfaa2ccbbd8b92e6c030601"
@@ -4904,6 +4960,30 @@
   "audio/sfx/whistle_snatch_03.ogg": {
    "fp": "44177f16c235c88bc26ac8219e96e08871b1f686",
    "sha1": "fb53de2a7d97b0d23af3aca37530afa594e1ce0c"
+  },
+  "audio/sfx/wool_reach_01.ogg": {
+   "fp": "e6dd21953f6932c22b52aa5ecb8d621426a2e22f",
+   "sha1": "358ca4aae37bff65371354295d4a5a6bc5b696fa"
+  },
+  "audio/sfx/yarn_pull_01.ogg": {
+   "fp": "56513e2ef6ea588ebbae382fe267898596600524",
+   "sha1": "5012265d3ee1603cc8d91a9c6865d27a7f0f33ed"
+  },
+  "audio/sfx/yarn_pull_02.ogg": {
+   "fp": "2a920783c98d8c5e3c767b1c3fe03985cede7b2a",
+   "sha1": "2abb16d56f93755d871593a98a6f7a19a83b87aa"
+  },
+  "audio/sfx/yarn_pull_03.ogg": {
+   "fp": "0efde8d21f3d0370b0ddb3ee0e2885f7baa47354",
+   "sha1": "ecd71bfd2e33dc8cdd3231b1b1079880d51a51f2"
+  },
+  "audio/sfx/yarn_pull_04.ogg": {
+   "fp": "cd1c4890deb54905bd52f28abc4e93df6acc011b",
+   "sha1": "ec13b0a35b4a6c7f6201493fca1cf34f25614543"
+  },
+  "audio/sfx/yarn_pull_05.ogg": {
+   "fp": "d7b20624d2477c0798a30717f291a1bf661bbe42",
+   "sha1": "0dc7ae61b931197320b62680b197e5c621b40e9d"
   },
   "audio/sfx/yong_baton_drop_01.ogg": {
    "fp": "ac3b91a921452d99dad1294e43f605524ee98146",

@@ -3061,6 +3061,53 @@
     "gap": 0.5
    },
    "tip": "罩子裡日光燈的嗡嗡聲"
+  },
+  "thorn_film_mother": {
+   "name": "短片：轉身、補襪子、摸補丁",
+   "group": "機關",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "mum_chair_turn",
+     "mum_look_up",
+     "yarn_pull",
+     "wool_reach",
+     "glass_fingertips",
+     "glass_skin_drag"
+    ],
+    "gap": 1.6
+   },
+   "tip": "棘和他母親：她轉過來、抬頭、拉一針、伸手、手指貼上玻璃、摸過去"
+  },
+  "thorn_film_lever": {
+   "name": "短片：按拉桿",
+   "group": "機關",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "cuff_reach",
+     "lever_touch",
+     "lever_press",
+     "chair_read_stop",
+     "lever_leave"
+    ],
+    "gap": 1.3
+   },
+   "tip": "棘和他母親：袖口、手放上去、按到底、椅子停下來、手離開"
+  },
+  "thorn_film_lamps": {
+   "name": "短片：燈熄掉、坐下",
+   "group": "機關",
+   "action": "sounds",
+   "params": {
+    "names": [
+     "mast_lamp_out",
+     "sit_by_glass",
+     "head_on_glass"
+    ],
+    "gap": 1.6
+   },
+   "tip": "棘和他母親：天線的燈熄掉、背靠玻璃坐下、頭靠上去"
   }
  },
  "slots": {
@@ -4399,6 +4446,48 @@
   ],
   "P-ENV-220": [
    "dome_lamp"
+  ],
+  "P-ENV-222": [
+   "thorn_film_mother"
+  ],
+  "P-ENV-223": [
+   "thorn_film_mother"
+  ],
+  "P-ENV-224": [
+   "thorn_film_mother"
+  ],
+  "P-ENV-225": [
+   "thorn_film_mother"
+  ],
+  "P-ENV-226": [
+   "thorn_film_mother"
+  ],
+  "P-ENV-227": [
+   "thorn_film_mother"
+  ],
+  "P-ENV-228": [
+   "thorn_film_lever"
+  ],
+  "P-ENV-229": [
+   "thorn_film_lever"
+  ],
+  "P-ENV-230": [
+   "thorn_film_lever"
+  ],
+  "P-ENV-232": [
+   "thorn_film_lever"
+  ],
+  "P-ENV-231": [
+   "thorn_film_lever"
+  ],
+  "P-ENV-221": [
+   "thorn_film_lamps"
+  ],
+  "P-ENV-233": [
+   "thorn_film_lamps"
+  ],
+  "P-ENV-234": [
+   "thorn_film_lamps"
   ]
  }
 }

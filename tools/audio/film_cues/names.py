@@ -4,7 +4,7 @@
 名字沒有真人配音，用話筒裡聽不清楚的人聲，一個字一聲；離喇叭越遠越悶。
 """
 
-LOUDEST = -21.0
+GAIN = -6.4         # 固定住，換音樂時雨和其他聲音不變
 
 TOUCH, CLICK, POWER = 1.15, 1.95, 2.35
 SHAKES = 0.55
@@ -16,9 +16,13 @@ CRUSH, LEAVES, STEP = 2.45, 3.15, 0.56
 CALLS = 2.30
 QUEUE, HAWKER, LINE = "names_queue", "names_hawker", "names_line"
 
-# 音樂從電來的那一下開始，到她的名字剛好收掉。
-SPAN = 28.0 + HERS - POWER
-MUSIC = [["names_plug", POWER, "audio/music/calm_transfer.ogg", 3.0, 9.0, 9.0 + SPAN]]
+# 結局的曲子 The Final Battle（CC0），和「上屋頂」長桿落地是同一段。一小節 3 秒，正好對上鏡頭：
+# 接頭通電放開頭安靜的三小節，麵攤那一鏡接 104.5 秒，窗邊那一鏡再上去一層，隊伍抬頭是最滿的 121.5 秒；念到她的名字剛好收掉。
+FINAL_BATTLE = "assets_src/raw/audio/music/oga_the-final-battle/the_final_battle.ogg"
+MUSIC = [
+    ["names_plug", POWER + 0.02, FINAL_BATTLE, -3.0, 0.37, 9.1, 0.6],
+    ["names_stall", -0.08, FINAL_BATTLE, -4.0, 104.42, 121.5 + HERS, 0.1],
+]
 
 
 def spoken(shot: str, at: float, count: int, db: float, pan: float, lowpass: int, pace: float = 0.27) -> list:

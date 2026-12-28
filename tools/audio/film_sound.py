@@ -4,8 +4,9 @@
 每支動畫的聲音表在 film_cues/<名字>.py：
   events() 每一列是 [鏡頭, 鏡頭裡第幾秒, 音效, 分貝, 左右（-1～1）, 低通 Hz 或 0, （只取前幾秒）]
   BEDS 是一直響的底 {音效: [[鏡頭, 鏡頭裡第幾秒, 分貝]…]}，兩點之間直線變化，頭尾之外沒有聲音；鏡頭名 end 是片尾
-  MUSIC（可以不寫）每一列是 [鏡頭, 鏡頭裡第幾秒, 音樂檔, 分貝, （從曲子的第幾秒, 到第幾秒）]；有寫範圍的，到了那一秒一下子收掉
-  LOUDEST 是最響那一刻的瞬時響度
+  MUSIC（可以不寫）每一列是 [鏡頭, 鏡頭裡第幾秒, 音樂檔, 分貝, （從曲子的第幾秒, 到第幾秒, （淡入幾秒，不寫是 3, 幾倍速）)]；有寫範圍的，到了那一秒一下子收掉。
+    音樂檔在 assets_src/raw 的，先跑 fetch_audio.py --only 素材包
+  LOUDEST 是最響那一刻的瞬時響度；改寫 GAIN 就固定整條的增益（分貝），換掉幾個動作聲時雨聲才不會跟著變大變小
 用法（在專案根目錄）：python tools/audio/film_sound.py [名字，預設 opening] [--video 無聲影片 --out 配好音的影片]
 """
 import argparse
@@ -61,10 +62,11 @@ def mix(film: dict, cues) -> tuple:
                 x[len(x) - tail:] *= np.linspace(1.0, 0.0, tail)
             put(starts[shot] + second + delay, low(x, lowpass), pan)
     for shot, second, path, db, *part in getattr(cues, "MUSIC", []):
-        first, last = part or (0.0, 1e9)
-        x = lib.decode(Path(path))[int(first * lib.SR):int(min(last, 1e6) * lib.SR)]
+        first, last, rise, rate = (*part, *(0.0, 1e6, 3.0, 1.0)[len(part):])
+        x = lib.change_rate(lib.decode(Path(path))[int(first * lib.SR):int(last * lib.SR)], rate)
         if part:      # 從曲子中間切出來的一段：頭慢慢進來，尾一下子收掉
-            x = x * np.clip(np.arange(len(x)) / lib.SR / 3.0, 0.0, 1.0) * np.clip((len(x) - np.arange(len(x))) / lib.SR / 0.12, 0.0, 1.0)
+            clock = np.arange(len(x)) / lib.SR
+            x = x * np.clip(clock / max(rise, 0.005), 0.0, 1.0) * np.clip((len(x) / lib.SR - clock) / 0.12, 0.0, 1.0)
         x = x * lib.from_db(db + level.mix.get("Music", {}).get("volume_db", 0.0))
         fade = np.clip((starts["end"] - starts[shot] - second - np.arange(len(x)) / lib.SR) / 0.5 + 0.35, 0.35, 1.0)   # 片尾小聲一點，接遊戲裡的戰鬥曲
         put(starts[shot] + second, x * fade, 0.0)
@@ -78,7 +80,11 @@ def mix(film: dict, cues) -> tuple:
         looped = np.tile(x, (count + len(x)) // len(x) + 2)
         # 左右各取錄音的不同段，雨才有寬度。
         track[begin:begin + count] += np.stack([looped[:count], looped[len(x) // 3:len(x) // 3 + count]], 1) * gain[:, None]
-    track *= lib.from_db(cues.LOUDEST - momentary_max(track.mean(1).astype(np.float32)))
+    gain = getattr(cues, "GAIN", None)
+    if gain is None:
+        gain = cues.LOUDEST - momentary_max(track.mean(1).astype(np.float32))
+        print(f"GAIN = {gain:.3f}")
+    track *= lib.from_db(gain)
     knee, size = PEAK * 0.75, np.abs(track)
     track = np.where(size <= knee, track, np.sign(track) * (knee + (PEAK - knee) * np.tanh((size - knee) / (PEAK - knee))))
     return track.astype(np.float32), sorted(used), starts

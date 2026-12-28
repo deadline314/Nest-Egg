@@ -1,12 +1,12 @@
 """名字傳出去的中斷版：前五鏡和 names.py 一樣；念到「周」就斷，剩下雜音，申請機照樣叫下一位。"""
 from film_cues import names as whole
 
-LOUDEST = whole.LOUDEST
+GAIN = whole.GAIN
 QUEUE, HAWKER, LINE = "names_queue_cut", "names_hawker_cut", "names_line_cut"
 CUT = whole.HERS + 0.42           # 雜音切進來
 TURNS = (2.9, 3.5, 3.2, 3.8, 4.15, 4.4, 4.9, 5.2, 4.7)       # 誰先轉回去
 
-MUSIC = [[*whole.MUSIC[0][:5], whole.MUSIC[0][5] + 0.42]]
+MUSIC = [whole.MUSIC[0], [*whole.MUSIC[1][:5], whole.MUSIC[1][5] + 0.42, 0.1]]
 
 
 def events() -> list:
