@@ -566,7 +566,7 @@ func play_gesture(gesture_name: StringName, hold_until_release := false) -> bool
 ## "ankle": 腳掌跟著小腿的角度（跪著時腳背或腳尖著地）, "hip_height"、"ankle_height": 骨盆與腳踝離地多高（大腿長）。
 ## 跪坐用這兩個代替 sag：臀部要落到腳跟、腳背貼地，不受其他姿勢共用的下沉上限限制（_feet_from_height）}。
 ## 姿勢切換時用權重淡入淡出。
-func _post_pose(delta: float, _input: RigInput) -> void:
+func _post_pose(delta: float, input: RigInput) -> void:
 	if _body != null and not _use_npc and _walking:
 		_feet_w = 0.0  # 起步：落腳交給步伐，它自己從原地的位置接過去
 		return
@@ -610,6 +610,10 @@ func _post_pose(delta: float, _input: RigInput) -> void:
 				_choose_stance(offsets)
 		_keep_stance(offsets)
 		sag += _step_turn(offsets, angles, delta)
+		if input.foot_marks.size() == offsets.size():
+			for i in offsets.size():
+				var mark := input.foot_marks[i] / _rig.body_scale()
+				offsets[i] = Vector2(mark.x - (_global_pos[LEG_CHAINS[i][0]] as Vector2).x, -mark.y)
 	# _place_feet 取「姿勢下沉」與「腳搆得到目標所需的下沉」較大的一個；起身時兩者交叉會讓骨盆突然停住（折角）。
 	# 這裡先用平滑的最大值，交叉處圓滑過渡（_place_feet 是主角也用的共用流程，不改它）。
 	var reach := _leg_length * reach_ratio
@@ -967,6 +971,8 @@ func _step_posture(data: Dictionary, mine: Dictionary, posture: StringName, delt
 		_trans_def = _transition_of(data, _pose_now, posture)
 		_from_base = _base_now.duplicate()
 		_feet_from = _feet_to if _feet_weight > 0.0 else {}
+		if lie_to > _lie_w and _feet_w >= 1.0:
+			_start_from_planted_legs()
 		_across_first = 0
 		_across_from = 0.0
 		if _stance_keep[0] != 0.0 or _stance_keep[1] != 0.0:  # 腳停在離站姿一點點的地方：從那裡踏過去，不邊彎腰邊滑回來
@@ -1048,6 +1054,15 @@ func _step_posture(data: Dictionary, mine: Dictionary, posture: StringName, delt
 		_feet_weight = 0.0
 	if raw >= 1.0 and (_feet_from.is_empty() or not target_feet.is_empty() or _trans_t >= duration + HANDOFF_TIME):
 		_trans_t = -1.0
+
+
+## 從踩著地的姿勢往下坐到地上、躺下：臥姿沒有腳的 IK，腿要從現在真正彎的角度開始轉，不然第一格會跳回姿勢資料的角度。
+func _start_from_planted_legs() -> void:
+	for chain: Array in LEG_CHAINS:
+		for bone_name: StringName in chain:
+			var pose := float(_from_base.get(bone_name, 0.0))
+			_from_base[bone_name] = pose + angle_difference(pose, _rig.bone(bone_name).rotation)
+			_angles[bone_name] = _from_base[bone_name]
 
 
 ## 沒寫 feet 的姿勢（站、靠）：用腿的角度算出兩腳本來站在哪裡，之後也用 IK 踩住，重心移動時膝蓋自然彎、腳不滑。

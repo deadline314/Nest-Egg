@@ -66,8 +66,15 @@ static func measure(actor: CutsceneActor, holder: Node2D) -> Dictionary:
 	for part: Variant in parts if parts is Array else []:
 		if part is Node2D and (part as Node2D).is_visible_in_tree() and (String((part as Node2D).name).begins_with("foot") or String((part as Node2D).name).contains("__foot")):
 			var point := _lowest(part as Node2D, holder)
-			if point.is_finite() and point.y > sole.y:
+			if point.is_finite() and point.y > sole.y and not _blank(part as Node2D):
 				sole = point
+	# 腳和衣服畫成同一張的姿勢（癱坐在地上的浴袍）：量那一張最低的地方
+	if sole.y == -INF:
+		for part: Variant in parts if parts is Array else []:
+			if part is Node2D and (part as Node2D).is_visible_in_tree() and String((part as Node2D).name).begins_with("Pose_") and not _blank(part as Node2D):
+				for point in _visible_points(part as Node2D, holder):
+					if point.y > sole.y:
+						sole = point
 	var bend := 0.0
 	for bone_name: StringName in [&"leg_front_upper", &"leg_back_upper"]:
 		var bone := actor.rig.bone(bone_name)
@@ -225,6 +232,12 @@ static func problem(measured: Dictionary, definition: Dictionary, floor_y: float
 				if cut.size.x > LEG_OVERLAP and cut.size.y > LEG_OVERLAP:
 					return "腿和「%s」的腿重疊（%.0f×%.0f 像素）" % [(other as Dictionary).get("id", ""), cut.size.x, cut.size.y]
 	return ""
+
+
+## 這個姿勢不畫的零件換成一小張全透明的圖。
+static func _blank(node: Node2D) -> bool:
+	var sprite := node as Sprite2D
+	return sprite != null and sprite.texture != null and sprite.texture.get_width() <= 8 and sprite.texture.get_image().is_invisible()
 
 
 ## node 可見部分最低的點（holder 座標）。

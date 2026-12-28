@@ -29,6 +29,7 @@ func run() -> void:
 	_test_stepping_between_poses()
 	_test_one_foot_stays_down()
 	_test_hems()
+	_test_sinking_to_the_floor()
 	_test_carrying()
 	_test_opening_step()
 	_test_turn_ends_as_it_is_let_go()
@@ -536,6 +537,28 @@ func _test_hems() -> void:
 					low = maxf(low, point.y)
 			check(low < 1.7, "%s: clothes stay above the floor in %s (%.1f)" % [skin, posture, low])
 			rig.free()
+
+
+## 從蹲滑坐到地上：第一格不往上彈，途中鞋尖不插進地板。
+func _test_sinking_to_the_floor() -> void:
+	for skin: String in ["old_k", "old_k_robe"]:
+		var rig := _rig(skin)
+		var input := _input(&"crouch")
+		_run(rig, input, 2.5)
+		input.npc_pose = &"slump"
+		var hip := _at(rig, &"hip").y
+		var hop := 0.0
+		var tilt := 0.0
+		for i in roundi(1.5 / DT):
+			rig.animate(DT, input)
+			var now := _at(rig, &"hip").y
+			hop = maxf(hop, hip - now)
+			hip = now
+			for foot: StringName in [&"foot_front", &"foot_back"]:
+				tilt = maxf(tilt, rig.global_transform.affine_inverse().get_rotation() + rig.bone(foot).global_rotation)
+		check(hop < 0.15, "%s sinks from a squat without rising first (%.2f px in one step)" % [skin, hop])
+		check(tilt < 0.25, "%s keeps the toes out of the floor on the way down (%.2f)" % [skin, tilt])
+		rig.free()
 
 
 ## 跪坐：臀部落在腳跟上、兩膝貼地、背是直的；和單膝跪、站著之間換過去時骨盆不跳。

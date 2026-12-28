@@ -49,6 +49,13 @@
         "neck_s1_large.png": "975c2840ee9c651461e978256947d25c8b4a7bec6e0aa4a25311e43216438833",
         "neck.png": "2fd47431538cd460f9b867d21a75f3889c2a784778208587c6235e3a400c766c"
       }
+    },
+    {
+      "step": "feet",
+      "note": "坐在地上露出來的兩隻腳：只重畫腳的範圍（seated_feet.py），膚色對齊臉和手；採用",
+      "seed": 1,
+      "output_sha256": "087e4189d0b8ba2eeca82aada15df921e84a849df6b3b44d6baf13569c1039be",
+      "prompt": "Edit image 1 inside the masked area only. An old man sits on the floor in a pale yellow bathrobe; his two bare lower legs come out from under the hem. Finish the rough sketch exactly along its outline: the near leg is one continuous anatomical drawing - lean shin, calf narrowing to a bony ankle with the ankle bone and the tendon above the heel, rounded heel, the top of the foot sliding into an old worn brown leather slipper that covers the toes; the heel rests on the thin dark slipper sole and the sole lies flat on the floor. Behind it, darker, the top of the far foot in the same kind of slipper, partly hidden by the robe and the near leg. Tanned skin with hard-edged two-tone shading, clean dark brown ink outline of uneven thickness, same flat anime cel-shaded style as the robe and the face. No boots, no trousers, no socks, no extra feet, no lettering. Transparent background."
     }
   ],
   "cleaned": "下襬缺口、雜點與脖子底下的空隙在輸出後用原圖鄰近顏色補上；脖子底層由 build.py 補；seated.png 只取腰帶以下的布，接痕、後面膝蓋的明暗由 build.py 處理",

@@ -35,12 +35,14 @@ SLEEVE_Z = 8                    # 兩段袖子同一層；老 K 本體的前臂�
 # 坐在地上的下襬。座標都是 seated.png 的像素，密度和其他零件一樣（1 像素 = 0.05 世界像素）。
 LAP_TOP = [(101, 801), (148, 784), (210, 762), (256, 745), (268, 740)]   # 貼著腰帶下緣那條深色線
 LAP = LAP_TOP + [(269, 718), (273, 702), (281, 677), (287, 658), (296, 638), (315, 604), (350, 571), (388, 564), (421, 581), (440, 606), (480, 604),
-                 (511, 638), (529, 689), (541, 740), (541, 800), (532, 862), (530, 975), (100, 975)]
+                 (511, 638), (529, 689), (541, 740), (550, 742), (550, 975), (100, 975)]
 LAP_SEAM = [(108, 790), (148, 774), (210, 752), (250, 736), (266, 744), (276, 741), (292, 733), (296, 748), (286, 764), (262, 776), (180, 802), (108, 817)]   # 腰帶和下襬之間的編輯殘渣，用布的底色補
 LAP_CLOTH = (155, 795, 185, 812)     # 沒有折線的一小塊布，取底色
 LAP_LINE = (74, 48, 18)             # 腰帶下緣和大腿折線的墨線
 LAP_FAR = [(255, 744), (268, 740), (300, 716), (340, 680), (380, 648), (412, 620), (446, 606), (446, 540), (240, 540)]   # 後面那個膝蓋
 LAP_FAR_TINT = 0.86
+LAP_EDGE = [(540, 738), (543.5, 768), (543, 798), (537, 828), (533.5, 856), (536, 884), (541, 910), (540.5, 934), (534, 957)]   # 前緣垂下來的布邊：有一點起伏，不是直切
+LAP_FOLD, LAP_CREASE = [(525, 862), (529, 898), (524, 930)], (128, 96, 44)
 LAP_PIVOT, LAP_ANGLE = (240.00, 840.27), 2.0600                      # 坐好時近側大腿骨的位置與角度（反過來轉正）
 LAP_SWITCH = 0.85                                                    # 快坐到地上才換，還在往下滑時用原本的下襬
 
@@ -96,8 +98,27 @@ def with_neck(body: Image.Image) -> Image.Image:
     return keep(out, np.mgrid[0:body.height, 0:body.width][0] >= NECK_WINDOW[1])
 
 
+def hang_edge(picture: np.ndarray) -> np.ndarray:
+    """原圖的前緣是貼著靴子切出來的直線：換成垂下來的布邊，外面切掉、裡面補布色，再描一次邊。"""
+    edge = bare_leg.curve(LAP_EDGE)
+    keep = cv2.fillPoly(np.zeros((*picture.shape[:2],), "uint8"), [np.round(np.vstack([edge, [(400, edge[-1][1]), (400, edge[0][1])]]) * 16).astype("int32")], 255, cv2.LINE_AA, 4)
+    top, bottom = round(edge[0][1]), round(edge[-1][1])
+    rows = np.arange(top, bottom + 1)
+    inside = np.interp(rows, edge[:, 1], edge[:, 0]).astype(int) - 12
+    cloth = cv2.GaussianBlur(picture[rows, inside - 2, :3].astype("float32")[None], (0, 0), 9)[0]      # 沿著邊的布色，抹順才不會一格一格
+    for y, x, colour in zip(rows, inside, cloth):
+        blend = np.clip((np.arange(x - 6, picture.shape[1]) - (x - 6)) / 6, 0, 1)[:, None]
+        picture[y, x - 6:, :3] = np.round(picture[y, x - 6:, :3] * (1 - blend) + colour * blend)
+        picture[y, x:, 3] = keep[y, x:]
+    sheet = bare_leg.Sheet(picture.shape[1::-1])
+    sheet.line(edge, 4.2, LAP_LINE, taper=False), sheet.line(bare_leg.curve(LAP_FOLD), 1.5, LAP_CREASE)
+    out = Image.fromarray(picture)
+    out.alpha_composite(sheet.done())
+    return np.array(out)
+
+
 def seated_lap() -> tuple[Image.Image, list[float]]:
-    """腰帶以下、垂在兩個膝蓋上的布；切掉褲子、靴子和上身。"""
+    """腰帶以下、垂在兩個膝蓋上的布和底下露出來的兩隻腳；切掉褲子、靴子和上身。"""
     picture = np.array(Image.open(HERE / "seated.png").convert("RGBA"))
     size = picture.shape[:2]
 
@@ -112,7 +133,11 @@ def seated_lap() -> tuple[Image.Image, list[float]]:
     far = cv2.GaussianBlur(area(LAP_FAR), (0, 0), 1.2)[..., None] / 255.0
     picture[..., :3] = np.round(picture[..., :3] * (1 - far * (1 - LAP_FAR_TINT)))
     picture[..., 3] = np.minimum(picture[..., 3], area(LAP))
+    picture = hang_edge(picture)
     picture[picture[..., 3] < 24] = 0
+    both = Image.open(HERE / "seated_feet.png").convert("RGBA")      # 露出來的兩隻腳是一整張，畫在布的後面
+    both.alpha_composite(Image.fromarray(picture))
+    picture = np.array(both)
     y, x = np.nonzero(picture[..., 3])
     left, top, right, bottom = x.min() - 2, y.min() - 2, x.max() + 3, y.max() + 3
     return Image.fromarray(picture[top:bottom, left:right]), [round(LAP_PIVOT[0] - float(left), 2), round(LAP_PIVOT[1] - float(top), 2)]
@@ -192,7 +217,8 @@ def main() -> None:
     textures["none"] = {"file": "parts/none.png", "size": [4, 4], "pivot": [2, 2], "note": "全透明：這個姿勢不畫原本的下襬"}
     pose_parts = {"slump": {"switch": LAP_SWITCH, "parts": [
         {"slot": "coat_tail", "texture": "none", "bone": "coat_1"},
-        {"slot": "leg_front_upper", "texture": "coat_tail_slump", "bone": "leg_front_upper", "z": 4, "tint": 1.0, "offset": [0, 0], "rotation": LAP_ANGLE}]}}
+        {"slot": "leg_front_upper", "texture": "coat_tail_slump", "bone": "leg_front_upper", "z": 4, "tint": 1.0, "offset": [0, 0], "rotation": LAP_ANGLE},
+        *({"slot": slot, "texture": "none", "bone": slot, "rigid": True} for slot in ("leg_front_lower", "foot_front", "leg_back_lower", "foot_back"))]}}
     parts = []
     for entry in old["parts"]:
         entry = dict(entry)

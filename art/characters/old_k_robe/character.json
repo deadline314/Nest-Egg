@@ -188,34 +188,32 @@
     "hand_pinch": {
       "file": "../old_k/parts/hand_pinch.png",
       "size": [
-        468,
-        231
+        178,
+        81
       ],
       "pivot": [
-        34.0,
-        128.0
+        25.9,
+        44.8
       ],
-      "texture_scale": 0.0128,
       "note": "art_src/characters/pinch_hand/build.py"
     },
     "hand_pinch_thumb": {
       "file": "../old_k/parts/hand_pinch_thumb.png",
       "size": [
-        468,
-        231
+        178,
+        81
       ],
       "pivot": [
-        34.0,
-        128.0
+        25.9,
+        44.8
       ],
-      "texture_scale": 0.0128,
       "note": "art_src/characters/pinch_hand/build.py"
     },
     "coat_tail_slump": {
       "file": "parts/coat_tail_slump.png",
       "size": [
-        447,
-        413
+        683,
+        414
       ],
       "pivot": [
         142.0,
@@ -341,8 +339,8 @@
           "texture": "hand_pinch",
           "over": "hand_pinch_thumb",
           "offset": [
-            3.059,
-            -0.461
+            4.393,
+            -0.28
           ],
           "bend": 60
         }
@@ -381,6 +379,30 @@
             0
           ],
           "rotation": 2.06
+        },
+        {
+          "slot": "leg_front_lower",
+          "texture": "none",
+          "bone": "leg_front_lower",
+          "rigid": true
+        },
+        {
+          "slot": "foot_front",
+          "texture": "none",
+          "bone": "foot_front",
+          "rigid": true
+        },
+        {
+          "slot": "leg_back_lower",
+          "texture": "none",
+          "bone": "leg_back_lower",
+          "rigid": true
+        },
+        {
+          "slot": "foot_back",
+          "texture": "none",
+          "bone": "foot_back",
+          "rigid": true
         }
       ]
     }
