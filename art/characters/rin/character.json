@@ -700,11 +700,11 @@
     "leg_back_upper_crouch": {
       "file": "parts/leg_back_upper_crouch.png",
       "size": [
-        146,
+        145,
         387
       ],
       "pivot": [
-        61.76,
+        60.76,
         28.27
       ],
       "note": "tools/comfyui/pose_redraw.py"
@@ -712,11 +712,11 @@
     "leg_back_upper_dmg_crouch": {
       "file": "parts/leg_back_upper_dmg_crouch.png",
       "size": [
-        146,
+        145,
         387
       ],
       "pivot": [
-        61.76,
+        60.76,
         28.27
       ],
       "note": "tools/comfyui/pose_redraw.py"
@@ -724,11 +724,11 @@
     "leg_back_lower_crouch": {
       "file": "parts/leg_back_lower_crouch.png",
       "size": [
-        195,
+        193,
         436
       ],
       "pivot": [
-        58.1,
+        56.1,
         47.0
       ],
       "note": "tools/comfyui/pose_redraw.py"
@@ -736,11 +736,11 @@
     "leg_back_lower_dmg_crouch": {
       "file": "parts/leg_back_lower_dmg_crouch.png",
       "size": [
-        195,
+        193,
         436
       ],
       "pivot": [
-        58.1,
+        56.1,
         47.0
       ],
       "note": "tools/comfyui/pose_redraw.py"
@@ -749,11 +749,11 @@
       "file": "parts/armor_thigh_crouch.png",
       "size": [
         199,
-        442
+        445
       ],
       "pivot": [
         88.76,
-        84.27
+        87.27
       ],
       "note": "tools/comfyui/pose_redraw.py"
     },
@@ -761,11 +761,11 @@
       "file": "parts/thigh_dmg_crouch.png",
       "size": [
         199,
-        442
+        445
       ],
       "pivot": [
         88.76,
-        84.27
+        87.27
       ],
       "note": "tools/comfyui/pose_redraw.py"
     },
