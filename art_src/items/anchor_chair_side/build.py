@@ -5,7 +5,8 @@
 輸入：chair_s25801.png（側面的空椅子）、dome_source.png（原本正面椅子的那張圖）。
 輸出：art/environment/scene_props/broadcast_roof/ 的 broadcast_roof__glass_dome_chair.png（底環與椅子，含 _n、_glow）、
 broadcast_roof__glass_dome_back.png（罩子的底色）與 broadcast_roof__glass_dome_front.png（罩子的反光與雨滴）、
-broadcast_roof__glass_dome_lip.png（底環的前緣，在她的鞋前面）。四張同一個畫布。
+broadcast_roof__glass_dome_lip.png（底環的前緣在她的鞋前面，椅子的扶手在她的腰前面）。四張同一個畫布。
+玻璃是透明的，罩頂掛一盞暖黃的燈照著她，和「棘和他母親」那支短片同一個樣子（ST-99）；燈座畫在椅子那張，亮著的燈泡和燈罩裡面在 _glow。
 """
 import sys
 from pathlib import Path
@@ -39,6 +40,18 @@ PANEL = (240, 549, 260, 598)    # 控制箱上三顆燈的小面板（成品像�
 OLD_SWITCHES = (234, 556, 264, 574)
 LAMPS = [(250, 558), (250, 573.5), (250, 589)]
 
+PANE = (196, 206, 212)  # 透明玻璃的顏色
+WARM = [(0, (236, 178, 78), 0.86), (150, (190, 132, 48), 0.80), (330, (112, 82, 36), 0.72), (560, (52, 46, 32), 0.62)]     # 燈亮著時玻璃裡的光：[離燈泡多遠（成品像素）, 顏色, 多不透明]；停電時由遊戲把它調淡
+SHINE = 0.42            # 反光留多少
+TALLER = 144            # 罩子比原圖高多少（成品像素）：燈掛在她頭頂上方，不擋臉
+STRETCH = (270, 550)    # 拉長的是罩子中間直的那一段（還沒拉高時的列），圓頂和底環不變形
+ARMREST = [(243, 493), (292.5, 493), (291, 458), (318, 445), (516, 445), (544, 460), (544, 494), (570, 525), (569, 606), (528, 606), (526, 538), (500, 526), (275, 526), (272, 513.5), (243, 513.5)]     # chair_s25801.png 上的扶手與撐著它的管子
+ARM_FOOT = (598, 634)   # 管腳從哪一列接到哪一列（chair_s25801.png）
+STEEL = 1.55            # 細管子提亮多少：擺設共用的描邊會把這麼細的東西整條壓暗
+BULB = (196, 100)       # 罩頂那盞燈的燈泡（成品像素）；data 的 light_offset 對著它
+SHADE = [(190, 58), (202, 58), (205, 68), (222, 74), (238, 84), (246, 97), (146, 97), (154, 84), (170, 74), (187, 68)]
+NECK = [(196, 60), (197, 47), (206, 37), (226, 33), (252, 37), (286, 52), (320, 78), (350, 122), (371, 180), (384, 250), (391, 330), (394, 424)]
+
 
 def resize(rgba: np.ndarray, size: tuple[int, int]) -> np.ndarray:
     """縮放時不讓透明邊帶出黑邊。"""
@@ -48,6 +61,14 @@ def resize(rgba: np.ndarray, size: tuple[int, int]) -> np.ndarray:
     data = np.clip(cv2.resize(data, size, interpolation=cv2.INTER_CUBIC if grow else cv2.INTER_AREA), 0, 255)
     data[..., :3] = np.clip(data[..., :3] / np.maximum(data[..., 3:] / 255, 1e-3), 0, 255)
     return data
+
+
+def taller(layer: np.ndarray) -> np.ndarray:
+    """罩子拉高 TALLER：只拉長中間直的那一段。"""
+    top, foot = STRETCH
+    rows = np.interp(np.arange(layer.shape[0] + TALLER), [0, top, foot + TALLER, layer.shape[0] + TALLER], [0, top, foot, layer.shape[0]])
+    cols = np.arange(layer.shape[1])
+    return cv2.remap(layer, *(m.astype(np.float32) for m in np.meshgrid(cols, rows)), cv2.INTER_LINEAR)
 
 
 def over(top: np.ndarray, under: np.ndarray) -> np.ndarray:
@@ -89,15 +110,77 @@ def split_dome(source: np.ndarray) -> tuple[np.ndarray, ...]:
     return back, front, ring, lip
 
 
-def side_chair() -> np.ndarray:
+def lamp_glow(back: np.ndarray) -> np.ndarray:
+    """燈光照在玻璃裡面：靠近燈泡最亮，往下、往邊緣暗下去。刷痕讓它不是一片平滑的漸層。"""
+    ys, xs = np.mgrid[:back.shape[0], :back.shape[1]].astype(np.float32)
+    streaks = np.random.default_rng(99).normal(0, 1, back.shape[:2]).astype(np.float32)
+    streaks = cv2.GaussianBlur(streaks, (0, 0), sigmaX=5, sigmaY=26)
+    far = np.hypot(xs - BULB[0], ys - BULB[1]) + streaks / streaks.std() * 16
+    steps = [step for step, _, _ in WARM]
+    colour = [np.interp(far, steps, [c[i] for _, c, _ in WARM]) for i in range(3)]
+    return np.dstack([*colour, back[..., 3] * np.interp(far, steps, [a for _, _, a in WARM])])
+
+
+def clear_glass(back: np.ndarray, front: np.ndarray, rims: list[np.ndarray]) -> None:
+    """原圖的玻璃是藍的、底環有一圈青光：改成透明玻璃，底環只剩淡淡的反光。"""
+    back[:] = lamp_glow(back)
+    grey = front[..., :3].mean(-1, keepdims=True)
+    front[..., :3] = np.clip(grey + (np.array(PANE) - np.mean(PANE)) * 0.8, 0, 255)
+    front[..., 3] *= SHINE
+    for rim in rims:
+        cyan = np.clip((rim[..., 1] - rim[..., 0] - 14) / 40, 0, 1)[..., None]
+        value = rim[..., :3].mean(-1, keepdims=True)
+        rim[..., :3] = rim[..., :3] * (1 - cyan) + value * np.array((0.50, 0.49, 0.47)) * cyan
+
+
+def top_lamp(size: tuple[int, int]) -> tuple[np.ndarray, np.ndarray]:
+    """罩頂的燈：一條彎管從椅背後面繞上來，掛一個淺淺的鐵燈罩。回傳燈座，和會發光的部分（燈泡、燈罩裡面的一圈）。"""
+    ss = 6
+    spot = lambda points: [(x * ss, y * ss) for x, y in points]
+    body, lit = (Image.new("RGBA", (size[0] * ss, size[1] * ss), (0, 0, 0, 0)) for _ in range(2))
+    d, g = ImageDraw.Draw(body), ImageDraw.Draw(lit)
+    t = np.linspace(0, len(NECK) - 1, 200)
+    pipe = [(float(np.interp(k, range(len(NECK)), [p[0] for p in NECK])), float(np.interp(k, range(len(NECK)), [p[1] for p in NECK]))) for k in t]
+    kernel = np.ones(15) / 15
+    smooth = [np.convolve(np.pad([p[c] for p in pipe], 7, mode="edge"), kernel, "valid") for c in (0, 1)]
+    pipe = list(zip(*smooth))
+    for width, colour, shift in ((7.0, (22, 24, 26), 0.0), (4.4, (86, 88, 86), 0.0), (1.3, (150, 150, 142), -0.9)):
+        for x, y in pipe:
+            x, y = (x + shift) * ss, (y + shift) * ss
+            d.ellipse([x - width / 2 * ss, y - width / 2 * ss, x + width / 2 * ss, y + width / 2 * ss], fill=(*colour, 255))
+    d.ellipse([146 * ss, 91 * ss, 246 * ss, 104 * ss], fill=(22, 24, 26, 255))
+    d.polygon(spot(SHADE), fill=(60, 58, 52, 255))
+    d.line([*spot(SHADE), spot(SHADE)[0]], fill=(22, 24, 26, 255), width=round(2.4 * ss), joint="curve")
+    d.line(spot([(158, 87), (172, 78), (188, 72)]), fill=(128, 122, 104, 255), width=round(1.6 * ss), joint="curve")
+    d.line(spot([(191, 64), (201, 64)]), fill=(120, 116, 102, 255), width=round(1.4 * ss))
+    for x0, x1, y0, y1, colour in ((150, 242, 93.5, 102, (206, 134, 52)), (166, 226, 95, 101.5, (240, 178, 84))):
+        d.ellipse([x0 * ss, y0 * ss, x1 * ss, y1 * ss], fill=(*colour, 255))
+        g.ellipse([x0 * ss, y0 * ss, x1 * ss, y1 * ss], fill=(*colour, 210))
+    for draw in (d, g):
+        draw.ellipse([(BULB[0] - 9) * ss, (BULB[1] - 6) * ss, (BULB[0] + 9) * ss, (BULB[1] + 10) * ss], fill=(255, 236, 188, 255))
+    return tuple(np.array(art.resize(size, Image.LANCZOS)).astype(np.float32) for art in (body, lit))
+
+
+def side_chair() -> tuple[np.ndarray, np.ndarray]:
+    """整張椅子，和只有扶手的那一層。"""
     chair = np.array(Image.open(HERE / "chair_s25801.png").convert("RGBA"))
     for box, switch in zip(LABELS, SWITCHES):
         x0, y0, x1, y1 = box
         keep = chair[switch[1]:switch[3], switch[0]:switch[2]].copy()
         chair[y0:y1, x0:x1, :3] = np.median(chair[y0:y1, x1 + 2:x1 + 6, :3].reshape(-1, 3), axis=0)
         chair[switch[1]:switch[3], switch[0]:switch[2]] = keep
+    mask = Image.new("L", (chair.shape[1] * 4, chair.shape[0] * 4))
+    ImageDraw.Draw(mask).polygon([(x * 4, y * 4) for x, y in ARMREST], fill=255)
+    arm = chair.copy()
+    arm[..., 3] = (chair[..., 3].astype(np.float32) * np.array(mask.resize(chair.shape[1::-1], Image.BOX)) / 255).astype(np.uint8)
+    foot = slice(*ARM_FOOT)     # 管腳往下接到椅墊側面，不停在她的大腿上
+    arm[foot, 520:575] = arm[ARM_FOOT[0] - 1, 520:575]
+    arm[ARM_FOOT[1] - 4:ARM_FOOT[1], 520:575, :3] = 24
+    colour = arm[..., :3].astype(np.float32)
+    steel = np.clip((22 - (colour.max(-1) - colour.min(-1))) / 8, 0, 1) * np.clip((colour.mean(-1) - 60) / 40, 0, 1)
+    arm[..., :3] = np.clip(colour * (1 + (STEEL - 1) * steel[..., None]), 0, 255).astype(np.uint8)
     x0, y0, x1, y1 = CHAIR_BOX
-    return chair[y0:y1, x0:x1][:, ::-1]      # 朝屋頂那一邊（左）
+    return tuple(art[y0:y1, x0:x1][:, ::-1] for art in (chair, arm))      # 朝屋頂那一邊（左）
 
 
 def lamp_panel(page: np.ndarray) -> None:
@@ -125,29 +208,36 @@ def main() -> None:
     source = np.array(Image.open(HERE / "dome_source.png").convert("RGBA"))
     scale = DENSITY * GROW / SOURCE_DENSITY
     size = (round(source.shape[1] * scale), round(source.shape[0] * scale))
-    back, front, ring, lip = (resize(layer, size) for layer in split_dome(source))
+    back, front, ring, lip = (taller(resize(layer, size)) for layer in split_dome(source))
     cols = np.flatnonzero((back[..., 3] > 20).sum(axis=0) > 60)    # 罩子外面的碎點不要
     front[:, :cols[0] - 1] = front[:, cols[-1] + 2:] = 0
-    chair = side_chair()
-    chair = resize(chair, (round(chair.shape[1] * DENSITY / CHAIR_SCALE), round(chair.shape[0] * DENSITY / CHAIR_SCALE)))
-    chair[..., 3] = np.where(chair[..., 3] < 24, 0, chair[..., 3])
-    page = np.zeros((size[1], size[0], 4), np.float32)
-    x, y = round((size[0] - chair.shape[1]) / 2) + CHAIR_RIGHT, round(CHAIR_FOOT * scale) - chair.shape[0]
-    page[y:y + chair.shape[0], x:x + chair.shape[1]] = chair
-    lamp_panel(page)
-    body = np.clip(over(page, ring), 0, 255) / 255
+    clear_glass(back, front, [ring, lip])
+    foot = round(CHAIR_FOOT * scale)
+    pages = []
+    for art in side_chair():
+        art = resize(art, (round(art.shape[1] * DENSITY / CHAIR_SCALE), round(art.shape[0] * DENSITY / CHAIR_SCALE)))
+        art[..., 3] = np.where(art[..., 3] < 24, 0, art[..., 3])
+        page = np.zeros((size[1], size[0], 4), np.float32)
+        x, y = round((size[0] - art.shape[1]) / 2) + CHAIR_RIGHT, foot - art.shape[0]
+        page[y:y + art.shape[0], x:x + art.shape[1]] = art
+        pages.append(page)
+    lamp_panel(pages[0])
+    page, arm = (np.pad(layer, ((TALLER, 0), (0, 0), (0, 0))) for layer in pages)
+    size = (size[0], size[1] + TALLER)
+    foot += TALLER
+    lamp, bulb = top_lamp(size)
+    lip = over(arm, lip)
+    body = np.clip(over(over(page, lamp), ring), 0, 255) / 255
     name = OUT / "broadcast_roof__glass_dome_chair"
     qm.to_image(body.astype(np.float32)).save(f"{name}.png", optimize=True)
     qm.to_image(qm.normal_map(body.astype(np.float32), bevel_px=4.0)).save(f"{name}_n.png", optimize=True)
-    lit = body.copy()       # 底環上面那圈青光；椅子不發光
-    cyan = (ring[..., 1] - ring[..., 0]) / 255
-    lit[..., 3] = np.clip((cyan - 0.2) / 0.2, 0, 1) * (ring[..., 3] / 255) * 0.8
-    lit[y:y + chair.shape[0], x:x + chair.shape[1], 3] *= 1 - chair[..., 3] / 255
+    bulb[..., 3] *= 1 - page[..., 3] / 255     # 椅子不發光
+    lit = np.clip(bulb, 0, 255) / 255
     qm.to_image(lit.astype(np.float32)).save(f"{name}_glow.png", optimize=True)
     for layer, file in ((back, "back"), (front, "front"), (lip, "lip")):
         Image.fromarray(np.clip(np.round(layer), 0, 255).astype(np.uint8)).save(OUT / f"broadcast_roof__glass_dome_{file}.png", optimize=True)
-    seat = (y + (605 - CHAIR_BOX[1]) * DENSITY / CHAIR_SCALE)
-    print(f"{size[0]}x{size[1]} px, {size[0] / DENSITY:.1f}x{size[1] / DENSITY:.1f} world; seat {(size[1] - seat) / DENSITY:.1f}, foot rest {(size[1] - CHAIR_FOOT * scale) / DENSITY:.1f} above the deck")
+    seat = foot - (CHAIR_BOX[3] - 605) * DENSITY / CHAIR_SCALE
+    print(f"{size[0]}x{size[1]} px, {size[0] / DENSITY:.1f}x{size[1] / DENSITY:.1f} world; seat {(size[1] - seat) / DENSITY:.1f}, foot rest {(size[1] - foot) / DENSITY:.1f} above the deck")
 
 
 if __name__ == "__main__":

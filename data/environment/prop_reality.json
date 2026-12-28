@@ -2843,7 +2843,7 @@
   "use": "照護出口前面地勢低，水排不掉"
  },
  "broadcast_roof__glass_dome_chair": {
-  "m": 1.67,
+  "m": 2.03,
   "kind": "moves",
   "why": "錨椅",
   "made_of": ["glass"],

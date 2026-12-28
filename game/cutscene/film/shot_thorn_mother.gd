@@ -23,8 +23,8 @@ func _build() -> void:
 	warm.scale = Vector2.ONE * 2.05
 	_mum = plate(_world, "thorn/mum", MUM)
 	tune(_mum, {"nudge_count": 3, "nudge_at": [Vector4(600, 660, 320, 210), Vector4(196, 850, 130, 150), Vector4(365, 860, 120, 90)]})
-	_mouth = plate(_world, "thorn/mum_talk", MUM + Vector2(500, 402))
-	_lids = plate(_world, "thorn/mum_shut", MUM + Vector2(440, 264))
+	_mouth = plate(_world, "thorn/mum_talk", MUM + Vector2(504, 410))
+	_lids = plate(_world, "thorn/mum_shut", MUM + Vector2(452, 291))
 	for sprite: Sprite2D in [_mum, _mouth, _lids]:
 		var origin := MUM - sprite.offset
 		tune(sprite, {"tint": Vector3(0.50, 0.42, 0.31), "lit": Vector4(540 + origin.x, 350 + origin.y, 760, 980), "lit_color": Vector3(1.02, 0.90, 0.72)})

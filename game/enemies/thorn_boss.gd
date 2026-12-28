@@ -939,6 +939,7 @@ func _roof_goes_dark() -> void:
 	storm.blackout = true
 	antennas.live = false
 	dark.begin()
+	chair.set_mains(false)
 
 
 # ---------------------------------------------------------------------------
@@ -1399,6 +1400,7 @@ func _end_fight(outcome: StringName) -> void:
 ## 這一場結束，屋頂的燈慢慢亮回來。
 func _light_the_roof() -> void:
 	dark.finish()
+	chair.set_mains(true)
 	if storm != null:
 		storm.blackout = false
 		antennas.live = true

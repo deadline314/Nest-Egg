@@ -1890,10 +1890,9 @@
     }
    ],
    "data": {
-    "glow_life": true,
-    "light_color": "Color(0.5, 0.95, 0.95, 1)",
-    "light_radius": 56,
-    "light_energy": 0.6
+    "light_color": "Color(1, 0.76, 0.42, 1)",
+    "light_radius": 60,
+    "light_energy": 1.5
    },
    "texture_scale": 8,
    "prompt": "A reclining armchair under a clear glass protective dome seen from the front: an old cream leather chair with metal armrests and a wire headrest, the glass dome with a steel base ring, thick cables running from the chair into a grey control box, a pale cyan glow inside the dome, rain drops on the glass, no person in it, proportions about six wide to five tall.",

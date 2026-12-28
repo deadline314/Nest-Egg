@@ -15,9 +15,10 @@ const FADED := &"faded"
 signal sinking
 
 const KEYS := ["mother", "carer", "door", "jamb", "inside", "beside", "watch", "stairs", "floor", "seat"]
+const GLASS_OUT := Color(0.42, 0.62, 1.5, 0.3)  ## 停電時罩子裡那片黃光乘上這個，變回看得穿的玻璃
 const GLASS := "res://art/environment/scene_props/broadcast_roof/broadcast_roof__glass_dome_%s.png"
 ## 罩子的下緣在圖的第幾成；沉下去要多久。
-const GLASS_FOOT := 0.88
+const GLASS_FOOT := 0.901
 const SINK_TIME := 2.6
 ## 鏡頭兩邊各多留多少、腳下的地面在畫面中心下方多遠、最多拉遠到平常的幾倍視野。
 const FRAME_EDGE := 26.0
@@ -76,7 +77,7 @@ var _chair: PropNode
 var _outcome := &""
 var _spec := {}
 var _glass: Array[Sprite2D] = []
-var _lip: Sprite2D  ## 底環的前緣，在她的鞋前面
+var _lip: Sprite2D  ## 底環的前緣和椅子的扶手，在她前面
 var _open_door: PropNode
 var _leaf_open := 0.0
 var _sunk := 0.0
@@ -170,6 +171,8 @@ func _place(among: Node, who: String, at: Vector2) -> NpcActor:
 
 ## 罩子拆成兩片：後面的底色畫在椅子後面，前面的反光畫在她前面、別的角色後面。底環的前緣另外一片，擋在她的鞋前面。
 func _add_glass() -> void:
+	_chair.z_as_relative = false  # 和扶手、底環一樣畫在霧的前面，她起身後那一片淡掉才看不出換過
+	_chair.z_index = WorldLayers.ENTITY_BEHIND
 	_add_lip()
 	for side: String in ["back", "front"]:
 		var path := GLASS % side
@@ -182,15 +185,24 @@ func _add_glass() -> void:
 		pane.centered = false
 		pane.region_enabled = true
 		pane.scale = _chair.data.size / texture.get_size()
+		LightKit.mark_emissive(pane)
 		if side == "back":
 			pane.show_behind_parent = true
 			_chair.add_child(pane)
 		else:
-			LightKit.mark_emissive(pane)
 			pane.z_index = WorldLayers.CHARACTER_MAX_Z
 			mother.add_child(pane)
 		_glass.append(pane)
 	_lay_glass()
+
+
+## 玻璃上的反光、裡面的黃光都來自罩子裡的燈：燈暗了，反光變淡，黃光只剩一層冷冷的玻璃。
+func light_glass(level: float) -> void:
+	for pane in _glass:
+		if pane.show_behind_parent:
+			pane.self_modulate = GLASS_OUT.lerp(Color.WHITE, clampf(inverse_lerp(ThornChair.MAINS_OUT, 1.0, level), 0.0, 1.0))
+		else:
+			pane.self_modulate.a = clampf(level, 0.0, 1.0)
 
 
 ## 和椅子同一套打光，看不出是另外一片；罩子沉下去時它不動。
