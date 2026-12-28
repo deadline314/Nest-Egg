@@ -969,12 +969,12 @@
       "touched_up": true,
       "file": "parts/hand_pinch.png",
       "size": [
-        145,
-        71
+        182,
+        90
       ],
       "pivot": [
-        22.23,
-        39.53
+        28.05,
+        49.87
       ],
       "note": "art_src/characters/pinch_hand/build.py"
     },
@@ -982,12 +982,12 @@
       "touched_up": true,
       "file": "parts/hand_pinch_thumb.png",
       "size": [
-        145,
-        71
+        182,
+        90
       ],
       "pivot": [
-        22.23,
-        39.53
+        28.05,
+        49.87
       ],
       "note": "art_src/characters/pinch_hand/build.py"
     }
@@ -1041,8 +1041,8 @@
           "texture": "hand_pinch",
           "over": "hand_pinch_thumb",
           "offset": [
-            2.151,
-            -0.385
+            2.876,
+            -0.216
           ],
           "bend": 60
         }
