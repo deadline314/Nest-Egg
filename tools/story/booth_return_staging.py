@@ -54,7 +54,7 @@ RIN_GRIP_ANGLE = 1.6
 # 凜站直把傘提到兩人中間，傘直直垂著、傘柄下端空出來。
 RIN_OFFER = [289.0, 212.0]
 RIN_LIFT = [-16.0, -72.0]         # 起身後傘提在身前（相對她的腳底）
-EGRET_HOLD_ANGLE = 1.2
+EGRET_HOLD_ANGLE = 0.15       # 傘直直垂著，握著它的手是橫的
 
 
 def _rotated(point, origin, angle):
@@ -110,6 +110,13 @@ def _reach(actor_id, point, *, prop=None, hand="front", time=0.45, angle=0.0):
     if prop:
         step.update(space="prop", prop=prop)
     return step
+
+
+def _umbrella_hand(point, **fields):
+    """鷺用遠側的手握傘柄：看得到手心，四根手指繞到傘柄前面。"""
+    step = _reach("egret", point, hand="back", angle=EGRET_HOLD_ANGLE, **fields)
+    step.pop("contact")
+    return dict(step, grip=True, shape="fist")
 
 
 def _hold(prop, actor_id, point, hand="front"):
@@ -174,16 +181,16 @@ def return_umbrella():
              contact=RIN_PALM, angle=RIN_GRIP_ANGLE),
         dict(do="move", id="rin", to=[RIN_GIVE_X, FLOOR], time=0.45, pose="walk", then="idle"),
         _reach("rin", RIN_OFFER, time=0.4, angle=RIN_GRIP_ANGLE),
-        _reach("egret", UMBRELLA_NECK, prop=UMBRELLA, hand="back"), _wait(0.3),
+        _umbrella_hand(UMBRELLA_NECK, prop=UMBRELLA), _wait(0.3),
         dict(do="prop_release", id=UMBRELLA),                                    # 兩隻手都在傘柄上的那一刻
         _hold(UMBRELLA, "egret", UMBRELLA_NECK, "back"),
         _release_hand("rin"),
-        _reach("egret", UMBRELLA_HELD, hand="back", time=0.5, angle=EGRET_HOLD_ANGLE), _wait(0.4),
+        _umbrella_hand(UMBRELLA_HELD, time=0.5), _wait(0.4),
     )
 
 
 def resume_equipment():
-    return (_reach("egret", UMBRELLA_NECK, prop=UMBRELLA, hand="back", time=0.0, angle=EGRET_HOLD_ANGLE),
+    return (_umbrella_hand(UMBRELLA_NECK, prop=UMBRELLA, time=0.0),
             _hold(UMBRELLA, "egret", UMBRELLA_NECK, "back"),
             _reach("egret", BAG_GRIP, prop=BAG, time=0.0),
             *_carry_bag(0.0))

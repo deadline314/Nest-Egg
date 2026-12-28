@@ -249,6 +249,19 @@
         83.6
       ],
       "note": "tools/comfyui/pose_redraw.py"
+    },
+    "hand_far_fist": {
+      "file": "parts/hand_far_fist.png",
+      "size": [
+        95,
+        75
+      ],
+      "pivot": [
+        16.0,
+        41.29
+      ],
+      "touched_up": true,
+      "note": "art_src/characters/pinch_hand/far.py"
     }
   },
   "parts": [
@@ -271,7 +284,22 @@
       "texture": "hand",
       "bone": "hand_back",
       "z": -6,
-      "tint": 0.8
+      "tint": 0.8,
+      "grip_texture": "hand",
+      "grip_offset": [
+        0.0,
+        0.0
+      ],
+      "grip_shapes": {
+        "fist": {
+          "texture": "hand_far_fist",
+          "offset": [
+            2.746,
+            -0.198
+          ],
+          "bend": 60
+        }
+      }
     },
     {
       "name": "leg_back_upper",

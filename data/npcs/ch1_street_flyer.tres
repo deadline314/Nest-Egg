@@ -54,6 +54,7 @@ texture_scale = 0.17
 script = ExtResource("9_npc_hand_rest")
 hand = &"back"
 follows_hand = true
+shape = &"pinch"
 angle = 1.45
 texture = ExtResource("9_stack")
 grip = Vector2(14, 50)

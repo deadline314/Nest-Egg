@@ -25,7 +25,8 @@ func _test_sides_of_a_hand() -> void:
 	for hand: StringName in [&"front", &"back"]:
 		var way := CollectorRound._way(&"pinch", hand)
 		check(_covers(CollectorRound.ART % str(way["over"]), CollectorRound.ART % str(way.get("art", "pinch"))) == (hand == &"front"), "the collector's %s hand has the right fingers in front of the paper" % hand)
-	for case: Array in [["old_k", "hand_front"], ["old_k_robe", "hand_front"], ["rin", "hand_back"]]:
+	for case: Array in [["old_k", "hand_front"], ["old_k_robe", "hand_front"], ["rin", "hand_back"],
+			["old_k", "hand_back"], ["yong", "hand_back"], ["collector_gunner", "hand_back"], ["flyer_mother", "hand_back"]]:
 		var look: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://art/characters/%s/character.json" % case[0]))
 		for part: Dictionary in look["parts"]:
 			if part["name"] == case[1]:

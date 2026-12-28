@@ -6,7 +6,18 @@
   "scale": 1.0,
   "description": "外觀（skin）定義：textures 是零件圖片的尺寸與支點；parts 是把圖片掛到骨頭上的方式。由 tools/comfyui/cut_layers.py 依分件圖層切出。",
   "textures": {
-    "neck_chain": {"file": "parts/neck_chain.png", "size": [144, 128], "pivot": [72, 6], "note": "領口的鍊子（NE-610）"},
+    "neck_chain": {
+      "file": "parts/neck_chain.png",
+      "size": [
+        144,
+        128
+      ],
+      "pivot": [
+        72,
+        6
+      ],
+      "note": "領口的鍊子（NE-610）"
+    },
     "pelvis": {
       "file": "parts/pelvis.png",
       "size": [
@@ -59,7 +70,15 @@
       ],
       "touched_up": true,
       "hip_fitted": true,
-      "joint_edges": [-2.61, -2.31, -2.46, -2.56, -2.48, -2.56, -2.78],
+      "joint_edges": [
+        -2.61,
+        -2.31,
+        -2.46,
+        -2.56,
+        -2.48,
+        -2.56,
+        -2.78
+      ],
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
     "leg_lower": {
@@ -72,7 +91,15 @@
         59.36,
         12.04
       ],
-      "joint_edges": [-2.61, -2.31, -2.46, -2.56, -2.48, -2.56, -2.78],
+      "joint_edges": [
+        -2.61,
+        -2.31,
+        -2.46,
+        -2.56,
+        -2.48,
+        -2.56,
+        -2.78
+      ],
       "note": "由 tools/comfyui/cut_layers.py 依分件圖層切出"
     },
     "foot": {
@@ -98,7 +125,15 @@
         45.39,
         39.67
       ],
-      "joint_edges": [2.13, 1.98, 1.98, 1.97, 1.96, 1.92, 1.81],
+      "joint_edges": [
+        2.13,
+        1.98,
+        1.98,
+        1.97,
+        1.96,
+        1.92,
+        1.81
+      ],
       "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
     },
     "arm_lower": {
@@ -111,7 +146,15 @@
         42.99,
         56.82
       ],
-      "joint_edges": [2.13, 1.98, 1.98, 1.97, 1.96, 1.92, 1.81],
+      "joint_edges": [
+        2.13,
+        1.98,
+        1.98,
+        1.97,
+        1.96,
+        1.92,
+        1.81
+      ],
       "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
     },
     "hand": {
@@ -125,6 +168,32 @@
         37.18
       ],
       "note": "由 tools/comfyui/whole_limbs.py 從完整的單一肢體圖切出"
+    },
+    "hand_far_pinch": {
+      "file": "parts/hand_far_pinch.png",
+      "size": [
+        154,
+        76
+      ],
+      "pivot": [
+        23.76,
+        42.24
+      ],
+      "touched_up": true,
+      "note": "art_src/characters/pinch_hand/far.py"
+    },
+    "hand_far_thumb": {
+      "file": "parts/hand_far_thumb.png",
+      "size": [
+        154,
+        76
+      ],
+      "pivot": [
+        23.76,
+        42.24
+      ],
+      "touched_up": true,
+      "note": "art_src/characters/pinch_hand/far.py"
     }
   },
   "parts": [
@@ -147,7 +216,23 @@
       "texture": "hand",
       "bone": "hand_back",
       "z": -7,
-      "tint": 0.8
+      "tint": 0.8,
+      "grip_texture": "hand",
+      "grip_offset": [
+        0.0,
+        0.0
+      ],
+      "grip_shapes": {
+        "pinch": {
+          "texture": "hand_far_pinch",
+          "offset": [
+            3.514,
+            -0.264
+          ],
+          "bend": 60,
+          "over": "hand_far_thumb"
+        }
+      }
     },
     {
       "name": "leg_back_upper",
@@ -182,7 +267,16 @@
       "bone": "chest",
       "z": 1
     },
-    {"name": "neck_chain", "texture": "neck_chain", "bone": "neck", "z": 2, "offset": [2.2, -0.6]},
+    {
+      "name": "neck_chain",
+      "texture": "neck_chain",
+      "bone": "neck",
+      "z": 2,
+      "offset": [
+        2.2,
+        -0.6
+      ]
+    },
     {
       "name": "leg_front_upper",
       "texture": "leg_upper",

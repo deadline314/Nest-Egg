@@ -65,6 +65,7 @@ var _position_known := false
 var _listen_flag := false
 var _shadow_pose: StringName = &""
 var _reaches: Array[CutsceneReach] = [CutsceneReach.new(&"front"), CutsceneReach.new(&"back")]
+var _kept_closed: Array[StringName] = []  ## 照動作擺也一直合著的手（keep_closed）
 var reach_speed := 1.0
 ## A move temporarily owns body/reach updates on its configured Tween clock.
 var _stage_move_token := 0
@@ -251,6 +252,15 @@ func release_gesture() -> void:
 		(rig.animator as NpcAnimator).release_gesture()
 
 
+## 手沒有伸向哪裡、照動作擺的時候也一直合著（拿著簿子站著、抱一疊傳單）。沒有這種握法時回傳 false。
+func keep_closed(hand: StringName, shape: StringName) -> bool:
+	if rig == null or not rig.has_hand_grip(hand) or not rig.set_hand_shape(hand, shape):
+		return false
+	if hand not in _kept_closed:
+		_kept_closed.append(hand)
+	return true
+
+
 ## 指定一隻手的舞台接觸或收回；資料錯誤不改變目前接觸。
 func set_hand_target(step: Dictionary, binding: StagePropBinding = null) -> bool:
 	var issue := CutsceneReach.problem(step)
@@ -287,7 +297,9 @@ func set_hand_target(step: Dictionary, binding: StagePropBinding = null) -> bool
 	elif grip and not step.get("release", false):
 		contact = rig.closed_grip_offset(StringName(step["hand"]))  # 手還張著就照握住時的位置伸過去，合起來時手腕不動
 	reach.configure(resolved, position)
-	if not step.get("release", false):
+	if step.get("release", false):
+		_kept_closed.erase(StringName(step["hand"]))
+	else:
 		reach.set_contact_offset(contact)
 		reach.bind_to(binding, angle_offset, bool(step.get("follow_rotation", false)))
 	return true
@@ -671,8 +683,8 @@ func _step_stage_actor(delta: float) -> void:
 		var velocity := (position - _last_position) / maxf(delta * absf(scale.x) * rig.body_scale(), 0.0001) if _position_known else Vector2.ZERO
 		_step_turn(delta)
 		_apply_pose(velocity)
-		_input.hand_grip_front = _reaches[0].gripping()
-		_input.hand_grip_back = _reaches[1].gripping()
+		_input.hand_grip_front = _reaches[0].gripping() or &"front" in _kept_closed
+		_input.hand_grip_back = _reaches[1].gripping() or &"back" in _kept_closed
 		_input.closing = Vector2(_reaches[0].closing(), _reaches[1].closing())
 		_input.carry = Vector2(_reaches[0].carried_load(), _reaches[1].carried_load())
 		_unseen_time += delta

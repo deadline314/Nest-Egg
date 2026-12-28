@@ -6960,10 +6960,8 @@
      "time": 0,
      "wait": true,
      "angle": 1.63,
-     "contact": [
-      64,
-      39
-     ],
+     "grip": true,
+     "shape": "pinch",
      "space": "prop",
      "prop": "blank_tag"
     },
@@ -6976,7 +6974,8 @@
       32,
       14
      ],
-     "follow_rotation": false
+     "follow_rotation": false,
+     "over_hand": true
     },
     {
      "do": "reach",
@@ -7188,10 +7187,8 @@
      "time": 0.25,
      "wait": true,
      "angle": 1.63,
-     "contact": [
-      64,
-      39
-     ]
+     "grip": true,
+     "shape": "pinch"
     },
     {
      "do": "face",
@@ -7209,10 +7206,8 @@
      "time": 0.3,
      "wait": true,
      "angle": 1.63,
-     "contact": [
-      64,
-      39
-     ]
+     "grip": true,
+     "shape": "pinch"
     },
     {
      "do": "wait",
@@ -7245,10 +7240,8 @@
      "time": 0.4,
      "wait": true,
      "angle": 1.63,
-     "contact": [
-      64,
-      39
-     ]
+     "grip": true,
+     "shape": "pinch"
     },
     {
      "do": "prop_release",

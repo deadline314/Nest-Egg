@@ -752,6 +752,14 @@ static func part_source_point(part: Sprite2D, point: Vector2) -> Vector2:
 	return point + part.offset - (size * .5 if part.centered else Vector2.ZERO)
 
 
+## 這隻手現在的握法有沒有前後兩張圖：東西要夾在中間（比手高一層）。
+func hand_wraps(which: StringName) -> bool:
+	for entry in _hand_grips:
+		if entry["bone"] == (&"hand_front" if which == &"front" else &"hand_back"):
+			return entry.get("over") != null
+	return false
+
+
 func hand_draw_z(which: StringName) -> int:
 	var selected := _visible_hand_sprite(which)
 	return selected.z_index if selected != null else 0

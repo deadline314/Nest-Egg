@@ -46,13 +46,25 @@
  },
  "before": [
   {
+   "do": "reach",
+   "who": "tally",
+   "hand": "back",
+   "at": [
+    15,
+    44
+   ],
+   "time": 0.0,
+   "shape": "pinch",
+   "angle": -0.75
+  },
+  {
    "do": "take",
    "prop": "book",
    "who": "tally",
    "hand": "back",
    "offset": [
-    2,
-    -1
+    0,
+    0.7
    ]
   }
  ],

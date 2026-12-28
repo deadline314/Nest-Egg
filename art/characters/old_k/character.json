@@ -249,6 +249,32 @@
         51.89
       ],
       "note": "art_src/characters/pinch_hand/build.py"
+    },
+    "hand_far_pinch": {
+      "file": "parts/hand_far_pinch.png",
+      "size": [
+        154,
+        76
+      ],
+      "pivot": [
+        23.76,
+        42.24
+      ],
+      "touched_up": true,
+      "note": "art_src/characters/pinch_hand/far.py"
+    },
+    "hand_far_thumb": {
+      "file": "parts/hand_far_thumb.png",
+      "size": [
+        154,
+        76
+      ],
+      "pivot": [
+        23.76,
+        42.24
+      ],
+      "touched_up": true,
+      "note": "art_src/characters/pinch_hand/far.py"
     }
   },
   "parts": [
@@ -271,7 +297,23 @@
       "texture": "hand",
       "bone": "hand_back",
       "z": -7,
-      "tint": 0.62
+      "tint": 0.62,
+      "grip_texture": "hand",
+      "grip_offset": [
+        0.0,
+        0.0
+      ],
+      "grip_shapes": {
+        "pinch": {
+          "texture": "hand_far_pinch",
+          "offset": [
+            3.514,
+            -0.264
+          ],
+          "bend": 60,
+          "over": "hand_far_thumb"
+        }
+      }
     },
     {
       "name": "leg_back_upper",

@@ -362,8 +362,19 @@ func give(item: Sprite2D, hand: StringName) -> void:
 	if item.get_parent() != null:
 		item.get_parent().remove_child(item)
 	_actor.add_child(item)
-	item.z_index = _actor.rig.held_draw_z(hand) - 1
+	item.z_index = _held_z(hand, _actor.rig.held_draw_z(hand) - 1)
 	_actor.rig.bind_attachment(item)
+
+
+## 手一直用這種握法合著（character.json 的 grip_shapes），手臂照樣跟著動作走；收手（reach 的 release）才張開。
+func close_hand(hand: StringName, shape: StringName) -> void:
+	if _actor == null or _actor.rig == null or not _actor.keep_closed(hand, shape):
+		push_warning("[NpcActor] %s 的 %s 手沒有握法 %s，維持原本的手。" % [data.id, hand, shape])
+
+
+## 捏著的東西夾在同一隻手的兩張圖中間；其他握法照 otherwise。
+func _held_z(hand: StringName, otherwise: int) -> int:
+	return _actor.rig.hand_draw_z(hand) + 1 if _actor.rig.hand_wraps(hand) else otherwise
 
 
 ## 把一直拿在手上的東西收起來（空出手接別的東西）。
@@ -600,7 +611,7 @@ func _rest_hands(lifted := 1.0, time := 0.0) -> void:
 			continue
 		var held := _held_sprite(rest)
 		held.position = at
-		held.z_index = _actor.rig.hand_draw_z(rest.hand) - 1
+		held.z_index = _held_z(rest.hand, _actor.rig.hand_draw_z(rest.hand) - 1)
 		_actor.add_child(held)
 		_actor.rig.bind_attachment(held)
 
@@ -615,9 +626,11 @@ func _put_in_hand(rest: NpcHandRest) -> void:
 	if bone.has_node("Held_%s" % rest.hand):
 		return
 	var held := _held_sprite(rest)
-	held.position = _actor.rig.hand_grip_offset(bone_name)
+	if rest.shape != &"":
+		close_hand(rest.hand, rest.shape)
+	held.position = _actor.rig.closed_grip_offset(rest.hand) if rest.shape != &"" else _actor.rig.hand_grip_offset(bone_name)
 	held.rotation = rest.angle
-	held.z_index = _actor.rig.hand_draw_z(rest.hand) - 1
+	held.z_index = _held_z(rest.hand, _actor.rig.hand_draw_z(rest.hand) - 1)
 	bone.add_child(held)
 	_actor.rig.bind_attachment(held)
 

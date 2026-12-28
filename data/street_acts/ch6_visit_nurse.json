@@ -38,8 +38,8 @@
    "hand": "front",
    "space": "chest",
    "at": [
-    9,
-    4
+    7,
+    -4
    ],
    "angle": 0.2,
    "time": 0.4
@@ -51,10 +51,17 @@
    "hand": "front"
   },
   {
-   "do": "carry",
+   "do": "reach",
    "who": "nurse",
    "hand": "back",
-   "load": 0.3
+   "space": "chest",
+   "at": [
+    12,
+    2
+   ],
+   "angle": 0.1,
+   "time": 0.4,
+   "shape": "fist"
   },
   {
    "do": "take",
@@ -113,22 +120,29 @@
    "hand": "back",
    "space": "chest",
    "at": [
-    6,
-    8
+    12.5,
+    1
    ],
    "angle": 0.1,
-   "time": 0.6
+   "time": 0.6,
+   "shape": "fist"
   },
   {
    "do": "say",
    "scene": "ch6_b_visit_nurse_b"
   },
   {
-   "do": "carry",
+   "do": "reach",
    "who": "nurse",
    "hand": "back",
-   "load": 0.3,
-   "time": 0.5
+   "space": "chest",
+   "at": [
+    12,
+    2
+   ],
+   "angle": 0.1,
+   "time": 0.5,
+   "shape": "fist"
   },
   {
    "do": "wait",
@@ -148,7 +162,8 @@
     12,
     30
    ],
-   "time": 0.5
+   "time": 0.5,
+   "shape": "fist"
   },
   {
    "do": "put",

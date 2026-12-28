@@ -333,7 +333,8 @@
     13,
     41
    ],
-   "time": 0.35
+   "time": 0.35,
+   "shape": "pinch"
   },
   {
    "do": "wait",
@@ -346,7 +347,7 @@
    "hand": "back",
    "offset": [
     1,
-    -1
+    0.6
    ]
   },
   {
@@ -357,7 +358,8 @@
     17,
     43
    ],
-   "time": 0.4
+   "time": 0.4,
+   "shape": "pinch"
   },
   {
    "do": "wait",
@@ -440,10 +442,11 @@
    "who": "customer",
    "hand": "back",
    "at": [
-    12,
+    11,
     38
    ],
-   "time": 0.4
+   "time": 0.4,
+   "shape": "pinch"
   },
   {
    "do": "take",
@@ -451,8 +454,8 @@
    "who": "customer",
    "hand": "back",
    "offset": [
-    2,
-    -1
+    4.6,
+    0
    ]
   },
   {
@@ -543,7 +546,8 @@
     11,
     43
    ],
-   "time": 0.45
+   "time": 0.45,
+   "shape": "pinch"
   },
   {
    "do": "wait",

@@ -62,7 +62,10 @@
         67.74,
         55.39
       ],
-      "seat": [2.5, 9.5],
+      "seat": [
+        2.5,
+        9.5
+      ],
       "touched_up": true,
       "hip_fitted": true,
       "joint_edges": [
@@ -234,6 +237,19 @@
         56.13
       ],
       "note": "tools/comfyui/pose_redraw.py"
+    },
+    "hand_far_fist": {
+      "file": "parts/hand_far_fist.png",
+      "size": [
+        87,
+        68
+      ],
+      "pivot": [
+        14.63,
+        37.76
+      ],
+      "touched_up": true,
+      "note": "art_src/characters/pinch_hand/far.py"
     }
   },
   "parts": [
@@ -256,7 +272,22 @@
       "texture": "hand",
       "bone": "hand_back",
       "z": -6,
-      "tint": 0.62
+      "tint": 0.62,
+      "grip_texture": "hand",
+      "grip_offset": [
+        0.0,
+        0.0
+      ],
+      "grip_shapes": {
+        "fist": {
+          "texture": "hand_far_fist",
+          "offset": [
+            2.454,
+            -0.177
+          ],
+          "bend": 60
+        }
+      }
     },
     {
       "name": "leg_back_upper",

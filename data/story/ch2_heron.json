@@ -15349,13 +15349,11 @@
      ],
      "time": 0.45,
      "wait": true,
-     "contact": [
-      75.5,
-      36.5
-     ],
-     "angle": 0.0,
+     "angle": 0.15,
      "space": "prop",
-     "prop": "egret_closed_umbrella"
+     "prop": "egret_closed_umbrella",
+     "grip": true,
+     "shape": "fist"
     },
     {
      "do": "wait",
@@ -15394,11 +15392,9 @@
      ],
      "time": 0.5,
      "wait": true,
-     "contact": [
-      75.5,
-      36.5
-     ],
-     "angle": 1.2
+     "angle": 0.15,
+     "grip": true,
+     "shape": "fist"
     },
     {
      "do": "wait",
@@ -15550,13 +15546,11 @@
      ],
      "time": 0.0,
      "wait": true,
-     "contact": [
-      75.5,
-      36.5
-     ],
-     "angle": 1.2,
+     "angle": 0.15,
      "space": "prop",
-     "prop": "egret_closed_umbrella"
+     "prop": "egret_closed_umbrella",
+     "grip": true,
+     "shape": "fist"
     },
     {
      "do": "prop_hold",

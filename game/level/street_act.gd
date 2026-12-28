@@ -18,6 +18,7 @@ extends Node2D
 ##   before 開演前就做好的步驟（手上已經提著東西）；steps 依序做，每一步一個 "do"：
 ##     walk {who, col, speed}　face {who, dir}（0＝面向主角）　pose {who, pose}　gesture {who, gesture, loop}
 ##     reach {who, hand, at: [前方, 離地高度], angle, time}（"space": "chest" 是抱在身前，at 從腰量 [前方, 下方]，走路時跟著胸口）　carry {who, hand, load}（垂手提著）　release {who, hand}
+##       這兩種與 take 可以寫 shape（角色資料的 grip_shapes）：手用那種握法合起來，到 release 才張開
 ##     take {prop, who, hand, offset: [前方, 下方], angle}　put {prop, at: [欄, 離地高度], time, tone（放下以後的明暗）}　hide {prop}
 ##     feet {who, texture}（空白＝換回自己的）　wear {who, parts: {部件名稱: 貼圖}}（戴手套、換袖子）　say {scene}（說完才往下）　sound {id, volume}　wait {seconds}
 ##     glow {prop, to, time}（亮暗 0～1）　slide {prop, at, time}
@@ -441,16 +442,16 @@ func _do(step: Dictionary, instant: bool) -> void:
 		"reach":
 			if step.get("space", "") == "chest":   # 抱著走：跟著胸口，不釘在腳邊
 				_check_reach(step, npc, time)
-				npc.reach({"hand": step["hand"], "space": "chest", "to": step["at"], "angle": float(step.get("angle", 0.0)), "time": time})
+				npc.reach(_fingers(step, {"space": "chest", "to": step["at"], "angle": float(step.get("angle", 0.0)), "time": time}))
 				return
 			var side := float(npc.facing_now())
 			var to: Array = [side * float(step["at"][0]), -float(step["at"][1])]
-			if not npc.reach({"hand": step["hand"], "space": "actor", "to": to, "angle": side * float(step.get("angle", 0.0)), "time": time}):
+			if not npc.reach(_fingers(step, {"space": "actor", "to": to, "angle": side * float(step.get("angle", 0.0)), "time": time})):
 				push_warning("[StreetAct] %s：%s 的 %s 手伸不到 %s" % [path, step["who"], step["hand"], step["at"]])
 			else:
 				_check_reach(step, npc, time)
 		"carry":
-			npc.reach({"hand": step["hand"], "space": "carry", "load": float(step.get("load", 0.4)), "time": time})
+			npc.reach(_fingers(step, {"space": "carry", "load": float(step.get("load", 0.4)), "time": time}))
 		"release":
 			_aims.erase("%s/%s" % [step["who"], step["hand"]])
 			npc.reach({"hand": step["hand"], "release": true, "time": time})
@@ -590,7 +591,17 @@ func _move_dog(step: Dictionary, instant: bool) -> void:
 	walk.kill()
 
 
+## 伸手的步驟寫了 shape：碰到東西就用那種握法合起來，之後一直合著，到 release 才張開。
+func _fingers(step: Dictionary, reach: Dictionary) -> Dictionary:
+	reach["hand"] = step["hand"]
+	if step.has("shape"):
+		reach.merge({"grip": true, "shape": str(step["shape"])})
+	return reach
+
+
 func _take(step: Dictionary, npc: NpcActor) -> void:
+	if step.has("shape"):   # 沒有先伸手、照平常的動作拿著
+		npc.close_hand(StringName(str(step["hand"])), StringName(str(step["shape"])))
 	var id := str(step["prop"])
 	var offset: Array = step.get("offset", [0.0, 0.0])
 	_held[id] = {"npc": npc, "hand": StringName(str(step["hand"])), "bone": StringName(str(step.get("bone", ""))), "offset": Vector2(offset[0], offset[1]), "angle": float(step.get("angle", 0.0))}

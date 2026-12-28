@@ -58,7 +58,8 @@ STAGE = kitchen_stage(STAGE_ID, (
 
 
 def reach(who, to, time=0.4, hand="front", prop=None, actor_space=False, angle=DOWN, wait_for=True, palm=None):
-    step = dict(do="reach", id=who, hand=hand, to=list(to), time=time, wait=wait_for, angle=angle, contact=palm or (RIN_PALM if who == "rin" else K_PALM))
+    step = dict(do="reach", id=who, hand=hand, to=list(to), time=time, wait=wait_for, angle=angle)
+    step.update(dict(grip=True, shape="pinch") if who == "old_k" and hand == "back" else dict(contact=palm or (RIN_PALM if who == "rin" else K_PALM)))      # 老K的遠側手只用來捏標籤：看得到手心
     if prop:
         step.update(space="prop", prop=prop)
     elif actor_space:
@@ -118,7 +119,7 @@ def homecoming(say):
         stage(STAGE_ID, SHOT["x"], SHOT["y"], zoom=SHOT["zoom"], feet=FLOOR), letterbox(),
         dict(actor("old_k", "old_k", K_WORK_X, FLOOR, facing=1, scale=SCALE), layer=0, hands_still=True),
         dict(do="prop_move", id=TAG, to=TAG_AT_CHEST, time=0),  # 標籤拿在胸前擦，不是放在背後的桌上
-        reach("old_k", TAG_TOP, time=0, hand="back", prop=TAG), hold(TAG, "old_k", "back", TAG_TOP),
+        reach("old_k", TAG_TOP, time=0, hand="back", prop=TAG), dict(hold(TAG, "old_k", "back", TAG_TOP), over_hand=True),
         *(reach("old_k", [K_WORK_X + x, FLOOR + y], time=0.42) for x, y in ((15.6, -66), (16.7, -62.7)) * 3),
         sfx("door_wood_open", -12), sfx("shop_bell", -20), wait(0.3),
         # 她抱著帳本從左邊的門洞進來，身上是濕的

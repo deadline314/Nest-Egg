@@ -157,7 +157,7 @@
    "who": "guard",
    "parts": {
     "arm_back_lower": "res://art/props/rubber_gloves/arm_lower.png",
-    "hand_back": "res://art/props/rubber_gloves/hand.png"
+    "hand_back": "res://art/props/rubber_gloves/hand_far.png"
    }
   },
   {

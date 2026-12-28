@@ -16,6 +16,8 @@ const NO_CONTACT := Vector2(-1, -1)
 @export var angle := 0.0
 ## 用手部貼圖上的哪一點去對 at（貼圖像素）。
 @export var contact := NO_CONTACT
+## 用哪一種握法合著（character.json 的 grip_shapes；空白＝平常的手）。寫了就不用 contact。
+@export var shape: StringName = &""
 ## 手上的東西（空白＝空手）、用貼圖的哪一塊、握在哪一點（該塊的像素）、縮放。
 @export var texture: Texture2D
 @export var region := Rect2()
@@ -26,7 +28,9 @@ const NO_CONTACT := Vector2(-1, -1)
 ## 交給 CutsceneActor.set_hand_target 的指令：手直接在定位上，沒有伸過去的過程。
 func reach_step() -> Dictionary:
 	var step := {"hand": String(hand), "space": "actor", "to": [at.x, at.y], "angle": angle, "time": 0.0}
-	if contact != NO_CONTACT:
+	if shape != &"":
+		step.merge({"grip": true, "shape": String(shape)})
+	elif contact != NO_CONTACT:
 		step["contact"] = [contact.x, contact.y]
 	return step
 
