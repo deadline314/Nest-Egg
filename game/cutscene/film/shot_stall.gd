@@ -9,17 +9,21 @@ const BOWLS := [Vector2(690, 690), Vector2(1015, 690)]
 ## 會動的地方：中心 xy、半徑 xy。年輕人的頭、攤開的手；老先生的下巴、麵、肩膀；燈泡。
 const PARTS := [Vector4(1190, 300, 230, 250), Vector4(1105, 620, 150, 100), Vector4(655, 540, 78, 46), Vector4(662, 622, 48, 80), Vector4(470, 520, 330, 300), Vector4(938, 78, 80, 100)]
 const PUFFS := 34
-## 誰在講話：[開始, 結束]（秒，對著 opening.json 的字幕）。
-const TALKER_SPEAKS := [[0.7, 4.1], [7.0, 8.7]]
-const GUEST_SPEAKS := [[4.7, 6.4]]
-const LAUGHS := [[4.12, 4.75], [8.75, 12.0]]
+## 誰在講話：[開始, 結束, 一個字一個嘴型]（秒，對著 opening.json 的中文字幕）。O 張開、R 噘圓、S 微開、- 停頓閉上。
+const TALKER_SPEAKS := [[0.7, 4.0, "RORRSSRRROOOSS--SSOSRSROOS"], [7.0, 8.6, "ROSO-SOROSOSSS"]]
+const GUEST_SPEAKS := [[4.8, 6.4, "OSSOSOOSOSO"]]
+const SHAPES := {"O": "open", "R": "round", "S": "small", "G": "grin"}
+const LAUGHS := [[4.14, 4.75], [8.75, 12.0]]
+const GRIN := 0.16                              ## 笑出來之前先咧嘴，笑完也先收成咧嘴
+const SWALLOW := [[4.5, 4.58]]                  ## 開口之前先把麵吞下去
 const TURN := 4.38                              ## 老先生放下麵，轉過去看他
+const HE_MOUTH := Vector2(1083, 394)
+const GUEST_MOUTH := Vector2(607, 521)
 ## 疊在底圖上的臉：[圖, 左上角]。
 const FACES := {
 	&"shut": ["opening/s6_shut", Vector2(1060, 350)],
 	&"laugh": ["opening/s6_laugh", Vector2(1010, 120)],
 	&"ask": ["opening/s6_ask", Vector2(340, 340)],
-	&"ask_open": ["opening/s6_ask_open", Vector2(570, 490)],
 }
 
 var _camera: Node2D
@@ -40,6 +44,10 @@ func _build() -> void:
 	_layer("opening/s6_front", Vector2.ZERO)
 	for id: StringName in FACES:
 		_faces[id] = _layer(FACES[id][0], FACES[id][1])
+	for shape: String in ["small", "open", "round", "grin"]:
+		_faces[StringName("he_" + shape)] = _layer("opening/s6_he_" + shape, HE_MOUTH)
+	for shape: String in ["small", "open", "round"]:
+		_faces[StringName("guest_" + shape)] = _layer("opening/s6_guest_" + shape, GUEST_MOUTH)
 	_glow = lamp(_camera, BULB, Vector2(760, 560), Color(1.0, 0.62, 0.28))
 	sketch(_camera, _paint_steam)
 
@@ -52,12 +60,13 @@ func _layer(file: String, origin: Vector2) -> Sprite2D:
 	return sprite
 
 
-## 這一刻嘴巴開多大（0～1）：有人在講話時，一個字開一次，快慢不一樣。
-static func mouth(t: float, speaks: Array) -> float:
-	for span: Array in speaks:
-		if t >= span[0] and t <= span[1]:
-			return absf(sin(t * 17.0 + 2.0 * sin(t * 5.3)))
-	return 0.0
+## 這一刻是哪個嘴型（SHAPES 的值）；閉著是空字串。
+static func mouth(t: float, speaks: Array) -> String:
+	for line: Array in speaks:
+		if t >= line[0] and t < line[1]:
+			var letters: String = line[2]
+			return SHAPES.get(letters[int((t - line[0]) / (line[1] - line[0]) * letters.length())], "")
+	return ""
 
 
 ## 在這幾段時間裡是 1，頭尾用 ease 秒淡進淡出。
@@ -81,7 +90,7 @@ func _show(t: float) -> void:
 	var by := [
 		Vector2(2.5 * sin(t * 1.9) - 2.0 * telling, 3.0 * beat * telling - 3.0 * shake),
 		Vector2(3.0 * sin(t * 2.6), -10.0 * beat) * telling + Vector2(0.0, 1.5 * sin(t * 1.3) - 2.0 * shake),
-		Vector2(0.5, 3.0) * maxf(0.0, sin(t * 6.4)) * (1.0 - during(t, GUEST_SPEAKS, 0.2)) + Vector2(0.0, 3.5) * mouth(t, GUEST_SPEAKS),
+		Vector2(0.5, 3.0) * maxf(0.0, sin(t * 6.4)) * (1.0 - smoothstep(TURN - 0.3, TURN, t)) - Vector2(0.0, 4.0) * during(t, SWALLOW, 0.09),
 		Vector2(0.8 * sin(t * 2.2), -13.0 * smoothstep(0.0, TURN, t)) * (1.0 - asked),
 		Vector2(0.0, 1.8 * sin(t * 1.5)),
 		Vector2(2.4 * swing, 0.0)]
@@ -92,10 +101,20 @@ func _show(t: float) -> void:
 	for i in _layers.size():
 		tune(_layers[i], {"clock": t, "nudge_by": by, "tint": Vector3.ONE * 0.97 * flicker, "lit_color": Vector3(1.07, 1.05, 1.02) * flicker,
 			"lit": LIGHT + Vector4(34.0 * swing - _origins[i].x, -_origins[i].y, 0, 0)})
-	_faces[&"shut"].visible = laugh < 0.5 and mouth(t, TALKER_SPEAKS) <= 0.5
-	_faces[&"laugh"].visible = laugh >= 0.5
+	var he := mouth(t, TALKER_SPEAKS)
+	var laughing := false
+	for span: Array in LAUGHS:
+		if t >= span[0] and t < span[1]:
+			laughing = t >= span[0] + GRIN and t < span[1] - GRIN
+			he = "" if laughing else "grin"
+	var guest := mouth(t, GUEST_SPEAKS)
+	_faces[&"shut"].visible = not laughing
+	_faces[&"laugh"].visible = laughing
 	_faces[&"ask"].visible = t >= TURN
-	_faces[&"ask_open"].visible = mouth(t, GUEST_SPEAKS) > 0.4
+	for shape: String in ["small", "open", "round", "grin"]:
+		_faces[StringName("he_" + shape)].visible = he == shape
+		if shape != "grin":
+			_faces[StringName("guest_" + shape)].visible = guest == shape
 
 
 ## 兩碗麵的熱氣：一團一團往上飄、散開、淡掉。

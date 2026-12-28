@@ -17,8 +17,10 @@ def events() -> list:
     # 追逐：送件的人在鏡頭前，步子近；兩個收帳人在左後方。
     out += [["chase", 0.31 * k, "step_wet", -7 - 2 * (k % 2), 0.25, 0] for k in range(18)]
     out += [["chase", 0.26 * k + 0.06, "step_concrete", -15 - 3 * (k % 2), -0.6, 2600] for k in range(1, 21)]
-    out += [["leap", 0.26 * k, "step_concrete", -13 + k, -0.4, 3500] for k in range(5)]
-    out += [["leap", 0.06, "jump", -5, 0.0, 0], ["leap", 0.10, "brush_cloth", -4, 0.1, 0],
+    # 他跑到第 2 秒才跳（shot_leap.gd 的 JUMP）；收帳人追到屋簷邊停下來。
+    out += [["leap", 0.14 + 0.325 * k, "step_wet", -7 - 2 * (k % 2), 0.05, 0] for k in range(6)]
+    out += [["leap", 0.26 * k, "step_concrete", -13 + 0.4 * k, -0.45, 3500] for k in range(11)]
+    out += [["leap", 2.0, "jump", -5, 0.1, 0], ["leap", 2.04, "brush_cloth", -4, 0.1, 0],
             ["leap", 1.15, "shot_enemy", 0, -0.35, 0], ["leap", 1.75, "shot_enemy", -1, -0.35, 0]]
     # 抓到牆邊，三次滑動，手放開。
     out += [["slip", 0.14, "janus_glass_slap", 5, 0, 0], ["slip", 0.14, "mat_wet", -2, 0, 0], ["slip", 0.92, "yong_glass_wipe", -3, 0, 0],

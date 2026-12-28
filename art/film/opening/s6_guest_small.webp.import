@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ddixp7ocihs1o"
-path="res://.godot/imported/s7_leap.webp-8d057fba473443dbcad59154b4687264.ctex"
+uid="uid://4740o24gwe5j"
+path="res://.godot/imported/s6_guest_small.webp-0f62ac678ee43e5857fea0df4f8206ac.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/film/opening/s7_leap.webp"
-dest_files=["res://.godot/imported/s7_leap.webp-8d057fba473443dbcad59154b4687264.ctex"]
+source_file="res://art/film/opening/s6_guest_small.webp"
+dest_files=["res://.godot/imported/s6_guest_small.webp-0f62ac678ee43e5857fea0df4f8206ac.ctex"]
 
 [params]
 

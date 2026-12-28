@@ -6,20 +6,20 @@
  "leave": 0.7,
  "shots": [
   {"id": "fall", "seconds": 12.0, "art": ["opening/s1_deep", "opening/s1_water", "opening/s1_well", "opening/s1_pipe", "opening/s1_pipes", "opening/s1_tower", "opening/s1_cloud"]},
-  {"id": "chase", "seconds": 5.4, "art": ["opening/s2_gunner", "opening/s2_brute", "opening/s2_bg", "opening/s2_deck", "opening/s2_run"]},
-  {"id": "leap", "seconds": 3.2, "art": ["opening/s2_bg", "opening/s2_gunner", "opening/s2_brute", "opening/s2_leap"]},
+  {"id": "chase", "seconds": 5.4, "art": ["opening/s2_gunner", "opening/s2_bg", "opening/s2_deck", "opening/s2_run"]},
+  {"id": "leap", "seconds": 3.2, "art": ["opening/s2_bg", "opening/s2_gunner", "opening/s2_courier", "opening/s2_courier_lit"]},
   {"id": "slip", "seconds": 3.4, "art": ["opening/s2_edge", "opening/s2_hand"]},
   {"id": "sink", "seconds": 8.0, "art": ["opening/s3_bg", "opening/s3_box", "opening/s3_man"]},
   {"id": "carry", "seconds": 14.0, "art": ["opening/s4_bg", "opening/s4_body", "opening/s4_courier", "opening/s4_lantern", "opening/s4_umbrella"]},
   {"id": "booth", "seconds": 3.2, "art": ["opening/s5_street", "opening/s5_down"]},
   {"id": "wake", "seconds": 6.2, "art": ["opening/s5_in", "opening/s5_down", "opening/s5_up"]},
   {"id": "slot", "seconds": 6.2, "art": ["opening/s5_slot", "opening/s5_hand"]},
-  {"id": "stall", "seconds": 9.4, "art": ["opening/s6_street", "opening/s6_front", "opening/s6_shut", "opening/s6_laugh", "opening/s6_ask", "opening/s6_ask_open"]},
-  {"id": "drift", "seconds": 5.2, "art": ["opening/s6_boots", "opening/s6_boots_slab", "opening/s6_boots_sole", "opening/s6_pick"]},
+  {"id": "stall", "seconds": 9.4, "art": ["opening/s6_street", "opening/s6_front", "opening/s6_shut", "opening/s6_laugh", "opening/s6_ask", "opening/s6_he_small", "opening/s6_he_open", "opening/s6_he_round", "opening/s6_he_grin", "opening/s6_guest_small", "opening/s6_guest_open", "opening/s6_guest_round"]},
+  {"id": "drift", "seconds": 5.2, "art": ["opening/s6_boots", "opening/s6_boots_slab", "opening/s6_boots_sole", "opening/s6_pick", "opening/s6_pick_thumb"]},
   {"id": "read", "seconds": 3.8, "art": ["opening/s6_bg", "opening/s6_slip"]},
   {"id": "receipt", "seconds": 5.0, "art": ["opening/s6_bg", "opening/s6_slab", "opening/s6_tail", "opening/s6_head", "opening/s6_body", "opening/s6_sole"]},
   {"id": "pocket", "seconds": 1.9, "art": ["opening/s6_pocket", "opening/s6_pocket_lip"]},
-  {"id": "up", "seconds": 7.4, "art": ["opening/s7_gap", "opening/s7_walls", "opening/s7_leap"]}
+  {"id": "up", "seconds": 7.4, "art": ["opening/s7_gap", "opening/s7_walls", "opening/s7_go", "opening/s7_over", "opening/s7_land"]}
  ],
  "captions": [
   {"shot": "wake", "at": 2.0, "for": 1.8, "zh": "歡迎回來。", "ja": "おかえり。", "en": "Welcome back."},
