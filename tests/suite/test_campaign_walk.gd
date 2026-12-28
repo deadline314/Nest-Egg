@@ -203,8 +203,9 @@ func _test_written_flags_are_declared() -> void:
 	for item: StoryItemData in StoryItems.catalog():
 		written[String(item.acquire_flag)] = "item %s" % item.id
 	for file in ResourceLoader.list_directory("res://data/minigames"):
-		var game := load("res://data/minigames".path_join(file)) as MinigameData
-		written[String(game.done_flag())] = file
+		if file.ends_with(".tres"):   # 旁邊的 json 是畫面用的資料，不是一個小遊戲
+			var game := load("res://data/minigames".path_join(file)) as MinigameData
+			written[String(game.done_flag())] = file
 	for file in ResourceLoader.list_directory("res://data/levels"):
 		var data := load("res://data/levels".path_join(file)) as LevelData if file.ends_with(".tres") else null
 		if data == null:
