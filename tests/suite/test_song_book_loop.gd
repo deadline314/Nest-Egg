@@ -213,6 +213,13 @@ func _test_friday() -> void:
 	await end_level(level)
 
 
+## 等到 done 成立，最多等遊戲裡的 seconds 秒：機器快慢不影響走了多久。
+func _until(done: Callable, seconds: float) -> void:
+	while seconds > 0.0 and not done.call():
+		await frames(1)
+		seconds -= runner.get_process_delta_time()
+
+
 ## 第五章：老K說完備份的事以後才能補那一行；按住才寫，放開就停；第六章翻得到，字也留著。
 func _test_payer() -> void:
 	var level := await _open("res://data/levels/ch5_pawnshop.tres", {SlipLoop.CHOICE: "return"})
@@ -226,38 +233,27 @@ func _test_payer() -> void:
 	Story._seen[PayerLedger.TALK] = true
 	var peek := ledger.open()
 	check(peek.payers[-1] != "" and peek._book.paid == 0.0, "the last line waits with its payer empty")
-	for i in 1800:
-		await frames(1)
-		if peek._legend.template != "":
-			break
-	await frames(20)
+	await _until(func() -> bool: return peek._legend.template != "", 40.0)
+	await _until(func() -> bool: return false, 0.3)
 	check(peek._book.written == 1.0 and peek._book.paid == 0.0, "her pen stops at the empty cell until she presses")
 	Input.action_press(&"ui_accept")
-	await frames(12)
+	await _until(func() -> bool: return peek._book.paid > 0.1, 5.0)
 	Input.action_release(&"ui_accept")
 	await frames(1)
 	var half := peek._book.paid
-	await frames(12)
+	await _until(func() -> bool: return false, 0.3)
 	check(half > 0.0 and half < 1.0 and peek._book.paid == half, "it writes only while held (%.2f)" % half)
 	Input.action_press(&"ui_accept")
-	for i in 600:
-		await frames(1)
-		if peek._book.paid >= 1.0:
-			break
-	await frames(4)
+	await _until(func() -> bool: return peek._book.paid >= 1.0, 20.0)
+	await _until(func() -> bool: return false, 0.1)
 	Input.action_release(&"ui_accept")
-	for i in 300:
-		await frames(1)
-		if peek._legend.template != "":
-			break
+	await _until(func() -> bool: return peek._legend.template != "", 10.0)
 	check(is_instance_valid(peek), "letting go after the last stroke does not close the book")
 	Input.action_press(&"ui_accept")
 	await frames(2)
 	Input.action_release(&"ui_accept")
-	for i in 200:
-		await frames(1)
-		if not is_instance_valid(peek):
-			break
+	var id := peek.get_instance_id()
+	await _until(func() -> bool: return not is_instance_id_valid(id), 10.0)
 	check(GameState.has_flag(PayerLedger.FILLED) and not ledger.can_open(), "it is written once and stays")
 	await end_level(level)
 	var later := LedgerPeek.new()

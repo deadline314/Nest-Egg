@@ -126,22 +126,131 @@ func _test_hands() -> void:
 		check(at.y > 116.0 and at.y < 294.0, "the slip lies inside the stitches of the mat (%.0f)" % at.y)
 		check(counter.slip.to_local_flat(at).distance_to(corner) < 0.1, "a place on the counter maps back to the same place on the paper")
 	counter._book.lines = PackedStringArray(["舊單子一張　榕伯的　凜拿去還"])
-	counter._hand.pose = CounterHand.Pose.WRITE
-	counter._hand.stay_out()
-	counter._hand._down = 0.0
+	counter._hand.set_process(false)
+	_check_hand(counter._hand)
+	counter._book.inked.connect(counter._follow_pen)
+	counter._book.pen = PenInk.new()
 	var away := 0.0
-	for i in 160:
-		counter._scribe(i / 159.0, 14)
+	for i in 60:
+		counter._book.written = i / 59.0
 		await frames(1)
-		counter._hand._process(1.0 / 60.0)
-		var pen: Vector2 = counter._pen_at()
-		var hand: Vector2 = counter._hand.position
-		var gap := hand.distance_to(pen)
-		if i > 40:   # 手伸進來以後
-			away = maxf(away, gap)
-	check(away < 30.0, "the pen stays on the line while she writes (%.1f px)" % away)
+		away = maxf(away, counter._hand.goal.distance_to(counter._pen_at()))
+	check(away < 0.5, "the nib is where the ink ends (%.1f px)" % away)
+	counter._book.pen.free()
 	counter.queue_free()
 	await end_level(level)
+
+
+## 手指真的在彎：捏的時候慢慢合到一起；寫字的時候手指伸縮，手腕動得比筆尖少。
+func _check_hand(hand: CounterHand) -> void:
+	hand._down = 0.0
+	hand.follows = null
+	hand.pose = CounterHand.Pose.PINCH
+	hand.spread = 1.0
+	for i in 60:
+		hand._process(1.0 / 60.0)
+	var gap := func() -> float: return hand._shape().index.distance_to(hand._shape().thumb) * CounterHand.SCALE_DOWN
+	var wide: float = gap.call()
+	hand.spread = 0.0
+	var frames_to_close := 0
+	while gap.call() > 4.0 and frames_to_close < 60:
+		hand._process(1.0 / 60.0)
+		frames_to_close += 1
+	check(wide > 18.0 and gap.call() < 4.0 and frames_to_close >= 5, "the thumb and the finger close on the paper over several frames (%.0f px open, %d frames)" % [wide, frames_to_close])
+	hand.goal = Vector2(320, 180)
+	for wanted: CounterHand.Pose in [CounterHand.Pose.PRESS, CounterHand.Pose.PINCH]:
+		var before := hand.pose
+		var ticks := 0
+		hand.pose = wanted
+		while hand.pose == before and ticks < 60:
+			hand._process(1.0 / 60.0)
+			ticks += 1
+		check(hand.pose == wanted and hand.position.y - CounterHand.TOUCH[wanted].y * CounterHand.SCALE_DOWN > CounterScreen.VIEW.y, "she turns her hand over below the screen (%.0f)" % hand.position.y)
+		while not hand.settled() and ticks < 120:
+			hand._process(1.0 / 60.0)
+			ticks += 1
+		check(ticks < 30 and hand.position.distance_to(hand.goal) < 1.0, "and it is back where she points in %d frames" % ticks)
+	hand.pose = CounterHand.Pose.WRITE
+	hand.height = 0.06
+	var bends: Array[float] = []
+	var wrists := PackedVector2Array()
+	for i in 180:
+		hand.reach_to(Vector2(300, 200) + Vector2(cos(i * 0.35) * 4.0, sin(i * 0.35) * 5.0))
+		hand._process(1.0 / 60.0)
+		if i > 90:
+			bends.append(hand._hands[1]._parts[&"index_mid"].rotation - hand._hands[1]._parts[&"index"].rotation)
+			wrists.append(hand.transform * (hand._hands[1].transform * HandRig.WRIST))
+	var drift := 0.0
+	for wrist in wrists:
+		drift = maxf(drift, wrist.distance_to(wrists[0]))
+	check(bends.max() - bends.min() > 0.25, "the index finger bends while she writes (%.2f rad)" % (bends.max() - bends.min()))
+	check(drift < 5.0, "the wrist moves less than the nib (%.1f px of 10)" % drift)
+	_check_pen_pick_up(hand)
+	_check_strokes()
+	var reached := HandRig.bend(Vector2.ZERO, Vector2(80, 60), 70.0, 60.0, 1.0)
+	check(absf(reached.length() - 70.0) < 0.1 and absf(reached.distance_to(Vector2(80, 60)) - 60.0) < 0.1, "both bones keep their length when the finger reaches")
+
+
+## 從桌上拿起筆，到筆尖碰到紙：手不會跳，兩根手指一直貼著筆桿。
+func _check_pen_pick_up(hand: CounterHand) -> void:
+	var desk := Node2D.new()
+	runner.add_child(desk)
+	hand.lay_pen(desk, Vector2(300, 240), 0.35)
+	hand.pose = CounterHand.Pose.PINCH
+	hand.spread = 0.08
+	hand.goal = hand.pen_grip()
+	for i in 60:
+		hand._process(1.0 / 60.0)
+	hand._let_lie(false)
+	var palm := func() -> Vector2: return hand.transform * (hand._hands[1].transform * HandRig.KNUCKLE)
+	var last: Vector2 = palm.call()
+	hand._change_grip(CounterHand.Pose.WRITE, desk.position + hand.pen_at.origin)
+	var jump := 0.0
+	var loose := 0.0
+	for i in 40:
+		hand.pen_up = minf(1.0, i / 22.0)
+		hand.height = 0.06 + 0.39 * hand.pen_up
+		hand.goal += Vector2(0.4, -2.0)
+		hand._process(1.0 / 60.0)
+		jump = maxf(jump, last.distance_to(palm.call()))
+		last = palm.call()
+		var parts := hand._hands[1]._parts
+		for pad: Vector2 in [parts[&"index_tip"].transform * HandRig.INDEX_PAD, parts[&"thumb_tip"].transform * HandRig.THUMB_PAD]:
+			loose = maxf(loose, absf((hand._held().affine_inverse() * pad).y) * CounterHand.SCALE_DOWN)
+	check(jump < 7.0, "the hand does not jump when it picks the pen up (%.1f px in one frame)" % jump)
+	check(loose < 4.5, "the finger and the thumb stay on the pen while she picks it up (%.1f px)" % loose)
+	hand.pen_on = null
+	hand._lying.clear()
+	desk.free()
+
+
+## 「十」寫成兩劃：橫的從左到右、提筆、直的從上到下，每一點墨都會寫到。
+func _check_strokes() -> void:
+	var wide := PenInk.BOX.x
+	var bytes := PackedByteArray()
+	bytes.resize(wide * PenInk.BOX.y * 4)
+	var dots := 0
+	for y in PenInk.BOX.y:
+		for x in wide:
+			if (absi(y - 22) <= 1 and x > 8 and x < 38) or (absi(x - 23) <= 1 and y > 6 and y < 42):
+				bytes[(y * wide + x) * 4 + 3] = 255
+				dots += 1
+	var ink := PenInk.new()
+	ink._walk("十", bytes, 0, wide)
+	var strokes: Array[PackedVector2Array] = [PackedVector2Array()]
+	for point in ink._paths["十"]:
+		if point.z > 0.0:
+			if not strokes[-1].is_empty():
+				strokes.append(PackedVector2Array())
+		else:
+			strokes[-1].append(Vector2(point.x, point.y))
+	var painted := 0
+	for cells: Array in ink._cells["十"]:
+		painted += cells.size()
+	check(strokes.size() == 2 and strokes.all(func(stroke: PackedVector2Array) -> bool: return stroke[-1].x + stroke[-1].y > stroke[0].x + stroke[0].y + 20.0),
+			"a cross is written in two strokes, each to its end (%s)" % [strokes.map(func(stroke: PackedVector2Array) -> int: return stroke.size())])
+	check(painted == dots, "every bit of ink is written (%d of %d)" % [painted, dots])
+	ink.free()
 
 
 func _feet(counter: SlipCounter) -> Array[Vector2]:

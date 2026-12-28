@@ -91,6 +91,7 @@ const SCENARIOS := {
 	"slip_counter": "res://tools/scenarios/slip_counter_scenario.gd",
 	"slip_places": "res://tools/scenarios/slip_places_scenario.gd",
 	"lunchbox": "res://tools/scenarios/lunchbox_scenario.gd",
+	"hand_film": "res://tools/scenarios/hand_film_scenario.gd",
 	"ward_list": "res://tools/scenarios/ward_list_scenario.gd",
 	"song_book": "res://tools/scenarios/song_book_scenario.gd",
 	"shop_counter": "res://tools/scenarios/shop_counter_scenario.gd",

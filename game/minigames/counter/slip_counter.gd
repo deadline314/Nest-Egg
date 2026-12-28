@@ -119,6 +119,7 @@ func _run() -> void:
 	Sfx.play(&"foley_paper", -8.0)
 	await _bend(1.0)
 	pressing = true
+	_hand.pose = CounterHand.Pose.PINCH
 	_hand.come(true)
 	_refresh_legend()
 	await _flattened
@@ -185,7 +186,7 @@ func _process(delta: float) -> void:
 		weight.scale = Vector2.ONE * (1.0 - (weight.position.y - SLIP_AT.y) / CurlingSlip.VANISH.y)
 		if weight != holding or _step == Step.LOWER:   # 往下放的時候就把紙角一起帶下去
 			at.append(slip.to_local_flat(weight.position))
-	if _palm:
+	if _palm and _hand.settled():
 		at.append(slip.to_local_flat(reach))
 	if _choice == &"":   # 決定以後紙就在她手底下，不再捲
 		slip.weigh(at)
@@ -210,6 +211,8 @@ func _process(delta: float) -> void:
 
 ## 夾起來和放下去的每一段。
 func _go_on(delta: float) -> void:
+	if _step == Step.GRAB and not _hand.settled():
+		return   # 手掌要先退出去，換成捏的手才夾得到
 	_step_time += delta
 	match _step:
 		Step.GRAB:
@@ -235,11 +238,12 @@ func _turn_to(step: Step) -> void:
 	_step_time = 0.0
 
 
-## 空著的時候指尖就是 reach；快碰到東西時換成捏的手，手指張得比東西開一點，越近合得越攏。按下去整隻手掌貼著紙。
+## 指尖就是 reach；快碰到東西時手指張得比東西開一點，越近合得越攏。按下去換成整隻手掌貼著紙，放開後要拿東西才換回來。
 func _place_hand(delta: float) -> void:
 	var weight := _hand.follows if _hand.follows != null else nearest()
 	if weight == null:
-		_hand.pose = CounterHand.Pose.PRESS if _palm else CounterHand.Pose.OPEN
+		_hand.pose = CounterHand.Pose.PRESS if _palm else CounterHand.Pose.OPEN if _hand.pose in CounterHand.FROM_BACK else CounterHand.Pose.PINCH
+		_hand.spread = 0.8
 		_hand.height = lerpf(_hand.height, 0.0 if _palm else 0.4, 1.0 - exp(-14.0 * delta))
 	else:
 		_hand.pose = CounterHand.Pose.PINCH

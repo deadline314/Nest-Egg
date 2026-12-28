@@ -24,7 +24,7 @@ const HER_INK := Color("3a2c4e")
 
 ## at：書的上緣中央；open：0～1 翻開到哪裡；written(i)：第 i 行寫了多少（0～1）。
 ## payer 有字就多一欄，標題寫著誰付的；payers 是每一行那一格的字（空字串就空著），最後一行的寫到 paid。第 hers 行起是凜的字。回傳筆尖停在哪裡（下一行還沒寫就是那一行的開頭）。
-static func draw(on: CanvasItem, at: Vector2, open: float, heading: String, lines: PackedStringArray, written: Callable, payer := "", payers := PackedStringArray(), paid := 1.0, hers := 99) -> Vector2:
+static func draw(on: CanvasItem, at: Vector2, open: float, heading: String, lines: PackedStringArray, written: Callable, payer := "", payers := PackedStringArray(), paid := 1.0, hers := 99, pen: PenInk = null) -> Vector2:
 	var scale := WIDE / ART.get_width()
 	var frame := Transform2D(TILT, at + Vector2(0, (1.0 - open) * 30.0))
 	var corner := Vector2(-WIDE * 0.5, 0)
@@ -64,16 +64,14 @@ static func draw(on: CanvasItem, at: Vector2, open: float, heading: String, line
 			tip = row.origin
 			break
 		on.draw_set_transform_matrix(row)
-		var left_to_write := ceili(float("".join(folded[i]).length()) * part)
+		var left_to_write := float("".join(folded[i]).length()) * part
 		for j in folded[i].size():
-			if left_to_write <= 0:
+			if left_to_write <= 0.0:
 				break
-			var at_row := Vector2(INDENT * float(j), step * float(j))
-			tip = row * Vector2(handwrite(on, hand, folded[i][j].substr(0, left_to_write), at_row, px, Color(ink, 0.9 * open), i * 97 + j * 41), at_row.y)
+			tip = row * write_to(on, hand, folded[i][j], left_to_write, Vector2(INDENT * float(j), step * float(j)), px, Color(ink, 0.9 * open), i * 97 + j * 41, pen)
 			left_to_write -= folded[i][j].length()
 		if part >= 1.0 and i < payers.size() and payers[i] != "":
-			var who := payers[i].substr(0, ceili(payers[i].length() * (paid if i == lines.size() - 1 else 1.0)))
-			tip = row * Vector2(handwrite(on, hand, who, Vector2(cell - (cell - room) * 0.72, 0), px, Color(ink, 0.9 * open), i * 53), 0)
+			tip = row * write_to(on, hand, payers[i], payers[i].length() * (paid if i == lines.size() - 1 else 1.0), Vector2(cell - (cell - room) * 0.72, 0), px, Color(ink, 0.9 * open), i * 53, pen)
 	on.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	return tip
 
@@ -104,10 +102,26 @@ static func handwrite(on: CanvasItem, font: Font, line: String, at: Vector2, px:
 	for i in line.length():
 		var letter := line.substr(i, 1)
 		var lean := (hash_of(jitter + i, 7.0) - 0.5) * 0.16
-		var lift := (hash_of(jitter + i, 8.0) - 0.5) * 1.6
-		on.draw_string(font, Vector2(x, at.y + lift), letter, HORIZONTAL_ALIGNMENT_LEFT, -1, px, color)
+		on.draw_string(font, Vector2(x, at.y + _lift(jitter + i)), letter, HORIZONTAL_ALIGNMENT_LEFT, -1, px, color)
 		x += font.get_string_size(letter, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x * 0.98 + lean
 	return x
+
+
+## 寫到第 count 個字（可以停在一個字的中間）：寫好的整個畫，正在寫的那個只畫筆尖走過的地方。回傳筆尖在哪裡。
+static func write_to(on: CanvasItem, font: Font, line: String, count: float, at: Vector2, px: int, color: Color, jitter: int, pen: PenInk) -> Vector2:
+	var whole := mini(floori(count + 0.001), line.length())
+	var now := line.substr(whole, 1)
+	if pen == null or not pen.has(now):
+		whole = mini(ceili(count), line.length())
+		return Vector2(handwrite(on, font, line.left(whole), at, px, color, jitter), at.y)
+	var from := Vector2(handwrite(on, font, line.left(whole), at, px, color, jitter), at.y + _lift(jitter + whole))
+	pen.paint(on, now, count - whole, from, px, color)
+	var nib := pen.nib(now, count - whole)
+	return from + Vector2(nib.x, nib.y) * px + Vector2(0.6, -1.8) * nib.z
+
+
+static func _lift(i: int) -> float:
+	return (hash_of(i, 8.0) - 0.5) * 1.6
 
 
 ## 手寫是一個字一個字擺的，寬度也要一個字一個字加。

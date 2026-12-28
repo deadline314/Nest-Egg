@@ -54,15 +54,12 @@ func _run() -> void:
 
 ## 筆停在空著的那一格，按住才往下寫，放開就停。
 func _fill_payer() -> void:
-	await _set_pen()
+	await _set_pen(payers[-1])
 	_legend.template = RecorderLoop.text(_spec, "fill")
 	var letters := payers[-1].length()
-	var from := _book.tip
 	while _book.paid < 1.0:
 		if _held_down() and not _blocked():
-			_book.paid = minf(1.0, _book.paid + get_process_delta_time() / (LETTER_SECONDS * 2.4 * letters))
-			_heel = from.x + LETTER_WIDE
-			_follow_pen(_book.paid, letters)
+			_book.paid = minf(1.0, _book.paid + get_process_delta_time() / (0.8 * letters))
 		await get_tree().process_frame
 	_legend.template = ""
 	await _lift_pen()

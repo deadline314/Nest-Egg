@@ -38,7 +38,7 @@ enum Step { WAIT, CARRY, BACK }
 var cut_off := false
 var pages: SongBookPages
 var _over: Node2D
-var _slip: _Slip
+var _slip: LooseSheet
 var _step := Step.WAIT
 var _beat := 0.0
 var _speed := 0.0
@@ -67,7 +67,9 @@ func _build_counter() -> void:
 	pages = SongBookPages.new()
 	pages.position = BOOK_AT
 	pages.setup(_spec)
-	_slip = _Slip.new()
+	_slip = LooseSheet.new()
+	_slip.size = Vector2(505, 633) * SongBookPages.SHRINK
+	_slip.spot = SLIP_CORNER
 	_slip.picture = pages.slip_picture(_spec)
 	_slip.scale = Vector2.ONE * SLIP_SCALE
 	_slip.position = SLIP_AT
@@ -170,6 +172,7 @@ func _process(delta: float) -> void:
 	if fell and _speed < RIFFLE:
 		Sfx.play(&"book_page_land", 0.0, 0.08)
 	_slip.visible = pages.page_under() >= pages.leaves
+	_slip.light = SongBookPages.light_at(_slip.position).lerp(SongBookPages.NEAR, 0.35 * _slip.up)
 	if _slip.held:
 		_hand.goal = _over.position + _slip.corner()
 	if not pressing or _blocked():
@@ -274,33 +277,3 @@ func _take_slip() -> void:
 	await tween.finished
 	_slip.held = false
 	_hand.stay_out()
-
-
-## 一張單子：離桌面越高影子越遠越淡。
-class _Slip:
-	extends Node2D
-	var picture: Texture2D
-	var held := false
-	var up := 0.0:
-		set(value):
-			up = value
-			queue_redraw()
-
-	func size() -> Vector2:
-		return Vector2(505, 633) * SongBookPages.SHRINK
-
-	## 手捏著的地方。
-	func corner() -> Vector2:
-		return position + (size() * SLIP_CORNER * scale).rotated(rotation)
-
-	func _notification(what: int) -> void:
-		if what == NOTIFICATION_ENTER_TREE or what == NOTIFICATION_TRANSFORM_CHANGED:
-			set_notify_transform(true)
-			queue_redraw()
-
-	func _draw() -> void:
-		var whole := Rect2(-size() * 0.5, size())
-		for step in 4:
-			var off := Vector2(0.7, 1.0).lerp(Vector2(4.0, 5.0), up) * (step + 1)
-			draw_texture_rect(picture, Rect2(whole.position + off, whole.size), false, Color(0.04, 0.02, 0.01, lerpf(0.16, 0.08, up)))
-		draw_texture_rect(picture, whole, false, SongBookPages.light_at(position).lerp(SongBookPages.NEAR, 0.35 * up))

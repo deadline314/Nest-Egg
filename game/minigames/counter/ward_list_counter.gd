@@ -210,13 +210,9 @@ func _process(delta: float) -> void:
 	if not pressing or _blocked():
 		return
 	_move_hand(delta)
-	var before := _hand.goal
-	_hand.goal = before.lerp(reach, 1.0 - exp(-24.0 * delta))
+	_hand.goal = _hand.goal.lerp(reach, 1.0 - exp(-24.0 * delta))
 	var down := _held_down()
 	_hand.height = move_toward(_hand.height, 0.0 if down else LIFTED, delta * 1.8)
-	# 上下塗的時候手指跟著伸縮，不是整隻手平移。
-	var pull := clampf((before.y - _hand.goal.y) / maxf(delta, 0.001) * 0.006, -1.0, 1.0)
-	_hand.flex = lerpf(_hand.flex, pull if down else 0.0, 1.0 - exp(-14.0 * delta))
 	_idle += delta
 	if down:
 		rub_to(_hand.goal)
