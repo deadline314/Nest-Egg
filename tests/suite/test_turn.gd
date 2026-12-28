@@ -31,6 +31,7 @@ func run() -> void:
 	await _test_player()
 	await _test_enemies()
 	await _test_crowd()
+	await _test_ponytail()
 
 
 func _test_data() -> void:
@@ -102,7 +103,7 @@ func _test_kind(kind: StringName, facing: int, speed: float, weapon: String) -> 
 		_step(rigs, input, kind)
 		if i == 0:
 			check(rig.facing == -facing and rig.turn.is_active(), "%s: the direction changes on the same frame" % label)
-		var turning := rig.turn.is_active()
+		var turning := rig.turn.body_turning()
 		frames += int(turning)
 		blended += int(turning and not rig.turn.unblended)
 		var now := {}
@@ -387,3 +388,31 @@ func _test_crowd() -> void:
 	check(most > 0 and most <= Enemy.SMOOTH_TURNS + 1, "ten turning at once: at most a few are worked out in one tick (%d)" % most)
 	check(turned.size() == crowd.size() and int(turned.values().max()) <= 24, "ten turning at once: all are done quickly (%s)" % [turned.values()])
 	await end_level(level)
+
+
+## 馬尾從根到尾一段一段轉過去：髮尾不能一格跳到另一邊，也要跟得上（NE-709）。
+func _test_ponytail() -> void:
+	var rig := CharacterRig.new()
+	runner.add_child(rig)
+	rig.setup(&"rin")
+	rig.enable_turn()
+	var input := RigInput.new()
+	input.on_floor = true
+	var piece: HairStrand.Piece = rig.hair.pieces[0]
+	var last := NAN
+	var start := 0.0
+	var farthest := 0.0
+	for i in 60:
+		input.facing = 1 if i < 30 else -1
+		rig.scale.x = input.facing
+		rig.animate(1.0 / 60.0, input)
+		rig.present_turn(1.0 / 60.0, input, &"stand")
+		var tip := (piece.global_transform * piece._deformed[-3]).x
+		if i == 29:
+			start = tip
+		elif i > 29:
+			farthest = maxf(farthest, absf(tip - last))
+		last = tip
+	check(start < -4.0 and last > 4.0, "her ponytail ends up behind her after a turn (%.1f to %.1f)" % [start, last])
+	check(farthest < 5.0, "the tip of her ponytail sweeps round in a turn, it never jumps across (%.1f rig pixels in one frame)" % farthest)
+	rig.queue_free()

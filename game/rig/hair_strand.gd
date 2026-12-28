@@ -12,19 +12,22 @@ const MAX_STEP := 1.0 / 70.0
 const SPEED_SMOOTH := 22.0  ## 根部的速度先抹平再算加速度，走路的小顛簸才不會變成抖
 const MAX_SPEED := 420.0
 const MAX_PULL := 2600.0
+const SWING_MOST := Vector2(-1.3, 0.5)  ## 整束最多往前、往後甩多少（弧度）
 const DEFAULTS := {
 	"bones": [],  ## 頭髮的骨頭，由根往尾兩根
 	"parts": [],  ## 照這條曲線彎的零件
 	"length": 16.0,  ## 整束多長（骨架像素）
 	"joints": 8,  ## 幾節
 	"split": 4,  ## 第幾節以後分成三綹
-	"root_hz": 4.5, "tip_hz": 1.25,  ## 根部、髮尾每秒擺幾下（越小越軟）
-	"damping": 0.3,  ## 1＝不會盪過頭
-	"inertia": 0.03,  ## 身體加速時往後甩多少
+	"root_hz": 4.5, "tip_hz": 2.2,  ## 根部、髮尾每秒擺幾下（越小越軟）
+	"damping": 0.9,  ## 1＝不會盪過頭
+	"inertia": 0.02,  ## 身體加速時往後甩多少
 	"wind": 0.11, "wind_rate": 1.7,  ## 微風：髮尾的幅度（弧度）與快慢
-	"forward": 0.3, "back": 1.0,  ## 髮尾最多比骨頭要它去的方向往前、往後多少（弧度）
+	"forward": 0.4, "back": 1.0,  ## 髮尾最多比骨頭要它去的方向往前、往後多少（弧度）
 	"bend": 0.34,  ## 相鄰兩節最多折多少（弧度）
-	"turn": 5.0,  ## 轉身時髮尾甩出去的速度（弧度／秒）
+	"swing": 0.064, "swing_hz": 1.1, "swing_damping": 0.4,  ## 整束像鐘擺：煞車時往前甩多少、每秒擺幾下、多快停住
+	"wave": 0.62, "wave_hz": 3.2, "wave_delay": 0.22,  ## 跑起來時從髮根傳到髮尾的波：幅度（弧度）、每秒幾個、髮尾比髮根晚幾秒
+	"turn": 5.0,  ## 轉身時整束往後甩出去的速度（弧度／秒）
 }
 
 var pieces: Array[Piece] = []
@@ -49,6 +52,9 @@ var _side := PackedVector2Array()  ## 同一點橫向的單位向量
 var _smooth := Vector2.ZERO
 var _last_root := Vector2.INF
 var _time := 0.0
+var _swing := Vector2.ZERO  ## 整束現在甩到哪裡、多快（弧度、弧度／秒）
+var _wave := 0.0  ## 波現在多大（弧度）、走到哪裡（弧度）
+var _wave_at := 0.0
 var _fresh := true
 
 
@@ -132,8 +138,7 @@ func settle() -> void:
 ## 轉身：頭先轉過去，髮尾晚一步才跟上。
 func turn() -> void:
 	_fresh = false
-	for i in _count:
-		_speed[i] += float(_tune["turn"]) * _along[i]
+	_swing.y += float(_tune["turn"])
 
 
 ## velocity：身體的速度，x 正＝面向的方向。calm：不吹風（躺著）。
@@ -151,6 +156,8 @@ func step(delta: float, velocity: Vector2, calm := false) -> void:
 		if _fresh:
 			_fresh = false
 			_smooth = velocity
+			_wave = 0.0
+			_swing = Vector2.ZERO
 			for i in _count:
 				_angle[i] = _goal[i]
 				_speed[i] = 0.0
@@ -163,11 +170,26 @@ func step(delta: float, velocity: Vector2, calm := false) -> void:
 		var rush := minf(absf(_smooth.x) / 200.0, 1.5)
 		_time += delta * float(_tune["wind_rate"]) * (1.0 + rush * 3.0)
 		var wind := 0.0 if calm else float(_tune["wind"]) * (1.0 + rush * 0.6)
+		# 波跟著速度慢慢長出來；停下後慢一點才消掉，頭髮不會一格變直
+		var swell := 0.0 if calm else float(_tune["wave"]) * smoothstep(0.15, 0.75, rush)
+		_wave += (swell - _wave) * (1.0 - exp(-(6.0 if swell > _wave else 6.0) * delta))
+		_wave_at = fposmod(_wave_at + delta * TAU * float(_tune["wave_hz"]), TAU * 100.0)
 		var steps := ceili(delta / MAX_STEP)
 		var dt := delta / steps
 		for n in steps:
+			_sway(dt, pull)
 			_advance(dt, pull, wind)
 	_shape(angle)
+
+
+## 整束像鐘擺一樣甩：煞車往前、起跑往後，再盪回來。
+func _sway(dt: float, pull: Vector2) -> void:
+	var rate := TAU * float(_tune["swing_hz"])
+	var push := pull.x / maxf(0.001, float(_tune["inertia"])) * float(_tune["swing"])
+	_swing.y += (push - _swing.x * rate * rate - _swing.y * 2.0 * rate * float(_tune["swing_damping"])) * dt
+	_swing.x += _swing.y * dt
+	if _swing.x < SWING_MOST.x or _swing.x > SWING_MOST.y:
+		_swing = Vector2(clampf(_swing.x, SWING_MOST.x, SWING_MOST.y), _swing.y * 0.3)
 
 
 func _advance(dt: float, pull: Vector2, wind: float) -> void:
@@ -176,10 +198,10 @@ func _advance(dt: float, pull: Vector2, wind: float) -> void:
 	for i in _count:
 		var up := _parent[i]
 		var along := _along[i]
-		var goal := _goal[i]
+		var goal := _goal[i] + _swing.x * sqrt(along)
 		var target := goal + (sin(_time + _phase[i]) + 0.6 * sin(_time * 0.43 + _phase[i] * 0.7)) * wind * along
 		if up >= 0:
-			target += _angle[up] - _goal[up]
+			target += _angle[up] - _goal[up] - _swing.x * sqrt(_along[up])
 		var now := _angle[i]
 		var speed := _speed[i]
 		speed += ((target - now) * _stiffness[i] - speed * _drag[i] + (pull.x * cos(now) + pull.y * sin(now)) * along) * dt
@@ -196,10 +218,12 @@ func _advance(dt: float, pull: Vector2, wind: float) -> void:
 ## 三綹的中線：每一節的方向在節和節之間慢慢轉過去，不會折出角。
 func _shape(root_angle: float) -> void:
 	var bend: float = _tune["bend"]
+	var late := TAU * float(_tune["wave_hz"]) * float(_tune["wave_delay"])
 	for i in _count:
 		var up := _parent[i]
 		var from := _shown[up] if up >= 0 else root_angle
-		var turn_by := _angle[i] - from
+		var along := _along[i]
+		var turn_by := _angle[i] + _wave * smoothstep(0.0, 0.45, along) * sin(_wave_at - late * along + _phase[i] * 0.12) - from
 		_shown[i] = from + bend * tanh(turn_by / bend)
 	var joints := int(_tune["joints"])
 	var split := int(_tune["split"])
@@ -222,6 +246,34 @@ func _shape(root_angle: float) -> void:
 			_side[first + row] = side
 	for piece in pieces:
 		piece.follow(_center, _side, _rows)
+
+
+## 轉身：髮根先轉過去，越靠近髮尾越晚到，途中整束是彎的。width.call(0＝根～1＝尾)＝那一段轉到哪裡（-1＝還在原本那一側、1＝到了）。
+## flat 是根骨轉完的樣子，shown 是這一格畫出來的樣子。粗細和長度都不變：轉到正對鏡頭的那一段垂下去，不是縮短。
+func show_turned(flat: Transform2D, shown: Transform2D, width: Callable) -> void:
+	var back := shown.affine_inverse()
+	var hand := signf(flat.determinant() * shown.determinant())
+	var center := _center.duplicate()
+	var side := _side.duplicate()
+	for lock in LOCKS:
+		var at := Vector2.ZERO
+		for row in _rows:
+			var share: float = width.call(float(row) / (_rows - 1))
+			var i := lock * _rows + row
+			if row > 0:
+				var piece_of := flat.basis_xform(_center[i] - _center[i - 1])
+				at += _swung(piece_of, share)
+			center[i] = back.basis_xform(at)
+			var down := flat.basis_xform(side[i].orthogonal() * -1.0)
+			side[i] = back.basis_xform(_swung(down, share).orthogonal() * hand).normalized()
+	for piece in pieces:
+		piece.follow(center, side, _rows)
+
+
+## 一小段頭髮往旁邊只剩 share，少掉的長度往下垂。
+static func _swung(along: Vector2, share: float) -> Vector2:
+	var x := along.x * share
+	return Vector2(x, sqrt(maxf(0.0, along.length_squared() - x * x)) * (1.0 if along.y >= 0.0 else lerpf(1.0, -1.0, absf(share))))
 
 
 ## 一張圖：橫的五欄，直的每一像素一列。

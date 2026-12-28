@@ -2,6 +2,7 @@ extends Node
 ## 開發工具：把走路逐格存成圖，做改前改後的對照（NE-704）。在遠端拍：
 ##   python tools/remote_run.py shot --scenario=scene:res://tools/scene_motion/walk_film.tscn --size=1920x1080 --take=stage|level|breath|breath_level [--view=3.6]
 ## stage＝過場裡空手走（慢、一般、停下），level＝關卡裡拿著步槍走、小跑、跑、停下、回頭；
+## hair＝關卡裡跑、停下、站著、回頭、再跑，放大看馬尾；
 ## breath、breath_level＝在過場、在關卡裡原地站六秒，放大上半身，看呼吸有沒有把身體拉歪（NE-709）。圖是 f0000.jpg……，每一段從第幾格開始寫進 parts.json。
 
 const LEVEL := "res://data/levels/ch2_loading.tres"
@@ -22,7 +23,7 @@ func _ready() -> void:
 			"--out": _out = arg.get_slice("=", 1)
 			"--take": _take = arg.get_slice("=", 1)
 			"--view": _view = float(arg.get_slice("=", 1))
-	if _take == "level" or _take == "breath_level":
+	if _take in ["level", "breath_level", "hair"]:
 		await _level()
 	else:
 		await _stage()
@@ -111,11 +112,24 @@ func _level() -> void:
 	if _take == "breath_level":
 		camera.zoom = Vector2.ONE * 8.0
 		camera.position.y = -48.0
+	if _take == "hair":
+		camera.position.y = -42.0
+		player.modulate = Color(0.5, 0.52, 0.56)  # 素色背景很亮，頭髮會糊成一片白
 	_alone(player, self)
 	for i in 110:  # 等槍放低
 		await get_tree().physics_frame
 	if _take == "breath_level":
 		await _film("breath", STILL)
+		return
+	if _take == "hair":
+		for part: Array in [["run", &"move_right", 90], ["stop", &"", 100], ["turn", &"left", 60], ["back", &"move_left", 60]]:
+			if part[1] == &"left":
+				AimInput.restore_direction(Vector2.LEFT)
+			elif part[1] != &"":
+				Input.action_press(part[1])
+			await _film(part[0], part[2])
+			if String(part[1]).begins_with("move"):
+				Input.action_release(part[1])
 		return
 	Input.action_press(&"move_right")
 	for pace: Array in PACES:

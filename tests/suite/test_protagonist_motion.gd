@@ -919,6 +919,10 @@ func _check_strand(rin: CharacterRig, input: RigInput) -> void:
 	var tip_at := 0.0
 	var was := 0.0
 	var was_step := 0.0
+	var curl := 0.0  # 跑步時同一格裡，髮束各節的方向最多差多少
+	var runs := [PackedFloat32Array(), PackedFloat32Array()]  # 跑步時中段、髮尾的方向
+	var past := INF
+	var settled := Vector2(INF, -INF)
 	for i in 420:
 		input.velocity.x = 210.0 if i >= 120 and i < 240 else 0.0
 		if i == 330:
@@ -928,7 +932,7 @@ func _check_strand(rin: CharacterRig, input: RigInput) -> void:
 			var up := hair._parent[joint]
 			if up >= 0:
 				sharpest = maxf(sharpest, absf(hair._shown[joint] - hair._shown[up]))
-			forward = maxf(forward, hair._goal[joint] - hair._angle[joint])
+			forward = maxf(forward, -hair._shown[joint])
 		apart = maxf(apart, absf(hair._shown[ends[0]] - hair._shown[ends[2]]))
 		var tip := hair._shown[ends[1]]
 		if i < 120:
@@ -937,6 +941,15 @@ func _check_strand(rin: CharacterRig, input: RigInput) -> void:
 				shake = maxf(shake, absf(tip - was - was_step))
 		was_step = tip - was
 		was = tip
+		if i >= 170 and i < 240:
+			var line := hair._shown.slice(0, int(hair._tune["joints"]))
+			curl = maxf(curl, Array(line).max() - Array(line).min())
+			runs[0].append(hair._shown[2])
+			runs[1].append(hair._shown[int(hair._tune["joints"]) - 1])
+		elif i >= 240 and i < 300:
+			past = minf(past, tip)
+		elif i >= 306 and i < 330:
+			settled = Vector2(minf(settled.x, tip), maxf(settled.y, tip))
 		if i == 239:
 			root_at = hair._shown[0]
 			tip_at = tip
@@ -945,8 +958,14 @@ func _check_strand(rin: CharacterRig, input: RigInput) -> void:
 				root_back = i
 			if tip_back < 0 and tip < tip_at * 0.5:
 				tip_back = i
+	var left := settled.y - settled.x
+	var late := _wave_lag(runs[0], runs[1]) * DT
 	check(sharpest <= float(hair._tune["bend"]) + 0.001, "no two joints of the strand fold sharply (%.2f rad)" % sharpest)
-	check(forward <= float(hair._tune["forward"]) + 0.001, "the strand never swings past her face (%.2f rad)" % forward)
+	check(forward < 1.1, "the strand never swings up in front of her face (%.2f rad)" % forward)
+	check(curl > 0.45, "at a run the tail bends in waves, it is not a straight board (%.2f rad between its joints)" % curl)
+	check(late > 0.1 and late < 0.3, "a wave takes a moment to reach the tips (%.2f s)" % late)
+	check(past < settled.x - 0.3, "when she stops the tail swings forward past where it hangs (%.2f rad)" % past)
+	check(left < 0.35, "about a second later it is nearly still again (%.2f rad)" % left)
 	check(still.y - still.x > 0.05, "the tips drift in a light breeze while she stands (%.2f rad)" % (still.y - still.x))
 	check(shake < 0.004, "the drift is smooth, not a shiver (%.4f rad per frame squared)" % shake)
 	check(apart > 0.05, "the locks do not move as one piece (%.2f rad apart)" % apart)
@@ -955,6 +974,18 @@ func _check_strand(rin: CharacterRig, input: RigInput) -> void:
 		var area := piece.draw_area()
 		check(Array(RigPartMesh.drawn_points(piece)).all(func(point: Vector2) -> bool: return point.is_finite() and area.has_point(point)), "%s stays inside the area the engine culls by" % piece.name)
 	check(HairStrand.create(null, {}, "test") == null and HairStrand.create({"bones": ["none", "none"]}, {}, "test") == null, "a rig without a usable strand keeps its plain hair")
+
+
+## 後面那一串比前面那一串晚幾格（錯開幾格時最像）。
+func _wave_lag(first: PackedFloat32Array, second: PackedFloat32Array) -> int:
+	var best := 0
+	var most := -INF
+	for lag in 24:
+		var like := _series_correlation(Array(first.slice(0, first.size() - lag)), Array(second.slice(lag)))
+		if like > most:
+			most = like
+			best = lag
+	return best
 
 
 func _series_correlation(a: Array, b: Array) -> float:

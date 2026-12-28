@@ -18,6 +18,8 @@ const DEFAULTS := {
 	"frames": {"stand": 7.0, "run": 7.0, "flick": 5.0, "lying": 18.0},
 	"early": {"head": 2.0, "chest": 1.0},
 	"hair_late": 4.0,
+	## 有髮束的角色（馬尾）：髮尾又比髮根晚幾格。
+	"hair_tip": 7.0,
 	## 兩隻腳換好位置要幾格。
 	"feet": {"stand": 9.0, "run": 18.0, "flick": 8.0, "lying": 0.0},
 	## 途中身體最多壓低多少（骨架像素）。
@@ -98,6 +100,8 @@ var _angle := PackedFloat32Array([0.0, 0.0, 0.0, 0.0])
 var _from := PackedFloat32Array([0.0, 0.0, 0.0, 0.0])
 var _time := 0.0
 var _length := PackedFloat32Array([1.0, 1.0, 1.0, 1.0])
+## 髮尾比髮根晚幾格；0＝沒有髮束，或已經到了。
+var _tip := 0.0
 var _drop := 0.0
 var _upper_ready := false
 var _starting := false
@@ -206,6 +210,11 @@ func _init(rig: CharacterRig) -> void:
 
 ## 有沒有在轉（畫出來的樣子和動畫器的姿勢不一樣）。
 func is_active() -> bool:
+	return _tip > 0.0 or body_turning()
+
+
+## 身體還在轉；馬尾的髮尾晚一點才到，不算在內。
+func body_turning() -> bool:
 	return _angle[Group.HEAD] != 0.0 or _angle[Group.CHEST] != 0.0 or _angle[Group.HIP] != 0.0 or _angle[Group.HAIR] != 0.0 or _leg_time < _leg_length or _lean != 0.0 or _tuck > 0.0
 
 
@@ -264,6 +273,7 @@ func present_spin(input: RigInput, angles: Vector3) -> void:
 	_angle[Group.CHEST] = angles.y
 	_angle[Group.HEAD] = angles.z
 	_angle[Group.HAIR] = angles.y
+	_tip = 0.0
 	_starting = false
 	_leg_time = _leg_length
 	_drop = 0.0
@@ -302,6 +312,7 @@ func hold_far_hand(point: Vector2) -> void:
 
 ## 整個到位（衝刺、受傷、死亡、過場接手）。
 func finish() -> void:
+	_tip = 0.0
 	restore()
 	_spinning = false
 	_starting = false
@@ -394,6 +405,7 @@ func _start_clock(input: RigInput, kind: StringName) -> void:
 	for g in _angle.size():
 		_length[g] = maxf(2.0, _length[g] * _from[g] / PI)
 		_angle[g] = _from[g]
+	_tip = float(_spec["hair_tip"]) if _rig.hair != null and _from[Group.HAIR] > 0.0 else 0.0
 	if _upper_ready:
 		_angle[Group.HEAD] = 0.0
 		_angle[Group.CHEST] = 0.0
@@ -445,6 +457,14 @@ func _advance(delta: float) -> void:
 		if _angle[g] > 0.0:
 			var u := clampf(_time / _length[g], 0.0, 1.0)
 			_angle[g] = _from[g] * (1.0 - u * u * (3.0 - 2.0 * u)) if u < 1.0 else 0.0
+	if _time >= _length[Group.HAIR] + _tip:
+		_tip = 0.0
+
+
+## 馬尾離髮根 along（0～1）的地方轉到哪裡了（轉角的 cos）。
+func _hair_width(along: float) -> float:
+	var u := clampf(_time / (_length[Group.HAIR] + _tip * along), 0.0, 1.0)
+	return cos(_from[Group.HAIR] * (1.0 - u * u * (3.0 - 2.0 * u)))
 
 
 # ---------------------------------------------------------------------------
@@ -484,6 +504,9 @@ func _project(input: RigInput) -> void:
 			_shown[i] = Transform2D(flat.x, flat.y, at)
 		else:
 			_shown[i] = _shortened(flat, _cos[group], at) if _lying and group == Group.HIP else _turned(flat, _cos[group], at)
+	if _tip > 0.0:
+		var root := _bones.find(_rig.hair.host())
+		_rig.hair.show_turned(_flat[root], _shown[root], _hair_width)
 	_stretch_arms(input)
 	_tilt_upper(origin)
 	_bend_legs()
