@@ -47,24 +47,24 @@ const LOOK_UP := &"listen_up"
 const UPRIGHT := &"upright"
 const READ := &"read_upright"
 ## 拇指和食指捏著的手、拿著帳本的手（連帳本一起畫，拇指壓在封面上）：手腕在圖上哪裡、圖縮多少。
+## 東西夾在兩張圖中間：art 畫在後面，over 畫在前面（沒寫 art 就用握法的名稱）。tip 是捏點，pin 是紙的捏點放在圖上哪裡。
+## 遠側的手看到手心：整隻手 → 紙 → 拇指。靠鏡頭的手看到手背：握法名稱加 _front 另寫一筆，拇指 → 紙 → 手指和手背；沒有另寫就兩手同一張。
 const FINGERS := {
-	&"pinch": {"wrist": Vector2(2.1, 44.8), "scale": 0.05, "over": "pinch_thumb"},   # 食指和下面三指 → 紙 → 拇指
-	&"ledger_hand": {"wrist": Vector2(120, 238), "scale": 0.05, "over": "ledger_fingers"},   # over：拇指，畫在帳本和夾著的紙前面
+	&"pinch": {"wrist": Vector2(2.1, 44.8), "scale": 0.05, "over": "pinch_thumb", "tip": Vector2(95.5, 32.2), "pin": Vector2(83.5, 37.2)},
+	&"ledger_hand": {"wrist": Vector2(120, 238), "scale": 0.05, "over": "ledger_fingers"},
 }
 ## 圖上的膚色是利息的，別人的手乘上這個。
 const SKIN := {&"ch2_window_clerk": Color(1.2, 1.36, 1.55), &"banyan": Color(0.81, 0.82, 0.81), &"ch2_hawker": Color(1.05, 1.07, 0.98), &"resident": Color(0.93, 0.93, 0.95)}
 ## 手比利息小的人，捏著的手也照著縮小；用另一組線畫得比較粗的圖（_small），縮完線才不會斷。
 const HAND_SIZE := {&"ch2_window_clerk": 0.72}
-## 捏東西的指尖、帳本的中心離手腕多遠（手掌朝前時）。
-const PINCH_TIP := Vector2(4.67, -0.63)
+## 帳本的中心離手腕多遠（手掌朝前時）。
 const LEDGER_MIDDLE := Vector2(-0.4, -5.5)
 const SLIP_IN_BOOK := Vector2(80.0, 131.0)  ## 夾在帳本裡的名單，中心在帳本圖上哪裡
-## 捏在手上的紙和手畫在同一個範圍：捏點和紙的中間在圖上哪裡，紙放大多少，捏點到紙尾多長。
+## 捏在手上的紙：捏點和紙的中間在紙的圖上哪裡，紙放大多少，捏點到紙尾多長。
 const PAPER_PIN := Vector2(95.5, 32.2)
 const PAPER_MIDDLE := Vector2(126, 29.75)
 const PAPER_SIZE := 1.3
 const PAPER_LONG := 3.8
-const PAPER_IN := Vector2(-12.0, 5.0)  ## 紙往虎口推進去多少（圖上的像素）：拇指在前、其他手指在後，夾得住
 ## 帳本抱在胸前：遠側的前臂橫過肚子、帳本下緣壓在手掌和前臂上、手指在封底後面、拇指壓著封面，書口靠著胸口。從腰的關節量，跟著胸口走。
 const TUCK_HAND := Vector2(8.4, -1.8)
 const TUCK_ANGLE := -0.02
@@ -808,7 +808,7 @@ func _item(id: String, who: NpcActor, hand: StringName) -> Sprite2D:
 		if ResourceLoader.exists(pinched):
 			sprite.texture = load(pinched)
 			sprite.centered = false
-			sprite.offset = -(FINGERS[&"pinch"]["wrist"] as Vector2)
+			sprite.offset = -PAPER_PIN
 			_take_paper(id, who, hand)
 	return sprite
 
@@ -861,19 +861,31 @@ func _fingers(who: NpcActor, hand: StringName, shape: StringName) -> void:
 		sprite.modulate = Color.WHITE
 		return
 	var small := "_small" if _hand_size(who) < 1.0 else ""
-	sprite.texture = load(ART % (shape + small))
-	sprite.offset = -(FINGERS[shape]["wrist"] as Vector2)
-	sprite.scale = Vector2.ONE * float(FINGERS[shape]["scale"]) * _hand_size(who)
+	var way := _way(shape, hand)
+	sprite.texture = load(ART % (str(way.get("art", shape)) + small))
+	sprite.offset = -(way["wrist"] as Vector2)
+	sprite.scale = Vector2.ONE * float(way["scale"]) * _hand_size(who)
 	sprite.modulate = SKIN.get(StringName(who.data.rig_id), Color.WHITE)
-	if FINGERS[shape].has("over"):
+	if way.has("over"):
 		var over := Sprite2D.new()
-		over.texture = load(ART % (FINGERS[shape]["over"] + small))
+		over.texture = load(ART % (str(way["over"]) + small))
 		over.centered = false
 		over.name = "Over"
 		over.offset = sprite.offset
 		over.z_index = 2
 		over.use_parent_material = true
 		sprite.add_child(over)
+
+
+## 這隻手用這個握法的那一筆：靠鏡頭的手有自己的就用自己的。
+static func _way(shape: StringName, hand: StringName) -> Dictionary:
+	return FINGERS.get(StringName("%s_%s" % [shape, hand]), FINGERS[shape])
+
+
+## 捏東西的指尖離手腕多遠（手掌朝前時）。
+func _tip(who: NpcActor, hand: StringName) -> Vector2:
+	var way := _way(&"pinch", hand)
+	return ((way["tip"] as Vector2) - (way["wrist"] as Vector2)) * float(way["scale"]) * _hand_size(who)
 
 
 func _hand_size(who: NpcActor) -> float:
@@ -885,13 +897,13 @@ func _pinch(who: NpcActor, hand: StringName, to: Vector2, time: float, angle := 
 	if who == null:
 		return
 	_fingers(who, hand, &"pinch")
-	_reach(who, hand, to - _hand_size(who) * PINCH_TIP.rotated(angle) * Vector2(who.looks(), 1.0), time, angle)
+	_reach(who, hand, to - _tip(who, hand).rotated(angle) * Vector2(who.looks(), 1.0), time, angle)
 
 
 ## 手上拿東西的那一點（世界座標）。
 func _grip(who: NpcActor, hand: StringName) -> Vector2:
 	var sprite := who.contact_part(StringName("hand_%s" % hand)) if who != null else null
-	return (sprite.get_parent() as Node2D).to_global(PINCH_TIP * _hand_size(who)) if sprite != null and sprite.get_meta(&"fingers", &"") == &"pinch" else who.palm(hand) if who != null else Vector2.INF
+	return (sprite.get_parent() as Node2D).to_global(_tip(who, hand)) if sprite != null and sprite.get_meta(&"fingers", &"") == &"pinch" else who.palm(hand) if who != null else Vector2.INF
 
 
 ## 兩個人都捏著的那一下：東西留在原地換到另一個人手上，再挪到他拿的樣子。
@@ -974,14 +986,13 @@ func _carry() -> void:
 		sprite.scale = Vector2.ONE * size
 
 
-## 紙和手畫在同一個範圍，以捏點為準放大：手小的人拿的是同一張紙。
+## 紙的捏點放在手的捏點上：手小的人拿的是同一張紙。
 func _follow_pinch(paper: Sprite2D, who: NpcActor, hand: StringName) -> void:
 	var part := who.contact_part(StringName("hand_%s" % hand))
 	if part == null or part.get_meta(&"fingers", &"") != &"pinch":
 		return
-	var pin := PAPER_PIN - (FINGERS[&"pinch"]["wrist"] as Vector2)
-	var grow := PAPER_SIZE / _hand_size(who)
-	paper.global_transform = part.global_transform * Transform2D(0.0, Vector2.ONE * grow, 0.0, pin - pin * grow + PAPER_IN)
+	var way := _way(&"pinch", hand)
+	paper.global_transform = part.global_transform * Transform2D(0.0, Vector2.ONE * PAPER_SIZE / _hand_size(who), 0.0, (way["pin"] as Vector2) - (way["wrist"] as Vector2))
 
 
 func _draw_rope() -> void:
