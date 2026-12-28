@@ -40,6 +40,8 @@ func _test_porch() -> void:
 	_place(3.0)
 	await physics_frames(4)
 	check(door.interaction_available() and not door._prompt.reach_check.call() and not door.try_use(), "the locked door shows no prompt and does not open")
+	for language in ["zh", "en", "ja"]:
+		check(not PortalData.DEFAULT_LOCKS.values().has(door.data.locked_text_for(language)), "it says what keeps it locked (%s)" % language)
 	check(await wait_state(_boss, &"truce", 600), "he stops when she goes back under the shelter")
 	var before := _boss.health.current
 	_boss.hurtbox.receive(DamageInfo.create(5, Combat.Team.PLAYER, &"test_shot"))

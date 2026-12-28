@@ -30,6 +30,7 @@ ROOF_LOCK = "控制室那通來電的事還沒處理完。"
 ROOF_LADDER = "ch6_roof_ladder_open"
 ROOF_LATCH = {"spawn_requires_flag": "ch6_roof_end", "spawn_unless_flag": "ch6_roof_resolved"}
 LADDER_LOCK = "檢修梯從屋頂那一側鎖著。"
+STAIR_LOCK = "先讓棘停下來。"
 ROOF_FIGHT = "ch6_roof_fight"   # 棘開打後樓梯間的門與檢修梯都上鎖，打完才開（NE-560）
 BOARD_COL = 51         # 廣場大螢幕（廣播牌）的左緣
 PORTALS = (
@@ -45,7 +46,7 @@ PORTALS = (
      ("回高架維修道", "Go back to the overpass", "高架通路に戻る")),
     ("⇑", "relay_roof", "ch6_broadcast_roof", "roof_relay", "door", ROOF_GATE, ROOF_LOCK,
      ("上屋頂", "Go up to the roof", "屋上に上がる")),
-    ("⇓", "roof_relay", "ch6_broadcast_outside", "relay_roof", "hidden", "", "",
+    ("⇓", "roof_relay", "ch6_broadcast_outside", "relay_roof", "hidden", "", STAIR_LOCK,
      ("下樓回前庭", "Go back down to the yard", "下りて前庭に戻る")),
     ("⤉", "roof_ladder", "ch6_broadcast_outside", "relay_ladder", "hidden", ROOF_LADDER, LADDER_LOCK,
      ("爬檢修梯下去", "Climb down the service ladder", "点検はしごで下りる")),
@@ -119,6 +120,7 @@ def configure():
     LOCKS[water.LOCK_TEXT] = water.LOCK_COPY
     LOCKS.update(rain.LOCKS)
     LOCKS[ROOF_LOCK] = ("You haven't dealt with the call to the control room yet.", "制御室にかかってきた電話の件が、まだ終わっていない。")
+    LOCKS[STAIR_LOCK] = ("Stop Thorn first.", "先に、棘を止める。")
     LOCKS[LADDER_LOCK] = ("The service ladder is locked from the roof side.", "点検はしごは屋上の側から鍵がかかっている。")
     for glyph, name, target, mate, style, gate, locked, (zh, en, ja) in PORTALS:
         PROMPTS[zh] = (en, ja)

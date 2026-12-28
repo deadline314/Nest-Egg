@@ -5472,6 +5472,11 @@ localized_prompts = Dictionary[String, String]({
 "en": "{interact} Go back down to the yard",
 "ja": "{interact} 下りて前庭に戻る"
 })
+locked_text = "先讓棘停下來。"
+localized_locked_text = Dictionary[String, String]({
+"en": "Stop Thorn first.",
+"ja": "先に、棘を止める。"
+})
 width = 30
 height = 63
 style = "hidden"
@@ -6728,7 +6733,7 @@ digests = Dictionary[String, String]({
 "res://data/levels/ch6_ali_homefront.tres": "a3101b0a78d595445a7eb5e90cb6c5f94e391fbd322bd11854b419749ddef736",
 "res://data/levels/ch6_broadcast_outside.tres": "008e6baba82f1e8e05f8e59c56f2bbb9532f7c499d8e689ea414d1d63cad6301",
 "res://data/levels/ch6_broadcast_overpass.tres": "f3761bef2f9c6ff3b85f579ecb4d2c4c7de1c70a33e7a79ea21b235b0d3ef7df",
-"res://data/levels/ch6_broadcast_roof.tres": "ecaafb716cce84aad1d02eee6eaddf68b0352e465aa32802e18afba3415b02d6",
+"res://data/levels/ch6_broadcast_roof.tres": "da0b7c67906d4b9e4a7a92ef062c35bfd50cead8eb2437031aa604bffd0836a1",
 "res://data/levels/ch6_harbor_plaza.tres": "cef410250d85d65a267ac599cf115ce3534987b686cdd163545360ef82883571",
 "res://data/levels/ch6_pawnshop.tres": "d1206d7d79b65ad0e9f24ecf6d4d7456db3cf167d67268d45f0ffe63d599cbde",
 "res://data/levels/ch6_pawnshop_bath.tres": "7d7420772e9ce5421ba64a9a68d0550e4857d147933e0654f1bace83dd67d0f9",

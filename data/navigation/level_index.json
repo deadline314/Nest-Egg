@@ -501,7 +501,7 @@
 			"height": 24.0,
 			"id": "ch6_broadcast_roof",
 			"layout_path": "res://data/levels/ch6_broadcast_roof_map.json",
-			"sha256": "ecaafb716cce84aad1d02eee6eaddf68b0352e465aa32802e18afba3415b02d6",
+			"sha256": "da0b7c67906d4b9e4a7a92ef062c35bfd50cead8eb2437031aa604bffd0836a1",
 			"tile_size": 16.0
 		},
 		{
