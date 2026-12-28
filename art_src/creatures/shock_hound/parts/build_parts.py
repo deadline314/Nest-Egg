@@ -64,6 +64,8 @@ SHAPE = {
 TORSO = [(408, 372), (412, 345), (440, 328), (470, 303), (500, 293), (530, 288), (870, 288), (960, 257), (985, 255), (1040, 289), (1066, 314), (1086, 340), (1100, 368), (1118, 366), (1132, 385), (1123, 430), (1120, 462),
          (1107, 492), (1090, 522), (1064, 545), (1035, 562), (1000, 571), (965, 566), (930, 558), (880, 568), (840, 559), (780, 521), (720, 479), (680, 453), (640, 436), (610, 433), (587, 438), (562, 456), (530, 470), (490, 474),
          (452, 464), (428, 442), (414, 410)]
+# 線材露在外面的地方：脖子、腰。
+WIRES = [SHAPE["neck"]["poly"][0], [(500, 290), (700, 290), (690, 345), (660, 370), (690, 420), (600, 430), (520, 440), (400, 470), (380, 380), (520, 330)]]
 # 身體上要補的洞：(近側零件蓋住的地方與遠側的腿, 拿哪一塊鋪, 亮度)
 HOLES = [
     ([(905, 505), (950, 500), (946, 400), (975, 372), (1000, 352), (1040, 354), (1066, 378), (1082, 420), (1078, 460), (1064, 545), (1000, 580), (920, 566)], (770, 385, 890, 500), 0.62),
@@ -72,21 +74,22 @@ HOLES = [
 
 
 def ink(rgb: np.ndarray) -> np.ndarray:
-    """灰底去掉：狗是深色，底是 226 的淺灰，中間的漸層當半透明邊。"""
-    light = rgb.max(axis=2)
-    alpha = np.clip((205.0 - light) / 60.0, 0.0, 1.0)
-    core = np.asarray(Image.fromarray((light < 150).astype(np.uint8) * 255).filter(ImageFilter.MaxFilter(5))) > 0
-    # 金屬的亮面也會超過 145：不挨著灰底的亮點是反光，不是洞。
-    back = np.asarray(Image.fromarray((light > 200).astype(np.uint8) * 255).filter(ImageFilter.MinFilter(5)).filter(ImageFilter.MaxFilter(9))) > 0
-    return np.where(back & core, alpha, np.where(back, 0.0, 1.0))
+    """灰底去掉，線材之間的小洞也一起：狗身上沒有亮到像灰底的顏色（眼睛是青色，最暗的那一色很低）。"""
+    return np.clip((205.0 - rgb.min(axis=2)) / 60.0, 0.0, 1.0)
 
 
-def close_slits(rgb: np.ndarray, alpha: np.ndarray) -> np.ndarray:
-    """桿子之間很窄的縫還留著灰底：塗黑，當成看進去的暗處。"""
-    slit = (rgb.min(axis=2) > 205) & (alpha > 0.99)
-    near = np.asarray(Image.fromarray(slit.astype(np.uint8) * 255).filter(ImageFilter.MaxFilter(5))) > 0
-    dark = near & (rgb.max(axis=2) > 110)
-    return np.where(dark[..., None], np.array(BLACK, np.float32), rgb)
+def bundle_wires(rgb: np.ndarray, alpha: np.ndarray) -> np.ndarray:
+    """脖子和腰的線材縮到遊戲大小會糊成一團：細線併成幾束、整塊壓暗；旁邊的板子不動。外緣一圈換成外框線的黑，灰底才不會滲進來。"""
+    size = (rgb.shape[1], rgb.shape[0])
+    plate = Image.fromarray((rgb.max(axis=2) > 66).astype(np.uint8) * 255).filter(ImageFilter.MinFilter(11)).filter(ImageFilter.MaxFilter(17))
+    where = mask_of(size, WIRES) * (1 - np.asarray(plate) / 255.0)
+    where = np.asarray(Image.fromarray((where * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.5)))[..., None] / 255.0
+    merged = np.asarray(Image.fromarray(rgb.astype(np.uint8)).filter(ImageFilter.MedianFilter(9))).astype(np.float32) * 0.8
+    out = rgb * (1 - where) + merged * where
+    # 夜裡的場景把兩層平塗壓成一片黑：受光的那一層提亮，暗的那一層和線不動。
+    lit = np.clip((out.max(axis=2) - 62) / 24, 0, 1)
+    out = out * (1 + 0.5 * lit * lit * (3 - 2 * lit))[..., None]
+    return np.where((alpha < 0.99)[..., None], np.array(BLACK, np.float32), out)
 
 
 def mask_of(size, polys=(), circles=()) -> np.ndarray:
@@ -168,7 +171,7 @@ def build() -> dict:
     size = image.size
     rgb = np.asarray(image).astype(np.float32)
     alpha = ink(rgb)
-    rgb = close_slits(rgb, alpha)
+    rgb = bundle_wires(rgb, alpha)
     info: dict = {}
     for name, shape in SHAPE.items():
         a = alpha * mask_of(size, shape.get("poly", ()), shape.get("circle", ()))

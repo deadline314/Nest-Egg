@@ -1,6 +1,6 @@
 extends "res://tools/scenarios/combat_reel_scenario.gd"
 ## 火（NE-601）：噴到人、噴到牆、油桶引信到爆炸後的油火，同一個地方連續拍。給人看的用引擎的 --write-movie 錄：
-##   --scenario=fire [--style=puffs|tongues] [--beats=body,wall,barrel,launcher,bosses] [--view=2.4] [--low|--medium] [--reduce-flashes] [--place=關卡檔:牆的欄:列]
+##   --scenario=fire [--style=puffs|tongues] [--beats=body,wall,barrel,launcher,bosses,lineup] [--view=2.4] [--low|--medium] [--reduce-flashes] [--place=關卡檔:牆的欄:列]
 ##   --cost：不拍，量兩把噴火槍加身上、地上的火每格花多少（處理器、顯示卡，開關輪流相減）。
 
 ## 倒下時身上會爆的頭目；棘倒下沒有爆炸，看門狗另外有飛彈。
@@ -208,3 +208,20 @@ func _measure() -> void:
 func _median(values: Array) -> float:
 	values.sort()
 	return values[values.size() / 2] if not values.is_empty() else 0.0
+
+
+## 噴火兵、電擊犬和她站在一起不動，看畫風合不合；面向左、面向右各一張。
+func _beat_lineup() -> void:
+	await clear_enemies()
+	await _stand()
+	var foes: Array[Enemy] = [_flamer(3.2), spawn_enemy("res://data/enemies/shock_hound.tres", _x / TILE + 6.4, _floor)]
+	_look(_x + 54.0)
+	for side: int in [-1, 1]:
+		for foe in foes:
+			foe.set_physics_process(false)
+			foe.facing = side
+			for i in 30:
+				foe._drive_rig(0.05)
+				foe._drive_creature(0.05)
+		await wait(0.5)
+		await capture("lineup_%s" % ("left" if side < 0 else "right"))
