@@ -64,6 +64,11 @@ const ARRIVE_CLOSE := 0.5
 ## 門可以進的時候狀態燈的顏色與亮度；照成過場底圖時會換（底圖存不下超過 1 的亮度，太亮會變成白的）。
 var open_color := Palette.NEON_YELLOW
 var mark_glow := 1.6
+## 關著的時候縫裡漏不漏光：進場短片裡電梯還沒到，門後是黑的。
+var leaks := true:
+	set(value):
+		leaks = value
+		queue_redraw()
 ## 往門裡走的小箭頭是給玩家看的指引；照成過場底圖時關掉。
 var show_arrow := true
 var data: PortalData
@@ -602,6 +607,11 @@ func close_door(instant := false) -> void:
 	_move_door(0.0, instant)
 
 
+## 門洞的底邊在世界的哪個高度。
+func sill_y() -> float:
+	return to_global(_opening.end).y
+
+
 ## 門板目前開了幾成（0 關、1 全開）。
 func door_openness() -> float:
 	return _door_open
@@ -708,7 +718,7 @@ func swing_quad() -> PackedVector2Array:
 func state_marks() -> Dictionary:
 	var state := door_state()
 	return {"lamp_lit": state != STATE_STORY, "lamp_red": state == STATE_LOCKED, "arrow": state == STATE_OPEN,
-		"lamp_leak": state == STATE_OPEN and _shown_open() < 0.01 and (_look.is_empty() or _look["leaf"] != null),
+		"lamp_leak": leaks and state == STATE_OPEN and _shown_open() < 0.01 and (_look.is_empty() or _look["leaf"] != null),
 		"bar": state == STATE_LOCKED and _door_target < 0.5}
 
 

@@ -1456,10 +1456,18 @@ func _start_drop_through() -> void:
 	position.y += 2.0
 
 
-## 只把看得到的樣子往下移（進場短片搭電梯上來用）；身體還站在原地。0＝回到平常。
-func show_lower(by: float) -> void:
-	_visual.position.y = by
+## 只把看得到的樣子往下移（進場短片搭電梯上來用）、往旁邊讓 aside；身體還站在原地。0＝回到平常。
+func show_lower(by: float, aside := 0.0) -> void:
+	_visual.position = Vector2(aside, by)
 	_contact_shadow.modulate.a = 1.0 - smoothstep(2.0, 18.0, absf(by))   # 腳離開地面，地上的影子就淡掉
+
+
+## 她身上的光（槍燈、微光、刀光）和她的影子透出幾成：在關著的電梯門後面是 0，門開多少就漏多少，平常是 1。
+func set_light_share(share: float) -> void:
+	_light.color = Color(Palette.CYAN * share, 1.0)
+	_weapon_light.share = share
+	_visual.set_light_share(share)
+	_contact_shadow.self_modulate.a = share
 
 
 ## Screen-space followers need the same physics samples as the rendered player.

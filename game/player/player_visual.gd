@@ -284,6 +284,15 @@ func _secondary_presentation_reset(_reason: StringName) -> void:
 	_secondary_finished(_secondary_scene)
 
 
+## 刀上的光與她投在牆上的影子還剩幾成（Player.set_light_share）。
+func set_light_share(share: float) -> void:
+	_blade_light.share = share
+	if share > 0.0:
+		visibility_layer |= WallShadows.CASTER_LAYER
+	else:
+		visibility_layer &= ~WallShadows.CASTER_LAYER
+
+
 func _secondary_replay_finished(_id: StringName) -> void:
 	_reset_secondary_motion()
 

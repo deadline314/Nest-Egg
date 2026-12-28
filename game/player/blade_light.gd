@@ -11,6 +11,12 @@ const FADE := 9.0
 ## 揮動時光池半徑放大的上限（亮度照資料的倍數，半徑只放大這麼多，免得一揮整個畫面都亮）。
 const SWING_RADIUS := 1.35
 
+## 還透出幾成：電梯門沒開時是 0（Player.set_light_share）。
+var share := 1.0:
+	set(value):
+		share = value
+		_light.color = Color(_tint * share, 1.0)
+var _tint := Color.WHITE
 var _light: PointLight2D
 var _level := 0.0
 var _boost := 1.0
@@ -80,4 +86,5 @@ func _configure(weapon: WeaponData) -> void:
 	_base_energy = float(spec.get("energy", 0.0))
 	_swing_gain = maxf(1.0, float(spec.get("swing", 1.0)))
 	_along = float(spec.get("at", weapon.melee_length * 0.6))
-	_light.color = weapon.color
+	_tint = weapon.color
+	_light.color = Color(_tint * share, 1.0)

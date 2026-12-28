@@ -17,6 +17,12 @@ const SIGHT_ALPHA := 0.55
 ## 強制關掉（對照量測與測試用）：和「這把武器沒有槍燈」的表現相同。
 var suppressed := false
 
+## 還透出幾成：電梯門沒開時是 0（Player.set_light_share）。
+var share := 1.0:
+	set(value):
+		share = value
+		_tint()
+		queue_redraw()
 var _light: PointLight2D
 var _weapon: WeaponData
 var _active := false
@@ -54,12 +60,17 @@ func configure(weapon: WeaponData) -> void:
 		return
 	_light.texture = LightKit.cone_texture(_weapon.light_cone_degrees)
 	_light.texture_scale = _weapon.light_range * 2.0 / float(LightKit.CONE_TEXTURE_SIZE)
-	_light.color = _weapon.light_color
+	_tint()
 	LightKit.mark_aimed(_light, _weapon.light_range, _weapon.light_cone_degrees)
 	_sight_length = _weapon.light_range if _weapon.light_sight else 0.0
 	_sight_ray.enabled = _sight_length > 0.0
 	_sight_ray.target_position = Vector2(_sight_length, 0.0)
 	queue_redraw()
+
+
+func _tint() -> void:
+	if _weapon != null:
+		_light.color = Color(_weapon.light_color * share, _weapon.light_color.a)
 
 
 ## 事先建立這些武器會用到的光錐貼圖，換槍的那一格就不用現做。
@@ -131,4 +142,4 @@ func _draw() -> void:
 		return
 	var length := to_local(_sight_ray.get_collision_point()).x if _sight_ray.is_colliding() else _sight_length
 	if length > 6.0:
-		TelegraphFx.paint_beam(self, Vector2(6.0, 0.0), Vector2(length, 0.0), Color(_weapon.light_color * (SIGHT_ALPHA * _level), 0.0), _sight_ray.is_colliding())
+		TelegraphFx.paint_beam(self, Vector2(6.0, 0.0), Vector2(length, 0.0), Color(_weapon.light_color * (SIGHT_ALPHA * _level * share), 0.0), _sight_ray.is_colliding())

@@ -139,6 +139,7 @@ func _test_film() -> void:
 	var box := PropNode.find(level.get_tree(), BOX)
 	var sling := PropNode.find(level.get_tree(), &"dock_warehouse__sling_lying")
 	var pickups := level.find_children("*", "Pickup", true, false)
+	check(not dog.shutter._drum_stands.visible, "the drum under the hanging door is out of the way of the container")
 	check(not sling.visible, "the sling is still holding the container, not lying on its roof")
 	check(not pickups.is_empty() and not pickups.any(func(item: Pickup) -> bool: return item.visible), "nothing to pick up lies about while it plays")
 	var in_front := true
@@ -187,6 +188,7 @@ func _test_film() -> void:
 	check(not under_it, "nobody stands where it comes down")
 	check(looked, "they stop and look up while it goes by")
 	check(sling.visible and pickups.all(func(item: Variant) -> bool: return not is_instance_valid(item) or (item as Pickup).visible), "the sling lies on its roof and the pickups are back")
+	check(dog.shutter._drum_stands.visible, "the drum stands under the hanging door again")
 	check(Lamp.flicker_hold < 0.0, "the bad lamps flicker again")
 	check(level.hud.visible and not player.is_watching(), "control comes back at once")
 	check(tight and dog_out > 100.0 and absf(dog.global_position.x - dog_home) < 1.0, "the dog ran to the end of its chain and went back (%.0f)" % dog_out)
@@ -378,18 +380,30 @@ func _test_lift() -> void:
 	var met := false
 	var toward_sun := true
 	var highest := 0.0
+	var dark := true
+	var spill := true
+	var tucked := true
 	for i in 1300:
 		await physics_frames(1)
 		if not is_instance_valid(film) or film._over:
 			break
 		highest = maxf(highest, lift._through())
-		steady = steady and lift.drop() <= last and last - lift.drop() < 12.0 and is_equal_approx(level.player._visual.position.y, lift.drop())
+		steady = steady and lift.drop() <= last and last - lift.drop() < 12.0 and (lift.drop() == 0.0 or is_equal_approx(level.player._visual.position.y, lift.drop()))
 		last = lift.drop()
 		toward_sun = toward_sun and level.player.facing > 0
+		var share := _light_share(level.player)
+		tucked = tucked and (entry.door_openness() == 0.0 or entry.door_openness() > 0.9 or level.player.global_position.y + level.player._visual.position.y < entry.sill_y())
+		if entry.door_openness() == 0.0:
+			dark = dark and share == 0.0 and not entry.state_marks()["lamp_leak"]
+		elif lift._arrived:
+			spill = spill and absf(share - entry.door_openness()) < 0.15
 		met = met or (last == 0.0 and entry.door_openness() > 0.9)
 	check(highest >= 1.0, "it comes out above the clouds")
 	check(toward_sun, "she looks out at the city and the sun, never at the wall")
 	check(steady and met, "one ride all the way up: nothing jumps, and the door opens once it has stopped")
+	check(dark, "nothing she carries shines or casts a shadow through the shut lift door")
+	check(tucked, "her glowing soles stay behind the door leaves while they part")
+	check(spill, "her light comes out only as far as the door has opened")
 	_check_after_ride("after the ride")
 	await end_level(level)
 	film = await _enter(EDGE, &"edge_lift")
@@ -663,7 +677,20 @@ func _far_arm_is_under(porter: HaulPorter, rider: CharacterRig) -> bool:
 	return true
 
 
+## 她身上所有光與影子裡透得最多的那一個（0～1）；各走各的就回傳 -1。
+func _light_share(player: Player) -> float:
+	var weapon := player.loadout.active_weapon()
+	var shares: Array[float] = [player._light.color.b / Palette.CYAN.b, player._contact_shadow.self_modulate.a, player._visual._blade_light.share, player._weapon_light.share]
+	if weapon != null and weapon.has_light():
+		shares.append(player._weapon_light._light.color.g / weapon.light_color.g)
+	for share in shares:
+		if absf(share - shares[0]) > 0.01:
+			return -1.0
+	return shares[0]
+
+
 func _check_after_ride(when: String) -> void:
+	check(is_equal_approx(_light_share(level.player), 1.0) and level.player._visual.visibility_layer & WallShadows.CASTER_LAYER != 0, "%s, her light and shadow are back to normal" % when)
 	var key := level._lighting.key_light
 	check(level.camera.limit_enabled and level.player.modulate == Color.WHITE and not level.player.gun_lowered and level.player._visual.position.y == 0.0 and level.player.z_index == WorldLayers.PLAYER_Z, "%s, camera, colours and gun are back to normal" % when)
 	check(not is_instance_valid(key) or key.modulate.a == 1.0, "%s, the sun of the level shines" % when)

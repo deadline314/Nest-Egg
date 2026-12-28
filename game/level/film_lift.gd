@@ -38,6 +38,9 @@ const HER_Z := WorldLayers.BACK_WALL - 2 - WorldLayers.CHARACTER_MAX_Z
 const SCENE_Z := HER_Z + WorldLayers.CHARACTER_MIN_Z - 1
 const FRONT_Z := WorldLayers.BACK_WALL - 1
 const DROPS := 70
+const SILL_OVER := 2.0                     ## 鞋底比門檻再高一點
+const TOE_ROOM := 3.0                      ## 往左站一點，前腳的鞋尖才收在門板後面
+const OFF_SCREEN := 60.0                   ## 她離開畫面左邊這麼遠（像素）才算看不到
 const FLASH := 1.1                         ## 衝出雲頂那一下的亮，幾秒退掉
 
 var _spec: Dictionary
@@ -51,6 +54,8 @@ var _drop := 0.0     ## 鏡頭、電梯和她現在比平常低多少
 var _sun := Vector2.ZERO
 var _portal: Portal
 var _arrived := false
+var _sill := 0.0      ## 停好之後她站在電梯的地板上，比門外的地面高這麼多；發光的鞋底才不會露在門板前面
+var _seen_off := false   ## 門開過之後鏡頭看風景去了：她已經踩回平常的地面
 var _scene: Node2D
 var _front: Node2D
 var _shine: Node2D
@@ -86,6 +91,8 @@ static func attach(level: Level, spec: Dictionary, portal: Portal) -> FilmLift:
 func _ready() -> void:
 	if _portal != null:
 		_portal.close_door(true)   # 還在底下往上升：門到了才開
+		_portal.leaks = false
+	_level.player.set_light_share(0.0)
 	_left = _level.player.global_position.x - LIFT.x * 0.5
 	for picture: String in ["lift_back", "lift_front"]:
 		_art[picture] = LitTextures.load_texture(ART + picture + ".png")
@@ -147,7 +154,10 @@ func show_at(time: float) -> void:
 	_drop = clampf(_top - _height, 0.0, DEEP)
 	position.y = _drop
 	var player := _level.player
-	player.show_lower(_drop)
+	_seen_off = _seen_off or _arrived and player.get_global_transform_with_canvas().origin.x < -OFF_SCREEN
+	var in_car := _drop == 0.0 and not _seen_off and _portal != null   # 停好就站上去，那時候還在牆後面
+	_sill = maxf(0.0, player.global_position.y - _portal.sill_y() + SILL_OVER) if in_car else 0.0
+	player.show_lower(_drop - _sill, -TOE_ROOM if in_car else 0.0)
 	player.modulate = Color.WHITE.lerp(HER_IN_RAIN, 1.0 - smoothstep(0.75, 1.0, _through()))
 	var sun := _level.sun_at(SUN_IN_SKY)
 	_sun = to_local(sun) if sun.is_finite() else Vector2(330.0, 138.0)
@@ -160,6 +170,7 @@ func show_at(time: float) -> void:
 	_wind.volume_db = linear_to_db(maxf(0.001, smoothstep(0.1, 0.6, _through()) * 0.7 * (1.0 - smoothstep(_spec["doors"] - 1.5, _spec["doors"], time))))
 	if not _arrived and time >= float(_spec["doors"]):
 		_arrive()
+	player.set_light_share(_light_share())
 	for node: Node2D in [_scene, _front, _shine]:
 		node.queue_redraw()
 
@@ -172,6 +183,13 @@ func _arrive() -> void:
 		return
 	_raise_leaves(true)
 	_portal.open_door()
+
+
+## 她的光透得出多少：門沒開是 0，之後跟著門縫變寬。
+func _light_share() -> float:
+	if not _arrived:
+		return 0.0
+	return _portal.door_openness() if _portal != null else 1.0
 
 
 func _raise_leaves(on: bool) -> void:
@@ -191,8 +209,10 @@ func done() -> void:
 		_level.player.gun_lowered = false
 		_level.player.z_index = WorldLayers.PLAYER_Z
 		_level.player.show_lower(0.0)
+		_level.player.set_light_share(1.0)
 	if is_instance_valid(_portal):
 		_raise_leaves(false)
+		_portal.leaks = true
 		_portal.close_door()
 	queue_free()
 
