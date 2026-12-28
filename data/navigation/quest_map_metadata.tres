@@ -6652,7 +6652,7 @@ digests = Dictionary[String, String]({
 "res://data/enemies/grunt.tres": "a153bc2f0e6280debbf2b711e94bc2ab6ec1b2e4903aadf35152a9adf2d99746",
 "res://data/enemies/heavy_gunner.tres": "4f571c1db951d67ff5f60a743f35cf049edc23e422b48f6d4b2920ab6623a045",
 "res://data/enemies/insulation_inspector.tres": "7d9d0eb57f9f9078106537378bdc88fc70de30367b56edffef10e2ed42657387",
-"res://data/enemies/janus.tres": "eb91e1998c71832ed5ad5e92401d847e433e7c2df0d078888a9eef02a40003af",
+"res://data/enemies/janus.tres": "69d6db3a68990e83ddadccd18fdb62db4c565ef1b594a75ae29c42c8c9ffbb8c",
 "res://data/enemies/mimic.tres": "36e4ae4cf19dd84c3bcdc8a0621ff888df11688cc56c6b4eb9621317acbab0e2",
 "res://data/enemies/mortar.tres": "70c20e025e89660ba5d8aa410e1c07bb3976cbaa9d9e41460634af098673481b",
 "res://data/enemies/pump_inspector.tres": "390e1cd47dd3adf93b035f0db8489b33cb5448e7a8432108a812ab5bec3431a8",

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b84bqwc67pfx6"
-path="res://.godot/imported/clamp.png-71064422c9b2c243a713e0b46436f87a.ctex"
+uid="uid://bqgot6oxs4slp"
+path="res://.godot/imported/shield_shoe.png-687bf37befe1b17696ac32b2a8c4592f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/weapons/janus_gantry/clamp.png"
-dest_files=["res://.godot/imported/clamp.png-71064422c9b2c243a713e0b46436f87a.ctex"]
+source_file="res://art/weapons/janus_gantry/shield_shoe.png"
+dest_files=["res://.godot/imported/shield_shoe.png-687bf37befe1b17696ac32b2a8c4592f.ctex"]
 
 [params]
 

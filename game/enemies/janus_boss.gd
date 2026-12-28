@@ -808,7 +808,7 @@ func _beat_cue(cue: StringName, settled: bool) -> void:
 		&"signs", &"forgets":
 			gantry.sheet_signed = cue == &"signs"
 		&"arms_out":
-			closing.unfold(settled)
+			closing.unfold()
 		&"grip", &"let_go":
 			closing.gripping = cue == &"grip" and not settled
 		&"bitten", &"pulls", &"lurches":

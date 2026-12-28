@@ -7,15 +7,28 @@ const FLAGS: Array[StringName] = [&"ch3_janus_intro_seen", &"ch3_janus_disabled"
 		&"ch3_janus_comm_broken", &"ch3_janus_device_stability", &"ch3_janus_lost_once", &"ch3_janus_lunch_break"]
 
 
+static var _joints: JanusJointChecks
+
+
 static func run(suite: EnemySuiteBase) -> void:
+	_joints = JanusJointChecks.new()
+	(Engine.get_main_loop() as SceneTree).root.add_child(_joints)
 	await _queue(suite)
 	await _forget(suite)
 	await _stuck_call(suite)
 	await _lunch(suite)
 	await _closing(suite)
+	await _turning(suite)
 	await _chain(suite)
 	await _beats(suite)
 	await _old_saves(suite)
+	var boss := await open(suite)
+	boss.set_physics_process(false)
+	_joints.report(suite)
+	_joints.queue_free()
+	_joints = null
+	JanusJointChecks.sweep(suite, boss.gantry)
+	await close(suite)
 
 
 static func clear_flags() -> void:
@@ -34,6 +47,8 @@ static func open(suite: EnemySuiteBase, flags := {}) -> JanusBoss:
 	await suite.physics_frames(3)
 	for node in suite.level.get_tree().get_nodes_in_group(&"enemies"):
 		if node is JanusBoss:
+			if _joints != null:
+				_joints.watch(node)
 			return node
 	return null
 
@@ -222,6 +237,21 @@ static func _closing(suite: EnemySuiteBase) -> void:
 	EventBus.mechanism_toggled.disconnect(on_toggle)
 	if Story.is_cinematic_active():
 		Story.skip_cinematic()
+	var parked := suite.level.find_children("ParkedGantry", "", true, false)[0] as Node2D
+	suite.check(parked.z_index < WorldLayers.CHARACTERS_BOTTOM, "people walk past in front of the dead machine")
+	var stopped_at := parked.position.x
+	suite.check(await _until(suite, func() -> bool: return absf(parked.position.x - stopped_at) > 4.0, 60 * 6), "the dead machine rolls back to its place")
+	await suite.physics_frames(60)
+	await close(suite)
+
+
+## 夾臂伸著的時候她跑到另一邊：機器轉過來，夾臂留在原地，掃描砲朝她。
+static func _turning(suite: EnemySuiteBase) -> void:
+	var boss := await open(suite, {&"ch3_janus_shield_misses": 3, &"ch3_janus_comm_broken": true})
+	for side: float in [-1.0, 1.0, -1.0]:
+		_stand(suite, boss, boss.global_position.x - boss.anchor().x + side * 90.0)
+		suite.check(await _until(suite, func() -> bool: return boss.closing.active and boss.facing == int(side) and boss.gantry.arms.front.fold <= 0.0, 900), "with the arms out the machine turns to side %.0f" % side)
+		await suite.physics_frames(40)
 	await close(suite)
 
 

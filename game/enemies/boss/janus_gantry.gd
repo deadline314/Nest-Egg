@@ -2,8 +2,9 @@ class_name JanusGantry
 extends Node2D
 ## 守門人的門禁門架（NE-608）：罩住他的那台機器。這裡管它長什麼樣子、橫桿與盾架抬到哪裡、擋不擋人；
 ## 什麼時候抬、部位壞了會怎樣由 JanusBoss 決定。原點是他腳下的地面，面向右為準，翻面由 facing 決定。
-## 後面那層（柱子、座位、底盤）畫在他身後，前面那層（鏈條與配重、拉桿、盾架、橫桿、掃描臂）畫在他身前。
-## 鏈條、滑輪吊架、拉桿的圖由 art_src/weapons/janus_gantry/build_chain.py 產生（NE-692）。
+## 後面那層（柱子、底盤、兩側夾臂、椅子）畫在他身後，前面那層（鏈條與配重、拉桿、盾架、橫桿、掃描臂）畫在他身前。
+## 每個零件的位置先由 _place() 算進 parts，畫圖照著 parts 畫，接點的測試（JanusJointChecks）也量同一份。
+## 圖由 art_src/weapons/janus_gantry/ 的 build_machine.py（門架與會動的節）、build_chain.py（鏈條、拉桿，NE-692）產生。
 
 const ART := "res://art/weapons/janus_gantry/%s.png"
 ## 圖的密度：每個世界像素八個圖像素。
@@ -14,24 +15,37 @@ const ROLL_HOME_WAIT := 1.7
 const ROLL_HOME_TIME := 2.6
 ## 他坐在椅子上時，骨架比地面高、比門架中線往後這麼多。
 const SEAT := Vector2(-9.0, -21.0)
-const BAR_PIVOT := Vector2(30.0, -34.0)
+## 零件的原點（接在別人身上的那一點）在圖上的像素，和 build_machine.py 印出來的一樣。
+const ORIGIN: Dictionary[StringName, Vector2] = {
+	&"beam": Vector2(408.0, 44.0), &"hang_outer": Vector2(56.0, 64.0), &"hang_mid": Vector2(28.0, 216.0), &"hang_inner": Vector2(14.0, 216.0),
+	&"arm_block": Vector2(46.0, 52.0), &"arm_axle": Vector2(34.0, 34.0), &"arm_outer": Vector2(0.0, 38.0), &"arm_mid": Vector2(192.0, 26.0), &"arm_inner": Vector2(180.0, 59.0),
+	&"scan_rail": Vector2(38.0, 424.0), &"scan_block": Vector2(56.0, 56.0), &"bar_seat": Vector2(120.0, 48.0), &"shield_shoe": Vector2(64.0, 23.0), &"gland": Vector2(11.0, 18.0)}
+const BAR_PIVOT := Vector2(37.0, -34.0)
 const BAR_LENGTH := 78.0
-## 掃描臂掛在前柱上，沿著柱子上下滑，永遠水平伸著；從轉軸到鏡頭這麼長。
-const ARM_X := 29.0
+## 掃描臂的滑座夾在前柱的滑軌上，沿著軌上下滑，永遠水平伸著；從轉軸到鏡頭這麼長。
+const ARM_X := 27.5
 const ARM_LENGTH := 35.0
 ## 平常不用時停在這麼高。
 const ARM_HOME := 44.0
 const SHIELD_AT := Vector2(41.0, 0.0)
+## 盾架靠上下兩個夾座抱著前柱滑（離盾架底邊的位置）；掉了一根螺栓就以下面那個為軸歪著。
+const SHIELD_SHOES: Array[Vector2] = [Vector2(-6.2, -14.4), Vector2(-6.2, -37.9)]
 const HATCH_AT := Vector2(-29.0, -63.0)
 const SHEET_AT := Vector2(-3.6, -48.0)
 const LUNCH_AT := Vector2(-10.5, -42.5)
-const COMM_AT := Vector2(-6.0, -TOP)
+## 頂梁上的接線盒：通訊器坐在上面，扯掉以後三條線從盒子上的線頭垂下來（每條的根部、線頭落點）。
+const COMM_AT := Vector2(-4.0, -TOP - 5.4)
+const WIRES: Array[Array] = [[Vector2(-10.0, -121.6), Vector2(-15.0, -111.0)], [Vector2(-4.0, -121.6), Vector2(1.5, -106.0)], [Vector2(1.5, -121.6), Vector2(12.0, -112.0)]]
 const LIFT := 62.0
 const ARM_SPEED := 90.0
 const SAG := 0.13
-## 門架圖從這一列分成兩截：上面是柱子與頂梁，起步煞車時整個前後晃；下面是底盤，一直貼著軌道。
-const SPLIT := 790.0
-const OVERLAP := 16.0
+## 門架圖從這一列分成兩截：上面是柱子與頂梁，起步煞車時整個前後晃；下面是底盤與柱腳的座，一直貼著軌道。
+const SPLIT := 838.0
+## 兩根柱子和椅子的撐腳往下插進座裡一截，車身晃的時候接縫不會露出來（圖上從第幾像素、多寬）。
+const LEGS: Array[Vector2] = [Vector2(104.0, 83.0), Vector2(202.0, 17.0), Vector2(558.0, 74.0)]
+const LEG_LENGTH := 26.0
+## 椅子單獨一張：夾臂從它後面過去。
+const SEAT_ORIGIN := Vector2(304.0, 928.0)
 const PITCH_PIVOT := Vector2(0.0, -17.0)
 const WHEELS: Array[float] = [-25.2, -12.1, 11.75, 24.9]
 const WHEEL_Y := -5.2
@@ -115,6 +129,9 @@ var lever := LEVER_TILT[0]
 var lever_jammed := false
 ## 掃描臂的馬達正在出力多少：抖動與轉軸上的燈跟著它。
 var motor := 0.0
+## 兩側的夾臂，和每個零件現在的位置（機器自己的座標，面向右）。
+var arms := JanusArms.new()
+var parts: Dictionary[StringName, Transform2D] = {}
 
 var _back: Node2D
 var _barrier: StaticBody2D
@@ -154,6 +171,7 @@ func _ready() -> void:
 	add_child(_barrier)
 	(get_parent() as CollisionObject2D).add_collision_exception_with(_barrier)
 	_build_lights()
+	refresh()
 
 
 func _build_lights() -> void:
@@ -225,7 +243,7 @@ func stay_behind(home_x := NAN) -> void:
 	var stand := Node2D.new()
 	stand.name = "ParkedGantry"
 	stand.position = boss.position
-	stand.z_index = boss.z_index
+	stand.z_index = WorldLayers.CHARACTERS_BOTTOM - 1  # 停下來就是擺設：他和別人都從機器前面走過去
 	powered = false
 	shake = 0.0
 	_barrier_shape.set_deferred(&"disabled", true)
@@ -245,8 +263,7 @@ func _set_lift(value: float) -> void:
 	lift = value
 	_move_weight(0.0)
 	_place_lights()
-	queue_redraw()
-	_back.queue_redraw()
+	refresh()
 
 
 func is_blocking() -> bool:
@@ -275,8 +292,35 @@ func tick(delta: float) -> void:
 	for i in 2 - bolts:
 		_runs[i] = minf(1.0, _runs[i] + delta / RUN_TIME)
 	arm = lerpf(arm, 1.2 if scanner_gone else 0.0, minf(1.0, delta * 8.0))
+	refresh()
+
+
+## 有東西動了：重新算每個零件的位置，再畫。
+func refresh() -> void:
+	_place()
 	queue_redraw()
 	_back.queue_redraw()
+
+
+func _place() -> void:
+	var frame := _frame()
+	parts[&"base"] = Transform2D.IDENTITY
+	parts[&"frame"] = frame
+	for which: int in [-1, 1]:
+		arms.place(which, frame, parts)
+	parts[&"scan_rail"] = frame * Transform2D(0.0, Vector2(ARM_X, -1.5))
+	parts[&"scan_block"] = frame * Transform2D(0.0, Vector2(ARM_X, -arm_height))
+	parts[&"scanner"] = frame * Transform2D(arm, arm_point(0.0))
+	parts[&"bar_seat"] = frame * Transform2D(0.0, BAR_PIVOT)
+	parts[&"bar"] = frame * Transform2D(bar_angle(), BAR_PIVOT)
+	var hinge := SHIELD_SHOES[0]
+	var shield := frame * Transform2D(0.0, SHIELD_AT + Vector2(0.0, -LIFT * lift) + hinge) * Transform2D(SAG * (2 - bolts), Vector2.ZERO) * Transform2D(0.0, -hinge)
+	parts[&"shield"] = shield
+	parts[&"shoe_low"] = shield * Transform2D(0.0, SHIELD_SHOES[0])
+	parts[&"shoe_high"] = shield * Transform2D(0.0, SHIELD_SHOES[1])
+	parts[&"hatch"] = frame * Transform2D(hatch * 2.3, HATCH_AT)
+	parts[&"comm"] = frame * Transform2D(0.0, COMM_AT)
+	parts[&"weight"] = frame * Transform2D(0.0, Vector2(WEIGHT_X, weight_y))
 
 
 ## 手是不是握在拉桿上。
@@ -364,6 +408,28 @@ func seat_transform() -> Transform2D:
 	return Transform2D(pitch * facing, mirror(_tilted(SEAT)))
 
 
+## 照 parts 算好的位置畫一個零件；原點不在 ORIGIN 裡的圖用 grip（0～1）。
+func _put(canvas: CanvasItem, id: StringName, texture_id: StringName, tint: Color, grip := Vector2.INF, nudge := Vector2.ZERO) -> void:
+	var texture := _texture(texture_id)
+	if texture == null:
+		return
+	var size := texture.get_size()
+	var origin: Vector2 = ORIGIN.get(texture_id, Vector2.ZERO) if grip == Vector2.INF else size * grip
+	canvas.draw_set_transform_matrix(_mirrored() * Transform2D(0.0, nudge) * parts[id])
+	canvas.draw_texture_rect(texture, Rect2(-origin * DENSITY, size * DENSITY), false, tint)
+	canvas.draw_set_transform_matrix(Transform2D.IDENTITY)
+
+
+## 一條管線：黑邊、顏色、上緣一道亮。a、d 是兩頭，b、c 是彎的方向。
+static func tube(canvas: CanvasItem, a: Vector2, b: Vector2, c: Vector2, d: Vector2, color: Color, width := 0.9) -> void:
+	var line := PackedVector2Array()
+	for i in 17:
+		line.append(a.bezier_interpolate(b, c, d, i / 16.0))
+	canvas.draw_polyline(line, Color(DARK, color.a), width + 0.8, true)
+	canvas.draw_polyline(line, color, width, true)
+	canvas.draw_polyline(Transform2D(0.0, Vector2(0.0, -width * 0.25)) * line, color.lightened(0.25), width * 0.3, true)
+
+
 ## 掛在上半截的一個零件：at 是圖上 grip 那一點（0～1）落在哪裡；沒有圖就用同樣大小的鋼片頂著。
 func _piece(canvas: CanvasItem, id: String, at: Vector2, size: Vector2, grip: Vector2, angle := 0.0, tint := Color.WHITE) -> void:
 	canvas.draw_set_transform_matrix(_mirrored() * _frame() * Transform2D(angle, at))
@@ -384,15 +450,19 @@ func _dim() -> Color:
 
 func _draw_back() -> void:
 	var dim := _dim()
+	for which: int in [-1, 1]:  # 伸縮樑套在頂梁裡：先畫，被束環蓋住
+		_put(_back, JanusArms.NAMES[which][JanusArms.BEAM], &"beam", dim)
 	var texture := _texture("gantry")
 	if texture == null:
 		_piece(_back, "gantry", Vector2.ZERO, Vector2(76.0, TOP), Vector2(0.5, 1.0), 0.0, dim)
 		return
 	var size := texture.get_size()
-	var upper := Rect2(0.0, 0.0, size.x, SPLIT + OVERLAP)
+	var upper := Rect2(0.0, 0.0, size.x, SPLIT)
 	var base := Rect2(0.0, SPLIT, size.x, size.y - SPLIT)
 	var corner := Vector2(-size.x * 0.5, -size.y) * DENSITY
 	_back.draw_set_transform_matrix(_mirrored() * _frame())
+	for leg in LEGS:
+		_back.draw_texture_rect_region(texture, Rect2(corner + Vector2(leg.x, SPLIT - 2.0) * DENSITY, Vector2(leg.y, LEG_LENGTH) * DENSITY), Rect2(leg.x, SPLIT - LEG_LENGTH, leg.y, LEG_LENGTH), dim)
 	_back.draw_texture_rect_region(texture, Rect2(corner, upper.size * DENSITY), upper, dim)
 	_back.draw_set_transform_matrix(_mirrored())
 	_back.draw_texture_rect_region(texture, Rect2(corner + Vector2(0.0, SPLIT * DENSITY), base.size * DENSITY), base, dim)
@@ -403,6 +473,30 @@ func _draw_back() -> void:
 			_back.draw_set_transform_matrix(_mirrored() * Transform2D(wheel_turn, Vector2(x, WHEEL_Y)))
 			_back.draw_texture_rect(wheel, Rect2(-round_size * 0.5, round_size), false, dim)
 	_back.draw_set_transform_matrix(Transform2D.IDENTITY)
+	_draw_bolt_holes(_back)
+	if hatch_gone:
+		_draw_inside(_back)
+	for which: int in [-1, 1]:
+		_draw_arm(which, dim)
+	var chair := _texture("seat")
+	if chair != null:
+		_back.draw_set_transform_matrix(_mirrored() * _frame())
+		_back.draw_texture_rect(chair, Rect2(-SEAT_ORIGIN * DENSITY, chair.get_size() * DENSITY), false, dim)
+		_back.draw_set_transform_matrix(Transform2D.IDENTITY)
+
+
+## 一側的夾臂，從裡面的一節往外蓋。
+func _draw_arm(which: int, tint: Color) -> void:
+	var names: Array = JanusArms.NAMES[which]
+	_put(_back, names[JanusArms.HANG_INNER], &"hang_inner", tint)
+	_put(_back, names[JanusArms.HANG_MID], &"hang_mid", tint)
+	_put(_back, names[JanusArms.HANG_OUTER], &"hang_outer", tint)
+	_put(_back, names[JanusArms.BLOCK], &"arm_block", tint)
+	_put(_back, names[JanusArms.ARM_INNER], &"arm_inner", tint)
+	_put(_back, names[JanusArms.ARM_MID], &"arm_mid", tint)
+	_put(_back, names[JanusArms.ARM_OUTER], &"arm_outer", tint)
+	_put(_back, names[JanusArms.AXLE], &"arm_axle", tint)
+	arms.draw_hose(_back, which, _mirrored() * parts[names[JanusArms.ARM_OUTER]], tint, sin(_time * 2.3 + which) * 0.8)
 
 
 func _draw() -> void:
@@ -410,7 +504,7 @@ func _draw() -> void:
 	if comm_gone:
 		_draw_torn_wires()
 	else:
-		_piece(self, "comm", COMM_AT, Vector2(20.0, 18.0), Vector2(0.5, 1.0), 0.0, dim)
+		_put(self, &"comm", &"comm", dim, Vector2(0.5, 1.0))
 	_draw_chain(dim)
 	_piece(self, "lever", LEVER_AT, Vector2(3.0, 29.0), Vector2(0.5, 0.95), lever, dim)
 	if sheet:
@@ -418,22 +512,24 @@ func _draw() -> void:
 	if lunchbox:
 		_piece(self, "lunchbox", LUNCH_AT, Vector2(13.0, 8.0), Vector2(0.5, 1.0))
 	# 背後：螺栓在蓋板底下，蓋板跟著橫桿掀開。
-	_draw_bolt_holes()
-	if hatch_gone:
-		_draw_inside()
 	for i in range(2 - bolts, 2):  # 下面那顆先掉
 		_piece(self, "bolt", bolt_at(i), Vector2(8.0, 8.0), Vector2(0.5, 0.5), 0.0, dim)
 	if not hatch_gone:
-		_piece(self, "hatch", HATCH_AT, Vector2(18.0, 24.0), Vector2(0.5, 0.0), hatch * 2.3, dim)
+		_put(self, &"hatch", &"hatch", dim, Vector2(0.5, 0.0))
 	if not shield_down:
-		var sag := SAG * (2 - bolts)
-		_piece(self, "shield", SHIELD_AT + Vector2(0.0, -LIFT * lift), Vector2(14.0, 52.0), Vector2(0.5, 1.0), sag, dim)
+		_put(self, &"shoe_high", &"shield_shoe", dim)
+		_put(self, &"shoe_low", &"shield_shoe", dim)
+		_put(self, &"shield", &"shield", dim, Vector2(0.5, 1.0))
+	# 橫桿的軸承座鎖在前柱上；掃描砲走自己的滑軌，兩個不共用一根軸。
+	_put(self, &"bar_seat", &"bar_seat", dim)
+	_put(self, &"scan_rail", &"scan_rail", dim)
 	if not bar_gone:
-		_piece(self, "bar", BAR_PIVOT, Vector2(BAR_LENGTH, 8.0), Vector2(0.051, 0.5), bar_angle(), dim)
+		_put(self, &"bar", &"bar", dim, Vector2(0.051, 0.5))
 	else:
 		_draw_bar_stump(dim)
 	var buzz := Vector2(sin(_time * 90.0), cos(_time * 73.0)) * 0.35 * motor
-	_piece(self, "scanner_broken" if scanner_gone else "scanner", arm_point(0.0) + buzz, Vector2(40.0, 12.0), Vector2(0.128, 0.5), arm, dim)
+	_put(self, &"scan_block", &"scan_block", dim, Vector2.INF, buzz)
+	_put(self, &"scanner", &"scanner_broken" if scanner_gone else &"scanner", dim, Vector2(0.128, 0.5), buzz)
 
 
 ## 鏈條、滑輪、配重。橫桿還在：兩邊都拉直，跟著橫桿捲。橫桿斷了：配重掉在底盤上，兩截鏈條垂著晃。
@@ -501,17 +597,18 @@ func _draw_bar_stump(tint: Color) -> void:
 
 
 ## 螺栓打掉留下的孔，油順著柱子往下流，越流越長、越往下越細。
-func _draw_bolt_holes() -> void:
-	draw_set_transform_matrix(_mirrored() * _frame())
+func _draw_bolt_holes(canvas: CanvasItem) -> void:
+	canvas.draw_set_transform_matrix(_mirrored() * _frame())
 	for i in 2 - bolts:
 		var at := bolt_at(i)
 		var low := RUN_LENGTH * (1.0 if i == 0 else 0.62) * _runs[i]
 		if low > 1.0:
-			draw_colored_polygon(PackedVector2Array([at + Vector2(-1.7, 0.0), at + Vector2(1.5, 0.0), at + Vector2(1.0, low * 0.55), at + Vector2(0.9, low * 0.93),
-					at + Vector2(0.2, low), at + Vector2(-0.6, low * 0.9), at + Vector2(-0.8, low * 0.5)]), OIL)
-		draw_circle(at, 2.7, STEEL.darkened(0.25))
-		draw_circle(at + Vector2(0.2, 0.2), 1.9, Color(0.03, 0.03, 0.035))
-	draw_set_transform_matrix(Transform2D.IDENTITY)
+			var end := at + Vector2(0.3, low)
+			canvas.draw_polyline(PackedVector2Array([at, at + Vector2(-0.4, low * 0.35), at + Vector2(0.5, low * 0.7), end]), OIL, 0.9, true)
+			canvas.draw_circle(end, 0.85, OIL, true, -1.0, true)
+		canvas.draw_circle(at, 2.7, STEEL.darkened(0.25))
+		canvas.draw_circle(at + Vector2(0.2, 0.2), 1.9, Color(0.03, 0.03, 0.035))
+	canvas.draw_set_transform_matrix(Transform2D.IDENTITY)
 
 
 ## 手上那張單子：折過的紙，幾條看不清楚的線。
@@ -526,51 +623,56 @@ func _draw_sheet(tint: Color) -> void:
 	draw_set_transform_matrix(Transform2D.IDENTITY)
 
 
-func _draw_inside() -> void:
-	draw_set_transform_matrix(_mirrored() * _frame())
+func _draw_inside(canvas: CanvasItem) -> void:
+	canvas.draw_set_transform_matrix(_mirrored() * _frame())
 	# 開口有一圈鐵邊，右下被扯歪；裡面是後板、兩條肋、一束管線，再來才是齒輪。
 	var dim := _dim()
-	draw_colored_polygon(PackedVector2Array([Vector2(-36.4, -61.0), Vector2(-35.2, -62.6), Vector2(-23.6, -62.8), Vector2(-21.9, -61.0), Vector2(-22.2, -47.5), Vector2(-20.6, -43.4), Vector2(-23.0, -39.8), Vector2(-34.8, -39.6), Vector2(-36.8, -41.6)]), DARK * dim)
-	draw_colored_polygon(PackedVector2Array([Vector2(-35.9, -60.9), Vector2(-34.9, -62.0), Vector2(-23.9, -62.2), Vector2(-22.4, -60.8), Vector2(-22.7, -47.5), Vector2(-21.2, -43.4), Vector2(-23.3, -40.3), Vector2(-34.6, -40.1), Vector2(-36.2, -41.8)]), STEEL.lightened(0.12) * dim)
-	draw_colored_polygon(PackedVector2Array([Vector2(-35.2, -60.6), Vector2(-24.2, -61.6), Vector2(-23.1, -60.2), Vector2(-23.4, -46.8), Vector2(-22.4, -43.2), Vector2(-24.2, -41.0), Vector2(-34.2, -40.8), Vector2(-35.5, -42.4)]), DARK.lightened(0.05) * dim)
+	_plate(canvas, PackedVector2Array([Vector2(-36.4, -61.0), Vector2(-35.2, -62.6), Vector2(-23.6, -62.8), Vector2(-21.9, -61.0), Vector2(-22.2, -47.5), Vector2(-20.6, -43.4), Vector2(-23.0, -39.8), Vector2(-34.8, -39.6), Vector2(-36.8, -41.6)]), DARK * dim)
+	_plate(canvas, PackedVector2Array([Vector2(-35.9, -60.9), Vector2(-34.9, -62.0), Vector2(-23.9, -62.2), Vector2(-22.4, -60.8), Vector2(-22.7, -47.5), Vector2(-21.2, -43.4), Vector2(-23.3, -40.3), Vector2(-34.6, -40.1), Vector2(-36.2, -41.8)]), STEEL.lightened(0.12) * dim)
+	_plate(canvas, PackedVector2Array([Vector2(-35.2, -60.6), Vector2(-24.2, -61.6), Vector2(-23.1, -60.2), Vector2(-23.4, -46.8), Vector2(-22.4, -43.2), Vector2(-24.2, -41.0), Vector2(-34.2, -40.8), Vector2(-35.5, -42.4)]), DARK.lightened(0.05) * dim)
 	for y: float in [-57.4, -44.4]:
-		draw_rect(Rect2(-35.0, y, 11.8, 1.1), STEEL.darkened(0.3) * dim)
+		canvas.draw_rect(Rect2(-35.0, y, 11.8, 1.1), STEEL.darkened(0.3) * dim)
 	for i in 3:
-		draw_polyline(PackedVector2Array([Vector2(-34.2 + 0.9 * i, -60.2), Vector2(-34.4 + 1.1 * i, -52.0), Vector2(-33.4 + 0.8 * i, -46.5), Vector2(-34.0 + 1.3 * i, -41.2)]), [Color("5b3527"), Color("2c3a44"), Color("6a5a34")][i] * dim, 0.6)
+		canvas.draw_polyline(PackedVector2Array([Vector2(-34.2 + 0.9 * i, -60.2), Vector2(-34.4 + 1.1 * i, -52.0), Vector2(-33.4 + 0.8 * i, -46.5), Vector2(-34.0 + 1.3 * i, -41.2)]), [Color("5b3527"), Color("2c3a44"), Color("6a5a34")][i] * dim, 0.6, true)
 	for i in GEARS.size():
 		var spin := _gear if i == 0 else -_gear * float(GEARS[0][2]) / float(GEARS[1][2]) + 0.3
-		_draw_gear(GEARS[i][0], GEARS[i][1], GEARS[i][2], spin)
-	draw_set_transform_matrix(Transform2D.IDENTITY)
+		_draw_gear(canvas, GEARS[i][0], GEARS[i][1], GEARS[i][2], spin)
+	canvas.draw_set_transform_matrix(Transform2D.IDENTITY)
 
 
-func _draw_gear(at: Vector2, radius: float, teeth: int, spin: float) -> void:
+func _draw_gear(canvas: CanvasItem, at: Vector2, radius: float, teeth: int, spin: float) -> void:
 	var rim := PackedVector2Array()
 	for i in teeth:
 		for step: Array in [[0.0, 0.8], [0.22, 1.0], [0.5, 1.0], [0.72, 0.8]]:
 			rim.append(at + Vector2.from_angle(spin + TAU * (i + step[0]) / teeth) * radius * step[1])
 	var steel := STEEL.lightened(0.24) * _dim()
-	draw_colored_polygon(rim, steel)
+	canvas.draw_colored_polygon(rim, steel)
 	rim.append(rim[0])
-	draw_polyline(rim, DARK, 0.5)
+	canvas.draw_polyline(rim, DARK, 0.6, true)
 	for i in 3:
-		draw_circle(at + Vector2.from_angle(spin + TAU * i / 3.0) * radius * 0.48, radius * 0.15, DARK)
-	draw_circle(at, radius * 0.2, DARK)
+		canvas.draw_circle(at + Vector2.from_angle(spin + TAU * i / 3.0) * radius * 0.48, radius * 0.15, DARK, true, -1.0, true)
+	canvas.draw_circle(at, radius * 0.2, DARK, true, -1.0, true)
 
 
-## 通訊器扯掉之後，樑上剩一片掀起來的底座和幾條垂著晃的斷線。
+## 一片鐵皮，邊上補一條細線，斜邊才不會有鋸齒。
+func _plate(canvas: CanvasItem, points: PackedVector2Array, color: Color) -> void:
+	canvas.draw_colored_polygon(points, color)
+	points.append(points[0])
+	canvas.draw_polyline(points, color, 0.25, true)
+
+
+## 通訊器扯掉之後：三條線從接線盒的線頭彎出來垂著晃，斷口露出銅線。
 func _draw_torn_wires() -> void:
-	draw_set_transform_matrix(_mirrored() * _frame())
-	draw_colored_polygon(PackedVector2Array([COMM_AT + Vector2(-8.5, 0.8), COMM_AT + Vector2(-8.0, -1.0), COMM_AT + Vector2(3.0, -1.2), COMM_AT + Vector2(7.6, -3.6), COMM_AT + Vector2(8.4, -2.4), COMM_AT + Vector2(4.4, 0.8)]), STEEL * _dim())
-	for i in 3:
-		var from := COMM_AT + Vector2(-5.0 + 4.6 * i, 0.5)
-		var sway := sin(_time * (1.7 + 0.3 * i) + i * 2.0) * 1.4 + _swing * 20.0
-		var length := 9.0 + 4.0 * ((i * 2) % 3)
-		var wire := PackedVector2Array()
-		for step in 7:
-			var t := step / 6.0
-			wire.append(from + Vector2((i - 1) * 3.0 * t + sway * t * t, -3.0 * sin(PI * minf(1.0, t * 2.2)) * (1.0 - t) + length * t * t))
-		draw_polyline(wire, DARK, 0.9)
-		draw_line(wire[5], wire[6], Color("a5673f") * _dim(), 0.5)
+	var dim := _dim()
+	for i in WIRES.size():
+		var from: Vector2 = WIRES[i][0]
+		var tip: Vector2 = WIRES[i][1] + Vector2(sin(_time * (1.7 + 0.3 * i) + i * 2.0) * 1.2 + _swing * 20.0, 0.0)
+		draw_set_transform_matrix(_mirrored() * _frame())
+		tube(self, from, from + Vector2((i - 1) * 2.0, -6.0), Vector2(lerpf(from.x, tip.x, 0.9), from.y - 4.0), tip, Color("2c2d32") * dim, 0.75)
+		draw_line(tip, tip + Vector2((i - 1) * 0.5, 1.8), Color("a5673f") * dim, 0.5)
+		var gland := _texture("gland")
+		if gland != null:
+			draw_texture_rect(gland, Rect2(from - Vector2(1.375, 1.4), gland.get_size() * DENSITY), false, dim)
 	draw_set_transform_matrix(Transform2D.IDENTITY)
 
 

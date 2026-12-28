@@ -1,5 +1,5 @@
 """守門人拉橫桿的鏈條（NE-692）：橫桿那頭往上繞過頂梁下的滑輪，另一頭吊著配重。還有他手邊的拉桿。輪子也從門架圖裁一顆出來轉。
-鋼材都取自 art/weapons/janus_gantry/gantry.png，顏色和筆觸才會一樣。圖的密度：8 像素＝1 世界像素。
+鋼材都取自旁邊的 gantry_source.png，顏色和筆觸才會一樣。圖的密度：8 像素＝1 世界像素。
 用法：python art_src/weapons/janus_gantry/build_chain.py"""
 from pathlib import Path
 
@@ -18,7 +18,7 @@ CHAIN = (22, 640)
 
 def steel(length: int, thick: int, offset: int) -> Image.Image:
     """門架頂梁底下那條鋼，裁一段當材料。"""
-    strip = Image.open(ART / "gantry.png").convert("RGBA").crop((30 + offset, 76, 30 + offset + length, 100))
+    strip = Image.open(HERE / "gantry_source.png").convert("RGBA").crop((30 + offset, 76, 30 + offset + length, 100))
     return strip.resize((length, thick), Image.LANCZOS)
 
 
@@ -89,7 +89,7 @@ def wheel() -> Image.Image:
     scale = 4
     side = WHEEL_R * 2 + 2
     x, y = WHEELS[0] - side / 2, WHEEL_Y - side / 2
-    im = Image.open(ART / "gantry.png").convert("RGBA").transform((side, side), Image.AFFINE, (1, 0, x, 0, 1, y), Image.BICUBIC)
+    im = Image.open(HERE / "gantry_source.png").convert("RGBA").transform((side, side), Image.AFFINE, (1, 0, x, 0, 1, y), Image.BICUBIC)
     cover = Image.new("L", (side * scale, side * scale))
     ImageDraw.Draw(cover).ellipse((scale, scale, side * scale - scale - 1, side * scale - scale - 1), fill=255)
     im.putalpha(cover.resize((side, side), Image.LANCZOS))

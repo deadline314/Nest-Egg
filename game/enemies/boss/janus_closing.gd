@@ -13,8 +13,8 @@ const CLOSE_TIME := 7.0
 const OPEN_SPEED := 0.6
 ## 換階段的演出：兩隻夾臂降到椅子的高度（多低），從前後夾住椅子（各收了多少）；收得比平常快。
 const GRIP_DROP := 17.0
-const GRIP_BACK := 0.7
-const GRIP_FRONT := 1.35
+const GRIP_BACK := 1.0
+const GRIP_FRONT := 1.48
 const GRIP_SPEED := 1.6
 const DROP_SPEED := 40.0
 ## 演出最後兩隻一起合上、彈開有多快（每秒收多少）。
@@ -25,14 +25,12 @@ const SPRING_SPEED := 4.0
 const SPRING_TIME := 0.4
 const PROP_REACH := 20.0
 const SIDE_AT := 50.0
-const CLAMP_SIZE := Vector2(44.0, 16.0)
 const CLAMP_Y := -54.0
-const TRAVEL := 26.0
+## 機器轉向時夾臂留在原地，前後對調：夾到底的位置在這段時間裡換過去。
+const TURN_TIME := 0.3
 const HOSE_BOX := Vector2(16.0, 14.0)
 const SLACK_TIME := 4.0
-## 頂梁往兩側伸出來，夾臂吊在上面滑；兩件都裁自門架的圖（貼圖像素）。
-const RAIL_PART := Rect2(231.0, 0.0, 368.0, 110.0)
-const HANGER_PART := Rect2(488.0, 130.0, 80.0, 336.0)
+## 樑往兩側伸出來、夾臂放下來要多久。
 const RAIL_TIME := 0.6
 const SCAN_EVERY := 3.6
 const SCAN_WARN := 1.0
@@ -59,6 +57,9 @@ var strap := 0.0
 var straps := 3
 
 var _boss: JanusBoss
+var _gantry: JanusGantry
+## 左、右哪一隻現在在他前面（0～1，轉向時慢慢換）。
+var _near: Array[float] = [0.0, 1.0]
 var _slack: Array[float] = [0.0, 0.0]
 var _swapped := false
 var _time := 0.0
@@ -79,8 +80,8 @@ var _folding := false
 
 func setup(boss: JanusBoss) -> void:
 	_boss = boss
+	_gantry = boss.gantry
 	name = "Closing"
-	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	for i in 2:
 		var health := HealthComponent.new()
 		add_child(health)
@@ -105,12 +106,12 @@ func setup(boss: JanusBoss) -> void:
 	add_child(_prompt)
 
 
-## 樑往兩邊伸、夾臂垂下來，先往裡收一點。at_once＝直接變成伸好的樣子。
-func unfold(at_once := false) -> void:
+## 樑往兩邊伸、夾臂從上面放下來。已經伸著就不再來一次；收到一半就從那裡再伸出去。
+func unfold() -> void:
+	if unfolded and not _folding:
+		return
 	unfolded = true
 	_folding = false
-	_time = RAIL_TIME if at_once else 0.0
-	closed = [0.0, 0.0]
 
 
 func _physics_process(delta: float) -> void:
@@ -121,7 +122,8 @@ func _physics_process(delta: float) -> void:
 		for i in 2:
 			closed[i] = move_toward(closed[i], 0.0, delta * SPRING_SPEED)
 		unfolded = _time > 0.0
-		queue_redraw()
+		_pose_arms(delta)
+		_gantry.refresh()
 		return
 	_time += delta
 	var held := gripping and _time > RAIL_TIME
@@ -133,7 +135,7 @@ func _physics_process(delta: float) -> void:
 			continue
 		var grip := GRIP_FRONT if (i == 1) == (_boss.facing > 0) else GRIP_BACK
 		closed[i] = move_toward(closed[i], grip if held and _drop >= GRIP_DROP else 0.0 if held or not _let_go else SHUT_WINDUP, delta * GRIP_SPEED * (1.6 if _let_go else 1.0))
-	queue_redraw()
+	_pose_arms(delta)
 
 
 ## 地上亮起接下來會被打到的範圍：掃描臂掃得到的那一段；掃描臂壞了就是兩隻夾臂中間。
@@ -175,7 +177,6 @@ func stop() -> void:
 	_strike.disarm()
 	for hose in _hoses:
 		hose.set_deferred(&"monitorable", false)
-	queue_redraw()
 
 
 ## 她站在哪一邊的夾臂底下：-1 左、1 右、0 都不是。
@@ -232,9 +233,7 @@ func tick(delta: float) -> void:
 		Sfx.play(&"gate_clamp_shut")
 		Feel.shake_strength(4.0, 0.25)
 	_scan(delta)
-	for i in 2:
-		_hoses[i].position = _clamp_at(i) + Vector2(0.0, -10.0)
-	queue_redraw()
+	_pose_arms(delta)
 
 
 ## 機器換另一邊夾：換邊的那一下，新的那隻先頓一下、噴氣，人才知道要往哪裡跑。
@@ -246,12 +245,27 @@ func _swap_arm() -> void:
 	Sfx.play(&"steam_burst", -8.0)
 
 
-## 夾臂的外緣中點（本地座標）。
+## 滑座的中心（本地座標）：她頂的就是這裡。
 func _clamp_at(index: int) -> Vector2:
-	var side := 1 if index == 1 else -1
-	var strain := sin(_time * 47.0) * 0.7 if index == pushing and _rebound <= 0.0 else 0.0
-	var tucked := 34.0 * (1.0 - minf(1.0, _time / RAIL_TIME))
-	return Vector2(side * (SIDE_AT + 6.0 - TRAVEL * closed[index] - tucked) + strain, CLAMP_Y + _drop)
+	var arm := _gantry.arms.side(_side_of(index))
+	return Vector2(_gantry.facing * _side_of(index) * arm.x, arm.y)
+
+
+## 左（0）、右（1）那一隻在機器上是後面（-1）還是前面（1）。
+func _side_of(index: int) -> int:
+	return (1 if index == 1 else -1) * _gantry.facing
+
+
+## 把兩邊收了多少換成夾臂的姿勢；油管跟著走。
+func _pose_arms(delta: float) -> void:
+	var out := smoothstep(0.0, 1.0, _time / RAIL_TIME) if unfolded else 0.0
+	for i in 2:
+		var side := _side_of(i)
+		_near[i] = move_toward(_near[i], 1.0 if side > 0 else 0.0, delta / TURN_TIME)
+		var strain := sin(_time * 47.0) * 0.025 if active and i == pushing and _rebound <= 0.0 else 0.0
+		_gantry.arms.pose(side, out, CLAMP_Y + _drop, closed[i] + strain, _near[i])
+		_gantry.arms.side(side).cut = _hose_cut[i]
+		_hoses[i].position = _clamp_at(i) + Vector2(-side * _gantry.facing, 1.0) * _gantry.arms.hose_point(side)
 
 
 func _cut_hose(index: int) -> void:
@@ -292,28 +306,3 @@ func _scan(delta: float) -> void:
 		_strike.arm(1, box.size, box.get_center())
 		Sfx.play(&"gate_scan")
 	_boss.show_beam(extent, 1.0, false)
-
-
-func _draw() -> void:
-	if not active and not unfolded:
-		return
-	var texture := RigLibrary.optional_texture(JanusGantry.ART % "clamp")
-	var gantry := RigLibrary.optional_texture(JanusGantry.ART % "gantry")
-	var out := minf(1.0, _time / RAIL_TIME)
-	for i in 2:
-		var mirrored := Vector2(1.0 if i == 0 else -1.0, 1.0)
-		if gantry != null:
-			var rail := RAIL_PART.size * JanusGantry.DENSITY
-			draw_set_transform(Vector2.ZERO, 0.0, Vector2(-mirrored.x, 1.0))
-			draw_texture_rect_region(gantry, Rect2(Vector2(JanusGantry.HALF - 2.0 - rail.x * (1.0 - out), -JanusGantry.TOP), rail), RAIL_PART)
-			var hanger := HANGER_PART.size.x * JanusGantry.DENSITY
-			draw_set_transform(Vector2(_clamp_at(i).x, 0.0), 0.0, mirrored)
-			var top := rail.y - JanusGantry.TOP - 1.0  # 從橫梁底下一路接到夾臂，中間不留空
-			draw_texture_rect_region(gantry, Rect2(-CLAMP_SIZE.x * 0.5, top, hanger, CLAMP_Y - top), HANGER_PART)
-		draw_set_transform(_clamp_at(i), 0.0, mirrored)
-		if texture != null:
-			var size := texture.get_size() * JanusGantry.DENSITY
-			draw_texture_rect(texture, Rect2(-size * 0.5, size), false)
-		else:
-			draw_rect(Rect2(-CLAMP_SIZE * 0.5, CLAMP_SIZE), JanusGantry.STEEL)
-	draw_set_transform(Vector2.ZERO)
