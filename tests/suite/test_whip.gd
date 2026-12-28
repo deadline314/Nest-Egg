@@ -21,6 +21,7 @@ func run() -> void:
 		await _test_moving(face)
 		await _test_guard(face)
 		await _test_catch(face)
+	AimInput.using_gamepad = false
 	var dump := OS.get_environment("NEST_EGG_WHIP_DUMP")
 	if dump != "":
 		FileAccess.open(dump, FileAccess.WRITE).store_string(JSON.stringify(_frames))
@@ -110,6 +111,7 @@ func _test_combo(face: int) -> void:
 	var rested := _player._visual.melee_held().whip().tip()
 	await physics_frames(20)
 	check(_player._visual.melee_held().whip().tip().distance_to(rested) < 1.5, "鞭子收招後靜得下來%s（20 格走了 %.2f）" % [side, _player._visual.melee_held().whip().tip().distance_to(rested)])
+	await end_level(level)
 
 
 ## 連到第 step 下就停手：鞭子落地之後不能在地上左右跳。
@@ -129,6 +131,7 @@ func _test_let_go(face: int, step: int) -> void:
 		last.tip = tip
 		return false)
 	check(last.step <= LET_GO_STEP and last.flicker == 0, "鞭子停在第 %d 下 %d 落地不會跳來跳去（一格最多 %.1f，來回 %d 次）" % [step, face, last.step, last.flicker])
+	await end_level(level)
 
 
 func _test_moving(face: int) -> void:
@@ -147,6 +150,7 @@ func _test_moving(face: int) -> void:
 		return false)
 	check(air.high > 0.0 and air.low > 10.0, "鞭子跳起來 %d 會垂到腳底下，不會平躺在半空中（低 %.1f）" % [face, air.low])
 	Input.action_release(&"jump")
+	await end_level(level)
 
 
 func _test_guard(face: int) -> void:
@@ -154,6 +158,7 @@ func _test_guard(face: int) -> void:
 	PadInput.press(&"block")
 	await _watch("格擋 %d" % face, 60)
 	PadInput.release(&"block")
+	await end_level(level)
 
 
 func _test_catch(face: int) -> void:
@@ -178,6 +183,7 @@ func _test_catch(face: int) -> void:
 	await _watch("拉人 %d" % face, 60, follow)
 	check(loose.gap <= 1.5, "鞭子捲住的那一點一直貼著他 %d（最多離 %.1f）" % [face, loose.gap])
 	check(is_instance_valid(foe), "被拉的人還在 %d" % face)
+	await end_level(level)
 
 
 func _weapon(id: String) -> WeaponData:
