@@ -49,12 +49,12 @@ def _stand(actor: str) -> list[dict]:
 
 def wet_trousers() -> tuple[dict, ...]:
     """凜還沒開口，鏡頭先靠近他的小腿：褲管濕了，靴子旁邊一灘水。看清楚了才回到兩個人（ST-97）。
-    近的那段沒有人說話，鏡頭一直慢慢往前，不停下來。"""
+    拉近到拉回來一共一秒半：看得到褲管在滴水就回來。"""
     from build_ch1_story import cam   # 晚點才引入，和 Stage.frame 一樣
     x, y, zoom = SHIN
-    return (dict(do="wait", time=.7), dict(do="camera", pos=[x, y], zoom=zoom, time=1.3, wait=True),
-            dict(do="sfx", id="door_drip", volume=-6), dict(do="camera", pos=[x + 1, y], zoom=zoom + .15, time=1.7, wait=True),
-            cam(**SHOT, t=.8, wait_for=True, feet=FLOOR))
+    return (dict(do="wait", time=.7), dict(do="camera", pos=[x, y], zoom=zoom, time=.5, wait=True),
+            dict(do="sfx", id="door_drip", volume=-6), dict(do="camera", pos=[x + 1, y], zoom=zoom + .08, time=.55, wait=True),
+            cam(**SHOT, t=.5, wait_for=True, feet=FLOOR))
 
 
 def no_answer() -> tuple[dict, ...]:
