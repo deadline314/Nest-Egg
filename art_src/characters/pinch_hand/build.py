@@ -26,7 +26,7 @@ PIN = (285.0, 112.0)     # 拇指腹壓住紙的那一點；紙的邊緣推到�
 NEAR_WRIST = (170.0, 276.0)      # 看到手背的那張：手腕在圖上哪裡
 NEAR_SCALE = 0.0094      # 骨架單位／大圖的像素：和平常的手一樣大
 NEAR_PIN = (695.0, 195.0)      # 食指和中指壓住紙的地方
-STUB = 45      # 收帳人那一輪的手，手腕往袖口裡多留多少
+STUB = 105      # 收帳人那一輪的手，手腕往袖口裡多留多少
 # 角色：哪隻手、後面和前面的圖、縮多少（骨架單位／大圖的像素）、膚色照哪張手、手腕在圖上哪裡、捏點
 WHO = {
     "rin": ("hand_back", ("pinch", "pinch_thumb"), 0.0135, "hand_left", (72.0, 128.0), PIN),
@@ -54,12 +54,12 @@ def pressed(thumb: Image.Image) -> Image.Image:
     return Image.fromarray(np.clip(np.round(out), 0, 255).astype("uint8"))
 
 
-def scaled(name: str, factor: float, ink: float, wrist=0.0, **how) -> Image.Image:
+def scaled(name: str, factor: float, ink: float, wrist=0.0, rim=True, **how) -> Image.Image:
     """大圖描線再縮小；ink 是縮小以後的線寬（像素）；wrist：手腕端在這裡補成圓的。"""
     source = Image.open(FINE / f"{name}.png")
     image = line.draw(pressed(source) if name == "pinch_thumb" else source, ink / factor, ink / factor * 0.5, **how)
     if wrist:
-        image = rounded(image, ink / factor, int(wrist))
+        image = rounded(image, ink / factor if rim else 0.0, int(wrist))
     small = line.shrink(image, (round(image.width * factor), round(image.height * factor)))
     if name != "pinch_thumb":
         return small
@@ -69,9 +69,9 @@ def scaled(name: str, factor: float, ink: float, wrist=0.0, **how) -> Image.Imag
     return Image.fromarray(p)
 
 
-def near_pair(factor: float, ink: float, gain: np.ndarray, wrist=0.0, left=0) -> list:
+def near_pair(factor: float, ink: float, gain: np.ndarray, wrist: float, rim=True, left=0) -> list:
     """看到手背的兩張（紙後面、紙前面），膚色乘上 gain，左邊切掉 left。前面那張從後面那張剪下來，像素一樣，疊起來看不到切口。"""
-    whole = tinted(scaled("near_pinch", factor, ink, wrist), gain)
+    whole = tinted(scaled("near_pinch", factor, ink, wrist, rim), gain)
     part = Image.open(FINE / "near_pinch_over.png").getchannel("A")
     part = part.filter(ImageFilter.MaxFilter(2 * round(ink / factor / 2) + 1)).resize(whole.size, Image.LANCZOS)      # 連外框線一起剪
     over = np.array(whole)
@@ -132,7 +132,7 @@ def build_round() -> None:
     for end, ink in (("", INK / TEXEL), ("_small", INK / TEXEL / SMALL)):
         for name in ("pinch", "pinch_thumb"):
             scaled(name, PINCH, ink).save(ROUND / f"{name}{end}.png")
-        for name, image in zip(("near_pinch", "near_pinch_over"), near_pair(size, ink, same, left=round((NEAR_WRIST[0] - STUB) * size))):
+        for name, image in zip(("near_pinch", "near_pinch_over"), near_pair(size, ink, same, NEAR_WRIST[0], False, left=round((NEAR_WRIST[0] - STUB) * size))):
             image.save(ROUND / f"{name}{end}.png")
     for name in ("list", "receipt"):
         paper(name).save(ROUND / f"{name}_held.png")
@@ -148,16 +148,16 @@ def build_open_hands() -> None:
 
 
 def rounded(image: Image.Image, ink: float, at: int) -> Image.Image:
-    """手腕端以 at 那一欄為圓心補成圓的、描上外框線（和老K平常那隻手一樣），收進鐵前臂的套口裡，轉手腕時不會露出一道直切口。"""
+    """手腕端以 at 那一欄為圓心補成圓的，轉手腕時不會露出一道直切口。ink 是外框線（收進老K鐵前臂的套口）；0＝不描，和前臂的皮膚接成一片。"""
     p = np.array(image)
     rows = np.nonzero(p[:, at, 3] > 128)[0]
     middle, half = (rows[0] + rows[-1]) / 2, (rows[-1] - rows[0]) / 2
     big = Image.new("RGBA", (image.width * 4, image.height * 4))
     box = lambda r: [v * 4 for v in (at - r, middle - r, at + r, middle + r)]
     draw = ImageDraw.Draw(big)
-    draw.ellipse(box(half), fill=(*line.INK, 255))
-    draw.ellipse(box(half - ink), fill=(*(int(v) for v in np.median(p[rows[0] + 20:rows[-1] - 20, at:at + 12, :3], axis=(0, 1))), 255))
-    out = big.resize(image.size, Image.LANCZOS)
+    draw.ellipse(box(half), fill=(*line.INK, 255 if ink else 0))
+    draw.ellipse(box(half - (ink or 4.0)), fill=(*(int(v) for v in np.median(p[rows[0] + 20:rows[-1] - 20, at:at + 12, :3], axis=(0, 1))), 255))
+    out = big.convert("RGBa").resize(image.size, Image.BOX).convert("RGBA")
     p[:, :at, 3] = 0
     out.alpha_composite(Image.fromarray(p))
     return out

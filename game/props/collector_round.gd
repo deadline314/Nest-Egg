@@ -51,7 +51,7 @@ const READ := &"read_upright"
 ## 遠側的手看到手心：整隻手 → 紙 → 拇指。靠鏡頭的手看到手背（握法名稱加 _front）：拇指 → 紙 → 手指和手背。
 const FINGERS := {
 	&"pinch": {"wrist": Vector2(2.1, 44.8), "scale": 0.05, "over": "pinch_thumb", "tip": Vector2(95.5, 32.2), "pin": Vector2(83.5, 37.2)},
-	&"pinch_front": {"art": "near_pinch", "wrist": Vector2(8.5, 51.9), "scale": 0.05, "over": "near_pinch_over", "tip": Vector2(108.1, 37.6), "pin": Vector2(70.5, 36.7)},
+	&"pinch_front": {"art": "near_pinch", "wrist": Vector2(19.7, 51.9), "scale": 0.05, "over": "near_pinch_over", "tip": Vector2(119.4, 37.6), "pin": Vector2(81.8, 36.7)},
 	&"ledger_hand": {"wrist": Vector2(120, 238), "scale": 0.05, "over": "ledger_fingers"},
 }
 ## 圖上的膚色是利息的，別人的手乘上這個。
