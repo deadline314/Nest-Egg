@@ -664,6 +664,10 @@ func _check_reach(step: Dictionary, npc: NpcActor, time: float) -> void:
 		run = _run
 		side = npc.facing_now()
 		await _pause(time + 0.4)
+	for i in 2:   # 機器忙的時候一格畫面裡連跑好幾個物理格，手還沒跟上；等畫面更新過再量
+		if not is_inside_tree():
+			return
+		await get_tree().process_frame
 	if run != _run or hugged and side != npc.facing_now() or not is_inside_tree() or done or _aims.get(key) != step:
 		return
 	var at := Vector2(step["at"][0], step["at"][1])
