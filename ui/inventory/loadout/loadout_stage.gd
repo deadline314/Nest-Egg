@@ -28,12 +28,12 @@ const APART_BOX := Vector2(456, 128)
 const MAT_AT := Vector2(330, 210)
 const MAT_BOX := Vector2(398, 118)
 ## 第三層：選到的那一塊放在哪；武器一個像素幾個畫面單位（長的零件退遠一點，整塊放得進清單左邊）；身上放大幾倍。
-const CLOSE_AT := Vector2(246, 124)
+const CLOSE_AT := Vector2(218, 152)
 const CLOSE_WIDTH := 290.0
 const CLOSE_FAR := 0.3
 ## 身上的位置放在哪；各自的左右位置寫在資料的 close_x，左下的說明和右邊的清單才不會壓在她身上。
 const CLOSE_BODY_AT := Vector2(270, 148)
-const CLOSE_GUN := 0.5
+const CLOSE_GUN := 0.42
 const CLOSE_BODY := 1.85
 const RIM_BODY := 0.0035
 const DIMMED := Color(0.8, 0.79, 0.84)
@@ -173,7 +173,7 @@ func close_gun(slot: StringName, at_once := false) -> void:
 	gun.open(false, at_once)  # 靠近時整把合起來，換的零件才真的裝到槍上
 	var piece := gun.piece(slot)
 	var zoom := clampf(CLOSE_WIDTH / piece.size.x, CLOSE_FAR, CLOSE_GUN)
-	_go(Shot.CLOSE, View.new(gun.transform * piece.get_center(), CLOSE_AT, zoom / gun.scale.x), at_once)
+	_go(Shot.CLOSE, View.new(gun.transform * piece.get_center(), CLOSE_AT, zoom / gun.scale.x, -GUN_TILT), at_once)  # 槍擺平，零件沿著槍管走就是水平的
 
 
 func close_body(slot: StringName, at_once := false) -> void:
@@ -301,6 +301,3 @@ func _apply() -> void:
 	if _portrait.is_node_ready():
 		_portrait.frame(feet - _portrait.position, BODY_UNIT * _now.zoom, _now.angle)
 	_body_rim.set_shader_parameter(&"side", Vector2(-1.0, -0.25) * RIM_BODY * 360.0 * maxf(1.0, get_viewport_transform().get_scale().x if is_inside_tree() else 1.0))
-	var rim := gun.material as ShaderMaterial
-	rim.set_shader_parameter(&"side", Vector2(0.0, -3.0))
-	rim.set_shader_parameter(&"strength", clampf((_now.zoom - 2.5) / 3.0, 0.0, 0.85) if not _on_body and not on_mat else 0.0)

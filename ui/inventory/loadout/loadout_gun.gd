@@ -6,15 +6,22 @@ extends Node2D
 const DIR := "res://art/items/menu/%s.png"
 ## 零件自己的圖（檔名是零件 id），左上角對齊那個位置最左上的一點；沒有就畫槍身原本那一塊。
 const PART_DIR := "res://art/items/menu/parts/%s.png"
+## 槍自己的零件有單獨的圖時的檔名（外觀_位置），和零件拿掉以後露出來的接頭（外觀_位置_seat）。
+const OWN := "%s_%s"
+const SEAT := "%s_%s_seat"
 const RIM := preload("res://ui/inventory/loadout/loadout_rim.gdshader")
 ## 一塊滑出去多久、下一塊晚多久。
 const SLIDE := 0.2
+## 拆下來再裝上去幾秒；大圖看得清楚，比手上的慢一點。
+const SWAP_TIME := 0.9
 const STAGGER := 0.05
 const BODY := &""
-const UNLIT := 0.62
+## 裝到底時槍身跟著頓一下：大圖像素、多快停下來。
+const KICK := 5.0
+const KICK_SETTLE := 14.0
 const LAMP := Color(0.98, 0.93, 0.85)
 ## 拆下來的零件最多離開多遠（大圖像素）：長的零件才不會飛過旁邊的清單。
-const FAR := 150.0
+const FAR := 170.0
 ## 已經拆開的時候只要再離開幾成：上面還有名字。
 const OPEN_REACH := 0.35
 const CUTS := "res://data/ui/weapon_cuts.json"
@@ -24,12 +31,8 @@ const TONGUE_RAIL := 230.0
 ## 攤在墊布上時每一塊歪幾度（照接縫的順序輪）。
 const TURNS: Array[float] = [2.4, -1.3, 1.7, -5.0]
 
-## 選到的位置；空的＝全部一樣亮。
-var focus: StringName = &""
 ## 攤在櫃台的墊布上（NE-614）：每一塊有自己的影子，拆開時各歪一點點。
 var laid := false
-## 沒選到的部分多亮。
-var unlit := UNLIT
 
 var _texture: Texture2D
 var _look := ""
@@ -43,7 +46,7 @@ var _open := 0.0
 var _open_to := 0.0
 var _pried := 0.0  # 重鑄時刀身和護手分開多少
 var _notches := 0
-var _bright: Dictionary[StringName, float] = {}
+var _kick := Vector2.ZERO
 ## 正在畫影子時的顏色。
 var _ink := Color.TRANSPARENT
 static var _cuts_of: Dictionary = {}
@@ -53,8 +56,6 @@ func _init() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	var rim := ShaderMaterial.new()
 	rim.shader = RIM
-	rim.set_shader_parameter(&"lit", UiStyle.color(&"glow_a"))
-	rim.set_shader_parameter(&"shaded", UiStyle.color(&"glow_c"))
 	material = rim
 
 
@@ -84,6 +85,9 @@ func show_weapon(weapon: WeaponData, seams: Dictionary) -> bool:
 	_parts.clear()
 	_open = 0.0
 	_cut()
+	for slot in _cells:
+		_load_art(OWN % [look, slot])
+		_load_art(SEAT % [look, slot])
 	return true
 
 
@@ -140,13 +144,18 @@ func slots() -> Array[StringName]:
 func fit(slot: StringName, id: StringName, animate := false) -> void:
 	if not _parts.has(slot):
 		_parts[slot] = PartSwap.new(slot, id)
+		_parts[slot].time = SWAP_TIME
 	_parts[slot].to(id)
 	if not animate or Settings.get_reduce_ui_motion():
 		_parts[slot].finish()
 	if id != &"" and not _art.has(id):
-		var path := PART_DIR % id
-		_art[id] = load(path) if ResourceLoader.exists(path) else null
+		_load_art(id)
 	queue_redraw()
+
+
+func _load_art(id: StringName) -> void:
+	var path := PART_DIR % id
+	_art[id] = load(path) if ResourceLoader.exists(path) else null
 
 
 func is_swapping() -> bool:
@@ -182,12 +191,13 @@ func _process(delta: float) -> void:
 	var moving := not is_equal_approx(_open, goal)
 	_open = move_toward(_open, goal, delta)
 	for slot in _parts:
-		moving = _parts[slot].tick(delta) != PartSwap.Beat.NONE or _parts[slot].is_moving() or moving
-	for slot: StringName in _cells:
-		var to := 1.0 if focus == &"" or slot == focus else unlit
-		if not is_equal_approx(_bright.get(slot, 1.0), to):
-			_bright[slot] = move_toward(_bright.get(slot, 1.0), to, delta * 5.0)
-			moving = true
+		var beat := _parts[slot].tick(delta)
+		if beat == PartSwap.Beat.SEATED:
+			_kick = -RigLibrary.vec2(PartSwap.move_of(slot, _parts[slot].shown())["from"]) * KICK
+		moving = beat != PartSwap.Beat.NONE or _parts[slot].is_moving() or moving
+	if _kick != Vector2.ZERO:
+		_kick = Vector2.ZERO if _kick.length() < 0.2 else _kick * exp(-KICK_SETTLE * delta)
+		moving = true
 	if moving:
 		queue_redraw()
 
@@ -253,24 +263,42 @@ func _draw() -> void:
 				_draw_piece(slot, _parts[slot].shown() if _parts.has(slot) else &"", Vector2.ZERO, _seen(slot))
 		_ink = Color.TRANSPARENT
 		draw_set_transform(Vector2.ZERO)
+	draw_set_transform(_kick)
 	_draw_cells(BODY, Vector2.ZERO, 1.0)
 	for slot in _cells:
-		if slot == BODY:
-			continue
-		draw_set_transform_matrix(_place(slot))
+		var stub: Texture2D = _art.get(StringName(SEAT % [_look, slot]))
+		if stub != null and _apart(slot) > 0.0:
+			var seat := _vector(_seams[String(slot)]["seat"])
+			draw_texture(stub, seat, _tint(1.0))
+	for slot in _order():
+		draw_set_transform_matrix(_place(slot).translated(_kick))
 		_draw_piece(slot, _parts[slot].shown() if _parts.has(slot) else &"", Vector2.ZERO, _seen(slot))
 	draw_set_transform(Vector2.ZERO)
 
 
-## 這一塊這一格畫在哪裡：正在拆裝時跟著手勢離開、壓扁。影子用同一個位置，零件走了影子就跟著走。
+## 由後往前：管子穿過槍口的夾環，槍口最後畫。
+func _order() -> Array[StringName]:
+	var order := slots()
+	if order.has(&"muzzle"):
+		order.erase(&"muzzle")
+		order.append(&"muzzle")
+	return order
+
+
+## 這一塊離開槍身幾成（切面和接頭這時候才看得到）。
+func _apart(slot: StringName) -> float:
+	var swap: PartSwap = _parts.get(slot)
+	return maxf(minf(1.0, _open / _open_time() * 2.0), minf(1.0, swap.away() * 8.0) if swap != null and swap.is_moving() else 0.0)
+
+
+## 這一塊這一格畫在哪裡：正在拆裝時沿著自己的軸線離開。影子用同一個位置，零件走了影子就跟著走。
 func _place(slot: StringName) -> Transform2D:
 	var swap: PartSwap = _parts.get(slot)
 	if swap == null or not swap.is_moving():
 		return _lay(slot)
 	var whole := piece(slot)
 	var away := swap.offset(whole.size).limit_length(FAR) * lerpf(1.0, OPEN_REACH, _open / _open_time())
-	var squash := Transform2D(0.0, Vector2(1.0, swap.squash()), 0.0, Vector2(0.0, whole.get_center().y * (1.0 - swap.squash())))
-	return squash * _lay(slot).translated(away)
+	return _lay(slot).translated(away)
 
 
 func _seen(slot: StringName) -> float:
@@ -286,28 +314,38 @@ func piece(slot: StringName) -> Rect2:
 
 
 func _draw_piece(slot: StringName, id: StringName, at: Vector2, alpha: float) -> void:
-	var art: Texture2D = _art.get(id)
+	var art: Texture2D = _art.get(id if id != &"" else StringName(OWN % [_look, slot]))
 	if art != null:
-		draw_texture(art, _corners[slot] + at, _tint(slot, alpha))
+		draw_texture(art, _corners[slot] + at, _tint(alpha))  # 自己的圖有自己的輪廓，切面線的高度是照原本那一塊算的，不能畫上去
 	else:
 		_draw_cells(slot, at, alpha)
 
 
 func _draw_cells(slot: StringName, at: Vector2, alpha: float) -> void:
-	var apart := minf(1.0, _open / _open_time() * 2.0) if laid else 0.0
+	var apart := _apart(slot)
 	if apart > 0.0:
 		for cut: Array in _cuts:
-			if cut[8] and cut[6] == String(slot):
-				_draw_tongue(cut, at, _tint(slot, alpha * apart))
+			if cut[8] and cut[6] == String(slot) and _art.get(StringName(SEAT % [_look, slot])) == null and _art.get(StringName(SEAT % [_look, cut[7]])) == null:
+				_draw_tongue(cut, at, _tint(alpha * apart))
 	for cell: Rect2 in _cells[slot]:
-		draw_texture_rect_region(_texture, Rect2(cell.position + at, cell.size), cell, _tint(slot, alpha))
-	if apart > 0.0 and _ink.a == 0.0:
-		for cut: Array in _cuts:
-			if cut[6] == String(slot) or cut[7] == String(slot):
-				_draw_edge(cut, 1.0 if cut[6] == String(slot) else -1.0, at, _tint(slot, alpha * apart))
+		draw_texture_rect_region(_texture, Rect2(cell.position + at, cell.size), cell, _tint(alpha))
+	_draw_edges(slot, at, alpha)
 	var notch: Array = _seams.get(String(slot), {}).get("notch", [])
 	if notch.size() == 5 and _ink.a == 0.0:
-		_draw_notches(notch, at, _bright.get(slot, 1.0), alpha)
+		_draw_notches(notch, at, alpha)
+
+
+## 這一塊的切面；槍身的切面跟著從那裡離開的零件一起出現。
+func _draw_edges(slot: StringName, at: Vector2, alpha: float) -> void:
+	if _ink.a > 0.0:
+		return
+	for cut: Array in _cuts:
+		var mine: bool = cut[6] == String(slot)
+		if not mine and cut[7] != String(slot):
+			continue
+		var apart := maxf(_apart(StringName(cut[6])), _apart(StringName(cut[7])))
+		if apart > 0.0:
+			_draw_edge(cut, 1.0 if mine else -1.0, at, _tint(alpha * apart))
 
 
 ## 切面收一道暗邊、裡面一線磨亮的金屬，才不像被剪斷。out 是從這一塊往外的方向（1 或 -1 乘上資料裡的方向）。
@@ -372,22 +410,21 @@ static func _all_cuts() -> Dictionary:
 	return _cuts_of
 
 
-## 畫影子時整塊是影子的顏色；平常照選到沒有調明暗，攤在檯燈下偏暖。
-func _tint(slot: StringName, alpha: float) -> Color:
+## 畫影子時整塊是影子的顏色；攤在檯燈下偏暖。
+func _tint(alpha: float) -> Color:
 	if _ink.a > 0.0:
 		return Color(_ink, _ink.a * alpha)
-	var light: float = _bright.get(slot, 1.0)
-	return Color(light, light, light, alpha) * (LAMP if laid else Color.WHITE)
+	return Color(1.0, 1.0, 1.0, alpha) * (LAMP if laid else Color.WHITE)
 
 
 ## 刻痕：[第一道 x, 上緣 y, 高, 寬, 間隔]；一道暗槽，右邊留一點反光，微微斜。
-func _draw_notches(notch: Array, at: Vector2, light: float, alpha: float) -> void:
+func _draw_notches(notch: Array, at: Vector2, alpha: float) -> void:
 	for i in _notches:
 		var top := at + Vector2(notch[0] + i * notch[4], notch[1])
 		var down := Vector2(-notch[3] * 0.8, notch[2])
 		var wide := Vector2(notch[3], 0.0)
 		draw_colored_polygon(PackedVector2Array([top, top + wide, top + wide * 0.85 + down, top + wide * 0.15 + down]), Color(0.02, 0.02, 0.025, 0.92 * alpha))
-		draw_colored_polygon(PackedVector2Array([top + wide, top + wide * 1.5, top + wide * 1.2 + down, top + wide * 0.85 + down]), Color(0.62 * light, 0.6 * light, 0.62 * light, 0.75 * alpha))
+		draw_colored_polygon(PackedVector2Array([top + wide, top + wide * 1.5, top + wide * 1.2 + down, top + wide * 0.85 + down]), Color(0.62, 0.6, 0.62, 0.75 * alpha))
 
 
 static func _vector(raw: Array) -> Vector2:

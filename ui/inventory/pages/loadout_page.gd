@@ -25,8 +25,6 @@ const DETAIL_WIDTH := 330.0
 ## 武器的說明在左上角，不能碰到中間的武器。
 const NOTE_WIDTH := 164.0
 const LINE_GAP := 9.0
-## 靠近看時槍的其他部分壓暗，換的那一塊和上面的字才清楚。
-const CLOSE_UNLIT := 0.34
 ## 端點在手臂上的線，以及它們淡掉要多久。
 const ON_ARMS: Array[StringName] = [GUN, &"left_arm", &"right_hand"]
 const ARM_LINE_FADE := 0.18
@@ -186,19 +184,16 @@ func _build() -> void:
 	_close.add_child(_mark)
 
 
-## 第三層左下與右側壓暗，字才讀得清楚；沒有邊的漸層。
-static func _side_shade() -> GradientTexture2D:
-	var gradient := Gradient.new()
-	gradient.offsets = PackedFloat32Array([0.0, 0.62, 1.0])
-	gradient.colors = PackedColorArray([Color(0.01, 0.01, 0.02, 0.0), Color(0.01, 0.01, 0.02, 0.1), Color(0.01, 0.01, 0.02, 0.92)])
-	var texture := GradientTexture2D.new()
-	texture.gradient = gradient
-	texture.width = 128
-	texture.height = 72
-	texture.fill = GradientTexture2D.FILL_RADIAL
-	texture.fill_from = Vector2(0.42, 0.34)
-	texture.fill_to = Vector2(1.0, 0.95)
-	return texture
+## 第三層左下與右側壓暗，字才讀得清楚；沒有邊，槍的中段不變暗。
+static func _side_shade() -> ImageTexture:
+	var image := Image.create_empty(128, 72, false, Image.FORMAT_RGBA8)
+	for y in image.get_height():
+		for x in image.get_width():
+			var at := Vector2(x, y) / Vector2(image.get_size() - Vector2i.ONE)
+			var list := smoothstep(0.62, 0.86, at.x) * 0.84
+			var words := smoothstep(0.46, 0.16, at.x) * smoothstep(0.52, 0.78, at.y) * 0.84
+			image.set_pixel(x, y, Color(0.01, 0.01, 0.02, maxf(list, words)))
+	return ImageTexture.create_from_image(image)
 
 
 func _add_spot(id: StringName, right: bool, y: float) -> void:
@@ -544,16 +539,11 @@ func _enter(to: Layer, at_once := false) -> void:
 	match layer:
 		Layer.CARRIED:
 			_slot = &""
-			_stage.gun.focus = &""
 			_stage.whole(at_once)
 			_stage.look_at_body(_spot if _spots.has(_spot) and _spot != GUN else &"")
 		Layer.APART:
-			_stage.gun.focus = _slot
-			_stage.gun.unlit = LoadoutGun.UNLIT
 			_stage.apart(at_once)
 		Layer.CLOSE:
-			_stage.gun.focus = _slot if _stage.gun.slots().has(_slot) else &""
-			_stage.gun.unlit = CLOSE_UNLIT
 			if _close_body:
 				_stage.close_body(_slot, at_once)
 			else:
@@ -790,7 +780,6 @@ func _pick_slot(slot: StringName) -> void:
 	if slot == _slot or layer != Layer.APART:
 		return
 	_slot = slot
-	_stage.gun.focus = slot
 	UiCue.fire(&"ui_cursor", self)
 	for each in _slots:
 		_slots[each].select(each == slot)
