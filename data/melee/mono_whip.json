@@ -712,7 +712,7 @@
    "recovery": 0.5,
    "cancel_after": 0.5,
    "damage": 3,
-   "range": 80,
+   "range": 90,
    "advance": 0,
    "move_scale": 0.5,
    "stagger": 2,

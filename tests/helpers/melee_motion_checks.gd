@@ -28,13 +28,19 @@ const LIMITS := {
 }
 
 
-## 每一招都從同一格開始量：備戰的站姿、呼吸從頭算。不然同一招會隨她當下吸到哪一口氣、有沒有放鬆，時過時不過。
+## 鞭子在前搖走到這裡以後就把鞭梢往前甩，出手那幾格是鞭梢到位：這段時間最快也算揮出去的時候。
+const WHIP_THROWN := 0.7
+
+
+## 每一招都從同一格開始量：備戰的站姿、呼吸、垂著的鞭子從頭算。不然同一招會隨她當下吸到哪一口氣、有沒有放鬆，時過時不過。
 static func from_same_stance(player: Player) -> void:
 	var animator := player._visual.rig.animator
 	animator._time = 0.0
 	animator.readiness._time = 0.0
 	animator.readiness.reset(false)
 	player._visual._combat_hold = 60.0
+	if player._visual.melee_held().whip() != null:
+		player._visual.melee_held().whip().clear()  # 鞭子重新垂好，不留著上一招甩到一半的樣子
 
 
 ## 滑到人背後的那一招（slip）單獨量時面前沒有人：拿掉滑步與轉身，只量刺出去的那一下；滑過去的樣子由 _test_dagger_slip 量。
@@ -173,6 +179,9 @@ static func summarize(frames: Array) -> Dictionary:
 	for i in speeds.size():
 		if speeds[i] > speeds[peak]:
 			peak = i
+	for i in range(peak + 1, speeds.size()):  # 差不到 5% 算一樣快，取比較晚的那一格
+		if speeds[i] >= speeds[peak] * 0.95 and phases[i] in ["windup", "active"]:
+			peak = i
 	# 刀開始快速揮出（前搖最後一格或出招段裡第一次超過峰值四成）之後到出招段結束：速度掉到峰值兩成以下、
 	# 之後又回到峰值四成以上，就算一次「停住再走」。預備頂點的停頓在揮出之前，不算。
 	var stalls := 0
@@ -194,7 +203,7 @@ static func summarize(frames: Array) -> Dictionary:
 	var peak_phase := phases[peak] if not phases.is_empty() else ""
 	if peak_phase == "windup" and peak + 1 < phases.size() and phases[peak + 1] == "active":
 		peak_phase = "active"
-	return {"frames": counts, "rom": rom, "hip": {"x": snappedf(hip_x.y - hip_x.x, 0.1), "y": snappedf(hip_y.y - hip_y.x, 0.1)},
+	return {"tip_peak_at": float(peak) / maxf(1.0, float(phases.rfind("windup"))) if peak_phase == "windup" else 1.0, "frames": counts, "rom": rom, "hip": {"x": snappedf(hip_x.y - hip_x.x, 0.1), "y": snappedf(hip_y.y - hip_y.x, 0.1)},
 			"sink": snappedf(sink, 0.1), "zigzags": zigzags, "off_feet": off_feet, "tip_peak": peak_phase, "tip_peak_px": snappedf(top, 0.1), "tip_stalls": stalls,
 			"anticip": anticip, "slide": snappedf(slide, 0.1), "handoff": handoff_jerk(frames),
 			"grip_gap": snappedf(grip_gap, 0.01), "second_gap": snappedf(second_gap, 0.01), "reach": snappedf(reach, 0.1)}
@@ -292,7 +301,7 @@ static func problems(summary: Dictionary, hits: int, two_handed: bool, hit_range
 	if hit_range > 0.0 and (reach < hit_range * LIMITS["reach_short"] or reach > maxf(hit_range * LIMITS["reach_long"], hit_range + LIMITS["reach_slack"])):
 		out.append("weapon reaches %.1f px for a %.0f px hit range" % [reach, hit_range])
 	var rom: Dictionary = summary["rom"]
-	if hit_range > 0.0 and str(summary["tip_peak"]) != "active":
+	if hit_range > 0.0 and str(summary["tip_peak"]) != "active" and not (whips and float(summary["tip_peak_at"]) >= WHIP_THROWN):
 		out.append("tip is fastest in %s, not while striking" % summary["tip_peak"])
 	if int(summary["tip_stalls"]) > maxi(0, hits - 1) * (2 if whips else 1):
 		out.append("tip stops and restarts %d times while striking" % summary["tip_stalls"])

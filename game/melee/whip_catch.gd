@@ -230,6 +230,8 @@ func _tick_wrap() -> void:
 		if _tug_tick >= 0 and Engine.get_physics_frames() > _tug_tick:
 			_tug()
 		_stop_near()
+		if melee.attack.get("yank", false) and _tug_tick < 0 and _host._visual.melee_held().whip().falls_short(snag_point()):
+			_release()  # 武器扯掉、腳扯倒之後手還在往後收：繩子不會變長，從他身上滑開
 
 
 func snag(enemy: Enemy, pull: float) -> void:
