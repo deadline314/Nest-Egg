@@ -4,7 +4,7 @@ extends PartShowScenario
 ## 用法：godot --path . res://tools/screenshot.tscn -- --out=<資料夾> --scenario=part_swap [--view=6] [--only=stock]（只拍一個位置：換上、換另一個、換到一半開槍）
 
 const EACH := 0.95
-const EACH_ALONE := 2.0
+const EACH_ALONE := 2.7
 
 var _view := 6.0
 var _only := &""
@@ -43,6 +43,11 @@ func run() -> void:
 		await wait(EACH if _only == &"" else EACH_ALONE)
 	if _only != &"":
 		await _fire_midway(_only, PartCatalog.for_slot(&"spread", _only)[0].id)
+		await _mark("reload")
+		_note.text = "裝子彈"
+		player.loadout.set_ammo(player.loadout.active_slot, 0, 24)
+		player.loadout.start_reload()
+		await wait(3.0)
 		await _finish_reel()
 		return
 	await _mark("quick")

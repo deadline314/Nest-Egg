@@ -174,6 +174,11 @@ var gun_tucked := false
 var gun_tuck := Vector3.ZERO
 ## 槍放低讓後手搆得到槍托幾成（0～1），放在 gun_tuck。跟著動作走，歸零那一格槍就回到瞄準的位置。
 var gun_lower := 0.0
+## 後手張開（換零件時正要去拿、剛放開），以及後手畫在槍的前面（握著拆下來的零件）。
+var back_hand_open := false
+var back_hand_over := false
+## 後手離開護木幾成（0～1）：0 是托著護木，1 是手上拿著別的東西。
+var back_hand_away := 0.0
 
 ## 有東西從面前衝過去：x 是迎面吹來的風（像素／秒，頭髮和衣襬往後飄），y 是縮肩、往後靠多少（0～1）。
 var buffeted := Vector2.ZERO

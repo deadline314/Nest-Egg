@@ -1222,6 +1222,7 @@ func _physics_process(delta: float) -> void:
 	if player.is_reloading() or Input.is_action_pressed(&"shoot"):
 		_check_left = 0.0
 	var shell_hand := Vector2.ZERO
+	var away := 0.0
 	var raising := player.gun_raise()
 	if _weapon_mechanism != null and _weapon_mechanism.is_refitting():
 		if player.is_reloading() or player.charged.progress() > 0.0:
@@ -1234,15 +1235,19 @@ func _physics_process(delta: float) -> void:
 		_input.gun_tuck = _weapon_mechanism.refit_gun()
 	else:
 		_input.gun_lower = 0.0
+	_input.back_hand_open = _weapon_mechanism != null and _weapon_mechanism.refit_hand_open()
+	_input.back_hand_over = _weapon_mechanism != null and _weapon_mechanism.refit_hand_over()
 	if player.is_reloading():
 		aim = aim.slerp(Vector2(player.facing * 0.6, 0.8), reload_dip())
 		if loads_shells():
 			aim = aim.rotated(-player.facing * SHELL_NUDGE * _weapon_mechanism.push_shell(player.loadout.shells_pushed(), player.loadout.shell_time(), progress))
 			shell_hand = _weapon_mechanism.shell_hand()
+			away = _weapon_mechanism.shell_away()
 	elif raising > 0.0:
 		aim = aim.slerp(Vector2(player.facing * 0.6, 0.8), raising * raising)
 		if loads_shells():
 			shell_hand = _weapon_mechanism.shell_hand() * raising
+			away = _weapon_mechanism.shell_away() * raising
 	elif _check_left > 0.0:
 		_check_left = maxf(0.0, _check_left - delta)
 		progress = 1.0 - _check_left / CHECK_TIME
@@ -1259,6 +1264,7 @@ func _physics_process(delta: float) -> void:
 			charging = 0.0
 		aim = aim.rotated(player.facing * CHARGE_DIP * smoothstep(0.02, 0.2, progress) * (1.0 - smoothstep(0.82, 0.99, progress)))
 	_input.support_hand = _weapon_mechanism.support_hand(charging, progress, FirearmMechanism.SHELL_RACK if player.is_reloading() else FirearmMechanism.CHECK_RACK) + shell_hand if _weapon_mechanism != null else Vector2.ZERO
+	_input.back_hand_away = maxf(away, _weapon_mechanism.hand_away()) if _weapon_mechanism != null else 0.0
 	if _lamp_shows_ammo:
 		rig._weapon_glow.visible = player.loadout.mag_in(player.loadout.active_slot) > 0
 	_sync_aim_pose(aim)

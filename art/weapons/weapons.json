@@ -1,5 +1,5 @@
 {
-  "description": "武器外觀定義。單位為貼圖像素；可個別覆寫的 texture_scale 換算成世界像素。grip＝前手握把（武器旋轉中心）、foregrip＝後手扶握處、muzzle＝槍口（子彈生成點）。槍口朝右。",
+  "description": "武器外觀定義。單位為貼圖像素；可個別覆寫的 texture_scale 換算成世界像素。grip＝前手握把（武器旋轉中心）、foregrip＝後手扶握處、muzzle＝槍口（子彈生成點）、hold＝後手的握法（角色 grip_shapes 的名稱，沒寫就是握拳）。槍口朝右。",
   "texture_scale": 0.25,
   "weapons": {
     "rifle": {
@@ -53,6 +53,7 @@
         8
       ],
       "glow_when_loaded": true,
+      "hold": "cradle",
       "round": 4.5,
       "pump": {
         "file": "parts/shotgun_pump.png",

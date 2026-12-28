@@ -7,12 +7,23 @@ const WAIST := Vector2(6.0, 11.0)  # 零件收到哪裡：握把前面、下面�
 const IN_HAND := Vector2(0.3, 0.55)  # 離開多遠時零件從順著槍走變成拿在手裡走
 const TO_WAIST := Vector2(0.35, 1.0)  # 離開多遠時開始往腰側、到腰側
 const HAND_NEAREST := 8.0  # 手最多退到握把前面這裡：槍托在肩膀旁邊，手再往後，手肘會頂出背後、蓋在頭髮上
-const LOWER := 0.28  # 要放低的位置：拆之前花幾秒把槍放下，裝好後再花幾秒舉回來
-const REACH_FROM := 0.35  # 槍降到幾成時手才離開護木
+## 要放低的位置（槍托）：槍先放下，手張開伸過去、握住，零件才會動；裝到底以後手鬆開回護木，槍舉回來。都是秒數。
+const LOWER := 0.3
+const REACH := 0.24
+const GRIP := 0.14
+const REACH_FROM := 0.55  # 槍降到幾成時手才離開護木
+const CLOSED := 0.35  # GRIP 過了幾成手指已經合上
+const BEHIND := 0.72  # 離開多遠時零件和手在身體後面
+const JOLT := Vector2(1.8, 0.05)  # 推到底、拔出來時槍身頓一下：往前幾像素、槍口歪多少
+const BEHIND_BODY := -14  # 槍在第 7 層、後手在 -6：收到腰後時比手和身體都低
 const HAND_ON := 0.14  # 手花多少時間從護木到零件、再回護木
 
 var low := Vector3.ZERO  ## 換這個位置時槍放低到哪裡；零是不用放低
 var lowered := 0.0  ## 現在放低幾成
+var jolt := 0.0  ## 槍身正在頓：1 是剛推到底，負的是剛拔出來
+var _reach := 0.0  # 手從護木到零件走了幾成
+var _held := 0.0  # 握住零件幾成；滿了才拆得動
+var _waist := WAIST
 var _gun: Dictionary = {}
 var _want: Dictionary[StringName, StringName] = {}
 var _on: Dictionary[StringName, StringName] = {}
@@ -72,6 +83,9 @@ func finish() -> void:
 		return
 	_swap = null
 	lowered = 0.0
+	_reach = 0.0
+	_held = 0.0
+	jolt = 0.0
 	_raising = false
 	_on = _want.duplicate()
 	hide()
@@ -86,13 +100,12 @@ func tick(delta: float) -> PartSwap.Beat:
 	for slot in _want:
 		if slot != _swap.slot and _want[slot] != _on[slot]:
 			waiting += 1
-	if low != Vector3.ZERO and (_raising or lowered < 1.0):
-		lowered = move_toward(lowered, 0.0 if _raising else 1.0, delta * waiting / LOWER)
-		if _raising and lowered <= 0.0:
-			_raising = false
-			_go_on()
+	jolt = move_toward(jolt * exp(-9.0 * delta), 0.0, delta)
+	if low != Vector3.ZERO and not _take_hold(delta * waiting):
 		return PartSwap.Beat.NONE
 	var beat := _swap.tick(delta * waiting)
+	if beat != PartSwap.Beat.NONE:
+		jolt = 1.0 if beat == PartSwap.Beat.SEATED else 0.0
 	if beat == PartSwap.Beat.SEATED:
 		_on[_swap.slot] = _swap.shown()
 		if low != Vector3.ZERO:
@@ -100,6 +113,47 @@ func tick(delta: float) -> PartSwap.Beat:
 		else:
 			_go_on()
 	return beat
+
+
+## 槍放低、手過去握住：都好了才回傳 true。裝好後倒著來。
+func _take_hold(delta: float) -> bool:
+	if not _raising:
+		lowered = move_toward(lowered, 1.0, delta / LOWER)
+		if lowered >= REACH_FROM:
+			_reach = move_toward(_reach, 1.0, delta / REACH)
+		if _reach >= 1.0 and lowered >= 1.0:
+			_held = move_toward(_held, 1.0, delta / GRIP)
+		return _held >= 1.0
+	_held = move_toward(_held, 0.0, delta / GRIP)
+	if _held <= 0.0:
+		_reach = move_toward(_reach, 0.0, delta / REACH)
+		if _reach < 0.5:
+			lowered = move_toward(lowered, 0.0, delta / LOWER)
+	if lowered <= 0.0 and _reach <= 0.0:
+		_raising = false
+		_go_on()
+	return false
+
+
+## 手離開護木幾成（0～1）。
+func hand_away() -> float:
+	if _swap == null:
+		return 0.0
+	return smoothstep(0.0, 1.0, _reach) if low != Vector3.ZERO else smoothstep(0.0, HAND_ON, _swap.progress()) * (1.0 - smoothstep(1.0 - HAND_ON, 1.0, _swap.progress()))
+
+
+## 手張著：正要去拿，或剛放開。
+func hand_open() -> bool:
+	return _swap != null and low != Vector3.ZERO and _reach > 0.12 and _held < CLOSED
+
+
+## 後手要畫在零件前面：握著零件、還沒收到身體後面。
+func hand_over() -> bool:
+	return _swap != null and low != Vector3.ZERO and _held >= CLOSED and not _is_behind()
+
+
+func _is_behind() -> bool:
+	return low != Vector3.ZERO and _swap.away() > BEHIND
 
 
 ## 這個位置好了，換下一個；沒有了就是裝好的樣子。
@@ -115,9 +169,11 @@ func place(hand_at: Vector2) -> void:
 	if _swap == null:
 		return
 	_show()
-	var held := smoothstep(IN_HAND.x, IN_HAND.y, _swap.away())
+	var held := smoothstep(IN_HAND.x, IN_HAND.y, _swap.away()) if low == Vector3.ZERO else float(_held >= 1.0 and not _raising)
 	position += (hand_at - _home - _carried()) * held / _scale
 	show_behind_parent = held > 0.0
+	z_index = BEHIND_BODY if _is_behind() else 0
+	visible = not _is_behind()  # 收在腰後時整個看不到，長的零件才不會從腿前面露出一角
 	if _fresh:
 		_fresh = false
 		reset_physics_interpolation()  # 放到定位才重設，不從上一個零件的位置滑過來
@@ -127,7 +183,7 @@ func place(hand_at: Vector2) -> void:
 func hand(foregrip: Vector2) -> Vector2:
 	if _swap == null:
 		return Vector2.ZERO
-	var on := smoothstep(REACH_FROM, 1.0, lowered) if low != Vector3.ZERO else smoothstep(0.0, HAND_ON, _swap.progress()) * (1.0 - smoothstep(1.0 - HAND_ON, 1.0, _swap.progress()))
+	var on := hand_away()
 	var to := _home + _carried()
 	return (Vector2(to.x if low != Vector3.ZERO else maxf(to.x, HAND_NEAREST), to.y) - foregrip) * on
 
@@ -154,6 +210,7 @@ func _next() -> void:
 			_swap.time = float(hands.get("time", PartSwap.TIME))
 			var at: Array = hands.get("gun", [0, 0, 0])
 			low = Vector3(at[0], at[1], at[2])
+			_waist = RigLibrary.vec2(hands.get("waist", [WAIST.x, WAIST.y]))
 			_swap.to(_want[slot])
 			return
 		_on[slot] = _want[slot]
@@ -168,7 +225,7 @@ func _show() -> void:
 	var size := texture.get_size() if texture != null else Vector2.ZERO
 	position = (_home + _carried()) / _scale - size * 0.5 * Vector2(1.0, _swap.squash())
 	scale.y = _swap.squash()
-	modulate = Color(_body.self_modulate, _swap.alpha())
+	modulate = Color(_body.self_modulate, _swap.alpha() if low == Vector3.ZERO else 1.0)
 
 
 ## 換一張：手上這一塊，和少了這一塊的槍身。
@@ -194,5 +251,5 @@ func _carried() -> Vector2:
 	var away := _swap.away()
 	var size := texture.get_size() * _scale if texture != null else Vector2.ZERO
 	var down := (get_parent() as Node2D).global_transform.affine_inverse().basis_xform(Vector2.DOWN).normalized() if is_inside_tree() else Vector2.DOWN
-	var waist := down * WAIST.y + down.rotated(-PI * 0.5) * WAIST.x
+	var waist := down * _waist.y + down.rotated(-PI * 0.5) * _waist.x
 	return _swap.offset(size).lerp(waist - _home, smoothstep(TO_WAIST.x, TO_WAIST.y, away))

@@ -42,6 +42,7 @@ var _scale := 1.0
 var _progress := -1.0
 var _round: Sprite2D
 var _foregrip := Vector2.ZERO
+var _away := 0.0
 ## 能換零件的槍只有護木會動；其他槍是三塊零件（_parts）。
 var _pump: Sprite2D
 var _body: Sprite2D
@@ -225,7 +226,21 @@ func refit_low() -> float:
 
 
 func refit_gun() -> Vector3:
-	return _swap.low if is_refitting() else Vector3.ZERO
+	return _swap.low + Vector3(GunSwap.JOLT.x, 0.0, GunSwap.JOLT.y) * _swap.jolt if is_refitting() else Vector3.ZERO
+
+
+## 後手現在張著（正要去拿零件或剛放開）、後手要畫在零件前面。
+func refit_hand_open() -> bool:
+	return is_refitting() and _swap.hand_open()
+
+
+func refit_hand_over() -> bool:
+	return is_refitting() and _swap.hand_over()
+
+
+## 後手離開護木幾成（0～1）：換零件、換上重彈。
+func hand_away() -> float:
+	return maxf(_away, _swap.hand_away() if is_refitting() else 0.0)
 
 
 ## 開了一槍：簧和槍機動一下。
@@ -325,9 +340,11 @@ func update_reload(fraction: float) -> void:
 ## 換上重彈（NE-593）：後手把護木往後拉、退殼，從腰側拿一顆粗彈推進槍機，再抓回護木往前推上。fraction 是蓄到哪裡（0～1）。
 ## 一般換彈（reloading）在 rack 那一段拉一下護木，手不離開。回傳後手離開前握把多遠（沿著槍的方向）。
 func support_hand(fraction: float, reloading := 0.0, rack := CHECK_RACK) -> Vector2:
+	_away = 0.0
 	if not visible:
 		return Vector2.ZERO
 	var away := smoothstep(0.17, ROUND_FROM, fraction) * (1.0 - smoothstep(ROUND_TO, 0.88, fraction))
+	_away = away
 	var pulled := smoothstep(0.0, 0.14, fraction) * (1.0 - smoothstep(0.88, 0.98, fraction))
 	if _has_pump():
 		pulled = maxf(pulled, smoothstep(rack.x, rack.y, reloading) * (1.0 - smoothstep(rack.z, rack.w, reloading)))
@@ -350,6 +367,11 @@ func push_shell(pushed: float, each: float, progress: float) -> float:
 ## 手從護木到彈倉口的位移；換彈停下來之後停在最後的位置。
 func shell_hand() -> Vector2:
 	return (_port() + SHELL_LOW.lerp(SHELL_GATE, _shell_push()) - _foregrip) * _shell_away
+
+
+## 裝子彈時手離開護木幾成（0～1）。
+func shell_away() -> float:
+	return _shell_away
 
 
 ## 手裡那一發，和開槍拋出來的是同一種；shown 是正在換彈。

@@ -109,6 +109,8 @@ var _soft_body: SoftBody
 var _body_meshes: Array[RigBodyMesh] = []
 var _rest_at: Dictionary[StringName, Vector2] = {}  ## 骨頭 → 靜止時在骨架上的位置
 var _hand_grips: Array[Dictionary] = []
+var _hair_parts: Array[CanvasItem] = []
+var _hair_ahead := false  # 換槍托時馬尾畫在遠側袖子前面：手肘往後，袖子才不會蓋住頭髮
 ## 後手這一格有沒有握到近戰武器的桿子（動畫器算完手臂後寫入，下一格換成握拳的手）。
 var second_hand_on_weapon := false
 ## Optional head-only eye state. All textures are resolved once during setup; animation only swaps cached references.
@@ -371,7 +373,7 @@ func weapon_root() -> Node2D:
 ## 握點相對手腕（骨架單位）；沒有握持變體的角色保持原有 IK。
 func hand_grip_offset(hand: StringName) -> Vector2:
 	for entry in _hand_grips:
-		if entry["bone"] == hand and entry["closed"]:
+		if entry["bone"] == hand and (entry["closed"] or entry.get("dropping", false)):
 			return entry["offset"]
 	return Vector2.ZERO
 
@@ -1526,9 +1528,11 @@ func _build_parts(skin: Dictionary) -> void:
 				_hand_grips.append({"sprite": part, "bone": bone_name, "open_texture": texture, "open_pivot": pivot,
 					"grip_texture": LitTextures.load_texture(grip_path, Vector2i(RigLibrary.vec2(grip_def.get("size")))),
 					"grip_pivot": RigLibrary.vec2(grip_def.get("pivot")), "open_scale": (part as Sprite2D).scale,
-					"grip_scale": Vector2.ONE * float(grip_scale), "offset": offset, "shaft": shaft if shaft.is_finite() else Vector2.ZERO, "closed": false})
+					"grip_scale": Vector2.ONE * float(grip_scale), "offset": offset, "shaft": shaft if shaft.is_finite() else Vector2.ZERO, "closed": false, "over_gun": false})
 				_load_grip_shapes(_hand_grips[-1], entry.get("grip_shapes", {}), textures, base_dir)
 		(_skeleton if part is RigBodyMesh else target_bone).add_child(part)
+		if String(bone_name).begins_with("hair"):
+			_hair_parts.append(part)
 		if part is RigPartMesh and not part is HairStrand.Piece:
 			_limb_art[part as RigPartMesh] = str(entry.get("texture", ""))
 		if int(entry.get("armor_order", 0)) > 0:
@@ -2461,23 +2465,59 @@ func _update_eye_states(delta: float, input: RigInput) -> void:
 				_eye_glow.texture = _eye_closed_glow
 
 
+const HAIR_OVER_SLEEVE := 4  ## 馬尾從 -9 到遠側袖子（-6）的前面
+const HAND_OVER_GUN := 14  ## 後手握著拆下來的零件時往前幾層：從 -6 到槍（第 7 層）的前面
+
+
 func _update_hand_grips(input: RigInput) -> void:
+	if (input.gun_lower > 0.0) != _hair_ahead:
+		_hair_ahead = not _hair_ahead
+		for part in _hair_parts:
+			part.z_index += HAIR_OVER_SLEEVE if _hair_ahead else -HAIR_OVER_SLEEVE
 	for entry in _hand_grips:
 		var closed := not _weapon_def.is_empty() and not input.dead
 		if entry["bone"] == &"hand_front":
 			closed = closed or ((input.melee_grip or input.hand_grip_front) and not input.dead)
 		if entry["bone"] == &"hand_back":
+			_hold_fore_end(entry, closed and input.two_handed and not input.shield_forward and not input.hand_grip_back and input.action == &"",
+					maxf(input.back_hand_away, animator.readiness.stand))
 			closed = closed and input.two_handed and not input.shield_forward and input.action == &"" and animator.readiness.stand < 0.5
 			# 拿著近戰武器時後手握在桿上就一直是握拳；以前用「招式路徑權重 > 0」判斷，收招最後一格權重剛好歸零、動作還沒結束，
 			# 那一格會換成張開的手、握點偏移變 0，手腕跳 2 像素（NE-489）。
 			closed = closed or (second_hand_on_weapon and input.melee_second and not input.dead and (input.action == &"" or input.melee_grip))
 			closed = closed or (input.hand_grip_back and not input.dead)
+			# 槍垂下去時托護木的手一離開就張開，不捏著空拳；握點照樣慢慢交接，手腕不會跳
+			entry["dropping"] = entry.get("fore", &"") != &"" and animator.readiness.stand >= FORE_END_UNTIL
+			closed = closed and not input.back_hand_open and not entry["dropping"]
+			if input.back_hand_over != entry["over_gun"]:
+				entry["over_gun"] = input.back_hand_over
+				(entry["sprite"] as Sprite2D).z_index += HAND_OVER_GUN if input.back_hand_over else -HAND_OVER_GUN
 		_set_hand_closed(entry, closed)
+
+
+const FORE_END_UNTIL := 0.12  ## 手離開護木幾成就不再是托著的樣子
+
+
+## 後手托著這把槍的護木（weapons.json 的 hold）：用那一種握法；離開時握點和手的角度慢慢換回握拳，手腕不會跳。
+func _hold_fore_end(entry: Dictionary, on_gun: bool, away: float) -> void:
+	var hold := StringName(str(_weapon_def.get("hold", "")))
+	var holds: bool = on_gun and hold != &"" and entry["shapes"].has(hold)
+	if not holds and entry.get("fore", &"") == &"":
+		return
+	var shape := hold if holds and away < FORE_END_UNTIL else &"fist" if holds else &""
+	if shape != entry.get("fore", &""):
+		entry["fore"] = shape
+		set_hand_shape(&"back", hold if shape == hold else &"")
+	var turn_back := 1.0
+	if holds:
+		turn_back = clampf(away, 0.0, 1.0)
+		entry["offset"] = (entry["shapes"][hold]["offset"] as Vector2).lerp(entry["shapes"][&""]["offset"], turn_back)
+	(entry["sprite"] as Sprite2D).rotation = float(entry["shapes"][hold]["tilt"]) * (1.0 - turn_back) if holds else 0.0
 
 
 ## 握拳以外的握法（character.json 的 grip_shapes：名稱→貼圖、接觸點 offset、手腕最多彎幾度 bend），例如拿筷子、托碗。壞掉的那一種記警告後略過。
 func _load_grip_shapes(entry: Dictionary, shapes: Variant, textures: Dictionary, base_dir: String) -> void:
-	entry["shapes"] = {&"": {"grip_texture": entry["grip_texture"], "grip_pivot": entry["grip_pivot"], "grip_scale": entry["grip_scale"], "offset": entry["offset"], "bend": -1.0, "over": null}}
+	entry["shapes"] = {&"": {"grip_texture": entry["grip_texture"], "grip_pivot": entry["grip_pivot"], "grip_scale": entry["grip_scale"], "offset": entry["offset"], "bend": -1.0, "over": null, "over_z": 2}}
 	entry["bend"] = -1.0
 	for shape_name: String in (shapes if shapes is Dictionary else {}):
 		var shape: Dictionary = shapes[shape_name] if shapes[shape_name] is Dictionary else {}
@@ -2489,7 +2529,10 @@ func _load_grip_shapes(entry: Dictionary, shapes: Variant, textures: Dictionary,
 			continue
 		entry["shapes"][StringName(shape_name)] = {"grip_texture": LitTextures.load_texture(path, Vector2i(RigLibrary.vec2(def.get("size")))), "grip_pivot": RigLibrary.vec2(def.get("pivot")),
 			"grip_scale": Vector2.ONE * float(def.get("texture_scale", _texture_scale)), "offset": offset, "bend": deg_to_rad(clampf(float(shape.get("bend", 50.0)), 0.0, 90.0)), "over": null}
-		# over：捏著東西時畫在東西前面的那一片（拇指），和握著的手同一個畫布
+		# tilt：整隻手繞著手腕轉幾度，握點跟著轉
+		var tilt := deg_to_rad(clampf(float(shape.get("tilt", 0.0)), -90.0, 90.0))
+		entry["shapes"][StringName(shape_name)].merge({"offset": offset.rotated(tilt), "tilt": tilt, "over_z": int(shape.get("over_z", 2))}, true)
+		# over：握著東西時畫在東西前面的那一片（捏紙的拇指、托槍的四指），和握著的手同一個畫布；over_z 是比手高幾層
 		var over_def: Dictionary = textures.get(str(shape.get("over", "")), {})
 		var over_path := base_dir.path_join(str(over_def.get("file", "")))
 		if not over_def.is_empty() and ResourceLoader.exists(over_path):
@@ -2527,12 +2570,12 @@ func _set_hand_closed(entry: Dictionary, closed: bool) -> void:
 	sprite.offset = -entry["grip_pivot"] if closed else -entry["open_pivot"]
 	sprite.scale = entry["grip_scale"] if closed else entry["open_scale"]
 	entry["closed"] = closed
-	_show_over(sprite, entry.get("over") if closed else null)
+	_show_over(sprite, entry.get("over") if closed else null, entry.get("over_z", 2))
 	sprite.reset_physics_interpolation()  # 兩張圖的大小不同：不從舊的大小補間過來，不然會閃一格巨大的手
 
 
 ## 手指夾著東西：拇指那一片疊在東西前面，位置、大小、亮度都跟手一樣。
-func _show_over(hand: Sprite2D, texture: Texture2D) -> void:
+func _show_over(hand: Sprite2D, texture: Texture2D, above: int) -> void:
 	var over := hand.get_node_or_null(^"Over") as Sprite2D
 	if over == null:
 		if texture == null:
@@ -2540,9 +2583,9 @@ func _show_over(hand: Sprite2D, texture: Texture2D) -> void:
 		over = Sprite2D.new()
 		over.name = "Over"
 		over.centered = false
-		over.z_index = 2
 		over.use_parent_material = true
 		hand.add_child(over)
+	over.z_index = above
 	over.visible = texture != null
 	over.texture = texture
 	over.offset = hand.offset

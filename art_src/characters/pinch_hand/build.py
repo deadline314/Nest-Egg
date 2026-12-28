@@ -95,9 +95,51 @@ def rounded(image: Image.Image, ink: float) -> Image.Image:
     return out
 
 
+# 凜從下面托住護木（NE-641）：握拳的圖不動，四根手指另外切一片，畫在槍的前面，護木就夾在手指和手掌中間。
+TIPS = [(98, 100), (98, 90), (95, 76), (93, 64), (96, 58), (102, 56), (108, 58), (111, 50), (115, 44), (121, 41), (128, 41), (133, 45), (138, 43), (144, 44), (150, 49),
+        (157, 56), (163, 60), (167, 54), (173, 51), (181, 51), (187, 55), (194, 64), (204, 78), (211, 93), (214, 105)]     # 指尖的輪廓，重描一次
+FINGERS = TIPS + [(216, 112), (208, 126), (190, 140), (150, 142), (100, 142), (97, 120)]
+SHADED = [(138, 46), (150, 50), (152, 58), (166, 62), (170, 53), (184, 52), (190, 60), (180, 70), (166, 68), (142, 62)]      # 中指和食指尖原本在拇指的影子裡
+LIT = (228, 166, 150)
+GUARD = (152.0, 88.0)    # 護木的扶握處落在圖上哪裡：手指蓋住護木下半截
+TILT = -15.0             # 手掌往上抬幾度，手腕才會在護木下面
+
+
+def inside(size: tuple[int, int], outline: list) -> np.ndarray:
+    mask = Image.new("L", (size[0] * 4, size[1] * 4))
+    ImageDraw.Draw(mask).polygon([(x * 4, y * 4) for x, y in outline], fill=255)
+    return np.asarray(mask.resize(size, Image.LANCZOS)).astype(float) / 255
+
+
+def build_cradle() -> None:
+    folder = ROOT / "art/characters/rin"
+    hand = np.array(Image.open(folder / "parts/hand_left_grip.png").convert("RGBA")).astype(float)
+    size = (hand.shape[1], hand.shape[0])
+    lift = inside(size, SHADED) * np.clip((hand[..., :3].mean(axis=2) - 70) / 30, 0, 1) * 0.6
+    hand[..., :3] += (np.array(LIT) - hand[..., :3]) * lift[..., None]
+    big = Image.new("L", (size[0] * 4, size[1] * 4))
+    ImageDraw.Draw(big).line([(x * 4, y * 4) for x, y in TIPS], fill=255, width=17, joint="curve")
+    edge = np.asarray(big.resize(size, Image.LANCZOS)).astype(float) / 255
+    hand[..., :3] += (np.array((24, 17, 17)) - hand[..., :3]) * edge[..., None]
+    shown = np.maximum(inside(size, FINGERS), edge)
+    normal = np.array(Image.open(folder / "parts/hand_left_grip_n.png").convert("RGBA")).astype(float)
+    for name, image in (("hand_left_fingers", hand), ("hand_left_fingers_n", normal)):
+        image[..., 3] *= shown
+        Image.fromarray(np.round(image).astype("uint8")).save(folder / f"parts/{name}.png")
+    path = folder / "character.json"
+    spec = json.loads(path.read_text(encoding="utf8"))
+    grip = spec["textures"]["hand_left_grip"]
+    spec["textures"]["hand_left_fingers"] = {**grip, "file": "parts/hand_left_fingers.png", "note": "art_src/characters/pinch_hand/build.py"}
+    part = next(p for p in spec["parts"] if p["name"] == "hand_back")
+    offset = [round((GUARD[i] - grip["pivot"][i]) * grip["texture_scale"], 3) for i in (0, 1)]
+    part["grip_shapes"]["cradle"] = {"texture": "hand_left_grip", "over": "hand_left_fingers", "over_z": 15, "offset": offset, "tilt": TILT}
+    path.write_text(json.dumps(spec, ensure_ascii=False, indent=2) + "\n", encoding="utf8", newline="\n")
+
+
 def main() -> None:
     build_round()
     build_open_hands()
+    build_cradle()
     for who, (bone, scale, like, wrist) in WHO.items():
         folder = ROOT / "art/characters" / who
         gain = skin(folder / f"parts/{like}.png") / skin(FINE / "pinch.png")

@@ -990,6 +990,20 @@
         49.87
       ],
       "note": "art_src/characters/pinch_hand/build.py"
+    },
+    "hand_left_fingers": {
+      "file": "parts/hand_left_fingers.png",
+      "size": [
+        226,
+        142
+      ],
+      "pivot": [
+        26.0822,
+        25.9259
+      ],
+      "touched_up": true,
+      "texture_scale": 0.018283541156251144,
+      "note": "art_src/characters/pinch_hand/build.py"
     }
   },
   "parts": [
@@ -1045,6 +1059,16 @@
             -0.216
           ],
           "bend": 60
+        },
+        "cradle": {
+          "texture": "hand_left_grip",
+          "over": "hand_left_fingers",
+          "over_z": 15,
+          "offset": [
+            2.302,
+            1.135
+          ],
+          "tilt": -15.0
         }
       },
       "grip_offset": [

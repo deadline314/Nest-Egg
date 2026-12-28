@@ -443,11 +443,13 @@ func _test_gun_art() -> void:
 		check(ahead > 5.0 if part.slot == &"muzzle" else is_zero_approx(ahead), "%s 的槍口在對的位置（%.1f）" % [id, ahead])
 		PartShop.fit(part.owner, part.slot, &"")
 		var behind := INF
-		for tick in ceili(PartSwap.hands_of(part.slot).get("time", PartSwap.TIME) * 60.0) + 48:
+		var covered := true
+		for tick in ceili(PartSwap.hands_of(part.slot).get("time", PartSwap.TIME) * 60.0) + 110:
 			await physics_frames(1)
 			var elbow := rig.bone(&"arm_back_lower").global_position - rig.bone(&"arm_back_upper").global_position
 			behind = minf(behind, elbow.x * player.facing)
-		check(behind > -2.5, "拆 %s 時遠側的手肘不會頂出背後（%.1f）" % [id, behind])
+			covered = covered and (elbow.x * player.facing > -2.5 or rig._hair_ahead)
+		check(covered, "拆 %s 時遠側的手肘不會頂出背後，頂出去時馬尾蓋在袖子上（%.1f）" % [id, behind])
 		check(not gun.is_refitting() and rig._weapon_sprite.texture == plain and RigLibrary.vec2(rig.weapon_def()["muzzle"]) == bare, "%s 拆下來就回到原本的槍" % id)
 	check(not gun._hot.visible and not gun._sparks.has_area(), "拆下電叉後不發紅、不跳電")
 	PartShop.fit(&"spread", &"muzzle", &"spread_dragon")
@@ -456,6 +458,56 @@ func _test_gun_art() -> void:
 	PartShop.fit(&"spread", &"stock", &"spread_sawn")
 	await physics_frames(40)
 	check(gun.refit_low() > 0.99, "換槍托時槍先放低")
+	gun.finish_refit()
+	PartShop.fit(&"spread", &"stock", &"")
+	await physics_frames(1)
+	var early := 0.0
+	var apart := 0.0
+	var opened := false
+	var held_before := false
+	var held_after := false
+	var jump := 0.0
+	var wrist := Vector2.INF
+	for tick in 200:
+		await physics_frames(1)
+		var at := rig._weapon_root.to_local(rig.bone(&"hand_back").global_position)
+		if wrist.is_finite():
+			jump = maxf(jump, at.distance_to(wrist))
+		wrist = at
+		held_after = _cradles(rig)
+		held_before = held_before or (held_after and not opened)
+		if not gun.is_refitting():
+			break
+		opened = opened or gun.refit_hand_open()
+		var away: float = gun._swap._swap.away() if gun._swap._swap.is_moving() else 0.0
+		if gun._swap._held < 1.0 and not gun._swap._raising:
+			early = maxf(early, away)
+		if gun.refit_hand_over() and gun._swap.visible:
+			var middle := gun._swap.to_global(gun._swap.texture.get_size() * 0.5)
+			apart = maxf(apart, middle.distance_to(rig.hand_contact_global(&"back")))
+			check(not _cradles(rig), "拿著槍托時手指不留在槍前面")
+	print("STOCK apart=%.2f early=%.2f jump=%.2f" % [apart, early, jump])
+	check(held_before and held_after, "換槍托前後左手都托著護木，手指蓋在護木前面")
+	check(jump < 2.5, "左手離開和回到護木時手腕不跳（一格最多 %.2f 像素）" % jump)
+	var empty_fist := false
+	jump = 0.0
+	wrist = Vector2.INF
+	var step := Vector2.ZERO
+	for tick in 240:
+		await physics_frames(1)
+		var at := player.to_local(rig.bone(&"hand_back").global_position)
+		if wrist.is_finite():
+			jump = maxf(jump, (at - wrist).distance_to(step))
+			step = at - wrist
+		wrist = at
+		empty_fist = empty_fist or (rig.animator.readiness.stand > 0.0 and not rig.hand_grip_offset(&"hand_back").is_zero_approx() and not _cradles(rig) and rig._hand_grips.any(func(entry: Dictionary) -> bool: return entry["bone"] == &"hand_back" and entry["closed"]))
+	print("STOCK drop=%.2f stand=%.2f" % [jump, rig.animator.readiness.stand])
+	check(not empty_fist and rig.animator.readiness.stand > 0.5, "槍垂下去時左手張開，不捏著空拳")
+	check(jump < 2.0, "左手垂下去時手腕不跳（一格的變化最多 %.2f 像素）" % jump)
+	check(opened and early == 0.0, "左手握住槍托以前，槍托不動")
+	check(apart < 2.0, "左手一直握著槍托（最遠差 %.1f 像素）" % apart)
+	PartShop.fit(&"spread", &"stock", &"spread_sawn")
+	await physics_frames(40)
 	PartShop.fit(&"spread", &"stock", &"")
 	gun.finish_refit()
 	check(gun.refit_low() == 0.0, "直接裝好時槍不留在低的位置")
@@ -499,6 +551,16 @@ func _test_gun_art() -> void:
 
 
 ## 會動的零件：反衝托的簧開槍時壓縮再彈回，連放機蓄力時槍機卡在後面、放開後把彈匣打完。
+## 左手托著護木：手掌在槍後面、手指在槍前面，握點落在護木的扶握處。
+func _cradles(rig: CharacterRig) -> bool:
+	var hand := rig._visible_hand_sprite(&"back") as Sprite2D
+	var fingers := hand.get_node_or_null(^"Over") as Sprite2D if hand != null else null
+	if fingers == null or not fingers.visible:
+		return false
+	var rest := rig._weapon_sprite.to_global(RigLibrary.vec2(rig.weapon_def()["foregrip"]) + rig._weapon_sprite.offset)
+	return hand.z_index < rig._weapon_root.z_index and hand.z_index + fingers.z_index > rig._weapon_root.z_index and rest.distance_to(rig.hand_contact_global(&"back")) < 2.0
+
+
 func _test_moving_parts() -> void:
 	Progression.reset_run()
 	var player := _level.player

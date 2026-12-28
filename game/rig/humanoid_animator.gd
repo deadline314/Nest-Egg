@@ -2551,7 +2551,7 @@ func _solve_arms(input: RigInput, aim_angle: float) -> void:
 	if guard_pose < 1.0:
 		if input.two_handed and not weapon.is_empty():
 			var offset := _to_foregrip
-			_reach_arm(&"arm_back_upper", gun_grip + (offset + input.support_hand - _rig.hand_grip_offset(&"hand_back")).rotated(gun_angle), gun_angle)
+			_reach_arm(&"arm_back_upper", gun_grip + (offset + input.support_hand - (_rig.closed_grip_offset(&"back") if input.back_hand_open else _rig.hand_grip_offset(&"hand_back"))).rotated(gun_angle), gun_angle)
 			if readiness.stand > 0.0:   # 單手垂著槍：後手離開護木，垂到身邊
 				var on_gun := ARM_CHAINS[1].map(func(bone: StringName) -> float: return _rig.bone(bone).rotation)
 				_hang_far_arm(input)
