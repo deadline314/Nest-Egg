@@ -9,6 +9,7 @@ The recipe lists them in order, in texture pixels of the part:
 erase: the area goes. ink: a line in the colour of outlines, only where the part is. paint: the area takes the colour found at `like`, the shape
 stays; with "around_ink": true the dark lines in it stay too. add: new area behind what is there, in the colour at `like`. match: the area shifts to the colour at `like` and keeps its folds and lines.
 close: gaps narrower than "width" inside the area are filled with the colours beside them (a crack between a neck and its collar).
+even: the outline inside the area is drawn again as one smooth line; "width" is how many pixels of steps and corners go (a cut that follows single pixels).
 tone: {"tone": [dark, light], "to": [dark, light]} moves the whole picture from its own shadow and light colour to another part's (skin that is a
 shade off from the face); outlines stay.
 like is a place on the part, or a colour as [blue, green, red] when it has to come from another part.
@@ -73,6 +74,22 @@ def close_gaps(out: np.ndarray, area: np.ndarray, width: int) -> None:
     out[gap, 3] = 255
 
 
+def even_edge(out: np.ndarray, area: np.ndarray, width: float) -> None:
+    """The outline inside the area, smoothed over width pixels and inked again; colours reach out to it from inside."""
+    edge = cv2.copyMakeBorder((out[..., 3] > 127).astype(np.float32), 40, 40, 40, 40, cv2.BORDER_REPLICATE)
+    smooth = cv2.GaussianBlur(edge, (0, 0), width)[40:-40, 40:-40]
+    shape = np.clip((smooth - 0.5) * width * 2.5 + 0.5, 0, 1)
+    inner = cv2.erode((out[..., 3] > 250).astype(np.uint8), np.ones((3, 3), np.uint8))
+    _, nearest = cv2.distanceTransformWithLabels(1 - inner, cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL)
+    colours = np.zeros((nearest.max() + 1, 3), np.float32)
+    colours[nearest[inner > 0]] = out[inner > 0, :3]
+    ink = np.clip(2.6 - (smooth - 0.5) * width * 2.5, 0, 1)[..., None]      # about two pixels inside the new line
+    drawn_again = colours[nearest] * (1 - ink) + np.array(INK, np.float32) * ink
+    near = (area * (cv2.GaussianBlur(edge, (0, 0), 1)[40:-40, 40:-40] < 0.999) + area * (np.abs(smooth - 0.5) < 0.499) > 0.5)
+    out[near, :3] = drawn_again[near]
+    out[..., 3] = out[..., 3] * (1 - area) + shape * 255 * area
+
+
 def repair(picture: np.ndarray, steps: list[dict]) -> np.ndarray:
     out = picture.astype(np.float32)
     for step in steps:
@@ -84,9 +101,9 @@ def repair(picture: np.ndarray, steps: list[dict]) -> np.ndarray:
                 own, to = (sorted([INK[c], float(dark[c]), float(light[c]), 255.0]) for dark, light in (step["tone"], step["to"]))
                 out[..., c] = np.interp(out[..., c], own, to)
             continue
-        kind = next((k for k in ("erase", "ink", "paint", "add", "match", "close") if k in step), None)
+        kind = next((k for k in ("erase", "ink", "paint", "add", "match", "close", "even") if k in step), None)
         if kind is None:
-            raise SystemExit(f"touch_up: a step needs grow, tone, erase, ink, paint, add, match or close: {step}")
+            raise SystemExit(f"touch_up: a step needs grow, tone, erase, ink, paint, add, match, close or even: {step}")
         cover = drawn(out.shape[:2], step[kind], float(step.get("width", 3)) if kind == "ink" else 0.0)
         if "soft" in step:
             cover = cv2.GaussianBlur(cover, (0, 0), float(step["soft"]))
@@ -95,6 +112,9 @@ def repair(picture: np.ndarray, steps: list[dict]) -> np.ndarray:
             continue
         if kind == "close":
             close_gaps(out, cover > 0.5, int(step["width"]))
+            continue
+        if kind == "even":
+            even_edge(out, cover, float(step["width"]))
             continue
         colour = np.array(INK, np.float32) if kind == "ink" else like(out, step["like"])
         if kind == "add":
@@ -162,6 +182,11 @@ def test() -> None:
     split[10:30, 19:21, 3] = 0
     whole = repair(split, [{"close": [[0, 0], [40, 0], [40, 40], [0, 40]], "width": 5}])
     assert (whole[13:27, 10:30, 3] == 255).all() and not whole[:10, :, 3].any() and tuple(whole[20, 19, :3]) == (90, 120, 150)
+    stairs = part.copy()
+    stairs[10:30:4, 29] = stairs[11:30:4, 29] = 0
+    calm = repair(stairs, [{"even": [[24, 14], [40, 14], [40, 26], [24, 26]], "width": 4}])
+    jump = [np.ptp(p[17:23, 20:, 3].astype(float).sum(axis=1)) for p in (stairs, calm)]      # how much the width differs from row to row
+    assert jump[1] < 0.4 * jump[0] and (calm[:, :22] == part[:, :22]).all()
     grown = repair(part, [{"grow": 6}, {"add": [[10, 4], [30, 4], [30, 20], [10, 20]], "like": [20, 30]}])
     assert grown.shape == (46, 40, 4) and tuple(grown[8, 20]) == (90, 120, 150, 255) and (grown[16:, 12:28] == part[10:, 12:28]).all()
     entry = json.loads(taller('{"textures": {"a": {"file": "a.png", "size": [4, 5], "pivot": [1, 2]}, "b": {"file": "b.png", "size": [40, 40], "pivot": [3.5, 30.25]}}}', "b", 6))["textures"]

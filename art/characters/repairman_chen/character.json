@@ -61,6 +61,7 @@
         119.19,
         35.84
       ],
+      "seat": [2.5, 9.5],
       "hip_fitted": true,
       "joint_edges": [
         -3.61,

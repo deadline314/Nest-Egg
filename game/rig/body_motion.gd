@@ -279,7 +279,7 @@ func step_shoulders(delta: float, walking: bool) -> void:
 		_twist = lerpf(_twist, 0.0, blend)  # 停下來肩膀要轉回正面，不留在最後那一步的角度
 	for i in 2:
 		var arm := wrapf(_rig.bone(SoftBody.ARMS[i]).rotation, -PI, PI)
-		var forward := clampf(-sin(arm), -0.6, 1.0)
+		var forward := clampf(-sin(arm), 0.0 if walking else -0.6, 1.0)  # 走路時手往後擺，肩膀留在背的輪廓裡
 		var up := smoothstep(0.9, 2.4, absf(arm))
 		_glide[i] = _glide[i].lerp(Vector2(forward * SHOULDER_GLIDE.x, -up * SHOULDER_GLIDE.y) * _size, blend)
 
@@ -294,7 +294,7 @@ func apply(upper: float) -> void:
 	_chest.position = _chest_rest + rise.limit_length(CHEST_RISE)
 	for i in 2:
 		_shoulders[i].position = _shoulder_rest[i] + _vectors[1] * lift + _glide[i] \
-				+ Vector2(_twist * (-0.9 if i == 0 else 0.9), (_load[i] - 0.3 * _load[1 - i]) * LOAD_DROP) * _size
+				+ Vector2(maxf(0.0, _twist * (-0.9 if i == 0 else 0.9)), (_load[i] - 0.3 * _load[1 - i]) * LOAD_DROP) * _size
 	var back := LOAD_LEAN * maxf(_load.x, _load.y)
 	_upper_chest.rotation = upper - back
 	_neck.rotation += back * HEAD_KEEP

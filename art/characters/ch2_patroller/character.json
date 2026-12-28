@@ -53,6 +53,7 @@
         71.31,
         67.71
       ],
+      "seat": [2.5, 9.5],
       "hip_fitted": true,
       "joint_edges": [-2.88, -3.02, -3.24, -3.2, -3.17, -3.37, -3.22],
       "note": "由 art_src/characters/ch2_patroller/long_coat/install.py 裝上"
