@@ -1521,8 +1521,7 @@ func _build_parts(skin: Dictionary) -> void:
 			var offset := RigLibrary.vec2(entry.get("grip_offset"))
 			var shaft := RigLibrary.vec2(entry.get("shaft_offset", [0, 0]))
 			var grip_scale: Variant = grip_def.get("texture_scale", _texture_scale)
-			var valid_grip_scale := typeof(grip_scale) in [TYPE_INT, TYPE_FLOAT] and is_finite(float(grip_scale)) and float(grip_scale) > 0.0
-			if not part is Sprite2D or bone_name not in [&"hand_front", &"hand_back"] or grip_def.is_empty() or not ResourceLoader.exists(grip_path) or not offset.is_finite() or not valid_grip_scale:
+			if not part is Sprite2D or bone_name not in [&"hand_front", &"hand_back"] or grip_def.is_empty() or not ResourceLoader.exists(grip_path) or not offset.is_finite() or not _is_scale(grip_scale):
 				push_warning("[CharacterRig] %s/%s invalid gripping attachment %s (texture_scale=%s); keeping resting hand" % [skin_id, part_name, entry["grip_texture"], str(grip_scale)])
 			else:
 				_hand_grips.append({"sprite": part, "bone": bone_name, "open_texture": texture, "open_pivot": pivot,
@@ -2515,6 +2514,11 @@ func _hold_fore_end(entry: Dictionary, on_gun: bool, away: float) -> void:
 	(entry["sprite"] as Sprite2D).rotation = float(entry["shapes"][hold]["tilt"]) * (1.0 - turn_back) if holds else 0.0
 
 
+## 角色資料裡的 texture_scale 能不能用：有限的正數。
+static func _is_scale(value: Variant) -> bool:
+	return typeof(value) in [TYPE_INT, TYPE_FLOAT] and is_finite(float(value)) and float(value) > 0.0
+
+
 ## 握拳以外的握法（character.json 的 grip_shapes：名稱→貼圖、接觸點 offset、手腕最多彎幾度 bend），例如拿筷子、托碗。壞掉的那一種記警告後略過。
 func _load_grip_shapes(entry: Dictionary, shapes: Variant, textures: Dictionary, base_dir: String) -> void:
 	entry["shapes"] = {&"": {"grip_texture": entry["grip_texture"], "grip_pivot": entry["grip_pivot"], "grip_scale": entry["grip_scale"], "offset": entry["offset"], "bend": -1.0, "over": null, "over_z": 2}}
@@ -2524,11 +2528,12 @@ func _load_grip_shapes(entry: Dictionary, shapes: Variant, textures: Dictionary,
 		var def: Dictionary = textures.get(str(shape.get("texture", "")), {})
 		var path := base_dir.path_join(str(def.get("file", "")))
 		var offset := RigLibrary.vec2(shape.get("offset"))
-		if def.is_empty() or not ResourceLoader.exists(path) or not offset.is_finite():
-			push_warning("[CharacterRig] %s/%s 的握法 %s 缺貼圖或接觸點，略過" % [skin_id, entry["bone"], shape_name])
+		var density: Variant = def.get("texture_scale", _texture_scale)
+		if def.is_empty() or not ResourceLoader.exists(path) or not offset.is_finite() or not _is_scale(density):
+			push_warning("[CharacterRig] %s/%s 的握法 %s 缺貼圖或接觸點，或 texture_scale（%s）不是正數，略過" % [skin_id, entry["bone"], shape_name, str(density)])
 			continue
 		entry["shapes"][StringName(shape_name)] = {"grip_texture": LitTextures.load_texture(path, Vector2i(RigLibrary.vec2(def.get("size")))), "grip_pivot": RigLibrary.vec2(def.get("pivot")),
-			"grip_scale": Vector2.ONE * float(def.get("texture_scale", _texture_scale)), "offset": offset, "bend": deg_to_rad(clampf(float(shape.get("bend", 50.0)), 0.0, 90.0)), "over": null}
+			"grip_scale": Vector2.ONE * float(density), "offset": offset, "bend": deg_to_rad(clampf(float(shape.get("bend", 50.0)), 0.0, 90.0)), "over": null}
 		# tilt：整隻手繞著手腕轉幾度，握點跟著轉
 		var tilt := deg_to_rad(clampf(float(shape.get("tilt", 0.0)), -90.0, 90.0))
 		entry["shapes"][StringName(shape_name)].merge({"offset": offset.rotated(tilt), "tilt": tilt, "over_z": int(shape.get("over_z", 2))}, true)

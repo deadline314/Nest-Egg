@@ -99,6 +99,7 @@ func _test_rin_hand_grips() -> void:
 	other.free()
 
 
+## 握拳的手（狙擊槍）：密度沒寫就用角色的，寫壞就不換手。直握把的手（步槍）有自己的圖：沒寫一樣用角色的，寫壞就退回握拳。
 func _test_rin_hand_grip_density() -> void:
 	var cache_path := RigLibrary.CHARACTER_PATH % "rin"
 	var original := RigLibrary.character("rin")
@@ -126,7 +127,7 @@ func _test_rin_hand_grip_density() -> void:
 		var input := RigInput.new()
 		input.two_handed = true
 		input.on_floor = true
-		rig.set_weapon("rifle")
+		rig.set_weapon("sniper")
 		for side in [1, -1]:
 			input.facing = side
 			input.aim_dir = Vector2(side, -0.3)
@@ -144,9 +145,35 @@ func _test_rin_hand_grip_density() -> void:
 			input.shield_forward = state == &"shield"
 			input.action = &"rin.phone_call" if state == &"action" else &""
 			input.dead = state == &"dead"
-			rig.set_weapon("" if state == &"unarmed" else "rifle")
+			rig.set_weapon("" if state == &"unarmed" else "sniper")
 			rig.animate(1.0 / 60.0, input)
 			check(hand.scale == rest_scale and hand.texture == rest_texture and hand.offset == rest_offset, "resting hand density and attachment restore: %s/%s" % [str(value), str(state)])
+		rig.free()
+	for value: Variant in [&"missing", 0.025, -1.0, "0.02", null]:
+		var fixture := original.duplicate(true)
+		var written: Dictionary = fixture["textures"]["hand_left_upright"]
+		written["texture_scale"] = value
+		if typeof(value) == TYPE_STRING_NAME:
+			written.erase("texture_scale")
+		RigLibrary._json_cache[cache_path] = fixture
+		var rig := CharacterRig.new()
+		runner.get_tree().root.add_child(rig)
+		check(rig.setup("rin"), "upright grip density fixture builds: %s" % str(value))
+		RigLibrary._json_cache[cache_path] = original
+		var usable := typeof(value) == TYPE_STRING_NAME or value is float and float(value) > 0.0
+		var shown := "hand_left_upright" if usable else "hand_left_grip"
+		var expected := float(original["texture_scale"]) if typeof(value) == TYPE_STRING_NAME else float(value) if usable else float(original["textures"][shown]["texture_scale"])
+		var hand := rig.bone(&"hand_back").get_node("hand_back") as Sprite2D
+		var input := RigInput.new()
+		input.two_handed = true
+		input.on_floor = true
+		rig.set_weapon("rifle")
+		for side in [1, -1]:
+			input.facing = side
+			input.aim_dir = Vector2(side, -0.3)
+			for frame in 30: rig.animate(1.0 / 60.0, input)
+			var drawn := LitTextures.load_texture("res://art/characters/rin/parts/%s.png" % shown, Vector2i(RigLibrary.vec2(original["textures"][shown]["size"])))
+			check(hand.texture == drawn and hand.scale.is_equal_approx(Vector2.ONE * expected), "the hand on the upright grip is drawn at its own density: %s/%d" % [str(value), side])
 		rig.free()
 
 
