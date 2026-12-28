@@ -626,11 +626,11 @@
   {
    "do": "gesture",
    "who": "worker",
-   "gesture": "rub_eyes"
+   "gesture": "wipe_brow"
   },
   {
    "do": "wait",
-   "seconds": 1.6
+   "seconds": 2.3
   },
   {
    "do": "gesture",
