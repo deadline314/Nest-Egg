@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://0nmmjt7ha1lc"
-path="res://.godot/imported/hand_pinch_thumb.png-bf3597e8af5919fcdde2b8f70b4993f1.ctex"
+uid="uid://1i5w5iu8xh6i"
+path="res://.godot/imported/near_pinch_over.png-b48a49350c555d157036ce6c60842d8c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/characters/old_k/parts/hand_pinch_thumb.png"
-dest_files=["res://.godot/imported/hand_pinch_thumb.png-bf3597e8af5919fcdde2b8f70b4993f1.ctex"]
+source_file="res://art/minigames/collector_round/near_pinch_over.png"
+dest_files=["res://.godot/imported/near_pinch_over.png-b48a49350c555d157036ce6c60842d8c.ctex"]
 
 [params]
 

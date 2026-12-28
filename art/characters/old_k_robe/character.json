@@ -188,24 +188,12 @@
     "hand_pinch": {
       "file": "../old_k/parts/hand_pinch.png",
       "size": [
-        178,
-        81
+        154,
+        90
       ],
       "pivot": [
-        25.9,
-        44.8
-      ],
-      "note": "art_src/characters/pinch_hand/build.py"
-    },
-    "hand_pinch_thumb": {
-      "file": "../old_k/parts/hand_pinch_thumb.png",
-      "size": [
-        178,
-        81
-      ],
-      "pivot": [
-        25.9,
-        44.8
+        31.96,
+        51.89
       ],
       "note": "art_src/characters/pinch_hand/build.py"
     },
@@ -232,6 +220,18 @@
         2
       ],
       "note": "全透明：這個姿勢不畫原本的下襬"
+    },
+    "hand_pinch_over": {
+      "file": "../old_k/parts/hand_pinch_over.png",
+      "size": [
+        154,
+        90
+      ],
+      "pivot": [
+        31.96,
+        51.89
+      ],
+      "note": "art_src/characters/pinch_hand/build.py"
     }
   },
   "parts": [
@@ -337,10 +337,10 @@
       "grip_shapes": {
         "pinch": {
           "texture": "hand_pinch",
-          "over": "hand_pinch_thumb",
+          "over": "hand_pinch_over",
           "offset": [
-            4.393,
-            -0.28
+            4.935,
+            -0.761
           ],
           "bend": 60
         }

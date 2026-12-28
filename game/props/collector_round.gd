@@ -48,9 +48,10 @@ const UPRIGHT := &"upright"
 const READ := &"read_upright"
 ## 拇指和食指捏著的手、拿著帳本的手（連帳本一起畫，拇指壓在封面上）：手腕在圖上哪裡、圖縮多少。
 ## 東西夾在兩張圖中間：art 畫在後面，over 畫在前面（沒寫 art 就用握法的名稱）。tip 是捏點，pin 是紙的捏點放在圖上哪裡。
-## 遠側的手看到手心：整隻手 → 紙 → 拇指。靠鏡頭的手看到手背：握法名稱加 _front 另寫一筆，拇指 → 紙 → 手指和手背；沒有另寫就兩手同一張。
+## 遠側的手看到手心：整隻手 → 紙 → 拇指。靠鏡頭的手看到手背（握法名稱加 _front）：拇指 → 紙 → 手指和手背。
 const FINGERS := {
 	&"pinch": {"wrist": Vector2(2.1, 44.8), "scale": 0.05, "over": "pinch_thumb", "tip": Vector2(95.5, 32.2), "pin": Vector2(83.5, 37.2)},
+	&"pinch_front": {"art": "near_pinch", "wrist": Vector2(8.5, 51.9), "scale": 0.05, "over": "near_pinch_over", "tip": Vector2(108.1, 37.6), "pin": Vector2(70.5, 36.7)},
 	&"ledger_hand": {"wrist": Vector2(120, 238), "scale": 0.05, "over": "ledger_fingers"},
 }
 ## 圖上的膚色是利息的，別人的手乘上這個。
@@ -60,11 +61,11 @@ const HAND_SIZE := {&"ch2_window_clerk": 0.72}
 ## 帳本的中心離手腕多遠（手掌朝前時）。
 const LEDGER_MIDDLE := Vector2(-0.4, -5.5)
 const SLIP_IN_BOOK := Vector2(80.0, 131.0)  ## 夾在帳本裡的名單，中心在帳本圖上哪裡
-## 捏在手上的紙：捏點和紙的中間在紙的圖上哪裡，紙放大多少，捏點到紙尾多長。
-const PAPER_PIN := Vector2(95.5, 32.2)
-const PAPER_MIDDLE := Vector2(126, 29.75)
-const PAPER_SIZE := 1.3
-const PAPER_LONG := 3.8
+## 捏在手上的紙正面朝鏡頭：靠下的邊抵著手指根部（PIN），上面的字露出來；紙的中間在圖上哪裡、紙放大多少、兩個人各捏一邊時指尖隔多遠。
+const PAPER_PIN := Vector2(4.5, 170.0)
+const PAPER_MIDDLE := Vector2(75.5, 106.0)
+const PAPER_SIZE := 0.9
+const PAPER_LONG := 3.1
 ## 帳本抱在胸前：遠側的前臂橫過肚子、帳本下緣壓在手掌和前臂上、手指在封底後面、拇指壓著封面，書口靠著胸口。從腰的關節量，跟著胸口走。
 const TUCK_HAND := Vector2(8.4, -1.8)
 const TUCK_ANGLE := -0.02
@@ -73,8 +74,8 @@ const OPEN_HAND := Vector2(8.9, -37.5)
 const OPEN_ANGLE := -0.02
 ## 把名單夾進帳本：帳本往前送多少、捏著名單的手從哪裡推到哪裡（從他腳下算）。他的手臂只有 16 像素長，從上面或外側手腕轉不過去。
 const BOOK_AWAY := Vector2(2.5, -2.0)
-const SLIP_FROM := Vector2(5.8, -42.3)
-const SLIP_TO := Vector2(8.0, -43.0)
+const SLIP_FROM := Vector2(5.8, -41.5)
+const SLIP_TO := Vector2(8.0, -41.9)
 const OPEN_PAGE := Vector2(12.3, -40.1)
 const OPEN_AFTER := 1.3
 ## 雨停之前先變疏，他走慢，伸一隻手接雨，接不到才抬頭。
@@ -526,12 +527,12 @@ func _take_list(at: Vector2) -> float:
 	var mine := _npc.global_position
 	if _step(1.5):
 		list.visible = true
-		_pinch(clerk, &"front", at + Vector2(11.0, -1.6), 0.7)
+		_pinch(clerk, &"front", at + Vector2(11.0, -2.2), 0.7)
 		Sfx.play(&"foley_paper", -18.0)
 	if _step(2.2):
 		_npc.act(&"", READ)
-		_pinch(clerk, &"front", at + Vector2(6.0, -1.6), 0.6)
-		_pinch(_npc, &"front", at + Vector2(6.0 - PAPER_LONG, -1.2), 0.85)
+		_pinch(clerk, &"front", at + Vector2(6.0, -2.2), 0.6)
+		_pinch(_npc, &"front", at + Vector2(6.0 - PAPER_LONG, -2.2), 0.85)
 	if _step(3.15):
 		_take_paper("list", _npc, &"front")
 		Sfx.play(&"foley_paper", -16.0)
@@ -559,13 +560,17 @@ func _take_list(at: Vector2) -> float:
 ## 名單留在帳本裡，只露出一小條，跟著帳本走。
 func _leave_in_book(list: Sprite2D) -> void:
 	var book := _npc.contact_part(&"hand_back")
+	var paper := list.texture
 	list.queue_free()
 	_drop("list")
 	var slip := _sprite("list", book)
+	if paper != null:   # 還是同一張紙：大小、亮度都不變
+		slip.scale *= slip.texture.get_height() / float(paper.get_height())
+		slip.texture = paper
 	slip.scale /= float(FINGERS[&"ledger_hand"]["scale"])
 	slip.position = SLIP_IN_BOOK - (FINGERS[&"ledger_hand"]["wrist"] as Vector2)
 	slip.show_behind_parent = true
-	slip.use_parent_material = true
+	_npc._actor.rig.bind_attachment(slip)
 
 
 ## 簿子放進吊籃，拉一下繩子，吊籃往上送進貨道。
@@ -992,6 +997,7 @@ func _follow_pinch(paper: Sprite2D, who: NpcActor, hand: StringName) -> void:
 	if part == null or part.get_meta(&"fingers", &"") != &"pinch":
 		return
 	var way := _way(&"pinch", hand)
+	paper.flip_h = who.looks() < 0   # 人面向左時手是翻過來的，紙上的字不要跟著翻
 	paper.global_transform = part.global_transform * Transform2D(0.0, Vector2.ONE * PAPER_SIZE / _hand_size(who), 0.0, (way["pin"] as Vector2) - (way["wrist"] as Vector2))
 
 

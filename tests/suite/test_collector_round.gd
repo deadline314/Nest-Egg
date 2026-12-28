@@ -9,6 +9,7 @@ const ROOF := 431.0
 
 func run() -> void:
 	_test_data()
+	_test_sides_of_a_hand()
 	await _test_listening()
 	await _test_roof()
 	await _test_taking_the_list()
@@ -17,6 +18,33 @@ func run() -> void:
 	await _test_whole_round()
 	await _test_resume_and_old_saves()
 	await _test_hand_over()
+
+
+## 靠鏡頭的手看到手背，紙前面是四根手指（圖的一大半）；遠側的手看到手心，紙前面只有拇指。
+func _test_sides_of_a_hand() -> void:
+	for hand: StringName in [&"front", &"back"]:
+		var way := CollectorRound._way(&"pinch", hand)
+		check(_covers(CollectorRound.ART % str(way["over"]), CollectorRound.ART % str(way.get("art", "pinch"))) == (hand == &"front"), "the collector's %s hand has the right fingers in front of the paper" % hand)
+	for case: Array in [["old_k", "hand_front"], ["old_k_robe", "hand_front"], ["rin", "hand_back"]]:
+		var look: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://art/characters/%s/character.json" % case[0]))
+		for part: Dictionary in look["parts"]:
+			if part["name"] == case[1]:
+				var pinch: Dictionary = part["grip_shapes"]["pinch"]
+				var path := func(key: String) -> String: return ("res://art/characters/%s/" % case[0] + str(look["textures"][pinch[key]]["file"])).simplify_path()
+				check(_covers(path.call("over"), path.call("texture")) == (case[1] == "hand_front"), "%s has the right fingers in front of the paper" % case[0])
+
+
+func _covers(over: String, whole: String) -> bool:
+	var solid := func(path: String) -> int:
+		var image := (load(path) as Texture2D).get_image()
+		if image.is_compressed():
+			image.decompress()
+		var count := 0
+		for y in image.get_height():
+			for x in image.get_width():
+				count += int(image.get_pixel(x, y).a > 0.5)
+		return count
+	return solid.call(over) > solid.call(whole) * 0.5
 
 
 func _test_data() -> void:

@@ -13841,16 +13841,34 @@
      "id": "k",
      "hand": "front",
      "to": [
-      30.0,
-      60.0
+      5.0,
+      70.0
      ],
-     "time": 0.6,
+     "time": 0.5,
      "wait": true,
      "angle": 0.0,
      "space": "prop",
      "prop": "opening_receipt",
      "grip": true,
-     "shape": "pinch"
+     "shape": "pinch",
+     "open_early": true
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "to": [
+      22.0,
+      70.0
+     ],
+     "time": 0.1,
+     "wait": true,
+     "angle": 0.0,
+     "space": "prop",
+     "prop": "opening_receipt",
+     "grip": true,
+     "shape": "pinch",
+     "open_early": true
     },
     {
      "do": "prop_release",
@@ -13862,8 +13880,8 @@
      "actor": "k",
      "hand": "front",
      "point": [
-      30.0,
-      60.0
+      22.0,
+      70.0
      ],
      "follow_rotation": true,
      "over_hand": true
@@ -14404,16 +14422,34 @@
      "id": "k",
      "hand": "front",
      "to": [
-      50.0,
-      250.0
+      28.0,
+      280.0
      ],
-     "time": 0.6,
+     "time": 0.5,
      "wait": true,
      "angle": 0.0,
      "space": "prop",
      "prop": "opening_ticket",
      "grip": true,
-     "shape": "pinch"
+     "shape": "pinch",
+     "open_early": true
+    },
+    {
+     "do": "reach",
+     "id": "k",
+     "hand": "front",
+     "to": [
+      98.0,
+      280.0
+     ],
+     "time": 0.1,
+     "wait": true,
+     "angle": 0.0,
+     "space": "prop",
+     "prop": "opening_ticket",
+     "grip": true,
+     "shape": "pinch",
+     "open_early": true
     },
     {
      "do": "prop_release",
@@ -14425,8 +14461,8 @@
      "actor": "k",
      "hand": "front",
      "point": [
-      50.0,
-      250.0
+      98.0,
+      280.0
      ],
      "follow_rotation": true,
      "over_hand": true
