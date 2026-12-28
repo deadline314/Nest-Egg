@@ -217,7 +217,7 @@
    ["ch5_t_ye_offer_03","跟妳有關的事情，我們都有紀錄。文件在桌上，妳簽好名，今天就可以領到錢。","あなたに関することは、すべて記録しております。書類は机にあります。署名していただければ、今日中にお受け取りになれます。","We keep a record of everything about you. The papers are on the table. If you sign them, you'll have the money today.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch5_t_ye_decline": [
-   ["ch5_t_ye_decline_01","妳拿回去吧。我家的人叫我不要亂簽名。","持って帰って。家の人に、ほいほい署名するなって言われてるから。","Take it back. Someone at home told me not to go signing things.",{"emotion":"angry","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch5_t_ye_decline_01","這個我不能簽，我媽叫我不要亂簽名。","これには署名できない。むやみに名前を書くなって、昔お母さんに言われたから。","I can't sign this. My mom used to tell me not to go signing things.",{"emotion":"angry","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
    ["ch5_t_ye_decline_02","我知道了，我會照實跟上面報告。","わかりました。上には、ありのままに報告します。","I understand. I'll report exactly what you said.",{"emotion":"angry","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch5_t_ye_revisit_with_ahan": [

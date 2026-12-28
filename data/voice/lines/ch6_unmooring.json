@@ -89,19 +89,19 @@
    ["ch6_t_roof_mother_3_01","請問你是哪位？是來修燈的嗎？","どちら様ですか？　電気を直しに来てくださったの？","I'm sorry, who are you? Did you come to fix the light?",{"emotion":"afraid","intensity":2,"volume":"normal","pace":"slow","contour":"question"}]
   ],
   "ch6_b_mother_knows_1": [
-   ["ch6_b_mother_knows_1_01","你頭髮都濕了，等一下要記得擦乾。","髪がびしょ濡れよ。後でちゃんと拭きなさいね。","Your hair's all wet. Don't forget to dry it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch6_b_mother_knows_1_01","你頭髮都濕了，等一下要記得擦乾。","髪がびしょ濡れよ。後でちゃんと拭きなさいね。","Your hair's all wet. Don't forget to dry it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}]
   ],
   "ch6_b_mother_knows_2": [
-   ["ch6_b_mother_knows_2_01","鍋子裡還有湯，你自己熱來喝。","お鍋にまだスープがあるから、温めて飲みなさい。","There's still soup in the pot. Warm some up.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch6_b_mother_knows_2_01","鍋子裡還有湯，你自己熱來喝。","お鍋にまだスープがあるから、温めて飲みなさい。","There's still soup in the pot. Warm some up.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}]
   ],
   "ch6_b_mother_knows_3": [
-   ["ch6_b_mother_knows_3_01","你那雙襪子我補好了，放在床上。","あの靴下、繕っておいたわよ。ベッドの上にあるから。","I mended your socks. They're on the bed.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch6_b_mother_knows_3_01","你那雙襪子我補好了，放在床上。","あの靴下、繕っておいたわよ。ベッドの上にあるから。","I mended your socks. They're on the bed.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}]
   ],
   "ch6_b_mother_knows_4": [
-   ["ch6_b_mother_knows_4_01","怎麼那麼暗？你去看一下是不是又跳電了。","暗いわねえ。また停電かしら、見てきてくれる？","It's so dark. Did the power go out again?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch6_b_mother_knows_4_01","怎麼那麼暗？你去看一下是不是又跳電了。","暗いわねえ。また停電かしら、見てきてくれる？","It's so dark. Did the power go out again?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}]
   ],
   "ch6_b_mother_knows_5": [
-   ["ch6_b_mother_knows_5_01","你站一整天了，過來坐一下啦。","一日中立ってたんでしょ。こっちに来て座りなさい。","You've been standing all day. Come sit down.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch6_b_mother_knows_5_01","你站一整天了，過來坐一下啦。","一日中立ってたんでしょ。こっちに来て座りなさい。","You've been standing all day. Come sit down.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"slow","contour":"statement"}]
   ],
   "ch6_b_thorn_outside": [
    ["ch6_b_thorn_outside_01","一直在打雷，你怎麼讓你媽媽坐在外面？","ずっと雷が鳴ってるのに、なんでお母さんを外に座らせてるの？","There's lightning everywhere. Why is your mother sitting outside?",{"emotion":"sad","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
@@ -369,19 +369,19 @@
    ["ch6_t_register_closed_01","我現在沒有要找誰。","今は、探してる人はいない。","There's no one I'm looking for right now.",{"emotion":"tired","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
   ],
   "ch6_t_yard_rigger": [
-   ["ch6_t_yard_rigger_01","一打雷就要收，我這個禮拜都還沒爬上去過。","雷が鳴ったら片付けなきゃいけなくてさ、今週はまだ一度も上がれてないんだ。","The second it thunders, I have to put it away. I haven't been up there once this week.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch6_t_yard_rigger_02","上次新來的忘了放，人跑去吃飯，回來梯子只剩半支。","この前、新入りが寝かせるのを忘れて飯に行ってさ。戻ったら、はしごが半分なくなってたよ。","Last time the new guy forgot and went to eat. When he got back, there was only half a ladder left.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
-   ["ch6_t_yard_rigger_03","他有賠嗎？","弁償したの？","Did he have to pay for it?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
-   ["ch6_t_yard_rigger_04","他說要分三個月還。那半支還在那邊，都沒有人要搬。","三か月に分けて返すってさ。残りの半分はあそこに置きっぱなしだよ。誰も運びたがらないんだ。","He says he'll pay it off over three months. The other half's still lying there. Nobody wants to move it.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch6_t_yard_rigger_01","一打雷就要收，我這個禮拜都還沒爬上去過。","雷が鳴ったら片付けなきゃいけなくてさ、今週はまだ一度も上がれてないんだ。","The second it thunders, I have to put it away. I haven't been up there once this week.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_t_yard_rigger_02","上次新來的忘了放，人跑去吃飯，回來梯子只剩半支。","この前、新入りが寝かせるのを忘れて飯に行ってさ。戻ったら、はしごが半分なくなってたよ。","Last time the new guy forgot and went to eat. When he got back, there was only half a ladder left.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}],
+   ["ch6_t_yard_rigger_03","他有賠嗎？","弁償したの？","Did he have to pay for it?",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
+   ["ch6_t_yard_rigger_04","他說要分三個月還。那半支還在那邊，都沒有人要搬。","三か月に分けて返すってさ。残りの半分はあそこに置きっぱなしだよ。誰も運びたがらないんだ。","He says he'll pay it off over three months. The other half's still lying there. Nobody wants to move it.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch6_t_yard_rigger_revisit": [
-   ["ch6_t_yard_rigger_revisit_01","妳有看到我的便當嗎？我剛剛明明放在這裡。","俺の弁当、見なかった？　さっき、確かにここに置いたんだけどな。","Have you seen my lunch? I'm sure I left it right here.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch6_t_yard_rigger_revisit_01","妳有看到我的便當嗎？我剛剛明明放在這裡。","俺の弁当、見なかった？　さっき、確かにここに置いたんだけどな。","Have you seen my lunch? I'm sure I left it right here.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch6_b_ladder_down": [
    ["ch6_b_ladder_down_01","好啦，今天又不用做了。","はいはい、今日も仕事はなしだな。","All right. No work again today.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch6_t_stair_boots": [
-   ["ch6_t_stair_boots_01","好大一雙。","大きい長靴だな。","These are huge.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch6_t_stair_boots_01","好大一雙。","大きい長靴だな。","These are huge.",{"emotion":"neutral","intensity":2,"volume":"soft","pace":"normal","contour":"statement"}]
   ],
   "ch6_t_request_ask": [
    ["ch6_t_request_ask_01","這首每個禮拜都有人點喔？","この曲、毎週リクエストが来るの？","Somebody asks for this every week?",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"question"}],
@@ -472,7 +472,7 @@
    ["ch6_t_ledger_read_04","嗯，她每天都來……","うん。毎日来る……","Yeah. Every day...",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"trailing"}]
   ],
   "ch6_t_song_console_placed": [
-   ["ch6_t_song_console_placed_01","前面還有三張，要排隊喔。","前に三枚あるから、順番待ちだな。","There are three ahead of this one. It'll have to wait its turn.",{"emotion":"neutral","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
+   ["ch6_t_song_console_placed_01","前面還有三張，要排隊喔。","前に三枚あるから、順番待ちだな。","There are three ahead of this one. It'll have to wait its turn.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]
   ],
   "ch6_t_song_console_written": [
    ["ch6_t_song_console_written_01","前面還有三張，要排隊喔。","前に三枚あるから、順番待ちだな。","There are three ahead of this one. It'll have to wait its turn.",{"emotion":"warm","intensity":2,"volume":"normal","pace":"normal","contour":"statement"}]

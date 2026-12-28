@@ -5791,9 +5791,9 @@
     {
      "do": "say",
      "speaker": "rin",
-     "text": "妳拿回去吧。我家的人叫我不要亂簽名。",
-     "ja": "持って帰って。家の人に、ほいほい署名するなって言われてるから。",
-     "en": "Take it back. Someone at home told me not to go signing things."
+     "text": "這個我不能簽，我媽叫我不要亂簽名。",
+     "ja": "これには署名できない。むやみに名前を書くなって、昔お母さんに言われたから。",
+     "en": "I can't sign this. My mom used to tell me not to go signing things."
     },
     {
      "do": "camera",

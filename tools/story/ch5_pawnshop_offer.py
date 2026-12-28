@@ -20,7 +20,7 @@ REFUSAL = Option("refuse", "不簽這份保密要約", REFUSE, "帳本跟紀錄�
 QUESTION = Option("ask_ahan", "問她手背上的名字", ASK, "問她阿翰是誰。")
 LEAVE = Option("leave", "先離開", None, "可以再到工作桌找葉談。")
 DECLINE_LINES = (
-    ("rin", "妳拿回去吧。我家的人叫我不要亂簽名。"),
+    ("rin", "這個我不能簽，我媽叫我不要亂簽名。"),
     ("ye", "我知道了，我會照實跟上面報告。"),
 )
 # CH5-3 同一個數字（ST-71）：要約與拒簽在當舖櫃台的舞台上演（tools/story/ch5_offer_counter.py），台詞與選項不變
