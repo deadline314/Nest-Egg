@@ -504,10 +504,10 @@ def build_glass_edge():
     a.open_sky = [
         ('glass_edge_sky', {'landmark_x': 51.0, 'bottom_y': 290.7, 'scroll_scale': 0.03, 'texture_scale': 3, 'source_width': 2048, 'tint': 'Color(1.02, 1.12, 1.3, 1)'}),
         tower('pair', 372.0, 214.0, 0.12, 6, 330, '1, 1, 1'),
-        bank('mid', 280.0, 0.15, 0.8, '1.06, 1.14, 1.3'),
+        bank('mid', 280.0, 0.15, 0.8, '1.05, 1.19, 1.29'),
         tower('torn', 548.0, 246.0, 0.2, 6, 283, '1, 1, 1'),
         tower('slab', 285.0, 266.0, 0.24, 4.4, 202, '1, 1, 1'),
-        bank('near', 306.0, 0.3, 1.6, '1.02, 1.14, 1.36')]
+        bank('near', 306.0, 0.3, 1.6, '1.06, 1.21, 1.39')]
     a.map_extra = {'fixture_tint': [1.0, 0.76, 0.55], 'key_light': {
         'x': 17, 'y': 12, 'color': [1.0, 0.68, 0.4], 'energy': 0.8, 'light_radius': 700,
         'halo_radius': 320, 'halo_alpha': 0.16, 'front_wash': 0.08,
