@@ -1,6 +1,6 @@
 extends "res://tools/scenarios/factory_arms_scenario.gd"
 ## 玻璃邊緣的吊掛步道（NE-708）：用玩家的按鍵走過兩段；第三段起風時站著不蹲，被吹下去。
-##   screenshot.tscn -- --scenario=glass_edge_walk --out=<資料夾>
+##   screenshot.tscn -- --scenario=glass_edge_walk --out=<資料夾>   加 --cross 就蹲低等風停，走到對岸
 const EDGE := {"level": "ch3_glass_edge", "from": 34, "row": 19, "weapon": "pistol", "keep": 120.0}
 
 var walk: SkyWalk
@@ -23,6 +23,14 @@ func run() -> void:
 	await _go_right(81.4, 3.0)
 	await _calm()
 	await _hop(86.0)
+	if "--cross" in OS.get_cmdline_user_args():
+		await _brace()
+		await _hop(92.0)
+		await _hop(98.0)
+		await _go_right(104.0, 4.0)
+		await _watch(func() -> bool: return false, 1.0)
+		await finish()
+		return
 	await _watch(func() -> bool: return player.is_dead(), 8.0)
 	await _watch(func() -> bool: return false, 2.0)
 	await finish()

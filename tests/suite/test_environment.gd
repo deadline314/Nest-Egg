@@ -3035,7 +3035,11 @@ func _test_ground_section() -> void:
 		for run in section._runs:
 			covered += run.size.x
 			check(run.position.y >= level._layout.surface_heights[clampi(int(run.position.x / level._layout.tile_size), 0, level._layout.surface_heights.size() - 1)] + section.start - 0.01, "the section starts below the walkway edge, which stays as it was")
-		check(covered > level._layout.pixel_size().x * 0.6, "the section covers most of the walkway (%.0f px)" % covered)
+		var banks := 0.0  # 走道兩頭的樓；中間的橋墩是一件東西，有自己的圖
+		for column in level._layout.width:
+			if GroundSection._solid(level._layout, column, level._layout.height - 1):
+				banks += level._layout.tile_size
+		check(banks > 0.0 and covered >= banks * 0.9, "the section covers the ground at both ends of the walkway (%.0f of %.0f px)" % [covered, banks])
 		check(not section.is_processing(), "the ground section is drawn once and never redrawn")
 	await end_level(level)
 
@@ -3078,7 +3082,7 @@ func _test_standing_edges() -> void:
 		for box in boxes:
 			check(not ground._solid_tops.any(func(rect: Rect2) -> bool: return rect.intersects(box)), "%s: the container at %s has no glowing edge" % [id, box.position])
 		if id == "ch3_glass_edge":
-			check(ground._platform_tops.size() == layout.platform_rects.size() and things._platform_tops.is_empty(), "the glass walk keeps its own light")
+			check(ground._platform_tops.is_empty() and things._platform_tops.is_empty() and not layout.platform_rects.is_empty(), "the hanging decks and piers have their bright edge in the picture, no line is drawn over it")
 		else:
 			check(ground._platform_tops.is_empty() and not boxes.is_empty(), "every rack in %s waits for a lamp" % id)
 		terrain.free()
