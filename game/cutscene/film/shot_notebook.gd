@@ -94,24 +94,24 @@ static func _ink_edge() -> GradientTexture2D:
 	return _edge
 
 
-## 筆畫放到紙上：右頁往外翹，左頁往外翹得少一點，橫線靠近書脊時往下彎。
+## 筆畫放到紙上：左頁往外翹，右頁往外翹得少一點，橫線靠近書脊時往下彎。
 static func _on_page(stroke: Dictionary, right: bool, out: float, rule: int, high: float) -> PackedVector2Array:
 	var placed := PackedVector2Array()
 	for point: Array in stroke["points"]:
 		var along := out + float(point[0]) * high * (1.0 if right else -1.0)
 		var down := rule * RULE + float(point[1]) * high
-		var spine := 790.0 + down * 0.067
+		var spine := 746.0 - down * 0.067
 		if right:
-			placed.append(Vector2(spine + along, 142.0 + down - 0.157 * (along - 205.0) + 34.0 * exp(-along / 32.0)))
+			placed.append(Vector2(spine + along, 130.0 + down * 0.96 + 0.083 * (372.0 - along) + 24.0 * exp(-along / 34.0)))
 		else:
-			placed.append(Vector2(spine - along, 130.0 + down * 0.96 + 0.083 * (372.0 - along) + 24.0 * exp(-along / 34.0)))
+			placed.append(Vector2(spine - along, 142.0 + down - 0.157 * (along - 205.0) + 34.0 * exp(-along / 32.0)))
 	return placed
 
 
 func _show(t: float) -> void:
 	var near := smoothstep(0.0, seconds, t)
 	var zoom := lerpf(1.02, 1.36, near)
-	var focus := Vector2(lerpf(960.0, 1215.0, near), lerpf(530.0, 465.0, near))
+	var focus := Vector2(lerpf(960.0, 1130.0, near), lerpf(530.0, 465.0, near))
 	_camera.scale = Vector2.ONE * zoom
 	_camera.position = (FRAME * 0.5 - focus * zoom).clamp(FRAME - FRAME * zoom, Vector2.ZERO)
 	_held.visible = t < TAKE_PEN
@@ -150,5 +150,5 @@ func _show(t: float) -> void:
 		nib = (_writing[-1]["points"] as PackedVector2Array)[-1] + Vector2(26.0, 34.0) * up
 	_hand.position = nib + LIFT * up
 	_hand.rotation = 0.03 * sin(t * 2.1) * (0.4 + up)
-	_shade.position = nib + Vector2(9.0, 16.0) + Vector2(10.0, 14.0) * up
+	_shade.position = nib + Vector2(-9.0, 16.0) + Vector2(-10.0, 14.0) * up     # 燈在右上
 	_shade.rotation = _hand.rotation
