@@ -115,12 +115,15 @@ const MEET_FOLLOW := 75.0
 const MEET_IN := 20.0
 const MEET_REACH := Vector2(5.0, 13.4)
 const MEET_UNTIL := 0.42
+const SLIDE_SHARE := 0.5  ## 反擊的前搖有幾成是在撥開他的武器
 const MEET_RISE := Vector2(12.0, 3.0)  ## 手比原本的架勢最多高多少、低多少；刀身會跟著轉的再多低一點
 const MEET_LOWER := 8.0
 const MEET_FLIP := 0.5  ## 刀尖朝下接要近這麼多才翻過去，翻回來也是
 const MEET_SETTLED := 0.2  ## 架好這麼久才翻，剛按下去時人還沒蹲低，看起來每一下都偏低
 const MEET_UPRIGHT := -1.05  ## 平常刀立著接，往前斜一點
 const GUARD_SLACK := 1.0
+const REAR_HAND_FOLD := 0.12  ## 揮得快時肩膀往前轉，柄尾還是可能貼到後肩一兩格：手肘折緊也不放開
+const REAR_HAND_ROOM := 0.32  ## 雙手刀：柄尾離後肩至少是手臂長的幾倍
 const MEET_CLEAR := 10.0  ## 架著的時候，對方武器的尖端停在肩膀前面這麼遠
 ## 另一隻手扣住握刀的手腕：從手腕往手肘幾成的地方。
 const BRACE_AT := 0.12
@@ -795,9 +798,9 @@ func _update_melee_path(delta: float) -> PackedFloat32Array:
 			_flow.watch(path, delta)
 		if player.melee.guard.is_shown():
 			path[0] += _guard_pitch() * float(player.melee.guard.move.get("aim", 0.0))
-			_meet_blow(path, delta)
+			_meet_blow(path, delta, player.melee.guard.move.get("meet", []))
 		else:
-			_met = 0.0
+			_meet_blow(path, delta, _slide_along())
 	_input.melee_clip_weight = -1.0
 	if path.is_empty():
 		if _input.melee_ready.is_finite() and _input.melee_path_w > 0.0:
@@ -819,6 +822,7 @@ func _update_melee_path(delta: float) -> PackedFloat32Array:
 				_input.melee_path_w = maxf(_input.melee_path_w, held - delta * MELEE_FLOW_RELEASE)
 			_input.melee_clip_weight = _input.melee_path_w
 	if not path.is_empty():
+		_keep_rear_hand(path)
 		_input.melee_path_angle = path[0]
 		_input.melee_path_reach = path[1]
 		_melee_held.turn = _flow.weapon_turn if _input.melee_flow else 0.0
@@ -831,12 +835,32 @@ func _update_melee_path(delta: float) -> PackedFloat32Array:
 	return path
 
 
+## 雙手刀的柄尾經過後肩旁邊時，後手肘折不進去會放開：整把往前讓一點，左手一路扶著上去。握點會滑的長柄自己會讓，不用這個。
+func _keep_rear_hand(path: PackedFloat32Array) -> void:
+	var along := _melee_held.fixed_second() / absf(rig.global_transform.get_scale().x)
+	if along == 0.0 or _second_hand_hold() < 1.0 or not rig.has_bone(&"arm_back_upper"):
+		return
+	var hand := Vector2.from_angle(path[0]) * path[1]
+	var from := rig.animator.bone_pos(&"arm_back_upper") - rig.animator.bone_pos(&"arm_front_upper")
+	var rear := hand + Vector2.from_angle(path[0] + path[2]) * along - from
+	var room := (rig.rest(&"arm_back_lower").length() + rig.rest(&"hand_back").length()) * REAR_HAND_ROOM
+	if rear.length() >= room:
+		return
+	var blade := path[0] + path[2]
+	hand.x += sqrt(room * room - rear.y * rear.y) - rear.x
+	path[0] = hand.angle()
+	path[1] = hand.length()
+	path[2] = wrapf(blade - path[0], -PI, PI)
+
+
 ## 用刀身去接打過來的武器（NE-654）：刀橫在它來的方向上，碰在刀身中段，高低跟著變；手搆不到的部分就照原本的架勢。
-func _meet_blow(path: PackedFloat32Array, delta: float) -> void:
+func _meet_blow(path: PackedFloat32Array, delta: float, meet: Array) -> void:
+	if meet.is_empty():
+		_met = 0.0
+		return
 	var guard := player.melee.guard
 	var line := PackedVector2Array()
-	var meet: Array = guard.move.get("meet", [])
-	if not meet.is_empty() and guard.part != MeleeGuard.Part.LOWER and not (guard.part == MeleeGuard.Part.COUNTER and guard.progress > MEET_UNTIL):
+	if guard.part != MeleeGuard.Part.LOWER and not (guard.part == MeleeGuard.Part.COUNTER and guard.progress > MEET_UNTIL):
 		line = _blow_coming()
 	var near := 0.0
 	if not line.is_empty():
@@ -876,6 +900,14 @@ func _meet_blow(path: PackedFloat32Array, delta: float) -> void:
 	path[2] = wrapf(blade - path[0], -PI, PI)
 
 
+## 反擊撥開他的武器：刀身貼著它，碰到的地方從 meet 的第一個數滑到第二個；沒有在撥就是空的。角度照招式的路徑。
+func _slide_along() -> Array:
+	var span: Array = player.melee.attack.get("meet", []) if player.melee.is_active() else []
+	if span.is_empty() or _input.action_t > MeleeModule.POSE_ACTIVE_FROM:
+		return []
+	return [lerpf(span[0], span[1], clampf(_input.action_t / MeleeModule.POSE_ACTIVE_FROM / SLIDE_SHARE, 0.0, 1.0)), 0.0]
+
+
 ## 完美格擋滑到他背後（NE-654）：人已經轉了半圈，這一格起真的面向他；腳留在原地，前腳變後腳。
 func _turn_to_his_back() -> void:
 	var guard := player.melee.guard
@@ -897,29 +929,46 @@ func meeting() -> float:
 
 
 ## 他的武器離剛好碰到的位置差幾像素：正的是伸得太深、會穿過身體，負的是還搆不到。
-func blow_gap(enemy: Enemy) -> float:
+func blow_gap(enemy: Enemy, past_face := false) -> float:
 	var line := enemy.incoming_weapon()
 	if line.is_empty():
 		return 0.0
-	var deep := MEET_CLEAR - (rig.to_local(line[1]) - rig.animator.bone_pos(&"arm_front_upper")).x
+	var front := rig.animator.bone_pos(&"arm_front_upper").x
+	if past_face:  # 還在揮的時候會經過臉前面：從比較前面的那個算
+		front = maxf(front, rig.animator.bone_pos(&"head").x)
+	var deep := MEET_CLEAR - (rig.to_local(line[1]).x - front)
 	return deep * absf(rig.global_transform.get_scale().x)
+
+
+## 他的武器離手上的武器幾像素。
+func blow_apart(enemy: Enemy) -> float:
+	var line := enemy.incoming_weapon()
+	if line.is_empty():
+		return 0.0
+	var near := Geometry2D.get_closest_points_between_segments(_melee_held.hold().origin, _melee_held.drawn_tip(), line[0], line[1])
+	return near[0].distance_to(near[1])
 
 
 ## 面前最近、正要打過來的那一件武器：[手, 尖端]。
 func _blow_coming() -> PackedVector2Array:
+	var foe := foe_swinging()
+	return foe.incoming_weapon() if foe != null else PackedVector2Array()
+
+
+## 面前最近、正拿武器打過來的人。
+func foe_swinging() -> Enemy:
 	var best := MEET_RANGE
-	var line := PackedVector2Array()
+	var foe: Enemy = null
 	for node in get_tree().get_nodes_in_group(&"enemies"):
 		var enemy := node as Enemy
 		if enemy == null or enemy.is_dying():
 			continue
 		var gap := (enemy.global_position.x - player.global_position.x) * player.facing
 		if gap > 0.0 and gap < best and absf(enemy.global_position.y - player.global_position.y) < MEET_RANGE * 0.5:
-			var its := enemy.incoming_weapon()
-			if not its.is_empty():
+			if not enemy.incoming_weapon().is_empty():
 				best = gap
-				line = its
-	return line
+				foe = enemy
+	return foe
 
 
 ## 架著的時候不是定住的（NE-654）：慢慢呼吸，剛擋下一擊時全身用力在抖，幾下之後穩住。(骨盆前後, 骨盆上下, 胸口轉角)
@@ -1234,6 +1283,7 @@ func _physics_process(delta: float) -> void:
 	if _input.melee_second:
 		_input.melee_second_target = rig.to_local(_second_grip_now(_melee_held.second_grip()))
 		_input.melee_second_angle = _second_angle()
+		_input.melee_second_near = REAR_HAND_FOLD if _melee_held.fixed_second() < 0.0 else HumanoidAnimator.SECOND_HAND_MIN
 		if player.melee.two_handed_now():
 			rig.second_hand_on_weapon = true  # 雙手招式的第一格就握拳，不先閃一格張開的手；真的搆不搆得到，姿勢算完會重寫。
 	rig.animate(delta, _input)
@@ -1257,7 +1307,7 @@ func _physics_process(delta: float) -> void:
 		# 長柄武器的後手可以沿著桿子滑：握在桿上離後肩最近、搆得到的那一點（手臂短，伸直刺擊時固定的握點會搆不到）。
 		var shoulder := rig.bone(&"arm_back_upper").global_position if rig.has_bone(&"arm_back_upper") else _melee_held.second_grip()
 		var grip := _second_grip_now(second_grip(shoulder) if player.melee.two_handed_now() else _melee_held.second_grip())
-		if rig.place_second_hand(grip, _second_angle()):
+		if rig.place_second_hand(grip, _second_angle(), _input.melee_second_near):
 			_melee_held.remember_second_grip(grip)
 			_hold_second_pose()
 	elif second_hold < 1.0 and _input.melee_grip and not _input.shield_forward:
@@ -1319,8 +1369,6 @@ func _present_turn(delta: float) -> void:
 	if _input.melee_flow and _flow.spin != Vector3.ZERO:
 		rig.present_spin(_input, _flow.spin)
 	else:
-		if rig.turn.is_spinning():
-			rig.turn.finish()
 		if player.melee.is_active():
 			rig.turn.snap_upper()  # 出招立刻接上，刀不會從轉到一半的手裡揮出去
 		if _on_shoulder:
@@ -1530,23 +1578,27 @@ func _record_edge() -> void:
 
 ## 熱刃的刀光：從出手前停著的那一格就開始記。最快的一下只有一格，緊接著就是命中的定格，從出手後才記就什麼都看不到。
 func _record_heat() -> void:
-	if not shows_melee_weapon() or not player.melee.is_active():
+	var guard := player.melee.guard
+	var answering := guard.part == MeleeGuard.Part.COUNTER
+	if not shows_melee_weapon() or not (answering or player.melee.is_active()):
 		_wake_open = false
 		return
 	var hold := _melee_held.hold()
-	var progress := player.melee.pose_progress()
-	if progress < MeleeModule.POSE_ACTIVE_FROM:
+	var progress := guard.progress if answering else player.melee.pose_progress()
+	var cut := MeleeGuard.CUT if answering else Vector2(MeleeModule.POSE_ACTIVE_FROM, EDGE_RECORD_TO)
+	if progress < cut.x:
 		_wake_from = hold
 		_wake_open = false
 		return
-	var seconds := float((player.melee.attack["trail"] as Dictionary).get("heat", 0.0))
-	if seconds <= 0.0 or progress > EDGE_RECORD_TO:
+	var trail: Dictionary = guard.move if answering else player.melee.attack["trail"]
+	var seconds := float(trail.get("heat", 0.0))
+	if seconds <= 0.0 or progress > cut.y:
 		return
 	var length := minf(player.melee.set_in_use.contact_span().y, _melee_held.tip_point().distance_to(hold.origin))
 	if not _wake_open:
 		_wake_open = true
 		_wake = (_wake + 1) % _wakes.size()
-		var spun := _flow.spin != Vector3.ZERO
+		var spun: bool = _flow.spin != Vector3.ZERO and not trail.get("upright", false)  # upright：轉身之後往上劈的刀，刀光不是平的一圈
 		_wakes[_wake].begin(seconds, _front_layer() if spun else z_index, spun)
 		_wakes[_wake].add(_wake_from.origin, _wake_from.x, length)
 	_wakes[_wake].add(hold.origin, hold.x, length)

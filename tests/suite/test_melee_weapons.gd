@@ -69,6 +69,7 @@ func run() -> void:
 	await _test_glaive_guard()
 	await _test_dagger_slip()
 	await _test_dagger_guard()
+	await _test_blade_guard()
 	await _test_whip_guard()
 	await _test_whip_catch()
 	await _test_tail_contacts()
@@ -1772,6 +1773,56 @@ func _test_dagger_guard() -> void:
 			key["bones"]["arm_front_upper"] = float(key["bones"]["arm_front_upper"]) - blow
 		PadInput.release(&"block")
 		await end_level(level)
+
+
+## 熱刃雙手格擋（NE-654）：左手一路扶著刀柄；棍子停在刀身上，不先穿過頭；反擊 0.6 秒後就能閃開或接下一刀。
+func _test_blade_guard() -> void:
+	var actions: Dictionary = RigLibrary.load_json(HumanoidAnimator.ACTIONS_PATH)["actions"]
+	var keys: Array = actions["ch2_escort.windup"]["keys"].slice(-2) + actions["ch2_escort.strike"]["keys"]
+	for face in [1, -1]:
+		for blow: float in [-0.3, 0.0, 0.45]:
+			await open_level(10.0)
+			var player := _arm("melee_blade")
+			_aim(player, Vector2(face, 0.0))
+			await physics_frames(12)
+			for key: Dictionary in keys:
+				key["bones"]["arm_front_upper"] = float(key["bones"]["arm_front_upper"]) + blow
+			var label := "熱刃朝%s接%s的一棍" % ["右" if face > 0 else "左", {-0.3: "打高", 0.0: "平打", 0.45: "打低"}[blow]]
+			var foe := await _blow_meets(player, face, label)
+			PadInput.release(&"block")
+			await physics_frames(50)
+			foe.fsm.transition(&"patrol")
+			var close := INF
+			var loose := 0
+			var visual := player._visual
+			await _wait_until(func() -> bool: return foe.fsm.is_in(&"windup") and foe._telegraph_left < 0.06, 300)
+			PadInput.press(&"block")
+			var left := -1.0
+			var spent := 0.0
+			var clock := -1.0
+			for i in 400:
+				await physics_frames(1)
+				var line := foe.incoming_weapon()
+				if not line.is_empty() and not player.melee.is_active():
+					var brow := visual.rig.bone(&"head").global_position + Vector2(0.0, -5.0)
+					close = minf(close, Geometry2D.get_closest_point_to_segment(brow, line[0], line[1]).distance_to(brow))
+				loose += int(not visual.rig.second_hand_on_weapon)
+				if player.melee.is_active() and left < 0.0:
+					PadInput.release(&"block")  # 一直按著會在能閃開的那一刻架起來
+					if clock != player.melee.time:  # 頓幀不算
+						spent += player.get_physics_process_delta_time()
+					clock = player.melee.time
+					if player.melee.can_evade():
+						left = spent
+				if left >= 0.0:
+					break
+			for key: Dictionary in keys:
+				key["bones"]["arm_front_upper"] = float(key["bones"]["arm_front_upper"]) - blow
+			check(close > 7.0, "%s 剛架起來棍子也不穿過頭（最近 %.1f 像素）" % [label, close])
+			check(loose == 0, "%s 左手一直扶著刀柄（放開 %d 格）" % [label, loose])
+			check(left > 0.0 and left < 0.65, "%s 反擊 %.2f 秒後就能閃開" % [label, left])
+			PadInput.release(&"block")
+			await end_level(level)
 
 
 ## 鞭子的格擋（NE-654）：按一下只有一次機會，按住沒有用；抓準就捲走丟回最近那個開槍的人。

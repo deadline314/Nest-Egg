@@ -7,7 +7,7 @@ extends RefCounted
 const FIELDS: PackedStringArray = ["windup", "active", "recovery", "cancel_after", "damage", "range", "advance", "move_scale", "stagger", "impact", "knockback", "event", "trail", "sounds",
 		"shape", "height", "arc_degrees", "min_range", "aim_follow", "sweep", "hitstop", "pose", "impact_fx", "guard_cost",
 		"follow", "hits", "body", "path", "grip", "feedback", "feet", "spin", "whip_arc", "behind", "butt", "contact_span",
-		"evade_after", "evade_windup", "lift", "hop", "plunge", "coil", "yank", "slip"]  # 最後一行是 NE-277 的完整招式欄位（feet 是 NE-488 的踏步，選用），說明見 MeleeMove；其後是取消與空中（見 _link_field_problems）
+		"evade_after", "evade_windup", "lift", "hop", "plunge", "coil", "yank", "slip", "answer", "meet"]  # 最後一行是 NE-277 的完整招式欄位（feet 是 NE-488 的踏步，選用），說明見 MeleeMove；其後是取消與空中（見 _link_field_problems）
 ## Broad authoring bounds, preserving every existing attack's balance values.
 const COMBO_WINDOW_MAX := 2.0
 const NUMERIC_LIMITS := {
@@ -313,7 +313,7 @@ static func definition_problems(raw: Variant, source: String) -> PackedStringArr
 ## 停在 hold_at 的動作進度）、repeat（重複，按著就一直出這一招）或 grab（捲住，按著繃緊、放開或滿 max 秒就接
 ## release 那一招，沒捲到就收回來）；hint 是一句說明。
 ## 格擋數字的上限（下限都是 0）：移動與震退的倍率、跟著準星轉幾成、頂飛的速度、錘頭被推出去幾像素。
-const GUARD_LIMITS := {"move": 1.5, "push": 3.0, "aim": 1.5, "launch": 600.0, "ram": 14.0, "tap": 1.0, "counter": 3.0, "pull": 400.0, "screen": 24.0}
+const GUARD_LIMITS := {"move": 1.5, "push": 3.0, "aim": 1.5, "launch": 600.0, "ram": 14.0, "tap": 1.0, "counter": 3.0, "pull": 400.0, "screen": 24.0, "heat": 0.6}
 const HOLD_MODES: PackedStringArray = ["charge", "sustain", "repeat", "grab"]
 const HOLD_MAX_SECONDS := 3.0
 
@@ -402,14 +402,17 @@ func link_moves() -> Array:
 ## evade_windup 前搖中可以閃避離開（已付的電量不退）、lift 在空中出手時往上托的速度（一次離地只托一次）、
 ## hop 站在地上時一開始就往上跳的速度（配 plunge 用：躍起再扎下來）、plunge 在空中時舉著武器以這個速度下墜，落地才出手、
 ## slip 滑到踉蹌的人背後才出手（SlipPast），面前沒有這種人就改出這裡寫的那一招、
+## answer 格擋後的反擊：不花電、打出去之前不會受傷；meet 撥開他的武器時，刀身從哪裡滑到哪裡碰著它（0 握把～1 刃尖）、
 ## coil 打中就捲住（鞭）、yank 拉捲住的東西；沒捲到就輪不到它，連段從第一下重來（WhipCatch）。
 static func _link_field_problems(raw: Dictionary, recovery: float, source: String) -> PackedStringArray:
 	var errors := PackedStringArray()
 	if raw.has("evade_after") and (not _number(raw.evade_after) or float(raw.evade_after) < 0.0 or float(raw.evade_after) > recovery):
 		errors.append(source + "/evade_after must be within recovery")
-	for field: String in ["evade_windup", "coil", "yank", "butt"]:
+	for field: String in ["evade_windup", "coil", "yank", "butt", "answer"]:
 		if raw.has(field) and not raw[field] is bool:
 			errors.append("%s/%s must be boolean" % [source, field])
+	if raw.has("meet") and not (raw.meet is Array and (raw.meet as Array).size() == 2 and raw.meet.all(func(value: Variant) -> bool: return _number(value) and float(value) >= 0.0 and float(value) <= 1.0)):
+		errors.append(source + "/meet must be [from, to] inside 0-1")
 	for field: String in ["lift", "hop", "plunge"]:
 		if raw.has(field) and (not _number(raw[field]) or float(raw[field]) <= 0.0 or float(raw[field]) > 1000.0):
 			errors.append("%s/%s must be in (0,1000]" % [source, field])
@@ -522,7 +525,7 @@ static func _attack_problems(raw: Variant, source: String) -> PackedStringArray:
 	else:
 		var trail: Dictionary = raw.trail
 		for key: Variant in trail:
-			if key not in ["radius", "arc", "life", "width", "brightness", "afterimage", "color", "style", "edge_width", "heat"]:
+			if key not in ["radius", "arc", "life", "width", "brightness", "afterimage", "color", "style", "edge_width", "heat", "upright"]:
 				errors.append("%s/trail/%s unknown field" % [source, key])
 		for field: String in ["radius", "arc", "life", "width", "brightness"]:
 			if not _number(trail.get(field)) or float(trail[field]) <= 0.0:
@@ -538,6 +541,8 @@ static func _attack_problems(raw: Variant, source: String) -> PackedStringArray:
 			errors.append(source + "/trail/edge_width must be between 0 and 12 pixels")
 		if trail.has("heat") and (not _number(trail.heat) or float(trail.heat) <= 0.0 or float(trail.heat) > 0.6):
 			errors.append(source + "/trail/heat must be between 0 and 0.6 seconds")
+		if not trail.get("upright", false) is bool:
+			errors.append(source + "/trail/upright must be boolean")
 		if not trail.get("afterimage", false) is bool:
 			errors.append(source + "/trail/afterimage must be boolean")
 		if not trail.get("color", "#35e0ff") is String or not str(trail.get("color", "#35e0ff")).is_valid_html_color():
@@ -571,13 +576,14 @@ func validate() -> PackedStringArray:
 ## tap 只能按一下（甩空後幾秒不能再擋）、counter 丟回去的傷害是一般反彈的幾倍、pull 把近戰的人扯倒的速度、
 ## meet 去接對方打過來的武器（高低跟著變，碰到就架住）：[碰在握把到刃尖的哪裡, 轉成跟它垂直幾成]、
 ## dig 站定之外再踩出去幾像素：{struck 被打那一下, counter 反擊}，各是 [前腳, 後腳]、slip.turn 反擊到這個進度時已經在他背後、轉過來面對他、
+## heat 反擊切過去時刀光留幾秒、answer 完美格擋擋下近身的一擊時直接出的那一招（attacks 裡寫 answer: true 的），
 ## snag 捲到人時反擊改用的 pose 與 path（分段的時間與三個交接的姿勢都和原本一樣）。
 static func _guard_problems(raw: Variant, source: String) -> PackedStringArray:
 	if not raw is Dictionary or not (raw as Dictionary).get("path") is Array or not (raw as Dictionary).get("pose") is String:
 		return PackedStringArray([source + " needs a path and a pose"])
 	var def: Dictionary = raw
 	for key: Variant in def:
-		if key not in ["pose", "path", "grip", "move", "push", "aim", "times", "stance", "launch", "ram", "tap", "counter", "pull", "snag", "slip", "brace", "screen", "meet", "dig"]:
+		if key not in ["pose", "path", "grip", "move", "push", "aim", "times", "stance", "launch", "ram", "tap", "counter", "pull", "snag", "slip", "brace", "screen", "meet", "dig", "heat", "answer"]:
 			return PackedStringArray(["%s/%s unknown field" % [source, key]])
 	var errors := MeleeMove.problems(def, source)
 	if def.has("brace") and not def["brace"] is bool:

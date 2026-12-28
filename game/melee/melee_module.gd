@@ -399,7 +399,7 @@ func start_attack(continue_combo: bool, entry := "") -> bool:
 	if not is_finite(cost) or cost < 0.0 or cost > host.guard or (cost > 0.0 and host._guard_lockout_left > 0.0):
 		end(false)
 		return false
-	if weapon != null and weapon.is_melee() and not def.get("yank", false) and not _spend_charge(weapon):  # 拉的電在捲住時付過了
+	if weapon != null and weapon.is_melee() and not def.get("yank", false) and not def.get("answer", false) and not _spend_charge(weapon):  # 拉的電在捲住時付過了
 		end(false)
 		return false
 	if host.loadout.active_weapon() != weapon:
@@ -447,6 +447,15 @@ func start_attack(continue_combo: bool, entry := "") -> bool:
 		host.slip.start(host.slip.find(SLIP_REACH), float(def["windup"]))
 	if not windup_sound.is_empty():   # 拖著、舉起來也有聲音；揮空與命中另外各有自己的
 		Sfx.play_named(windup_sound, -6.0)
+	return true
+
+
+## 完美格擋之後的反擊：這把武器寫了 answer 就出那一招，打出去之前不會受傷。
+func answer() -> bool:
+	var id := str(guard_move().get("answer", ""))
+	if id.is_empty() or not start_attack(false, id):
+		return false
+	host.health.grant_invulnerability(float(attack["windup"]) + float(attack["active"]), false)
 	return true
 
 
@@ -734,7 +743,9 @@ func _strike_ground() -> void:
 ## 刀砍進牆裡：在牆面劃出火花與刮痕，刀被彈回來。一招一次；地板不算，低位的收刀本來就會擦過地面。
 func _strike_wall() -> void:
 	var held := host._visual.melee_held()
-	var query := PhysicsRayQueryParameters2D.create(held.hold().origin, held.tip_point(), Layers.WORLD)
+	var hold := held.hold().origin
+	# 從身體的位置量起：貼著牆揮，手會先伸進牆裡，從手量就碰不到牆面。
+	var query := PhysicsRayQueryParameters2D.create(Vector2(host.global_position.x, hold.y), held.tip_point(), Layers.WORLD)
 	var struck := host.get_world_2d().direct_space_state.intersect_ray(query)
 	if struck.is_empty() or absf((struck["normal"] as Vector2).x) < WALL_NORMAL:
 		return

@@ -3009,12 +3009,12 @@ func _hangs_from(bone_name: StringName, ancestor: StringName) -> bool:
 
 
 ## 雙手近戰武器的後手握點；保留原本的可達範圍判斷。
-func place_second_hand(target: Vector2, hand_angle: float) -> bool:
+func place_second_hand(target: Vector2, hand_angle: float, nearest := SECOND_HAND_MIN) -> bool:
 	if not (_rig.has_bone(&"arm_back_upper") and _rig.has_bone(&"arm_back_lower") and _rig.has_bone(&"hand_back")) or not _global_pos.has(&"arm_back_upper"):
 		return false
 	var reach := _rig.rest(&"arm_back_lower").length() + _rig.rest(&"hand_back").length()
 	var distance: float = (target - (_global_pos[&"arm_back_upper"] as Vector2)).length()
-	if distance > reach * SECOND_HAND_REACH or distance < reach * SECOND_HAND_MIN:
+	if distance > reach * SECOND_HAND_REACH or distance < reach * nearest:
 		return false
 	_reach_arm(&"arm_back_upper", target - _rig.shaft_grip_offset(&"hand_back").rotated(hand_angle), hand_angle)
 	for bone_name: StringName in ARM_CHAINS[1]:
@@ -3059,7 +3059,7 @@ func _second_hand_reaches(input: RigInput, weapon: Dictionary) -> bool:
 		return false
 	var reach := _rig.rest(&"arm_back_lower").length() + _rig.rest(&"hand_back").length()
 	var distance: float = (input.melee_second_target - (_global_pos[&"arm_back_upper"] as Vector2)).length()
-	return distance <= reach * SECOND_HAND_REACH and distance >= reach * SECOND_HAND_MIN
+	return distance <= reach * SECOND_HAND_REACH and distance >= reach * input.melee_second_near
 
 
 ## 空著垂下的遠側手臂要藏在身體後面：側面看一個站著的人，遠側的手被髖擋住。垂放角度依這副骨架量出來——

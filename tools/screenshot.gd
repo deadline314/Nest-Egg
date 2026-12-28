@@ -107,6 +107,14 @@ func _ready() -> void:
 		push_error("[Screenshot] 無法建立截圖資料夾：%s" % _out_dir)
 		get_tree().quit(2)
 		return
+	if _scenario.begins_with("scene:"):  # 任何一支自己存圖、自己結束的開發場景（scene:res://tools/….tscn），讓遠端也能跑
+		var scene := (load(_scenario.trim_prefix("scene:")) as PackedScene).instantiate()
+		if scene.get_script() == null or not (scene.get_script() as Script).can_instantiate():  # 腳本壞了不會自己結束，遠端會一直等到逾時
+			push_error("[Screenshot] 開發場景的腳本讀不進來：%s" % _scenario)
+			get_tree().quit(2)
+			return
+		add_child.call_deferred(scene)
+		return
 	_run.call_deferred()
 
 

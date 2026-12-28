@@ -15,6 +15,8 @@ const LINK_FROM := 0.5
 const GUARD_CATCH := 34.0
 ## 刀被彈回來 1 弧度，握把往身體縮幾單位。
 const STRIKE_REACH := 6.0
+## 刀和下一招的預備差這麼多弧度以上，就不能只挑近的方向轉。
+const HALF_TURN := 2.4
 
 var move: Dictionary = {}
 var progress := -1.0
@@ -113,6 +115,10 @@ func path(melee: MeleeModule, delta: float) -> PackedFloat32Array:
 	if not _offset.is_finite():
 		_offset = _shown - target if _linked else Vector3.ZERO
 		_offset = Vector3(wrapf(_offset.x, -PI, PI), _offset.y, wrapf(_offset.z, -PI, PI))
+		if _linked and absf(_offset.z) > HALF_TURN:  # 差將近半圈，往哪邊轉都算近：照這一招自己舉刀的方向走，刀才不會從腳邊繞上去
+			var start := melee.path_of(move, 0.0)
+			var from := start[0] + start[2]
+			_offset.z = from + wrapf(_shown.z - from, -PI, PI) - target.z
 		_offset_rate = _rate if _linked else Vector3.ZERO
 		_shown = target + _offset  # 同一個角度可能差整圈：換成新招的寫法，不然下一格的速度會多算一整圈
 	var step := (_offset_rate + _offset * _catch) * delta

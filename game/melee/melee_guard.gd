@@ -8,6 +8,8 @@ extends RefCounted
 const RAISED := 0.2
 const STRUCK := 0.4
 const COUNTER := 0.7
+## 反擊時刀切過去的那一段：guard 寫了 heat（秒）的武器在這裡留刀光。
+const CUT := Vector2(0.46, 0.62)
 ## 沒寫 times 時每一段幾秒：架起、被震、反擊、放下。
 const TIMES: Array[float] = [0.09, 0.2, 0.32, 0.16]
 

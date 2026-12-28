@@ -20,6 +20,9 @@ extends CharacterBody2D
 
 ## 敵人的槍口火焰比玩家的同一種槍小一些（畫面上同時有好幾個在開火），拋殼口在槍口後面幾像素。
 ## 頭目登場時，其他人離主角至少這麼遠（世界像素，約兩個肩寬）。
+## 武器被撥開時，揮完收回來的動作演到哪裡（那一段正好是手臂落到最低、人往前栽）。
+const BLOW_PRESS := 0.7  ## 每秒往下壓動作的幾成
+const BLOW_THROUGH := 0.35
 const GIVE_WAY_GAP := 56.0
 ## 離畫面邊緣這麼近的才需要在淡入前擺好姿勢（畫面寬高的比例）。
 const ARRIVE_MARGIN := 0.35
@@ -207,6 +210,9 @@ var _stun_left := 0.0
 ## 打出去的武器被架住（NE-654）：還要停幾秒、放開時往後退多快。
 var _blow_left := 0.0
 var _blow_push := 0.0
+## 被撥開的武器往下滑掉要幾秒；0＝停在碰到的那裡。
+var _blow_slide := 0.0
+var _swing_stopped := -1.0  ## 揮到架好的刀上停在動作的哪裡；負的＝沒有停
 ## 被叫停（hush_for）：站直等著，不是暈眩；離玩家太近的往自己那一側退開。
 var _hushed := false
 ## 被鞭子捲住（WhipCatch）：槍口垂下來，不再指著人。
@@ -858,9 +864,16 @@ func _update_rig_action() -> void:
 		_rig_input.action = reaction.pose
 		_rig_input.action_t = reaction.pose_progress()
 		return
+	if _swing_stopped >= 0.0 and _blow_slide <= 0.0 and (_blow_left > 0.0 or fsm.is_in(&"windup") or (fsm.is_in(&"strike") and fsm.time_in_state < 0.03)):
+		_rig_input.action = StringName(str(data.rig_actions.get("windup", "")))
+		_rig_input.action_t = _swing_stopped
+		_rig_input.staggered = false
+		return
+	_swing_stopped = -1.0
 	if _blow_left > 0.0:
-		_rig_input.action = StringName(str(data.rig_actions.get("strike", "")))
-		_rig_input.action_t = 0.0
+		var strike := str(data.rig_actions.get("strike", ""))
+		_rig_input.action = StringName(str(data.rig_actions.get("recover", strike)) if _blow_slide > 0.0 else strike)
+		_rig_input.action_t = (1.0 - _blow_left / _blow_slide) * BLOW_THROUGH if _blow_slide > 0.0 else 0.0
 		_rig_input.staggered = false
 		return
 	_rig_input.action = action
@@ -1417,12 +1430,25 @@ func incoming_weapon() -> PackedVector2Array:
 	return PackedVector2Array()
 
 
-## 這一擊被武器架住：停在碰到的那個姿勢，放開時用 push 的速度退開。
-func hold_blow(seconds: float, push: float) -> void:
+## 還沒判定，武器已經揮到架好的刀上：姿勢停在這裡，不穿過去（NE-654）。判定照原本的時間。
+func stop_swing() -> void:
+	if _swing_stopped < 0.0 and fsm.is_in(&"windup"):
+		_swing_stopped = _rig_input.action_t
+
+
+## 架住了但兩件武器還沒貼在一起：再往下壓一點，不懸在半空。
+func press_swing(delta: float) -> void:
+	if _swing_stopped >= 0.0:
+		_swing_stopped = minf(1.0, _swing_stopped + delta * BLOW_PRESS)
+
+
+## 這一擊被武器架住：停在碰到的那個姿勢，放開時用 push 的速度退開。slides＝被撥開，武器帶著人往下滑過去。
+func hold_blow(seconds: float, push: float, slides := false) -> void:
 	if incoming_weapon().is_empty():
 		return
 	_blow_left = seconds
 	_blow_push = push
+	_blow_slide = seconds if slides else 0.0
 
 
 func is_blow_held() -> bool:

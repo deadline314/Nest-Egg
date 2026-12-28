@@ -1,12 +1,13 @@
 extends ScenarioBase
 ## 近戰連段的連續畫面（NE-237），要 Forward+ 原生視窗：
-##   godot --path . res://tools/melee_link_film.tscn --fixed-fps 60 -- --out=<絕對資料夾> --weapon=blade [--combo]（只拍一套連段就結束）
+##   godot --path . res://tools/melee_link_film.tscn --fixed-fps 60 -- --out=<絕對資料夾> --weapon=blade [--profile=thermal_blade_10] [--combo]（只拍一套連段就結束；--times=3 打幾套、--away=9 對手站幾格外、--zoom=2.4 拉近）
 ##   --catch：只拍鞭子按住捲住、放開拉（NE-653）：瞄頭、手、腳各一次，再對太重的人與地上的鐵管各一次。
+##   --drag：只拍拿著武器走路、回頭、跳（鞭子拖在地上）。
 ##   --guard：只拍格擋（NE-654）：架著挨押運手高、中、低三棍 → 放開 → 下一棍完美格擋、接反擊。他自己走近、自己揮，工具只按格擋。
 ## 一段實際操作（真的按鍵事件，不直接改招式）：連段打完 → 閃避 → 閃避接攻擊再接連段 → 起跳空中招 → 命中後換槍開火。
 ## 每個物理步存一張 <武器>/f0000.jpg；每一格在做什麼（招式、階段、人在不在地上）寫進 <武器>/steps.json。
 
-const DISTANCES := {"dagger": 2.3, "blade": 2.0, "maul": 2.2, "glaive": 3.4, "whip": 5.5}
+const DISTANCES := {"dagger": 2.3, "blade": 2.4, "maul": 2.2, "glaive": 3.4, "whip": 5.5}
 ## 落到離地幾像素時按空中招：輕招落地前正好砍到；往下砸的招早一點按，看得到舉起來。
 const AIR_PRESS := 34.0
 const PLUNGE_PRESS := 60.0
@@ -19,13 +20,22 @@ const GUARD_BLOWS: Array[float] = [-0.3, 0.0, 0.45]
 const COUNTER_AFTER := 46
 
 var _weapon_id := "blade"
+var _profile := ""  # 重鑄後的樣子（例如 thermal_blade_10）；空的＝原本的
 var _combo_only := false
+var _times := 1
+var _away := 0.0
+var _zoom := COMBO_ZOOM
+var _wide := false  # 存整個畫面，人放中間：刀舉過頭、對手被砍退都還看得到
 var _guard_only := false
 var _catch_only := false
+var _drag_only := false
+var _follow := false  # 鏡頭跟著人左右走，跳起來時跟一半高
+var _ground := 0.0
 var _folder := ""
 ## 只拍一套連段時鏡頭拉近幾倍、對準她前方哪裡。
 const COMBO_ZOOM := 1.5
 const COMBO_VIEW := Vector2(46.0, -66.0)
+const WIDE_VIEW := Vector2(34.0, -38.0)
 ## 押運手一開始站多遠、走到多近才出手（棍子搆得到，兩個人的身體不疊在一起）；離他揮下來剩多久時按格擋（完美格擋）。
 const FOE_STAND := 64.0
 const FOE_REACH := 38.0
@@ -44,14 +54,26 @@ func _ready() -> void:
 			out_dir = argument.trim_prefix("--out=").replace("\\", "/")
 		elif argument.begins_with("--weapon="):
 			_weapon_id = argument.trim_prefix("--weapon=")
+		elif argument.begins_with("--profile="):
+			_profile = argument.trim_prefix("--profile=")
+		elif argument.begins_with("--times="):
+			_times = int(argument.trim_prefix("--times="))
+		elif argument.begins_with("--away="):
+			_away = float(argument.trim_prefix("--away="))
+		elif argument.begins_with("--zoom="):
+			_zoom = float(argument.trim_prefix("--zoom="))
 		elif argument == "--combo":
 			_combo_only = true
+		elif argument == "--wide":
+			_wide = true
 		elif argument == "--guard":
 			_guard_only = true
 		elif argument == "--catch":
 			_catch_only = true
-	if not out_dir.is_absolute_path() or DisplayServer.get_name() == "headless" or not DISTANCES.has(_weapon_id):
-		push_error("[MeleeLinkFilm] 需要原生視窗、--out=<絕對資料夾> 與 --weapon=%s" % "|".join(DISTANCES.keys()))
+		elif argument == "--drag":
+			_drag_only = true
+	if not out_dir.is_absolute_path() or not DISTANCES.has(_weapon_id):
+		push_error("[MeleeLinkFilm] 需要 --out=<絕對資料夾> 與 --weapon=%s" % "|".join(DISTANCES.keys()))
 		get_tree().quit(2)
 		return
 	_folder = out_dir.path_join(_weapon_id)
@@ -83,6 +105,9 @@ func _open_stage() -> void:
 func _run() -> void:
 	await _open_stage()
 	var weapon := load("res://data/weapons/melee/melee_%s.tres" % _weapon_id) as WeaponData
+	if not _profile.is_empty():
+		weapon = weapon.duplicate() as WeaponData
+		weapon.melee_profile = _profile
 	player.loadout.equip(weapon)
 	if _guard_only:
 		await _run_guard()
@@ -90,7 +115,10 @@ func _run() -> void:
 	if _catch_only:
 		await _run_catches()
 		return
-	var enemy := spawn_enemy("res://data/enemies/grunt.tres", START_TILE + float(DISTANCES[_weapon_id]))
+	if _drag_only:
+		await _run_drag()
+		return
+	var enemy := spawn_enemy("res://data/enemies/grunt.tres", START_TILE + (_away if _away > 0.0 else float(DISTANCES[_weapon_id])))
 	enemy.data = enemy.data.duplicate()
 	enemy.data.detect_range = 0.0
 	enemy.data.attack_range = 0.0
@@ -100,9 +128,13 @@ func _run() -> void:
 	if _combo_only:
 		_hold_camera(30.0 if _weapon_id == "whip" else 0.0)
 	await _film(20)
-	for step in MeleeData.set_of(weapon).combo().size():
-		_tap(&"melee")
-		await _film_until_open()
+	for again in _times:
+		for step in MeleeData.set_of(weapon).combo().size():
+			_tap(&"melee")
+			await _film_until_open()
+		if again < _times - 1:
+			await _film_until(func() -> bool: return not player.melee.is_active(), 90)
+			await _film(24)
 	if _combo_only:
 		await _film_until(func() -> bool: return not player.melee.is_active(), 90)
 		await _film(40)
@@ -151,9 +183,9 @@ func _run() -> void:
 func _hold_camera(ahead := 0.0) -> void:
 	var camera := level.camera
 	camera.set_physics_process(false)
-	camera.zoom *= COMBO_ZOOM
+	camera.zoom *= _zoom
 	camera.offset = Vector2.ZERO
-	camera.global_position = player.global_position + COMBO_VIEW + Vector2(ahead, 0.0)
+	camera.global_position = player.global_position + (WIDE_VIEW if _wide else COMBO_VIEW * (COMBO_ZOOM / _zoom)) + Vector2(ahead, 0.0)
 	camera.reset_smoothing()
 
 
@@ -203,6 +235,25 @@ func _run_catches() -> void:
 	get_tree().quit(0)
 
 
+func _run_drag() -> void:
+	await settle(60)
+	_hold_camera()
+	_follow = true
+	_ground = player.global_position.y
+	await _film(20)
+	for step: Array in [[&"move_right", 70], [&"", 30], [&"move_left", 90], [&"", 30], [&"jump", 60]]:
+		if step[0] != &"":
+			Input.action_press(step[0])
+		if step[0] in [&"move_left", &"move_right"]:
+			AimInput._last_stick_dir = Vector2.LEFT if step[0] == &"move_left" else Vector2.RIGHT
+		await _film(step[1])
+		if step[0] != &"":
+			Input.action_release(step[0])
+	_save_steps()
+	await finish()
+	get_tree().quit(0)
+
+
 func _run_guard() -> void:
 	var actions: Dictionary = RigLibrary.load_json(HumanoidAnimator.ACTIONS_PATH)["actions"]
 	var swing: Array = actions["ch2_escort.windup"]["keys"].slice(-2) + actions["ch2_escort.strike"]["keys"]
@@ -214,6 +265,9 @@ func _run_guard() -> void:
 	foe.data.behavior_params = foe.data.behavior_params.duplicate()
 	foe.data.behavior_params.erase("cart")
 	foe.data.attack_cooldown = 0.05
+	if foe._enabler != null and DisplayServer.get_name() == "headless":  # 沒有畫面時永遠算「不在畫面上」，他不會動
+		foe._enabler.queue_free()
+		foe.process_mode = Node.PROCESS_MODE_INHERIT
 	foe.health.setup(999, 0.0)
 	(foe as StrikeEnemy).spec.merge({"start_range": FOE_REACH, "advance": 0.0}, true)
 	if not tap:
@@ -326,15 +380,47 @@ func _film_until(done: Callable, limit: int) -> void:
 func _film(count: int) -> void:
 	for i in count:
 		await get_tree().physics_frame
-		await RenderingServer.frame_post_draw
-		var image := get_viewport().get_texture().get_image()
-		image.get_region(CROP).save_jpg(_folder.path_join("f%04d.jpg" % _frame), 0.92)
+		if _follow:
+			level.camera.global_position = Vector2(player.global_position.x, lerpf(_ground, player.global_position.y, 0.5)) + WIDE_VIEW
+			level.camera.reset_smoothing()
+		if DisplayServer.get_name() == "headless":  # 無頭不會畫，只要 steps.json 的數字
+			await get_tree().process_frame
+			OS.delay_msec(16)  # 頓幀照真的時間算
+		else:
+			await RenderingServer.frame_post_draw
+			var image := get_viewport().get_texture().get_image()
+			(image if _wide else image.get_region(CROP)).save_jpg(_folder.path_join("f%04d.jpg" % _frame), 0.92)
 		_steps.append(_note())
 		_frame += 1
+
+
+## 後手：[有沒有握著, 掌心離刀柄上該握的點幾像素, 後肩到那一點是手臂長的幾倍]。
+func _rear_hand() -> Array:
+	var rig := player._visual.rig
+	var held := player._visual.melee_held()
+	if not held.has_second_grip():
+		return []
+	var hand := rig.bone(&"hand_back")
+	var grip := held.second_grip()
+	var arm := rig.rest(&"arm_back_lower").length() + rig.rest(&"hand_back").length()
+	return [rig.second_hand_on_weapon, snappedf(grip.distance_to(hand.global_transform * rig.shaft_grip_offset(&"hand_back")), 0.1),
+			snappedf(rig.to_local(grip).distance_to(rig.to_local(rig.bone(&"arm_back_upper").global_position)) / arm, 0.01)]
+
+
+## 打過來的武器離她的頭與刀身多近（像素）；沒有就是空的。
+func _blow_near() -> Array:
+	var line := player._visual._blow_coming()
+	if line.is_empty():
+		return []
+	var head := player._visual.rig.bone(&"head").global_position + Vector2(0.0, -5.0)
+	var held := player._visual.melee_held()
+	var pairs := Geometry2D.get_closest_points_between_segments(line[0], line[1], held.guard_from(), held.guard_to())
+	return [snappedf(Geometry2D.get_closest_point_to_segment(head, line[0], line[1]).distance_to(head), 0.1), snappedf(pairs[0].distance_to(pairs[1]), 0.1), snappedf((line[1].x - player.global_position.x) * player.facing, 0.1)]
 
 
 ## 這一格在做什麼，和畫面一起存。
 func _note() -> Dictionary:
 	return {"f": _frame, "pose": player.melee_pose(), "phase": player.melee.phase, "p": snappedf(player.melee_pose_progress(), 0.01), "guard": player.melee.guard.part,
 			"floor": player.is_on_floor(), "state": player.state, "landed": player.melee.landed,
+			"rear": _rear_hand(), "blow": _blow_near(),
 			"x": snappedf(player.global_position.x, 0.1), "feet": [snappedf(player._visual._input.melee_feet.x, 0.1), snappedf(player._visual._input.melee_feet.z, 0.1)]}

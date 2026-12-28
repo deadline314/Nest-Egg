@@ -784,10 +784,10 @@ func _visible_hand_sprite(which: StringName) -> Sprite2D:
 
 
 ## 雙手近戰武器的後手握點（NE-277）；保留原有朝右空間的角度與行為。
-func place_second_hand(world_target: Vector2, hand_angle: float) -> bool:
+func place_second_hand(world_target: Vector2, hand_angle: float, nearest := HumanoidAnimator.SECOND_HAND_MIN) -> bool:
 	if not _valid or animator == null:
 		return false
-	var placed: bool = animator.place_second_hand(to_local(world_target), hand_angle)
+	var placed: bool = animator.place_second_hand(to_local(world_target), hand_angle, nearest)
 	second_hand_on_weapon = placed
 	if placed:
 		refresh_limbs()

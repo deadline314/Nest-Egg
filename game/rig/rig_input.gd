@@ -63,6 +63,7 @@ var carry := Vector2.ZERO
 ## 雙手的近戰武器：後手也去握桿子上的這一點（骨架座標）與桿子的角度；搆不到時後手照常垂著。
 var melee_second := false
 var melee_second_target := Vector2.ZERO
+var melee_second_near := 0.25  ## 後手最近可以折到手臂長的幾倍，再近就放開；握點固定的雙手刀要折得更緊
 var melee_second_angle := 0.0
 ## 近戰招式（NE-277）：武器路徑。path_w 是權重（0＝不用；進出招式時漸變），angle 是武器朝哪（朝右空間的弧度），
 ## reach 是握把離肩膀幾像素；前手的掌心追著這一點，手去握武器，不是武器跟著手臂。
