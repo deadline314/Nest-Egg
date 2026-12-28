@@ -269,6 +269,7 @@ func load_all() -> void:
 	GameState.register_flag_defaults(Unlocks.flag_defaults(), Unlocks.PATH)
 	GameState.register_flag_defaults(BossBeat.flag_defaults(), BossPattern.DIR.get_base_dir())
 	GameState.register_flag_defaults(AreaFilm.flag_defaults(), AreaFilm.DIR)
+	GameState.register_flag_defaults(StreetAct.flag_defaults(), StreetAct.DIR)
 	for path in chapter_paths():
 		load_chapter(path)
 
@@ -288,6 +289,8 @@ func load_chapter(path: String) -> bool:
 	var chapter_id := StringName(str(info.get("id", data.get("for_chapter", path.get_file().get_basename()))))
 	if data.has("chapter") or not data.has("for_chapter"):
 		_chapters[chapter_id] = info
+		if info.has("end_title"):
+			GameState.register_flag_defaults({ChapterCard.SEEN % chapter_id: false}, path)   # 沒登記的話，播過章末畫面以後每個結果都存不進去
 	var speakers: Variant = data.get("speakers", {})
 	if typeof(speakers) == TYPE_DICTIONARY:
 		_speakers.merge(speakers, true)

@@ -32,6 +32,7 @@ extends Node2D
 ##   每一步可以寫 "with": true：不等它做完就往下
 ## 資料有錯時記錄是哪個檔、哪一步，那一齣就不演，不影響關卡。
 
+const DIR := "res://data/street_acts"
 ## 步驟要有的欄位。
 const NEEDS := {"walk": ["who", "col"], "face": ["who", "dir"], "pose": ["who", "pose"], "gesture": ["who", "gesture"], "reach": ["who", "hand", "at"],
 	"carry": ["who", "hand"], "release": ["who", "hand"], "take": ["prop", "who", "hand"], "put": ["prop", "at"], "hide": ["prop"], "feet": ["who", "texture"], "say": ["scene"],
@@ -136,6 +137,15 @@ static func scene_ids(from: String) -> PackedStringArray:
 
 static func flag(from: String) -> String:
 	return str(read(from).get("flag", ""))
+
+
+## 每一齣「演過了」的旗標；劇本載入時一起登記（理由同 EnemyEntrance.flag_defaults）。
+static func flag_defaults() -> Dictionary:
+	var flags := {}
+	for file in DirAccess.get_files_at(DIR):
+		if file.get_extension() == "json" and flag(DIR.path_join(file)) != "":
+			flags[flag(DIR.path_join(file))] = false
+	return flags
 
 
 ## 這張地圖登記了哪幾齣。

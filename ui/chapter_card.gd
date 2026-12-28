@@ -6,6 +6,8 @@ extends CanvasLayer
 
 signal finished
 
+## 每一章的章末畫面「看過了」的旗標；劇本載入時登記（Story.load_chapter）。
+const SEEN := "%s_card_seen"
 ## 節奏（秒）：黑底、序號、章名、蓋印、提示依序出現。
 const SHADE_TIME := 0.6
 const NUMBER_AT := 0.45

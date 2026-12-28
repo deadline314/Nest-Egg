@@ -5,6 +5,7 @@ extends TestSuite
 
 # changed-test-inputs: data/levels/*.tres data/levels/*.json data/npcs/*.tres data/story/*.json data/story_items/*.tres
 
+const NextResult := preload("res://tests/helpers/next_result_checks.gd")
 const GOAL := &"ch6_counter_care_done"
 ## 走法固定種子，失敗時用 tools/campaign_walk.tscn --first=<種子> --seeds=1 --journal 重走。
 const WANDERS: Array[Dictionary] = [
@@ -21,6 +22,7 @@ func run() -> void:
 	_test_dispatch_order()
 	_test_papers_can_be_read_again()
 	_test_chapter_exit_goal()
+	_test_written_flags_are_declared()
 	await _test_chapter_cards_stay_in_the_world()
 	_test_weapons_reach_a_workbench()
 	_test_shop_doors_agree()
@@ -42,6 +44,8 @@ func _test_wander(entry: Dictionary) -> void:
 	check(arrived, "the whole campaign can be finished in any order, %s (seed %d): open %s, last %s" % [
 			entry["name"], entry["seed"], walk.open_main_steps(), walk.journal.slice(-8)])
 	check(walk.problems.is_empty(), "no scene loses its results, %s: %s" % [entry["name"], walk.problems])
+	var strange := GameState.world_flags.keys().filter(func(flag: String) -> bool: return not GameState.flag_defaults.has(flag))
+	check(strange.is_empty(), "every flag written on the way is declared, so results can still be saved, %s: %s" % [entry["name"], strange])
 	check(walk.silent.is_empty(), "everyone who shows a prompt answers, %s: %s" % [entry["name"], walk.silent.keys()])
 	await frames(1)
 
@@ -138,7 +142,7 @@ func _test_chapter_exit_goal() -> void:
 func _test_chapter_cards_stay_in_the_world() -> void:
 	for entry: Array in [["ch4_pawnshop", &"ch4_pawnshop_homecoming_seen", &""], ["ch5_phone_alley", &"ch5_ledger_broadcast_requested", &""], ["ch6_pawnshop", GOAL, &"ch6_t_ending"]]:
 		var data := load("res://data/levels/%s.tres" % entry[0]) as LevelData
-		var seen := StringName("%s_card_seen" % data.chapter)
+		var seen := StringName(ChapterCard.SEEN % data.chapter)
 		check(data.chapter_card_flag == entry[1] and data.outro_scene == entry[2] and data.complete_on_flag == &"", "%s ends its chapter without leaving the level" % entry[0])
 		check(Story.chapter_info(data.chapter).has("end_title"), "%s has the words for its end card" % data.chapter)
 		GameState.start_new_run(GameState.difficulties[1])
@@ -170,7 +174,13 @@ func _test_chapter_cards_stay_in_the_world() -> void:
 		await end_level(level)
 		level = await spawn_level(data)
 		check(await _chapter_card(level) == null, "the end card of %s comes only once" % entry[0])
+		if entry[0] == "ch4_pawnshop":
+			await NextResult.run(self, level, &"ch4_home_meal", -1, &"ch4_kept_plate_finished", seen)
 		await end_level(level)
+		if entry[0] == "ch5_phone_alley":
+			level = await spawn_level(load("res://data/levels/ch6_harbor_plaza.tres"))
+			await NextResult.run(self, level, &"ch6_plaza_intercom", 0, &"ch6_su_approach_confirmed", seen)
+			await end_level(level)
 
 		GameState.clear_flag(seen)
 		GameState.pending_portal = door
@@ -178,6 +188,37 @@ func _test_chapter_cards_stay_in_the_world() -> void:
 		card = await _chapter_card(level)
 		check((card != null) == (entry[2] != &""), "an old save that walks back into %s only makes up for a missing ending" % entry[0])
 		await end_level(level)
+
+
+## 遊戲會寫進存檔的旗標都要登記：少一個，寫下它之後的每一個劇情結果都存不進去 (StoryResultPlan)。
+func _test_written_flags_are_declared() -> void:
+	var written: Dictionary[String, String] = {String(preload("res://game/enemies/supper_guard.gd").DOWN): "the noodle guard"}
+	for flag: StringName in [RecorderLoop.KEPT, RecorderLoop.RETURNING, RecorderLoop.PAWNED, RecorderLoop.RETURNED, RecorderLoop.LENT]:
+		written[String(flag)] = "the recorder"
+	for path: String in Story._chapters:
+		if Story.chapter_info(StringName(path)).has("end_title"):
+			written[ChapterCard.SEEN % path] = "the end card of %s" % path
+	for file in DirAccess.get_files_at(StreetAct.DIR):
+		written[StreetAct.flag(StreetAct.DIR.path_join(file))] = file
+	for item: StoryItemData in StoryItems.catalog():
+		written[String(item.acquire_flag)] = "item %s" % item.id
+	for file in ResourceLoader.list_directory("res://data/minigames"):
+		var game := load("res://data/minigames".path_join(file)) as MinigameData
+		written[String(game.done_flag())] = file
+	for file in ResourceLoader.list_directory("res://data/levels"):
+		var data := load("res://data/levels".path_join(file)) as LevelData if file.ends_with(".tres") else null
+		if data == null:
+			continue
+		for table: Dictionary in [data.channel_done_flags, data.channel_cleared_flags]:
+			for channel: Variant in table:
+				written[String(table[channel])] = file
+		for table: Dictionary in [data.channel_done_extra_flags, data.channel_cleared_extra_flags]:
+			for channel: Variant in table:
+				for flag: String in table[channel]:
+					written[flag] = file
+	written.erase("")
+	for flag in written:
+		check(GameState.flag_defaults.has(flag), "%s (%s) is declared, or no story result can be saved after it" % [flag, written[flag]])
 
 
 func _chapter_card(level: Level) -> ChapterCard:

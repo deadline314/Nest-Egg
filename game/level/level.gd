@@ -2132,7 +2132,7 @@ func _catch_up_chapter_card() -> void:
 
 
 func _chapter_card_seen() -> StringName:
-	return StringName("%s_card_seen" % data.chapter)
+	return StringName(ChapterCard.SEEN % data.chapter)
 
 
 ## 結尾過場和章末畫面，播完留在原地；播完才記，所以只會看到一次。

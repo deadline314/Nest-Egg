@@ -140,6 +140,7 @@
   "ch3_janus_shield_misses": 0,
   "ch3_janus_comm_broken": false,
   "ch3_janus_lost_once": false,
+  "ch3_mezz_storeroom_open": false,
   "ch3_meal_cart": false,
   "ch3_meal_served": false,
   "ch3_lunch_shared": false,

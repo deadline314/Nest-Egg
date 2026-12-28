@@ -13,6 +13,7 @@ const HAT_FOUND := &"ch6_su_hat_found"
 const HAT_TOLD := &"ch6_su_hat_told"
 const HAT_SU := &"ch6_su_hat"
 const REGISTER := &"ch6_ward_register"
+const CARD_SEEN := &"ch6_unmooring_card_seen"
 
 
 func _ready() -> void:
@@ -72,6 +73,8 @@ func _write() -> void:
 	_check_next("ch6_counter_care")
 	await _service(AFTER, ["look"])
 	_check_done([SEATED])
+	await _drive([], func() -> bool: return GameState.has_flag(CARD_SEEN))   # 結尾和章末畫面接著播
+	await _settle(30)
 	_check(_controls_back(), "after the last shot the player walks again")
 	if not await _reload(NIGHT_SHOP):
 		return

@@ -1188,6 +1188,8 @@ def build_source() -> ProductionSource:
                             "xiaowei_yellow_umbrella_recognized": True, "yong_alive": True, "egret_restoration_count": 213,
                             "yong_link_revoked": False, "yong_link_restoration_agreed": False, "ch2_yong_subdued": False,
                             "ch2_roof_combo_practiced": False,
+                            # 當舖估價玩過了（MinigameData.done_flag）。
+                            "minigame_ch2_pawnshop_appraisal_done": False,
                             # 市集入口的聯絡員講完幾通電話（NE-583）。
                             "ch2_named_1": False, "ch2_named_2": False,
                             # 貨道上一路沒被看到（NE-613）：帳房門口少一個人。

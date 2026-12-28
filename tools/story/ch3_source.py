@@ -1134,6 +1134,8 @@ def build_source() -> ProductionSource:
     source.flag_defaults = {"room_choice": "unset", "ch3_janus_disabled": False,
                             "ch3_janus_device_stability": 100, "ch3_janus_shield_misses": 0,
                             "ch3_janus_comm_broken": False, "ch3_janus_lost_once": False,
+                            # 夾層儲物間的櫃子拉開了（關卡的 channel_done_flags 寫入）。
+                            "ch3_mezz_storeroom_open": False,
                             **ch3_meal_round.DEFAULTS, **ch3_gate_hints.FLAG_DEFAULTS,
                             **ch3_lunchbox.FLAG_DEFAULTS}
     _documents_and_transactions(source)

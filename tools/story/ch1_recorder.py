@@ -13,6 +13,9 @@ SPEAKERS = {
 }
 # 和 data/owned_things/ch1_recorder.json 的 pawn_credits 同一個數字（RecorderLoopSuite 會比對）。
 PAWN_CREDITS = 80
+# recorder_loop.gd 與撿起它的那一刻寫入。
+FLAGS = ("ch1_recorder_taken", "ch1_recorder_kept", "ch1_recorder_returning", "ch1_recorder_pawned", "ch1_recorder_returned",
+         "ch1_recorder_with_guard")
 QUESTION = ("tape_kid", "爸，我最不敢吃的是什麼？")
 TALKS = {
     "ch1_t_rec_counter": (

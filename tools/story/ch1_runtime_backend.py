@@ -91,7 +91,9 @@ EXTRA_DERIVED = {
 }
 # 真實世界事件的旗標由產生它的資料寫入：關卡的機關頻道（tools/level/build_ch1.py 的 STORY channels_done／channels_cleared）
 # 與物品的 acquire_flag（ch1_data_disk → ledger_disk_obtained），一起走路的人走出門時也寫一個（地圖的 walk_along）。這裡只登記預設值。
-WORLD_FLAGS = ("ch1_street_route_open", "watchdog_defeated", "ch1_flood_gate_open", "ledger_disk_obtained", "ch1_ali_walked_out")
+WORLD_FLAGS = ("ch1_street_route_open", "watchdog_defeated", "ch1_flood_gate_open", "ledger_disk_obtained", "ch1_ali_walked_out",
+               # supper_guard.gd 寫入
+               "ch1_noodle_guard_down")
 # 章節資訊：章末卡的下一步提示，與結算畫面說明這一版收錄到哪裡（進度已保存，不偽裝成已有第二章）。
 CHAPTER_EXTRA = {
     "teaser": "老K說要下樓看漏水。水聲停了很久，他還沒上來。",
@@ -432,7 +434,7 @@ def _defaults(source, scenes):
         for entry in _walk(scene.get("steps", [])):
             for name, value in entry.get("set_flags", {}).items() if isinstance(entry.get("set_flags"), dict) else ():
                 out.setdefault(name, "unset" if isinstance(value, str) else False)
-    for name in (*WORLD_FLAGS, *ch1_opening.FLAGS):
+    for name in (*WORLD_FLAGS, *ch1_opening.FLAGS, *ch1_recorder.FLAGS):
         out.setdefault(name, False)
     out.setdefault("ch1_recording_heard", False)
     out.setdefault("ch1_watchdog_losses", 0)   # 輸給看門狗幾次（下面的 cause_counters）
