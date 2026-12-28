@@ -119,6 +119,8 @@ var cart_drive := NAN
 var _avoidance_held := false
 ## 被人扛在肩上（NE-559）：扛的人朝哪一邊（0 是沒有）。位置由扛的人決定，她只剩手能動，可以瞄準開槍。
 var shouldered := 0
+## 正背對鏡頭（爬梯子）：鏡頭對著她，不往面向的那一邊多看。
+var turned_away := false
 ## 正被人從肩上放下來：兩腳還沒碰到地。
 var being_lowered := false
 ## 被扛著時她垂在他背後，按下射擊才撐起上身、把槍拿出來；放開這麼久之後又垂回去。
@@ -2001,6 +2003,8 @@ func set_watching(on: bool, at: Node2D = null) -> void:
 
 func set_avoidance_held(held: bool) -> void:
 	_avoidance_held = held
+	if held and _noncombat_room:
+		_weapon_light.extinguish()   # 定住以後不再更新，槍收著光卻停在原地亮著
 	velocity = Vector2.ZERO
 	state = State.NORMAL
 	_clear_input_buffers()

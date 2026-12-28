@@ -171,7 +171,9 @@ func _ready() -> void:
 	var frame_top_left := Vector2(-data.width * 0.5, -float(data.height))
 	_frame = Rect2(frame_top_left, Vector2(data.width, data.height))
 	if data.style == "ladder":
-		_art = FixtureArt.attach(self, &"ladder_segment", frame_top_left, Vector2(data.width, data.height), true)
+		_shaft = ServiceShaft.ladder(self, float(data.height))
+		add_child(_shaft)
+		_art = _shaft.get_child(0) as Sprite2D
 		_react(Rect2(frame_top_left, Vector2(data.width, data.height)), &"metal", null, [_art])
 	elif data.style == "door":
 		_build_door()

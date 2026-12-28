@@ -472,6 +472,8 @@ static func base_zoom() -> float:
 
 ## 前瞻的目標距離：平常是 look_ahead；背後有交戰中的敵人時縮小，讓牠和一點邊距留在畫面裡。
 func _look_goal() -> float:
+	if target is Player and (target as Player).turned_away:
+		return 0.0
 	if _rear_room <= 0.0:
 		return maxf(0.0, tuning.look_ahead - _restrained_look())
 	var aim_forward := maxf(0.0, _aim_look.x * _facing())
