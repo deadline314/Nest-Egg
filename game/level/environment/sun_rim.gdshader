@@ -4,7 +4,7 @@ render_mode unshaded, blend_add;
 uniform vec3 sun : source_color = vec3(1.0, 0.62, 0.34);
 uniform float width = 5.0;
 // 整片天空的亮：背光的那一面也看得到漆面和玻璃。
-uniform vec3 sky = vec3(1.15, 1.0, 0.8);
+uniform vec3 sky = vec3(0.55, 0.5, 0.36);
 
 void fragment() {
 	vec4 art = texture(TEXTURE, UV);

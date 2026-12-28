@@ -241,7 +241,7 @@
    "rise": 26
   },
   "glass_walk": {"name": "玻璃橋面", "cut": [23, 16, 25], "height": 10, "hold": "hang", "rise": 5, "daylight": 1.55},
-  "bridge_pier": {"name": "斷橋的橋墩", "cut": [0, 96, 0], "height": 112, "hold": "floor", "daylight": 2.1},
+  "bridge_pier": {"name": "斷橋的橋墩", "cut": [0, 96, 0], "height": 112, "hold": "floor", "daylight": 1.85},
     "roof_edge": {
    "name": "屋頂",
    "cut": [

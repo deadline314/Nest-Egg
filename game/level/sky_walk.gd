@@ -17,20 +17,20 @@ const MAST_SIZE := Vector2(12.6, 41.2)
 const MAST_MIDDLE := 5.9
 const SOCK_SIZE := Vector2(45.5, 11.4)
 ## 夕陽照在這些圖上的亮度。
-const SUN := Color(1.16, 1.2, 1.36)
+const SUN := Color(1.24, 1.28, 1.34)
 const PLATE := Color("#5d6a70")
 const INK := Color("#15121a")
 const ROPE := Color("#534542")
-const ROPE_LIT := Color("#c39f86")
+const ROPE_LIT := Color("#947663")
 ## 絞紋每隔多遠一道；鋼索扣在橋面左端、右端往內多遠（圖上扣環的位置）。
 const STRAND := 1.6
 const HOOKS := Vector2(7.7, 8.7)
 ## 風向袋分幾節彎。
 const SOCK := 9
 ## 雲海由遠到近：[比 clouds 高多少, 顏色, 縮放, 每秒飄多少]
-const DECKS: Array = [[-34.0, Color(1.3, 1.5, 1.86), 0.9, 5.0]]
+const DECKS: Array = [[-34.0, Color(1.35, 1.59, 1.92), 0.9, 5.0]]
 ## 最前面那一層在人的前面，整張地圖底下都有：人掉進雲裡就看不見了。
-const FRONT: Array = [2.0, Color(1.38, 1.62, 2.04), 1.25, 15.0]
+const FRONT: Array = [2.0, Color(1.48, 1.78, 2.16), 1.25, 15.0]
 const DEEP_ROWS := 5
 const DEEP_STEP := 52.0
 const UNDER_DROP := 56.0
@@ -342,7 +342,7 @@ func _rope(line: PackedVector2Array, width: float) -> void:
 			at += STRAND
 		left_over = at - length
 	draw_polyline(sunny, ROPE_LIT, width * 0.22, true)
-	draw_multiline(strands, INK, width * 0.17)
+	draw_multiline(strands, Color(INK, 0.55), width * 0.17)
 
 
 ## 扯斷的鋼索：從桅杆垂下來，被風帶著擺；斷口的鋼絲散開。
