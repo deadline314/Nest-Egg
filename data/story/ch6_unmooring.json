@@ -1053,7 +1053,7 @@
      "id": "queue_umbrella",
      "kind": "resident",
      "pos": [
-      164,
+      142,
       296
      ],
      "facing": -1,
@@ -1103,8 +1103,8 @@
      "wait": true,
      "space": "actor",
      "to": [
-      -24.0,
-      -70.0
+      -26.0,
+      -78.0
      ],
      "angle": 1.5707963267948966
     },
@@ -1113,48 +1113,22 @@
      "id": "queue_nurse",
      "kind": "nurse",
      "pos": [
-      214.0,
+      224.0,
       296
      ],
      "facing": -1,
      "scale": 2.0,
      "weapon": "",
-     "pose": "squat",
-     "pose_reason": "值完夜班來排，隊伍半天沒動，蹲下來歇腳。",
-     "pose_support": "兩腳踩在廣場地磚上。",
+     "loop": "wait_tired",
      "phase": 2.9,
      "layer": 0
-    },
-    {
-     "do": "reach",
-     "id": "queue_nurse",
-     "hand": "front",
-     "space": "actor",
-     "to": [
-      -13.0,
-      -33.0
-     ],
-     "time": 0.0,
-     "wait": true
-    },
-    {
-     "do": "reach",
-     "id": "queue_nurse",
-     "hand": "back",
-     "space": "actor",
-     "to": [
-      -28.0,
-      -32.0
-     ],
-     "time": 0.0,
-     "wait": true
     },
     {
      "do": "actor",
      "id": "queue_hawker",
      "kind": "ch2_hawker",
      "pos": [
-      262,
+      272,
       296
      ],
      "facing": -1,
@@ -1239,48 +1213,22 @@
      "id": "queue_nurse",
      "kind": "nurse",
      "pos": [
-      214.0,
+      224.0,
       296
      ],
      "facing": -1,
      "scale": 2.0,
      "weapon": "",
-     "pose": "squat",
-     "pose_reason": "值完夜班來排，隊伍半天沒動，蹲下來歇腳。",
-     "pose_support": "兩腳踩在廣場地磚上。",
+     "loop": "wait_tired",
      "phase": 2.9,
      "layer": 0
-    },
-    {
-     "do": "reach",
-     "id": "queue_nurse",
-     "hand": "front",
-     "space": "actor",
-     "to": [
-      -13.0,
-      -33.0
-     ],
-     "time": 0.0,
-     "wait": true
-    },
-    {
-     "do": "reach",
-     "id": "queue_nurse",
-     "hand": "back",
-     "space": "actor",
-     "to": [
-      -28.0,
-      -32.0
-     ],
-     "time": 0.0,
-     "wait": true
     },
     {
      "do": "actor",
      "id": "queue_hawker",
      "kind": "ch2_hawker",
      "pos": [
-      262,
+      272,
       296
      ],
      "facing": -1,
@@ -1379,48 +1327,22 @@
      "id": "queue_nurse",
      "kind": "nurse",
      "pos": [
-      214.0,
+      224.0,
       296
      ],
      "facing": -1,
      "scale": 2.0,
      "weapon": "",
-     "pose": "squat",
-     "pose_reason": "值完夜班來排，隊伍半天沒動，蹲下來歇腳。",
-     "pose_support": "兩腳踩在廣場地磚上。",
+     "loop": "wait_tired",
      "phase": 2.9,
      "layer": 0
-    },
-    {
-     "do": "reach",
-     "id": "queue_nurse",
-     "hand": "front",
-     "space": "actor",
-     "to": [
-      -13.0,
-      -33.0
-     ],
-     "time": 0.0,
-     "wait": true
-    },
-    {
-     "do": "reach",
-     "id": "queue_nurse",
-     "hand": "back",
-     "space": "actor",
-     "to": [
-      -28.0,
-      -32.0
-     ],
-     "time": 0.0,
-     "wait": true
     },
     {
      "do": "actor",
      "id": "queue_hawker",
      "kind": "ch2_hawker",
      "pos": [
-      262,
+      272,
       296
      ],
      "facing": -1,
@@ -4335,7 +4257,7 @@
      "id": "queue_umbrella",
      "kind": "resident",
      "pos": [
-      164,
+      142,
       296
      ],
      "facing": -1,
@@ -4385,8 +4307,8 @@
      "wait": true,
      "space": "actor",
      "to": [
-      -24.0,
-      -70.0
+      -26.0,
+      -78.0
      ],
      "angle": 1.5707963267948966
     },
@@ -4395,41 +4317,15 @@
      "id": "queue_nurse",
      "kind": "nurse",
      "pos": [
-      214.0,
+      224.0,
       296
      ],
      "facing": -1,
      "scale": 2.0,
      "weapon": "",
-     "pose": "squat",
-     "pose_reason": "值完夜班來排，隊伍半天沒動，蹲下來歇腳。",
-     "pose_support": "兩腳踩在廣場地磚上。",
+     "loop": "wait_tired",
      "phase": 2.9,
      "layer": 0
-    },
-    {
-     "do": "reach",
-     "id": "queue_nurse",
-     "hand": "front",
-     "space": "actor",
-     "to": [
-      -13.0,
-      -33.0
-     ],
-     "time": 0.0,
-     "wait": true
-    },
-    {
-     "do": "reach",
-     "id": "queue_nurse",
-     "hand": "back",
-     "space": "actor",
-     "to": [
-      -28.0,
-      -32.0
-     ],
-     "time": 0.0,
-     "wait": true
     },
     {
      "do": "wait",
@@ -4674,7 +4570,7 @@
      "id": "queue_umbrella",
      "kind": "resident",
      "pos": [
-      164,
+      142,
       296
      ],
      "facing": -1,
@@ -4724,8 +4620,8 @@
      "wait": true,
      "space": "actor",
      "to": [
-      -24.0,
-      -70.0
+      -26.0,
+      -78.0
      ],
      "angle": 1.5707963267948966
     },
@@ -4734,48 +4630,22 @@
      "id": "queue_nurse",
      "kind": "nurse",
      "pos": [
-      214.0,
+      224.0,
       296
      ],
      "facing": -1,
      "scale": 2.0,
      "weapon": "",
-     "pose": "squat",
-     "pose_reason": "值完夜班來排，隊伍半天沒動，蹲下來歇腳。",
-     "pose_support": "兩腳踩在廣場地磚上。",
+     "loop": "wait_tired",
      "phase": 2.9,
      "layer": 0
-    },
-    {
-     "do": "reach",
-     "id": "queue_nurse",
-     "hand": "front",
-     "space": "actor",
-     "to": [
-      -13.0,
-      -33.0
-     ],
-     "time": 0.0,
-     "wait": true
-    },
-    {
-     "do": "reach",
-     "id": "queue_nurse",
-     "hand": "back",
-     "space": "actor",
-     "to": [
-      -28.0,
-      -32.0
-     ],
-     "time": 0.0,
-     "wait": true
     },
     {
      "do": "actor",
      "id": "queue_hawker",
      "kind": "ch2_hawker",
      "pos": [
-      262,
+      272,
       296
      ],
      "facing": -1,
@@ -5273,10 +5143,10 @@
      "do": "scene",
      "id": "ch6_plaza_speaker",
      "pos": [
-      196,
-      237
+      206,
+      228
      ],
-     "zoom": 2.0,
+     "zoom": 2.2,
      "fade": 0.6,
      "props": {
       "chen_raincoat": {
@@ -5292,41 +5162,14 @@
      "id": "rin",
      "kind": "rin",
      "pos": [
-      147.0,
+      183.0,
       296
      ],
      "facing": 1,
      "scale": 2.0,
      "weapon": "",
      "hands_still": true,
-     "layer": 3,
-     "pose": "squat",
-     "pose_reason": "和蹲著的人平視說話",
-     "pose_support": "雙腳踩在廣場地面"
-    },
-    {
-     "do": "reach",
-     "id": "rin",
-     "hand": "front",
-     "space": "actor",
-     "to": [
-      13.0,
-      -33.0
-     ],
-     "time": 0.0,
-     "wait": true
-    },
-    {
-     "do": "reach",
-     "id": "rin",
-     "hand": "back",
-     "space": "actor",
-     "to": [
-      28.0,
-      -32.0
-     ],
-     "time": 0.0,
-     "wait": true
+     "layer": 3
     },
     {
      "do": "actor",
@@ -5408,7 +5251,7 @@
      "id": "queue_umbrella",
      "kind": "resident",
      "pos": [
-      164,
+      142,
       296
      ],
      "facing": -1,
@@ -5458,8 +5301,8 @@
      "wait": true,
      "space": "actor",
      "to": [
-      -24.0,
-      -70.0
+      -26.0,
+      -78.0
      ],
      "angle": 1.5707963267948966
     },
@@ -5468,42 +5311,16 @@
      "id": "queue_nurse",
      "kind": "nurse",
      "pos": [
-      214.0,
+      224.0,
       296
      ],
      "facing": -1,
      "scale": 2.0,
      "weapon": "",
-     "pose": "squat",
-     "pose_reason": "值完夜班來排，隊伍半天沒動，蹲下來歇腳。",
-     "pose_support": "兩腳踩在廣場地磚上。",
      "phase": 2.9,
      "layer": 0,
-     "speaker": "queue_woman"
-    },
-    {
-     "do": "reach",
-     "id": "queue_nurse",
-     "hand": "front",
-     "space": "actor",
-     "to": [
-      -13.0,
-      -33.0
-     ],
-     "time": 0.0,
-     "wait": true
-    },
-    {
-     "do": "reach",
-     "id": "queue_nurse",
-     "hand": "back",
-     "space": "actor",
-     "to": [
-      -28.0,
-      -32.0
-     ],
-     "time": 0.0,
-     "wait": true
+     "speaker": "queue_woman",
+     "hands_still": true
     },
     {
      "do": "branch",
@@ -5519,7 +5336,7 @@
        "id": "queue_hawker",
        "kind": "ch2_hawker",
        "pos": [
-        262,
+        272,
         296
        ],
        "facing": -1,

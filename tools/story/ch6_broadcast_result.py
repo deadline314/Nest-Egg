@@ -21,7 +21,7 @@ COMPLETE = "ch6_broadcast_complete"    # true＝三頁都播完；false＝播出
 INTERCOM, BOARD, SHEET, NURSE = "plaza_intercom", "plaza_board", "plaza_sheet", "queue_nurse"
 YARD, FILM = "yard_gauge", "names_film"      # 前庭的水位尺（任務指到這裡）；前庭一進門的觸發點
 TALK = "ch6_t_broadcast_result_queue"
-WOMAN = "queue_woman"                  # 名牌只寫「排隊的女人」；人就是 CH6-1 隊伍裡蹲著的那一位
+WOMAN = "queue_woman"                  # 名牌只寫「排隊的女人」；人就是 CH6-1 隊伍裡值完夜班的那一位
 
 ART = "res://art/environment/scene_props/ch6_broadcast/ch6_broadcast__%s_%d.png"
 INSERT_POS, INSERT_SCALE = (0.0, 0.0), 0.5     # 1280×720 鋪滿 640×360 的舞台
@@ -142,19 +142,17 @@ def _interrupted_steps() -> tuple[dict, ...]:
     )
 
 
-SHOT_ASK = dict(x=196, y=237, zoom=2.0, feet=235)     # 蹲著的兩個人胸口以上都在對話框上面
-ASK_X = plaza.NURSE_X - 67.0      # 凜蹲在隊伍前面，和蹲著的女人平視；兩張臉之間留半個人寬
+SHOT_ASK = dict(x=206, y=228, zoom=2.2, feet=235)     # 站著的兩個人胸口以上都在對話框上面
+ASK_X = plaza.NURSE_X - 41.0      # 凜站進隊伍空出來的那一段，和女人面對面；前後都不碰到人
 
 
 def _queue_steps() -> tuple[dict, ...]:
-    """凜蹲到她面前、手擱在自己膝上問；女人先抬頭看她，再回答。"""
+    """兩個人都站著：凜走到她面前問，兩個人的手都垂著（站得近，比手勢、揉眼睛都會碰到對方）；女人先抬頭看她，再回答。"""
     scene, rin, *people = plaza._shot(SHOT_ASK, 0.6)
-    people = [{**step, "speaker": WOMAN} if step["do"] == "actor" and step["id"] == NURSE else step for step in people]
+    people = [{**{key: step[key] for key in step if key != "loop"}, "speaker": WOMAN, "hands_still": True} if step["do"] == "actor" and step["id"] == NURSE else step for step in people]
     hawker = [step for step in people if step.get("id") == plaza.HAWKER]
     return (
-        scene, {**rin, "pos": [ASK_X, plaza.FLOOR], "hands_still": True, "pose": "squat",
-                "pose_reason": "和蹲著的人平視說話", "pose_support": "雙腳踩在廣場地面"},
-        *(dict(do="reach", id="rin", hand=hand, space="actor", to=[-at[0], at[1]], time=0.0, wait=True) for hand, at in plaza.KNEES.items()),
+        scene, {**rin, "pos": [ASK_X, plaza.FLOOR], "hands_still": True},
         *_waiting(people), dict(do="branch", when=negate(flag(COMPLETE)), steps=hawker), letterbox(), wait(0.8),
         say("rin", "妳剛剛有聽到廣播嗎？這樣妳還要排？"),
         dict(do="gesture", id=NURSE, name="chin_up"), wait(0.4),

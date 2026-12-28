@@ -13,7 +13,7 @@ gesture = &"nod"
 [sub_resource type="Resource" id="Resource_1"]
 script = ExtResource("4_npc_hand_rest")
 hand = &"front"
-at = Vector2(-12, -35)
+at = Vector2(-13, -39)
 angle = 1.5708
 contact = Vector2(75.5, 40)
 texture = ExtResource("5_long_umbrella")
@@ -34,4 +34,4 @@ reactions = Array[ExtResource("3_npc_reaction")]([SubResource("Resource_0")])
 bystander = true
 hand_rests = Array[ExtResource("4_npc_hand_rest")]([SubResource("Resource_1")])
 start_phase = 4.2
-offset_x = -6
+offset_x = -1

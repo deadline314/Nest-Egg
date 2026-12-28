@@ -21,17 +21,22 @@ for x in range(1030,1040):   # 圍裙下襬翻走以後留在膝蓋旁的一小�
         if r>=b+60: a.putpixel((x,y),(0,0,0,0))
 # 隊伍的順序照關卡（ST-99）：抱外套的人、工人、撐傘的人、護理師。小販站在燈下最後一個，聽到名字之後會走，遠景裡就不畫他
 people=[]
-for box,cut,dx in (((1020,366,1098,516),(1020,366,1034,440),108),((1020,232,1206,516),(1020,320,1098,516),-50),((868,290,944,516),(868,290,877,516),76),((1216,290,1292,512),None,-342)):
+for box,cut,dx in (((1020,366,1098,516),(1020,366,1034,440),None),((1020,232,1206,516),(1020,320,1098,516),-90),((868,290,944,516),(868,290,877,516),76),((1216,290,1292,512),None,-342)):
     person=a.crop(box)
     if cut: person.paste((0,0,0,0),(cut[0]-box[0],cut[1]-box[1],cut[2]-box[0],cut[3]-box[1]))
     people.append((person,box,dx))
 people[1][0].paste((0,0,0,0),(1194-1020,320-232,1206-1020,516-232))      # 欄柱留在原地
-people[0][0].paste((0,0,0,0),(0,0,6,150)); a.paste((0,0,0,0),(873,290,877,395))      # 圍裙和安全帽剩下的邊
+people[1][0].paste((0,0,0,0),(0,0,10,284)); a.paste((0,0,0,0),(873,290,877,395))      # 圍裙和安全帽剩下的邊
 rail=a.crop((952,396,956,520))
 for person,box,dx in people[1:]+people[:1]: a.paste((0,0,0,0),(max(box[0],877) if box[0]<1000 else box[0],box[1],box[2] if box[2]<1207 or box[0]>1207 else 1194,520))
 a.paste((0,0,0,0),(970,300,1030,520))
 for x in range(878,1194,4): a.paste(rail,(x,396))
-for person,box,dx in people: a.alpha_composite(person,(box[0]+dx,box[1]))
+for person,box,dx in people:
+    if dx is not None: a.alpha_composite(person,(box[0]+dx,box[1]))
+# 排隊的女人站著（使用者 2026-12-28）：截圖裡蹲著的她不貼回去，換上站著的（npc_motion_strip 拍的 wait_tired，腳底在圖的下緣）
+nurse=Image.open(Path(__file__).with_name('nurse_standing.png')).convert('RGBA')
+lit=ImageEnhance.Brightness(Image.blend(nurse.convert('RGB'),Image.new('RGB',nurse.size,(170,200,205)),.18)).enhance(1.25); lit.putalpha(nurse.getchannel('A'))   # 和旁邊的人同樣亮
+a.alpha_composite(lit,(1199-nurse.width//2,foot-nurse.height+2))
 # 地上的黑影在遠處看不到，切掉腳底以下
 fig=a.crop((590,110,1350,foot+4))
 W,H=fig.width+260,fig.height+150

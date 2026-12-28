@@ -23,30 +23,28 @@ POLE_X = 400         # 擴音喇叭桿的中心；關卡的座標以這根桿子
 POLE = "harbor_plaza__loudspeaker_pole"
 LEVEL_ID = "ch6_harbor_plaza"
 RIN_X = 350          # 站在喇叭桿左邊、面向它
-# 復原隊伍：五個人面向左邊的申請亭，間距約三分之一個身高，蹲著的人前後各留半個身高，膝蓋和背都不碰到別人；看得到的那幾個人每個鏡頭都在同一個位置。
+# 復原隊伍：五個人面向左邊的申請亭，間距約四成身高；值完夜班的護理員累得沒跟上，前面空出一個人的位置，6.07 凜就站在那裡和她說話；看得到的那幾個人每個鏡頭都在同一個位置。
 # 圖層組只有四組，凜用最前面一組，相鄰的人用不同組。phase 讓每個人的呼吸和小動作不同拍。
 UMBRELLA = "watcher_black_umbrella"   # 道具 id 是 prop_handling.json 登記的種類（撐開的傘、摺起來的衣物）
 COAT = "chen_raincoat"
 UMBRELLA_ART = "res://art/environment/scene_props/ch6_ending/long_umbrella.png"     # tools/assets/build_long_umbrella.py
 UMBRELLA_GRIP = [177.0, 288.0]
 UMBRELLA_SCALE = 0.235                # 傘面寬 0.73H
-UMBRELLA_HAND = [-24.0, -70.0]        # 手握在胸口前面，長柄把傘面撐到頭頂上：手不擋臉
+UMBRELLA_HAND = [-26.0, -78.0]        # 手握在胸口前面，長柄把傘面撐到兩個人的頭頂上：手和傘都不擋臉
 COAT_GRIP = [41.0, 34.0]
 COAT_SCALE = 0.28
 COAT_HAND = [-10.0, -64.0]            # 夾在胸腹前；另一隻手垂在身側（兩隻手疊在一起，後面那隻看起來會像從手腕長出來）
 PALM = [75.5, 40.0]
-KNEES = dict(front=[-13.0, -33.0], back=[-28.0, -32.0])     # 蹲著的人兩隻手擱在自己膝上，不碰到前面的人
-HAWKER, NURSE_X = "queue_hawker", 214.0
+HAWKER, NURSE_X = "queue_hawker", 224.0
 # 從申請亭往後排的順序照「名字傳出去」那支動畫（ST-99，data/films/names.json）；動畫裡小販走掉以後，隊尾空著。
 QUEUE = (
     # 手上抱著要給裡面那個人換的外套。外觀不能用當過有名字或有台詞角色的人（玩家會認成同一個人）
     dict(ident="queue_coat", kind="harbor_lamplighter_demo", x=49, phase=3.5, holds=(COAT, COAT_GRIP, COAT_HAND)),
     dict(ident="queue_worker", kind="night_worker", x=94, loop="yawn", phase=1.0),        # 下工直接來排
-    dict(ident="queue_umbrella", kind="resident", x=164, phase=4.2, holds=(UMBRELLA, UMBRELLA_GRIP, UMBRELLA_HAND)),
-    dict(ident="queue_nurse", kind="nurse", x=NURSE_X, pose="squat", phase=2.9, hands=KNEES,
-         pose_reason="值完夜班來排，隊伍半天沒動，蹲下來歇腳。", pose_support="兩腳踩在廣場地磚上。"),
+    dict(ident="queue_umbrella", kind="resident", x=142, phase=4.2, holds=(UMBRELLA, UMBRELLA_GRIP, UMBRELLA_HAND)),
+    dict(ident="queue_nurse", kind="nurse", x=NURSE_X, loop="wait_tired", phase=2.9),          # 值完夜班來排：重心放一隻腳，偶爾揉眼睛、按脖子
     # 隊尾的小販：等的就是喇叭裡會念到的人。等家人的隊伍裡沒有人笑
-    dict(ident=HAWKER, kind="ch2_hawker", x=262, phase=5.6, expression="somber"),
+    dict(ident=HAWKER, kind="ch2_hawker", x=272, phase=5.6, expression="somber"),
 )
 PAUSES = (2.0, 1.4, 1.2, 1.0)  # 開頭只有雨聲的廣場、念完名字、認出聲音、燈說完
 
@@ -59,7 +57,7 @@ STAGE = Stage(
     layers=({"kind": "gradient", "top": "#04041a", "bottom": "#000000", "parallax": 0.0},
             *({**layer, "id": BARRIERS} if BARRIERS in layer["path"] else layer for layer in SET.layers(-36.0)),
             {"kind": "sprite", "id": UMBRELLA, "path": UMBRELLA_ART,
-             "source_width": 364, "pos": [102, 155], "scale": UMBRELLA_SCALE, "filter": "linear", "visible": False,
+             "source_width": 364, "pos": [80, 155], "scale": UMBRELLA_SCALE, "filter": "linear", "visible": False,
              "depth": "front", "support": "排隊的人撐在手上"},
             {"kind": "sprite", "id": COAT, "path": "res://art/environment/scene_props/guest_book_contacts/chen_soup_props.png",
              "source_width": 128, "region": [0, 0, 82, 48], "pos": [44, 222], "scale": COAT_SCALE, "filter": "linear", "visible": False,

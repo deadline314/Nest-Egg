@@ -46,23 +46,19 @@ func _survey(extra: Array, tool := SURVEY) -> Dictionary:
 	return found
 
 
-## 蹲著排隊的護士手放在膝前：遠側的肩膀放回原位、手不動，同一支檢查要說手肘露在背後。
+## 蹲著的人手放在膝前：遠側的肩膀放回原位、手不動，同一支檢查要說手肘露在背後。
 func _test_elbow_behind() -> void:
 	var stage := Node2D.new()
 	runner.add_child(stage)
-	var npc := load("res://data/npcs/ch6_queue_nurse.tres") as NpcData
 	var actor := CutsceneActor.new()
 	stage.add_child(actor)
 	actor.set_process(false)
-	actor.setup(StringName(npc.rig_id), npc.rig_id, "", 1.0, "")
-	actor.facing = npc.facing
-	actor._shown_facing = npc.facing
-	actor.pose = npc.pose
-	for rest in npc.hand_rests:
-		var step := rest.reach_step()
-		if rest.hand == &"back":
-			step["to"] = [-9.5, -17.0]   # 貼著膝蓋：肩膀不讓開，手肘就會頂到背後
-		actor.set_hand_target(step)
+	actor.setup(&"nurse", "nurse", "", 1.0, "")
+	actor.facing = -1
+	actor._shown_facing = -1
+	actor.pose = &"squat"
+	actor.set_hand_target({"hand": "front", "space": "actor", "to": [-6.5, -16.5], "time": 0.0})
+	actor.set_hand_target({"hand": "back", "space": "actor", "to": [-9.5, -17.0], "time": 0.0})   # 貼著膝蓋：肩膀不讓開，手肘就會頂到背後
 	for i in 60:
 		actor._process(1.0 / 30.0)
 	var kept := ElbowChecks.excess(actor.rig, &"back")
